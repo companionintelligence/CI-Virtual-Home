@@ -6,7 +6,7 @@ import { speciesFor, speciesInfo } from './species';
 export interface Growth { x: number; z: number; /** Middle and half sizes of its crown. */ y: number; rx: number; ry: number; tree: boolean; foot: number; trunk: number; /** Its branches hang or stand down to the ground. */ low: boolean }
 
 /** Where the crown of a tree sits on it and how tall that is, as shares of its height, for those that differ from a shade tree. */
-const CROWNS: Readonly<Record<string, readonly [middle: number, half: number]>> = { willow: [0.52, 0.48], 'weeping-cherry': [0.52, 0.48], spruce: [0.5, 0.5], cypress: [0.5, 0.5], palm: [0.9, 0.16], 'fan-palm': [0.88, 0.16] };
+const CROWNS: Readonly<Record<string, readonly [middle: number, half: number]>> = { willow: [0.52, 0.48], 'weeping-cherry': [0.52, 0.48], spruce: [0.5, 0.5], cypress: [0.5, 0.5], palm: [0.9, 0.16], 'fan-palm': [0.88, 0.16], 'wind-palm': [0.8, 0.22], 'old-oak': [0.73, 0.27] };
 /** Lower plants hide nothing from someone who stands. */
 const LEAST = 0.6;
 

@@ -40,6 +40,7 @@ export function buildChimney(kit: Kit, m: RoofModel): void {
   } else for (let i = 0; i < count; i++) {
     const t = count === 1 ? 0 : (i / (count - 1) - 0.5) * (Math.max(w, d) - 0.34), px = long ? x + t : x, pz = long ? z : z + t, clay = b.batch(SKY, POT), rng = house.random(`pot ${m.index} ${i}`), tall = 0.28 + rng() * 0.1;
     b.lathe(clay, [px, top + 0.02, pz], [[0.098, 0], [0.098, 0.05], [0.088, 0.07], [0.08, tall - 0.05], [0.094, tall - 0.045], [0.094, tall], [0.072, tall], [0.07, tall - 0.12], [0, tall - 0.12]], 12);
+    if (i === 0) b.mark('smoke', SKY, [px, top + 0.02 + tall, pz], 0.14);
   }
   collar(kit, m, s, metalOf(m));
 }
@@ -93,6 +94,7 @@ function flue({ b }: Kit, m: RoofModel, { x, z, w, d, top }: Stack): void {
   for (const y of [foot + 0.75, foot + 1.5]) if (y < top - 0.3) b.cylinder(metal, [x, y, z], [x, y + 0.03, z], r + 0.006, { segments: 16, bevel: 0.002 });
   for (const k of [0, 1, 2]) { const a = k * 2.094 + 0.4; b.box(dark, [x + Math.cos(a) * r - 0.006, top - 0.02, z + Math.sin(a) * r - 0.006], [x + Math.cos(a) * r + 0.006, top + 0.1, z + Math.sin(a) * r + 0.006], { occlude: false, bake: false, upright: true }); }
   b.lathe(dark, [x, top + 0.09, z], [[0, 0], [r + 0.07, 0], [r + 0.075, 0.008], [0, 0.085]], 16);
+  b.mark('smoke', SKY, [x, top + 0.1, z], r * 1.4);
 }
 
 /** A metal-clad box around the flues of a wide hearth, louvred at the top. */
@@ -106,4 +108,5 @@ function hood(kit: Kit, m: RoofModel, s: Stack): void {
   b.box(dark, [x - hx + 0.06, neck - 0.12, z - hz + 0.06], [x + hx - 0.06, top - 0.06, z + hz - 0.06], { skip: ['B', 'T'], occlude: false, bake: false });
   for (let k = 0; k < 4; k++) { const y = neck + 0.02 + k * 0.066; b.box(skin, [x - hx + 0.012, y, z - hz + 0.012], [x + hx - 0.012, y + 0.022, z + hz - 0.012], { occlude: false, bake: false }); }
   b.box(skin, [x - hx - 0.05, top - 0.06, z - hz - 0.05], [x + hx + 0.05, top, z + hz + 0.05], { bevel: 0.006, bake: false });
+  b.mark('smoke', SKY, [x, top, z], 0.18);
 }

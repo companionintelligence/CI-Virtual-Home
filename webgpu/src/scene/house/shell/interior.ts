@@ -1,6 +1,7 @@
 import type { Rect, Side } from '../../schema/HomeSpec';
-import { contains, type House, type HouseLevel, type HouseRoom } from '../context';
+import { contains, standsOn, type House, type HouseLevel, type HouseRoom } from '../context';
 import { PARTITION, WALL_IN } from '../metric';
+import { capOf } from '../roofs/placed';
 import { floorHoles } from '../stairs';
 import { flightBox, heading, landingBox, planStairs, riserOf } from '../stairs/plan';
 import type { Partition } from '../types';
@@ -39,7 +40,7 @@ export class Interior {
   constructor(readonly house: House, readonly level: HouseLevel, readonly attic: boolean = level.spec.knee !== undefined) {
     this.rooms = level.rooms.filter((r) => r.indoor);
     this.wells = wellsOf(house, level);
-    this.above = house.levels.filter((o) => o !== level && Math.abs(o.floor - level.top) < 0.4).map((o) => ({ level: o, wells: wellsOf(house, o) }));
+    this.above = house.levels.filter((o) => standsOn(o, level)).map((o) => ({ level: o, wells: wellsOf(house, o) }));
     this.screens = (level.spec.partitions ?? []).map((p, i) => this.screen(p, i)).filter((s) => s !== null);
     this.join(); this.close(); this.clear();
     const { footprint } = level.spec, holes = [...this.wells, ...this.above.flatMap((o) => o.wells)], rects = [...holes, ...this.rooms.map((r) => r.bounds)];
@@ -104,9 +105,11 @@ export class Interior {
       // What is left open between two rooms and too narrow to walk through is closed, up to where an outside wall begins on either side.
       const [left, right] = beside(0.15).map((at) => (air(...at) ? this.owner(...at) : undefined)), open = (d: number): boolean => beside(d).every((at) => air(...at)), goes = this.screens.some((o) => o !== s && o.axis === s.axis && Math.abs(o.line - s.line) < 0.1 && tip + out * 0.15 > o.from && tip + out * 0.15 < o.to);
       if (s.solid && !this.attic && !goes && left && right && left !== right && run(0.1, 0.7, (d) => !open(d))) continue;
-      // Under a roof the low space behind the rooms is theirs too, and is divided as they are.
+      // Under a roof the low space behind the rooms is theirs too, and is divided as they are, up to where an outside wall begins on either side.
       const [p, q] = beside(0.15).map(([x, z]) => this.rooms.find((r) => contains(r.bounds, x, z)));
-      run(0, this.attic && s.solid && (p === undefined || p !== q) ? 20 : 0.26, () => false);
+      // It ends where one side of it is outdoors, for there the outside wall has its line, with its windows; and where another partition goes on, with its doors.
+      const far = this.attic && s.solid && !goes && (p === undefined || p !== q);
+      run(0, far ? 20 : 0.26, far ? (d) => !open(d) : () => false);
     }
   }
   /** Closes with a short wall across what is open between the end of a partition and an outside wall beside it, where that steps back or forth. */
@@ -199,8 +202,9 @@ export class Interior {
         const other = this.at(a, b), across = facing === 'E' || facing === 'W', at = facing === 'W' ? xs[i + 1]! : facing === 'E' ? xs[i]! : facing === 'N' ? zs[j + 1]! : zs[j]!, [u0, u1] = across ? [zs[j]!, zs[j + 1]!] : [xs[i]!, xs[i + 1]!];
         const panel = { facing, at, u0, u1, cell };
         if (!other) {
+          if (this.level.spec.lookout) continue;
           const beyond = at + (facing === 'W' || facing === 'N' ? 1e-3 : -1e-3), middle = (u0 + u1) / 2, behind = across ? this.solidAt(beyond, middle, 'z') : this.solidAt(middle, beyond, 'x');
-          const [x, z] = across ? [at, middle] : [middle, at], top = this.attic && behind.kind === 'outer' ? Math.min(cell.y1, wallTop(this.level, volumeAt(this.level, x, z))) : cell.y1;
+          const [x, z] = across ? [at, middle] : [middle, at], top = this.attic && behind.kind === 'outer' ? Math.min(Math.max(cell.y1, capOf(cell.room)), wallTop(this.level, volumeAt(this.level, x, z))) : cell.y1;
           if (top > cell.y0 + 1e-4) yield { ...panel, y0: cell.y0, y1: top, behind };
           continue;
         }
@@ -219,7 +223,7 @@ export class Interior {
   }
 
   /** The holes in the outside walls this storey's rooms look through, its own and those of a storey beside it. */
-  holes(): WallHole[] { return this.house.holes.filter((h) => h.run.level === this.level || h.beyond?.level === this.level); }
+  holes(): WallHole[] { return this.house.holes.filter((h) => h.run.level === this.level || h.beyond?.level === this.level || h.also === this.level); }
 }
 
 /** Where a storey's floor is open: over stairs, and over rooms of double height. */

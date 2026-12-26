@@ -5,10 +5,13 @@ import { MeshBuilder, type Surface, type Vec3 } from '../src/scene/geometry/Mesh
 import { OCCLUSION_DEFAULTS, prepareBake } from '../src/scene/geometry/occlusionBake';
 import { seeded } from '../src/scene/noise';
 import { packBatches, type Luminaire, type PlanRoom } from '../src/scene/plan';
+import { bring } from '../src/scene/furniture/things';
 import { planPlace } from '../src/scene/planPlace';
 import { createGround } from '../src/scene/terrain';
 import { bakePlain } from '../src/wasm/bake';
 import { bakeFast } from '../src/wasm/fastBake';
+
+await bring('all');
 
 /** Milliseconds by part. The runner wraps the functions named in `bench.mjs`, which add themselves up here. */
 export type Times = Record<string, number>;

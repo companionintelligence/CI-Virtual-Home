@@ -1,0 +1,284 @@
+{
+ "format": "act/v1",
+ "place": "valleyview",
+ "title": "A lake under the penalty spot",
+ "cast": {
+  "harpreet": {
+   "name": "Harpreet",
+   "role": {
+    "title": "Manager of a walking football club, unpaid",
+    "at": "The Stonebeck Strollers, on the pitch below his own house",
+    "since": "Six years, the last three of them full time",
+    "week": "On Mondays he mends what Tuesday will need. On Tuesdays and Fridays he marks the lines along a string and hangs up twelve bibs. He rings the tenth man himself, because with the tenth it is always the back. At six he pushes up the lamps, mast by mast. Then he walks the touchline and shouts walk, since grown men start to run as soon as they see a ball. At half-time there are oranges, in winter soup. He washes the bibs and can tell from the smell who was nervous. On Sundays he writes the report. It is a little longer than the match.",
+    "tools": [
+     "a line cart with a wobble",
+     "a string on two pegs",
+     "a ladder that reaches the top of mast B",
+     "twelve orange bibs",
+     "a knife for oranges",
+     "a voltage tester"
+    ],
+    "people": "The Appleyard brothers, who play side by side and speak through him. Father Quirke on the right wing, who moves christenings. Len Cattermole, seventy-one, the coolest penalty taker in the valley.",
+    "hard": "Telling a man of seventy-four that he is on the bench tonight.",
+    "proud": "In six years nobody has stopped coming without telling him why."
+   },
+   "about": "Runs a football club in which nobody is allowed to run.",
+   "body": "m05"
+  },
+  "jaswinder": {
+   "name": "Jaswinder",
+   "role": {
+    "title": "First-year student of geology",
+    "at": "The university in Dunmere, lecture hall two, front row, on the left",
+    "since": "Since October, forty years late",
+    "week": "From Monday to Wednesday she takes the 07:12, if the bus pass has turned up. In the mornings there are lectures, and she takes them down in columns, because she has never learned it any other way. In the afternoons they sit over trays of minerals and scratch them. Some have to be licked. The others on the bench call her Jas and ask her what a pension is. On Thursdays she does mathematics until her ears are hot. The project is called A piece of ground within walking distance of your bed, and counts as much as an examination. Most of them have taken a park.",
+    "tools": [
+     "a hand lens",
+     "an auger as tall as she is",
+     "a folding rule",
+     "a small bottle of weak acid for limestone",
+     "a hammer with a square face",
+     "a notebook with waterproof pages"
+    ],
+    "people": "Dr Lund, who is thirty-four and lectures on ice. Mo and Bettina, both twenty, who keep her seat for her and have their tax letters explained on the bus.",
+    "hard": "Crystals. There are thirty-two classes of them, and not one of them looks like anything.",
+    "proud": "Thirty-one years, nine hundred people, every month, and nobody ever had to ring twice."
+   },
+   "about": "Studies the ground, forty years late, and keeps goal on it.",
+   "body": "f13"
+  }
+ },
+ "scenes": [
+  {
+   "id": "present-use-none",
+   "title": "Present use, none",
+   "when": "18:20",
+   "room": "Dining Hall",
+   "app": "stirling-pdf",
+   "service": "Adobe Acrobat",
+   "outcome": "One page out of eighty-four is on the kitchen door, and the council gets an answer to that one.",
+   "things": {
+    "page": {
+     "is": "page thirty-eight of the council’s plan",
+     "like": "paper",
+     "with": "jaswinder"
+    }
+   },
+   "start": {
+    "jaswinder": {
+     "at": "table",
+     "sits": true
+    },
+    "harpreet": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "jaswinder",
+       "says": "Eighty-four pages, and only one of them is about us. I have taken it out."
+      },
+      {
+       "who": "harpreet",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "jaswinder",
+     "does": "hands over",
+     "what": "page",
+     "to": "harpreet",
+     "says": "Look at the dotted line."
+    },
+    {
+     "who": "harpreet",
+     "says": "That goes between the penalty spot and the goal."
+    },
+    {
+     "who": "jaswinder",
+     "says": "Now the small print."
+    },
+    {
+     "who": "harpreet",
+     "says": "Present use: none."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "harpreet",
+     "says": "There are twelve men out there shouting for one ball."
+    },
+    {
+     "who": "jaswinder",
+     "says": "Walking for one ball."
+    },
+    {
+     "ask": "What does the council get to hear?",
+     "answers": [
+      {
+       "answer": "The twelve men, from the window",
+       "steps": [
+        {
+         "who": "harpreet",
+         "says": "I will open the window and ask them to be a little louder."
+        },
+        {
+         "who": "jaswinder",
+         "says": "On Tuesday, please. On Tuesday the clerk comes to measure."
+        },
+        {
+         "who": "harpreet",
+         "says": "They can do Tuesday. They are retired."
+        }
+       ],
+       "outcome": "The council has a recording of present use, and it is a loud one."
+      },
+      {
+       "answer": "The lake that is under it",
+       "steps": [
+        {
+         "who": "jaswinder",
+         "says": "Under that spot lies the floor of a lake from the Ice Age. It is in use. By me."
+        },
+        {
+         "who": "harpreet",
+         "says": "It has been empty for ten thousand years."
+        },
+        {
+         "who": "jaswinder",
+         "says": "That is not empty. That is quiet."
+        },
+        {
+         "who": "harpreet",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The council learns that its path would cross a lake that is older than the council."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "somebody-has-to-go-in-goal",
+   "title": "Somebody has to go in goal",
+   "when": "11:00",
+   "room": "Hearth Salon",
+   "app": "tldraw",
+   "service": "Miro",
+   "outcome": "Twelve periods of the earth stand on one board, in an order that she will not forget.",
+   "things": {
+    "board": {
+     "is": "a board with twelve periods of the earth on it",
+     "like": "tablet",
+     "with": "jaswinder"
+    }
+   },
+   "start": {
+    "jaswinder": {
+     "at": "sofa",
+     "sits": true
+    },
+    "harpreet": {
+     "behind": "Dining Hall"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "jaswinder",
+       "says": "Twelve periods, in the right order, by June. I keep losing the Permian."
+      },
+      {
+       "who": "harpreet",
+       "does": "comes in",
+       "to": "jaswinder"
+      }
+     ]
+    },
+    {
+     "who": "harpreet",
+     "says": "Twelve? That is a team, and one on the bench."
+    },
+    {
+     "who": "jaswinder",
+     "says": "It is four hundred million years, Harpreet."
+    },
+    {
+     "who": "jaswinder",
+     "does": "shows",
+     "what": "board",
+     "to": "harpreet",
+     "says": "Here. The Cambrian comes first."
+    },
+    {
+     "who": "harpreet",
+     "says": "Then it goes in goal. Nothing gets past it."
+    },
+    {
+     "who": "jaswinder",
+     "says": "And the Jurassic?"
+    },
+    {
+     "who": "harpreet",
+     "says": "Up front. Look at the size of it."
+    },
+    {
+     "who": "jaswinder",
+     "says": "One is left over. The one that we are living in."
+    },
+    {
+     "ask": "Where does our own time play?",
+     "answers": [
+      {
+       "answer": "On the bench",
+       "steps": [
+        {
+         "who": "harpreet",
+         "says": "On the bench. It has hardly played."
+        },
+        {
+         "who": "jaswinder",
+         "says": "It thinks that it is the captain."
+        },
+        {
+         "who": "harpreet",
+         "says": "They all think that. Walk, I tell them."
+        }
+       ],
+       "outcome": "The present sits on the bench, and the Permian has not been lost since."
+      },
+      {
+       "answer": "Beside the Permian, to look after it",
+       "steps": [
+        {
+         "who": "jaswinder",
+         "says": "Beside the Permian. Then at least somebody notices when it goes missing."
+        },
+        {
+         "who": "harpreet",
+         "says": "Most of what lived went missing in the Permian. You told me that at breakfast."
+        },
+        {
+         "who": "jaswinder",
+         "says": "You were listening?"
+        },
+        {
+         "who": "harpreet",
+         "says": "I was eating. I can do both."
+        }
+       ],
+       "outcome": "In the examination she writes: the Permian plays on the left, and somebody looks after it."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,15 +1,16 @@
 import type { Aabb, Vec3 } from '../scene/geometry/MeshBuilder';
-import type { HomePlan, Leaf, PlanItem, PlanRoom, Walkable } from '../scene/plan';
+import type { HomePlan, Leaf, PlanItem, PlanRoom } from '../scene/plan';
 import { Airspace } from './Airspace';
+import { Ways } from './Ways';
 import { beside, meets } from './doors';
 import type { Lens } from './framing';
 import { eyeOf, facing, headingOf, turnTo, type Pose } from './pose';
 import { Showing, stoop, subjectsOf, type Subject } from './subject';
 import { EYE, STEP } from './visitor';
-import { heightOf, WalkSpace, type Part } from './WalkSpace';
+import { heightOf, WalkSpace, type Floor, type Part } from './WalkSpace';
 
 /** The parts of a plan that navigation reads. */
-export type NavigablePlan = Pick<HomePlan, 'id' | 'rooms' | 'openings' | 'colliders' | 'walkable' | 'waters' | 'bounds' | 'viewpoint'> & Partial<Pick<HomePlan, 'landings' | 'leaves' | 'items' | 'glazing' | 'luminaires' | 'storeys' | 'ground'>>;
+export type NavigablePlan = Pick<HomePlan, 'id' | 'rooms' | 'openings' | 'colliders' | 'walkable' | 'waters' | 'bounds' | 'viewpoint'> & Partial<Pick<HomePlan, 'shown' | 'nooks' | 'landings' | 'leaves' | 'items' | 'glazing' | 'luminaires' | 'storeys' | 'ground'>>;
 
 /** What a visitor can push aside is at most this wide, and this high. */
 const WIDE = 0.8, CHEST = 1.3;
@@ -17,7 +18,7 @@ const WIDE = 0.8, CHEST = 1.3;
 const SHOWN = /living|lounge|family|great|kitchen|dining/i, PRIVATE = /bed|suite|bath|powder|closet|garage|laundry|utility|mud|pantry|stor|shop/i;
 
 /** The solids of each thing that could be pushed aside: no wider than a chair or a potted plant, and hard only up to the chest. */
-function light({ items = [], colliders }: NavigablePlan): Aabb[][] {
+export function light({ items = [], colliders }: Pick<NavigablePlan, 'items' | 'colliders'>): Aabb[][] {
   return items.filter(({ size: [w, , d] }: PlanItem) => Math.max(w, d) <= WIDE).map(({ at: [x, y, z], size: [w, h, d], turn }) => {
     const c = Math.abs(Math.cos(turn * Math.PI / 180)), s = Math.abs(Math.sin(turn * Math.PI / 180)), rx = (w * c + d * s) / 2 + 0.04, rz = (w * s + d * c) / 2 + 0.04;
     return colliders.filter(({ min, max }) => min[0] > x - rx && max[0] < x + rx && min[2] > z - rz && max[2] < z + rz && min[1] > y - 0.1 && min[1] < y + h);
@@ -35,7 +36,7 @@ function doors({ leaves = [] }: NavigablePlan): Aabb[][] {
 }
 
 /** Whether one can step from one floor to the other somewhere along their edges. */
-function meet(a: Walkable, b: Walkable): boolean {
+function meet(a: Floor, b: Floor): boolean {
   const x0 = Math.max(a.rect.x, b.rect.x) - 0.1, x1 = Math.min(a.rect.x + a.rect.w, b.rect.x + b.rect.w) + 0.1, z0 = Math.max(a.rect.z, b.rect.z) - 0.1, z1 = Math.min(a.rect.z + a.rect.d, b.rect.z + b.rect.d) + 0.1;
   return x0 < x1 && z0 < z1 && [[x0, z0], [x1, z0], [x0, z1], [x1, z1], [(x0 + x1) / 2, (z0 + z1) / 2]].some(([x, z]) => Math.abs(heightOf(a, x!, z!) - heightOf(b, x!, z!)) <= STEP);
 }
@@ -58,6 +59,7 @@ interface Spot { eye: Vec3; look(ways: number, more: (yaw: number) => number): P
 export class Site {
   readonly space: WalkSpace;
   readonly air: Airspace;
+  private found: Ways | null = null;
   /** The insides of indoor rooms. */
   readonly rooms: readonly Aabb[];
   /** Around all of them. */
@@ -69,11 +71,11 @@ export class Site {
 
   constructor(readonly plan: NavigablePlan, readonly ground: (x: number, z: number) => number) {
     const open = doors(plan);
-    this.space = new WalkSpace({ ...plan, colliders: [...plan.colliders, ...open.flat()], light: [...light(plan), ...open] });
+    this.space = new WalkSpace({ ...plan, land: ground, colliders: [...plan.colliders, ...open.flat()], light: [...light(plan), ...open] });
     this.rooms = plan.rooms.filter((r) => r.indoor).map((r) => r.box); this.leaves = plan.leaves ?? [];
     const boxes = this.rooms.length > 0 ? this.rooms : [plan.bounds], edge = (pick: (...v: number[]) => number, end: 'min' | 'max'): Vec3 => [0, 1, 2].map((k) => pick(...boxes.map((b) => b[end][k]!))) as unknown as Vec3;
     this.box = { min: edge(Math.min, 'min'), max: edge(Math.max, 'max') };
-    this.air = new Airspace(this.space, this.rooms, Math.max(plan.bounds.max[1], this.box.max[1]), ground);
+    this.air = new Airspace(this.space, this.rooms, Math.max(plan.bounds.max[1], this.box.max[1]), ground, plan.nooks);
   }
 
   /** Where someone with their eyes here stands, or null for a camera in mid-air. */
@@ -81,6 +83,12 @@ export class Site {
     const floor = this.space.floorBelow(x, z, y);
     return floor !== null && y - floor > 0.7 && y - floor < 2.4 ? this.space.landing([x, floor, z], 0.9) : null;
   }
+
+  /** The ways on foot between any two places, for whoever walks here besides the visitor. */
+  get ways(): Ways { return this.found ??= new Ways(this.space); }
+
+  /** Whether a point lies in the earth of a lot, for a head that moves on its own in a headset. */
+  under([x, y, z]: Vec3): boolean { const { relief } = this.space; return relief !== null && y < relief.at(x, z) && !this.rooms.some(({ min, max }) => x > min[0] - 0.4 && x < max[0] + 0.4 && z > min[2] - 0.4 && z < max[2] + 0.4 && y > min[1] - 0.3 && y < max[1] + 0.3); }
 
   /** Where someone on their feet sees a view from: right there, or the closest place that has the same thing in sight. */
   stage(view: Pose): { feet: Vec3; yaw: number } | null {
@@ -104,6 +112,9 @@ export class Site {
     const holds = (r: PlanRoom | undefined): number => (r?.indoor && things.get(r.id)) || 0;
     for (const r of plan.rooms) storeys.set(r.level, (storeys.get(r.level) ?? 0) + holds(r));
     const all = [...storeys.values()].reduce((sum, n) => sum + n, 0), beside = (r: PlanRoom): number => plan.openings.reduce((sum, { rooms: [a, b] }) => sum + (a === r.id ? holds(byId.get(b)) : b === r.id ? holds(byId.get(a)) : 0), 0);
+    // Nor is a workshop across the yard: a storey of its own that lies over, under and beside no other, with no door between them.
+    const inside = plan.rooms.filter((r) => r.indoor), over = (r: PlanRoom, o: PlanRoom, i: 0 | 2): boolean => Math.min(r.box.max[i], o.box.max[i]) > Math.max(r.box.min[i], o.box.min[i]), joined = (r: PlanRoom, o: PlanRoom): boolean => (over(r, o, 0) && over(r, o, 2)) || plan.openings.some(({ rooms }) => rooms.includes(r.id) && rooms.includes(o.id));
+    const apart = new Set([...storeys].filter(([level, held]) => { const rest = inside.filter((r) => r.level !== level); return held < all / 2 && rest.length > 0 && !inside.some((r) => r.level === level && rest.some((o) => joined(r, o))); }).map(([level]) => level));
     let best: { door: Pose; room: PlanRoom } | null = null, least = Infinity;
     const outside = this.outside(), stoops = (x: number, z: number, y: number): boolean => outside.some(({ rect: r, ...f }) => x > r.x && x < r.x + r.w && z > r.z && z < r.z + r.d && Math.abs(heightOf({ rect: r, ...f }, x, z) - y) <= STEP);
     const start = ([x, y, z]: Vec3, heading: number): Pose & { sight: number } => ({ x, y: y + EYE, z, pitch: 0, ...this.survey([x, y + EYE, z], heading) });
@@ -115,7 +126,7 @@ export class Site {
       if (!at) continue;
       const { sight, ...pose } = start(at, headingOf(inward[0], inward[1])), worth = Math.min(area, 45) * 0.25 + Math.min(holds(room) + beside(room) / 2, 24) * 0.4 + sight * 0.8 + (PRIVATE.test(room.name) ? -16 : SHOWN.test(room.name) ? 8 : 0);
       // One comes in from a balcony only where there is no other way.
-      const score = Math.hypot(x - ex, z - ez) - worth + (room.whose || (storeys.get(room.level) ?? 0) < all / 6 ? 100 : 0) + (stoops(x - inward[0] * 0.8, z - inward[1] * 0.8, floor) ? 0 : 50);
+      const score = Math.hypot(x - ex, z - ez) - worth + (room.whose || apart.has(room.level) || (storeys.get(room.level) ?? 0) < all / 6 ? 100 : 0) + (stoops(x - inward[0] * 0.8, z - inward[1] * 0.8, floor) ? 0 : 50);
       if (score < least) { least = score; best = { door: pose, room }; }
     }
     if (best) {
@@ -127,9 +138,9 @@ export class Site {
   }
 
   /** The floors one gets to from the street without going through the home: the garden, and by a stair outside a landing or a deck, but no balcony. */
-  private outside(): Walkable[] {
-    const open = this.plan.walkable.filter((f) => { const x = f.rect.x + f.rect.w / 2, z = f.rect.z + f.rect.d / 2, y = heightOf(f, x, z); return !this.rooms.some(({ min, max }) => x > min[0] && x < max[0] && z > min[2] && z < max[2] && y > min[1] - 0.3 && y < max[1] - 1); });
-    const reached = new Set(open.filter((f) => !f.rise && Math.abs(f.y - this.ground(f.rect.x + f.rect.w / 2, f.rect.z + f.rect.d / 2)) < 0.6));
+  private outside(): Floor[] {
+    const open = (this.space.relief ? this.space.floors : this.plan.walkable).filter((f: Floor) => { if (f.relief) return true; const x = f.rect.x + f.rect.w / 2, z = f.rect.z + f.rect.d / 2, y = heightOf(f, x, z); return !this.rooms.some(({ min, max }) => x > min[0] && x < max[0] && z > min[2] && z < max[2] && y > min[1] - 0.3 && y < max[1] - 1); });
+    const reached = new Set(open.filter((f: Floor) => f.relief || !f.rise && Math.abs(f.y - this.ground(f.rect.x + f.rect.w / 2, f.rect.z + f.rect.d / 2)) < 0.6));
     for (const f of reached) for (const g of open) if (!reached.has(g) && meet(f, g)) reached.add(g);
     return [...reached];
   }

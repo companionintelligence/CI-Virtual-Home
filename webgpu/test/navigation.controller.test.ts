@@ -49,4 +49,12 @@ describe('the camera of a page', () => {
     expect(motions).toEqual([]);
     nav.dispose();
   });
+  it('shows the next picture of a scene at once, in the middle of a flight too', () => {
+    const { nav, camera, motions } = start();
+    void nav.flyTo([2, 1.6, 4], [0, 1.2, 0]); nav.update(1 / 60); motions.length = 0;
+    nav.cutTo([...eye], [...target]);
+    expect(camera.position.distanceTo(new Vector3(...eye))).toBeLessThan(1e-3);
+    expect(motions).toEqual(['cut']); expect(nav.traveling).toBe(false);
+    nav.dispose();
+  });
 });

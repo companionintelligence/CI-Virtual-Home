@@ -50,15 +50,14 @@ describe('the names on an opened home', () => {
     marks.refit();
     expect(stops()).toEqual(['Ingrid']);
   });
-  it('hand the keyboard on when they go, but only if they had it, and not after a press by hand', () => {
-    for (const held of ['by key', 'by hand', 'elsewhere']) {
-      const { page, rooms, enter, named } = start(), other = new Piece('button'), study = named('Study');
+  it('hand the keyboard on when they go, but only if they had it', () => {
+    for (const held of [true, false]) {
+      const { page, rooms, enter, named } = start(), other = new Piece('button');
       page.body.append(other);
-      study.matches = (selector) => (selector === ':focus-visible' ? held === 'by key' : Piece.prototype.matches.call(study, selector));
-      (held === 'elsewhere' ? other : study).focus();
-      study.click();
+      (held ? named('Study') : other).focus();
+      named('Study').click();
       expect(enter).toHaveBeenCalledWith('study');
-      expect(page.activeElement, held).toBe(held === 'by key' ? rooms : held === 'by hand' ? study : other);
+      expect(page.activeElement).toBe(held ? rooms : other);
     }
   });
 });

@@ -6,7 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resolveFeatures } from '../src/core/features';
 import { Cutaway } from '../src/rendering/tsl/cutaway';
 import type { SkyUniforms } from '../src/rendering/tsl/skyNode';
-import { Aside, hides, THINNED } from '../src/scene/foliage/aside';
+import { galleries } from './fixtures/parts/galleries';
+import { Aside, hides, hostOf, THINNED } from '../src/scene/foliage/aside';
 import { DETAIL_LAYERS, FIRST_PICTURE, leafShare, PICTURES, pictureLayer } from '../src/scene/foliage/detail';
 import { linear } from '../src/scene/foliage/color';
 import { ATLAS, flatten, hueAt, huesOf, PICTURED, SHAPE_HEIGHT, SHAPE_WIDTH, sharpUpTo, SHEET_BYTES, SHEET_HEIGHT, SHEET_WIDTH, split, WOOD, type Rgb } from '../src/scene/foliage/impostorAtlas';
@@ -156,7 +157,7 @@ describe('models', () => {
     const layers = new Set([...Object.values(DETAIL_LAYERS), ...PICTURES.flatMap((p) => [pictureLayer(p, false), pictureLayer(p, true)])]);
     expect(layers.size).toBe(FIRST_PICTURE + PICTURES.length * 2);
     expect(Math.max(...layers)).toBe(layers.size - 1);
-    for (const p of PICTURES) if (p !== 'tuft') { expect(leafShare(p), p).toBeGreaterThan(0.03); expect(leafShare(p), p).toBeLessThanOrEqual(1); }
+    for (const p of PICTURES) if (p !== 'tuft') { /* One bare twig covers less of its picture than any leaf. */ expect(leafShare(p), p).toBeGreaterThan(p === 'bare' ? 0.02 : 0.03); expect(leafShare(p), p).toBeLessThanOrEqual(1); }
   });
 
   const grown = (name: SpeciesName): [string, PlantModel][] => [['light', growModel(name, 0, LIGHT)], ['rich', growModel(name, 0, RICH)], ['rich, second', growModel(name, 1, RICH)]];
@@ -199,8 +200,9 @@ describe('models', () => {
       expect(model.levels[3]!.clusters, told).toBeLessThanOrEqual(name === 'spruce' ? 28 : info.kind === 'tree' ? 24 : name === 'prickly-pear' ? 14 : 8);
     }
   });
+  // Palms carry a head of fronds, which the wind may comb to one side, and a bough grows only one way.
   it('keeps the leaves of trees and shrubs on every side of the farther levels', () => {
-    for (const name of names.filter((n) => ['tree', 'shrub'].includes(speciesInfo(n).kind) && !['agave', 'yucca', 'saguaro', 'prickly-pear', 'palm'].includes(n))) {
+    for (const name of names.filter((n) => ['tree', 'shrub'].includes(speciesInfo(n).kind) && !['agave', 'yucca', 'saguaro', 'prickly-pear', 'palm', 'wind-palm', 'oak-bough'].includes(n))) {
       const model = growModel(name, 0, RICH);
       for (const level of LEVELS) {
         const sides = new Set(verticesOf(model.levels[level]!).filter((v) => v.p[1] > model.height * 0.3).map((v) => Math.floor((Math.atan2(v.p[2], v.p[0]) / Math.PI + 1) * 3.999)));
@@ -264,16 +266,14 @@ describe('pictures for the distance', () => {
       [2 * p, 1 - far, 2 * q].forEach((v, k) => { expect(v / (1 + far)).toBeCloseTo(n[k]!, 6); });
     }
   });
-  it('take a home 400 kB to fetch at most, and little memory', () => {
-    for (const id of homes) {
-      const shown = picturedIn(planOf(id)), bytes = shown.flatMap(files).reduce((sum, [file]) => sum + statSync(join(pictures, file)).size, 0);
-      expect(bytes, id).toBeLessThan(400_000);
-      expect(shown.length * SHEET_BYTES, id).toBeLessThan(8 * 1024 * 1024);
-      // Whatever a home may draw as a picture is among them.
-      for (const plant of planOf(id).plants) { const { species } = settled(plant); if ((PICTURED as readonly string[]).includes(species) && speciesInfo(species).kind === 'tree') expect(shown, `${id}, ${species}`).toContain(species); }
-    }
-    expect(picturedIn(planOf('hillside'))).toEqual(expect.arrayContaining(['olive', 'cypress', 'viburnum']));
-  });
+  it.each(homes)('take %s 400 kB to fetch at most, and little memory', (id) => {
+    const plan = planOf(id), shown = picturedIn(plan), bytes = shown.flatMap(files).reduce((sum, [file]) => sum + statSync(join(pictures, file)).size, 0);
+    expect(bytes).toBeLessThan(400_000);
+    expect(shown.length * SHEET_BYTES).toBeLessThan(8 * 1024 * 1024);
+    // Whatever a home may draw as a picture is among them.
+    for (const plant of plan.plants) { const { species } = settled(plant); if ((PICTURED as readonly string[]).includes(species) && speciesInfo(species).kind === 'tree') expect(shown, species).toContain(species); }
+    if (id === 'hillside') expect(shown).toEqual(expect.arrayContaining(['olive', 'cypress', 'viburnum']));
+  }, 60_000);
   it('keep brightness and hue apart, and give the color back', () => {
     const luminance = (c: Rgb): number => c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722;
     for (const name of PICTURED) {
@@ -398,6 +398,15 @@ describe('plants of a home that opens', () => {
   };
   const untouched = ({ lift, there }: Aside): void => { expect(lift.every((v) => v === 0)).toBe(true); expect(there.every((v) => v === 1)).toBe(true); };
 
+  it('go down with a building beside the lot that makes way, and take their shadows along', () => {
+    const plan = planHouse(galleries), plants = placeHeroes(plan, createGround(plan.ground)), cutaway = new Cutaway(), home = new OpenHome(plan, [], { cutaway, get: () => ({}) } as unknown as HomeMaterials), aside = new Aside(plants, plan, cutaway), eye = new Vector3(-12, 24, 28);
+    const up = plants.flatMap((p, i) => (hostOf(plan.neighbours!, p) >= 0 ? [i] : [])), show = (view: HomeView): void => { home.show(view, true); home.update(0, eye, true); aside.update(eye, home.opened ? home : null, 0, true); };
+    expect(up.length).toBeGreaterThan(5);
+    for (const i of up) expect(plants[i]!.hung).toBe(false);
+    show({ mode: 'dollhouse' }); expect(home.cleared.length).toBeGreaterThan(0);
+    for (const i of up) expect(aside.there[i]).toBe(home.cleared.includes(hostOf(plan.neighbours!, plants[i]!)) ? 0 : 1);
+    show({ mode: 'whole' }); untouched(aside);
+  });
   it('go with the storey or the roof they stand on, and come back', () => {
     for (const id of homes) {
       const { plan: { storeys }, plants, home, aside, show, inside } = open(id), last = storeys.length - 1, pieces = piecesOf(storeys);
@@ -419,7 +428,9 @@ describe('plants of a home that opens', () => {
     }
   });
   it('leave with a roof that a meadow grows on', () => {
-    const { plan, plants, home, aside, show } = open('flowerycottage'), roof = plan.grass.filter(({ kind, y }) => kind !== 'lawn' && y !== undefined && y > plan.storeys[0]!.ceiling);
+    const known = specs.find((s) => s.id === 'aurora')!;
+    plans.set('meadow', planHouse({ ...known, roofs: known.roofs!.map((r, i) => (i === 7 ? { ...r, planted: 'meadow' as const } : r)) }, { texelsPerMetre: 1 }));
+    const { plan, plants, home, aside, show } = open('meadow'), roof = plan.grass.filter(({ kind, y }) => kind !== 'lawn' && y !== undefined && y > plan.storeys[0]!.ceiling);
     expect(roof.length).toBeGreaterThan(0);
     show({ mode: 'floors' });
     for (const { y, outline: [corner] } of roof) { expect(aside.meadow!.above).toBeLessThan(y!); expect(aside.meadow!.lift).toBe(home.partAt({ x: corner![0], y: y!, z: corner![1] }).slice.lift); }
@@ -434,14 +445,15 @@ describe('plants of a home that opens', () => {
   it('leave with the half that a plane cuts off, unless they grow in the ground', () => {
     let gone = 0;
     for (const id of homes) for (const axis of ['x', 'z'] as const) for (const flip of [false, true]) {
-      const { plants, cutaway, aside, show, inside } = open(id);
+      const { plan, plants, home, cutaway, aside, show, inside } = open(id);
       show({ mode: 'cut', cut: { axis, at: 0.55, flip } });
       const { value: plane } = cutaway.plane;
       expect(cutaway.cutting.value).toBe(1);
       plants.forEach((plant, i) => {
         const past = plant.x * plane.x + plant.y * plane.y + plant.z * plane.z - plane.w, { kind } = speciesInfo(plant.species);
         if (inside(plant) && plant.hung && past > 0.15) { gone++; expect(aside.there[i], `${id}, ${plant.species}`).toBe(0); }
-        else if (kind !== 'tree' && (!plant.hung || past < -0.15 || !inside(plant))) expect(aside.there[i], `${id}, ${plant.species}`).toBe(1);
+        // A hill before the rooms is cut away together with what grows on it, and the house next door goes with its front garden.
+        else if (kind !== 'tree' && !home.uprooted(plant.x, plant.z) && !home.cleared.includes(hostOf(plan.neighbours ?? [], plant)) && (!plant.hung || past < -0.15 || !inside(plant))) expect(aside.there[i], `${id}, ${plant.species}`).toBe(1);
       });
     }
     expect(gone).toBeGreaterThan(100);

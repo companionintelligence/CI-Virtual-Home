@@ -1,0 +1,377 @@
+{
+  "v": 1,
+  "slug": "pannierwell",
+  "place": "garage-lab",
+  "kind": "company",
+  "logline": "Five people in a coachbuilder’s old garage build batteries for cargo bikes and throw every new case down seven steps. In February there is a drop of water in one, and two hundred and twelve are on the road.",
+  "story": "Pannierwell makes the battery that sits under the seat of a cargo bike and is forgotten there. Five people build it in a coachbuilder’s old garage in Brackenmere, for bakers, midwives, a chimney sweep and a man who moves pianos in halves. It has to do in the rain what it does in the brochure.\n\nEvery new case is thrown down the seven steps behind the workshop. If it arrives in one piece, the date is chalked beside the dent. Then Quentin gets it. He freezes it, lays it in salt water and shakes it over cobbles. When he says no, the week’s production stops. Haldis made that rule before she hired him, so that nobody could say it was about him.\n\nIn January there is a long frost, in February comes the thaw, and Quentin rides across the valley with the water up to his hubs. When he opens the battery afterwards there is a drop in it, the size of a lentil. He has always tested frost, and he has always tested water. He has never tested first the one and then the other. Two hundred and twelve of them are out there, and they have the same red ring. The money lasts until the third of July. And every one of the two hundred and twelve has a name, because Quentin has talked to all of them.",
+  "object": {
+    "thing": "Seven stone steps up to the yard, every edge chipped, and beside each chip a date in chalk, in five different hands.",
+    "room": "garden",
+    "why": "Every new case goes down here before it is allowed to be anything. Whoever designed it has to listen with her back turned. The steps belong to the landlord, a retired coachbuilder, who at first wrote angry letters about them and now sits at the top with a cushion."
+  },
+  "thread": {
+    "question": "In February Quentin finds one bad seal, and two hundred and twelve batteries are already on the road. Can five people call back every one and still be a company in summer?",
+    "beats": [
+      { "month": "February", "what": "On the twelfth Quentin opens the test battery after the high water and finds a drop the size of a lentil. First frost, then water, and the red ring lets go. He turns the sign to no. Two hundred and twelve are on the road, and they are going to ask for every one of them." },
+      { "month": "March", "what": "The insurers would pay if somebody had come to harm. Since nobody has, because Quentin rang in time, they pay nothing. The money lasts until the third of July. Mr Treadgold lets them off the rent until then, on one condition: once a day he may throw something down the steps." },
+      { "month": "April", "what": "For the batteries that are still out there Teodor writes a few lines: damp inside, switch off. On the twenty-ninth, after a late frost, comes the dew, and at ten past seven in the morning twenty-eight cargo bikes stand still. The parcel riders in Dunmere, thirty-six bikes, cancel the same day and stay away.", "turn": "wrong" },
+      { "month": "May", "what": "Mr Treadgold puts a carriage lamp on the bench and pours his tea over it. It runs out at the bottom. One does not keep water out, he says, one shows it the door. Saoirse draws a case with a groove, a hole and two screws fewer." },
+      { "month": "June", "what": "It does not rain. Quentin will not say yes until the new case has crossed the valley in proper weather, and for thirty-one days there is none. He turns down a garden hose, two watering cans and the sprinkler of the golf club. Out there the sweep is pushing his bicycle uphill.", "turn": "funny" },
+      { "month": "July", "what": "On the first it pours. Quentin sets out before six and comes back at noon, opens the case and looks into it for a long time. Then he turns the sign round, two days before the money would have run out. In ten weeks five people build two hundred and twelve batteries." },
+      { "month": "November", "what": "One is still missing, number 140. It was sold on twice, the second time for cash, to a woman with a van full of bears. Haldis finds it in the winter quarters of a fair. It has been lighting a hoopla stall since May, in the rain, without a cover. It is perfectly dry." },
+      { "month": "December", "what": "On the inside of the garage door two hundred and twelve numbers have been crossed out. In summer they were still a company, by two days. On the twenty-third they throw the first new case of the winter down seven steps full of snow, and hear nothing. That does not count, says Quentin." }
+    ]
+  },
+  "people": [
+    {
+      "id": "haldis",
+      "name": "Haldis",
+      "age": 46,
+      "role": "Draws the circuits, signs the orders and throws with her left",
+      "archetype": "business-owner",
+      "look": {
+        "build": "Tall and heavy-boned, and stands as if she were guyed on three sides.",
+        "hair": "Rust-red going grey, twisted into a knot and held with a cable tie.",
+        "clothes": "A blue boiler suit with one scorched sleeve, wooden clogs, and on Fridays a clean blue boiler suit.",
+        "carries": "A voltage tester, and a cardboard ticket for a ghost train, long expired.",
+        "moves": "Slowly and thoroughly, everything with the left hand, and never takes a step back without looking."
+      },
+      "past": "For twelve years Haldis travelled with a fair, from March until October, and wired whatever turned. One wet night the big wheel stopped, with people in every gondola, because of a plug that was worth nothing. She climbed up with a torch and a tea towel. At the very top a man was sitting with his son asleep on his arm, and asked in a whisper whether it was over. She dried the plug, and the wheel went on. After that she wanted to build one thing that water would leave alone. It took her four years to find people who were as annoyed about it as she was.",
+      "job": {
+        "title": "Electrical engineer and founder of a battery workshop",
+        "at": "Pannierwell, 5 Cooper’s Row, once a coachbuilder’s garage",
+        "since": "Four years, with the first battery in the second",
+        "week": "At eight she reads in the back room what the suppliers have changed overnight. After that she sits at the welder, one foot on the pedal, and joins cell to cell, a hundred and four times for each battery, counting under her breath. On Tuesdays she draws. On Thursdays she signs whatever Lior puts before her, once as a number and once as a reason. Letters from the insurers she leaves until Friday and then opens at arm’s length. Beside four hundred volts her pulse goes down. If anybody says that it should be all right, she puts down her pliers and asks: for whom?",
+        "tools": ["a spot welder with a pedal", "insulated pliers with yellow grips", "a voltage tester", "a library date stamp", "a pencil behind the left ear", "a rubber mat to stand on"],
+        "people": "Nobody above her except the bank. Mr Treadgold, seventy-nine, who owns the garage and drops in to see what they have done to it. Four people whose wages she carries about with her in her head.",
+        "hard": "The half-minute after Quentin has said no, when everybody looks at her.",
+        "proud": "That rule number one is older than the man it is about."
+      },
+      "loves": ["Fairgrounds, out of season", "Circuits that fit on a postcard", "The hum of a transformer that is content", "Candyfloss in February, when nobody is looking"],
+      "avoids": ["The words should be all right", "Envelopes with a window", "Big wheels in the rain", "Being thanked in front of others"],
+      "habits": ["Does everything with her left hand", "Asks who touched it last", "Hums one note below the welder", "Reads letters from the insurers from over there"],
+      "worry": "That somewhere under a seat there is one that she has not thought of.",
+      "wish": "A letter from the insurers with nothing in it but good wishes.",
+      "with": [
+        { "id": "quentin", "how": "When he says no, she stops the week, and he has never seen her sigh about it. She does that in the back room." },
+        { "id": "lior", "how": "He puts every order in front of her twice. She signs the reason, and then the number." }
+      ],
+      "says": [
+        "Good enough for whom?",
+        "Who touched that last?",
+        "Then it stands still.",
+        "Read it to me. No, from over there."
+      ],
+      "before": "In the second year a supplier changed the data sheet for a cell on its website. It was the same page with the same picture and a different number in the fourth table. The old one, from which they had built, was gone, and with it the line that would have warned them. Haldis rang up, and a friendly man explained to her that the current version was always the valid one. That is how it is with pages. The same afternoon she bought a date stamp, like the ones in libraries. Every paper that they rely on now has a copy in the back room, one on the Core and one in a file, with the day on it.",
+      "companion": {
+        "name": "Gantry",
+        "runtime": "OpenClaw",
+        "character": "Level-headed, like a good crane driver. It says what is on the hook and where it could go, and sets nothing down until somebody has given it a sign. When nothing has changed it says so in two words, and Haldis likes those two best.",
+        "does": "Every morning it goes through the suppliers’ pages with its own browser, compares each data sheet with the dated copy, and reports which line is different. It drafts orders and letters, up to the signature.",
+        "never": "It orders no cells, writes to no customer on its own, and calls nothing good enough.",
+        "dialogue": [
+          "Haldis: What has changed since yesterday?",
+          "Gantry: One data sheet. Page four, lowest temperature. It said minus twenty, and now it says minus ten.",
+          "Haldis: Did they write to us?",
+          "Gantry: I find no message. The page has a new date and no remark.",
+          "Haldis: Put them side by side for me.",
+          "Gantry: They are. I have marked nothing in the margin. The stamp goes there."
+        ]
+      }
+    },
+    {
+      "id": "teodor",
+      "name": "Teodor",
+      "age": 31,
+      "role": "Writes what the battery thinks, as boringly as possible",
+      "archetype": "builder",
+      "look": {
+        "build": "Thin, with large hands that go on typing on his knees when he is listening.",
+        "hair": "Fair, falling over the left eye, which he uses less.",
+        "clothes": "One grey jumper, of which he owns four.",
+        "carries": "Headphones round his neck, with no music in them, so that he need not finish a sentence.",
+        "moves": "Glides about on an office chair, and gets up only for things that matter."
+      },
+      "past": "At his first firm Teodor was put on a program for coffee machines, in which two million lines had grown over each other like ivy. One night machines in six countries began to brew, with nobody there. It took him five weeks to find the line. It was the most elegant one he had ever seen, written by a man who had left long ago and was still talked about. Teodor took it out, and nobody noticed. He has distrusted elegance ever since. On the same evening he went to a choir practice, because he needed to hear something in which everybody knows what the others are doing.",
+      "job": {
+        "title": "Programmer of the inside of a battery",
+        "at": "Pannierwell, the desk with the music stand",
+        "since": "Three years and a bit",
+        "week": "The battery has eight thousand lines, and they decide when to charge, when to stop and when to say so. He reads one page of them aloud every morning. If he gets bored, it is good. On Mondays he puts in what was tried out the week before, never on a Friday. Anybody who finds a clever line may ring the bell, and then he owes them a cake. When Quentin imitates a fault, he shuts his eyes and knows roughly where it sits. On Wednesdays he leaves at half past five and sings the second bass, whole pages of it, without leaving anything out.",
+        "tools": ["a music stand with a laptop on it", "a cable with a clip, for listening in on a battery", "headphones", "a tuning fork", "a printed list of all error messages, in whole sentences"],
+        "people": "Quentin, who breaks what he has written and then describes it to him. A choir of twenty-two, who think that he is a talkative person.",
+        "hard": "Leaving a thing plain, on the evening when he has just thought of something beautiful.",
+        "proud": "A trainee read all eight thousand lines last summer and yawned twice."
+      },
+      "loves": ["Error messages that say what to do", "The second bass, because nobody notices it until it is missing", "Code that bores the next person", "Tuesday mornings"],
+      "avoids": ["Finishing a", "Clever shortcuts", "Anything on a Friday afternoon", "Machines that make coffee by themselves"],
+      "habits": ["Reads his program aloud", "Stops in the middle of sentences and nods", "Hums when somebody else is taking a decision", "Puts his forehead against a battery to hear it"],
+      "worry": "That one of his own lines is still sitting somewhere, being ingenious.",
+      "wish": "Two more millimetres, and then he would.",
+      "with": [
+        { "id": "saoirse", "how": "Has been asking her for two millimetres since his first week. She has answered with a drawing every time, and with none of them." },
+        { "id": "quentin", "how": "He holds his breath when Quentin imitates a noise, because he can usually see the line that makes it." }
+      ],
+      "says": [
+        "It could be that the.",
+        "Boring. Good.",
+        "If I had two more millimetres, I.",
+        "That is not a fault, that is."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "saoirse",
+      "name": "Saoirse",
+      "age": 37,
+      "role": "Designs the cases, casts the first one, and takes a screw out",
+      "archetype": "maker",
+      "look": {
+        "build": "Small, with a rower’s back and thumbs that are flatter than other people’s.",
+        "hair": "Dark, short and full of dust, with two clean ovals where the mask sits.",
+        "clothes": "A canvas smock stiff with resin, and a fisherman’s jumper under it in every season.",
+        "carries": "A steel rule in her boot and always one screw in her hand.",
+        "moves": "Walks round a thing once before she touches it."
+      },
+      "past": "Saoirse built wooden dinghies on a slip in Kestrel Bay until the slip was sold for flats. Her teacher said that a boat which does not leak has never been in the water. The last one had no customer. One evening she sailed it across the bay and left it there with a note: oil twice a year. Somebody does. Every spring there is a postcard, addressed to a yard that no longer exists, and the post office brings it to her. Then she went looking for something else that had to live with rain, and found a garage with four people and a free hook.",
+      "job": {
+        "title": "Designer and first caster of battery cases",
+        "at": "Pannierwell, casting room, behind the second door",
+        "since": "Three years",
+        "week": "On Mondays she draws. On Tuesdays she makes a wooden mould, sands it, strokes it with the back of her hand and sands it again. On Wednesdays she casts, with a mask, and nobody may shut a door. She has never liked plastic, and treats it like a difficult aunt: correctly, and with great patience. On Thursdays she takes the thing out of the mould, asks each screw what it is for, and removes one. At three in the afternoon Haldis throws the result down the steps. Saoirse turns her back and listens, because what one hears is more honest than what one sees.",
+        "tools": ["a spokeshave from the boatyard", "wooden moulds, waxed", "a mask and a pair of scales for resin", "a steel rule", "a feeler gauge", "a tin of screws that have been taken out"],
+        "people": "Lior, who has to buy what she has drawn. Mr Treadgold, who built coaches and looks at her joints without a word, which is praise.",
+        "hard": "The gap between the sixth step and the seventh.",
+        "proud": "The case had twenty screws once. The tin with the others stands on her sill."
+      },
+      "loves": ["The same thing with one screw fewer", "Wood that has been wet and dried again", "The smell under a boat", "Postcards from strangers"],
+      "avoids": ["Plastic, privately", "Glue as an answer", "The word waterproof", "Watching while something of hers is thrown"],
+      "habits": ["Asks screws what they are for", "Runs the back of her hand over other people’s tables", "Turns her back when it gets serious", "Keeps every screw that she has taken out"],
+      "worry": "That it will outlive all of them, and lie on a beach somewhere, in one piece.",
+      "wish": "To take out the last screw, and it holds.",
+      "with": [
+        { "id": "lior", "how": "She draws a screw, and he tells her that it does not exist. Then he finds it, in a drawer, under two names." },
+        { "id": "teodor", "how": "Has never told him why he does not get his two millimetres. They belong to the ring." }
+      ],
+      "says": [
+        "What does that screw do?",
+        "It is only plastic. One can still be polite to it.",
+        "Water is not wicked. It is curious.",
+        "Nobody shut that door."
+      ],
+      "before": "Saoirse drew her first cases in a rented program for which one paid by the month. In the winter when there was no money they paused it, as one was allowed to. In March a toolmaker rang up with a question about a radius. The drawing was still there, she could see its little picture, but it opened only for members. So she took the case from the shelf, laid it on the bench and measured her own work with a calliper, like an archaeologist. Now the drawings lie on the Core, as files, and open in thin months as well.",
+      "companion": null
+    },
+    {
+      "id": "lior",
+      "name": "Lior",
+      "age": 44,
+      "role": "Buys cells, screws, foam and cake, and knows why",
+      "archetype": "organiser",
+      "look": {
+        "build": "Round and light on his feet, with a pencil callus on two fingers.",
+        "hair": "Black, thick and parted, on Thursdays with water.",
+        "clothes": "A cardigan with leather buttons, and on Thursdays over it a jacket and a tie, although customs only telephones.",
+        "carries": "A saucer for counting small things, and a lunch that he is about to give away.",
+        "moves": "Goes straight to the right drawer without looking, and pushes it shut with his hip."
+      },
+      "past": "At twenty-six Lior was in charge of the stores of a hospital. One Monday a delivery came of six thousand rubber gloves, all of them for the left hand. The order was correct. The supplier said that somewhere there had been a mistake. It occurred to Lior that somewhere there must then be somebody with six thousand right ones, and he began to telephone. It took him four months. She was a storekeeper eight hundred miles away, and she wept. They met halfway, at a motorway café, with two vans. They still write to each other at New Year, and every parcel that he opens he opens with respect.",
+      "job": {
+        "title": "Buyer of everything for a small workshop",
+        "at": "Pannierwell, stores and half of the long table",
+        "since": "Four years, from the day on which there were shelves",
+        "week": "On Mondays he counts. He has three hundred and sixteen small drawers, each labelled twice, once with what it says on the invoice and once with what they call it here. On Tuesdays he rings up his suppliers and asks after parcels as after a sick aunt. On Wednesdays the van comes. On Thursdays he puts on a tie and argues with the customs office, standing up, because one can hear that. On Fridays he buys the cake. Every order goes to Haldis twice, on one sheet as a number, on the other as a reason. If he cannot write the second sheet he tears up the first.",
+        "tools": ["a saucer for counting", "a label maker", "a calliper", "a tie for the telephone", "a paper knife with a bone handle", "a tin of washers that he does sums on"],
+        "people": "A lady at the customs office called Miss Ingram, whom he has never seen. The driver of the van, who gets half a sandwich.",
+        "hard": "Five days before the wages, when he knows a thing that Haldis has not asked about yet.",
+        "proud": "In four years nobody has had to stop work for want of a washer."
+      },
+      "loves": ["Small parts in drawers", "A delivery note that is right", "Finding out who has got the other half", "Cake with a reason"],
+      "avoids": ["The word roughly", "Eating alone", "Opening a parcel in a hurry", "Suppliers who say that they are like a family"],
+      "habits": ["Gives his lunch away and is surprised at noon", "Labels everything twice", "Does his sums on the washer tin", "Puts on a tie for the telephone"],
+      "worry": "That some day he will write a number for which he cannot find the reason.",
+      "wish": "To see Miss Ingram’s face when something is in order.",
+      "with": [
+        { "id": "haldis", "how": "Puts every order in front of her twice, once as a number and once as a reason, and waits until she has read both." },
+        { "id": "saoirse", "how": "Finds her the screws that she has drawn, and tells her gently which of them do not exist." }
+      ],
+      "says": [
+        "And what does it do when nobody is looking?",
+        "Have you eaten?",
+        "That drawer has a name. It has two.",
+        "It is Thursday. I have my tie on."
+      ],
+      "before": "The stock list lived in a rented table that the whole garage could open. With a sixth person on it, it would have needed a bigger plan, and the sixth was only Mr Treadgold, who wanted to look up a screw now and then. So he wrote on the drawers instead, in soft pencil. After a month there were two truths about washers. Lior spent a Sunday counting. Mr Treadgold was right. Now the list is on the Core, the old man looks things up in it whenever he likes, and every drawer has two labels, one of them in his handwriting.",
+      "companion": null
+    },
+    {
+      "id": "quentin",
+      "name": "Quentin",
+      "age": 55,
+      "role": "Breaks everything himself, so that nobody else has to",
+      "archetype": "host",
+      "look": {
+        "build": "Long and stooping, with weathered ears and calves like a postman.",
+        "hair": "A grey crew cut, with a line round it from the helmet, all day.",
+        "clothes": "Oilskin trousers over a good shirt, because people can hear a good shirt on the telephone.",
+        "carries": "A torch, a small towel, and in his breast pocket a red rubber ring.",
+        "moves": "Gently with people, and at the bench like somebody chopping wood."
+      },
+      "past": "For seventeen years Quentin sat in a room without windows and talked to people whose car had broken down. He asked each of them what they could see from where they were standing. Then somebody was on his way. In time it struck him that it was always the same four parts. He wrote to the makers, and every year he got an answer: this was a known problem. When he left he had a folder full of them. In Brackenmere a garage was looking for somebody who would say no. He came by bicycle, in hail, with the folder in a bread bag, and it was dry.",
+      "job": {
+        "title": "Head of breaking things, and of the telephone",
+        "at": "Pannierwell, test room, and the cash booth of a ghost train",
+        "since": "Three years, and one rule",
+        "week": "Until noon he is cruel. He freezes batteries in a chest that used to hold ices, bathes them in salt water and runs them over cobbles until something rattles. After lunch he sits in the booth and is kind. Whoever rings gets him, and is called by name. On the worst day of the week he loads a sandbag in a hat on to the test bike and crosses the valley, there and back. What he finds he describes to Teodor, with his mouth. At nine the next morning he turns the sign over the bench, or leaves it. Nobody tries to talk him out of it, except in June.",
+        "tools": ["a freezer chest with pictures of ices on the lid", "a zinc bath of salt water", "a drum with cobbles", "a sandbag in a hat", "a torch", "a list of names with remarks"],
+        "people": "Two hundred and twelve customers, by name. Takumi Voss, who sells cargo bikes with their batteries: thirteen of the two hundred and twelve went over his counter.",
+        "hard": "Saying no to a thing that he has watched being made.",
+        "proud": "Nobody who rang him up has ever been told that it was a known problem."
+      },
+      "loves": ["The worst weather of the week", "People who begin with I expect it is my own fault", "The moment when something gives way at last, on the bench", "Dry socks"],
+      "avoids": ["The sentence it is a known problem", "Closing a case", "Being talked to while he is looking", "Sunshine in June"],
+      "habits": ["Asks what people can see from where they are standing", "Drops things and watches", "Imitates faults with his mouth", "Writes a remark beside every name: dog, stairs, laughs late"],
+      "worry": "That there is a test which he has not thought of, and that somebody else is doing it at the moment, in the dark, with shopping.",
+      "wish": "To turn the sign round and be sure.",
+      "with": [
+        { "id": "teodor", "how": "Describes a fault to him so well that Teodor hears it. They do not look at each other while they do it." },
+        { "id": "haldis", "how": "He has never explained a no to her, and she has never asked for an explanation in front of the others." }
+      ],
+      "says": [
+        "What can you see from where you are standing?",
+        "No.",
+        "I only dropped it.",
+        "It is not a known problem. It is ours."
+      ],
+      "before": "Quentin used to answer people through a rented help desk. He wrote: Dear Mrs Abel, how did it go with the stairs? What reached her was: Dear customer, your case 4471 has been updated. Two days later it told her that the case had been closed, and asked for a little face, laughing or not. She rang him up and wanted to know whether he was cross with her. He has kept the print-out, it hangs in the booth. Now his letters begin with a name and end with his own, and the list of the people to whom he owes an answer lies on the Core.",
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "workshop", "name": "Workshop bay", "for": ["haldis", "saoirse", "quentin", "lior", "teodor"], "m2": 60, "beside": ["test-room", "casting-room", "stores", "desk-room", "tea-corner"], "light": "South and white, two rows of tubes, and when the big doors stand open, all of Cooper’s Row as far as the mill pond.", "needs": "One white bench that is as clean as an operating table, a welder with a mat, two big folding doors, one of them boarded smooth inside for numbers, a sign that can be seen from everywhere, and a seat for the landlord.", "feel": "Bright, cool, and everybody walks round the bench instead of leaning on it." },
+      { "id": "test-room", "name": "Test room", "for": ["quentin"], "m2": 13, "beside": ["workshop"], "light": "A lamp in a cage, and a small window that is always salty.", "needs": "A chest for frost, a bath for salt water, a frame with a drum of cobbles, a drain, a door like that of a cold store, and a bucket of sand.", "feel": "One hears it before one sees it, and is glad not to be a battery." },
+      { "id": "casting-room", "name": "Casting room", "for": ["saoirse"], "m2": 12, "beside": ["workshop"], "light": "North, through a skylight. Dust can be seen in it, which is the point.", "needs": "An extractor hood, a level table, racks for wooden moulds, a hook for a mask, and a second door so that the first can stay as it is.", "feel": "Smells of wax and a little of boats." },
+      { "id": "stores", "name": "Stores", "for": ["lior"], "m2": 13, "beside": ["workshop", "back-room"], "light": "A strip lamp for every row of drawers, and a lens on an arm.", "needs": "Walls of small drawers, a counter with a rim so that nothing rolls off, a hatch to the workshop, and a chair for whoever has to wait and be fed.", "feel": "The most peaceful room in the building. Everything here has two names." },
+      { "id": "back-room", "name": "Back room", "for": ["haldis"], "m2": 9, "beside": ["stores", "desk-room"], "light": "One desk lamp with a green shade.", "needs": "A steel shelf that takes files and the Core, a table for one letter at a time, a door that shuts, and room to sigh.", "feel": "The conscience of the firm, three metres by three." },
+      { "id": "desk-room", "name": "Desk room", "for": ["teodor", "lior", "haldis"], "m2": 26, "beside": ["workshop", "back-room", "ticket-booth", "tea-corner"], "light": "One big window to the street, with a tree in it.", "needs": "A long table for three, a music stand, a wall for one date at a time, a hook for a tie, and floorboards on which an office chair can glide.", "feel": "Half office, half rehearsal room." },
+      { "id": "ticket-booth", "name": "The booth", "for": ["quentin"], "m2": 2, "beside": ["desk-room"], "light": "Six coloured bulbs round a small window with a hatch.", "needs": "A telephone with a long cord, a stool, a roll of paper for names, felt on the walls, and a hatch just wide enough for a sandwich.", "feel": "Outside it says Ghost Train, One Ride. Inside one is listened to." },
+      { "id": "tea-corner", "name": "Tea corner", "for": ["lior", "teodor", "saoirse", "quentin", "haldis"], "m2": 11, "beside": ["workshop", "desk-room", "wc"], "light": "A bare bulb. Nobody wants to see it more clearly.", "needs": "A sink, a kettle, a table for five, a tin for cake, and a drawing pin for the rota that nobody keeps.", "feel": "A crime scene, says Lior, and has chalked round the worst of it." },
+      { "id": "wc", "name": "Toilet and wash room", "for": ["haldis", "teodor", "saoirse", "lior", "quentin"], "m2": 5, "beside": ["tea-corner"], "light": "Frosted glass on to the yard.", "needs": "A toilet, a shower for whoever has crossed the valley, a stone basin for resin hands, and five towels with names.", "feel": "Lukewarm, and very much in demand on wet days." }
+    ],
+    "outside": "Number five on Cooper’s Row was a coachbuilder’s garage: a flat white front with a band of slate blue, two big folding doors, and before them a long thin canopy on two orange posts, under which bicycles are charging. On the band one can still read half of the old lettering. If a door stands open one sees a white bench in white light, like a small stage. Behind the house seven stone steps lead up into a fenced yard under the hill, where grey crates stand in rows. From there, once a day at three, come seven bangs, the last of them a little late.",
+    "arrival": "One rings at the orange door, and then somebody calls from quite another direction. Inside one is given a pair of felt slippers and is not allowed to lean on anything. Over the bench hangs a sign on a chain, green on one side and red on the other, and before anybody says good morning one looks up at it. In the corner sits an old man in a coach seat, who nods as if one had come about him. Then a hatch opens in the cash booth of a ghost train, and a very kind voice asks how one’s journey was.",
+    "changed": "Here Mr Treadgold built the last two landaus in the county, and painted a hearse that he still speaks about. His pit is boarded over now, and the white bench stands on top of it. The smithy became the test room, and the harness room the stores: the pegs for the bridles carry cables. The cash booth came on a trailer, as Haldis’s only contribution to the furniture. The coach seat was to have been thrown away. He sat down in it to say goodbye, and is still sitting.",
+    "rituals": ["At nine they stand round the bench, and Quentin turns the sign or leaves it.", "At three in the afternoon something is thrown down the steps. Whoever made it turns round.", "Whoever finds a clever line in the program rings the bell and gets a cake.", "A paper that matters is stamped with the date, in the margin, and nowhere else.", "On Fridays Lior buys cake and has to say what it is for."],
+    "sounds": ["Seven bangs, and before the last one a gap", "The welder, like a very large insect that has made up its mind", "Cobbles in a drum", "A kind voice behind glass", "Teodor humming the second bass"],
+    "unfinished": ["The last screw", "Who it is that oils the dinghy", "Five thousand red rings", "The rota for the tea corner", "A letter to the parcel riders in Dunmere, third draft"]
+  },
+  "things": [
+    { "id": "seven-steps", "thing": "Seven steps of grey sandstone, every edge chipped, and beside each chip a date in chalk, gone over again after rain.", "room": "garden", "at": "from the back door of the workshop up into the yard, under the open sky", "whose": "all", "why": "For four years every case has gone down here. The corner of the sixth step has been missing since January.", "use": "Stand at the top, turn round, and listen to somebody else’s work." },
+    { "id": "clean-bench", "thing": "A white bench with rounded edges under a row of lamps, on it the outlines of six tools in blue tape, each with its tool lying in it.", "room": "workshop", "at": "in the middle, free on all sides", "whose": "haldis", "why": "Nobody puts a cup down here. Mr Treadgold did once, in the first year, and it is still mentioned.", "use": "Wash your hands, step up to it, and touch only the one thing you came for." },
+    { "id": "yes-no-sign", "thing": "A round enamel sign on two chains, yes in white on green on one side, no in white on red on the other.", "room": "workshop", "at": "over the bench, so high that one needs a stool", "whose": "quentin", "why": "It used to hang on a big wheel and said which way the queue went. Only he touches it.", "use": "Climb on to the stool, take hold of the rim, and be quite sure." },
+    { "id": "cell-welder", "thing": "A grey spot welder with a pedal, two copper arms like a stork’s beak, and in front of it a black rubber mat with two worn footprints.", "room": "workshop", "at": "against the left wall, under an extractor hood", "whose": "haldis", "why": "A hundred and four joints for each battery. She has never lost count, but once she was asked the time.", "use": "Stand in the footprints and count under your breath." },
+    { "id": "chalk-door", "thing": "The inside of the left folding door, slate blue and as smooth as a school board, with the numbers from one to two hundred and twelve on it in chalk, all of them crossed out, and at the bottom a date.", "room": "workshop", "at": "seen only when the door is shut", "whose": "all", "why": "In March the date read the third of July. Nobody has wiped it off. It is a good thing to look at in autumn.", "use": "Look for number 140. The line through it has glitter in it." },
+    { "id": "coach-seat", "thing": "A buttoned seat of dark red leather out of a landau, horsehair coming out at one seam, on two beer crates.", "room": "workshop", "at": "beside the back door, with a view of the bench and the steps", "whose": "guest", "why": "It is Mr Treadgold’s. He owns the garage, but in the lease there is nothing about a seat, and so he always asks whether it is free.", "use": "Offer it to him, and wait until he has refused once." },
+    { "id": "carriage-lamp", "thing": "A brass carriage lamp with four bevelled panes, a fine groove round its lid and a hole in the bottom as big as a peppercorn.", "room": "workshop", "at": "on a bracket over the drill, within reach of a cup of tea", "whose": "saoirse", "why": "It is a hundred and ten years old and has been out in every kind of weather. The answer was in it the whole time.", "use": "Pour something over it and hold your hand underneath." },
+    { "id": "red-ring", "thing": "One rubber ring, as wide as a hand, brick red, with a flat place as long as a fingernail.", "room": "workshop", "at": "on a nail beside the bench, at eye level", "whose": "all", "why": "It is the one from the twelfth of February. Whoever starts here is given it to hold, and has to find the place with his eyes shut.", "use": "Let it run through two fingers until it stops being round." },
+    { "id": "ices-chest", "thing": "A white freezer chest with a sliding lid, on it, much faded, twelve kinds of ices, and a hand-written strip: not for eating.", "room": "test-room", "at": "along the wall, humming", "whose": "quentin", "why": "It comes from the same fair as the booth. Between two batteries there is always one raspberry ice, for people who have had to hear a no.", "use": "Slide back the lid, let the fog out, and choose." },
+    { "id": "salt-bath", "thing": "A zinc bath with a white crust along the waterline, and across it a board with two hooks and a thermometer.", "room": "test-room", "at": "over the drain", "whose": "quentin", "why": "The water comes from Kestrel Bay, in canisters. Table salt, he says, is not in earnest.", "use": "Let something down into it slowly, with both hands." },
+    { "id": "cobble-drum", "thing": "The back half of a cargo bike in a steel frame, its wheel on a drum set with real cobblestones.", "room": "test-room", "at": "in the middle, bolted to the floor", "whose": "quentin", "why": "The stones are from the old market in Alderwick. He was there when it was asphalted, with a wheelbarrow.", "use": "Switch it on and put a cup of tea on the saddle." },
+    { "id": "hull-moulds", "thing": "Six wooden moulds, waxed and golden, each of them half a battery case, as smooth as the inside of a boat.", "room": "casting-room", "at": "on edge in a rack, like loaves", "whose": "saoirse", "why": "She makes them from the last planks of the yard in Kestrel Bay. When those are gone she will have to think of something.", "use": "Run the back of your hand along one, with your eyes shut." },
+    { "id": "screw-tin", "thing": "A flat tin that once held throat pastilles, in it ten screws, each of a different length, on cotton wool.", "room": "casting-room", "at": "on the sill, open", "whose": "saoirse", "why": "They used to be in the case. She keeps them as other people keep milk teeth.", "use": "Take one out and ask it what it was for." },
+    { "id": "drawer-wall", "thing": "A wall of three hundred and sixteen small drawers with brass handles, and on every one two labels, one printed, one in soft pencil.", "room": "stores", "at": "from the floor to where he can just reach", "whose": "lior", "why": "Printed: hexagon socket, stainless, six by twenty. Pencil: the good ones.", "use": "Close your eyes, say what you need, and let him go." },
+    { "id": "left-glove", "thing": "A single yellow rubber glove, a left one, pinned to a board like a butterfly.", "room": "stores", "at": "over the hatch", "whose": "lior", "why": "It is one of six thousand. The right one hangs in a storeroom eight hundred miles away.", "use": "Hold your own left hand against it, and wave." },
+    { "id": "van-table", "thing": "A long table top that was once the side of a removal van, varnished, with half a word along the front edge: REMOV.", "room": "desk-room", "at": "under the big window, three chairs along one side", "whose": "all", "why": "Mr Treadgold painted the word himself, in 1979. The other half is a workbench in Dunmere.", "use": "Sit down at the letter that suits you." },
+    { "id": "music-stand", "thing": "An iron music stand from a church, on it a laptop, and clipped to it a sheet with four staves.", "room": "desk-room", "at": "at the end of the long table, a little too high", "whose": "teodor", "why": "He reads his program from it, standing, every morning. It keeps him from writing anything that he would be ashamed to sing.", "use": "Stand up straight, breathe in, and read out line one." },
+    { "id": "clever-bell", "thing": "A brass counter bell on a wooden block, and beside it a tally of cakes: nought for the last year, and one for this.", "room": "desk-room", "at": "on the window sill, in reach of everybody", "whose": "all", "why": "Whoever finds a clever line may ring it. The one stroke was made by Teodor himself, in April.", "use": "Hold a finger over it and look at him." },
+    { "id": "thursday-tie", "thing": "A dark blue tie with small anchors, already tied, on a hook with a jacket.", "room": "desk-room", "at": "beside the telephone", "whose": "lior", "why": "Miss Ingram at the customs office has never seen it. She said once that he sounded very correct.", "use": "Pull it over your head, stand up, and dial." },
+    { "id": "name-roll", "thing": "A long roll of ghost-train tickets on a nail, torn into singles once and stuck together again, on the back of each a name, a number and a remark in pencil.", "room": "ticket-booth", "at": "beside the telephone, running down into a basket", "whose": "quentin", "why": "They are in the order of how high people live above the river, which one has to know. At the top: Abel, stairs, dog called Major, laughs late.", "use": "Pull until you come to somebody you know." },
+    { "id": "companion-core", "thing": "The Companion Core, a little smaller than the file for seals that it stands beside, on a square of felt, held upright by a papier-mâché hand.", "room": "back-room", "at": "on the middle board of the steel shelf", "whose": "haldis", "why": "The hand is from the ghost train. It used to come out of a coffin, and is glad of something quiet.", "use": "Shake the hand, and take out the file on the left." },
+    { "id": "stamped-files", "thing": "Four grey files of data sheets, on every page a date in violet ink, in the margin, and on one page right across the bottom line.", "room": "back-room", "at": "on the steel shelf, spines outwards, labelled in capitals", "whose": "haldis", "why": "That page is still in there. She has put a slip of paper in, so that she opens it now and then.", "use": "Turn to the slip and try to read what is under the stamp." },
+    { "id": "mug-outline", "thing": "A chalk outline on the floor in the shape of a mug with a handle, and beside it a small card with the number one.", "room": "tea-corner", "at": "in front of the sink", "whose": "guest", "why": "It fell on the day of the first order. Lior secured the scene, and it has never been released.", "use": "Step over it, carefully." },
+    { "id": "lunch-tin", "thing": "A three-storey lunch tin of dented aluminium, with five forks in a rubber band.", "room": "tea-corner", "at": "on the table, open from noon", "whose": "lior", "why": "He brings it for himself. In four years he has got as far as the apple.", "use": "Take a fork, sit down, and ask what is in the middle one." },
+    { "id": "test-bike", "thing": "A mud-coloured cargo bike with a wide box, and strapped into the box a sandbag in a sou’wester.", "room": "garden", "at": "under the lean-to, pointing towards the gate", "whose": "quentin", "why": "The sandbag is called the management. On the first of July it came home soaked, and its hat had been blown off twice.", "use": "Sit down on it, ring the bell, and look for a cloud." },
+    { "id": "sand-crates", "thing": "Grey crates with lids, each full of dry sand, a red sticker on every one and a number in chalk.", "room": "garden", "at": "in rows along the fence, under a tarpaulin", "whose": "all", "why": "The old batteries travelled in them. Lior got the sand from a builder who asked whether they were opening a beach.", "use": "Lift a lid, push your hand into the sand, and feel that nothing is there any more." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "08:00", "to": "09:00", "who": ["haldis"], "room": "back-room", "at": "stamped-files", "doing": "Reads two pages side by side along a ruler and stamps one of them, in the margin." },
+      { "from": "08:20", "to": "09:00", "who": ["quentin"], "room": "test-room", "at": "ices-chest", "doing": "Lifts something white out of the fog and knocks on it with a knuckle." },
+      { "from": "09:00", "to": "09:20", "who": ["quentin", "haldis", "teodor", "saoirse", "lior"], "room": "workshop", "at": "yes-no-sign", "doing": "Climbs on to the stool, takes hold of the sign and looks at nobody.", "says": "No." },
+      { "from": "09:20", "to": "12:00", "who": ["haldis"], "room": "workshop", "at": "cell-welder", "doing": "Stands in her own footprints, presses the pedal and counts with her lips." },
+      { "from": "09:20", "to": "11:00", "who": ["teodor"], "room": "desk-room", "at": "music-stand", "doing": "Reads a page of program aloud, standing, and is bored.", "says": "Boring. Good." },
+      { "from": "09:20", "to": "12:00", "who": ["saoirse"], "room": "casting-room", "at": "hull-moulds", "doing": "Strokes a mould with the back of her hand and picks up the sandpaper again." },
+      { "from": "09:20", "to": "10:30", "who": ["lior"], "room": "stores", "at": "drawer-wall", "doing": "Counts washers into a saucer and pushes a drawer shut with his hip." },
+      { "from": "09:20", "to": "11:00", "who": ["quentin"], "room": "test-room", "at": "salt-bath", "doing": "Lowers a battery into salt water with both hands, like something one bathes." },
+      { "from": "10:30", "to": "12:00", "who": ["lior"], "room": "desk-room", "at": "thursday-tie", "doing": "Telephones standing up and strokes his tie at every no.", "says": "And what does it do when nobody is looking?" },
+      { "from": "11:00", "to": "12:00", "who": ["quentin", "teodor"], "room": "test-room", "at": "cobble-drum", "doing": "Imitates a rattle with his mouth, while the other one shuts his eyes." },
+      { "from": "12:00", "to": "12:45", "who": ["lior", "haldis", "teodor", "saoirse", "quentin"], "room": "tea-corner", "at": "lunch-tin", "doing": "Passes his lunch round the table and is left holding the apple.", "says": "Have you eaten?" },
+      { "from": "12:45", "to": "15:00", "who": ["quentin"], "room": "ticket-booth", "at": "name-roll", "doing": "Leans back among coloured bulbs, listens, and writes the word stairs beside a name.", "says": "What can you see from where you are standing?" },
+      { "from": "12:45", "to": "15:00", "who": ["haldis"], "room": "desk-room", "at": "van-table", "doing": "Draws a circuit on the back of a postcard, with her left hand." },
+      { "from": "12:45", "to": "15:00", "who": ["teodor"], "room": "desk-room", "at": "clever-bell", "doing": "Glides along the table on his chair and deletes half a line." },
+      { "from": "12:45", "to": "15:00", "who": ["saoirse"], "room": "workshop", "at": "clean-bench", "doing": "Drives in four screws, looks for the fifth out of habit, and puts the driver down." },
+      { "from": "12:45", "to": "15:00", "who": ["lior"], "room": "back-room", "at": "stamped-files", "doing": "Lays two sheets on the table, a number and a reason, and tears one of them up." },
+      { "from": "15:00", "to": "15:20", "who": ["haldis", "saoirse", "teodor", "lior", "quentin"], "room": "garden", "at": "seven-steps", "doing": "Swings a new case with her left arm and lets it go down the steps." },
+      { "from": "15:20", "to": "17:00", "who": ["saoirse"], "room": "casting-room", "at": "screw-tin", "doing": "Turns a screw between two flat thumbs and lays it on cotton wool." },
+      { "from": "15:20", "to": "17:00", "who": ["haldis"], "room": "workshop", "at": "cell-welder", "doing": "Goes on where she stopped, at seventy-one." },
+      { "from": "15:20", "to": "17:00", "who": ["teodor"], "room": "desk-room", "at": "music-stand", "doing": "Writes an error message in a whole sentence and moves his lips." },
+      { "from": "15:20", "to": "17:00", "who": ["lior"], "room": "stores", "at": "left-glove", "doing": "Slits a parcel open with a bone knife and first looks in with one eye." },
+      { "from": "15:20", "to": "17:00", "who": ["quentin"], "room": "away", "at": "the road over to Quenby Green, in drizzle", "doing": "Pedals uphill with a sandbag in a sou’wester in front of him." }
+    ],
+    "friday": [
+      { "from": "09:00", "to": "09:20", "who": ["quentin", "haldis", "saoirse", "teodor", "lior"], "room": "workshop", "at": "yes-no-sign", "doing": "Looks up at the sign for a while and leaves it as it is." },
+      { "from": "09:20", "to": "11:00", "who": ["haldis"], "room": "back-room", "at": "companion-core", "doing": "Holds a letter at arm’s length, reads it, and brings it closer by one joint." },
+      { "from": "09:20", "to": "10:30", "who": ["lior"], "room": "away", "at": "the baker’s in Brackenmere", "doing": "Chooses a cake and explains to the baker what it is for." },
+      { "from": "09:20", "to": "12:00", "who": ["teodor"], "room": "desk-room", "at": "van-table", "doing": "Ticks off a list and does not touch the program with so much as a finger." },
+      { "from": "09:20", "to": "12:00", "who": ["saoirse"], "room": "workshop", "at": "clean-bench", "doing": "Lifts a case out of its mould as one lifts a cake." },
+      { "from": "09:20", "to": "12:00", "who": ["quentin"], "room": "ticket-booth", "at": "name-roll", "doing": "Rings up whoever was in tears on Tuesday and asks about the dog." },
+      { "from": "10:30", "to": "12:00", "who": ["lior"], "room": "stores", "at": "drawer-wall", "doing": "Prints a label, sticks it on, and waits with a pencil for somebody to give it its other name." },
+      { "from": "11:00", "to": "12:00", "who": ["haldis"], "room": "workshop", "at": "coach-seat", "doing": "Sits down on a crate beside the old man and listens to the story of the hearse." },
+      { "from": "12:00", "to": "13:00", "who": ["lior", "haldis", "teodor", "saoirse", "quentin"], "room": "tea-corner", "at": "mug-outline", "doing": "Cuts a cake into six and says what it is for this time." },
+      { "from": "13:00", "to": "15:00", "who": ["haldis", "saoirse"], "room": "workshop", "at": "clean-bench", "doing": "Closes six batteries, and hands each of them across to be stroked once." },
+      { "from": "13:00", "to": "15:00", "who": ["teodor", "lior"], "room": "garden", "at": "sand-crates", "doing": "Tip out sand, sweep it together and sing in two parts, one of them under protest." },
+      { "from": "13:00", "to": "15:00", "who": ["quentin"], "room": "test-room", "at": "cobble-drum", "doing": "Puts a cup of tea on the saddle, switches on and watches the cup." },
+      { "from": "15:00", "to": "15:20", "who": ["saoirse", "haldis", "teodor", "lior", "quentin"], "room": "garden", "at": "seven-steps", "doing": "Turns her back, lays a finger on her lips and listens to seven bangs." },
+      { "from": "15:20", "to": "16:30", "who": ["haldis", "teodor", "saoirse", "lior"], "room": "workshop", "at": "clean-bench", "doing": "Wipes the bench from the inside to the outside and lays each tool in its outline." },
+      { "from": "15:20", "to": "16:30", "who": ["quentin"], "room": "garden", "at": "test-bike", "doing": "Hoses down the bike and dries the sandbag’s hat with a towel." },
+      { "from": "16:30", "to": "17:00", "who": ["lior", "haldis", "teodor", "saoirse", "quentin"], "room": "workshop", "at": "chalk-door", "doing": "Pulls the big door shut, and everybody looks at the numbers for a moment." }
+    ]
+  },
+  "scenes": [
+    { "id": "four-five-six", "title": "Four, five, six", "when": "15:00 on the eighth of January", "who": ["haldis", "saoirse", "lior", "teodor", "quentin"], "room": "garden", "at": "seven-steps", "happens": "Every new case goes down the seven steps before it is allowed to be anything. Haldis throws. Saoirse, who made it, turns her back and listens. One, two, three, like a piano being moved by people who dislike it. Four, five, six. Then a gap in which nobody breathes. Seven. The case is whole. The sixth step is not, it has lost a corner. Lior fetches the chalk. And who pays for the step? asks Mr Treadgold, who owns it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-size-of-a-lentil", "title": "The size of a lentil", "when": "10:40 on the twelfth of February", "who": ["quentin", "haldis", "teodor", "saoirse", "lior"], "room": "workshop", "at": "clean-bench", "happens": "Quentin has been across the valley with the water up to his hubs. He puts the battery on the white bench. Six screws. He lifts the lid as one does in somebody else’s kitchen. In one corner lies a drop, the size of a lentil. First it froze for five weeks, he says, then it got wet. I have always tested the one, and I have always tested the other. He fetches the stool and turns the sign round.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "under-the-stamp", "title": "Under the stamp", "when": "17:20 on the twelfth of February", "who": ["haldis"], "room": "back-room", "at": "stamped-files", "happens": "Did it say so in the data sheet? Haldis takes down the file for seals. There is the page, printed, filed and stamped, just as it should be. The stamp is on the bottom line. She holds the page against the lamp. She tries it from behind. Then she opens the copy on the Core, which nobody has stamped. Not suitable where frost is followed by water. She reads it aloud, once. Beside the violet date are her own initials.", "app": "archivebox", "service": "instapaper", "why": "The Core keeps the supplier’s page as it looked on the day on which they copied it. It is the same page as in the file, only without her help.", "agent": null, "approval": null, "xr": null },
+    { "id": "as-a-precaution", "title": "As a precaution", "when": "08:30 on the thirteenth of February", "who": ["quentin", "haldis"], "room": "desk-room", "at": "van-table", "happens": "Gantry has drafted the letter. Dear customer, as a precaution we would like to ask you. Quentin reads it standing up, with a pencil. He crosses out customer. He crosses out as a precaution. He crosses out would like to. What is left is: Dear, we ask you. That is a beginning, he says, and goes to ring them up. Haldis keeps the letter for those who do not answer, and puts in: we have made a mistake.", "app": "ci-openclaw", "service": null, "why": "Gantry wrote the draft overnight from what Haldis had told it. It sounded like every letter of its kind. What it says in the end she decided, and she sent it.", "agent": "haldis", "approval": "haldis", "xr": null },
+    { "id": "uphill-first", "title": "Uphill first", "when": "09:15 on the thirteenth of February", "who": ["lior", "quentin"], "room": "garden", "at": "seven-steps", "happens": "Lior has a list and wants to begin with number one. Where the frost was hardest, says Quentin. He lays his tickets out on the seven steps. At the top lies Mrs Abel, who looks down on the chapel roof, below her the sweep, who complains about the last bend, at the bottom the midwife by the river. On every ticket sits a washer, because of the wind. Lior types from the top downwards, and counts the washers.", "app": "grist", "service": "airtable", "why": "The owners are a table on the Core. The order came from the steps, Lior typed in what was on the tickets, and from then on both of them could see whose turn it was.", "agent": null, "approval": null, "xr": null },
+    { "id": "how-are-you-otherwise", "title": "How are you otherwise?", "when": "11:30 on the sixteenth of February", "who": ["quentin", "lior"], "room": "ticket-booth", "at": "name-roll", "happens": "Quentin sits in the cash booth of a ghost train and telephones. He says who he is, and that they have made a mistake. There is a pause, and then Mrs Abel asks how he is otherwise. He tells her. He asks after the dog. At number six Lior pushes a sandwich through the hatch, and with it a sum that he has done on the washer tin. At this rate they will be finished in August.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "since-nothing-has-happened", "title": "Since nothing has happened", "when": "10:00 on the tenth of March", "who": ["haldis"], "room": "workshop", "at": "coach-seat", "happens": "Haldis holds the letter at arm’s length and reads it out. If somebody had come to harm, the insurers would pay. Since everybody has been rung up in time, there is nothing to pay for. In the coach seat Mr Treadgold listens with his eyes shut. Then leave off the rent until summer, he says. And what do you want for that? He looks at the steps. I am seventy-nine, he says. I never get to throw anything.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-third-of-july", "title": "The third of July", "when": "16:30 on the last Friday in March", "who": ["lior", "haldis"], "room": "desk-room", "at": "van-table", "happens": "Usually Lior puts everything in front of her twice, as a number and as a reason. This time it is only a line. It begins at the top in January, goes down through wages, sand and two hundred and twelve crates, and touches the bottom on the third of July. They look it up. It is a Friday. Then at least we shall have the weekend off, says Lior. Haldis goes and chalks it on the door.", "app": "akaunting", "service": "xero", "why": "Lior keeps the books on the Core, what came in and what went out. He drew the line on from there himself, with a ruler, and then once more, because he did not like it.", "agent": null, "approval": null, "xr": null },
+    { "id": "laughs-late", "title": "Laughs late", "when": "10:30 on the second Friday in April", "who": ["quentin", "haldis"], "room": "desk-room", "at": "van-table", "happens": "The insurers pay nothing, but they would like to have the complete list. Quentin reads out what is in it. Abel: stairs, dog called Major, laughs late. The sweep: never before ten. Number 57: was crying, said it was onions. He stops reading. They send two hundred and twelve numbers, one below the other, and nothing else. A week later the insurers write back. Who are these people? Haldis holds the letter at arm’s length. Ours, she writes.", "app": "grist", "service": "airtable", "why": "When Lior typed in the tickets he typed in the remarks as well. For the insurers they made a second page from the same table, with one single column in it.", "agent": null, "approval": null, "xr": null },
+    { "id": "ten-past-seven", "title": "Ten past seven", "when": "08:05 on the twenty-ninth of April", "who": ["teodor", "quentin"], "room": "desk-room", "at": "clever-bell", "happens": "In the night there was frost, in the morning dew, and at ten past seven twenty-eight cargo bikes stopped where they were. Behind glass Quentin is apologising. Teodor looks for what he put in on Monday: damp inside, switch off. There is the line. It settles three cases in one stroke, and has never heard of dew. It is the only clever one among eight thousand. He gets up, goes over to the sill and rings the bell himself.", "app": "gitea", "service": "github", "why": "Every version of the program is kept on the Core, with the day and a sentence about why. He could see what he had changed, take it back, and read his own reason.", "agent": null, "approval": null, "xr": null },
+    { "id": "one-shows-it-the-door", "title": "One shows it the door", "when": "15:20 on the sixth of May", "who": ["saoirse"], "room": "workshop", "at": "carriage-lamp", "happens": "For twelve weeks Saoirse has been trying to keep water out. Seventeen rings lie before her, and of each she knows why not. Mr Treadgold puts a brass lamp beside them, off a landau, and pours his tea over it. On the white bench. It runs down the panes, along a groove and out at a small hole. The wick is dry. We showed it the door, he says. She does not fetch a cloth. She fetches the drill.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "now-with-your-right", "title": "Now with your right", "when": "14:50 on the twenty-first of May", "who": ["saoirse", "haldis"], "room": "garden", "at": "seven-steps", "happens": "For four years the left front corner has come off worst, and every time Saoirse has made it thicker. Today she has gone down the steps with her telephone, and now they stand on her knee with every chip in them. She holds a paper case against the first, the second, the third. Always the same corner. She looks up. At the top Haldis is taking aim. Wait, calls Saoirse. Do it once with your right.", "app": "ci-web-xr-scan", "service": null, "why": "She scanned the steps because dates in chalk do not show a direction. In the model she could turn four years of dents round and look at them from below.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "A small model of seven steps and a strip of yard, turned so that one looks at it from below: along every edge the chips lie one under the other, all on the left." } },
+    { "id": "two-millimetres", "title": "Two millimetres", "when": "11:15 on the twenty-eighth of May", "who": ["saoirse", "teodor"], "room": "desk-room", "at": "music-stand", "happens": "The new drawing shows the case cut open, and in it a blue line: in at the lid, along the groove, out at the bottom. No ring any more, and two screws fewer. Where the ring sat it used to say fourteen. Now it says sixteen. Teodor finds that by himself. He pushes the hair out of his eye. Thank you, Saoirse, he says, that is exactly what I needed. She waits for the rest. There is no rest.", "app": "drawio", "service": "microsoft-visio", "why": "The drawing lies on the Core, and she put it on his music stand instead of a message. She only wanted to show him the way of the water.", "agent": null, "approval": null, "xr": null },
+    { "id": "rain-wants-to-get-in", "title": "Rain wants to get in", "when": "16:00 on the eighteenth of June", "who": ["quentin", "lior"], "room": "garden", "at": "test-bike", "happens": "Day twenty-three without rain. The new case is ready, and Quentin will not say yes until it has crossed the valley in proper weather. Lior stands there with the garden hose. Quentin looks at it with sympathy. Rain wants to get in, he says. A hose only wants to go past. Then the sprinkler at the golf club, says Lior, by night. Quentin thinks about it until it is dark. No, he says, and Lior winds up the hose.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "in-june-as-well", "title": "In June as well", "when": "17:40 on the twenty-sixth of June", "who": ["haldis"], "room": "back-room", "at": "companion-core", "happens": "One week left. On the first page of the handbook there is a single sentence: When the one who tests says no, the week’s production stops. She wrote it before there was anybody who tested. Beside it is the button with which one changes a page. Next door Quentin is asking somebody on the telephone whether it is raining over there. Haldis presses the button. After the full stop she writes: In June as well.", "app": "bookstack", "service": "confluence", "why": "The handbook is on the Core, everybody can read it, and one sees who changed a page and when. Nobody would have had to ask who it was.", "agent": null, "approval": null, "xr": null },
+    { "id": "the-worst-weather-of-the-week", "title": "The worst weather of the week", "when": "12:10 on the first of July", "who": ["quentin", "haldis", "saoirse", "teodor", "lior"], "room": "workshop", "at": "yes-no-sign", "happens": "Quentin set out before six, in rain like a curtain. Now he is standing at the bench in a puddle of his own making. Four screws. He lifts the lid, takes the torch and goes into every corner with a finger. It lasts so long that Teodor begins to hum. Then he climbs on to the stool, water running out of both sleeves, and turns the sign round. It has not been turned since February. It squeaks.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "like-an-offended-fridge", "title": "Like an offended fridge", "when": "14:30 on the eleventh of August", "who": ["quentin", "teodor"], "room": "desk-room", "at": "music-stand", "happens": "The hatch opens. Number 88 is humming like an offended fridge, says Quentin, and does it so well that Teodor gets goose pimples. He lays its readings over those of a healthy one. Two lines, one on the other, as if ironed. There is nothing that, he says. Quentin goes back to the telephone. What can you see from where you are standing? He listens. Thank you, he says. That is your fridge.", "app": "jupyterlab", "service": null, "why": "The readings had come by mail from the owner. Teodor drew both curves on the Core, one over the other, and saw what was not there.", "agent": null, "approval": null, "xr": null },
+    { "id": "approved", "title": "Approved", "when": "10:20 on the tenth of September", "who": ["lior"], "room": "desk-room", "at": "thursday-tie", "happens": "Since January five thousand red rings have been lying at the customs office, because a paper was missing. Lior has sent twelve, always on a Thursday, always in a tie. Today Miss Ingram rings him. It was the first one after all. Approved, she says, and one can hear that she too is standing. Nobody has needed a red ring since May. Lior looks at the jam that people have sent Quentin. How wide is a jar? he asks.", "app": "papra", "service": "google-drive", "why": "All the papers for the parcel lay together on the Core, and he could send any of them again in the same minute. That is why there were twelve.", "agent": null, "approval": null, "xr": null },
+    { "id": "a-van-full-of-bears", "title": "A van full of bears", "when": "18:10 on the twentieth of October", "who": ["haldis", "quentin"], "room": "back-room", "at": "companion-core", "happens": "Number 140 was sold on for cash, to a woman with a van full of bears. More than that nobody knows. Haldis has her twelve years of fairs on a map, one picture for the last evening of each autumn, always of the cables. She slides the year along. Shutters, puddles, a carousel without horses. In the seventh autumn the cable ends at an open van. Bears, up to the roof. Sylvia, says Haldis. She owes me a fuse.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Atlas", "sees": "A dark map with twelve small pictures standing on it like lit stalls, each of them a cable in the wet, and the seventh come forward: at the end of the cable the open back of a van, stuffed to the roof with plush bears that are all looking out." } },
+    { "id": "number-140", "title": "Number 140", "when": "16:15 on the twelfth of November", "who": ["haldis", "quentin", "saoirse", "teodor", "lior"], "room": "workshop", "at": "chalk-door", "happens": "Haldis has fetched it herself, and there is glitter on the handle. Since May it has been lighting a hoopla stall, in the rain, without a cover. Six screws. Quentin looks in, and goes on looking. Dry, he says at last. It is the last of two hundred and twelve, and there is nothing wrong with it. Lior crosses it off on the door all the same. Sylvia asks, says Haldis, whether she may have it back.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "first-the-one-then-the-other", "title": "First the one, then the other", "when": "07:50 on the twenty-third of November", "who": ["quentin", "saoirse"], "room": "garden", "at": "seven-steps", "happens": "For two nights the new case has been lying on the top step, and this morning it is white. First the one, says Quentin. He has brought the kettle, lukewarm, to be fair. Saoirse has her hands in her sleeves. Then the other. It runs over the lid, finds the groove, and for a moment there is nothing. Then it comes out at the bottom, drop by drop, on to his shoe. Both of them look at the shoe.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "that-does-not-count", "title": "That does not count", "when": "15:00 on the twenty-third of December", "who": ["quentin", "haldis", "saoirse", "teodor", "lior"], "room": "garden", "at": "seven-steps", "happens": "The last working day, and it has been snowing since yesterday. Today Mr Treadgold may throw. He takes off his gloves. One, two, three, and there is nothing to be heard. Four, five, six. It is like a film with the sound turned off. The case lies at the bottom, whole and white. Saoirse, who has turned her back, is still waiting. That does not count, says Quentin, and fetches the broom.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Haldis, who builds from data sheets that somebody else can change", "situation": "The same page has a new number in the fourth table this morning, and no remark about it.", "want": "to have every supplier’s page compared with the copy from the day on which they built from it", "so that": "she learns of a changed line before the next order and not after it", "app": "ci-openclaw", "good": "Both versions stand side by side with their dates, only the line that differs is pointed out, and nothing is ordered or cancelled by itself." },
+    { "as": "Haldis, who has stamped the very line that she needed", "situation": "She has a file full of printed pages, and one of them can no longer be read at the bottom.", "want": "a copy of the page as it was, which nobody can write on", "so that": "a tidy file is not the only witness", "app": "archivebox", "good": "She finds it by the day and by a word on the page, and it does not change when the page outside does." },
+    { "as": "Quentin, who writes down more about people than they know", "situation": "Somebody who is paying nothing asks him for the complete list, and in the list it says onions.", "want": "to hand over the numbers and keep the remarks", "so that": "it stays between him and Mrs Abel that she laughs late", "app": "grist", "good": "He sees beforehand exactly what the others will get, and nothing is still hidden in it that he had taken out." },
+    { "as": "Lior, who knows a date that nobody has asked about yet", "situation": "Wages, sand and crates are going out, and nothing is coming in.", "want": "everything that came in and went out in one place, by month", "so that": "he can say in March what will happen in July", "app": "akaunting", "good": "Each figure can be opened as far as the receipt, it gives no advice, and it can be shown to Haldis on one sheet." },
+    { "as": "Teodor, who put something in on a Monday and has to know on Wednesday what it was", "situation": "Twenty-eight people are standing at the roadside, and one of eight thousand lines is to blame.", "want": "to see what is different since Monday, and take back exactly that", "so that": "they can ride on, and he can be ashamed afterwards", "app": "gitea", "good": "Every change has a date and a sentence in plain words, and going back does not lose what others have done since." },
+    { "as": "Saoirse, who has to explain a hole to people who want no holes", "situation": "The new case leaks, as it is meant to, and four people are looking at her.", "want": "to draw the case cut open, with the way of the water in blue", "so that": "nobody has to believe her", "app": "drawio", "good": "She can open the file in every month of the year, change one figure, and lay it on somebody’s music stand." },
+    { "as": "Quentin and Teodor, who have to find out whether something is humming", "situation": "A customer has sent readings, and one of them does the noise with his mouth.", "want": "to lay the curve of one battery over that of a healthy one", "so that": "they know whether to look for the fault in the battery or in the kitchen", "app": "jupyterlab", "good": "Both curves have the same scale, the original readings stay as they came, and one can do it again for the next one by changing a number." },
+    { "as": "Lior, who is asked for the same paper for the fourteenth time", "situation": "It is Thursday, he has his tie on, and the customs office is on the line.", "want": "every paper about one parcel in one place, and to find it while he is still talking", "so that": "he can say, I am sending it to you now", "app": "papra", "good": "He can put his own words on a paper so as to find it again, and the oldest one does not disappear behind the newest." }
+  ]
+}

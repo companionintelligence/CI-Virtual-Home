@@ -10,18 +10,18 @@ let loaded: Promise<Directory> | undefined;
 export const directory = (): Promise<Directory> => loaded ??= fetch('./story/directory.json').then((r) => { if (!r.ok) throw new Error(`story/directory.json answered ${r.status}`); return r.json() as Promise<Directory>; })
   .catch((e: unknown) => { loaded = undefined; throw e; });
 
-export const tourOf = (s: AppStory): string => `./tour?${new URLSearchParams(s.family ? { home: s.place, family: s.family, beat: s.beat, app: s.id } : { office: s.place, app: s.id })}`;
+export const tourOf = (s: AppStory): string => `./tour?${new URLSearchParams(s.family ? { home: s.place, family: s.family, beat: s.beat, ...(s.scene ? {} : { app: s.id }) } : { office: s.place, app: s.id })}`;
 export const away = (href: string, text: string, label: string, cls: string): HTMLAnchorElement =>
   make('a', { href, class: cls, target: '_blank', rel: 'noopener noreferrer', 'aria-label': label }, make('span', {}, text), icon('out'));
 
 export function logoOf(s: AppStory): HTMLElement {
   return s.logo ? make('img', { class: 'logo', src: `./${s.logo}`, alt: '', width: '56', height: '56' }) : make('span', { class: 'logo logo-letters', 'aria-hidden': 'true' }, [...s.name].slice(0, 2).join(''));
 }
-/** Copies the short link, /s/<app>, which opens the room the story is told in. */
+/** Copies the short link, /s/<app>, which opens the room the story is told in. A scene has its own address: the short link stays where it was printed. */
 function share(s: AppStory): HTMLButtonElement {
   const label = 'Copy the link', button = make('button', { type: 'button', class: 'text-button' }, label);
   button.onclick = async () => {
-    const link = new URL(`./s/${encodeURIComponent(s.id)}`, location.href).href;
+    const link = new URL(s.scene ? tourOf(s) : `./s/${encodeURIComponent(s.id)}`, location.href).href;
     try { await navigator.clipboard.writeText(link); button.textContent = 'Copied'; setTimeout(() => { button.textContent = label; }, 2500); } catch { prompt('Copy the link', link); }
   };
   return button;
@@ -39,6 +39,7 @@ export function tell(s: AppStory, checked: string, room: boolean): Node[] {
     ...(s.film ? [] : [make('p', {}, useFor(s))]),
     make('div', { class: 'panel-result' }, make('p', {}, s.outcome), s.tip !== label && make('p', {}, s.tip)),
     make('p', { class: 'actions' }, room && make('a', { class: 'btn btn-primary btn-small', href: tourOf(s), 'data-campaign': '' }, icon('cube'), make('span', {}, 'See it in 3D')),
+      s.scene && make('a', { class: 'btn btn-secondary btn-small', href: `./family/${s.family}#b-${s.beat}` }, make('span', {}, 'Read the scene')),
       away(listing(s.id), `${priceLine}: view the listing`, `Open ${s.name} in the Companion Hub store`, `btn btn-${room ? 'secondary' : 'primary'} btn-small`), room && share(s)),
     fine,
     make('p', { class: 'small' }, `${SIGNOFF} `, make('a', { href: hubAlternatives, target: '_blank', rel: 'noopener noreferrer' }, compareLabel)),

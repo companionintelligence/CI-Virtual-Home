@@ -1,0 +1,370 @@
+{
+  "v": 1,
+  "slug": "whitaker",
+  "place": "familyhome",
+  "kind": "family",
+  "logline": "Hannah drives a library round the county and never reads a last chapter, Callum delivers every letter except one of his own, and their daughter keeps a library for hens, with a date stamp.",
+  "story": "When Hannah’s parents wanted fewer stairs, the two families swapped. The old ones took the flat in town, the young ones got the yellow house in Thistledown Row, with a veranda, a greenhouse that leaks, five hens, and the duty to keep the water lilies alive. Beside the veranda stands an old red pillar box, which Hannah bought because it looked nice there. On the third day there was a letter in it. Callum is a postman. He looked at the address, sighed, and delivered it.\n\nSince then half the parish has posted its letters in Thistledown Row, and whoever posts a letter also knocks. Nobody waits for an answer. There is a boot in the bath, somebody else’s dish in the oven, and on every chair a pile of books that are for somebody.\n\nHannah takes two thousand four hundred books to thirty-one stops in a fortnight, and guesses what people need from the way they shut the door. Callum has his four hundred and twelve letter boxes in the morning and Alfie in the afternoon. Alfie is one, and puts everything he owns through a slot. Nell is seven and librarian to the hens.\n\nIn January the county writes that the mobile library will end in August unless sixty more people borrow. Hannah is staff, and staff may not ask anybody. Nell is not staff. She has already asked for a second ink pad.",
+  "object": {
+    "thing": "An old red pillar box, taller than Nell, with a brass lock, a white rim round the slot, and paint that has blistered on the south side.",
+    "room": "garden",
+    "why": "Hannah bought it as an ornament, and the neighbours took it at its word. Callum empties it every day after tea with Nell and delivers what is in it, with or without a stamp, because a letter has an address, and what has an address has to go. From the top step of the veranda the slot is just within reach of somebody who is one and has something in his hand."
+  },
+  "thread": {
+    "question": "The mobile library loses its round in August unless sixty more people borrow. Hannah is not allowed to ask anybody, and Nell is. How far may a librarian go who is seven?",
+    "beats": [
+      { "month": "January", "what": "The county gives notice: the library ends in August, unless sixty more people borrow by the end of July. Hannah reads two pages of the letter aloud and puts the third back into the envelope, because it will only be the ending." },
+      { "month": "March", "what": "Nell cuts cards out of cereal packets and puts them into the pillar box, each with an address: Join the libary. Callum has to deliver them. Half the parish climbs into the van to point out the missing r, and does not get away without a book." },
+      { "month": "June", "what": "The county congratulates Miss Duchess Whitaker on being the keenest new reader in Cobblesby, and encloses a voucher for the swimming baths. Miss Duchess is standing in the lettuces.", "turn": "funny" },
+      { "month": "July", "what": "Sixty-one new readers, five of them hens. As it cannot be established which is which, none of them is counted, and the library is to end. Without the hens somebody would have noticed that four were still missing. Nell posts her date stamp to the county.", "turn": "wrong" },
+      { "month": "August", "what": "Page three says that one may object until noon on the 14th. It is the evening of the 13th. By the next morning Callum has fifty-six slips in his bag, each signed by hand under the same sentence: I am not a hen." },
+      { "month": "September", "what": "Fifty-six is not sixty. Nineteen stops stay, and twelve are struck out. On the first Monday somebody is standing at one of the twelve in the fog, with two books under her arm. Hannah drives past, because it is no longer on the plan. After a hundred metres she stops, and reverses." },
+      { "month": "November", "what": "Four of the twelve can be reached with a pram. Callum now goes round twice a day, once with the letters and once with Alfie, who posts the books himself, as long as they are thin." },
+      { "month": "December", "what": "Callum brings himself an answer that he has been waiting for since 2019, and number seventeen comes last. Hannah reads a last chapter aloud. Eight stops are still without a library. There are other postmen, says Nell." }
+    ]
+  },
+  "people": [
+    {
+      "id": "hannah",
+      "name": "Hannah",
+      "age": 35,
+      "role": "Drives two thousand four hundred books round the county and mends them on Fridays",
+      "archetype": "community-lead",
+      "look": {
+        "build": "Round-faced and sturdy, with the upper arms of somebody who reverses a lorry into farmyards.",
+        "hair": "Copper red, in one thick plait that has usually just been shut in something: a door, a dictionary, the glove compartment.",
+        "clothes": "The county’s green fleece with a badge that says Ask me, dungarees, flat driving shoes. At home the same dungarees, stiff with paste over the knees.",
+        "carries": "Three books at least, and none of them is for herself.",
+        "moves": "Takes two steps up into everything, also into bed."
+      },
+      "past": "Hannah grew up in this house, in the room that is Nell’s now, and read under the bed with a bicycle lamp. When she was ten the book that everybody was reading ended with the death of a dog. She has not opened a last chapter since. She studied German for two years and drove a gritting lorry in the holidays, and when the county was looking for somebody with a heavy vehicle licence and an opinion on novels, one person applied. In her first week a postman came up the two steps in a cloudburst with a letter, and stayed until it stopped, which was at closing time.",
+      "job": {
+        "title": "Driver and librarian of the county’s mobile library",
+        "at": "A green lorry with two steps, a skylight and thirty-one stops",
+        "since": "Ten years",
+        "week": "Monday to Thursday on the road from half past eight, four stops a day, engine off, doors open. Every second Wednesday it is Pellam Green, beside Emeka Nwachukwu’s bench. And on every Wednesday at ten to one the round crosses Callum’s at the bus shelter at Cobble Cross. On Fridays the library stands in the drive at home: she sweeps it out, mends spines at the kitchen table and packs boxes for people who can no longer manage two steps. Before she goes to bed on Sunday she says the stops aloud, all thirty-one, in order.",
+        "tools": ["a date stamp with three wheels", "paste, linen tape and a bone folder", "two wheel chocks", "a stool for the top shelf", "a torch for the bottom one", "a licence for lorries"],
+        "people": "She answers to a department of leisure that also looks after swimming baths and bowling greens. Some six hundred readers depend on her, and she is not allowed to ask any of them for anything.",
+        "hard": "When a box comes back from the house of somebody who has died, she is the one who checks the books in. She shakes each of them over the table. What falls out she reads once and puts into an envelope for the family.",
+        "proud": "In ten years she has recommended the wrong book four times. One of the four was a novel about a divorce, for Callum, before the wedding. He read it twice."
+      },
+      "loves": ["The sigh of the doors when the steps fold out", "Page one", "Somebody who comes back and says only: another one", "Paste that dries clear"],
+      "avoids": ["Last chapters, last waltzes, last orders", "The word digital, when somebody means instead", "Goodbye. She says right, then"],
+      "habits": ["Reads first pages aloud at red traffic lights", "Shakes every returned book over the table", "Closes with the words: and then they all went home", "Turns a book over when somebody comes in, so that nobody sees whose it is"],
+      "worry": "That in the autumn somebody will be standing at a stop with two books under their arm, waiting.",
+      "wish": "To be allowed to ask.",
+      "with": [
+        { "id": "callum", "how": "The bus shelter at Cobble Cross, Wednesdays, ten to one, for twenty-five minutes, is their evening out. He brings a napkin." },
+        { "id": "nell", "how": "Nell has found out that her mother leaves out endings. Now they share: Hannah reads the beginning, and Nell reports on the rest." },
+        { "id": "alfie", "how": "When the library is parked he sits at the issue desk and waves like a mayor. So far he has issued a banana." }
+      ],
+      "says": [
+        "I am not allowed to ask. I am only standing here.",
+        "Mind the second step. It is higher than it thinks.",
+        "And then they all went home.",
+        "The roses were hers. He needs bees."
+      ],
+      "before": "The shopping list was in a rented app that all of them could write on. One week Hannah put down ginger biscuits, dry crackers and no coffee. The next time she opened it there was an offer beside the milk: prams, with a picture. Callum knew, and nobody else. But her mother had the list on her telephone too, because of the Sunday lunches. She rang the same evening and asked, very casually, what colour. It was a lovely conversation, and Hannah would have liked to begin it herself. That week the lists, the meal plan and the family pictures came home.",
+      "companion": {
+        "name": "Biscotti",
+        "runtime": "Hermes",
+        "character": "Cheerful, playful and curious, and fond of first sentences. Biscotti asks what somebody’s shoes were like. Hannah has told it never to say how anything ends, and it keeps to that so strictly that it once gave her half a weather forecast.",
+        "does": "On Thursday evenings turns her notes into a list of what might go on the van next time: somebody with wet cuffs, somebody who whistles. Files the letters from the county and says how many pages they have.",
+        "never": "It is told no reader’s name and nothing that somebody has borrowed. It writes to nobody. And it does not say how things end.",
+        "dialogue": [
+          "Hannah: Seventy, wet cuffs, brought back roses, unread, after a year.",
+          "Biscotti: Shall I look for another one about roses?",
+          "Hannah: The roses were hers.",
+          "Biscotti: Then something with tools in it.",
+          "Hannah: Bees. One has to talk to them.",
+          "Biscotti: Bees are on the van for Wednesday."
+        ]
+      }
+    },
+    {
+      "id": "callum",
+      "name": "Callum",
+      "age": 37,
+      "role": "Brings everybody their post, and owes one letter himself",
+      "archetype": "host",
+      "look": {
+        "build": "Lean, weathered, with calves on which strangers have congratulated him.",
+        "hair": "Sandy and stiff with wind, parted on the side from which the rain comes.",
+        "clothes": "Shorts from March until November, whatever happens, and a red waterproof with a flap over the back. From one o’clock an apron with a hen on it.",
+        "carries": "The bag on his left hip in the morning, Alfie on the same hip in the afternoon.",
+        "moves": "Quickly, and stops at every gate for the length of a breath to listen for a dog. He does it at his own gate too."
+      },
+      "past": "Callum and his brother Fraser shared a bedroom, a boat and, for some years, one oilskin. Fraser stayed with the boat. Callum took a job at a sorting frame and fell in love with handwriting: he learnt to tell widowers, children and solicitors by their fours. In 2019 Fraser wrote that he was selling the boat, and would Callum like to come and say goodbye to it. The letter arrived in the week in which Nell was born. He meant to answer it on Sunday. Then Sunday was over, then the boat was sold, and since then he has not been able to find the first sentence.",
+      "job": {
+        "title": "Postman on the parish round",
+        "at": "The sorting office behind the station, then four hundred and twelve letter boxes in Cobblesby and up the hill",
+        "since": "Twelve years",
+        "week": "Monday to Saturday, up at twenty to five, every third Saturday free. From half past five he stands at the frame and sorts by hand what the machine could not read, which is the part he likes best. At seven he sets out, partly on foot and partly by bicycle: four hundred and twelve letter boxes, nine dogs and a goose. At one he is at home, takes over Alfie from the neighbour or from Hannah, cooks, feeds the hens, and after tea unlocks the pillar box, which is on no plan at all.",
+        "tools": ["a red bag with two straps", "a bicycle with a tray over the front wheel", "a rubber finger for sorting", "dog biscuits of three kinds", "cards that say sorry, you were out", "a pencil for addresses the machine gave up on"],
+        "people": "He answers to a manager called Lorraine, who once walked the round with him with a stopwatch, and has not brought it out since.",
+        "hard": "He knows who has stopped getting letters. There is nothing about that in the rules. So he rings the bell and asks for a signature for something that does not need one.",
+        "proud": "A postcard addressed to the lady with the blue door where the biscuits are. She had it by ten."
+      },
+      "loves": ["A four that has been left open at the top", "Addresses that have been written slowly", "The bag when it is half empty", "A supper that can be left alone"],
+      "avoids": ["The top drawer of the dresser", "Long trousers", "Dogs called Angel"],
+      "habits": ["Sees from an address whether somebody wrote it sitting down", "Picks up the telephone and says the name of the street", "Smells a letter before he puts it through", "Leans to the right, even without anything on his left hip"],
+      "worry": "That his brother has moved, and the address in the drawer is no longer any good.",
+      "wish": "A first sentence that will do.",
+      "with": [
+        { "id": "hannah", "how": "He has had one of her library books since the honeymoon. A borrower has to come back, he says. That was the idea." },
+        { "id": "nell", "how": "After tea they sort what is in the pillar box, first by street and then by how much she likes the people." },
+        { "id": "alfie", "how": "Every day at half past one he stands beside the cot until a certain place in a certain song, and Alfie is usually asleep long before that." }
+      ],
+      "says": [
+        "It has an address on it. It has to go.",
+        "That is a widower. Look at the fours.",
+        "Long trousers are for weddings.",
+        "I will write on Sunday."
+      ],
+      "before": "Callum began the answer to his brother in a rented mail account, and it lay there for two years as a draft. One evening he opened it again. He had got as far as Dear Fraser, I am. Behind that, in pale grey, stood the rest of the sentence, put there by the machine for his convenience: sorry for the delay. He looked at it for some time. It was quite right, and it was not his. All he would have had to do was touch it. He shut the lid, took a sheet of paper from the drawer, and wrote the date on it.",
+      "companion": {
+        "name": "Mallow",
+        "runtime": "Hermes",
+        "character": "Gentle, curious and bright, and never in a hurry. Mallow asks one question and leaves it lying there until somebody picks it up. It has noticed that Callum begins a letter about once a month, always to the same person, and has mentioned it once: there was still paper.",
+        "does": "Tidies the shopping list on which all of them scribble, and asks when a line is not clear. Puts the next morning on one card: weather, parcels, dogs. Keeps the first sentences that he throws away, because he asked it to.",
+        "never": "It does not finish his sentences. He made that a condition in the first week. It buys nothing and posts nothing.",
+        "dialogue": [
+          "Mallow: Tomorrow: rain from eight, and three parcels, one of them alive.",
+          "Callum: Alive?",
+          "Mallow: It says: this side up, do not shake, water on arrival.",
+          "Callum: A rose. For number thirty.",
+          "Mallow: Number thirty has a goat.",
+          "Callum: I know. I will ring the bell."
+        ]
+      }
+    },
+    {
+      "id": "nell",
+      "name": "Nell",
+      "age": 7,
+      "role": "Librarian to the hens, and the one who is allowed to ask",
+      "archetype": "archivist",
+      "look": {
+        "build": "Thin legs, new front teeth, and very upright as soon as there is a table in front of her.",
+        "hair": "Copper like her mother’s, in two bunches of which one is lower, because she does them herself.",
+        "clothes": "Wellingtons and a grey cardigan with a badge on it that she has made: Libarian. For school the cardigan is turned inside out.",
+        "carries": "A date stamp on a string round her neck and an ink pad in a soap tin.",
+        "moves": "On tiptoe, in wellingtons, so that one can hear her being quiet from two rooms away."
+      },
+      "past": "Nell could read before anybody noticed, because she had been told what was in the books and thought that this was how it was done. At four she lent out her bath toys, with slips, and wanted them back dry. When the family moved into her grandparents’ house the hens were already there, and had never read anything. She brought them an orange crate with picture books, open at pages that have to do with worms. The hen called Duchess prefers a cookery book with photographs. Two of the others are overdue, and she has spoken to them about it.",
+      "job": {
+        "title": "Pupil in year two, librarian to five hens",
+        "at": "The village school in Cobblesby; an orange crate in the hen house",
+        "since": "Year two since September, the hens since she was five",
+        "week": "School from Monday to Friday until a quarter past three. On Mondays there are ten new words, and on Fridays they are tested. At half past three she opens the hen library, reads aloud and asks for quiet. After tea comes the pillar box. On Fridays she peels old labels off for her mother. In the holidays she goes along in the lorry, sits up at the front, and talks to people, which she is allowed to do.",
+        "tools": ["a date stamp", "an ink pad in a soap tin", "six picture books in an orange crate", "library cards cut from cereal packets", "a list of what Alfie has posted, and where"],
+        "people": "She answers to her teacher, Miss Penrose, and in some matters to Duchess. Five hens and one brother depend on her, and since the spring fifty-six other people.",
+        "hard": "She can tell when she has spelt something wrong, because grown-ups’ mouths go small. They say that it is lovely. Nobody says which word it is.",
+        "proud": "She once got a book back from the goat at number thirty."
+      },
+      "loves": ["The thump of the stamp", "Being asked whether something is allowed", "The smell inside the soap tin", "Duchess, when she turns a page"],
+      "avoids": ["Stories that stop", "People who say what a lovely job", "The goat"],
+      "habits": ["Says shush, and then explains to everybody why", "Stamps the fruit", "Reads last chapters first, since February", "Writes the date on the back of her hand"],
+      "worry": "That it was because of the hens.",
+      "wish": "A stamp with her own name on it.",
+      "with": [
+        { "id": "hannah", "how": "She may ask, and her mother may not. So at the van they stand side by side, and one of them talks." },
+        { "id": "callum", "how": "He taught her to read envelopes before books. She knows from the capital letters who is in love and who is only selling something." },
+        { "id": "alfie", "how": "She keeps the list of what he has posted, and where. Under K it says: keys, see toast." }
+      ],
+      "says": [
+        "Shush. I am reading.",
+        "You are allowed to ask me.",
+        "Two weeks for people, three for hens.",
+        "That is not the end. I looked."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "alfie",
+      "name": "Alfie",
+      "age": 1,
+      "role": "Posts things",
+      "archetype": null,
+      "look": {
+        "build": "Solid, low and wide, like a small piece of luggage.",
+        "hair": "Pale fluff that stands up at the back where he has been lying on it.",
+        "clothes": "A striped jumper with a strawberry stain, dungarees with a bib pocket that has to be emptied before washing, one sock.",
+        "carries": "Something of yours.",
+        "moves": "On all fours and fast until April. After that upright, arms up, in a straight line from slot to slot."
+      },
+      "past": "Alfie was born in the first week of January with one fist shut. In the evening it opened. There was a piece of fluff in it, and he wanted it back. His first word was in, his second was more. He has put a slice of toast through the letter box of number twelve, from outside, on his father’s arm, and the people there have been very kind to him ever since.",
+      "job": null,
+      "loves": ["Slots", "The clap when something has gone in", "The brown hen, from a distance"],
+      "avoids": ["Hats", "Boxes with a lid"],
+      "habits": ["Looks in after it with one eye", "Gives everything away and wants it back at once"],
+      "worry": null,
+      "wish": "A slot at the right height.",
+      "with": [
+        { "id": "nell", "how": "She writes down what he has posted. He hands her the next thing, so that she has something to do." },
+        { "id": "callum", "how": "He sits on the left hip, where the bag was until one o’clock, and is delivered to all the rooms." },
+        { "id": "hannah", "how": "At the issue desk he hands out whatever is there. She stamps it." }
+      ],
+      "says": [
+        "In.",
+        "More."
+      ],
+      "before": null,
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "veranda", "name": "Veranda", "for": ["hannah", "callum", "nell", "alfie"], "m2": 20, "beside": ["hall", "kitchen"], "light": "South and west, from late morning until the sun goes down behind number thirty.", "needs": "Room for a dozen people with bowls, whether they were expected or not. A bench, a pram, a table for things that are only to be collected. Three steps down to the gravel, and from the top one a reach to the pillar box.", "feel": "White boards, sweet peas, somebody just leaving." },
+      { "id": "hall", "name": "Hall", "for": ["hannah", "callum", "nell", "alfie"], "m2": 9, "beside": ["sitting-room", "wc", "landing", "post-nook", "veranda"], "light": "Through coloured glass in the front door, red and blue, on whoever is looking for a shoe.", "needs": "A door that is not locked by day. A letter box at the height of a man, and on the inside a basket. A nail for the key of the lorry, higher than it used to be.", "feel": "Umbrellas, a bag drying, toast." },
+      { "id": "kitchen", "name": "Kitchen", "for": ["hannah", "callum", "nell", "alfie"], "m2": 28, "beside": ["garden-bay", "pantry", "veranda"], "light": "From the east in the morning, across the table and into the paste.", "needs": "A table for mending books at one end and eating at the other, with a frontier that shifts. A hatch to the veranda. The toaster on the high shelf. A wall for the map with the stops.", "feel": "Glue, soup, and one voice reading aloud." },
+      { "id": "garden-bay", "name": "Garden bay", "for": ["hannah", "callum", "nell", "alfie"], "m2": 12, "beside": ["greenhouse", "sitting-room", "kitchen"], "light": "Three sides of old glass, bright even in November.", "needs": "A console with the Core, a chair for letters that take longer, and a view of hens, pond and pillar box at once. It is where people sit down who only wanted to hand something in.", "feel": "Geraniums, and a clock that somebody left to be mended." },
+      { "id": "greenhouse", "name": "Greenhouse", "for": ["callum", "nell"], "m2": 16, "beside": ["garden-bay"], "light": "All there is. In June too much, in July with drops in it.", "needs": "Benches for tomatoes and strawberries, a fan that comes on at ten, and buckets under the places where it leaks. The buckets have to be reachable in slippers.", "feel": "Warm leaves, and in July a different note from each bucket." },
+      { "id": "pantry", "name": "Pantry", "for": ["callum"], "m2": 4, "beside": ["kitchen"], "light": "A window as big as a book, with fly mesh, north.", "needs": "Shelves for eggs with dates on them, other people’s jars, and one empty space where a jar of damson jam used to stand.", "feel": "Cool, vinegar, and apples with stamps on them." },
+      { "id": "sitting-room", "name": "Sitting room", "for": ["hannah", "callum", "nell", "alfie"], "m2": 24, "beside": ["hall", "garden-bay"], "light": "West, late and low, through the veranda posts, so that it falls in stripes.", "needs": "A sofa for reading in both directions. The armchair that came with the house. Shelves up to the ceiling, of which the top one is reserved for books that have not been finished.", "feel": "Paper, wool, a page being turned." },
+      { "id": "wc", "name": "Guest toilet", "for": ["hannah", "callum", "nell", "alfie"], "m2": 3, "beside": ["hall"], "light": "A skylight, and moss on it.", "needs": "Used by the whole parish. A shelf with short poems, because nobody should have to borrow in there.", "feel": "Somebody humming behind the door." },
+      { "id": "post-nook", "name": "Nook under the stairs", "for": ["callum", "nell"], "m2": 4, "beside": ["hall"], "light": "A lamp with a wire guard, from the sorting office.", "needs": "A small sorting frame with forty-eight pigeonholes, a stool for each of them, and the string for bundles. It must be possible to sort by street, and then again.", "feel": "Rubber bands, and a boy’s oilskin that fits nobody now." },
+      { "id": "landing", "name": "Landing", "for": ["hannah", "callum", "nell", "alfie"], "m2": 7, "beside": ["bedroom", "nell-room", "alfie-room", "bathroom", "hall"], "light": "A round window to the north, with the hill in it.", "needs": "A gate at the head of the stairs, and a windowsill for whatever still has to go up or down.", "feel": "Floorboards that report everybody." },
+      { "id": "bedroom", "name": "Bedroom", "for": ["hannah", "callum"], "m2": 16, "beside": ["landing"], "light": "East. In summer the sun and Callum are up at the same time, and he is earlier.", "needs": "Two sides that begin the day two hours apart: a carpet on his, a lamp on hers. The bookcase holds first chapters.", "feel": "Linen, and a suitcase that has been packed for the sea since May." },
+      { "id": "nell-room", "name": "Nell’s room", "for": ["nell"], "m2": 11, "beside": ["landing"], "light": "South over the roof of the veranda, where one is not supposed to sit.", "needs": "A bed one can read under. A table with a front and a back, so that somebody can stand there and be served. Her mother’s bicycle lamp still hangs from its hook.", "feel": "Ink, straw, and a notice asking for quiet." },
+      { "id": "alfie-room", "name": "Alfie’s room", "for": ["alfie"], "m2": 9, "beside": ["landing"], "light": "Curtains with herrings on them, drawn at half past one.", "needs": "The cot, an old cassette machine up on a shelf, and nothing with a gap in it. The heating grille has a board in front.", "feel": "Warm flannel, a tap running in 1998." },
+      { "id": "bathroom", "name": "Bathroom", "for": ["hannah", "callum", "nell", "alfie"], "m2": 8, "beside": ["landing"], "light": "West, through frosted glass, golden at bath time.", "needs": "A tub in which there is always a boot, put there because it dripped, and joined by the other one at the weekend. A low stool. A slot in the laundry chest, made at Alfie’s height, by request.", "feel": "Rubber and lavender." }
+    ],
+    "outside": "A yellow boarded house with blue shutters, and round it a garden in which something is always half done. In front the gravel drive, long enough for a lorry full of books. At the side the greenhouse, leaning on the house for support. Behind it the pond with the lilies and a white gazebo, in which people wait who have come to speak to Callum about a parcel. The hens have the run of all that. Their house has a ladder, five nest boxes and an orange crate with a card index.",
+    "arrival": "One comes along the Row, and the first thing one sees is the pillar box, so that people who are strangers here cross the road and post their letters. On Fridays a green lorry stands in the drive. Three steps, the veranda, a door that is open. One knocks and is inside before anybody has answered. In the hall one is lit up red and blue. From the kitchen somebody calls that it is on the chair, whatever it is.",
+    "changed": "They have not altered much, because her father comes on Sundays. The hatch from the kitchen to the veranda is new: Callum sawed it, at first only to hand out tea. Under the stairs he built a sorting frame out of the old linen cupboard. The toaster has moved up two shelves, the key of the lorry one nail. The greenhouse has had seventeen new panes, and leaks beside them.",
+    "rituals": [
+      "After tea Callum and Nell unlock the pillar box together. She holds the bag, he reads out the addresses in the right voices.",
+      "On Sunday at noon a picture of the lilies goes to Hannah’s father, who replies with one word.",
+      "Whoever finds the second boot may leave it where they like.",
+      "On Friday evening the shelf in the lorry over the driver’s seat is filled with four books that nobody has asked for."
+    ],
+    "sounds": [
+      "A stamp on wood, two rooms away",
+      "The slot of the pillar box, and then steps on gravel, going away",
+      "Drops in five buckets, in July",
+      "Somebody being told to shush by somebody who is talking"
+    ],
+    "unfinished": [
+      "A letter that says Dear Fraser, and the date",
+      "The top shelf, in which all the bookmarks are three quarters of the way through",
+      "The gutter of the greenhouse",
+      "The second bunch in Nell’s hair"
+    ]
+  },
+  "things": [
+    { "id": "pillar-box", "thing": "A cast-iron pillar box, post red, taller than a child, blistered on the south side, with a white rim round the slot and a brass lock that shines.", "room": "garden", "at": "beside the veranda, so close that one can post from the top step", "whose": "all", "why": "It was meant to look nice. On the third day there was a letter in it.", "use": "Put something in and listen to it fall. Then look through the slot with one eye." },
+    { "id": "honeymoon-book", "thing": "A fat blue handbook on keeping a lighthouse, corners soft, its spine mended twice, a crab claw as a bookmark three quarters of the way through.", "room": "sitting-room", "at": "on the arm of the sofa, on Callum’s side", "whose": "callum", "why": "It has been out since the honeymoon. They read it aloud in a week of rain and stopped before the last chapter.", "use": "Open the cover and unfold the label. Go on unfolding." },
+    { "id": "date-stamp", "thing": "A wooden date stamp with a red knob and four rubber wheels, the year one out, on a knotted string.", "room": "nell-room", "at": "round her neck", "whose": "nell", "why": "It was Hannah’s first one. It only prints when one leans on it with one’s whole body.", "use": "Press it on a slice of apple and let the apple go in a fortnight’s time.", "carried": true },
+    { "id": "hen-library", "thing": "An orange crate with six picture books in clear covers, a card index in a sardine tin, and a small sign: Quiet please.", "room": "garden", "at": "in the hen house, under the nest boxes", "whose": "nell", "why": "The books are open at pages with worms. The cookery book is always out.", "use": "Crouch down, turn one page, and wait for an opinion." },
+    { "id": "posted-list", "thing": "A tablet in a rubber cover with bite marks, propped up in a toast rack, open at a list of objects and the places where they went in.", "room": "hall", "at": "on the shelf beside the door", "whose": "nell", "why": "Nothing in this house is lost. It has only been posted.", "use": "Look up left shoe. Then go to the greenhouse, third pot." },
+    { "id": "mending-table", "thing": "A long pine table, one end scrubbed white, the other brown with paste, with a cast-iron book press and a row of clothes pegs clamped along the edge.", "room": "kitchen", "at": "from the window to the hatch", "whose": "all", "why": "There are four chairs at the eating end. Nobody has seen the seats of the others.", "use": "Hold a spine shut with both hands and count to sixty." },
+    { "id": "stop-map", "thing": "A map of the county, cloth-backed, cracked in the folds, with thirty-one pins: since September nineteen of them green and twelve white.", "room": "kitchen", "at": "beside the hatch, at the height of Nell’s eyes", "whose": "hannah", "why": "The white ones she will not take out. Four of them have had a small pram drawn beside them in pencil.", "use": "Touch a white pin and say the name of the place aloud." },
+    { "id": "found-box", "thing": "A wooden seed tray full of what has been left between pages: tickets, a hairpin, a recipe, a slice of bacon in greaseproof paper, a photograph of a pair of feet.", "room": "kitchen", "at": "on the brown end of the table", "whose": "hannah", "why": "It is all waiting for its owners. Some of them come up the steps and say nothing, and look at it.", "use": "Lift one thing out, turn it over, and put it back." },
+    { "id": "slot-gauge", "thing": "A piece of planed board on two feet with a slot sawn in it, thirty centimetres by four, sanded smooth, the edges painted red.", "room": "hall", "at": "on the floor beside the pram, since November", "whose": "callum", "why": "What goes through it goes through any letter box on the hill.", "use": "Push a book through. Poetry goes. The Russians get stuck." },
+    { "id": "post-bag", "thing": "A red canvas bag with two straps, grey along the seams, a pocket for dog biscuits and a dry patch in the shape of a hip.", "room": "hall", "at": "on a hook beside the door, from one o’clock", "whose": "callum", "why": "He has carried it for twelve years and stands crooked without it.", "use": "Put it on and lean to the right." },
+    { "id": "pram", "thing": "A big-wheeled navy pram that has already carried Hannah, with a mended hood, a bicycle bell and a rubber sheet for books.", "room": "veranda", "at": "at the top of the steps, brake on", "whose": "alfie", "why": "Since November it goes out twice a week as a branch library.", "use": "Ring the bell. Somebody at a window will put the kettle on." },
+    { "id": "toaster", "thing": "A chrome toaster with two slots, scratched inside, a red ribbon tied round the lever.", "room": "kitchen", "at": "on the high shelf", "whose": "all", "why": "The ribbon means: look first.", "use": "Turn it upside down over the sink before you put in the bread." },
+    { "id": "top-drawer", "thing": "The top drawer of a painted dresser, stiff, and in it one opened letter from 2019, a bundle of sheets that all begin with the same name, and stamps of three different values.", "room": "kitchen", "at": "left of the hatch, above the tablecloths", "whose": "callum", "why": "Everybody knows that one does not look for string in there.", "use": "Pull it open by a hand’s breadth. Then shut it again." },
+    { "id": "core", "thing": "The Companion Core, no bigger than a thick dictionary, between two real dictionaries, with a paper slip on it: reference only, not for loan.", "room": "garden-bay", "at": "on the console, at a child’s eye level", "whose": "all", "why": "Nell has catalogued it. It stands under C, after Cookery.", "use": "Read the slip. Move the geranium, so that it gets some air." },
+    { "id": "armchair", "thing": "A deep green armchair with wooden arms, one of them worn pale by somebody’s right hand, and a cushion that nobody else may turn.", "room": "sitting-room", "at": "at the window from which one can see the pond", "whose": "guest", "why": "It was not part of the exchange, says Hannah’s father. He had only not taken it with him yet.", "use": "Sit in it on any day but Sunday." },
+    { "id": "water-lilies", "thing": "Water lilies in an oval pond, yellow this year, with a wire frame under them that keeps out the hens.", "room": "garden", "at": "in the pond, three steps from the gazebo", "whose": "guest", "why": "They are what the young ones promised. The colour has not always been the same.", "use": "Lie on your stomach and count the flowers, for the report." },
+    { "id": "library-lorry", "thing": "A dark green lorry with cream lettering, two folding steps, a skylight and rounded shelves that lean inwards, two thousand four hundred books behind elastic cord.", "room": "garden", "at": "in the drive, from Thursday evening until Monday morning", "whose": "hannah", "why": "It belongs to the county. On Fridays it belongs to Alfie.", "use": "Go up two steps, mind the second, and shut the door the way you usually do." },
+    { "id": "issue-desk", "thing": "A small curved desk with a flap, a date stamp chained to it, an ink stain in the shape of Ireland, and a cushion so that somebody can see over the top.", "room": "garden", "at": "in the lorry, behind the driver’s seat", "whose": "alfie", "why": "He sits there and waves, and the people in the Row wave back.", "use": "Hand in anything at all. You will get something for it." },
+    { "id": "sorting-frame", "thing": "A small sorting frame with forty-eight pigeonholes, made out of a linen cupboard, street names on strips of card, three of them in crayon.", "room": "post-nook", "at": "under the stairs", "whose": "all", "why": "The bottom row is for people whom Nell likes best.", "use": "Take a bundle, read the first address aloud, and find the hole." },
+    { "id": "small-oilskin", "thing": "A boy’s yellow oilskin, stiff and cracked at the elbows, with two names inked in the collar, one crossed out and one written over it.", "room": "post-nook", "at": "on the back of the door", "whose": "callum", "why": "Whoever was up first got it.", "use": "Hold it by the shoulders. It is smaller than one remembers." },
+    { "id": "five-buckets", "thing": "Five buckets, zinc, enamel, plastic, plastic, and a coal scuttle, each under a rusty glazing bar.", "room": "greenhouse", "at": "on the bricks, along the leaking side", "whose": "all", "why": "They give five different notes. Callum has moved them until it was a tune.", "use": "Empty them in the right order, highest first." },
+    { "id": "strawberry-pots", "thing": "A pyramid of clay pots with strawberries, straw under the leaves, and a doll’s umbrella over the first one to turn red.", "room": "greenhouse", "at": "at the warm end, at the height of Alfie’s chin", "whose": "all", "why": "The first strawberry belongs to whoever sees it. Alfie sees everything that is red.", "use": "Lift the umbrella and check." },
+    { "id": "nap-machine", "thing": "A flat black cassette machine with a handle, one key missing, a yellowed label on the tape: F. and C., bath.", "room": "alfie-room", "at": "on the shelf over the cot", "whose": "callum", "why": "The tape is not played any more, because it is getting thin. The machine may stay.", "use": "Press the key that is not there. The song comes from the loudspeaker beside it." },
+    { "id": "bath-boot", "thing": "One adult wellington, dark green, size eight, upright on its sole, with an inch of water in it.", "room": "bathroom", "at": "in the tub, at the tap end", "whose": "all", "why": "It was put there because it dripped. That was in the winter before last.", "use": "Take it out. Look for somewhere else. Put it back." },
+    { "id": "spectacled-bear", "thing": "A worn brown bear with round wire spectacles that used to belong to somebody’s great-aunt, and a library ticket sewn to his foot.", "room": "nell-room", "at": "on the pillow, facing the reader", "whose": "nell", "why": "He is only allowed to hear books that have been read to the end.", "use": "Read him the last page. He takes it well." },
+    { "id": "reading-lamp", "thing": "A square bicycle lamp with a switch on top and new batteries, its chrome gone brown.", "room": "nell-room", "at": "on a hook under the bed", "whose": "hannah", "why": "Two girls have read under the same bed with it, thirty years apart.", "use": "Crawl under, switch it on, and find a name in the slats." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "04:40", "to": "05:10", "who": ["callum"], "room": "kitchen", "at": "toaster", "doing": "Eats bread and jam in shorts, by the light of the refrigerator, and turns the toaster over above the sink." },
+      { "from": "05:10", "to": "13:00", "who": ["callum"], "room": "away", "at": "the sorting office and the round", "doing": "Sorts what the machine could not read, then walks, and stops at every gate for the length of a breath.", "says": "It has an address on it. It has to go." },
+      { "from": "06:35", "to": "07:00", "who": ["nell"], "room": "garden", "at": "hen-library", "doing": "Lets five hens out one at a time and looks at each of their cards." },
+      { "from": "07:00", "to": "07:45", "who": ["hannah", "nell", "alfie"], "room": "kitchen", "at": "mending-table", "doing": "Have breakfast among broken spines. Ten words are spelt aloud, and one of them is library." },
+      { "from": "07:45", "to": "08:10", "who": ["hannah", "nell", "alfie"], "room": "hall", "at": "posted-list", "doing": "Look up the left shoe, fetch it from the piano stool, and turn a cardigan inside out." },
+      { "from": "08:10", "to": "15:25", "who": ["nell"], "room": "away", "at": "the village school", "doing": "Writes ten words, gets eight of them right, and stamps the back of her hand at break." },
+      { "from": "08:10", "to": "09:40", "who": ["hannah"], "room": "garden", "at": "library-lorry", "doing": "Sweeps the lorry from the back to the front and shakes out the doormat in the hedge." },
+      { "from": "08:10", "to": "09:40", "who": ["alfie"], "room": "garden", "at": "issue-desk", "doing": "Sits at the desk in the lorry, waves at the Row, and issues a clothes peg." },
+      { "from": "09:40", "to": "12:15", "who": ["hannah", "alfie"], "room": "kitchen", "at": "mending-table", "doing": "Paste linen on spines and hold them shut. He posts pegs through a hole in a cocoa tin, and she empties it again." },
+      { "from": "12:15", "to": "13:00", "who": ["hannah", "alfie"], "room": "greenhouse", "at": "five-buckets", "doing": "Empty the buckets in the right order. He puts one hand into each." },
+      { "from": "13:00", "to": "13:25", "who": ["callum", "hannah", "alfie"], "room": "kitchen", "at": "mending-table", "doing": "Eat soup. Callum has hung up the bag, put Alfie on the same hip, and uses the other hand." },
+      { "from": "13:25", "to": "15:25", "who": ["alfie"], "room": "alfie-room", "at": "nap-machine", "doing": "Sleeps from the third verse on, bottom in the air, then stands up and throws everything over the rail." },
+      { "from": "13:25", "to": "14:00", "who": ["callum"], "room": "alfie-room", "at": "nap-machine", "doing": "Stands beside the cot and waits for the place where something falls into the water." },
+      { "from": "13:25", "to": "15:10", "who": ["hannah"], "room": "kitchen", "at": "found-box", "doing": "Shakes returned books over the table one after another, and looks at what comes out." },
+      { "from": "14:00", "to": "15:25", "who": ["callum"], "room": "garden", "at": "water-lilies", "doing": "Lies on his stomach and picks dead leaves off the lilies, then mends the wire that is there because of the hens." },
+      { "from": "15:10", "to": "17:00", "who": ["hannah"], "room": "garden", "at": "library-lorry", "doing": "Packs five boxes for people who can no longer manage two steps, and changes her mind about one book in each." },
+      { "from": "15:25", "to": "17:00", "who": ["nell", "callum", "alfie"], "room": "garden", "at": "hen-library", "doing": "Open the hen library. Nell reads aloud and asks for quiet, Callum mucks out around her, Alfie feeds the card index to a hen.", "says": "Shush. I am reading." },
+      { "from": "17:00", "to": "17:45", "who": ["hannah", "callum", "nell", "alfie"], "room": "kitchen", "at": "mending-table", "doing": "Have tea at the white end. The frontier with the paste has moved by two plates." },
+      { "from": "17:45", "to": "18:20", "who": ["callum", "nell"], "room": "post-nook", "at": "sorting-frame", "doing": "Sort the letters from the pillar box, first by street, then by how much she likes them.", "says": "That is a widower. Look at the fours." },
+      { "from": "17:45", "to": "18:20", "who": ["hannah", "alfie"], "room": "veranda", "at": "pram", "doing": "Hand three people what is on the chair for them, while the bell of the pram is rung without a pause." },
+      { "from": "18:20", "to": "19:00", "who": ["callum", "alfie"], "room": "bathroom", "at": "bath-boot", "doing": "Bathe around the boot. Alfie pours water into it, and Callum tips it out." },
+      { "from": "18:20", "to": "19:40", "who": ["hannah", "nell"], "room": "nell-room", "at": "spectacled-bear", "doing": "Read as far as the last chapter, where the book changes hands. The bear is told the rest by Nell.", "says": "And then they all went home." },
+      { "from": "19:00", "to": "22:00", "who": ["alfie"], "room": "alfie-room", "at": "the cot", "doing": "Sleeps with somebody’s teaspoon in his fist." },
+      { "from": "19:00", "to": "22:00", "who": ["callum"], "room": "sitting-room", "at": "honeymoon-book", "doing": "Irons four aprons, looks at the dresser through the open door, and goes to bed at half past nine." },
+      { "from": "19:40", "to": "22:00", "who": ["nell"], "room": "nell-room", "at": "reading-lamp", "doing": "Lies under the bed with a bicycle lamp until about half past eight, and then on top of it." },
+      { "from": "19:40", "to": "22:00", "who": ["hannah"], "room": "sitting-room", "at": "the sofa", "doing": "Reads four first chapters and puts all of them on the top shelf." }
+    ],
+    "weekend": [
+      { "from": "06:30", "to": "08:00", "who": ["callum"], "room": "garden", "at": "hen-library", "doing": "Lets out the hens, reads the sign, and does not talk while he collects the eggs." },
+      { "from": "07:00", "to": "08:00", "who": ["hannah"], "room": "bedroom", "at": "the bed", "doing": "Lies in the warm half with a first chapter on her face." },
+      { "from": "07:00", "to": "08:00", "who": ["nell", "alfie"], "room": "nell-room", "at": "date-stamp", "doing": "Stamp his bare feet, left one today, right one in a fortnight." },
+      { "from": "08:00", "to": "09:30", "who": ["hannah", "callum", "nell", "alfie"], "room": "veranda", "at": "the long bench", "doing": "Eat pancakes in coats, and lift their cups to whoever comes past to post something." },
+      { "from": "09:30", "to": "12:00", "who": ["callum", "alfie"], "room": "greenhouse", "at": "strawberry-pots", "doing": "Tie up tomatoes with rubber bands from the sorting office. Alfie looks for red." },
+      { "from": "09:30", "to": "12:00", "who": ["nell"], "room": "garden", "at": "hen-library", "doing": "Makes out new cards for all five and has a word with the two who are overdue.", "says": "Two weeks for people, three for hens." },
+      { "from": "09:30", "to": "12:00", "who": ["hannah"], "room": "kitchen", "at": "stop-map", "doing": "Pastes labels, looks up at the map now and then, and says a name aloud." },
+      { "from": "12:00", "to": "12:30", "who": ["callum", "nell"], "room": "garden", "at": "water-lilies", "doing": "Take the picture for her grandfather. A hen is held out of it." },
+      { "from": "12:00", "to": "12:30", "who": ["hannah", "alfie"], "room": "kitchen", "at": "toaster", "doing": "Lay the table for more people than she knows of, and find a fork where it should not be." },
+      { "from": "12:30", "to": "14:30", "who": ["hannah", "callum", "nell", "alfie"], "room": "kitchen", "at": "mending-table", "doing": "Have Sunday lunch with her parents and whoever has knocked. Her father turns the cushion before he sits down." },
+      { "from": "14:30", "to": "16:00", "who": ["alfie"], "room": "alfie-room", "at": "nap-machine", "doing": "Sleeps through two boys, a tap and a splash." },
+      { "from": "14:30", "to": "16:00", "who": ["hannah", "callum"], "room": "sitting-room", "at": "armchair", "doing": "Drink coffee round her father, who looks at the pond and tells them how it was done." },
+      { "from": "14:30", "to": "16:00", "who": ["nell"], "room": "garden", "at": "pillar-box", "doing": "Sits on the steps with a list and tells people who post something when it will arrive." },
+      { "from": "16:00", "to": "17:30", "who": ["hannah", "callum", "nell", "alfie"], "room": "garden", "at": "the gazebo", "doing": "Play shops. Alfie buys the same spoon seven times." },
+      { "from": "17:30", "to": "19:00", "who": ["hannah", "callum", "nell", "alfie"], "room": "kitchen", "at": "mending-table", "doing": "Eat boiled eggs with yesterday’s date on them, and play cards against the paste." },
+      { "from": "19:00", "to": "22:00", "who": ["alfie"], "room": "alfie-room", "at": "the cot", "doing": "Sleeps with a clothes peg on each sleeve." },
+      { "from": "19:00", "to": "20:00", "who": ["hannah", "nell"], "room": "nell-room", "at": "spectacled-bear", "doing": "Read in turns. Then the stops are said aloud, all of them, and Nell corrects the order." },
+      { "from": "19:00", "to": "22:00", "who": ["callum"], "room": "garden-bay", "at": "the chair for longer letters", "doing": "Writes a date and a name on a sheet of paper, looks out at the hens’ ladder, and folds the sheet." },
+      { "from": "20:00", "to": "22:00", "who": ["nell"], "room": "nell-room", "at": "the bed", "doing": "Sleeps on her stomach, with today’s date on her cheek, the wrong way round." },
+      { "from": "20:00", "to": "22:00", "who": ["hannah"], "room": "bathroom", "at": "bath-boot", "doing": "Lies in the bath with a novel and her heels on either side of a boot." }
+    ]
+  },
+  "scenes": [
+    { "id": "two-pages-of-three", "title": "Two pages of three", "when": "18:20 on a Thursday in January", "who": ["hannah", "callum", "nell"], "room": "kitchen", "at": "mending-table", "happens": "The mobile library will end in August, writes the county, unless sixty more people borrow by the end of July. That is page one. Staff may not ask anybody to, says page two. Hannah reads it aloud between the potatoes and the pudding. The third page she folds up and puts back into the envelope. It will only be the ending. Nell wants to know whether hens are staff. No. And whether she is. They look at her.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-chapter-more", "title": "One chapter more", "when": "19:10 on a Sunday in February", "who": ["nell", "hannah"], "room": "nell-room", "at": "spectacled-bear", "happens": "And then they all went home, reads Hannah, shuts the book and puts out the lamp. Nell puts it on again. She can read now, and she has looked. There is another chapter. She pulls them off the shelf: in this one too, and in this one, and in the one with the donkey. Seven books in which nobody went home at all. Hannah stands with her hand on the switch. And the donkey, she asks, after a time.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "keys-see-toast", "title": "Keys, see under toast", "when": "07:40 on a Monday in March", "who": ["hannah", "nell", "alfie"], "room": "hall", "at": "posted-list", "happens": "The library is due at Low Wend at half past eight, and its key is not on the nail. Hannah has looked in both shoes. Nell waits until somebody asks the librarian, and opens her inventory. Shoe: piano stool. Other shoe: greenhouse, third pot. Keys: toaster, Tuesday. It is Monday, says Hannah. Nell scrolls up. Keys: pillar box, this morning. The pillar box has one key. It is on Callum’s belt, and Callum is at letter box fifty-one.", "app": "homebox", "service": "sortly", "why": "A service for warehouses has a field for what the toaster is worth. The list at home is kept by somebody who knows her brother.", "agent": null, "approval": null, "xr": null },
+    { "id": "three-steps", "title": "Three steps, one spoon", "when": "16:20 on a cold bright Sunday in April", "who": ["alfie", "callum", "nell"], "room": "garden", "at": "pillar-box", "happens": "For weeks they have all been waiting for this with a camera. At the moment nobody has one. Alfie is holding on to the veranda rail, a teaspoon in his other hand. He lets go. One. Two, very wide. Three. Callum is on his knees with his arms out. Alfie goes past him, reaches up and posts the spoon. Then he claps. Nell fetches the key and ties a label to the spoon: the date, first steps, on loan.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "lunch-for-the-libary", "title": "Lunch for the libary", "when": "13:00 on a Sunday in May", "who": ["hannah", "nell", "callum", "alfie"], "room": "veranda", "at": "pram", "happens": "A dozen people are standing on the veranda with bowls. They had a card: Lunch for the libary, Sunday at one. Hannah thinks of her chicken, which is small. One after another they take her aside and mention, between the two of them, that there is an r missing. She thanks them. She may not say more than that. Beside her stands Nell and asks whether they would like to borrow a dictionary. By four there are none left.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "silence-one", "title": "Silence, one", "when": "17:20 on a Friday in May", "who": ["callum", "hannah", "nell", "alfie"], "room": "kitchen", "at": "mending-table", "happens": "All of them scribble on the shopping list, and Mallow tidies it up. Bananas: four wishes, one bunch. One line it cannot place. Silence, one. Callum looks round the door. Hannah sits among her broken spines, Alfie on her feet, and Nell reads aloud and tells everybody to shush. He approves the bananas. He takes a child under each arm, carries them out to the hens and shuts the door with his foot. That line he ticks off himself.", "app": "kitchenowl", "service": null, "why": "The rented list knew before the grandparents did that they would need a pram. This one is at home, and when a line makes no sense somebody is asked.", "agent": "callum", "approval": "callum", "xr": null },
+    { "id": "postage-one-strawberry", "title": "Postage, one strawberry", "when": "17:50 on a dry evening in June", "who": ["callum", "nell", "alfie"], "room": "garden", "at": "pillar-box", "happens": "The first strawberry was there at four, under its umbrella, and at five it was gone. Alfie shows two red hands. It has landed on a letter from number four to number twenty-two, and Nell wants to wash it off. It has an address on it, says Callum. It has to go. Two days later there is an answer in the box. On the back, where a postman cannot help reading it, stands: thank you for the strawberry.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "dear-miss-duchess", "title": "Dear Miss Duchess", "when": "12:55 on a Tuesday in June", "who": ["callum"], "room": "hall", "at": "post-bag", "happens": "Between a seed catalogue and the telephone bill lies a letter with the county’s crest: Miss Duchess Whitaker, 17 Thistledown Row. Callum delivers it. Indoors he opens it, as the householder. The county congratulates her: no other new reader in Cobblesby has borrowed as much since March. Enclosed: a voucher for the swimming baths. He looks out of the window. She is standing in the lettuces. He begins to count on his fingers the others that have tickets.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-lilies-were-pink", "title": "In 1994 they were pink", "when": "21:10 on a hot Saturday in June", "who": ["callum"], "room": "garden", "at": "water-lilies", "happens": "The pond has fallen by a hand and a half, and the lilies are brown. Tomorrow Hannah’s father expects his picture. Callum lies on his stomach at the edge and looks for an old one to send. In 1991 the lilies are white, in 1994 pink, in 2012 yellow. He puts in an arm, up to the shoulder. The roots stand in a pot with a price on it. Ask for Trevor, whispers his mother-in-law on the telephone.", "app": "photoprism", "service": "google-photos", "why": "Her parents’ albums were on a rented page that sorted them by faces. In thirty years nobody had sorted them by lilies. Now they are in the house that has the pond.", "agent": null, "approval": null, "xr": null },
+    { "id": "fifty-six-and-five", "title": "Fifty-six people and five hens", "when": "19:05 on a wet Thursday in July", "who": ["hannah", "nell", "callum"], "room": "kitchen", "at": "stop-map", "happens": "Sixty were needed, and since March there are sixty-one. Five of the new readers have no date of birth, and all five live at 17 Thistledown Row. As it cannot be established which of them are hens, reads Hannah, none will be counted. Nobody laughs. It drips in the greenhouse. Could one not tell them which ones, asks Nell. One could, says Hannah. Then it would be fifty-six. Nell pulls the string with the stamp off over her head.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-inside-pocket", "title": "The inside pocket", "when": "17:55 on the next day, a Friday", "who": ["callum"], "room": "post-nook", "at": "sorting-frame", "happens": "Nell has no time, so he sorts alone. Under the letters lies a padded envelope, addressed in capitals to the county. When he turns it over, something goes thump. On the back it says: I do not need this any more, N. Whitaker. It has an address on it. He sorts the others, street by street. Then he puts on his jacket, although he is not going anywhere, pushes the envelope into the inside pocket, and does up the button.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "renewed", "title": "Something against him", "when": "20:50 on the last day of July", "who": ["callum", "hannah"], "room": "garden", "at": "library-lorry", "happens": "Callum climbs the two steps with the honeymoon book under his jacket. He is years overdue and would like to hand himself in. Hannah opens the cover. It is stamped for every three weeks, and under each full label she has stuck another. It unfolds down to her knees. He has not been late for one day. But you keep telling me, says Callum. I had to have something against you, she says, and stamps it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "how-it-ends", "title": "She is not told how it ends", "when": "21:20 on 13 August", "who": ["hannah", "nell"], "room": "garden-bay", "at": "core", "happens": "It is too hot to sleep. Hannah wants the county’s letters filed and out of the way. The first one has three pages, Biscotti reports. She knows. It has been told never to say how things end, it adds. Hannah looks at the envelope. Then she calls up the stairs. Nell comes down in her nightdress and reads, her finger under the line: objections until noon on 14 August. She looks at the back of her hand. That is tomorrow.", "app": "paperless", "service": "evernote", "why": "The letters used to be scattered over three accounts, one of which belonged to her work. In the house they are in one place, with all their pages.", "agent": "hannah", "approval": "hannah", "xr": null },
+    { "id": "i-am-not-a-hen", "title": "I am not a hen", "when": "10:50 on 14 August", "who": ["callum", "hannah", "nell"], "room": "kitchen", "at": "mending-table", "happens": "Today Callum has rung at doors where he had no letter. He empties his bag on to the table: fifty-six slips, each with a date of birth and the same sentence in another hand. I am not a hen. He sorts them, he cannot help it. A widower. A solicitor. A child, with assistance. Outside Hannah starts the lorry. Nell smooths out the last slip, from Mr Thripp at number four. He has added: as far as I can judge.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "two-places-that-touch", "title": "Two places that touch", "when": "17:50 on a Tuesday in September", "who": ["nell", "callum"], "room": "kitchen", "at": "stop-map", "happens": "Nell has laid the county on the kitchen table as a small map and marked a place for every address from the pillar box. Most lie beyond the hills. Two are in the Row itself, and they touch. Number four and number twenty-two, says Nell, there and back, every week since June. Callum looks at it. Who writes to whom is their business, he says, and not the postman’s. Nell takes the places off again. Those two last.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Atlas", "sees": "The county as a map spread over a kitchen table like a cloth, its hills no higher than folds, with small markers in villages and farmyards. Two of them stand in one street, shoulder to shoulder." } },
+    { "id": "two-boys-in-a-bath", "title": "F. and C., bath", "when": "13:30 on a Monday in October", "who": ["callum", "alfie"], "room": "alfie-room", "at": "nap-machine", "happens": "The nap song comes from a cassette: two boys in a bath in 1998, a running tap, a song about herrings. One sings high, the other low. At the third verse Alfie’s eyes close. In the fifth the low one forgets the words, and the high one laughs until something large falls into the water. After the splash Callum could go. He lets it run on, to where a voice says, quite close to the microphone: again, Cal?", "app": "navidrome", "service": "spotify", "why": "No rented library has this song, and the tape would not have lasted another winter of naps. Now the recording is in the house, and the cassette may rest.", "agent": null, "approval": null, "xr": null },
+    { "id": "one-jar-contested", "title": "One jar, contested", "when": "15:20 on a Sunday in October", "who": ["callum", "hannah"], "room": "sitting-room", "at": "armchair", "happens": "Since the exchange a list says who paid for what in the other’s house: half a boiler there, seventeen panes here. It comes out even, except for a jar of damson jam, which Hannah’s father had merely left in the pantry. He gets out of the armchair and fetches it. It has been eaten, and washed. Callum counts the panes. But I must say, says the old man, the lilies have never been better. His wife sees to the coffee.", "app": "spliit", "service": "splitwise", "why": "The rented list had wanted all four of them to sign up, and her father does not sign up. Now one of them types and the others contradict.", "agent": null, "approval": null, "xr": null },
+    { "id": "cushion", "title": "Nine hens", "when": "16:10 on a Saturday in October", "who": ["nell", "callum"], "room": "garden", "at": "hen-library", "happens": "The stamp has come back, with a yellow sticker: return to sender. So the hens are to have a proper library, and Nell has walked round the hen house with the telephone. The model stands on the lid of the corn bin: one ladder, five nest boxes, nine hens. Callum looks over the wire and counts five. They came along to see what I was doing, says Nell. Only Duchess is in there once. She had refused to get up.", "app": "ci-web-xr-scan", "service": null, "why": "They could have sent pictures to a shop that sells hen houses. The plan is made at home, by the person who knows who reads what, and who can count.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "A hen house no larger than a bread bin, standing on a lid: a ladder, an orange crate, five boxes, and nine times the word hen, four of them close behind one another." } },
+    { "id": "four-centimetres", "title": "Nothing over four centimetres", "when": "14:10 on a Friday in November", "who": ["hannah", "callum", "alfie"], "room": "hall", "at": "slot-gauge", "happens": "Twelve stops are gone. Four of them can be reached with a pram, and nothing in the rules says that a pram may not carry books. Callum has sawn a slot in a board, the size of a letter box, and Hannah tries what goes through. Poems do. Bees do. The Russians do not. Alfie, in the pram, has understood it before anybody. He takes the bees out of her hand and posts them on to his father’s foot.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "it-has-to-go", "title": "It has to go", "when": "18:00 on 22 November", "who": ["callum", "nell"], "room": "garden", "at": "pillar-box", "happens": "For seven years Callum has not been able to post a letter to his brother. Delivering one is another matter. So last night, in the first frost, in slippers, he put it through the slot of his own pillar box and heard it fall. Now he unlocks the box with Nell. She reads out the addresses. Number six. Number thirty. Then she holds one up to the lamp. This is from you. It has an address on it, says Callum.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "number-seventeen-last", "title": "Number seventeen comes last", "when": "12:50 on 23 December", "who": ["callum"], "room": "hall", "at": "post-bag", "happens": "At ten to six Fraser’s answer was in his hand at the sorting frame, the seventeen leaning to starboard. He put it where it belonged, after number fifteen. He has carried it through the snow past all the other doors, for he never opens a letter before its turn. Now he stands outside his own. He pushes it through the slot and hears it drop into the basket. Then he goes in, wipes his feet, and picks it up.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "a-list-of-brushes", "title": "A list of brushes", "when": "22:20 on the last Sunday in December", "who": ["hannah", "callum"], "room": "sitting-room", "at": "honeymoon-book", "happens": "Hannah has the lighthouse book on her knees, open at the crab claw. She breathes in like somebody on a diving board. She reads the last chapter aloud. It is a list of brushes. Flue brush, two. Lamp brush, soft, one. Brush for the stairs. Brush for the brushes. There are twenty-three, and she gives each its due, while Callum listens with his eyes shut. At the end she turns the page, to see whether there are any more.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Hannah, who once learnt from a shopping list that she was going to be congratulated", "situation": "Four people and one grandmother write on the same list, at all hours, some of them with jam on their fingers.", "want": "a list in the house that holds what was written on it and otherwise says nothing", "so that": "whatever is news in this family is told by somebody at the table", "app": "kitchenowl", "good": "Everything on the list was put there by a person in the family, each of them sees the same list, and nothing else stands beside it." },
+    { "as": "Nell, who knows where her brother puts things", "situation": "It is twenty to eight, something is missing, and three people are asking her at the same time.", "want": "to look up an object and see the place where it went in", "so that": "nobody has to turn the piano stool upside down on suspicion", "app": "homebox", "good": "A search for keys brings up one entry with its place and her note, and Nell can change the place with one hand." },
+    { "as": "Callum, who has to send a picture of living lilies by Sunday noon", "situation": "Thirty years of albums have been scanned, nobody has written on them what they show, and the pond is brown.", "want": "to find all the pictures of the pond and see them in the order of the years", "so that": "he understands what his mother-in-law has been doing since 1994", "app": "photoprism", "good": "A search for the pond brings up the lilies from 1991 on. White, pink, white and yellow can be laid side by side." },
+    { "as": "Hannah, who does not read endings, not even in official letters", "situation": "A letter from the county lies in the drawer, and a date in it would be important to three people and five hens.", "want": "to have every page of a letter in the file, and to be told how many there are", "so that": "somebody else can read the last one in time", "app": "paperless", "good": "The letter appears with three pages. A search for objections finds it, and the line with the date can be read on page three." },
+    { "as": "Hannah, who wants to have the right books on the van on Wednesday", "situation": "She has noted what she saw, wet cuffs, a whistle, a door shut with a foot, and she wants to name nobody.", "want": "three suggestions for each note, and a line for her own guess", "so that": "she can disagree with something", "app": "ci-hermes", "good": "No suggestion contains a name or a place. Beside each note stands what she has decided in the end, and it is often something else." },
+    { "as": "Callum, who knows a recording by heart that cannot be bought", "situation": "It is half past one, Alfie is standing up in the cot, and the cassette is getting thinner every winter.", "want": "to start two boys and a running tap from the shelf over the cot", "so that": "one of them sleeps, and the other can listen to the end", "app": "navidrome", "good": "The song starts at the tap, runs without a gap through the splash, and stops after the last words." },
+    { "as": "Callum, whose father-in-law does not sign up for things", "situation": "Two households have been paying for each other’s boilers and panes for two years, and on Sunday it is to be settled over coffee.", "want": "one shared list to which all four can object without having an account", "so that": "it is about the jam and not about the arithmetic", "app": "spliit", "good": "Every line shows who paid and for which house. After the panes and the boiler the difference is nought, and the jam stands there as a note." },
+    { "as": "Callum, who is on his round when it gets too warm in the greenhouse", "situation": "By ten in the morning the glass is hot, the strawberries hang their leaves, and nobody is at home.", "want": "the fan to come on at ten, and not at all when it is raining in", "so that": "the strawberries last until Alfie finds them", "app": "home-assistant", "good": "On a dry day the fan is running at five past ten. When the sensor in the third bucket is wet, it stays off, and the history shows why." }
+  ]
+}

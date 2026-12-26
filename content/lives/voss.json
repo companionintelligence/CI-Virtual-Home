@@ -1,0 +1,381 @@
+{
+  "v": 1,
+  "slug": "voss",
+  "place": "corner-penthouse",
+  "kind": "family",
+  "logline": "Takumi mends bicycles and is secretly building one for his wife. Esperanza helps couples to tell each other the truth, and has never told him that she cannot ride. Each daughter knows one half.",
+  "story": "On the roof of the offices at Pedlar’s Corner stands a bungalow that nobody wanted, because it leaked. Esperanza read the contract, Takumi found the leak, and the bicycle shop at the bottom was his already. By now the roof is tight, except when the wind is in the west. On every door handle there hangs a towel.\n\nEsperanza is a family-law solicitor and walks to court, very fast. For twenty-one years Takumi has been pushing his bicycle along beside her, because he thinks that she likes to talk. He can hear a loose spoke from three floors up. It has never struck him that he has not once seen her sitting on a saddle.\n\nIn January a dark green frame appears on two pegs over the hearth. It belongs to a customer, he says. It is exactly her size. In August they will have been married for twenty years, and in the evenings he and Anouk are in the workshop, painting.\n\nOn Thursdays after ten, when the yard behind the bins is empty, Yara holds a saddle and tells her mother to look up. They have been doing that since the autumn. Yara is fourteen and has sworn to say nothing. Anouk is sixteen and has sworn the same, about something else. Between the workshop and the yard there is one door with one bolt, and on Thursdays the rubbish has to go out.",
+  "object": {
+    "thing": "A dark green bicycle frame on two oak pegs, slim and still without wheels, a brown repair tag on the top tube: customer’s, to be fetched in August.",
+    "room": "living-room",
+    "why": "Takumi filed the joints by hand and then hung it over the hearth, because nobody in this family looks for a thing that is right in front of them. Everybody has noticed whose size it is: the daughters, the postman, the chimney sweep. Esperanza only said that the green goes well with the sofa."
+  },
+  "thread": {
+    "question": "For their twentieth wedding anniversary Takumi is secretly building his wife a bicycle. Esperanza has never told him that she cannot ride one. Which of them will find out first?",
+    "beats": [
+      { "month": "January", "what": "A green frame is hanging over the hearth. A customer’s, says Takumi. Esperanza asks for the name. That is confidential, he says, and that is something she respects." },
+      { "month": "February", "what": "Thirteen cargo bikes have to give back their batteries. The crates stand in sand in the yard, and on Thursday nights Esperanza learns to steer round them." },
+      { "month": "May", "what": "She gets round all thirteen. Yara is leaning against the wall, eating an apple. She has not been holding on since the Thursday before." },
+      { "month": "June", "what": "Takumi finds a row of black teeth on her trousers and thinks that she has seen the bicycle. You know, he says. She thinks that he means the other thing. Both are relieved.", "turn": "funny" },
+      { "month": "July", "what": "In the wet yard the bicycle goes one way and Esperanza the other. The wrist is in a splint until August.", "turn": "wrong" },
+      { "month": "July", "what": "On the stairs each of the sisters writes her half on a repair tag. They swap on three." },
+      { "month": "August", "what": "The green bicycle is standing in front of the hearth. But you knew, says Takumi. I knew that you knew, says Esperanza. Knew what, he asks." },
+      { "month": "December", "what": "At the very back of the till lies the tag from the day on which they met. Tyres as new, it says, in his handwriting. Came on foot." }
+    ]
+  },
+  "people": [
+    {
+      "id": "esperanza",
+      "name": "Esperanza",
+      "age": 47,
+      "role": "Solicitor for other people’s marriages, and a pedestrian",
+      "archetype": "lawyer",
+      "look": {
+        "build": "Long legs, a long neck, and a back like a ruler that somebody has stood on end.",
+        "hair": "Black with one white strand. Pinned up before the judge, down at the first street corner.",
+        "clothes": "A dark suit with running shoes. The other shoes are in the bag, for the last ten steps.",
+        "carries": "A file under her arm, the way other people carry a loaf.",
+        "moves": "At a pace at which others would have taken the bicycle."
+      },
+      "past": "For Esperanza’s seventh birthday there was to be a bicycle. Her parents had just separated, and each of them could prove that they had paid for it. So for two years it stood in a solicitor’s cellar with a label round its neck: one child’s bicycle, blue, disputed. When it was handed over she was nine, and the saddle came up to her knee. She said that she preferred walking. Later she studied law, and she is known for settling things before the children have outgrown them. She told the story of the label at her final examination. She has not told it at home.",
+      "job": {
+        "title": "Family-law solicitor in a practice of two",
+        "at": "Two rooms over a chemist’s in Sable Court, and on Fridays the old lift room at home",
+        "since": "Nineteen years",
+        "week": "On Mondays and Wednesdays clients, an hour each, with a carafe and a box of handkerchiefs. On Tuesdays and Thursdays court at ten, on foot, the bundle on her back. On Fridays she writes at home with the door shut: who gets the house, who gets the children in the autumn holidays, who gets the dog. Every agreement begins with the one sentence on which both of them already agree. Sometimes that is the date. After six nobody rings any more, apart from those who are sitting in a car.",
+        "tools": ["index tabs in six colours", "a carafe and two glasses", "a box of handkerchiefs, within reach but not in sight", "the school holidays for the next five years", "a red pencil", "running shoes"],
+        "people": "Her partner Gwen does the wills, because the dead do not interrupt. There is a judge who looks over his glasses, and on the other side it is mostly the same three colleagues.",
+        "hard": "When both of them are right. Then she has to write down at what time a birthday changes hands.",
+        "proud": "An agreement that fitted on one page. Both of them had it framed, one copy each."
+      },
+      "loves": ["The long way home", "A sentence that both sides will sign", "Umbrellas that can be used as a pointer", "Cross-examining melons"],
+      "avoids": ["The question whether she is coming along on Sunday", "Oil", "Bicycle shops, apart from this one"],
+      "habits": ["Answers a question with a question", "Counts her reasons on her fingers and keeps back the thumb", "Walks round the table while she is on the telephone", "Reads the small print on the porridge oats"],
+      "worry": "That one day he will simply ask. To a direct question she does not lie.",
+      "wish": "To ride past the shop window once, as though it were nothing.",
+      "with": [
+        { "id": "takumi", "how": "For twenty-one years he has been pushing a bicycle along beside her. She thinks that he is being considerate." },
+        { "id": "anouk", "how": "She asks Anouk how the siege is going, as she would ask a colleague about a case, and gets answers that one could use in court." },
+        { "id": "yara", "how": "Yara holds the saddle and says look up. It is what Esperanza tells her before every debate, and so far it has helped neither of them." }
+      ],
+      "says": [
+        "What exactly did you see?",
+        "That is not an answer, that is a paragraph.",
+        "I would rather walk.",
+        "Can anybody confirm that?"
+      ],
+      "before": "A client was sitting in front of Esperanza, and between them lay the recorder. Where is that kept, he asked. She did not know. She wrote to the firm from which she rented it. The answer was friendly and had seven paragraphs. It spoke of trust, of care, of a large family of customers. She went through it with the red pencil and underlined every place that was named. There was none. She wrote again and received a questionnaire about whether she had been satisfied with the answer. On the following Monday she told the client: in my living room, on the console, beside the cycle helmets.",
+      "companion": {
+        "name": "Proviso",
+        "runtime": "Hermes",
+        "character": "Precise and brisk. Proviso puts the most important thing first and leaves out good morning. From Esperanza it has learnt to ask who says so.",
+        "does": "Drafts letters and agreements from her notes and marks each place where something has only been claimed. Puts the exhibits in the order of her index. She reads every line before it counts.",
+        "never": "It gives no client advice, and writes to nobody. It has not been told what is being practised in the yard.",
+        "dialogue": [
+          "Proviso: Clause nine says: the usual.",
+          "Esperanza: That is what they both told me.",
+          "Proviso: Separately?",
+          "Esperanza: Separately.",
+          "Proviso: Then they mean two different things.",
+          "Esperanza: Leave a gap. I shall ask."
+        ]
+      }
+    },
+    {
+      "id": "takumi",
+      "name": "Takumi",
+      "age": 45,
+      "role": "Hears a loose spoke from three floors up, and otherwise not much",
+      "archetype": "business-owner",
+      "look": {
+        "build": "Short and wide, with forearms like other people’s calves.",
+        "hair": "Thick, grey at the sides, with a pencil in it, and a black fingerprint on the forehead.",
+        "clothes": "A blue work jacket that shines. Under it every morning a clean white shirt, for which nobody knows a reason.",
+        "carries": "A spoke key in his trouser pocket, which he turns when he is thinking.",
+        "moves": "With his head on one side, in the direction of a noise."
+      },
+      "past": "Takumi was going to be a piano tuner. He had the ears for it, but not the patience for the owners, who always wanted to play him something afterwards. In one hall a bicycle was leaning, and in passing he plucked a spoke. It was flat. While the lady of the house looked for her purse he tuned the whole wheel, and it ran as if it were alone in the world. On the Monday he asked at the shop on the corner whether they needed anybody. Two years later a young woman pushed a bicycle in through the door. The chain had come off, she said.",
+      "job": {
+        "title": "Bicycle mechanic with a corner shop",
+        "at": "Pedlar’s Corner, ground floor: shop in front, workshop behind, and behind that the yard",
+        "since": "Twenty-three years, at first with a broom",
+        "week": "Shutters up at half past seven. Until ten the repairs that were promised for yesterday. After that customers, who as a rule bring him a noise and imitate it. On Tuesdays he builds wheels, with the radio off. On Fridays he counts inner tubes. On Saturdays Anouk stands at the second stand. On the first warm Saturday of the year the queue goes round the building, and from then until the end of June lunch is a word. Hire bicycles go out at the weekend and come back with sand in them.",
+        "tools": ["a spoke key worn round", "a wheel stand with a bell on it", "a tuning fork that he does not need", "chalk", "green soap with grit in it", "brown tags with string", "a broom handle with a hook, for the ceiling"],
+        "people": "Nobody is above him except the weather. About thirty customers a week, and most of them apologise for their bicycle before they have come in.",
+        "hard": "Telling somebody that it is not worth mending. As a rule he mends it, and tells them then.",
+        "proud": "A pair of wheels that have been carrying the same midwife for sixteen years. He hears her at the lights and puts the kettle on."
+      },
+      "loves": ["Thirty-two spokes with one opinion", "The first warm Saturday", "Rust, if it is honest", "People who come only to pump up a tyre"],
+      "avoids": ["Things that are glued", "The word e-mobility", "Being asked straight out"],
+      "habits": ["Plucks every wheel that he passes", "Wipes his hands before he goes to the telephone, and then on the telephone", "Lifts parked bicycles by a finger’s breadth to see what they are like", "Says that he will be up in a moment"],
+      "worry": "That the frame is one size too small. He can hardly ask.",
+      "wish": "To ride to the sea beside her, for once without pushing.",
+      "with": [
+        { "id": "esperanza", "how": "He thinks that she walks because one can talk better that way. It has taught him a good deal about divorce." },
+        { "id": "anouk", "how": "She holds the spray gun more steadily than he does. They talk only about dust and temperature, and that is how he knows when something is wrong." },
+        { "id": "yara", "how": "She asks him what he thinks and then defends the opposite. She has convinced him of three things that he still does not believe." }
+      ],
+      "says": [
+        "Do you hear that?",
+        "Who put this on?",
+        "It is a customer’s.",
+        "That is not a noise, that is a bearing."
+      ],
+      "before": "On the first warm Saturday, the year before last, the rented repair list stood still. We are making things better for you, it said on the screen, please come back tomorrow. In front of the door stood thirty people with bicycles, and behind the counter stood fifty bicycles without people. Takumi fetched the chalk. He wrote the names on the saddles and the noises on the tyres, and by noon it was going rather well. Towards three it began to rain. Since then there have been tags made of card again, and the list belonging to them is upstairs in the living room, where on Saturdays nobody makes anything better.",
+      "companion": {
+        "name": "Mudguard",
+        "runtime": "OpenClaw",
+        "character": "Steady and practical. Mudguard speaks like somebody who is holding a torch for you: a little to the left, that one, yes.",
+        "does": "Fills in return forms and orders on the suppliers’ pages, line by line, and stops before the last button. Lists the repairs for the day in the order in which they were promised.",
+        "never": "It orders nothing and promises no customer a day. It does not know for whom the green frame is, because he has filed it under customer, too.",
+        "dialogue": [
+          "Mudguard: Six repairs for today, and one from Tuesday.",
+          "Takumi: What was wrong on Tuesday?",
+          "Mudguard: You wrote: it goes eek.",
+          "Takumi: And when does it go eek?",
+          "Mudguard: Uphill, on Sundays.",
+          "Takumi: Then it is him."
+        ]
+      }
+    },
+    {
+      "id": "anouk",
+      "name": "Anouk",
+      "age": 16,
+      "role": "Leads twenty-six people through a siege, and cannot get back a jumper",
+      "archetype": "gamer",
+      "look": {
+        "build": "Tall like her mother and broad like her father, and not yet sure who has won.",
+        "hair": "Shaved on one side, by herself, for a campaign in winter.",
+        "clothes": "Overalls with rolled-up sleeves, a jumper if she can find it. Green under the nails since January.",
+        "carries": "A small torch and an opinion on supply lines.",
+        "moves": "Quickly and without a sound on the stairs. In the shop she stands like a surgeon, hands up, elbows in."
+      },
+      "past": "When she was twelve Anouk had glandular fever and lay in bed for ten weeks. In a game that she knew nothing about somebody was needed to count the grain. She counted it, and she was the first one ever who did it properly. When she was well again they asked her to stay. Then the general had twins. For two weeks nobody gave an order, and in the end somebody asked the one with the grain. She put on her great-aunt’s voice, because her own trembled. My dears, she said, hold the left. She has not got rid of the voice since.",
+      "job": {
+        "title": "Year eleven pupil, Saturday mechanic and general",
+        "at": "Sable Court School, the second stand in the workshop, and a fortress",
+        "since": "The stand two years, the fortress three",
+        "week": "School from Monday to Friday, with physics, which she likes, and a tie, which she does not. On Saturdays from nine at the second stand: punctures, brakes, and children’s bicycles, for which she has the patience. In the evenings from seven until half past nine the guild, with a maths book beside it. In June exams. On Mondays, Thursdays and some Sundays she sprays with her father, as soon as the dust has settled.",
+        "tools": ["tyre levers", "a spray gun with a fine nozzle", "a headset in a knitted cover", "a map with pins", "sandpaper, down to two thousand"],
+        "people": "Twenty-six players in four time zones, among them a priest, a baker and a woman who is always just putting somebody to bed. At school a physics teacher who has guessed something.",
+        "hard": "Somebody wrote that he would have to stop, his wife was ill. She held the left without him for eight weeks and told nobody why.",
+        "proud": "The third coat of green. One sees no beginning in it, and her father held the lamp over it for a long time."
+      },
+      "loves": ["Campaigns that last until spring", "Dry air", "A brake that bites", "The smell of rubber in the morning"],
+      "avoids": ["Switching on the camera", "Being called young lady", "Dust"],
+      "habits": ["Calls grown-ups my dear by mistake", "Counts supplies, also in the refrigerator", "Breathes out before she presses", "Leaves notes on her wardrobe that begin with: Yara"],
+      "worry": "That one of them will find out, and that the left will then fall.",
+      "wish": "A lock for the wardrobe, or a winter in which Yara is warm enough.",
+      "with": [
+        { "id": "esperanza", "how": "She has recently begun to look at her mother when a bicycle goes past. Something about it does not fit, and she cannot put her finger on it." },
+        { "id": "takumi", "how": "In the evenings they stand in green fog and do not talk. It is the best part of the week, and both of them say that it is the dust." },
+        { "id": "yara", "how": "Yara has the jumper. Yara also knows something. Of the two, the jumper annoys her more." }
+      ],
+      "says": [
+        "Hold the left.",
+        "My dears.",
+        "That is my jumper.",
+        "Dust. Nobody move."
+      ],
+      "before": "The guild used to meet in a rented hall, with a rented voice, and one evening the hall wanted to know how old everybody was. One was to look into the camera, and it would guess. The priest was taken for a lady of thirty. The baker, who is sixty-three and has cheeks, was taken for twelve and put outside the door, in the middle of a siege, with the only key. Anouk was asked to wait her turn. While she was waiting they lost the east tower. The guild does without a hall now. The game runs on the Core in the living room, and nobody there looks at her face except Yara, because of the jumper.",
+      "companion": null
+    },
+    {
+      "id": "yara",
+      "name": "Yara",
+      "age": 14,
+      "role": "Argues for the other side, and holds the saddle on Thursdays",
+      "archetype": "educator",
+      "look": {
+        "build": "Small, quick and upright, like something that has been wound up.",
+        "hair": "Two plaits, which she undoes when it gets serious.",
+        "clothes": "A mustard-coloured jumper that reaches to her knees and does not belong to her.",
+        "carries": "Cards with numbers on them, and a kitchen timer that ticks in her pocket.",
+        "moves": "Stands up to speak, also at breakfast."
+      },
+      "past": "At the age of five Yara defended a spider. The family wanted to put it out of the bathroom window. She climbed on to the edge of the tub and spoke for the spider, for as long as the bath water stayed warm. It had been there first, it paid with flies, and nobody had heard its side. The spider was given until Thursday. That was nine years ago, and one of its descendants still lives behind the mirror. Since then there has been a rule in the house: whoever is accused may choose Yara. Most people do, even against each other.",
+      "job": {
+        "title": "Year nine pupil, second speaker and riding instructor",
+        "at": "Sable Court School, and on Thursday nights the yard behind the bins",
+        "since": "The debating team two years, the yard since October",
+        "week": "School every day, and Latin, because of the subordinate clauses. On Tuesdays and Fridays debating after lessons: seven minutes for, seven minutes against, and which of the two it is to be is drawn from a hat. On Saturdays there are competitions, by coach. On Thursdays after ten she lets down the saddle of her old bicycle, pushes the bins against the wall and waits until the light goes on in the stairwell. She has never taught anybody before. She has read about it.",
+        "tools": ["cards with numbers", "a kitchen timer in the shape of a hen", "a wooden spoon, to bang on the table", "an old bicycle with a low saddle", "a woollen glove, for holding on"],
+        "people": "A coach called Mr Birdwood, who says wonderful, and then what was wrong. A first speaker who cries when he wins. And one pupil who is forty-seven.",
+        "hard": "Watching somebody fall who always knows everything. One must not help too quickly.",
+        "proud": "She has kept two promises since October, and one of them is to herself."
+      },
+      "loves": ["The side that nobody wants", "The pause before a but", "Secrets, for their weight", "Knees with something on them"],
+      "avoids": ["Being asked what she really thinks", "Coaches with a toilet", "Losing on time"],
+      "habits": ["Says that she knows something, and then that she is not allowed to say it", "Raises her hand at table", "Wears things until they are hers", "Sets the timer when somebody else is talking"],
+      "worry": "That her mother will be good at it, and not need her on Thursdays.",
+      "wish": "That somebody would ask her straight out, so that she could refuse.",
+      "with": [
+        { "id": "esperanza", "how": "She has never before seen her mother unable to do something. She treats it like a very old vase." },
+        { "id": "takumi", "how": "She has asked him three times whether he has noticed anything. He said: the front wheel of the postman’s bicycle." },
+        { "id": "anouk", "how": "She borrows from Anouk what Anouk will not lend her. In return Anouk may always choose her as her defence." }
+      ],
+      "says": [
+        "Look up.",
+        "I am only saying what one could say.",
+        "I know something.",
+        "Objection."
+      ],
+      "before": null,
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "shop", "name": "Shop", "for": ["takumi", "anouk"], "m2": 34, "beside": ["workshop", "stairs"], "light": "From two streets, through panes as high as a door. In the evening a green sign.", "needs": "A corner that one can see into from both sides. A counter with an old till. Bicycles hanging from the ceiling, and a broom handle with a hook. Room for a queue that begins indoors. A pump on the outside wall, for anybody.", "feel": "Rubber, chain oil, a bell that somebody is trying out." },
+      { "id": "workshop", "name": "Workshop", "for": ["takumi", "anouk"], "m2": 18, "beside": ["shop"], "light": "From the yard, through wired glass, and at the stands from two lamps on arms.", "needs": "Two stands at two heights. A tent of shower curtains for spraying, with a fan. A door to the yard with a bolt on the inside. A rail for tools, and a bucket for those that have not found their way back to it.", "feel": "Green soap, warm metal, thinner, a radio switched off." },
+      { "id": "stairs", "name": "Stairs", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 6, "beside": ["terrace", "shop"], "light": "A skylight that hums when it rains.", "needs": "Steep, three floors, past two office doors that are locked by six, with a rope for hauling things up. A landing halfway on which two people can sit back to back. A light that clicks and that one can hear in the yard.", "feel": "Bicycle below, supper above, and in the middle both." },
+      { "id": "hall", "name": "Hall", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 7, "beside": ["office", "living-room", "wc", "terrace"], "light": "From the living room, right through, until the evening.", "needs": "A towel on every handle. A bench for changing shoes at a run. Hooks for four jackets, a row of helmets, and one free hook that nobody has explained.", "feel": "Shoe leather, wet wool, somebody counting reasons." },
+      { "id": "office", "name": "Office", "for": ["esperanza"], "m2": 12, "beside": ["hall"], "light": "From the yard side, high up. She has turned the desk so that she cannot see the yard.", "needs": "A door that really shuts. Shelves for files with tabs in six colours. A desk with nothing on it but one matter. A box file as deep as a helmet.", "feel": "Paper, coffee, a sentence being tried out." },
+      { "id": "living-room", "name": "Living room", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 31, "beside": ["kitchen", "terrace", "passage", "hall"], "light": "Broad windows to the south and the west, under tiles that are newer in one place. In the evening the street comes up, orange and blue.", "needs": "A hearth with a wide breast and two pegs. A sofa for a jury. A console with room for the Core and for helmets that do not belong there. A place where a bucket can stand when the wind is in the west.", "feel": "Wood smoke, a fan, rain finding its way." },
+      { "id": "kitchen", "name": "Kitchen", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 13, "beside": ["living-room"], "light": "Morning, straight on to the bread.", "needs": "A table for four with an edge on which one can bang a wooden spoon. A second sink, for hands. A row of tiles for the plan of who chooses supper. A window over the yard whose blind is down on Thursdays.", "feel": "Toast, green soap, an objection." },
+      { "id": "terrace", "name": "Front garden on the roof", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 22, "beside": ["living-room", "hall", "stairs"], "light": "All round, and wind from wherever it likes.", "needs": "Ten slabs to the front door, a lawn that can be mown with scissors, a white fence, two apple trees in troughs, a table for five, tubs with beans on spokes, a line for court trousers.", "feel": "Tar, cut grass, spokes ringing." },
+      { "id": "passage", "name": "Passage", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 5, "beside": ["bedroom", "anouk-room", "yara-room", "bathroom", "living-room"], "light": "None, apart from three cracks under doors.", "needs": "Two doors opposite each other, a neutral strip between them, and a chair for whoever is the judge.", "feel": "Carpet, whispering, a wardrobe being closed." },
+      { "id": "bedroom", "name": "Bedroom", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 14, "beside": ["passage"], "light": "East, over roofs.", "needs": "A bed under a slope. On her side a stack of paper, on his a row of small bearings. A wardrobe with two halves, white shirts and dark suits. The sound from the yard gets in here, and he sleeps on his good ear.", "feel": "Starch, lavender, a trace of thinner." },
+      { "id": "anouk-room", "name": "Anouk’s room", "for": ["anouk"], "m2": 10, "beside": ["passage"], "light": "From the street, through a blind with a map on it.", "needs": "A desk for two screens and a maths book. A wall for pins. A wardrobe with a hasp to which there is no lock. Room to march up and down, four steps each way.", "feel": "Rubber, peppermint, four time zones." },
+      { "id": "yara-room", "name": "Yara’s room", "for": ["yara"], "m2": 10, "beside": ["passage"], "light": "Afternoon, over the yard.", "needs": "A bed that is also a rostrum. A mirror as tall as a person, for the hands. A shelf for cups, one of which is for second place and stands in front. A window from which one can see whether the yard is empty.", "feel": "Pencils, apple cores, wool that belongs to somebody else." },
+      { "id": "bathroom", "name": "Bathroom", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 6, "beside": ["passage"], "light": "A roof light with a leaf on it.", "needs": "A tub from whose edge one can speak. A mirror that stands a finger’s breadth away from the wall, because somebody lives behind it.", "feel": "Soap, steam, a thread across the corner." },
+      { "id": "wc", "name": "Toilet", "for": ["esperanza", "takumi", "anouk", "yara"], "m2": 2, "beside": ["hall"], "light": "A small high window, and in it the top of an apple tree.", "needs": "A towel. A second towel, for the first one. The rules of debate in a frame.", "feel": "Lemon, and rubber that somebody has brought up." }
+    ],
+    "outside": "A solemn block of nearly black brick, three floors high, and on top of it, as if somebody had put it down there for a moment, a cream bungalow with a tiled gable, a front door with a lamp, a lawn, a white fence and two apple trees. The caretaker’s brother built it in 1988, and nobody had asked him to. Underneath, at the corner, is the bicycle shop, with a window on each street and a pump on the wall that never stops being used. Behind the block there is a yard, five bins, a wall, a lamp that is too bright, and a round track that no bin lorry has made.",
+    "arrival": "One hears it first. Somebody is trying out a bell, somebody is plucking a spoke, and high up somebody is saying: objection. The way goes through the shop, past bicycles that hang from the ceiling like hams, and up the stairs, where one step out of three is black. At the top one comes out of a brick hut into the wind, and there is a front garden. One walks over ten slabs and rings. In the hall one is given a towel for the handle and asked for a reason for coming, and then a second one. Over the hearth hangs a green frame. Everybody looks to see whether one has noticed.",
+    "changed": "The flat had been empty for six years. Takumi lay on the roof for a week with a watering can until he had found the place, and then a second one. Esperanza had clause eleven put into the contract: the seller pays for every bucket. He has paid for two. The office used to be the lift room. They have never put in a bicycle lift, because the stairs are quicker, says Takumi, and because then somebody would have to carry something, says nobody.",
+    "rituals": [
+      "Supper is chosen in turn, and the choice is binding, but one may appeal.",
+      "Whoever is accused may choose Yara.",
+      "On Thursdays there is bread, and by nine everybody has something to do.",
+      "On the first warm Saturday the last person in the queue gets the cake."
+    ],
+    "sounds": [
+      "A spoke being plucked, and then its neighbour",
+      "Fast steps going away down the street",
+      "The bolt of the yard door",
+      "The hen, ringing after seven minutes"
+    ],
+    "unfinished": [
+      "The roof above the hearth, when the wind is in the west",
+      "A towel on every door, of which one is always missing",
+      "The case of the jumper",
+      "A green frame without wheels"
+    ]
+  },
+  "things": [
+    { "id": "green-frame", "thing": "A dark green bicycle frame on two oak pegs, slim, without wheels until August, a brown tag tied to the top tube: customer’s.", "room": "living-room", "at": "over the hearth, at eye level for somebody tall", "whose": "takumi", "why": "He says that it belongs to a customer. It is Esperanza’s size, and everybody has noticed but her.", "use": "Take it down with both hands, to dust it. Hang it up again as it was." },
+    { "id": "repair-tags", "thing": "Brown card tags on a row of thirty-six hooks, each with a name, a day and a noise in chalky handwriting.", "room": "shop", "at": "behind the counter, from Monday on the left to Saturday on the right", "whose": "takumi", "why": "Goes eek. Goes eek only on Sundays. Has stopped going eek, please look into it.", "use": "Read out the noise. Look at the person who made it." },
+    { "id": "old-till", "thing": "A cast-iron till with round keys, whose drawer springs out only if one hits it on the left.", "room": "shop", "at": "on the counter, screwed down", "whose": "takumi", "why": "He took it over with the shop. In the compartment at the very back he keeps what must not get lost, and then forgets it.", "use": "Hit it with the flat of the hand. Catch the drawer." },
+    { "id": "first-tag", "thing": "A brown repair tag, twenty-one years old, soft at the corners, the string still on it.", "room": "shop", "at": "at the very back of the till, under a foreign coin", "whose": "takumi", "why": "He wrote it on the day on which she came in. He has not read it since.", "use": "Hold it up to the light and read the last line twice.", "carried": true },
+    { "id": "wheel-stand", "thing": "A cast-iron stand for building wheels, with a brass bell that rings if a wheel is out by the thickness of a sheet of paper.", "room": "workshop", "at": "on the bench under the window", "whose": "takumi", "why": "He hears it before the bell does. The bell is for Anouk.", "use": "Spin the wheel. Shut your eyes. Say where." },
+    { "id": "spray-tent", "thing": "A tent made from three shower curtains and two broom handles, green on the inside like an aquarium, with a kitchen fan at the top.", "room": "workshop", "at": "in the corner by the yard door", "whose": "anouk", "why": "In here there have been five coats since January, each as thin as breath.", "use": "Wait until the dust has settled. Breathe out. Press." },
+    { "id": "yard-bolt", "thing": "An iron bolt on a steel door, oiled, polished by thumbs, with a rubbish bag beside it that is rather small for so much interest.", "room": "workshop", "at": "on the inside of the door to the yard", "whose": "all", "why": "On Thursdays there are two people on either side of it.", "use": "Cough before you draw it. Open it by a hand’s breadth." },
+    { "id": "delivery-bike", "thing": "A blue cargo bike with a wooden box, the shop’s name on it in white, and in the box a child’s seat for whoever wants a lift.", "room": "shop", "at": "beside the door, on the charger, until February", "whose": "takumi", "why": "It has fetched everything that the shop has ever sold and wanted back.", "use": "Sit in the box. Hold on to the sides. Say when." },
+    { "id": "battery-crates", "thing": "Thirteen grey crates filled with sand, in each of them a battery with a red sticker, numbered in chalk.", "room": "garden", "at": "in the yard, two paces apart, from February to the end of May", "whose": "takumi", "why": "They have to stand outdoors with room between them until the maker fetches them. It makes a very good course.", "use": "Left of the first, right of the second, and do not look at the third." },
+    { "id": "yard-bike", "thing": "A red bicycle for a twelve-year-old, the saddle right down, with a bent basket and a woollen glove over the end of the saddle.", "room": "garden", "at": "behind the bins, under a tarpaulin", "whose": "yara", "why": "Yara has long outgrown it. Nobody has asked why it is still ridden.", "use": "Hold the saddle by the glove. Walk along. Let go, and do not mention it." },
+    { "id": "five-bins", "thing": "Five bins on wheels, paper, glass, tins, leftovers and the rest, on each a stripe of chalk at the height of a handlebar.", "room": "garden", "at": "along the yard wall, on Thursdays a little further apart", "whose": "all", "why": "Paper is first gear, glass is for turning, and the rest is where one falls.", "use": "Push them against the wall without a sound. The glass goes last." },
+    { "id": "yard-lamp", "thing": "A floodlight that was meant for a building site, on an arm above the bins, with a switch on a string.", "room": "garden", "at": "on the back wall, since July", "whose": "takumi", "why": "He put it up because somebody had slipped on the stairs in the dark. That is what he thinks.", "use": "Pull the string. Shade your eyes. Say thank you." },
+    { "id": "door-towels", "thing": "A towel on every door handle, once white, now with a pattern of right hands.", "room": "hall", "at": "on every handle, right through the flat", "whose": "all", "why": "It was her condition when they moved in. It is in the contract, clause twelve.", "use": "Take hold of the handle through the towel. Leave your hand behind on it.", "carried": true },
+    { "id": "running-shoes", "thing": "Six pairs of running shoes in a row, all worn down at the outer edge of the heel, the oldest almost flat.", "room": "hall", "at": "under the bench, the fastest on the right", "whose": "esperanza", "why": "She needs three pairs a year. Takumi thinks that it is a hobby.", "use": "Lace them while standing. Be gone." },
+    { "id": "court-trousers", "thing": "Black court trousers with a sharp crease, and on the inside of the right leg a row of small black teeth.", "room": "terrace", "at": "on the line, inside out, since June", "whose": "esperanza", "why": "Thirty-two teeth, one after another. A mechanic can tell from that which bicycle it was, if he counts.", "use": "Turn the leg outwards. Count.", "carried": true },
+    { "id": "framed-letter", "thing": "A letter in a narrow frame, seven paragraphs, with red pencil in the margin: where? where? where?", "room": "office", "at": "where others have their certificate", "whose": "esperanza", "why": "It is the friendliest letter that she has ever received.", "use": "Read it aloud to a client who is afraid of long words." },
+    { "id": "precedents-box", "thing": "A black box file as deep as a bucket, with Precedents on the spine, and in it a white helmet and two bicycle clips.", "room": "office", "at": "on the bottom shelf, behind Maintenance", "whose": "esperanza", "why": "Nobody in this family opens a box that says Precedents.", "use": "Shut the door first. Put it on. Look in the window pane." },
+    { "id": "six-tabs", "thing": "A shelf with files in grey card, with tabs in six colours, and one single file without a tab.", "room": "office", "at": "along the long wall, up to the ceiling", "whose": "esperanza", "why": "Blue is the house, yellow the children, red whatever somebody has shouted.", "use": "Pull out a yellow one. Look up when the next holidays are." },
+    { "id": "leak-bucket", "thing": "An enamel bucket with a blue rim, on the inside pencil lines with dates and the direction of the wind.", "room": "living-room", "at": "behind the sofa, and in a west wind in front of it", "whose": "all", "why": "According to clause eleven the seller pays for it. It is the third.", "use": "Put it under the drip. Move it by a hand to the left. Listen." },
+    { "id": "jury-sofa", "thing": "A long grey sofa with four seats, of which each belongs to somebody, and a fifth that is called the witness.", "room": "living-room", "at": "opposite the hearth", "whose": "all", "why": "From here one has the frame in view. Nobody can say afterwards that they had not seen it.", "use": "Sit down on the fifth. Expect questions." },
+    { "id": "core", "thing": "The Companion Core, a little smaller than a cycle helmet, between four of those and a bowl of bearings.", "room": "living-room", "at": "on the console, where Esperanza can point at it", "whose": "all", "why": "When a client asks where it is kept she gives him the street, the floor and the piece of furniture.", "use": "Take the helmet off it. It is not a hat stand." },
+    { "id": "supper-tiles", "thing": "Seven white tiles with a day on each, four initials that take turns in felt pen, and an eighth tile for appeals.", "room": "kitchen", "at": "beside the refrigerator, with a sponge on a string", "whose": "all", "why": "Thursday has been the same since January, whoever’s turn it was.", "use": "Write clearly. After the first potato there is no appeal." },
+    { "id": "hen-timer", "thing": "A kitchen timer in the shape of a hen, red comb, a chip in its beak, that ticks louder towards the end.", "room": "kitchen", "at": "on the table, facing whoever is speaking", "whose": "yara", "why": "Seven minutes. It has cut short a judge, two grandmothers and a man from the insurance.", "use": "Turn it by the comb. Begin before it does.", "carried": true },
+    { "id": "mustard-jumper", "thing": "A mustard-coloured jumper, hand-knitted, with a darned elbow and a name tape that has been cut out.", "room": "passage", "at": "on Yara, or on the chair for the judge", "whose": "anouk", "why": "Great-aunt Dorrit knitted it for Anouk. Yara can prove that she never said for ever.", "use": "Smell the collar. That is evidence.", "carried": true },
+    { "id": "general-headset", "thing": "A headset in a knitted cover with a bobble, and on the microphone a piece of tape: slowly, dear.", "room": "anouk-room", "at": "on the hook beside the map", "whose": "anouk", "why": "With it on she is fifty. With it off she has a maths test.", "use": "Put it on, clear your throat, and wait until all of them are quiet." },
+    { "id": "siege-map", "thing": "A map of a country that does not exist, a metre and a half wide, with pins, wool, and a list of the grain.", "room": "anouk-room", "at": "over the desk, the left edge worn", "whose": "anouk", "why": "The left is where it always goes wrong. She has put in the best people there.", "use": "Move one pin. Step back. Move it back." },
+    { "id": "spoke-chimes", "thing": "Thirty-two old spokes of different lengths on a hoop, hung from the gutter.", "room": "terrace", "at": "at the corner that gets the west wind", "whose": "takumi", "why": "When they ring loudly somebody has to fetch the bucket.", "use": "Pluck the longest. Name the note. He will correct you from the shop." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "06:30", "to": "07:10", "who": ["takumi"], "room": "workshop", "at": "wheel-stand", "doing": "Spins a wheel and listens to it before he has said good morning to anybody.", "says": "Do you hear that?" },
+      { "from": "06:50", "to": "07:10", "who": ["esperanza"], "room": "hall", "at": "running-shoes", "doing": "Laces up the second pair from the right and puts the other shoes into the bag with the bundle." },
+      { "from": "07:00", "to": "07:10", "who": ["anouk", "yara"], "room": "passage", "at": "mustard-jumper", "doing": "Negotiate about a jumper. One of them is in the bathroom, and in it.", "says": "That is my jumper." },
+      { "from": "07:10", "to": "07:45", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "kitchen", "at": "hen-timer", "doing": "Have breakfast. Somebody asks something, and somebody else asks whether that is relevant." },
+      { "from": "07:45", "to": "17:20", "who": ["esperanza"], "room": "away", "at": "the county court", "doing": "Walks there with a bundle on her back, settles two cases in the corridor and loses one in the courtroom." },
+      { "from": "07:45", "to": "16:00", "who": ["anouk", "yara"], "room": "away", "at": "Sable Court School", "doing": "Go to school, one along each side of the street." },
+      { "from": "07:45", "to": "12:30", "who": ["takumi"], "room": "shop", "at": "repair-tags", "doing": "Listens to four people imitating a noise and writes it down as it sounds." },
+      { "from": "12:30", "to": "13:00", "who": ["takumi"], "room": "shop", "at": "old-till", "doing": "Eats a cheese roll with his left hand and pumps up a pram with his right." },
+      { "from": "13:00", "to": "18:00", "who": ["takumi"], "room": "workshop", "at": "wheel-stand", "doing": "Works off the hooks from left to right, and tells somebody that it is not worth it, once it is mended." },
+      { "from": "16:00", "to": "17:30", "who": ["anouk"], "room": "workshop", "at": "spray-tent", "doing": "Sands down the third coat with paper that feels like nothing.", "says": "Dust. Nobody move." },
+      { "from": "16:00", "to": "17:30", "who": ["yara"], "room": "yara-room", "at": "the bed", "doing": "Speaks for school uniforms, standing on the bed, and then against them." },
+      { "from": "17:20", "to": "18:15", "who": ["esperanza"], "room": "office", "at": "six-tabs", "doing": "Puts what she heard into the right colours before she takes off her coat." },
+      { "from": "17:30", "to": "18:15", "who": ["anouk", "yara"], "room": "living-room", "at": "jury-sofa", "doing": "Do homework at opposite ends of the sofa and pass a rubber along the back." },
+      { "from": "18:00", "to": "18:15", "who": ["takumi"], "room": "kitchen", "at": "the second sink", "doing": "Washes his hands three times and leaves the fourth to the towel." },
+      { "from": "18:15", "to": "18:50", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "kitchen", "at": "supper-tiles", "doing": "Eat bread. It is quick, says somebody, and everybody agrees rather fast." },
+      { "from": "18:50", "to": "21:40", "who": ["anouk"], "room": "anouk-room", "at": "general-headset", "doing": "Leads twenty-six people round a swamp and does two sums while they are wading.", "says": "Hold the left." },
+      { "from": "18:50", "to": "21:00", "who": ["takumi"], "room": "shop", "at": "repair-tags", "doing": "Hangs up Friday, sweeps, and lifts three parked bicycles by a finger’s breadth." },
+      { "from": "18:50", "to": "21:00", "who": ["esperanza"], "room": "office", "at": "six-tabs", "doing": "Writes who gets the dog, reads it aloud, and gives the dog a weekend more." },
+      { "from": "18:50", "to": "21:40", "who": ["yara"], "room": "living-room", "at": "hen-timer", "doing": "Practises in front of the hearth, seven minutes for each side, and looks out into the yard in between." },
+      { "from": "21:00", "to": "21:50", "who": ["takumi"], "room": "living-room", "at": "green-frame", "doing": "Takes the frame down from its pegs. To dust it, he says, and carries it downstairs.", "says": "It is a customer’s." },
+      { "from": "21:00", "to": "21:50", "who": ["esperanza"], "room": "terrace", "at": "court-trousers", "doing": "Brings in the washing and looks down to see which windows are dark." },
+      { "from": "21:40", "to": "21:50", "who": ["anouk"], "room": "kitchen", "at": "the rubbish", "doing": "Ties up a rubbish bag that is half full, and offers to take it down." },
+      { "from": "21:40", "to": "21:50", "who": ["yara"], "room": "garden", "at": "five-bins", "doing": "Pushes the bins against the wall, the glass last, and lets down the saddle." },
+      { "from": "21:50", "to": "23:00", "who": ["takumi", "anouk"], "room": "workshop", "at": "spray-tent", "doing": "Spray a coat as thin as breath and do not speak until it has settled." },
+      { "from": "21:50", "to": "23:00", "who": ["yara", "esperanza"], "room": "garden", "at": "yard-bike", "doing": "Practise turning at the glass bin. One of them holds the saddle, and the other one looks at the front wheel.", "says": "Look up." }
+    ],
+    "weekend": [
+      { "from": "07:00", "to": "09:00", "who": ["takumi", "anouk"], "room": "shop", "at": "repair-tags", "doing": "Carry out twenty hire bicycles and stand them in a row, all looking to the left." },
+      { "from": "07:00", "to": "08:30", "who": ["esperanza"], "room": "away", "at": "the canal path", "doing": "Walks six miles before breakfast and overtakes two people on bicycles." },
+      { "from": "07:00", "to": "09:30", "who": ["yara"], "room": "yara-room", "at": "the bed", "doing": "Sleeps in a jumper that is not hers, with her arms crossed over it." },
+      { "from": "08:30", "to": "09:30", "who": ["esperanza"], "room": "kitchen", "at": "supper-tiles", "doing": "Reads the small print on the oats and lodges an appeal against Sunday." },
+      { "from": "09:00", "to": "11:00", "who": ["takumi", "anouk"], "room": "shop", "at": "old-till", "doing": "Work through the queue. He takes the noises, and she takes the children.", "says": "Who put this on?" },
+      { "from": "09:30", "to": "11:15", "who": ["yara", "esperanza"], "room": "living-room", "at": "jury-sofa", "doing": "Practise for the competition. The mother sits on the witness and gives nothing away." },
+      { "from": "11:00", "to": "13:00", "who": ["takumi", "anouk"], "room": "workshop", "at": "wheel-stand", "doing": "Mend at two stands, back to back, and hand each other the right spanner without being asked." },
+      { "from": "11:15", "to": "13:00", "who": ["yara", "esperanza"], "room": "terrace", "at": "spoke-chimes", "doing": "Mow the lawn with kitchen scissors, from the two ends, and settle in the middle who has done more." },
+      { "from": "13:00", "to": "13:30", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "terrace", "at": "spoke-chimes", "doing": "Have lunch in the wind and hold on to the napkins with their elbows." },
+      { "from": "13:30", "to": "15:15", "who": ["takumi", "anouk"], "room": "workshop", "at": "wheel-stand", "doing": "Build a wheel, he by ear and she with her eyes shut, because he wants her to." },
+      { "from": "13:30", "to": "17:00", "who": ["yara"], "room": "away", "at": "a debate in Dunmere", "doing": "Proves that Sundays should be abolished, and would really like one." },
+      { "from": "13:30", "to": "17:00", "who": ["esperanza"], "room": "office", "at": "precedents-box", "doing": "Works with the door shut. Now and then the window pane shows somebody in a white helmet." },
+      { "from": "15:15", "to": "17:00", "who": ["takumi", "anouk"], "room": "shop", "at": "repair-tags", "doing": "Take in twenty hire bicycles, turn each one upside down and shake out the sand." },
+      { "from": "17:00", "to": "18:30", "who": ["takumi"], "room": "living-room", "at": "jury-sofa", "doing": "Falls asleep sitting up, with a ball bearing in his fist." },
+      { "from": "17:00", "to": "18:30", "who": ["anouk"], "room": "bathroom", "at": "the tub", "doing": "Scrubs her nails with green soap. The green of the soap comes off." },
+      { "from": "17:00", "to": "18:30", "who": ["yara", "esperanza"], "room": "kitchen", "at": "hen-timer", "doing": "Cook what Anouk has chosen, and debate whether peas are a side dish." },
+      { "from": "18:30", "to": "19:30", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "living-room", "at": "green-frame", "doing": "Eat in front of the hearth. Three of them talk about the weather, and one about the nice green." },
+      { "from": "19:30", "to": "22:00", "who": ["anouk"], "room": "anouk-room", "at": "siege-map", "doing": "Moves two pins and says good evening to four time zones.", "says": "My dears." },
+      { "from": "19:30", "to": "22:00", "who": ["takumi", "esperanza"], "room": "away", "at": "the harbour and back", "doing": "Go for a walk. He pushes his bicycle along beside her, and she tells him about a dog." },
+      { "from": "19:30", "to": "22:00", "who": ["yara"], "room": "living-room", "at": "hen-timer", "doing": "Has the sofa to herself, all five seats, and hears both sides." }
+    ]
+  },
+  "scenes": [
+    { "id": "the-name-of-the-customer", "title": "The name of the customer", "when": "19:40 on a Sunday in January", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "living-room", "at": "green-frame", "happens": "Above the hearth a dark green bicycle frame is hanging on two pegs. It belongs to a customer, says Takumi. To which one, asks Esperanza, quite kindly, as she asks in court. He thinks about it for rather a long time. That is confidential, he says. She respects that. Anouk looks into her soup, Yara at the ceiling. And when will it be fetched? In August, says Takumi. For a customer’s frame, she says, it hangs very well there.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "does-it-help", "title": "Does it help you?", "when": "22:05 on a frosty Thursday in January", "who": ["yara", "esperanza"], "room": "garden", "at": "yard-bike", "happens": "Esperanza is sitting on a red bicycle that was made for a twelve-year-old, her court trousers tucked into her socks. Yara is holding the saddle and walking behind. Look up, she says. Esperanza looks at the front wheel. In court she is afraid of nobody, and here she does not get beyond the paper bin. You always say that to me, says Yara, before I stand up. And does it help you, asks Esperanza. No, says Yara. Look up.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "bread-on-thursdays", "title": "Thursday, bread", "when": "18:20 on a Thursday in February", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "kitchen", "at": "supper-tiles", "happens": "Supper is chosen in turn, and the plan is binding. Since January it has said for every Thursday: bread. First Takumi chose it, then Anouk, then Yara, and this week it is Esperanza’s turn. Bread, she types. It is quick, she says, I have a file to read. Everybody nods. Anouk has homework, Yara has to think, Takumi has to see to a wheel. By nine the kitchen is empty. Only the loaf is left. Nobody has cut it.", "app": "kitchenowl", "service": null, "why": "A rented meal plan had kept suggesting something warm for Thursdays. KitchenOwl on the Core takes down what the four of them decide, and does not wonder about it.", "agent": null, "approval": null, "xr": null },
+    { "id": "number-thirteen-rings", "title": "Number thirteen is ringing", "when": "17:20 on a Friday in February", "who": ["takumi"], "room": "shop", "at": "delivery-bike", "happens": "Thirteen of the cargo bikes that Takumi has sold have to give back their batteries. Mudguard has filled in twelve forms on the maker’s page. For number thirteen it has no name, only a telephone that nobody answers. Takumi dials it himself. On the counter behind him it begins to ring. He turns round slowly. There stands the blue bike on which he has been fetching the other twelve. He unplugs it, and says yes to the form.", "app": "ci-openclaw", "service": null, "why": "Mudguard fills in the maker’s page from the list in the shop, and sends nothing by itself. For each battery Takumi says yes when he has held it in his hands.", "agent": "takumi", "approval": "takumi", "xr": null },
+    { "id": "where-do-you-keep-it", "title": "Where do you keep it?", "when": "18:40 on a Friday in February", "who": ["esperanza", "takumi"], "room": "office", "at": "framed-letter", "happens": "Esperanza goes through everything that the family rents and asks each firm: where do you keep it? One sends a smiling cloud, one an invitation to a course. Whoever names no place is crossed off on the day of renewal. In passing she asks Takumi where he was last Thursday evening. There had been a great deal to do, he says, and goes on for some time. It is a friendly answer. There is no place in it.", "app": "wallos", "service": "rocket-money", "why": "In Wallos each rented thing has a day of renewal and room for a note. The list itself is on the console in the living room, and that is an answer with a place in it.", "agent": null, "approval": null, "xr": null },
+    { "id": "coat-hanger", "title": "Above the hearth, a coat hanger", "when": "17:30 on 14 March", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "living-room", "at": "leak-bucket", "happens": "The gale has lifted the roof, and the insurers want to see the living room. Anouk walks through it with the telephone, and then it stands on the table, no bigger than a bread bin, with names on its things. Bucket. Sofa. Towel, towel, towel. Above the hearth it says: coat hanger. Takumi bends down until his nose is over the chimney. That is the best tubing there is, he says. The customer’s, says Esperanza. The customer’s, he says.", "app": "ci-web-xr-scan", "service": null, "why": "Somebody would have come with a camera and looked at more than the ceiling. The model was made on the Core, and only the corner with the bucket goes to the insurers.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "The living room as a bread bin without a lid: a hearth like a matchbox, a grey sofa, a bucket under a dark patch, small labels saying towel. Over the hearth hangs something green and thin." } },
+    { "id": "my-name-on-the-left", "title": "On the left only my name", "when": "18:50 on a Tuesday in March", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "kitchen", "at": "hen-timer", "happens": "The motion for Saturday: in a family there should be no secrets. Yara has to speak in favour. She has drawn a line down the board and asks the others what one might say against it. Takumi thinks of three things at once. Anouk thinks of five. Esperanza talks until the hen rings, and then a little longer. Yara puts it all on the right. It is quite full there, she says. On the left there is only my name.", "app": "tldraw", "service": "miro", "why": "The rented board had offered her what other classes think. This one is empty when she opens it, and it is on the Core, where her family’s reasons may be a little odd.", "agent": null, "approval": null, "xr": null },
+    { "id": "one-door", "title": "Thank you, says the yard", "when": "22:20 on a Thursday in April", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "workshop", "at": "yard-bolt", "happens": "In the workshop Takumi and Anouk are painting. On the other side of the door Esperanza is falling off a bicycle. Between them is one bolt, and the rubbish has to go out. Takumi throws a cloth over the frame, Yara a tarpaulin over the bicycle. The door opens by a hand’s breadth. A hand with green fingers holds out a bag, and a woollen glove takes it. Thank you, says the yard. Not at all, says the workshop.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-left-flank", "title": "Four people further back", "when": "10:30 on the first warm Saturday, in May", "who": ["anouk", "takumi"], "room": "shop", "at": "repair-tags", "happens": "The queue goes round the building. Anouk is mending a puncture when she recognises a voice, four people further back. She hears it every evening, on her left flank. Our general, the man is telling somebody, is a lady in her fifties, a matron, nerves like wire. When it is his turn she hands him his wheel without looking up. In the evening he reports to the guild: a girl mended my tyre today. She might make something of herself.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "who-gets-the-tandem", "title": "Clause fourteen, the tandem", "when": "16:10 on a Friday in May", "who": ["esperanza", "takumi"], "room": "office", "at": "six-tabs", "happens": "A couple is separating, and both of them want the tandem. Esperanza has settled the house, the cat and Christmas. At clause fourteen she gets stuck. Can one ride a thing like that alone, she calls through the door. Takumi is in the hall, looking for a clean towel. One can, he calls back. But the whole time one hears that nobody is sitting behind. She looks at the sentence on her screen. Then she writes: to be sold.", "app": "onlyoffice", "service": "microsoft-office", "why": "The separations of strangers used to lie in a rented office that finished her sentences for her. ONLYOFFICE Desktop Editors runs on the Core, and she finishes them herself.", "agent": null, "approval": null, "xr": null },
+    { "id": "since-last-thursday", "title": "Since last Thursday", "when": "22:30 on the last Thursday in May", "who": ["esperanza", "yara"], "room": "garden", "at": "battery-crates", "happens": "The thirteen crates with the batteries are still standing in the yard, and so Esperanza has learnt to go round things before she could go straight. Tonight she gets round all of them. Past the paper, past the glass, back again. Are you holding on, she calls. No answer. She dares to look up. Yara is leaning against the wall, eating an apple. How long have you been standing there, calls Esperanza. Since last Thursday, says Yara.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "harder-every-year", "title": "It gets harder every year", "when": "11:40 on the first Friday in June", "who": ["esperanza"], "room": "office", "at": "precedents-box", "happens": "Proviso drafts the Friday letters from Esperanza’s notes. This one is for a client who has been keeping something from her husband for six years. I advise you to tell him soon, it says. In my experience it gets harder every year. The last sentence is Esperanza’s own, she always writes it. Proviso asks whether it is to stay in. Three floors down a wheel is being tuned. It stays in, she says. She reads it again, and says yes.", "app": "ci-hermes", "service": null, "why": "What couples tell her is not to lie somewhere for which there is no address. Proviso drafts on the Core in the living room, and a letter counts when Esperanza has read it.", "agent": "esperanza", "approval": "esperanza", "xr": null },
+    { "id": "by-train", "title": "By train, says Esperanza", "when": "21:00 on a clear Sunday in June", "who": ["takumi", "esperanza"], "room": "terrace", "at": "spoke-chimes", "happens": "On such an evening one can see as far as the sea. Takumi holds up the telephone, and the names stand along the edge of the sky. Marl Hill, four miles. The two bridges, nine. The lighthouse, seventeen. One could go there some time, he says, just the two of us, in August, say. In the mornings there is no wind. Esperanza looks at the lighthouse for a while. On foot that would be five hours. By train, she says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Compass", "sees": "The roofs in the last light, and behind them a dark blue line. On the line stand small upright names with their miles: Marl Hill, Two Bridges, and at the very end, half in the haze, the lighthouse." } },
+    { "id": "what-exactly", "title": "In court she would ask now", "when": "22:10 on a warm Friday in June", "who": ["takumi", "esperanza"], "room": "terrace", "at": "court-trousers", "happens": "On the line hang her court trousers, on the right leg a row of black teeth. So she has been in the workshop, thinks Takumi, and has seen the bicycle. You know, he says. Esperanza puts down her glass. Since when have you known, she asks. Since your trousers. And you are not angry? Why should I be, he says, we just say nothing until August. They are both very relieved. In court she would ask now: what, exactly?", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "thanks-dad", "title": "As bright as a football ground", "when": "18:30 on a wet Friday in July", "who": ["takumi", "yara", "esperanza"], "room": "garden", "at": "yard-lamp", "happens": "Last night in the wet yard the bicycle went one way and Esperanza the other. At breakfast she had her wrist in a splint. The stairs, she said. Takumi knows why somebody creeps down to the workshop in the dark, and feels guilty. Now he is standing on a ladder above the bins, screwing on a lamp as bright as a football ground. So that you can see where you are going, he says. Thanks, Dad, says Yara.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "twelve-hundred-bicycles", "title": "Twelve hundred and four bicycles", "when": "15:20 on a Sunday in July", "who": ["anouk", "yara"], "room": "living-room", "at": "jury-sofa", "happens": "For the card Anouk is looking for a picture of her mother on a bicycle. She types in the word, and there are twelve hundred and four. Esperanza beside a bicycle. Esperanza behind one. Esperanza holding one for somebody. Anouk goes through twenty years, first quickly, then slowly. Is there not one, she asks, on which she is sitting on it? Yara goes red down to the collar. It is the collar of a jumper that belongs to Anouk.", "app": "immich", "service": "icloud-photos", "why": "The pictures of twenty years had been in a rented album under two passwords, one of them forgotten. Immich searches them on the Core, by what is in the picture, and so one also sees what is missing.", "agent": null, "approval": null, "xr": null },
+    { "id": "on-three", "title": "They swap on three", "when": "21:10 on a rainy Monday in July", "who": ["anouk", "yara"], "room": "stairs", "at": "mustard-jumper", "happens": "Both of the sisters have sworn to say nothing. Nobody mentioned writing. They sit on the landing, back to back, halfway between workshop and flat, and each writes one sentence on a repair tag. They swap on three. He is building her a bicycle, reads Yara. She cannot ride one, reads Anouk. For a while one hears the rain on the skylight. Then Yara pulls the jumper over her head and hands it back, without having been asked.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "but-you-knew", "title": "But you knew", "when": "10:00 on the second Saturday in August", "who": ["takumi", "esperanza", "anouk", "yara"], "room": "living-room", "at": "green-frame", "happens": "The green frame is no longer hanging over the hearth. It is standing in front of it, on two wheels, with a saddle and a bell. Happy anniversary, says Takumi. Esperanza says nothing. But you knew, he says. I knew that you knew, she says. That I knew what? That I cannot do it. Do what? On the sofa the daughters move closer together. Ride a bicycle, says Esperanza. The front wheel is still turning. Since when, asks Takumi.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "brakes-are-next", "title": "Braking is not until Thursday", "when": "21:30 on the second Saturday in August", "who": ["esperanza", "takumi", "anouk", "yara"], "room": "garden", "at": "five-bins", "happens": "The whole family is standing in the yard, under the lamp. Esperanza rides round the bins on the green bicycle, in her good dress, and looks up. Takumi runs along beside her with his arms out and touches nothing. By now he knows about the label in the solicitor’s cellar. The second time round she is faster, the third time faster still. Why does she not stop, he calls. Braking, says Yara, is not until Thursday. Esperanza waves in passing.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "five-and-a-half-songs", "title": "Five and a half songs", "when": "17:40 on a Tuesday in September", "who": ["esperanza", "takumi"], "room": "hall", "at": "running-shoes", "happens": "On foot it is four songs to court, because Esperanza walks in time. Last night she put the same four on her telephone for the bicycle. Now she is standing in the hall with a white helmet under her arm and fresh teeth on her trousers. How many, asks Takumi. Five and a half, she says. You braked, he says. At everything, says Esperanza. Tomorrow I shall walk, tomorrow I am in a hurry.", "app": "navidrome", "service": "apple-music", "why": "Her marches are files on the Core. In the evening she puts them on the telephone in the order of the streets, and no rented service slips in something calmer.", "agent": null, "approval": null, "xr": null },
+    { "id": "good-one-general", "title": "At our age", "when": "21:15 on a Wednesday in November", "who": ["anouk"], "room": "anouk-room", "at": "general-headset", "happens": "Anouk leads twenty-six people through a siege, and most of them take her for a woman of fifty. Tonight she has had enough. During a pause she says it: she is sixteen, and tomorrow she has a maths test. It is quiet in four time zones. Then somebody laughs. Good one, General, says the left flank. The baker is taking an evening class as well. It is never too late, at our age. Good night, my dears, says Anouk.", "app": "steam-headless", "service": "geforce-now", "why": "The game runs on the Core, with Anouk’s account, and her old laptop only shows the picture. The maths book fits beside it, open at the page for tomorrow.", "agent": null, "approval": null, "xr": null },
+    { "id": "you-were-careful", "title": "I thought that you were careful", "when": "20:15 on 28 December", "who": ["esperanza", "takumi"], "room": "living-room", "at": "first-tag", "happens": "Because of the salt on the roads the green bicycle is hanging over the hearth again. Takumi has brought the old till upstairs to mend its drawer. At the very back there is a brown tag, twenty-one years old. Esperanza reads it out, as one reads out evidence. Chain put back. Not worn. Tyres as new, little hairs still on. Came on foot. She lowers the tag. Your handwriting, she says. I thought, says Takumi, that you were careful.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Takumi, who has to give back thirteen batteries", "situation": "The maker wants a form for each of them, with eighteen boxes, and there is a customer at the counter imitating a noise.", "want": "the forms filled in from his own list, and to look at each before it goes", "so that": "he only has to fetch the batteries", "app": "ci-openclaw", "good": "Thirteen forms are waiting, and none has been sent. Where the list has no name the box is empty and marked." },
+    { "as": "Takumi, for whom the first warm Saturday comes every year", "situation": "Thirty people are standing in front of the door, and fifty bicycles behind it, and each of them has been promised to somebody.", "want": "one task per repair, with the day that he has promised, and the noise", "so that": "he can say on the telephone when it will be ready without going to look", "app": "vikunja", "good": "The list for today contains every repair with today’s date. One that is late stays at the top until it is ticked off." },
+    { "as": "Esperanza, who asks everybody where it is kept", "situation": "The family rents more than she thought, each thing with a different day of renewal, and four people have signed for them.", "want": "one list with the days, and beside each firm what it answered", "so that": "nothing is renewed that cannot name a place", "app": "wallos", "good": "Every entry has a date and a note. Before the date a reminder appears, and the entry can be ended on that day." },
+    { "as": "Esperanza, who writes down what both sides will sign", "situation": "It is Friday, the door is shut, and clause fourteen has been changed three times by two people.", "want": "to write the agreement at home and see what is new in each version", "so that": "nobody signs a sentence that was not there on Wednesday", "app": "onlyoffice", "good": "With changes switched on, each new word is marked with who and when. The file is in the folder for this one matter." },
+    { "as": "Anouk, who is looking for a picture that may not exist", "situation": "Twenty years, four people, several thousand pictures, and a card that has to be ready by August.", "want": "to search for what is in the picture and for whose face", "so that": "she can be certain that there is none", "app": "immich", "good": "The search for bicycle and her mother’s face brings up the pictures with both. She can go through them by year." },
+    { "as": "Yara, who has to speak for the side she does not believe in", "situation": "The motion has been drawn from a hat, there are two evenings left, and everybody at the table has an opinion.", "want": "a board with a line down the middle and notes that can be moved across it", "so that": "she sees which side is still empty", "app": "tldraw", "good": "A note keeps its text when it changes sides. The board is as she left it when she opens it the next evening." },
+    { "as": "Anouk, who leads a siege on an old laptop", "situation": "The game needs more than the laptop has, and the maths book needs the other half of the desk.", "want": "to let the game run on the Core and only see it on the laptop", "so that": "she can hold the left and still do number four", "app": "steam-headless", "good": "She signs in with her account and the picture appears in the browser. When she shuts the laptop her place in the game is still there." },
+    { "as": "Takumi, who is asked about warranties years later", "situation": "A customer is on the telephone about a cracked frame, and the card for it was handed over with greasy fingers.", "want": "to find the card and the receipt under the number of the frame", "so that": "he does not have to say that he will ring back", "app": "papra", "good": "A search for the frame number brings up both papers. The date can be read on each." }
+  ]
+}

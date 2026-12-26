@@ -1,5 +1,6 @@
 // Bakes the light of homes and offices to public/light: pnpm bake:light [id]... (all of them without one). Run it again after a change to a home, its
 // furniture, its lamps or a finish's color. Options: --rays=4096 for the last look around of every point, --kept=384 and --bounces=10 for the light between surfaces.
+import './help.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

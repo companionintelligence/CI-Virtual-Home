@@ -1,0 +1,305 @@
+{
+ "format": "act/v1",
+ "place": "seraphine",
+ "title": "The envelope under the metronome",
+ "cast": {
+  "sally": {
+   "name": "Sally",
+   "role": {
+    "title": "Reopener of closed pools, halls and small theatres",
+    "at": "Open Again, a practice of one: the library desk on Mondays and Fridays, and other people’s ruins on the days between",
+    "since": "Twelve years, since the week in which Jean started nursery",
+    "week": "On Mondays she is at the library desk by half past eight: grant forms, three quotes for one boiler, a parish clerk who rings when he is sure that she is eating. From Tuesday to Thursday she is on site. She walks the floor of an empty pool, taps the tiles with a spoon and listens for the hollow ones, finds the stopcock, asks who has the other key. In the evening there is a committee in a cold room, with cake, and somebody who was against it the last time. On Fridays she writes it all down and rings the people who wanted to think about it.",
+    "tools": [
+     "a brass tap key that fits half the county",
+     "a dessert spoon for listening to tiles",
+     "a staff with red and white marks",
+     "blue chalk",
+     "one folder for every place, with a photograph from before it closed",
+     "a swimming costume in the car, in case"
+    ],
+    "people": "Parish clerks, plumbers, and committees of seven of whom three speak to each other. Nobody answers to her. She has found that this helps.",
+    "hard": "Telling a room full of people who have baked that their pool cannot be reopened. She says it standing, before the tea is poured.",
+    "proud": "On the first morning at Skerrow there was a queue in the rain, two hundred people long, waiting to get wet."
+   },
+   "about": "Opens what others have closed, except one envelope.",
+   "body": "f07"
+  },
+  "john": {
+   "name": "John",
+   "role": {
+    "title": "Writes the software inside ticket machines",
+    "at": "Pym & Rudge, who build them in the next town; four days a week in the apple loft at home",
+    "since": "Twenty-three years",
+    "week": "On Mondays come the faults: at a tram stop in Dunmere a machine has sold a dog ticket to a cello. On Tuesdays and Wednesdays he sits in the apple loft behind two doors, writes, deletes and writes less. On Thursdays he drives to the works, where a row of machines waits for him with their faces open. One day a month he sits on a platform with his notebook and watches strangers press the wrong button. He does not help. It is always the same button, and in the evening he makes it a little smaller.",
+    "tools": [
+     "a keyboard without letters",
+     "a ticket machine’s front on a plank, called the patient",
+     "a stopwatch",
+     "a jam jar of foreign coins",
+     "a folding stool for platforms with bad benches",
+     "the notebook"
+    ],
+    "people": "A tester called Anoush, who can break anything before lunch, a manager who rings from trains, and several hundred thousand strangers for whom he feels responsible.",
+    "hard": "A machine can say one thing at a time. The person in front of it has three problems, a child and a glove in his mouth.",
+    "proud": "The button for changing one’s mind. It is grey, at the bottom on the left, and it works at every step. He argued for it for four years."
+   },
+   "about": "Writes please wait for a living, and waits.",
+   "body": "m05"
+  },
+  "jean": {
+   "name": "Jean",
+   "age": 14,
+   "role": {
+    "title": "Year nine, and a timetable of her own",
+    "at": "Wrenfield School until a quarter past three, then the long table in the library",
+    "since": "At school since she was five, on her own timetable since the leg in plaster",
+    "week": "On the first of the month she decides, on the second she reads everything there is, and by the tenth something in the house no longer works. January was Morse, February knots, March the cutting of slates, May contracts. In June it is the piano, for the sake of one pupil. In November she wants to find out how a piano is taken apart, and her parents hope for December. At school she is good, and bored without making a fuss. She writes to professors with exact questions, and most of them answer. She has lunch alone, with a book against the water jug.",
+    "tools": [
+     "a bread tin",
+     "luggage labels",
+     "a lamp with a shutter made from a sardine tin",
+     "Dorothea’s pencil, very short",
+     "a slate knife she is not supposed to have"
+    ],
+    "people": "Four professors who believe that she is a colleague, one pupil of seventy-eight, and at the next table in the canteen five girls whose names she knows.",
+    "hard": "Asking the girls at the next table whether the chair is free.",
+    "proud": "A complete stranger once told her that her gaps were improving."
+   },
+   "about": "Learns one thing a month that nobody has set.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "under-the-metronome",
+   "title": "Under the metronome",
+   "when": "18:30",
+   "room": "Dining",
+   "app": "firefly-iii",
+   "service": "YNAB",
+   "outcome": "The household book has a line for the roof, and it is not empty any more.",
+   "things": {
+    "envelope": {
+     "is": "a long white envelope from the roofer, not opened",
+     "like": "letter",
+     "with": "sally"
+    }
+   },
+   "start": {
+    "sally": {
+     "at": "table",
+     "sits": true
+    },
+    "john": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "sally",
+       "says": "I can tell a council from across the road what a roof costs."
+      },
+      {
+       "who": "john",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "john",
+     "says": "You have been holding that against the lamp since six."
+    },
+    {
+     "who": "sally",
+     "says": "It is thicker than a friendly answer."
+    },
+    {
+     "who": "john",
+     "says": "Shall I open it?"
+    },
+    {
+     "who": "sally",
+     "says": "No. I will put it under the metronome. Then at least it has something to do."
+    },
+    {
+     "who": "john",
+     "says": "Sally. How long has it been shut?"
+    },
+    {
+     "who": "sally",
+     "says": "That is my line."
+    },
+    {
+     "ask": "What happens to the envelope?",
+     "answers": [
+      {
+       "answer": "She opens it, here, now",
+       "steps": [
+        {
+         "who": "sally",
+         "says": "It is a long number."
+        },
+        {
+         "who": "john",
+         "says": "As long as a council’s?"
+        },
+        {
+         "who": "sally",
+         "says": "I am going to write it down under hats. I cannot type the other word."
+        },
+        {
+         "who": "john",
+         "says": "Then I add one below. Car. We leave that one empty."
+        }
+       ],
+       "outcome": "The number is in the household book. It is filed under hats."
+      },
+      {
+       "answer": "It goes under the metronome",
+       "steps": [
+        {
+         "who": "john",
+         "says": "Until when?"
+        },
+        {
+         "who": "sally",
+         "says": "Until it rains on me."
+        },
+        {
+         "who": "john",
+         "says": "It rains on us in sixteen places."
+        },
+        {
+         "who": "sally",
+         "does": "puts down",
+         "what": "envelope",
+         "says": "On me, I said."
+        }
+       ],
+       "outcome": "The envelope lies under the metronome, and the line for the roof stays empty until March."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leave-it",
+   "title": "Tuned as usual, except one",
+   "when": "15:10",
+   "room": "Living Room",
+   "app": "paperless",
+   "service": "Evernote",
+   "outcome": "Dorothea’s old bills can be searched, and the note in green pencil has been read by somebody at last.",
+   "things": {
+    "bill": {
+     "is": "a piano tuner’s bill from 1971, with a line in green pencil",
+     "like": "paper",
+     "with": "john"
+    }
+   },
+   "start": {
+    "sally": {
+     "at": "sofa",
+     "sits": true
+    },
+    "john": {
+     "behind": "library"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "sally",
+       "says": "Somebody must have known about the dead key. She had it tuned every spring."
+      },
+      {
+       "who": "john",
+       "does": "comes in",
+       "to": "sally"
+      }
+     ]
+    },
+    {
+     "who": "john",
+     "says": "S. Pettifer, pianos. In 1971 he writes that the A above middle C needs a new part."
+    },
+    {
+     "who": "sally",
+     "says": "And she did not pay for one?"
+    },
+    {
+     "who": "john",
+     "does": "hands over",
+     "what": "bill",
+     "to": "sally",
+     "says": "There is something under it. The search cannot read it. It is in green pencil."
+    },
+    {
+     "who": "sally",
+     "says": "Leave it. D. W."
+    },
+    {
+     "who": "john",
+     "says": "It says so every year. Twenty-two times."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "sally",
+     "says": "That was not thrift. She was a teacher. She would have had it mended in a week."
+    },
+    {
+     "ask": "What happens to the silent A?",
+     "answers": [
+      {
+       "answer": "They leave it, like Dorothea",
+       "steps": [
+        {
+         "who": "sally",
+         "says": "Then we leave it. Somebody did not want to hear that note again."
+        },
+        {
+         "who": "john",
+         "says": "Or somebody else used to play it."
+        },
+        {
+         "who": "sally",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The piano keeps its gap, and whoever plays it has to think of the note."
+      },
+      {
+       "answer": "They have it mended, and listen",
+       "steps": [
+        {
+         "who": "john",
+         "says": "And if it sounds like nothing much?"
+        },
+        {
+         "who": "sally",
+         "says": "Then we know that it was not about the sound."
+        },
+        {
+         "who": "jean",
+         "says": "I could play it. I would do it very quietly."
+        },
+        {
+         "who": "sally",
+         "says": "You may have the first go. After that we decide."
+        }
+       ],
+       "outcome": "A tuner comes on Thursday. She will be asked to play that one note first."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

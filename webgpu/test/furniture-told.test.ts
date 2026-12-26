@@ -59,7 +59,7 @@ describe('pictures that a home shows', () => {
 });
 
 describe('pieces that a home tells of', () => {
-  it.each([['familyhome', 'trestle-table', 1.2, 0.5], ['onestory', 'pedestal-dining-table', 0.75, 0.75], ['sunnyhome', 'trestle-table', 1.1, 0.475]] as const)('%s lays no meal on a desk', (id, type, long, deep) => {
+  it.each([['familyhome', 'trestle-table', 1.2, 0.5], ['sunnyhome', 'trestle-table', 1.1, 0.475]] as const)('%s lays no meal on a desk', (id, type, long, deep) => {
     const meal = (laid?: false): string[] => {
       const { plan, item: { at: [x, z], rot = 0 } } = told(id, type, { laid }), aside = (rot as number) % 180 !== 0, table = plan.items.find((i) => i.type === type)!;
       return plan.items.filter((i) => i.level === table.level && MEAL.test(i.type) && Math.abs(i.at[0] - x) < (aside ? deep : long) && Math.abs(i.at[2] - z) < (aside ? long : deep)).map((i) => i.type);

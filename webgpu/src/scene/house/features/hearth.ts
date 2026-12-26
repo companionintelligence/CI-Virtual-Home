@@ -12,7 +12,7 @@ export interface Breast { d: number; top(x: number, z: number): number }
 export interface Hearth {
   style: HearthStyle; /** Width of the chimney breast, or of the mantelpiece where there is none. */ w: number;
   /** Without a breast, a mantelpiece or a hanging firebox stands on the bare wall. */ breast: Breast | null;
-  /** Finish of a plastered breast. */ plaster: Surface; color?: string | undefined;
+  /** Finish of a plastered breast. */ plaster: Surface; color?: string | undefined; /** No fire in an open hearth: a stove stands before it. */ cold?: boolean;
 }
 /** What was built: where it burns, how far its face stands out, and the top of its shelf. */
 export interface Built { fire: Vec3; lumens: number; face: number; shelf: number }
@@ -76,7 +76,7 @@ function log(p: Piece, from: Vec3, to: Vec3, r: number, charred = false): void {
     b.lathe(wood, [0, 0, 0], [[0, 0], [r, 0]], n); b.lathe(wood, [0, 0, 0], [[r * k, L], [0, L]], n);
   });
 }
-const flame = (p: Piece, at: Vec3, w: number, h: number, turn: number): void => p.b.place(at, turn, () => p.b.quad(p.paint({ finish: 'steel' }, 'flame'), [-w / 2, 0, 0], [w, 0, 0], [0, h, 0], { unitUv: true, bake: false }));
+export const flame = (p: Piece, at: Vec3, w: number, h: number, turn: number): void => p.b.place(at, turn, () => p.b.quad(p.paint({ finish: 'steel' }, 'flame'), [-w / 2, 0, 0], [w, 0, 0], [0, h, 0], { unitUv: true, bake: false }));
 /** Glowing coals strewn over an oval. */
 function embers(p: Piece, [x, y, z]: Vec3, rx: number, rz: number, count: number): void {
   const { b } = p, hot = p.paint({ finish: 'rock', color: '#ff4d14' }, 'led'), dull = p.paint({ finish: 'rock', color: '#8a1d08' }, 'led'), coal = p.paint({ finish: 'rock', color: '#1d1917' });
@@ -86,7 +86,7 @@ function embers(p: Piece, [x, y, z]: Vec3, rx: number, rz: number, count: number
   }
 }
 /** Logs burning on an iron grate. */
-function logFire(p: Piece, y: number, z: number, wide: number): void {
+export function logFire(p: Piece, y: number, z: number, wide: number): void {
   const { b } = p, iron = p.paint(IRON), w = Math.min(0.62, wide * 0.68), d = 0.2, up = 0.085, n = Math.max(4, Math.round(w / 0.1));
   for (let i = 0; i <= n; i++) { const x = -w / 2 + w * i / n; b.tube(iron, [[x, y + up, z - d / 2], [x, y + up - 0.006, z + d * 0.32], [x, y + up + 0.05, z + d / 2]], 0.0065, { segments: 5, smooth: 1 }); }
   for (const k of [-0.32, 0.26]) b.box(iron, [-w / 2 - 0.02, y + up - 0.022, z + d * k - 0.007], [w / 2 + 0.02, y + up - 0.008, z + d * k + 0.007], LOOSE);
@@ -205,7 +205,7 @@ function mantelpiece(p: Piece, brush: Brush, { half, x, head, shelf, wide, back,
 }
 
 /** A breast of stone or brick with a raised hearth and a timber beam for a shelf. */
-function masonry(p: Piece, { style, w, color }: Hearth, size: Breast): Built {
+function masonry(p: Piece, { style, w, color, cold = false }: Hearth, size: Breast): Built {
   const { b, palette } = p, rough = style === 'stone', skin: Surface = rough ? { finish: 'stoneWall', color: color ?? '#a89f92' } : { finish: color && fired(color) ? 'brick' : 'paintedBrick', color: color ?? '#efece6' }, { d } = size, y0 = rough ? 0.26 : 0.2, ow = Math.min(0.95, Math.max(0.56, w - 0.56)), y1 = y0 + (rough ? 0.72 : 0.66), rise = rough ? 0.13 : 0;
   const arch = (r: number, n: number): Vec2[] => { const R = (ow * ow / 4 + rise * rise) / (2 * rise), a = Math.asin(ow / 2 / R); return Array.from({ length: n + 1 }, (_, i) => { const t = a - 2 * a * i / n; return [Math.sin(t) * (R + r), y1 - R + Math.cos(t) * (R + r)]; }); };
   const stones = 9, top: Vec2[] = rough ? arch(0, stones) : [[ow / 2, y1], [-ow / 2, y1]], hole: Vec2[] = [[-ow / 2, y0], [ow / 2, y0], ...top];
@@ -243,11 +243,11 @@ function masonry(p: Piece, { style, w, color }: Hearth, size: Breast): Built {
     if (rough) b.box(p.paint({ finish: 'honedStone', color: blend(skin.color!, '#6f675c', 0.12) }), [x - 0.06, shelf - tall - 0.14, d - 0.01], [x + 0.06, shelf - tall, d + 0.12], { bevel: 0.012, skip: ['N', 'T'], occlude: false });
     else { const iron = p.paint(IRON); b.box(iron, [x - 0.018, shelf - tall - 0.13, d], [x + 0.018, shelf - tall, d + 0.006], { ...LOOSE, skip: ['N'] }); b.box(iron, [x - 0.018, shelf - tall - 0.006, d], [x + 0.018, shelf - tall, d + 0.15], LOOSE); }
   }
-  logFire(p, y0, d - 0.21, ow);
+  if (!cold) logFire(p, y0, d - 0.21, ow);
   const room = (wide - ow) / 2;
   if (room > 0.36) stacked(p, -ow / 2 - room / 2 - 0.02, y0, d + 0.17, Math.min(0.36, room - 0.08));
   if (room > 0.24) irons(p, ow / 2 + Math.min(room / 2, 0.2), y0, d + 0.15);
-  return { fire: [0, y0 + 0.3, d + 0.05], lumens: 880, face: d, shelf };
+  return { fire: [0, y0 + 0.3, d + 0.05], lumens: cold ? 0 : 880, face: d, shelf };
 }
 
 /** Split logs piled beside the fire. */

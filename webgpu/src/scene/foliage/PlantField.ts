@@ -7,6 +7,7 @@ import { ResourceScope, type Disposable } from '../../core/ResourceScope';
 import { DETAIL_LAYER, SHADE_LAYER } from '../../rendering/layers';
 import { SunShadow } from '../../rendering/sunShadow';
 import type { SkyUniforms } from '../../rendering/tsl/skyNode';
+import type { WinterState } from '../../rendering/tsl/winterNode';
 import type { Aabb } from '../geometry/MeshBuilder';
 import type { Picture } from './detail';
 import { createDetailTexture } from './detailTexture';
@@ -19,7 +20,7 @@ import { Walls } from './walls';
 /** A plant set down in the world. */
 export interface Standing { species: SpeciesName; x: number; y: number; z: number; yaw: number; height: number; /** Crown width against the species' usual one. */ spread: number; tone: number; leaf: readonly [number, number, number]; bloom: readonly [number, number, number]; /** Picks its model, 0-1. */ pick: number; /** Stands or hangs on something that was built, not on the ground. */ hung?: boolean }
 
-export interface PlantFieldContext { features: TierFeatures; sky: SkyUniforms; lights: LightsNode; /** Solid boxes of the home, which hide what is behind them. */ solid: readonly Aabb[]; /** Triangles all plants together may take, at most and in the view of a camera. */ budget: { most: number; now(camera: Camera, /** What they take when all are at their coarsest. */ least: number): number }; /** Metres at which a tree of this height has turned into its picture, for a lens that shows a metre `lens` pixels large from a metre away and is `zoom` times as long as the usual one; Infinity for plants without one. */ pictured(species: SpeciesName, height: number, lens: number, zoom: number): number; /** Pictures of twigs or grass that others will read from `detail`. */ also: readonly Picture[]; cut?: Cut | undefined }
+export interface PlantFieldContext { features: TierFeatures; sky: SkyUniforms; lights: LightsNode; /** Solid boxes of the home, which hide what is behind them. */ solid: readonly Aabb[]; /** Triangles all plants together may take, at most and in the view of a camera. */ budget: { most: number; now(camera: Camera, /** What they take when all are at their coarsest. */ least: number): number }; /** Metres at which a tree of this height has turned into its picture, for a lens that shows a metre `lens` pixels large from a metre away and is `zoom` times as long as the usual one; Infinity for plants without one. */ pictured(species: SpeciesName, height: number, lens: number, zoom: number): number; /** Pictures of twigs or grass that others will read from `detail`. */ also: readonly Picture[]; cut?: Cut | undefined; winter?: WinterState | null | undefined }
 
 /** Whether plants keep to what phones and headsets can draw: fewer of them, one model for each species, and no light on the relief of bark and veins. */
 export const isLight = ({ treeLeaves }: TierFeatures): boolean => treeLeaves < 9000;
@@ -184,7 +185,7 @@ export class PlantField implements Disposable {
     table.name = 'plants.table'; table.minFilter = table.magFilter = NearestFilter; table.needsUpdate = true;
 
     this.detail = this.scope.own(createDetailTexture(new Set([...context.also, ...[...models.keys()].flatMap((model) => [...model.pictures])])));
-    const source = { vertices, plants: table, detail: this.detail, sky, lights, fine: !light, smooth: features.screenSpace === null, cut: context.cut }, material = (pass: PlantPass): Material => this.scope.own(plantMaterial(source, pass));
+    const source = { vertices, plants: table, detail: this.detail, sky, lights, fine: !light, smooth: features.screenSpace === null, cut: context.cut, winter: context.winter }, material = (pass: PlantPass): Material => this.scope.own(plantMaterial(source, pass));
     const total = (of: (i: number) => Range): number => Math.max(1, plants.reduce((n, _, i) => n + of(i).count, 0)), most = Math.ceil(context.budget.most / 2 / CLUSTER_QUADS * 1.5) + plants.length * 2;
     const cast = (i: number): Range => this.bodies[i]!.shade, distant = (i: number): Range => this.bodies[i]!.ranges[speciesInfo(plants[i]!.species).kind === 'tree' ? 2 : 3];
     this.solid = new ClusterDraw(this.scope, material('solid'), most, 'plants');

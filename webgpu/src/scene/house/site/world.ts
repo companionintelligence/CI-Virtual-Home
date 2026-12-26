@@ -1,8 +1,15 @@
+import { hashSeed } from '../../noise';
 import type { Vec2 } from '../../geometry/MeshBuilder';
+import { countryOf, type Country } from '../../landscape/country';
+import { landHeight, naturalGround, streetHeight, type Pad } from '../../landscape/land';
+import { insideOutline } from '../../landscape/outline';
 import { lotHeight } from '../../landscape/lotGround';
+import { closeRim } from '../../landscape/rim';
 import type { Rect } from '../../schema/HomeSpec';
+import { rowOf } from '../joined';
 import { standoff } from '../overview';
 import type { Side } from '../types';
+import { floodOf, type Flood } from './flood';
 import type { Garden } from './garden';
 import { outlineOf } from './garden';
 import { box, clamp, gap, grownRect, offsetLine, overlapping, resample, segmentDistance, smoothLine, wobble, type Outline } from './shapes';
@@ -10,7 +17,7 @@ import { box, clamp, gap, grownRect, offsetLine, overlapping, resample, segmentD
 type Span = readonly [from: number, to: number];
 export type Context = 'suburb' | 'city' | 'forest' | 'desert' | 'waterfront' | 'rural' | 'hillside';
 export type Edge = 'bank' | 'wall' | 'beach';
-export type FarBank = 'trees' | 'houses' | 'hills' | 'none';
+export type FarBank = 'trees' | 'houses' | 'docks' | 'hills' | 'none';
 
 /** Zone of everything beyond the lot: lit by the sun and the sky alone. */
 export { SKY } from '../sky';
@@ -37,6 +44,7 @@ export class World {
   readonly turn: number;
   private readonly side: Side;
   private surface: ((x: number, z: number) => number) | null = null;
+  private around: { of: unknown; cuts: number; country: Country | null } | null = null;
   /** Half the lot along the street, and from its middle to the street. */
   readonly half: number;
   readonly front: number;
@@ -68,7 +76,7 @@ export class World {
     // The homes of the site have been looked at from all around beforehand: scripts/aim/outside.ts.
     const told = house.spec.landings?.outside?.[0], usual: readonly [Vec2, Vec2] = [[middle[0] + out[0] * reach, middle[1] + out[1] * reach], middle];
     this.sight = house.sight = told ? [[told[0], told[1]], middle] : usual;
-    this.sights = told ? [this.sight, usual] : [usual];
+    this.sights = [...(told ? [this.sight, usual] : [usual]), ...(lot.shows ? [[[lot.shows.eye[0], lot.shows.eye[2]], middle] as const] : [])];
   }
 
   /** Metres from the street at which the houses beside the lot begin, and what that varies by. */
@@ -79,26 +87,73 @@ export class World {
 
   /** How far to the side of the front the opening view stands, for one metre before it: as far as the houses beside the lot, which may stand forward of this one, leave its front in sight. */
   private aslant(middle: Vec2, reach: number): number {
-    if (!this.street) return ASLANT[0]!;
+    // A home near the end of its row is looked at along the row.
+    const row = rowOf(this.g.house), way = (row?.left ?? 0) > (row?.right ?? 0) ? -1 : 1;
+    if (!this.street) return way * ASLANT[0]!;
     const { x, z, w, d } = this.g.house.footprint, corners = [this.local([x, z]), this.local([x + w, z + d])], left = Math.min(corners[0]![0], corners[1]![0]), right = Math.max(corners[0]![0], corners[1]![0]), front = Math.max(corners[0]![1], corners[1]![1]);
     const [from, varies] = this.setback, line = this.front - from + varies / 2, edge = this.half + (this.city ? 0.6 : 3), [mx, mz] = this.local(middle), ez = mz + reach;
-    if (front >= line || ez <= line) return ASLANT[0]!;
+    if (front >= line || ez <= line) return way * ASLANT[0]!;
     // Where the ray to the near corner of the front passes the front of the house next door.
     const free = (by: number): boolean => { const ex = mx + by * reach, corner = by > 0 ? right + BESIDE : left - BESIDE; return Math.abs(ex + (corner - ex) * (ez - line) / (ez - front)) < edge; };
-    return ASLANT.flatMap((by) => [by, -by]).find(free) ?? ASLANT.at(-1)!;
+    return ASLANT.flatMap((by) => [way * by, -way * by]).find(free) ?? way * ASLANT.at(-1)!;
+  }
+
+  /** Height of the street, and of all that stands along it, `x` metres along it from the middle of the lot. */
+  level(x: number): number { return (this.road ??= this.planRoad())(x); }
+  private road: ((x: number) => number) | null = null;
+  private planRoad(): (x: number) => number {
+    const { house: { grade, spec: { lot } } } = this.g;
+    if (!lot.land || !this.street) return () => grade;
+    const height = streetHeight({ w: lot.w, d: lot.d, street: this.side, grade, land: lot.land }), [east, south] = this.at(1, 0), way = east + south;
+    return (x) => height(way * x);
+  }
+  /** Builds something along the street, all of it at one height; where the street climbs it climbs with it. */
+  alongStreet(build: (y: number) => void): void {
+    const { b, house: { grade, land } } = this.g;
+    if (land) b.drape((x, z) => this.level(this.local([x, z])[0]), () => build(0)); else build(grade);
+  }
+  /** Lays something over the ground around the lot, wherever that lies. `build` gets the height that level ground has. */
+  overGround(build: (y: number) => void): void {
+    const { house: { grade, land } } = this.g;
+    if (land) this.drape(() => build(0)); else build(grade);
+  }
+  /** The same for what is only ever built where land is not level. */
+  drape(build: () => void): void { this.g.b.drape(this.ground, build); }
+  /** A strip along the street that one can walk on, `over` its height. */
+  strip(x0: number, x1: number, z0: number, z1: number, over: number): void {
+    const { house } = this.g, rect = this.rect(x0, x1, z0, z1), [east, south] = this.at(1, 0), low = this.level(east + south > 0 ? x0 : x1), high = this.level(east + south > 0 ? x1 : x0);
+    house.walkable.push(low === high ? { rect, y: low + over } : { rect, y: low + over, rise: { axis: east !== 0 ? 'x' : 'z', y1: high + over } });
+  }
+  /** Makes ground beyond the lot level or graded. What the lot itself needs lies over it. */
+  grade(pads: readonly Pad[]): void {
+    const { lot } = this.g.house.spec;
+    if (!lot.land || pads.length === 0) return;
+    lot.land = { ...lot.land, pads: [...pads, ...lot.land.pads ?? []] };
+    this.surface = null;
+  }
+  /** Whether a place `by` metres wide on each side lies on the fine ground around the lot. Only there can it be made level. */
+  fine([x, z]: Vec2, by: number): boolean { const { west, east, north, south } = closeRim(this.g.house.spec.lot as Parameters<typeof closeRim>[0]); return x - by > -west && x + by < east && z - by > -north && z + by < south; }
+  /** The country around a lot that is not level. */
+  get country(): Country | null {
+    const { house: { grade, cuts, spec: { lot } } } = this.g;
+    if (!lot.land) return null;
+    // Fences and gardens ask at every step.
+    if (this.around?.of !== lot.land || this.around.cuts !== cuts.length) this.around = { of: lot.land, cuts: cuts.length, country: countryOf({ w: lot.w, d: lot.d, grade, context: this.context, street: this.street ? this.side : null, cuts, land: lot.land }) };
+    return this.around.country;
   }
 
   /** Hands the terrain the bed of the street and of the water. */
   dig(): void {
-    const { cuts, grade } = this.g.house, { street, front } = this;
-    if (street) cuts.push({ outline: [[-REACH, street.curb[0]], [REACH, street.curb[0]], [REACH, street.farCurb[1]], [-REACH, street.farCurb[1]]].map(([x, z]) => this.at(x!, front + z!)), y: grade - 0.4, bank: 0 });
+    const { cuts } = this.g.house, { street, front } = this;
+    const climb = this.g.house.spec.lot.land?.street?.climb ?? 0, [east, south] = this.at(1, 0);
+    if (street) cuts.push({ outline: [[-REACH, street.curb[0]], [REACH, street.curb[0]], [REACH, street.farCurb[1]], [-REACH, street.farCurb[1]]].map(([x, z]) => this.at(x!, front + z!)), y: this.level(0) - 0.4, bank: 0, ...(climb !== 0 && { fall: [Math.abs(east) * climb, Math.abs(south) * climb] as Vec2 }) });
     for (const { line, far, edge, level } of this.shores) cuts.push({ outline: [...line, ...[...far].reverse()], y: level - (edge === 'wall' ? 1.6 : 1.25), bank: { bank: -4.6, wall: -0.3, beach: -17 }[edge], water: { level, edge } });
   }
 
   /** The land as it will lie, for whatever stands beyond the lot. Dig first. */
   get ground(): (x: number, z: number) => number {
     const { house: { grade, cuts, spec: { lot } } } = this.g;
-    return this.surface ??= lotHeight({ w: lot.w, d: lot.d, grade, context: this.context, street: this.street ? this.side : null, cuts });
+    return this.surface ??= lotHeight({ seed: hashSeed(this.g.house.spec.id), w: lot.w, d: lot.d, grade, context: this.context, street: this.street ? this.side : null, cuts, ...(lot.land && { land: lot.land }) });
   }
 
   get city(): boolean { return this.context === 'city'; }
@@ -127,8 +182,16 @@ export class World {
     }
   }
 
+  /** The lowest ground along some sides of the lot, where water beside it lies when nothing says how high. */
+  private lowest(sides: readonly Side[]): number {
+    const { grade, spec: { lot: { w, d, land } } } = this.g.house;
+    if (!land) return grade;
+    const natural = naturalGround({ ...this.g.house.spec.lot, grade, street: this.street ? this.side : null, land: { ...land, uneven: 0 } } as Parameters<typeof naturalGround>[0]);
+    return Math.min(...sides.flatMap((side) => [-0.5, -0.25, 0, 0.25, 0.5].map((t) => (side === 'N' ? natural(t * w, -d / 2) : side === 'S' ? natural(t * w, d / 2) : side === 'W' ? natural(-w / 2, t * d) : natural(w / 2, t * d)))));
+  }
+
   private planShores(street: Side): void {
-    const raw = this.g.house.spec.lot.water as string | { kind?: string; sides?: Side[]; width?: number; farBank?: FarBank; edge?: Edge } | undefined;
+    const raw = this.g.house.spec.lot.water as string | { kind?: string; sides?: Side[]; width?: number; farBank?: FarBank; edge?: Edge; y?: number } | undefined;
     if (!raw || raw === 'none') return;
     const own = typeof raw === 'object' ? raw : { kind: raw }, kind = own.kind ?? 'lake', back = NEXT[NEXT[street]], sides = (own.sides ?? [back]).filter((s) => s !== street), edge: Edge = own.edge ?? (kind === 'canal' ? 'wall' : kind === 'sea' ? 'beach' : 'bank');
     if (sides.length === 0) { this.g.problem('its water lies on the street alone, where the road is'); return; }
@@ -148,7 +211,7 @@ export class World {
         const p = near[k]!, along = k / (near.length - 1) * total, taper = kind === 'lake' ? Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(along / total * 2 - 1), 2.4))) : 1, by = Math.max(2, width * taper * (still && kind !== 'sea' ? 1 + wave(along + 400) * 0.16 : 1));
         return [p[0] + (n[0] - p[0]) * by, p[1] + (n[1] - p[1]) * by];
       });
-      this.shores.push({ sides: line.sides, kind, line: near, far, width, edge, farBank, level: this.g.grade - (edge === 'wall' ? 0.75 : 0.55) });
+      this.shores.push({ sides: line.sides, kind, line: near, far, width, edge, farBank, level: own.y ?? this.lowest(line.sides) - (edge === 'wall' ? 0.75 : 0.55) });
     }
   }
 
@@ -170,9 +233,22 @@ export class World {
   /** The side as the street's frame has it, where the street is S. */
   private name(side: Side): Side { let s = side; for (let k = 0; k < this.turn / 90; k++) s = NEXT[NEXT[NEXT[s]]]; return s; }
 
+  /** The lake of a lot that falls into it. Null where the water begins at the edge of the lot. */
+  private get basin(): Flood | null {
+    if (this.flood !== undefined) return this.flood;
+    const { grade, spec: { lot } } = this.g.house, water = lot.water as { y?: number } | string | undefined;
+    if (!lot.land || typeof water !== 'object' || water.y === undefined) return (this.flood = null);
+    // The ground as it lies before anything is dug.
+    return (this.flood = floodOf(water.y, landHeight({ w: lot.w, d: lot.d, street: this.street ? this.side : null, grade, land: lot.land }), this.g.lot, this.shores.map((s) => s.line)));
+  }
+  private flood: Flood | null | undefined;
+  /** How high the lake stands over a point of the lot, or null where the lot is dry; with a margin, so many metres from the water as well. */
+  flooded(x: number, z: number, margin = 0): number | null { const { basin } = this; return basin?.at(x, z, margin * 0.18) ? basin.level : null; }
+  /** How high open water lies at a point, on the lot or beside it, or null on land. */
+  waterAt(x: number, z: number): number | null { return this.flooded(x, z) ?? (this.wet([x, z]) ? this.shores.find(({ line, far }) => insideOutline([...line, ...[...far].reverse()], x, z))?.level ?? null : null); }
   /** Whether open water, its shore or its far bank covers a point. */
   wet(p: Vec2, margin = 0): boolean {
-    return this.shores.some(({ line, far }) => { const o = [...line, ...[...far].reverse()]; let inside = false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) { const a = o[i]!, b = o[j]!; if (a[1] > p[1] !== b[1] > p[1] && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside; } if (inside) return true; if (margin <= 0) return false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) if (segmentDistance(p[0], p[1], o[j]!, o[i]!) < margin) return true; return false; });
+    return this.flooded(p[0], p[1], margin) !== null || this.shores.some(({ line, far }) => { const o = [...line, ...[...far].reverse()]; let inside = false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) { const a = o[i]!, b = o[j]!; if (a[1] > p[1] !== b[1] > p[1] && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside; } if (inside) return true; if (margin <= 0) return false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) if (segmentDistance(p[0], p[1], o[j]!, o[i]!) < margin) return true; return false; });
   }
   /** Whether no open water reaches a plot. */
   dry(r: Rect): boolean { return ![0, 0.5, 1].some((u) => [0, 0.5, 1].some((v) => this.wet([r.x + r.w * u, r.z + r.d * v], 2.5))); }

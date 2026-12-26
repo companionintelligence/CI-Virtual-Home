@@ -1,16 +1,16 @@
 import { PART, fixedTo, type Part, type Surface, type Vec3, type Zone } from '../../geometry/MeshBuilder';
 import type { Rect, Side } from '../../schema/HomeSpec';
-import { SKY, contains, type House, type HouseLevel } from '../context';
+import { SKY, carried, contains, type House, type HouseLevel } from '../context';
 import { besideBay } from '../features/bay';
 import { SLAB, WALL_IN, WALL_OUT } from '../metric';
 import { roofsOf, within } from '../roofs/model';
 import { claddingSurface } from '../surfaces';
 import type { FacadeZone, FootprintRect } from '../types';
-import { OUTWARD, lengthwise, wallPoint, wallTop, type WallHole } from '../walls';
+import { OUTWARD, goesOn, intoGable, lengthwise, wallPoint, wallTop, type WallHole } from '../walls';
 import { WALL_SIDE } from '../../walls';
 import { cuts, face, level as flat, onPlane, regions, relief, trace, without, type Plane, type Shape } from './regions';
 
-/** Floors higher than this above the lot stand on stilts, unless their storey has a plinth. */
+/** Floors higher than this above the ground anywhere around them stand on stilts, unless their storey has a plinth or says otherwise. */
 const STILTS = 1.7;
 const SIDES: readonly Side[] = ['S', 'N', 'E', 'W'];
 /** Boards whose ends need covering at corners and openings. */
@@ -61,16 +61,21 @@ export const volumes = (level: HouseLevel): { volume: FootprintRect; plan: Rect 
 function massOf(house: House): Block[] {
   const out: Block[] = [], each = new Map(house.levels.map((l) => [l, volumes(l)]));
   for (const level of house.levels) {
-    const { plinth } = level.spec, proud = WALL_OUT + (plinth?.proud ?? 0.04), below = house.levels.filter((o) => o !== level && o.floor < level.floor - 0.3).flatMap((o) => each.get(o)!.map((v) => ({ plan: v.plan, top: wallTop(o, v.volume) })));
+    // Glass on eight sides stands where its walls would.
+    if (level.spec.lookout) continue;
+    const open = carried(house.spec, level.id), { plinth } = level.spec, proud = WALL_OUT + (plinth?.proud ?? 0.04), below = house.levels.filter((o) => o !== level && o.floor < level.floor - 0.3).flatMap((o) => each.get(o)!.map((v) => ({ plan: v.plan, /** A second storey in the same roof stands on the one below, whose walls end at the knee. */ top: o.spec.knee !== undefined && level.spec.knee !== undefined && v.volume.h === undefined ? o.top : wallTop(o, v.volume) })));
     const masonry = (v: FootprintRect): boolean => ['brick', 'stone', 'concrete'].includes(v.material ?? level.spec.material ?? house.palette.cladding);
     for (const { volume, plan } of each.get(level)!) {
       const top = wallTop(level, volume), base = { level, volume, hangs: false };
       out.push({ ...base, part: 'wall', plan, grow: WALL_OUT, y0: level.floor, y1: top });
-      const course = plinth ? plinth.h ?? (level.floor > 0.05 ? 0 : 0.45) : 0;
+      // On a slope the lowest storey may lie far under the first: its base course is measured from its own floor.
+      const course = house.land && level.floor < -0.3 ? (plinth ? level.floor + (plinth.h ?? 0.45) : -Infinity) : plinth ? plinth.h ?? (level.floor > 0.05 ? 0 : 0.45) : 0;
       if (course > level.floor + 0.02) out.push({ ...base, part: 'course', plan, grow: proud, y0: level.floor - 0.01, y1: Math.min(course, top) });
       for (const bare of without(plan, below.filter((o) => o.top > level.floor - 0.45).map((o) => o.plan))) {
-        const under = Math.max(house.grade - 0.4, ...below.filter((o) => o.top <= level.floor - 0.45 && o.plan.x < bare.x + bare.w - 0.05 && o.plan.x + o.plan.w > bare.x + 0.05 && o.plan.z < bare.z + bare.d - 0.05 && o.plan.z + o.plan.d > bare.z + 0.05).map((o) => o.top));
-        if (plinth || level.floor - house.grade < STILTS) out.push({ ...base, part: 'base', plan: bare, grow: plinth ? proud : masonry(volume) ? WALL_OUT : WALL_OUT - 0.015, y0: Math.min(under, level.floor - 0.1), y1: level.floor });
+        const lies = house.landAround(bare, WALL_OUT + 0.1), under = Math.max(lies.low - 0.4, ...below.filter((o) => o.top <= level.floor - 0.45 && o.plan.x < bare.x + bare.w - 0.05 && o.plan.x + o.plan.w > bare.x + 0.05 && o.plan.z < bare.z + bare.d - 0.05 && o.plan.z + o.plan.d > bare.z + 0.05).map((o) => o.top));
+        // Aloft, its walls go on down through the roof to the storey that carries it, and nobody looks at it from below.
+        if (level.spec.aloft) out.push({ ...base, part: 'wall', plan: bare, grow: WALL_OUT, y0: Math.min(under + 0.02, level.floor - 0.1), y1: level.floor });
+        else if (level.spec.stands === 'walls' || (level.spec.stands !== 'posts' && level.spec.stands !== 'piles' && (plinth || (level.floor - lies.high < STILTS && !open)))) out.push({ ...base, part: 'base', plan: bare, grow: plinth ? proud : masonry(volume) ? WALL_OUT : WALL_OUT - 0.015, y0: Math.min(under, level.floor - 0.1), y1: level.floor });
         else out.push({ ...base, part: 'wall', plan: bare, grow: WALL_OUT, y0: level.floor - SLAB - 0.1, y1: level.floor, hangs: true });
       }
     }
@@ -85,8 +90,10 @@ export class Outside {
 
   /** Whether it hangs over the garden beside a lower storey, whose ceilings it comes off with. */
   private hung({ hangs, y0 }: Block): boolean { return hangs && this.house.levels.some((l) => l.floor < y0 - 1); }
+  /** The highest ground around the base of each block. */
+  private readonly highest = new WeakMap<Block, number>();
   /** Whether it is the base an upper storey has on the ground beside the lowest one: no room is in it to open. */
-  private filled({ part, level, y0 }: Block): boolean { return part === 'base' && y0 < this.house.grade && this.house.levels.some((l) => l.floor < level.floor - 1); }
+  private filled(block: Block): boolean { const { part, level, plan, y0 } = block; if (part !== 'base') return false; let high = this.highest.get(block); if (high === undefined) this.highest.set(block, high = this.house.landAround(plan).high); return y0 < high && this.house.levels.some((l) => l.floor < level.floor - 1); }
 
   /** Whether the walls or what stands inside them fill a point. */
   solid([x, y, z]: Vec3): boolean {
@@ -170,9 +177,9 @@ export class Outside {
 
   /** Height up to which the space in front of a wall is inside the same attic; -Infinity where it is outdoors. */
   private atticAt(k: Block, plane: Plane, u: number): number {
-    const n = OUTWARD[plane.facing], [x, , z] = onPlane({ ...plane, at: plane.at + (n[0] + n[2]) * 0.02 }, u, 0);
+    const n = OUTWARD[plane.facing], [x, , z] = onPlane({ ...plane, at: plane.at + (n[0] + n[2]) * 0.02 }, u, 0), over = this.house.spec.asDrawn ? 0.005 : 0.05;
     if (!k.level.spec.footprint.some((r) => contains(r, x, z))) return -Infinity;
-    return Math.max(-Infinity, ...roofsOf(this.house).filter((m) => !m.beam && m.plate < k.y1 - 0.05 && within(m.over, x, z)).map((m) => m.top(x, z) - 0.05));
+    return Math.max(-Infinity, ...roofsOf(this.house).filter((m) => !m.beam && m.plate < k.y1 - over && within(m.over, x, z)).map((m) => m.top(x, z) - 0.05));
   }
 
   private yard({ facing, at }: Plane, { outline }: Shape): Zone {
@@ -235,15 +242,24 @@ export class Outside {
     b.part = PART.lid;
     for (const y of cuts(blocks.filter((k) => k.part === 'wall').map((k) => k.y1))) {
       const own = blocks.filter((k) => k.part === 'wall' && Math.abs(k.y1 - y) < 1e-3), above = blocks.filter((k) => k.y0 < y + 0.02 && k.y1 > y + 0.02), [xs, zs] = grid([...own, ...above]);
-      const inside = (x: number, z: number): boolean => own.some((k) => [-1, 1].every((i) => [-1, 1].every((j) => own.some((o) => o.level === k.level && contains(o.plan, x + i * (WALL_IN - 1e-3), z + j * (WALL_IN - 1e-3))))));
-      for (const shape of trace(xs, zs, (x, z) => own.some((k) => covers(k, x, z)) && !above.some((k) => covers(k, x, z)) && !inside(x, z))) flat(b, b.batch(SKY, { finish: 'stucco', color: house.palette.trim }), y - 0.004, shape, true, { bake: false });
+      // A wall that is only raised around a window in a gable has the rest of its storey behind it.
+      const wide = (k: Block): readonly Block[] => (house.spec.asDrawn && k.level.spec.knee !== undefined ? blocks.filter((o) => o.part === 'wall') : own);
+      const inside = (x: number, z: number): boolean => own.some((k) => [-1, 1].every((i) => [-1, 1].every((j) => wide(k).some((o) => o.level === k.level && contains(o.plan, x + i * (WALL_IN - 1e-3), z + j * (WALL_IN - 1e-3))))));
+      // A window that goes up into a gable cuts them in two.
+      const ways = house.holes.filter((h) => h.sill < y - 1e-3 && h.head > y && intoGable(house.spec.roofs ?? [], h) && own.some((k) => k.level === h.run.level)).map((h): Rect => { const p = wallPoint(h.run, h.at - h.w / 2, 0, -0.3), q = wallPoint(h.run, h.at + h.w / 2, 0, 0.3); return { x: Math.min(p[0], q[0]), z: Math.min(p[2], q[2]), w: Math.abs(p[0] - q[0]), d: Math.abs(p[2] - q[2]) }; });
+      // A window that is taller than the storey goes up through it.
+      const panes = house.holes.filter((h) => goesOn(house, h) && h.sill < y - 0.02 && h.head > y && own.some((k) => k.level === h.run.level)).map((h) => [wallPoint(h.run, h.at - h.w / 2, 0, -WALL_IN - 0.01), wallPoint(h.run, h.at + h.w / 2, 0, WALL_OUT + 0.02)] as const), pane = (x: number, z: number): boolean => panes.some(([p, q]) => (x - p[0]) * (x - q[0]) < 0 && (z - p[2]) * (z - q[2]) < 0);
+      const [us, vs] = [cuts([...xs, ...ways.flatMap((r) => [r.x, r.x + r.w]), ...panes.flatMap(([p, q]) => [p[0], q[0]])]), cuts([...zs, ...ways.flatMap((r) => [r.z, r.z + r.d]), ...panes.flatMap(([p, q]) => [p[2], q[2]])])];
+      for (const shape of trace(us, vs, (x, z) => own.some((k) => covers(k, x, z)) && !above.some((k) => covers(k, x, z)) && !inside(x, z) && !pane(x, z) && !ways.some((r) => contains(r, x, z)))) flat(b, b.batch(SKY, { finish: 'stucco', color: house.palette.trim }), y - 0.004, shape, true, { bake: false });
     }
     b.part = part;
   }
 }
 
+/** Where the base course of a storey ends, which on a slope counts from its floor. */
+export function courseTop(house: House, { spec: { plinth }, floor }: WallHole['run']['level']): number { return plinth ? (house.land && floor < -0.3 ? floor : 0) + (plinth.h ?? (floor > 0.05 ? 0 : 0.45)) : 0; }
 /** How far a hole's surroundings stand in front of the wall: the depth of a base course around a door. */
 export function courseAt(house: House, hole: WallHole): { top: number; proud: number } | null {
-  const { spec, floor } = hole.run.level, { plinth } = spec, top = plinth ? plinth.h ?? (floor > 0.05 ? 0 : 0.45) : 0;
+  const { spec, floor } = hole.run.level, { plinth } = spec, top = courseTop(house, hole.run.level);
   return plinth && top > hole.sill + 0.02 && top > floor && house.levels.length > 0 ? { top, proud: plinth.proud ?? 0.04 } : null;
 }

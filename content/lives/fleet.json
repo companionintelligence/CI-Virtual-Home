@@ -1,0 +1,888 @@
+{
+  "v": 1,
+  "about": "The cast of all homes and companies: who lives or works where, what they do, what one remembers and what happens this year. The lives in this folder grow from these entries. How to read and write them: README.md. Check: node webgpu/scripts/check-lives.mjs",
+  "families": [
+    {
+      "slug": "brennan",
+      "place": "seraphine",
+      "displayName": "Winthrop Farmhouse",
+      "tone": "A family comedy in a house with too many doors: loud, loving and slightly broke.",
+      "house": "Left to Sally by her great-aunt Dorothea, who taught the piano here for fifty-one years. It came with a lake garden, a roof from 1911 and no money.",
+      "thread": "The roof has to be paid for by September or the farmhouse sold: can a family keep a house that is bigger than its income?",
+      "object": "Dorothea’s grand piano with one dead key, the A above middle C. Half the village learned on it and still plays around the gap out of habit.",
+      "argue": "Whether the spare rooms should earn their keep, and who said yes to the first lodger.",
+      "order": "The library is exact to the folder. The rest of the house has a hundred places to put down a cup and forget it.",
+      "people": [
+        { "id": "sally", "name": "Sally", "age": 43, "archetype": "organiser", "job": "Runs Open Again, a practice of one that gets closed lidos, village halls and small theatres open again: Mondays and Fridays at the library desk, the other days in rubber boots at the bottom of somebody’s empty pool.", "passion": "The moment the water goes back in.", "contradiction": "Tells a council to its face what a roof costs, and has not opened the envelope with the quote for her own.", "tie": "John: he learned to swim for her at twenty-six, and she still counts his lengths without telling him." },
+        { "id": "john", "name": "John", "age": 45, "archetype": "builder", "job": "Writes the software inside ticket machines, on railway platforms and in car parks, for a manufacturer in the next town: four days a week in the study at home, one day a month on a platform watching strangers press the wrong button.", "passion": "Benches. He keeps a notebook of three hundred and forty, with marks for back, view and wind.", "contradiction": "Spends his days making machines say the right thing at the right moment, and in an argument goes out to look at the car.", "tie": "Steve: he loses to him at every game in the house and asks for one more." },
+        { "id": "steve", "name": "Steve", "age": 16, "archetype": "gamer", "job": "Year eleven, goalkeeper of the school’s third team, and in charge of every game in the house, from the big screen to the chess hall.", "passion": "Winning, and then explaining how it was done.", "contradiction": "Ruthless online, and has let Jean win at draughts since she was six. He is sure she has not noticed.", "tie": "Jean: she noticed when she was seven." },
+        { "id": "jean", "name": "Jean", "age": 14, "archetype": "learner", "job": "Year nine, and once a month something no teacher has set: this year Morse code, knots, contracts, and how to take a piano apart.", "passion": "Starting from nothing.", "contradiction": "Will ask a professor anything, and not the girls at the next table whether the chair is free.", "tie": "Sally: the only one who tells her when a plan is really a wish." }
+      ],
+      "why at home": "Emptying Dorothea’s desk, they found a whole life in one drawer. Then they looked for their own and found it in a dozen accounts with four passwords, one of them at a firm that no longer existed. The photos, the papers and Sally’s projects came home to the library that winter.",
+      "changed": "One family, one past and one fork: four winters ago a notary wrote about the farmhouse, and each of the three Brennan homes shows a different answer. Here they said yes. That makes three chapters without touching the ages, which are the same in all three. The four roles stay; what Sally reopens, what John’s software runs in, Dorothea and the roof are new."
+    },
+    {
+      "slug": "brennan-hollin",
+      "place": "bgfamily",
+      "displayName": "Stone Gable House",
+      "tone": "Bright and brisk: a house where somebody is always on the phone behind glass.",
+      "house": "In this chapter they sold the farmhouse and bought a house that fits, from a couple who had raised five children in it and asked for one promise.",
+      "thread": "Fourteen village halls at once would be the job of Sally’s life. It would also take the second study, four new people and most of her evenings: does she sign?",
+      "object": "The kitchen door frame with the heights of five other children in pencil. They promised never to paint it, and their own marks go up beside it in green.",
+      "argue": "Whose study has the door that shuts.",
+      "order": "Tidy by agreement and by list, with one cupboard nobody may open before the guests have left.",
+      "people": [
+        { "id": "sally", "name": "Sally", "age": 43, "archetype": "organiser", "job": "Runs Open Again from the front study with one part-time helper: eleven places open again, two closed for good, and a wall map with fourteen empty pins.", "passion": "Cold water. She has swum in every pool she reopened, on the first morning, before the mayor.", "contradiction": "Teaches village committees to say no, and says yes to every one of them.", "tie": "Jean: corrects the spelling in her invoices for pocket money, and knows which halls pay late." },
+        { "id": "john", "name": "John", "age": 45, "archetype": "builder", "job": "Writes the software inside ticket machines from the back study, where a whole one stands in the corner. For a week the family needed a ticket to come in.", "passion": "Benches, filed by county.", "contradiction": "Has written “please wait” in thirty-one languages and cannot stand beside a kettle.", "tie": "Sally: he reads her letters to councils aloud in the voice of a railway platform, and she takes out what sounds unkind." },
+        { "id": "steve", "name": "Steve", "age": 16, "archetype": "gamer", "job": "Year eleven, first board of the school’s chess team and last on its homework list; plays on the big screen, on the lawn and at the table for the washing-up.", "passion": "Rules with a hole in them.", "contradiction": "The highest mark on the door frame, and still sends Jean down to the cellar first.", "tie": "John: he times how long his father can go without mentioning a bench." },
+        { "id": "jean", "name": "Jean", "age": 14, "archetype": "learner", "job": "Year nine, and one thing a month that nobody set her. January was lip-reading, because both studies have glass doors.", "passion": "Knowing how a thing is done before anybody offers to show her.", "contradiction": "Reads the whole manual first and then does it another way.", "tie": "Steve: she keeps a sealed envelope with everything he has ever bet her." }
+      ],
+      "why at home": "Sally’s folders for eleven halls sat in a rented drive that a former helper had set up in her own name. The helper moved on, and for eight days so had the folders. They have lived on a shelf in the front study ever since.",
+      "changed": "The same fork, the second answer: they sold the farmhouse and bought the right size. Sally’s practice grows, John works behind glass, Steve plays and Jean learns. The home was dressed for small children; now the small children are pencil marks on a door frame."
+    },
+    {
+      "slug": "brennan-merrow",
+      "place": "familyhouse-nora",
+      "displayName": "Split-Level Family House",
+      "tone": "Slapstick with a peace treaty: half a floor up, half a floor down, and everyone within earshot.",
+      "house": "In this chapter they gave the farmhouse to the parish and stayed where they were, in the house they bought the year Steve was born because no room in it is more than half a floor from the next.",
+      "thread": "Two teenagers, one bedroom, one strip of yellow tape and exams in June: who moves out, and into which half of a room?",
+      "object": "The yellow tape down the middle of the shared bedroom, over the desk and up the wall. It has a door in it, drawn in felt pen.",
+      "argue": "Drums. Also what counts as drums.",
+      "order": "Every half floor has its own climate. The garage is the tidiest room, because John works there.",
+      "people": [
+        { "id": "sally", "name": "Sally", "age": 43, "archetype": "organiser", "job": "Runs Open Again from the craft room, between the sewing machine and other people’s floor plans; on site from Tuesday to Thursday, with a boiler suit in the car.", "passion": "Opening days: the queue, the ribbon, the first person who says it smells the same.", "contradiction": "Plans an opening to the minute, and has been late for every birthday of her own.", "tie": "Steve: carries her measuring staff on Saturdays for money, and has told nobody that he would do it for nothing." },
+        { "id": "john", "name": "John", "age": 45, "archetype": "builder", "job": "Writes the software inside ticket machines at the garage workbench with the door up, between two bicycles and a freezer. Neighbours report faults to him as if he were the railway.", "passion": "Benches, and the walks between them.", "contradiction": "Works for people in a hurry, and has not hurried since the wedding.", "tie": "Jean: she has taught him to say “I am cross” instead of “I think the car needs looking at”." },
+        { "id": "steve", "name": "Steve", "age": 16, "archetype": "gamer", "job": "Year eleven; plays in goal for the school’s third team, the drums on headphones and anything at all on the big screen.", "passion": "The last ten seconds of a match.", "contradiction": "Cannot share a room with his sister, and cannot sleep when she is away on a school trip.", "tie": "Jean: he crosses the tape only by the door." },
+        { "id": "jean", "name": "Jean", "age": 14, "archetype": "learner", "job": "Year nine, and once a month something nobody set her. This year it began with negotiating, and the treaty for the bedroom has fourteen articles.", "passion": "Fairness, measured.", "contradiction": "Wrote article nine, quiet after ten, and breaks it most nights to ask him something.", "tie": "Sally: she keeps the calendar of all four, because she is the only one who looks at it." }
+      ],
+      "why at home": "The family calendar lived in John’s account at his old employer. On his last day there it went with the desk: the dentist, two birthdays and the date of Sally’s biggest opening of the year.",
+      "changed": "The same fork, the third answer: they said no and stayed. Four people and two jobs share a house that was meant for fewer. The roles stay; the tape, the treaty and the office in the craft room are new."
+    },
+    {
+      "slug": "adeniran",
+      "place": "asymmetry",
+      "displayName": "Modern Asymmetry House",
+      "tone": "Deadpan procedure: a family that puts everything to the vote and counts twice.",
+      "house": "Bought as a concrete shell when its builder went under, with an empty lift shaft already running through all four floors. Nine years of weekends.",
+      "thread": "Kunle repairs lifts and lives beside an empty lift shaft. His mother moves in in June and cannot manage four floors: will there be a lift?",
+      "object": "The dumbwaiter from the garage to the top floor, wound by hand, made from parts of seven scrapped lifts, with a brass dial that shows where supper is.",
+      "argue": "Procedure. The great sofa question went to a second round.",
+      "order": "Labelled. Each floor has a steward, and the stewards change in March.",
+      "people": [
+        { "id": "folake", "name": "Folake", "age": 47, "archetype": "organiser", "job": "Elections manager at the borough council: ninety-four polling stations, three hundred and eighty poll clerks and one night a year without sleep. Four days in the office, and Fridays at the dining table.", "passion": "Ballroom dancing with Kunle, on Tuesdays, in the garage.", "contradiction": "Counts every vote in the borough, and will not tell her own family how she voted on the sofa.", "tie": "Kunle: he leads on the dance floor and nowhere else, and both of them like it that way." },
+        { "id": "kunle", "name": "Kunle", "age": 49, "archetype": "contractor", "job": "Lift engineer with his own firm of two vans: sixty-one lifts in council blocks, two hospitals and a cathedral tower; out by seven, on call every third weekend.", "passion": "Singing in lift shafts. A good one holds a note for four seconds.", "contradiction": "Frees dozens of strangers a year from stuck lifts, and always takes the stairs.", "tie": "Tobi: every Sunday he shows him one thing that cannot be learned from a film." },
+        { "id": "tobi", "name": "Tobi", "age": 17, "archetype": "maker", "job": "Last year of school; builds the sets for the school theatre in the garage, and drives the forklift at a garden centre on Saturdays.", "passion": "Doors that open on stage, and doors that only look as if they do.", "contradiction": "Can build a castle in a weekend and cannot find his second shoe.", "tie": "Ife: he is her test audience, and is not allowed to laugh out of kindness." },
+        { "id": "ife", "name": "Ife", "age": 15, "archetype": "creative", "job": "Year ten; keeps the minutes of the family votes, with objections, and has seven minutes of stand-up that her parents do not know about.", "passion": "Timing.", "contradiction": "Speechless at a baker’s counter, fearless at a microphone.", "tie": "Folake: half of the seven minutes is about her, and Ife is waiting for the right moment to say so." }
+      ],
+      "why at home": "The service photos of sixty-one lifts were on the phone of an apprentice who left in March. The family albums hung on the same tired account. Everything with a wiring diagram or a grandmother in it came home that month.",
+      "changed": "Folake kept other people’s books and Kunle wrote firmware. Now she runs elections and he keeps lifts running. The climb, the van and the lake stay, and Tobi builds instead of playing."
+    },
+    {
+      "slug": "kovacs",
+      "place": "mediterranean",
+      "displayName": "Mediterranean Villa",
+      "tone": "A comedy of nerves: two professionals in the business of other people’s fear.",
+      "house": "A small hotel that closed after two wet summers. They bought it with eleven room keys, a reception bell and a pool nobody had wanted to heat. The vines on the slope are let to a neighbour, who pays in bottles.",
+      "thread": "Bence turns seventeen in March and wants to drive. His mother is the examiner who has failed half the town: who teaches him, who tests him, and who tells her about the gatepost?",
+      "object": "A brake pedal bolted to the floor under Eszter’s place at the dining table, wired to a red lamp over the door. Gabor fitted it as a joke. She uses it.",
+      "argue": "Speed: of cars, of meals and of decisions.",
+      "order": "Hotel order in every room with a number on the door, family order everywhere else.",
+      "people": [
+        { "id": "eszter", "name": "Eszter", "age": 49, "archetype": "money-keeper", "job": "Driving examiner at the test centre in Ashby Dene: seven tests a day from Monday to Thursday, with a clipboard, a second set of pedals and no small talk.", "passion": "The household ledger, which she marks like a test sheet, and watering the garden in the dark, when nobody can ask how they did.", "contradiction": "People cross the street when they see her coming, and she cries in the car after every pass.", "tie": "Gabor: he talks people into the water, she tells them to pull over, and they met when she failed him." },
+        { "id": "gabor", "name": "Gabor", "age": 51, "archetype": "athlete", "job": "Teaches adults who are afraid of water to swim, four at a time: in the old hotel pool from April to October, at the school baths in winter.", "passion": "The first few seconds in which somebody floats.", "contradiction": "Stays patient for six weeks with a grown man who will not let go of the edge, and for four seconds with a jar.", "tie": "Bence: he has taken him out in the car twice, and there is a gatepost they do not discuss." },
+        { "id": "bence", "name": "Bence", "age": 16, "archetype": "gamer", "job": "Year eleven, washes cars at the garage on Saturdays, and is learning to drive, which in this family is like learning to sing in front of a critic.", "passion": "Rally stages on the big screen, at night, in fog.", "contradiction": "The fastest driver in the county on a sofa, and has hit the same gatepost twice at walking pace.", "tie": "Eszter: he has booked his test in another town and is waiting for the right moment to say so, which was last week." },
+        { "id": "reka", "name": "Reka", "age": 13, "archetype": "creative", "job": "Year eight; runs the reception of a hotel that no longer exists, with a guest book, a bell and a drawer for complaints.", "passion": "Inventing one guest a week, with luggage.", "contradiction": "Very strict about checking out by ten, and has to be asked three times to leave any room herself.", "tie": "Gabor: he has stayed with her under seven names, one of them a duke’s." }
+      ],
+      "why at home": "The hotel’s old booking page still had their address, the room plan and every review it had ever had, and strangers went on arriving with suitcases. After the third family Eszter asked what else of theirs was still lying about where anybody could book it.",
+      "changed": "A school business manager and an embedded developer became an examiner and a swimming teacher. The villa now has a reason for its size, its arches and its pool, because it was a hotel."
+    },
+    {
+      "slug": "haddad",
+      "place": "epiphany",
+      "displayName": "Epiphany",
+      "tone": "Precise and fond: a house that can argue about a second.",
+      "house": "Built as the parish hall of the Epiphany and sold with a round hole where its clock had been. Ten years of conversion, most of it by Samir, all of it late.",
+      "thread": "Samir’s shoulder gives him one more year on ladders, and the county will pay for one apprentice. The only good application is unsigned, and he knows the handwriting.",
+      "object": "Nine clocks on the white dining room wall, each set exactly as wrong as the public clock it stands for.",
+      "argue": "Whether late is late when one knows by how much.",
+      "order": "White, bare and exact on Dalia’s side. On Samir’s there is brass on every flat surface.",
+      "people": [
+        { "id": "dalia", "name": "Dalia", "age": 46, "archetype": "shift-worker", "job": "Air traffic controller in the tower of the regional airport: six days on and three off, earlies, lates and nights.", "passion": "Soufflés, because they too have to come down at the right moment.", "contradiction": "Keeps aircraft a minute apart, and has reversed the red car into the same wall three times.", "tie": "Samir: she eats with her back to his clocks, and he pours her coffee by her watch." },
+        { "id": "samir", "name": "Samir", "age": 48, "archetype": "contractor", "job": "Keeper of the county’s nine public clocks, self-employed: winds, oils and climbs on a fixed round from Monday to Wednesday, and mends wall clocks in the garage for the rest of the week.", "passion": "A red car from 1974 that has been nearly finished since Yasmin was nine.", "contradiction": "Late for everything, and always knows by how much.", "tie": "Yasmin: he has kept every school timetable she ever had." },
+        { "id": "yasmin", "name": "Yasmin", "age": 20, "archetype": "researcher", "job": "Second-year student of hydrology, at home from Thursday to Sunday; measures the water at the weir for her essay on the flood.", "passion": "Sleeping with the window open when it rains.", "contradiction": "Afraid of heights, and carries a key to the town hall tower in her pencil case.", "tie": "Dalia: they talk at four in the morning, when one comes in and the other cannot sleep." }
+      ],
+      "why at home": "On the night the clocks went back, a rented calendar moved every one of Dalia’s shifts by an hour, and she stood in the tower beside a colleague who was also on time. Now the rota is typed once, at the kitchen table, by the person whose life it is.",
+      "changed": "Dalia had a visualisation studio and Samir led a software team. The clocks in the dining room, the red car and the flood essay were already there, and now they are what the family is about."
+    },
+    {
+      "slug": "iyer",
+      "place": "mesamariposa",
+      "displayName": "Villa Mesa Mariposa",
+      "tone": "Sunny, slow and nocturnal: somebody in this house is always asleep.",
+      "house": "Sold to them by a retired botanist on one condition: the tortoise stays, and nothing is planted or cut down without asking him.",
+      "thread": "The tortoise came with the house. Nobody knows his age, his first owner or, since the eggs in June, whether he is a he.",
+      "object": "The tortoise’s own front door beside the big one: number nine and a half, with a mat, and a knocker at his height.",
+      "argue": "When it is night. Ravi sleeps at noon, Meenakshi starts at five, and the record player has opening hours posted on it.",
+      "order": "Swept daily, with dictionaries in towers. The records are in the only perfect order in the house.",
+      "people": [
+        { "id": "meenakshi", "name": "Meenakshi", "age": 45, "archetype": "translator", "job": "Translates patents from German and Japanese into English, freelance, from five in the morning at the conservatory table: zips, valves, folding pushchairs.", "passion": "Table tennis, seriously.", "contradiction": "Can explain a folding pushchair in three languages and has never got one to shut.", "tie": "Ravi: they overlap at six in the morning, her second coffee and his last." },
+        { "id": "ravi", "name": "Ravi", "age": 47, "archetype": "collector", "job": "Telescope operator at the observatory on the ridge, three nights on and three off: opens the dome, points the mirror and keeps astronomers away from the switches.", "passion": "Two thousand three hundred records, played in the afternoon, when the house is allowed to be awake.", "contradiction": "Finds a galaxy before the kettle boils, and gets lost on the way to the school.", "tie": "Arjun: one comes in as the other goes out to look for birds, and they share the six o’clock toast." },
+        { "id": "arjun", "name": "Arjun", "age": 15, "archetype": "researcher", "job": "Year ten; has written down every bird over the house since he was nine, and counts for the county bird atlas in May.", "passion": "Hawks, and the minute before they come.", "contradiction": "Can sit still for three hours for a hawk, and not for three minutes for a comb.", "tie": "Kavya: he is her only paid reporter. The pay is stamps." },
+        { "id": "kavya", "name": "Kavya", "age": 10, "archetype": "journalist", "job": "Year five; editor, reporter and delivery service of The Nine and a Half, a weekly paper about the tortoise with seventeen subscribers.", "passion": "Corrections, which get their own page.", "contradiction": "Prints only what two people have seen, and also writes the horoscope.", "tie": "Meenakshi: she translates the front page for the grandparents and is not allowed to improve it." }
+      ],
+      "why at home": "Meenakshi once pasted a sentence from an unpublished patent into a free translation page to check one word. Nothing ever came of it. She slept badly for a week all the same, and then the dictionaries, the drafts and the term lists came home.",
+      "changed": "An agency owner became the translator herself, and a sound designer the man who opens the dome at night. The tortoise, the quiz and the record player were here already; now the tortoise has a door."
+    },
+    {
+      "slug": "tesfaye",
+      "place": "mirage",
+      "displayName": "The Mirage",
+      "tone": "A long goodbye with good jokes and a brass band in the distance.",
+      "house": "Dawit, his brothers and a concrete mixer built it over twenty years into the slope above the landing stage. It grew by one terrace after every good summer.",
+      "thread": "The bridge opens in October, and after a hundred and forty years the ferry stops. What does a skipper do with a crossing nobody needs?",
+      "object": "The brass engine telegraph of the old ferry, bolted to the kitchen counter. Stand by means that Hana may be called away; finished with engines means that nobody talks to Dawit.",
+      "argue": "The bridge. Selam is for it, and says so at breakfast.",
+      "order": "Shipshape. Everything has a hook, and every hook has an outline painted behind it.",
+      "people": [
+        { "id": "hana", "name": "Hana", "age": 49, "archetype": "shift-worker", "job": "Transplant coordinator for four hospitals, on call one week in three: finds the theatre, the surgeon, the driver and the aeroplane, usually between two and five in the morning.", "passion": "The tenor horn in the town brass band.", "contradiction": "Gets a heart across the country before dawn, and cannot decide what to have for supper.", "tie": "Dawit: he once held the ferry for her for eleven minutes and wrote “fog” in the log." },
+        { "id": "dawit", "name": "Dawit", "age": 51, "archetype": "archivist", "job": "Skipper of the Quillhaven ferry: forty crossings a day, five days a week, for twenty-six years, until October.", "passion": "The ferry’s logbooks back to 1885, which he is copying out before they go to the museum: weather, cattle, one elephant.", "contradiction": "Has crossed the lake nearly a quarter of a million times, and knows the far bank only as far as the ticket hut.", "tie": "Selam: she docks the ferry better than he does, and he has told everybody except her." },
+        { "id": "selam", "name": "Selam", "age": 15, "archetype": "learner", "job": "Year ten; deckhand on Saturdays, piano on Wednesdays, and the only one in the family who has written to the paper in favour of the bridge.", "passion": "The far bank.", "contradiction": "Cannot wait to leave, and knows every board of the landing stage by its creak.", "tie": "Bruk: he lets her into the second half of films, and she tells him how they must have begun." },
+        { "id": "bruk", "name": "Bruk", "age": 19, "archetype": "collector", "job": "Trainee projectionist at the two-screen cinema across the water, four evenings a week; in the mornings he develops photographs in the old storeroom.", "passion": "Pictures of people who are waiting.", "contradiction": "Has seen the endings of sixty films and the beginning of none.", "tie": "Dawit: he is photographing the last summer of the ferry and has not said what for." }
+      ],
+      "why at home": "When the ferry company shut its office it also shut the page with its pictures, at ten days’ notice: launches, floods, the elephant. Dawit saved what he could by sitting up at night, and then asked where the family’s own were.",
+      "changed": "A hospital operations manager and a systems engineer became the woman who works through the night so that somebody lives, and the man who takes everybody across by day. The boat rota, the telescope and the piano stay; the terraces now have a history."
+    },
+    {
+      "slug": "moreau",
+      "place": "modernhouse1",
+      "displayName": "Modern Studio House",
+      "tone": "Muddy boots and big chords: a farce with a deadline.",
+      "house": "A timber merchant’s drying shed and showroom. The white gable was the only room in the valley tall enough for a sixteen-foot pipe, so that is where they live.",
+      "thread": "Etienne has promised the chapel an organ for Christmas Eve. In January its nine hundred pipes lie all over the house: will it sound on the twenty-fourth?",
+      "object": "A pipe organ that climbs the gable of the living room, built from pipes that other churches threw out. The doorbell is its lowest C, and the cups answer.",
+      "argue": "Where boots stop and where practising starts.",
+      "order": "Two kinds of dirt, hay and sawdust, kept strictly apart. Pipes sleep in the bed of whoever is away.",
+      "people": [
+        { "id": "claire", "name": "Claire", "age": 46, "archetype": "business-owner", "job": "Large-animal vet, one of three partners with a van each: cows, horses and once a camel, on the road from half past six and on call every third night.", "passion": "Radio plays with a murder in them, in the van.", "contradiction": "Up to the shoulder in a cow before breakfast, and has to leave the room for a splinter.", "tie": "Etienne: he can tell from how she shuts the van how the calving went." },
+        { "id": "etienne", "name": "Etienne", "age": 48, "archetype": "maker", "job": "Organ builder with a workshop of one: restores and voices church and cinema organs, half the month at home in the gable, half on a scaffold in somebody’s cold chapel.", "passion": "Walking over a hill to hear an organ he has not met.", "contradiction": "Hears a pipe that is a hair flat across a market square, and not his own name at supper.", "tie": "Lea: she holds the keys down while he tunes, and has the last word when they disagree about a pitch." },
+        { "id": "hugo", "name": "Hugo", "age": 17, "archetype": "athlete", "job": "Last year of school; rows for the town, and would rather shoe horses than study anything that needs a library.", "passion": "Cold mornings on the water.", "contradiction": "Holds a nervous horse with one hand, and asks his sister to ring the dentist.", "tie": "Claire: he rides along on night calls and pretends it is for the driving practice." },
+        { "id": "lea", "name": "Lea", "age": 12, "archetype": "learner", "job": "Year seven; key holder to an organ builder, which means one note for as long as it takes, and a book.", "passion": "Very long novels, read on the organ bench.", "contradiction": "Knows nine hundred pipes by their voices, and cannot play a tune on them.", "tie": "Hugo: he works the bellows for her when nobody is looking, and she tells nobody that he sings." }
+      ],
+      "why at home": "Six winters of recordings, one for every pipe, sat in a rented music locker, which one day swapped them for smaller copies to save room. Everybody else said they sounded the same. Etienne wrote a very polite letter and fetched them home.",
+      "changed": "A hospital administrator became a vet, and a game-engine programmer an organ builder. The tall white gable has a purpose, the van has mud on it, and Hugo rows."
+    },
+    {
+      "slug": "quintero",
+      "place": "cocoon",
+      "displayName": "Cocoon",
+      "tone": "Tender and punctual, with everything happening at the wrong hour.",
+      "house": "Bought with a birch tree through the roof. Two brothers, seven summers and all the teal paint the railway had left over.",
+      "thread": "Marisol has delivered nine hundred and seventy-one babies. The thousandth is due this year, and the whole town has a bet on whose it will be.",
+      "object": "A railway signal arm at the foot of the stairs. When it stands out straight, somebody upstairs is asleep after a night, and nobody runs.",
+      "argue": "What counts as quiet.",
+      "order": "Boots, bags and helmets stand by the door in the order in which they will be needed. Behind the door lives the dragon.",
+      "people": [
+        { "id": "marisol", "name": "Marisol", "age": 38, "archetype": "shift-worker", "job": "Community midwife for Corran Hill and six villages: visits by car on weekdays, and two nights a week on call.", "passion": "Welding. Garden gates, mostly, on Thursday evenings at the night school.", "contradiction": "Steady in every kitchen but her own, where she has set fire to toast, porridge and once a salad.", "tie": "Andres: they leave each other notes on the signal, and have had whole quarrels by it without meeting." },
+        { "id": "andres", "name": "Andres", "age": 40, "archetype": "tech-family", "job": "Signalling technician on the railway: relays, points and level crossings on sixty miles of line, mostly between Saturday night and Monday morning, when nothing runs.", "passion": "The home network, which he has wired as if trains ran on it.", "contradiction": "Trusts nothing that does not fail towards stop, and married a woman who drives with the fuel light on.", "tie": "Mateo: he made him deputy signalman, with a cap, and a book to sign." },
+        { "id": "camila", "name": "Camila", "age": 10, "archetype": "money-keeper", "job": "Year five; bookmaker of the thousandth baby. The stakes are biscuits and the book is straight.", "passion": "Columns that come out even.", "contradiction": "Never lends a biscuit, and has given away her own winnings three times.", "tie": "Marisol: she is not allowed to ask about mothers, so she asks what the weather was like in their village." },
+        { "id": "mateo", "name": "Mateo", "age": 7, "archetype": "maker", "job": "Year two; deputy signalman on the stairs. Draws a dragon that grows by one scale for every baby.", "passion": "The dragon, now on its fourth roll of lining paper.", "contradiction": "Takes the quiet rule so seriously that he shouts it.", "tie": "Camila: she counts the scales for him, because he only counts as far as he likes." }
+      ],
+      "why at home": "A mother sent Marisol a picture of her newborn to say thank you. That evening it came up on the family television, between the beach and the dragon, because every picture on her phone went everywhere. Since then what is theirs and what is not have had different places.",
+      "changed": "A clinic office manager became the midwife, and a cloud engineer the man who keeps trains apart. Mateo’s dragon, the fireside and the walled pool stay, and the teal has an explanation."
+    },
+    {
+      "slug": "nguyen",
+      "place": "modernhome-nora",
+      "displayName": "Black Tower Modern",
+      "tone": "Slapstick with a system: everything has a number, and everything rolls.",
+      "house": "Rented from an architect who went abroad for one year, six years ago, and left them a glass stair tower and a list of things not to do. Number four is holes.",
+      "thread": "The architect comes back in December. There are two hundred and fourteen screw holes in his stair tower, and a marble run nobody wants to take down.",
+      "object": "The marble run that falls through the whole stair tower: a trombone slide, crutches, umbrella ribs and a collection plate, all from lost property, all never claimed.",
+      "argue": "Whether borrowed is a kind of lost.",
+      "order": "Duc labels, Linh throws away, and the children hide things in between.",
+      "people": [
+        { "id": "linh", "name": "Linh", "age": 39, "archetype": "shift-worker", "job": "Tram driver on line three, harbour to hospital: the first tram at ten to five one week, the last one home the next.", "passion": "Boxing, against a bag on the roof terrace.", "contradiction": "Can stop a full tram beside a dropped glove, and walks into glass doors.", "tie": "Duc: she handed in a glove at his counter every Tuesday for two months before he noticed that they were all hers." },
+        { "id": "duc", "name": "Duc", "age": 41, "archetype": "collector", "job": "Runs the lost property office of the Dunmere trams: four thousand umbrellas, one wedding dress and somebody’s teeth, with the counter open from ten to four.", "passion": "Finding the owner. It works three times out of four, and he is still looking for the others.", "contradiction": "Returns a stranger’s glove within the week, and has been looking for his own passport since spring.", "tie": "Bao: he brings home what the rules let him keep, and Bao decides what it used to be." },
+        { "id": "mai", "name": "Mai", "age": 11, "archetype": "researcher", "job": "Year six; tests the marble run with a stopwatch and a notebook, and writes a report on every change.", "passion": "One minute exactly, from top to bottom. The record is fifty-three seconds.", "contradiction": "Hates guessing, loves surprises, and has not noticed the problem.", "tie": "Bao: he builds, she signs it off, and they have never once agreed beforehand." },
+        { "id": "bao", "name": "Bao", "age": 8, "archetype": "maker", "job": "Year three; builds first and asks when it is holding.", "passion": "The loop.", "contradiction": "Not afraid of three floors of air, and will not put his hand in the drawer with the teeth.", "tie": "Linh: she lends him her keys for trial runs, which is why she now has four sets." }
+      ],
+      "why at home": "Every phone that nobody fetches passes over Duc’s counter. One Thursday it was Linh’s, with eight years of the children on it and nowhere else. She laughed, he did not, and that weekend they copied everything home.",
+      "changed": "A hospital scheduler and a cloud engineer became a tram driver and the man who looks after what people leave in trams. Bao’s marble run was one line in the old story; now it is three floors tall and breaks the lease."
+    },
+    {
+      "slug": "hwang",
+      "place": "palnknoll",
+      "displayName": "Palm Knoll",
+      "tone": "High wire and school bag: ships outside, seven-year-olds inside.",
+      "house": "The old pilot station on its knoll, sold by the port when the pilots moved to a room full of screens. Pilots were asked first, and Minjung said yes before she had asked Jiho.",
+      "thread": "Jiho is forty-two and learning to teach, at the very school his daughter goes to. Yuna has one condition, in writing: he does not know her.",
+      "object": "A pilot’s rope ladder with wooden steps, hung from the gallery into the living room. It is the quickest way down, and only Minjung takes it.",
+      "argue": "Who is late. The tide is never wrong, and the school bell is never early.",
+      "order": "Everything is stowed against a storm that has not come since they moved in.",
+      "people": [
+        { "id": "minjung", "name": "Minjung", "age": 40, "archetype": "athlete", "job": "Harbour pilot for the port of Sorrelby: climbs aboard every ship over ninety metres and brings her in, one week on and one week off, by the tide and not by the clock.", "passion": "Swimming round the harbour wall before anybody is up.", "contradiction": "Steps from a moving boat on to a moving ship, and holds the rail on her own stairs.", "tie": "Jiho: she docks the ships and he parks the car, by mutual agreement." },
+        { "id": "jiho", "name": "Jiho", "age": 42, "archetype": "educator", "job": "Trainee teacher with class two, twenty-seven of them, from Monday to Thursday, and college on Fridays. Wrote phone apps for fifteen years until he noticed that the part he liked was explaining them.", "passion": "Paper aeroplanes, with the physics.", "contradiction": "Has spoken to four hundred strangers in a hall, and is afraid of class two after lunch.", "tie": "Yuna: he says good morning to her at the school gate as he would to any child, and it costs him something every time." },
+        { "id": "yuna", "name": "Yuna", "age": 8, "archetype": "lawyer", "job": "Year three; has her father’s signature under eight rules, including the one about waving.", "passion": "Small print.", "contradiction": "Made him promise not to know her, and leaves a drawing in his bag every day.", "tie": "Minjung: she signals to her from the gallery with two flags, and gets an answer from the ship." }
+      ],
+      "why at home": "Jiho used to write the little window that asks whether an app may see all your photos. When Yuna pressed yes for the third time without reading it, he put down the tea towel and moved the family’s pictures home.",
+      "changed": "A school administrator became the pilot, and the app developer goes back to school himself. The tower, the steps and the view are now a pilot station. The otter and the tides stay."
+    },
+    {
+      "slug": "kamau",
+      "place": "gardennook",
+      "displayName": "Garden Nook",
+      "tone": "A first year told in hums: soft-spoken, sleepless and exact.",
+      "house": "Nobody else wanted a cottage with thirty beehives over the fence. They asked whether the hives were staying.",
+      "thread": "The glass hive has to be out of the house before Zuri walks. Which will be ready first, the bee house in the garden or the baby?",
+      "object": "A beehive behind glass in the garden nook, with a pipe through the wall for coming and going, and a felt curtain for bedtime.",
+      "argue": "Whose turn it was at four. There is a log, and the log is disputed.",
+      "order": "Spotless wherever there are bees, hopeless wherever there is a baby.",
+      "people": [
+        { "id": "wanjiru", "name": "Wanjiru", "age": 34, "archetype": "tech-family", "job": "Audiologist with a soundproof van: tests the hearing of factory crews, school classes and care homes, four days a week, and never before nine, because ears wake up slowly.", "passion": "Recording what is nearly nothing: snow, radiators, the hive at night.", "contradiction": "Hears a flat battery in somebody else’s ear, and does not hear the baby until Juma moves.", "tie": "Juma: he whispers to bees, she whispers to him, and neither has ever asked the other to speak up." },
+        { "id": "juma", "name": "Juma", "age": 36, "archetype": "host", "job": "Bee inspector for the county from April to September, hive to hive with a smoker and a notebook; from October to March at home with Zuri.", "passion": "Soup, from whatever people give him instead of thanks.", "contradiction": "Lifts a box of thirty thousand bees with bare hands, and puts on his good shirt for the health visitor.", "tie": "Zuri: he tells her the day’s news in the voice he uses for bees, and both of them fall asleep." },
+        { "id": "zuri", "name": "Zuri", "age": 0, "archetype": null, "job": "Five months old in January. Eats, sleeps when the hive hums, and is getting nearer to the table leg.", "passion": "The felt curtain, and what is behind it.", "contradiction": "Sleeps through rain, bees and the vacuum cleaner, and wakes when it goes quiet.", "tie": "Wanjiru: she turns her head to her voice before any other. Wanjiru has measured it." }
+      ],
+      "why at home": "The maker of their baby monitor wrote that sounds from the nursery would from now on help to improve the product. Wanjiru knows what a microphone hears in a room. It was in the drawer the same evening, and the rest of Zuri’s first year has been kept in the house.",
+      "changed": "Wanjiru wrote back-end software and Juma kept house. Now she listens to ears and he listens to hives, and the glass nook has six thousand tenants."
+    },
+    {
+      "slug": "chaudhry",
+      "place": "lakecabin",
+      "displayName": "Lake Cabin",
+      "tone": "Wintry and quiet, and very funny after dark.",
+      "house": "The university’s measuring station, built out into the lake in 1961. When it was given up, Noor bought it together with a job nobody had asked her to go on doing.",
+      "thread": "Since 1961 somebody in this house has written down the day the lake froze. The last three lines say that it did not. Will this winter have a date?",
+      "object": "The ice book on its stand by the lake window: one line a winter since 1961, in five different hands.",
+      "argue": "Whether a swan can be asked to be quiet.",
+      "order": "Samples on the left of the fridge, supper on the right. It has gone wrong once.",
+      "people": [
+        { "id": "noor", "name": "Noor", "age": 36, "archetype": "researcher", "job": "Lake scientist for the regional water board: on the water on Mondays and Thursdays for temperature, clarity and mud, at the microscope on the other days.", "passion": "Mud cores, which she reads like newspapers, from the top.", "contradiction": "Knows the lake to the last metre, and does not put a toe in it before July.", "tie": "Imran: he has read every one of her articles aloud, one of them as a thriller." },
+        { "id": "imran", "name": "Imran", "age": 38, "archetype": "creative", "job": "Narrates audiobooks from a wardrobe lined with duvets: two a month, westerns, romances and once a history of drains.", "passion": "Giving the swans voices.", "contradiction": "Does thirty-four accents for strangers, and lets Noor ring the plumber.", "tie": "Zara: she is the only listener who ever left in the middle." },
+        { "id": "zara", "name": "Zara", "age": 1, "archetype": null, "job": "Has walked since November, holds a biscuit in each hand and says one word, which is “again”.", "passion": "The window, at swan height.", "contradiction": "Sits still for a whole chapter, and not for a sock.", "tie": "Noor: she measures the lake beside her, with a spoon." }
+      ],
+      "why at home": "The recording service Imran rented changed its terms: it might learn from the voices it stored. He read the paragraph aloud at supper in the voice of a villain, twice, and moved fifty-three books home.",
+      "changed": "Noor wrote software and Imran kept house. Now the house has a reason to stand in the water, and the telescope on the deck belongs to somebody who reads the lake."
+    },
+    {
+      "slug": "petrov",
+      "place": "newcrest",
+      "displayName": "Newcrest House",
+      "tone": "Early, floury and high up: a love story with ropes.",
+      "house": "It stood empty for six years because no roofer would go up there. Elena mended the roof in a fortnight and then could not think of a reason to leave.",
+      "thread": "The brickworks chimney in September would be Elena’s first tall climb since Mila. Nobody doubts that she can. Does she still want to?",
+      "object": "The bread hatch: a blue shutter in the kitchen wall with a brass bell. Loaves go out, and news comes in.",
+      "argue": "Sleep, and who had it last.",
+      "order": "Flour on everything up to the height of a man. Above that, ropes, coiled like jewellery.",
+      "people": [
+        { "id": "elena", "name": "Elena", "age": 34, "archetype": "contractor", "job": "Steeplejack with a firm of three: chimneys, spires and one lighthouse. Since Mila was born she has done the quotes and stayed on the ground, Monday to Friday, with a view of the spire.", "passion": "Weathercocks. She has a portrait of every one she has met.", "contradiction": "Eats her sandwich at the top of a chimney, and goes back three times to check the back door.", "tie": "Nikolai: he cannot watch her climb, and always knows the wind." },
+        { "id": "nikolai", "name": "Nikolai", "age": 36, "archetype": "seller", "job": "Bakes ninety loaves a night from Tuesday to Friday, and sells them through the hatch from half past six until they are gone.", "passion": "The starter in the blue jar, which is older than the marriage and known as the deputy.", "contradiction": "Talks to the whole town through a hole the size of a tea tray, and is shy in the same room.", "tie": "Mila: she inspects every batch from his back and is paid in crusts." },
+        { "id": "mila", "name": "Mila", "age": 1, "archetype": null, "job": "Climbs. Has been found twice on the flour bin and once on the bookcase, and was pleased each time.", "passion": "Up.", "contradiction": "Fearless at any height, and furious about grass.", "tie": "Elena: she is learning to count in rungs." }
+      ],
+      "why at home": "The bread orders lived in a shared table on the internet. One Friday somebody sorted one column and not the others, and sixty families got another family’s loaf. Some of them have never swapped back.",
+      "changed": "A project manager and a man at home became a steeplejack and a baker. The steep roof, the stone kitchen and the stairs outside are now the reasons why they live here."
+    },
+    {
+      "slug": "cardoso",
+      "place": "starter18k",
+      "displayName": "Grey Starter Cottage",
+      "tone": "Small rooms and great dignity: a job hunt told as an adventure.",
+      "house": "Rented: one bedroom for three, two hundred steps from the school and four streets from the depot. They counted.",
+      "thread": "The print works closed in October. Tiago has sent sixty-one applications, and this is the year he has to find out what he would like to be asked for.",
+      "object": "The interview jacket on its brass hook by the door: charcoal, one odd button, worn to seventeen interviews, two weddings and once by Leo, as a cape.",
+      "argue": "Whether hope needs a deadline.",
+      "order": "Nothing can be put down, because there is nowhere to put it. Every evening the table folds away and the tent comes out.",
+      "people": [
+        { "id": "beatriz", "name": "Beatriz", "age": 33, "archetype": "money-keeper", "job": "Drives the paper and glass lorry on the council’s recycling round, from five in the morning until one, Tuesday to Saturday. Keeps the household money in six jam jars, with labels.", "passion": "Crime novels rescued from the paper bank, last pages not included.", "contradiction": "Reverses nine metres of lorry down a lane, and asks Tiago to park the car.", "tie": "Tiago: she irons the jacket the night before every interview, although he irons better." },
+        { "id": "tiago", "name": "Tiago", "age": 35, "archetype": "learner", "job": "Was a printer for thirteen years, until the works closed. Writes applications from nine until noon, does both school runs, and goes to an evening class twice a week for a certificate in electrical testing.", "passion": "Letters. He can name the typeface on a shampoo bottle.", "contradiction": "Sees a crooked line on a poster across the street, and sent twenty-four applications with a wrong digit in his own phone number.", "tie": "Leo: they practise interviews at breakfast, and nobody has ever asked harder questions." },
+        { "id": "leo", "name": "Leo", "age": 6, "archetype": "learner", "job": "Year one; sleeps in a tent in the living room by choice, and keeps a snail as a colleague.", "passion": "Questions.", "contradiction": "Not afraid of the dark, and terrified of the hand dryer at school.", "tie": "Beatriz: she brings him one treasure a week from the paper bank, and he guesses whose it was. She never says." }
+      ],
+      "why at home": "Tiago’s letters came to a free mailbox that had quietly filled up with pictures of Leo. For twelve days nothing more could get in, and he thought that nobody had answered. One of the letters waiting outside was an invitation.",
+      "changed": "A charity coordinator and a man at home became a lorry driver and a printer without a print works. The small house, the tent and the snail stay, and now the smallness matters."
+    },
+    {
+      "slug": "whitaker",
+      "place": "familyhome",
+      "displayName": "Yellow Family Home",
+      "tone": "A village comedy in instalments: everybody knocks, nobody waits.",
+      "house": "Swapped with Hannah’s parents, who took the flat in town. The young ones got the veranda, the leaking greenhouse and the duty to keep the lilies alive.",
+      "thread": "The mobile library loses its round in August unless more people borrow. Hannah is not allowed to ask anybody. Nell is.",
+      "object": "An old red pillar box beside the veranda, bought as an ornament. The neighbours post real letters in it, and Callum feels bound to deliver them.",
+      "argue": "Overdue. Callum has had the same library book since their honeymoon.",
+      "order": "A house in the middle of something. There is always a boot in the bath.",
+      "people": [
+        { "id": "hannah", "name": "Hannah", "age": 35, "archetype": "community-lead", "job": "Drives the county’s mobile library: thirty-one stops in a fortnight, two thousand four hundred books, and spines to mend at the kitchen table on Fridays.", "passion": "Guessing what somebody ought to read before they have shut the door behind them.", "contradiction": "Never reads the last chapter. She says she would rather not say goodbye.", "tie": "Callum: their rounds cross on Wednesdays at the bus shelter, and that is their evening out." },
+        { "id": "callum", "name": "Callum", "age": 37, "archetype": "host", "job": "Postman in the mornings, four hundred and twelve letter boxes and nine dogs; from one o’clock at home with Alfie, the hens and the supper.", "passion": "Handwriting.", "contradiction": "Delivers every letter in the parish, and has not answered his brother’s since 2019.", "tie": "Nell: she sorts the pillar box with him after tea, first by street and then by how much she likes them." },
+        { "id": "nell", "name": "Nell", "age": 7, "archetype": "archivist", "job": "Year two; librarian to the hens, with a date stamp of her own. Two of them are overdue.", "passion": "Stamping.", "contradiction": "Insists on quiet in the library, and talks through every story.", "tie": "Alfie: she keeps the list of what he has posted, and where." },
+        { "id": "alfie", "name": "Alfie", "age": 1, "archetype": null, "job": "Posts things: keys, toast, a shoe, the other shoe.", "passion": "Slots.", "contradiction": "Gives everything away, and wants it back at once.", "tie": "Hannah: when the library is parked he sits at the issue desk and waves like a mayor." }
+      ],
+      "why at home": "Before they had told anybody about Alfie, the rented shopping list began to show them offers for prams. Hannah’s mother was the second to know. The lists, the meal plan and the family photos came home that week.",
+      "changed": "A bookkeeper became the driver of the mobile library, and Callum has his round. The veranda, the greenhouse, the pond and the climbing bars stay; the pillar box is new."
+    },
+    {
+      "slug": "hovsepian",
+      "place": "bghouse-olcia",
+      "displayName": "Twin Gable House",
+      "tone": "Sharp in every sense: a love letter at seven across.",
+      "house": "Hagop bought it in 1981 for the garage, a whole storey of brick for his machines. The house on top, he says, was included.",
+      "thread": "Nare’s mother comes home in March after fourteen months at a research station in the Antarctic. Nare has a whole life here by now: will she want to leave it?",
+      "object": "The treadle grindstone in the garage, with a tractor seat worn to the shape of one man. On Saturdays the queue stands all the way up the brick steps.",
+      "argue": "Whether a clue is fair.",
+      "order": "Every tool has its outline on the wall, and every word a card in a drawer.",
+      "people": [
+        { "id": "araxi", "name": "Araxi", "age": 67, "archetype": "educator", "job": "Taught chemistry for thirty-eight years; now sets the Thursday crossword for the county paper under the name Litmus, and tutors two pupils on Mondays who have no idea.", "passion": "Words with a second meaning, and jam, which is chemistry.", "contradiction": "Can hide a love letter in a grid of fifteen by fifteen, and cannot say it on the telephone.", "tie": "Hagop: he solves every puzzle in ink, and tells her when one was about him." },
+        { "id": "hagop", "name": "Hagop", "age": 70, "archetype": "maker", "job": "Made surgical instruments for forty-two years. Now, on Saturdays from eight until noon, he sharpens whatever the street brings: scissors, skates, mower blades. People pay in eggs.", "passion": "A good edge, and the sound just before it.", "contradiction": "Can put an edge on anything, and has never had a sharp word for anybody. Some find it suspicious.", "tie": "Nare: she works the treadle and he guides the blade, and with the noise on they can talk about anything." },
+        { "id": "nare", "name": "Nare", "age": 11, "archetype": "learner", "job": "Year six; lives with her grandparents while her mother keeps the generators running at the station, and writes crossword clues backwards, from the joke to the word.", "passion": "The map of the Antarctic over her bed, with a pin that moves.", "contradiction": "Knows the temperature at the station by heart, and leaves the house without a coat.", "tie": "Araxi: every Thursday one answer in the puzzle is meant for a reader in the far south, and only Nare knows which." }
+      ],
+      "why at home": "The Sunday calls from the ice were kept for ninety days by the service that carried them. Nare found that out on the ninety-first. What has come since is kept at home, with the date in her handwriting.",
+      "changed": "Araxi was a teacher before and still cannot stop; Hagop has retired from scalpels instead of software. The brick storey is his workshop and the long stair is his queue. The cherry tree and Nare stay."
+    },
+    {
+      "slug": "nwachukwu",
+      "place": "cutestarter",
+      "displayName": "Cute Starter Cottage",
+      "tone": "Kindly and unsentimental: a moral tale at a table for three.",
+      "house": "When the children had gone they sold the big house and rented the smallest one on the green. It is the kind of house they started in, and they know how to live in one.",
+      "thread": "One loan at the village credit union has stopped coming back, and the borrower is Emeka’s oldest friend. What does a treasurer owe a friend?",
+      "object": "The bell cord from Emeka’s last bus, run through every room of the cottage. One pull means tea, two mean bed at the next stop.",
+      "argue": "Sugar, and the right way round the green.",
+      "order": "Run like a cash office: counted every evening, with nothing left on the table.",
+      "people": [
+        { "id": "ngozi", "name": "Ngozi", "age": 67, "archetype": "money-keeper", "job": "Managed a bank branch until it closed; now the unpaid treasurer of the Pellam Green credit union, on Wednesdays from ten to four in the front room, with a ledger, a tin and two chairs of the same height.", "passion": "Wrestling on television, watched standing up.", "contradiction": "Has said no so kindly that people brought her cake, and cannot say it to Chidi.", "tie": "Emeka: she has never told him what anybody borrowed, and he has never asked. This year he will." },
+        { "id": "emeka", "name": "Emeka", "age": 70, "archetype": "community-lead", "job": "Drove the number fourteen for thirty-four years; now drives the volunteers’ minibus to the hospital on Tuesdays and Thursdays, and looks after the bench at the stop.", "passion": "Tomatoes, grown against the warm wall of the bus shelter.", "contradiction": "Has retired from timetables, and gets up at twenty to five to make sure that the first bus has gone.", "tie": "Chidi: he sells him a ticket for the bench, and punches it himself." },
+        { "id": "chidi", "name": "Chidi", "age": 8, "archetype": "collector", "job": "Year three; here from Monday to Friday while his father drives freight trains at night. Owns twelve hundred bus tickets and no two alike.", "passion": "Numbers that are the same forwards and backwards.", "contradiction": "Tells strangers his whole life, and will not board a bus before he knows the driver’s name.", "tie": "Ngozi: he audits the biscuit tin with her on Fridays. It is always two short." }
+      ],
+      "why at home": "Ngozi looked up bad debts for a man on the second chair, and for weeks afterwards her own screen offered her loans. The credit union’s ledger left its rented table before the month was out.",
+      "changed": "The church treasurer looks after a whole village’s small loans. The bus driver was always a bus driver, and now his bell has come home with him. The tomatoes and the bench stay."
+    },
+    {
+      "slug": "dekker",
+      "place": "onestory",
+      "displayName": "Blue Dormer Cottage",
+      "tone": "Rule book and mud: a marriage with two whistles in it.",
+      "house": "Willem calculated for six years whether the roof was too big for the house. It was, and they bought it.",
+      "thread": "Greet turns seventy in November and must hand back her whistle. Her last match is the under-elevens final, and Joris is in goal.",
+      "object": "The fruit bowl, with a yellow and a red card among the apples. Both have been shown at this table.",
+      "argue": "Whether it was offside in 1988.",
+      "order": "His pencils lie parallel. Her boots do not.",
+      "people": [
+        { "id": "willem", "name": "Willem", "age": 71, "archetype": "money-keeper", "job": "Was a tax inspector for thirty-six years. On Monday evenings he explains a form to anybody in the street who brings one, at the kitchen table, with a pencil, and never signs anything.", "passion": "Giant pumpkins, measured daily and entered in a book.", "contradiction": "Read other people’s books for a living, and has never asked what Greet keeps in the third drawer.", "tie": "Greet: she has booked him four times in forty-four years. He appealed once." },
+        { "id": "greet", "name": "Greet", "age": 69, "archetype": "athlete", "job": "The oldest licensed football referee in the district: two youth matches on Saturdays, one on Sundays. Before that a school caretaker for thirty years, which she says was the same job with keys.", "passion": "The first whistle.", "contradiction": "Fair to the last blade of grass on the pitch, and cheats at cards.", "tie": "Joris: she has shown him yellow for his language, and red for the goldfish." },
+        { "id": "joris", "name": "Joris", "age": 10, "archetype": "athlete", "job": "Year five; goalkeeper of the Verrin Park under-elevens, with his grandparents from Wednesday to Sunday while his parents run a campsite.", "passion": "Penalties, seen from the wrong end.", "contradiction": "Throws himself at any boot, and checks the pool for sharks.", "tie": "Willem: he keeps his statistics to one decimal place, with a column for bad luck." }
+      ],
+      "why at home": "To find out who plays on Saturday, the club’s new rented app wanted every child’s birthday, address and photograph. Greet showed it a card. The team list, the fixtures and the pictures from the touchline are kept at home now, and printed for the notice board.",
+      "changed": "An accountant became a tax inspector with a clear conscience, and the host of the house the oldest referee in the district. The fireside, the big roof and the small pool stay."
+    },
+    {
+      "slug": "watanabe",
+      "place": "riverbend",
+      "displayName": "Riverbend Drive",
+      "tone": "Three generations and one long corridor: some turbulence, excellent service.",
+      "house": "An anglers’ inn with fourteen rooms. Three households sold a house, a flat and a caravan to buy it, and the bar came with it.",
+      "thread": "The river is twelve metres nearer than on the old plan of the inn. Haruo measures it every month: how long does a family plan for?",
+      "object": "An airline galley trolley, dented at every corner, that Yoshiko rolls down the corridor at six. Chicken or pasta is a serious question.",
+      "argue": "Where to put the things of which three households each brought one.",
+      "order": "Three of everything. The cupboards are under negotiation, and the trolley is perfect.",
+      "people": [
+        { "id": "yoshiko", "name": "Yoshiko", "age": 67, "archetype": "traveller", "job": "Flew as cabin crew for thirty-seven years, the last twelve as purser on long haul. Now runs the supper service for five, and on Thursdays a class in the old bar for people who are afraid of flying.", "passion": "Packing. One bag, always.", "contradiction": "Has slept in seventy cities, and cannot sleep at home until every door has been checked.", "tie": "Haruo: he met every one of her flights for thirty-seven years, and still stands at the window at ten to six." },
+        { "id": "haruo", "name": "Haruo", "age": 70, "archetype": "archivist", "job": "Was a land surveyor for forty years. On the first of every month he measures the river bank from nine brass pins, with the instrument they let him keep.", "passion": "Old maps, and the lies in them.", "contradiction": "Knows to the millimetre where the garden ends, and parks across two spaces.", "tie": "Kenji: he holds the staff on measuring days and is paid in pencils." },
+        { "id": "emi", "name": "Emi", "age": 38, "archetype": "contractor", "job": "Plumber and heating engineer with her own van: boilers, burst pipes and, in February, everybody at once. On her own with two children since last spring.", "passion": "The sound a system makes when the last of the air is out.", "contradiction": "Carries a boiler up three floors, and asks Kenji to open the jam so that he can be useful.", "tie": "Yoshiko: after twenty years apart they are learning to share a kitchen, and they use the word crew." },
+        { "id": "kenji", "name": "Kenji", "age": 9, "archetype": "traveller", "job": "Year four; ground staff. Writes the boarding passes for supper and upgrades people he likes.", "passion": "Announcements.", "contradiction": "Runs the corridor like an airport, and does not want to go anywhere.", "tie": "Sora: she has flown first class since she was born." },
+        { "id": "sora", "name": "Sora", "age": 0, "archetype": null, "job": "Seven months old in January. Applauds the trolley.", "passion": "Spoons.", "contradiction": "Sleeps through geese and boilers, and wakes at the click of a switch.", "tie": "Emi: she falls asleep on her shoulder as long as the overalls are still on." }
+      ],
+      "why at home": "Three households moved in with three rented photo libraries, and none of them could show Sora’s first picture to everybody at once. Haruo called a meeting, with minutes. Now there is one library, and it lives on the shelf behind the bar.",
+      "changed": "Two grandparents and a daughter who wrote software became a purser, a surveyor and a plumber. The size has a reason, because it was an inn, and the willow is what the river will take first."
+    },
+    {
+      "slug": "halvorsen",
+      "place": "aurora",
+      "displayName": "Aurora Villa",
+      "tone": "Fast talk and deep water: a comedy about a mistake the size of a house.",
+      "house": "Lot 214. At a colleague’s sale Ingrid lifted her hand to greet a friend, and the hammer fell. She, of all people.",
+      "thread": "They have given themselves one year. In December the villa goes back under the hammer, or the sticker comes off the door.",
+      "object": "The round white sticker on the front door: lot 214. Nobody may touch it before the decision.",
+      "argue": "Who exactly was waved at.",
+      "order": "Half unpacked on purpose. Nothing is hung that cannot be taken down in an afternoon.",
+      "people": [
+        { "id": "ingrid", "name": "Ingrid", "age": 38, "archetype": "seller", "job": "Auctioneer at a saleroom of four: house clearances on Thursdays, farm machinery on the first Saturday of the month, from the top of a beer crate.", "passion": "The second before the hammer.", "contradiction": "Talks at two hundred words a minute for a living, and says nothing at all on Sundays until noon.", "tie": "Mats: he proposed to her in the middle of a sale, and she asked the room whether there was any advance." },
+        { "id": "mats", "name": "Mats", "age": 41, "archetype": "contractor", "job": "Commercial diver with a firm of two: locks, quay walls, lost anchors and once a piano. The canals are black, so he works by touch.", "passion": "Painting very small railway passengers, in very good light.", "contradiction": "Spends his days in the dark at the bottom of a canal, and sleeps with the landing light on.", "tie": "Ingrid: once a month he brings her something from the bottom, and she has to say what it was." }
+      ],
+      "why at home": "In picture thirty-eight of a house clearance a family’s letters lay open on the desk, and anybody who zoomed in could read them. They had stood in a rented gallery for two months before somebody rang. Since then the pictures are looked at here first, by two people, at the kitchen table.",
+      "changed": "An events organiser became an auctioneer, and a freelance developer a diver. The villa on the canal is no longer a prize but an accident, and half of it is still packed."
+    },
+    {
+      "slug": "rahimi",
+      "place": "modernhouse-nora",
+      "displayName": "Modern Pavilion",
+      "tone": "A romantic comedy with very good wood.",
+      "house": "An exhibition pavilion that was meant to stand for one summer. They had it for the trouble of taking it away, and set it down between two old brick walls.",
+      "thread": "Parisa has married one thousand nine hundred and sixty couples, and has been engaged to Kian for fourteen years. Who marries the registrar?",
+      "object": "An unfinished guitar whose back was her grandmother’s front door. The keyhole is still in it.",
+      "argue": "Whether a thing is finished.",
+      "order": "Her side is filed by date. His side is under the shavings, and he knows where.",
+      "people": [
+        { "id": "parisa", "name": "Parisa", "age": 41, "archetype": "organiser", "job": "Registrar for Sandover: births in the morning, deaths before lunch, weddings on Fridays and Saturdays, all with the same fountain pen.", "passion": "Other people’s middle names.", "contradiction": "Has heard nearly two thousand couples promise for ever, and changes the subject when her mother rings.", "tie": "Kian: he has proposed three times, and for two of them she was on duty." },
+        { "id": "kian", "name": "Kian", "age": 43, "archetype": "maker", "job": "Luthier: six guitars a year in the brick room and, every August, the violins of every school in the county.", "passion": "Playing on the pool deck when he thinks that nobody is home.", "contradiction": "Glues things to last for two hundred years, and has been choosing a lamp since last winter.", "tie": "Parisa: he looked at her grandmother’s door for a year before he dared to make the first cut." }
+      ],
+      "why at home": "At a wedding the couple’s song stopped in the middle, because a rental had lapsed. Parisa hummed, Kian ran to the car for a guitar, and it is the part everybody remembers. The music for ceremonies and for supper has come from their own shelf ever since.",
+      "changed": "An online music school became the registry office, and the guitarist builds what he used to play. The wisteria, the deck and the brick room with the guitars stay."
+    },
+    {
+      "slug": "salazar",
+      "place": "payorote",
+      "displayName": "Payorote",
+      "tone": "A fairy tale with a structural survey.",
+      "house": "Rented from an estate, partly for money and partly for the care of the tree: Rafael climbs it, waters it and writes its report.",
+      "thread": "The crack in the main limb has opened by the thickness of a postcard. Does the tree still want them, and how does one ask a tree?",
+      "object": "The brass crack gauge screwed to the limb that runs through the living room. They read it every Sunday, before coffee.",
+      "argue": "How many books a branch can carry.",
+      "order": "Nothing heavy, nothing loose, nothing that rolls. The paint has a branch of its own.",
+      "people": [
+        { "id": "valeria", "name": "Valeria", "age": 36, "archetype": "creative", "job": "Signwriter: shop fronts, boat names and gold numbers over doors, by hand, on ladders across the county from April to October, and at the window bench in winter.", "passion": "The letter R.", "contradiction": "Paints other people’s names a metre high, and signs so small that nobody has ever found it.", "tie": "Rafael: she holds his rope, he holds her ladder, and neither of them mentions looking up." },
+        { "id": "rafael", "name": "Rafael", "age": 38, "archetype": "contractor", "job": "Arborist, self-employed, with ropes and a hand saw: storm damage, old oaks, and no cutting from March to July because of the nests.", "passion": "Reading aloud to Valeria while she paints.", "contradiction": "Cuts trees for a living, and apologises to each of them, by species.", "tie": "Valeria: she lettered his van, and half his customers ring because of the lettering." }
+      ],
+      "why at home": "Every Sunday’s reading went into the estate’s rented reporting system, picture by picture. One summer the system was changed, and six years of Sundays were gone. Rafael still had the numbers, in pencil, on the wall beside the gauge.",
+      "changed": "The painter paints letters now, and the freelance developer climbs. The tree, the lanterns and the lake stay, but the tree has become the third person in the home."
+    },
+    {
+      "slug": "adler",
+      "place": "sunnyhome",
+      "displayName": "Sunny Home",
+      "tone": "Dry and affectionate: a mystery with a removal van in it.",
+      "house": "The yard of Ruth’s family firm: the brick gable was the stable, the tall one the shed for loaded furniture vans, the boarded part between them the tack room. They moved in eight years ago and have been converting it ever since.",
+      "thread": "Somebody has paid for the storage of crate forty-one every January for thirty-eight years. This January nobody did: whose is it, and may one open it?",
+      "object": "A pine crate as tall as a door, stencilled “E. Marsh. Hold”, in store since October 1987. It cannot be got out without taking down a wall, so the lounge was arranged around it.",
+      "argue": "Whether nine unopened boxes count as furniture.",
+      "order": "Everybody else’s things are labelled, wrapped and stacked. Their own are where they were put down in the second week.",
+      "people": [
+        { "id": "ruth", "name": "Ruth", "age": 39, "archetype": "business-owner", "job": "Runs Adler & Daughter, removals and storage, the fourth of her family to do it: three vans, six people and a store full of other people’s winters; in the tack room office from seven, on the vans when somebody is ill.", "passion": "The last look round an empty house.", "contradiction": "Has moved more than two thousand households, and has nine boxes of her own that she has not opened in eight years.", "tie": "Noam: he moved in with one chair and a crate of cable, and she wrote him a receipt." },
+        { "id": "noam", "name": "Noam", "age": 41, "archetype": "shift-worker", "job": "Field engineer for milking robots on thirty-four dairy farms across the fen; on call every second week, mostly at three in the morning, in waders.", "passion": "The garden rover he has been building from scrap since their first winter here. It drifts to the left, and there is a spiral in the lawn to prove it.", "contradiction": "Knows three hundred cows by number and a dozen by temper, and cannot drink milk.", "tie": "Ruth: at night he rolls his van out of the yard with the engine off so as not to wake her. She is awake every time, and has never said so." }
+      ],
+      "why at home": "A customer asked Ruth one question on the telephone: who else can see where I am moving to? The job sheets lay in a rented drive, and Ruth read her the list of people who could open it. She stopped at nine. The job sheets came home that week, and the photographs after them.",
+      "changed": "Ruth ran a design agency and Noam wrote robotics software. The barns now have a past as a stable, a van shed and a tack room, which explains their height and their glass. The rover that drifts to the left, the trunk for a table, the orange daisies and Noam’s sister’s visits stay."
+    },
+    {
+      "slug": "banerjee",
+      "place": "palms",
+      "displayName": "The Palms",
+      "tone": "Competitive and generous: the rules are explained, and then they change.",
+      "house": "Bought with what one silly card game about potatoes brought in. The hundred and twelve games she has made since have not paid for the doormat.",
+      "thread": "Game one hundred and thirteen has a publisher who loves everything about it except the one rule it was made for. Will Ananya change it before the autumn fair?",
+      "object": "The shelf of a hundred and twelve failed games, each in its box, with the reason written on the spine.",
+      "argue": "The rules, in general and at table.",
+      "order": "The kitchen is wiped down like a ship’s. Everywhere else one treads on a small wooden cow.",
+      "people": [
+        { "id": "ananya", "name": "Ananya", "age": 40, "archetype": "gamer", "job": "Invents board games at the long table between the sofa and the piano, and tests them on Thursdays on anybody who is hungry.", "passion": "The moment somebody breaks a game that she had thought was finished.", "contradiction": "Writes rules for a living, and is the worst loser in the house.", "tie": "Rohan: he is the only tester who says when he is bored, and each time she takes something out." },
+        { "id": "rohan", "name": "Rohan", "age": 42, "archetype": "host", "job": "Head cook at Wexcombe primary school: three hundred and eighty lunches a day, out of the house at six and home by three.", "passion": "The piano, by ear, in the dark.", "contradiction": "Cooks for three hundred and eighty, and eats cereal over the sink.", "tie": "Ananya: he takes every prototype along to the after-school club, and brings back the verdicts in crayon." }
+      ],
+      "why at home": "At a fair a stranger congratulated Ananya on a game she had shown to nobody. Somebody had sent him a link that somebody had sent to them. He was very nice about it. The rule books, the drawings and the test notes moved home on the Monday.",
+      "changed": "A product design studio became one table and a shelf of failures, and an independent developer a school cook. The floating stair, the piano, the orange sofa and the pool stay, and potatoes paid for them."
+    },
+    {
+      "slug": "jankowski",
+      "place": "neweco",
+      "displayName": "New Eco House",
+      "tone": "Black humour, sea air and enormous kindness.",
+      "house": "Thirteen years of building on the old net ground above the beach, out of two demolished chapels, a pier and whatever the sea gave back.",
+      "thread": "The lifeboat retires in June. Tomasz wants to buy her, and Agnieszka has an idea what for that the harbour board has never had to vote on.",
+      "object": "A pair of sea boots standing in their own trousers by the front door, ready to be jumped into.",
+      "argue": "Which of the two may be called out during supper.",
+      "order": "Salt on the windows, sand in the beds, and a hall so clear that one could run through it in the dark. He does.",
+      "people": [
+        { "id": "agnieszka", "name": "Agnieszka", "age": 42, "archetype": "business-owner", "job": "Funeral director in Oakenholt, the third in her family, with two employees and a hearse called Doris: about a hundred and thirty farewells a year.", "passion": "Limericks, for her own drawer.", "contradiction": "The funniest person at any party, and never at work, unless the family starts it.", "tie": "Tomasz: she says see you later twice, and he answers twice. It is the only superstition she allows." },
+        { "id": "tomasz", "name": "Tomasz", "age": 44, "archetype": "tech-family", "job": "Mechanic of the Oakenholt lifeboat, the one full-time post at the station: keeps two engines ready, and goes out with them when the pager sounds.", "passion": "The house network, laid out like an engine room, with a lamp for everything.", "contradiction": "Goes out in a force nine, and is sick on a swing.", "tie": "Agnieszka: he asked her to marry him between two call-outs, and she had already chosen the music." }
+      ],
+      "why at home": "Agnieszka takes pictures of the flowers and the ribbons, so that families may have them later. One Sunday the photo service she rented set a funeral to cheerful music and sent it to her as a memory. For once nobody at the table had a joke. The pictures came home that night.",
+      "changed": "A bookkeeper became the undertaker, and a consultant the mechanic of the lifeboat. The tower, the beach and the garage loft stay; the tower is now where one looks out for the boat."
+    },
+    {
+      "slug": "tuala",
+      "place": "flowerycottage",
+      "displayName": "Flowery Cottage",
+      "tone": "Patient as needlework: a plant hunt with biscuits.",
+      "house": "Rented from the county’s botanical society on two conditions: the garden is looked after, and nothing is weeded before Malia has drawn it.",
+      "thread": "One page of the county flora is still blank: a small orchid last seen in 1978. Malia has until September to find it, or the book is printed with a hole.",
+      "object": "A banner frame above the dining table: four metres of torn silk on pulleys, let down for mending and drawn up for supper.",
+      "argue": "What is a weed.",
+      "order": "Nothing is thrown away, and everything is pressed, pinned or soaking. Guests are asked to look before they sit.",
+      "people": [
+        { "id": "malia", "name": "Malia", "age": 44, "archetype": "creative", "job": "Draws the plants for the county flora, six hundred and four species in twelve years, in the glass room, from the living plant, until the light goes.", "passion": "Leaves with something wrong with them.", "contradiction": "Knows every plant on the lake path by its Latin name, and has killed four pots of basil this winter.", "tie": "Sione: she mixes the greens for his silk by eye, and he does not have to ask twice." },
+        { "id": "sione", "name": "Sione", "age": 46, "archetype": "archivist", "job": "Textile conservator at the county museum from Tuesday to Thursday; on the other days he mends banners at home for bands, chapels and trade unions.", "passion": "Finding the first mistake the maker made.", "contradiction": "Sews ninety stitches to the length of a finger, and holds up his own trousers with a safety pin.", "tie": "Malia: he takes her to the far reeds every Sunday with a flask, and does not ask how much longer." }
+      ],
+      "why at home": "A rented drive took Malia’s drawing of a stinkhorn for something indecent and locked her out for sixteen days, four hundred plates and all. The stinkhorn is a mushroom. She has forgiven the mushroom.",
+      "changed": "The web developer became a conservator. Malia still draws, but now there is a book, and an empty page in it. The sunroom, the jetty and the dense garden stay, and the home needs the bedroom it never had."
+    },
+    {
+      "slug": "gill",
+      "place": "valleyview",
+      "displayName": "Valley-View Villa",
+      "tone": "Match report meets geology lecture.",
+      "house": "Built for a footballer who was sold abroad before the paint was dry. Harpreet had done the wiring and was still waiting for his money, and the bank was glad of him.",
+      "thread": "The best piece of ancient lake bed in the valley lies right under Harpreet’s penalty spot. Jaswinder needs a trench by June, and the cup is in July.",
+      "object": "The electric scoreboard from a demolished stadium, on the balcony. It has kept the score between the two of them since their silver wedding.",
+      "argue": "Everything, with a score.",
+      "order": "Boots outside, rocks inside. The stairs are a cross-section of the valley, one age to a step.",
+      "people": [
+        { "id": "harpreet", "name": "Harpreet", "age": 61, "archetype": "community-lead", "job": "Retired electrician who runs the Stonebeck Strollers, walking football for the over-fifties, on Tuesdays and Fridays on his own pitch; draws up the rota, marks the lines and cuts the oranges.", "passion": "Floodlights.", "contradiction": "Shouts himself hoarse from the touchline, and lowers his voice at the front door.", "tie": "Jaswinder: he tests her on the ages of the earth while he marks the lines, and is getting better at them." },
+        { "id": "jaswinder", "name": "Jaswinder", "age": 63, "archetype": "learner", "job": "First-year student of geology, from Monday to Wednesday, forty years older than the rest of the bench, after thirty-one years in the payroll office of a bus company.", "passion": "Rocks with a story, which is all of them.", "contradiction": "Paid nine hundred people correctly for thirty-one years, and loses her own bus pass every week.", "tie": "Harpreet: she keeps goal when the Strollers are one short, and has let in nothing since last March." }
+      ],
+      "why at home": "Thirty-one years of family pictures were on Jaswinder’s work phone, because it had the better camera. On her last day she handed it in with her keys, and had a lunch break to save what she could.",
+      "changed": "Harpreet is still a retired electrician, and his pitch has a team at last. Jaswinder left the pharmacy for a payroll office, and that for university. The balcony, the river and the pitch stay, and now they want the same piece of ground."
+    },
+    {
+      "slug": "mbatha",
+      "place": "vanilla",
+      "displayName": "Vanilla House",
+      "tone": "A hothouse farce with paperwork.",
+      "house": "A dairy farm that had given up its cows. Thandi wanted the south wall and Sipho the foundations, and the house lay in between.",
+      "thread": "Sipho inspects buildings for the council and has found one without a permit: his own greenhouse. He has to report it, and somebody has to sit on the other side of the desk.",
+      "object": "The vanilla vine along the ridge of the greenhouse. Each flower opens for one morning, and somebody has to be there with a toothpick.",
+      "argue": "Handrails.",
+      "order": "Warm, green and dripping on one side of the glass door; squared paper on the other.",
+      "people": [
+        { "id": "thandi", "name": "Thandi", "age": 44, "archetype": "seller", "job": "Grows vanilla and orchids under glass and sells them by post and at the Saturday market; up at five while the vine is in flower.", "passion": "Smelling things before they are ready.", "contradiction": "Waits nine months for a pod, and not three minutes for an egg.", "tie": "Sipho: he may come into the greenhouse with clean shoes and without the tape measure." },
+        { "id": "sipho", "name": "Sipho", "age": 46, "archetype": "organiser", "job": "Building inspector for the council: foundations, stairs and handrails, fifteen visits a week, with a torch, and a marble to see which way a floor runs.", "passion": "A complete set of stamped drawings.", "contradiction": "Has stopped bigger men over a missing handrail, and put up a greenhouse in two weekends without a drawing.", "tie": "Thandi: he holds her ladder on every morning of flowering, because it has no handrail." }
+      ],
+      "why at home": "Eight years of flowering times were in a plant diary on Thandi’s phone. The diary was sold and then switched off, in the week of the first flower. She worked from memory and lost a third of the pods.",
+      "changed": "Thandi grows one rare thing instead of a bit of everything, and Sipho checks stairs, not code. The greenhouse was the best room in the home, and now it is also the trouble."
+    },
+    {
+      "slug": "valdivia",
+      "place": "studio-loft",
+      "displayName": "Warehouse Loft",
+      "tone": "Loud, inky and all in one room: a heist film about furniture.",
+      "house": "One bay of an old sugar warehouse, rented with the hoist, which works, and the heating, which has opinions.",
+      "thread": "Ximena has bought a printing press from 1912 without measuring anything. It arrives in March, through the hoist door. Where does the bed go?",
+      "object": "The warehouse hoist over the street door: an iron hook and a chain that have lifted shopping, a sofa and, once, Zaid.",
+      "argue": "Whose half of the bench it is.",
+      "order": "Everything hangs. What cannot hang is standing on something that is waiting to be hung.",
+      "people": [
+        { "id": "zaid", "name": "Zaid", "age": 34, "archetype": "marketer", "job": "Writes the words on packets, freelance, from the window end of the bench: tea, seeds, plasters, and how to open this side.", "passion": "Instructions that are kind.", "contradiction": "Says it in seven words for a client, and needs half an hour for what he had for lunch.", "tie": "Ximena: she hides one mistake in every proof for him to find." },
+        { "id": "ximena", "name": "Ximena", "age": 37, "archetype": "maker", "job": "Screen printer: posters for theatres, bands and strikes, printed at night, when the lorries have stopped and the floor holds still.", "passion": "The first clean pull.", "contradiction": "Leaves fingerprints in five colours on everything, and cannot walk past a crooked frame.", "tie": "Zaid: she pulled him up on the hoist on their first evening, and he says he has not come down since." }
+      ],
+      "why at home": "The studio they had shared with two others broke up, and so did its one rented account: four people, one password and eight years of posters. It took a winter and a patient cousin to get them back.",
+      "changed": "Marketing and photography became packets and posters, and the workbench by the street door gets dirty at last. The sleeping platform and the court stay. The press is new and does not fit."
+    },
+    {
+      "slug": "tehrani",
+      "place": "city-one-bed",
+      "displayName": "City One-Bedroom",
+      "tone": "A quiet detective story in ink.",
+      "house": "The flat over the shop. The old stationer sold them together or not at all, and asked for one thing: open on time.",
+      "thread": "Every Thursday somebody tries a pen in the shop and leaves one sentence of a story on the pad. It has reached chapter three. Who is writing it?",
+      "object": "The framed pads from the pen counter, all along the hall: loops, hellos, names and, in the corner of every Thursday, one sentence in the same green ink.",
+      "argue": "The story. Nasrin thinks it is a romance, and Saeed is waiting for the body.",
+      "order": "Fifty-eight square metres, nine hundred pencils and no dust. The desk nook is closed to anything that has not been checked twice.",
+      "people": [
+        { "id": "nasrin", "name": "Nasrin", "age": 41, "archetype": "business-owner", "job": "Runs the stationery shop downstairs, nine to six, closed on Mondays, when she mends fountain pens at the kitchen table.", "passion": "Blotting paper, which has read everybody’s letters, backwards.", "contradiction": "Sells four hundred kinds of paper, and writes her own lists on her hand.", "tie": "Saeed: she tries out new ink on his first lines, and he pretends that it is about the ink." },
+        { "id": "saeed", "name": "Saeed", "age": 37, "archetype": "journalist", "job": "Writes the obituaries for the county paper, three a week, freelance: mornings in other people’s kitchens, afternoons in the desk nook.", "passion": "What people kept in their pockets.", "contradiction": "The most cheerful man in the street, and nobody is glad to see him at the door.", "tie": "Nasrin: he writes hers every year for her birthday. It gets longer, and she is allowed one correction." }
+      ],
+      "why at home": "The recording service Saeed rented began to send him summaries he had not asked for. One was headed “Sad conversation, forty-eight minutes”. He closed the laptop, and from the next morning the tapes were kept in the flat.",
+      "changed": "The shop and the reporter stay, sharpened: she mends pens, he writes nothing but obituaries, and the hall has turned into a novel."
+    },
+    {
+      "slug": "steyn",
+      "place": "two-bed-flat",
+      "displayName": "Two-Bedroom Flat",
+      "tone": "A staircase comedy: everyone hears everything, and helps anyway.",
+      "house": "The first floor of a house with three flats. Matthias’s father has the ground floor, and Miss Pell, who grows leeks on the roof, the top.",
+      "thread": "The house is for sale, and the three flats may buy it together if all of them sign by November. Two have. The third is Lindiwe’s father-in-law.",
+      "object": "The bucket on a rope from the balcony down to his window. The newspaper goes down, soup comes up, and the notes in between are not always polite.",
+      "argue": "With the ground floor, by bucket.",
+      "order": "Leaflets up to the light switch in the dining room. The kitchen is Matthias’s and would pass an inspection.",
+      "people": [
+        { "id": "lindiwe", "name": "Lindiwe", "age": 36, "archetype": "community-lead", "job": "Campaigner for the county tenants’ federation: three days in the office, two in the bay window with a telephone and a stapler, and one evening a week in somebody’s cold hall.", "passion": "Slogans that rhyme by accident.", "contradiction": "Can talk a whole council round, and loses to a retired ship’s cook on the ground floor.", "tie": "Matthias: he reads her speeches after a night shift, and whatever he cannot follow then comes out." },
+        { "id": "matthias", "name": "Matthias", "age": 38, "archetype": "carer", "job": "Night porter at the district hospital, four nights on and three off; mornings downstairs with his father, afternoons at the school gate.", "passion": "Knowing the quickest way to anywhere in a building.", "contradiction": "Has a joke for every stranger he wheels through the night, and cannot tell his father that he is tired.", "tie": "Tamsin: she is the one who sends him to bed." },
+        { "id": "tamsin", "name": "Tamsin", "age": 6, "archetype": "maker", "job": "Year one; captain of the bucket. Knows three knots, and charges one biscuit for postage.", "passion": "Rope.", "contradiction": "Strict about other people’s freight, and sends down her peas.", "tie": "Lindiwe: she colours in the federation’s leaflets, which is why the council has a unicorn on file." }
+      ],
+      "why at home": "The tenants of the street had a group chat on a rented service. After a year somebody asked who Kev was. Kev was the managing agent. The lists, the minutes and the letters moved to Lindiwe’s kitchen the same evening.",
+      "changed": "The housing charity became a tenants’ federation, and the feature writer a night porter who looks after his father. The bay window, the iron balcony and the court stay, and a rope now joins two floors."
+    },
+    {
+      "slug": "voss",
+      "place": "corner-penthouse",
+      "displayName": "Corner Penthouse",
+      "tone": "Courtroom wit and chain oil.",
+      "house": "The roof leaked, so nobody wanted the flat on it. Esperanza read the contract, Takumi found the leak, and the bicycle shop downstairs was his already.",
+      "thread": "For their twentieth wedding anniversary in August Takumi is secretly building his wife a bicycle. Esperanza has never told him that she cannot ride one.",
+      "object": "A dark green bicycle frame on two pegs over the hearth. Takumi says it is a customer’s. It is Esperanza’s size, and everybody has noticed but her.",
+      "argue": "Evidence.",
+      "order": "Her files are in order and his hands are not. There is a towel on every door handle.",
+      "people": [
+        { "id": "esperanza", "name": "Esperanza", "age": 47, "archetype": "lawyer", "job": "Family-law solicitor in a practice of two: court on Tuesdays and Thursdays, clients on Mondays and Wednesdays, Fridays at home with the door shut.", "passion": "Walking everywhere, very fast.", "contradiction": "Helps couples to tell each other the truth for a living, and has kept one thing from her own husband for twenty-one years.", "tie": "Yara: she is the only one who knows, because she found her in the yard one night with one foot on a pedal." },
+        { "id": "takumi", "name": "Takumi", "age": 45, "archetype": "business-owner", "job": "Runs the bicycle shop on the corner: repairs, hire and cargo bikes, with a queue round the building on the first warm Saturday of the year.", "passion": "Building wheels by ear.", "contradiction": "Hears a loose spoke from two floors up, and has not noticed that his wife always walks.", "tie": "Anouk: she is painting the green frame with him in the evenings, and is sworn to silence." },
+        { "id": "anouk", "name": "Anouk", "age": 16, "archetype": "gamer", "job": "Year eleven, Saturday mechanic in the shop; in the evenings she leads a guild of twenty-six players, most of whom take her for a woman of fifty.", "passion": "Long campaigns.", "contradiction": "Commands twenty-six people in four time zones, and cannot get a jumper back from her sister.", "tie": "Yara: each of them knows one half of the secret, and neither has told the other." },
+        { "id": "yara", "name": "Yara", "age": 14, "archetype": "educator", "job": "Year nine, debating team; on Thursday nights she teaches her mother to ride a bicycle in the yard behind the bins.", "passion": "Arguing for the side she does not believe in.", "contradiction": "Keeps every secret, and is so proud of it that everybody knows she has one.", "tie": "Esperanza: she holds the saddle and says “look up”, which is what her mother tells her before a debate." }
+      ],
+      "why at home": "A client asked where the recording of their talk was kept. Esperanza wrote to the service she rented and got a friendly answer in seven paragraphs, without a place in it.",
+      "changed": "Both jobs stay, the solicitor and the bicycle shop. The secrets are new. Anouk plays, but as somebody’s general, and Yara teaches."
+    },
+    {
+      "slug": "penhallow",
+      "place": "garden-flat",
+      "displayName": "Garden Flat",
+      "tone": "Harbour gossip and steady hands.",
+      "house": "The ground floor by the old dock gate. Anwen, who uses a wheelchair, chose it with a tape measure and a pair of binoculars: no thresholds, wide doors and a clear view of crane number four.",
+      "thread": "Crane number four will be kept as a monument if volunteers learn to drive her. Anwen is the last who can, and she is a terrible teacher.",
+      "object": "The hall of three-minute portraits: everybody who has ever come to the door, the man from the water board included.",
+      "argue": "What people looked like. He has it on paper.",
+      "order": "His pencils stand in jars by hardness. Nothing is ever left on the floor, because floors are for wheels.",
+      "people": [
+        { "id": "wilfred", "name": "Wilfred", "age": 67, "archetype": "maker", "job": "Drew suspects for the police for twenty-nine years, out of other people’s memories. Now he draws every visitor in three minutes, before their coat is off, and teaches a class at the library on Tuesdays.", "passion": "Ears.", "contradiction": "Never misses a face, and has called his own son-in-law by three different names.", "tie": "Anwen: he drew her from a witness’s description before he had ever met her, and went to check." },
+        { "id": "anwen", "name": "Anwen", "age": 65, "archetype": "gamer", "job": "Drove dock cranes for thirty-one years, the first woman in a cab at Quayside. On Wednesdays she trains the harbour museum’s volunteers on crane number four, by radio, from the quay.", "passion": "Strategy games in the evening, against Petra.", "contradiction": "Set down half a million containers like eggs, and shouts at people for the way they stack cups.", "tie": "Petra: she is the only pupil who has ever been told “well done”." },
+        { "id": "petra", "name": "Petra", "age": 9, "archetype": "learner", "job": "Year four; here every day after school and all summer, because both her parents work on the tugs. Turns what Anwen shouts into something the volunteers can use.", "passion": "Radio language.", "contradiction": "Speaks like a harbour on the radio, and whispers in class.", "tie": "Wilfred: she has sat for him once a week since she was born, and the pile is taller than she is." }
+      ],
+      "why at home": "Wilfred put his drawings into a rented photo library to have them all in one place. It offered names for the faces. Three of them were wrong, and one was the vicar. The drawings came home before Sunday.",
+      "changed": "The retired solicitor became a police artist, and the host of the house the best crane driver the port ever had. The level floor and the terrace stay, and are simply how they live."
+    },
+    {
+      "slug": "rademaker",
+      "place": "walkup-duplex",
+      "displayName": "Walk-up Duplex",
+      "tone": "Loud table, soft hearts: a play with one more chair.",
+      "house": "The only flat on the list with a living room long enough for the table. They measured the table first.",
+      "thread": "Dmitri’s older sister has written. He was six when he last saw her, and in April she comes to supper. What does one cook for ten years?",
+      "object": "The long table, sawn from the floor of a closed gym. The free-throw line runs past the butter, and nobody may lean over it.",
+      "argue": "Homework, hair, and who left the gallery door open.",
+      "order": "Shoes on the stairs, in the order in which people came in. Everything else is on the table until six.",
+      "people": [
+        { "id": "fernanda", "name": "Fernanda", "age": 44, "archetype": "educator", "job": "Teaches adults to read and write: evening classes in the old bus station, four nights a week. Her oldest pupil is seventy-eight and reads the sports page aloud.", "passion": "The moment somebody writes their own name and looks at it.", "contradiction": "Waits for every letter in class, and finishes everybody’s sentences at home.", "tie": "Dmitri: when he had been with them for three weeks she let him cut her hair. It was terrible, and she wore it for a month." },
+        { "id": "chike", "name": "Chike", "age": 42, "archetype": "shift-worker", "job": "Answers the emergency number in the county control room, four days on and four off, days and nights, in the headset he was given on his first day.", "passion": "Slow cooking. Nothing that can be hurried.", "contradiction": "The calmest voice in the county, and goes to pieces over a lost glove.", "tie": "Fernanda: after a bad night he tells her nothing and peels potatoes, and she reads to him." },
+        { "id": "ayaan", "name": "Ayaan", "age": 13, "archetype": "creative", "job": "Year eight; draws the comic of the household, issue ninety-four. Came to them when he was three.", "passion": "Drawing people from behind.", "contradiction": "Draws everybody as they are, and himself as a cat.", "tie": "Dmitri: he has been in the comic since his first day, with very large shoes." },
+        { "id": "dmitri", "name": "Dmitri", "age": 16, "archetype": "business-owner", "job": "Year eleven; cuts hair on the gallery on Fridays, by appointment, and has his eye on an apprenticeship. Came to them when he was eleven.", "passion": "A straight neckline.", "contradiction": "Talks to every customer for half an hour, and to letters from the council for half a minute.", "tie": "Ayaan: he tells him things first, during haircuts, when nobody has to look at anybody." }
+      ],
+      "why at home": "When Dmitri turned sixteen he asked for his life so far: photographs, reports, letters. It turned up in seven rented accounts and one office drawer. Fernanda said that from now on it would be in one place, and that he would decide who reads it.",
+      "changed": "The teacher now teaches adults, and the developer answers the emergency line. The boys are adopted, which explains four people with four histories. The long table, the gallery and the steps stay."
+    },
+    {
+      "slug": "sneath",
+      "place": "coastal-hillside",
+      "displayName": "Modern Coastal Hillside Residence",
+      "tone": "A polite war over one armchair, with the sea looking on.",
+      "house": "Their mother’s last building. She left it to the three of them in turns, four months each by age, because there is only one bedroom. The storey below she had added for the ranger while the hole in the cliff was still open.",
+      "thread": "Each of the three finds their mother’s armchair turned away from the sea, and knows which of the others did it. In March the gale takes the coast path, and the only way round it needs three people to say yes at the same table.",
+      "object": "The armchair with two sets of marks under it: one for facing the sea, one for not.",
+      "argue": "The armchair, in writing. Each of them knows who turns it, and all of them are wrong.",
+      "order": "Upstairs as if nobody had ever been there, which is a great deal of work. Below: boots, salt, a kettle.",
+      "people": [
+        { "id": "corin", "name": "Corin", "age": 58, "archetype": "collector", "job": "Demolition engineer with a firm of four: chimneys, silos, and this September the car park that was his mother’s first building. On Kettle Head at weekends from January to April.", "passion": "Films of chimneys, run backwards, so that they get up again.", "contradiction": "Brings down buildings for a living, and shuts every door with both hands.", "tie": "Halima: he tells her everything, and has not noticed that she once told him something too." },
+        { "id": "tilda", "name": "Tilda", "age": 54, "archetype": "housemate", "job": "Ocularist: paints eyes for people who have lost one, two days for each, knee to knee, and from May to August beside the washing machine, because the only north light in the house is there.", "passion": "The first length of the morning.", "contradiction": "Looks strangers in the eye all day, and says everything important with her back turned, at the sink.", "tie": "Corin: she knows when he is frightened, because he gets quieter." },
+        { "id": "ansel", "name": "Ansel", "age": 49, "archetype": "translator", "job": "Sign-language interpreter in courts, in clinics and at the edge of the stage. On Kettle Head from September to December, where he learns whole plays in front of the dark glass.", "passion": "A joke that still works half a second late.", "contradiction": "Says I all day long, and hardly ever means himself.", "tie": "Tilda: she says the important things with her back to him, and for him that is the wrong side." },
+        { "id": "halima", "name": "Halima", "age": 40, "archetype": "host", "job": "Ranger of the coast path: twenty-three miles of cliff from Kettle Head to Oakenholt, with a saw, a bucket and a pocket full of yellow arrows. Lives in the storey below, all the year round.", "passion": "The sound of a post when it is deep enough.", "contradiction": "Shows thirty thousand people a year the way, and has waited six years for three of them to ask.", "tie": "Ansel: they talk through the glass, by hand, and she finds that he listens better that way." }
+      ],
+      "why at home": "The house book was a page in a rented notebook, and under every entry it said who had seen it, and when. For five years they watched one another not answering. On the Core it says only what somebody has written, and whoever wants to know has to come.",
+      "changed": "This home had nobody in it. It is still empty for weeks at a time, which is what the story is about, but three people take turns upstairs and one has lived below from the beginning. The study, the glass wall and the court door stay."
+    }
+  ],
+  "companies": [
+    {
+      "slug": "reelwick",
+      "place": "startup-loft",
+      "displayName": "Reelwick",
+      "tone": "Backstage nerves: at eight the lights go down, ready or not.",
+      "house": "The top floor of a maltings, taken for its arches and for one wall at exactly the right distance from a projector.",
+      "thread": "On the evening of the twenty-sixth of December nineteen small cinemas are full at once. Last year the red telephone rang four times: how often will it ring this winter?",
+      "object": "The red telephone on the brick wall, with a dial and a real bell. It has one purpose: somewhere a cinema cannot start its film.",
+      "argue": "Whether popcorn is part of cinema.",
+      "order": "Cables coiled, reels labelled, crumbs denied.",
+      "people": [
+        { "id": "marit", "name": "Marit", "age": 48, "archetype": "business-owner", "job": "Founder and chief executive. Tore tickets at fourteen, ran a cinema until it closed, and started the company with its last row of seats; on the telephone to cinema owners from ten, because before that they are asleep.", "passion": "A full house on a wet Tuesday.", "contradiction": "Can sell a subtitled film to a hen party, and falls asleep ten minutes after the lights go down.", "tie": "Anselm: he was her projectionist, and she still looks up at the little window when something goes wrong." },
+        { "id": "anselm", "name": "Anselm", "age": 57, "archetype": "collector", "job": "Technical director: a projectionist for twenty-two years before this, drives to cinemas where the picture is upside down, and looks after the company’s Core in the comms room.", "passion": "Seven hundred trailers, on film, in tins.", "contradiction": "Can hear over the telephone which of nineteen projectors is ill, and has not watched a film he did not start himself since 1998.", "tie": "Femi: he shows him what a projectionist does with his hands at five to eight, and Femi writes it down as rules." },
+        { "id": "femi", "name": "Femi", "age": 29, "archetype": "builder", "job": "The only programmer in the room: writes the booking and box office software, and releases it on Tuesdays, never before a weekend.", "passion": "Crime novels, in which he always suspects the wrong person.", "contradiction": "Writes programs that must never surprise anybody, and loves to be surprised.", "tie": "Anika: she takes a button away, he puts it back, and they settle it with a stopwatch and a volunteer." },
+        { "id": "anika", "name": "Anika", "age": 33, "archetype": "creative", "job": "Designs what the box office sees: few words, large, readable with a torch between the teeth. One evening a month she works behind a popcorn counter to check.", "passion": "Old ticket stubs, for their type.", "contradiction": "Fights for one button fewer every week, and owns a coat with twenty-two.", "tie": "Kofi: she comes along to the first visit and draws while he talks." },
+        { "id": "kofi", "name": "Kofi", "age": 41, "archetype": "marketer", "job": "Signs up cinemas: by slow train to towns with one screen, two evenings a week, and he always stays for the film.", "passion": "Small towns after the last showing.", "contradiction": "Remembers the name of every owner’s dog, and not the number of his own hotel room.", "tie": "Marit: she taught him never to promise anything after nine in the evening." },
+        { "id": "odile", "name": "Odile", "age": 52, "archetype": "organiser", "job": "Office and people lead: runs the office, the wages and the staff screening on Thursdays, and knows who starts, who leaves and who has a key.", "passion": "The rota for the projector, laminated.", "contradiction": "Strict about popcorn, and the source of the crumbs.", "tie": "Anselm: they have disagreed about the volume since the first day, and choose each other’s birthday films." }
+      ],
+      "why at home": "The chat service they rented changed its plan, and four years of talk with nineteen cinemas slid out of reach, including the message that says how to start the oldest projector. It was found again on a beer mat. Since then such knowledge has a shelf.",
+      "changed": "Anselm was the technology chief and is now first of all a projectionist. There is one programmer in the cast instead of three engineers and a designer who might have been anywhere. Everybody’s work is tested at the same hour, eight in the evening."
+    },
+    {
+      "slug": "pannierwell",
+      "place": "garage-lab",
+      "displayName": "Pannierwell",
+      "tone": "Sparks, chalk and conscience.",
+      "house": "A double garage with a side room, rented from a retired coachbuilder who drops in most days to see what they have done to it.",
+      "thread": "In February Quentin finds one bad seal, and two hundred and twelve batteries are already on the road. Can five people call back every one and still be a company in summer?",
+      "object": "The seven steps to the yard, down which every new case is thrown. The dents are dated in chalk.",
+      "argue": "How good is good enough.",
+      "order": "The bench is as clean as an operating table. The tea corner is a crime scene.",
+      "people": [
+        { "id": "haldis", "name": "Haldis", "age": 46, "archetype": "business-owner", "job": "Founder and electrical engineer: draws the circuits, signs the orders, and keeps the company’s Core on the steel shelf in the back room. Wired fairground rides for twelve years before this.", "passion": "Fairgrounds, out of season.", "contradiction": "Calm beside four hundred volts, and opens letters from the insurance at arm’s length.", "tie": "Quentin: when he says no, the week’s production stops. She made that rule before she hired him." },
+        { "id": "teodor", "name": "Teodor", "age": 31, "archetype": "builder", "job": "Writes the program inside the battery: eight thousand lines that decide when to charge, when to stop and when to say so.", "passion": "Code so plain that the next person is bored by it.", "contradiction": "Speaks in half sentences all day, and sings in four parts on Wednesdays.", "tie": "Saoirse: he needs two more millimetres, and she has not given him one yet." },
+        { "id": "saoirse", "name": "Saoirse", "age": 37, "archetype": "maker", "job": "Designs the cases and casts the first of each herself. Built wooden dinghies before she built for rain.", "passion": "The same thing with one screw fewer.", "contradiction": "Cannot stand plastic, and works it so well that it will outlive all of them.", "tie": "Lior: he finds her the screws she has drawn, and tells her which of them do not exist." },
+        { "id": "lior", "name": "Lior", "age": 44, "archetype": "organiser", "job": "Buys everything: cells, screws, foam and cake, and argues with the customs office on Thursdays.", "passion": "Small parts in drawers, labelled twice.", "contradiction": "Haggles over washers, and gives his lunch away.", "tie": "Haldis: he puts every order in front of her twice, once as a number and once as a reason." },
+        { "id": "quentin", "name": "Quentin", "age": 55, "archetype": "host", "job": "Tortures the batteries on the test rig, in frost, heat and salt water, and answers every customer himself, by name.", "passion": "Crossing the valley on the test bike in the worst weather of the week.", "contradiction": "The kindest voice on the telephone, and the cruellest man at the bench.", "tie": "Teodor: he can describe a fault so well that Teodor hears it." }
+      ],
+      "why at home": "A supplier changed the data sheet for a battery cell on its website. The old one, the one they had built from, was gone, and with it the line that would have warned them. Since that afternoon every paper they rely on has had a copy in the back room.",
+      "changed": "The same five with harder edges: Lior buys, Quentin breaks and answers, Saoirse built boats. The office plan has five people in this company, so five it is, not six."
+    },
+    {
+      "slug": "curatory",
+      "place": "dev-shop-unit",
+      "displayName": "Curatory",
+      "tone": "Gentle satire of labels: a detective story among glass cases.",
+      "house": "A unit on a small business park, between a tile shop and a gym. The plinths are real, and so is everything on them that a museum could not bear to throw away.",
+      "thread": "The pride of a museum with three hundred visitors a year is a comb a thousand years old. It was made in 1923. Who tells them, and what does the label say now?",
+      "object": "A stuffed pike with its original label: Fish, large. The company was founded because of that label.",
+      "argue": "Adjectives.",
+      "order": "White gloves for the exhibits, none for the sandwiches.",
+      "people": [
+        { "id": "yara", "name": "Yara", "age": 45, "archetype": "business-owner", "job": "Founder. Was a museum guard for twelve years and answered one question forty times a day; now she visits small museums and asks them what they are proud of.", "passion": "Rooms nobody goes into.", "contradiction": "Tells every museum to say less, and has never told a short story.", "tie": "Rashida: she cuts Yara’s speeches to sixty words, and Yara keeps the offcuts." },
+        { "id": "ilse", "name": "Ilse", "age": 39, "archetype": "traveller", "job": "Installs the guides and trains the volunteers: two nights in every museum, with a suitcase of cables. Looks after the company’s Core when she is back.", "passion": "Volunteers over eighty.", "contradiction": "Has found her way round two hundred museums, and gets lost between the tile shop and the gym.", "tie": "Dmitri: she brings him every broken handset with a note about who broke it and how sorry they were." },
+        { "id": "dmitri", "name": "Dmitri", "age": 50, "archetype": "maker", "job": "Runs the handset workshop: loads, mends and cleans six hundred audio guides, and keeps a jar of what he finds in them.", "passion": "The jar.", "contradiction": "Repairs voices all day, and would rather not talk.", "tie": "Naledi: the first file she sends him every morning is a whispered good morning." },
+        { "id": "naledi", "name": "Naledi", "age": 34, "archetype": "creative", "job": "Records the voices and the rooms: curators, creaking floors, one tower clock. Edits in the device lab among drawers of old phones.", "passion": "The sound of a room with nobody in it.", "contradiction": "Asks whole museums to be quiet, and hums while she edits.", "tie": "Ilse: she rides along with her and sleeps in the van to catch the dawn." },
+        { "id": "rashida", "name": "Rashida", "age": 41, "archetype": "journalist", "job": "Writes the labels: sixty words for each object, after three hours alone with it.", "passion": "The verb that saves two adjectives.", "contradiction": "Can say what a thing is in sixty words, and cannot choose a birthday card.", "tie": "Joaquin: he checks her facts, and she checks his hopes." },
+        { "id": "joaquin", "name": "Joaquin", "age": 36, "archetype": "researcher", "job": "Finds the money and the facts: grant forms for museums that cannot pay in the mornings, archives in the afternoons. It was he who found the bill for the comb.", "passion": "Footnotes.", "contradiction": "Doubts every date, and believes every weather forecast.", "tie": "Yara: he has known about the comb since Tuesday, and she has not yet asked why he keeps bringing cake." }
+      ],
+      "why at home": "A museum closed for good, and its rented page with thirty years of research was gone by the next renewal date. Sixteen labels had pointed to it. Now the sources are kept beside the labels.",
+      "changed": "The company was an app with engineers. Now the people one meets record the guides, write them, mend them and carry them to the museums; whoever programs the player works at the next desk, and is not in the cast."
+    },
+    {
+      "slug": "gutterfold",
+      "place": "agency-printworks",
+      "displayName": "Gutterfold",
+      "tone": "Paper cuts and principles.",
+      "house": "A bindery that bound its last book in 1994. The floor still slopes towards the loading door, so every round thing in the studio ends up in the same place.",
+      "thread": "The biggest client wants the same biscuits in a larger box. No would cost four salaries, and yes would cost the sentence over the door: a box tells the truth.",
+      "object": "The first box the studio ever made: beautiful, and impossible to open. There has been a biscuit in it since 2009.",
+      "argue": "White. There are eleven of them.",
+      "order": "Offcuts by size, knives by sharpness, opinions by seniority.",
+      "people": [
+        { "id": "freya", "name": "Freya", "age": 51, "archetype": "creative", "job": "Founder and creative director: decides what leaves the building, and says no to clients herself, on the telephone, standing up.", "passion": "Boxes nobody notices.", "contradiction": "Throws away a week of drafts without blinking, and keeps every ribbon.", "tie": "Priya: she says what they cannot afford, and Freya walks once round the yard before she agrees." },
+        { "id": "amara", "name": "Amara", "age": 36, "archetype": "creative", "job": "Art director: builds kitchens, forests and once a moon out of paper, and photographs them for the front of packets.", "passion": "Shadows.", "contradiction": "Makes food look irresistible, and has eaten the same cheese roll every day since she started.", "tie": "Luca: he folds what she dreams up, and tells her which of it will stand." },
+        { "id": "luca", "name": "Luca", "age": 43, "archetype": "maker", "job": "Paper engineer: boxes that close without glue and open the way one expects. Folds in meetings.", "passion": "The click of a good lid.", "contradiction": "Can fold a swan from a parking ticket, and cannot fold a map.", "tie": "Freya: every January he asks to be allowed to try the first box, and every January she says no." },
+        { "id": "tamsin", "name": "Tamsin", "age": 32, "archetype": "organiser", "job": "Studio producer: keeps twenty-three jobs from meeting on one cutting table.", "passion": "A Friday with nothing on it.", "contradiction": "Plans everybody else to the quarter of an hour, and has a desk the fire officer photographs.", "tie": "Imani: she warns her which box is about to be written about." },
+        { "id": "imani", "name": "Imani", "age": 28, "archetype": "marketer", "job": "Edits the studio’s quarterly, on paper, and answers everybody who writes in about a box.", "passion": "Letters from people who are angry about packaging.", "contradiction": "Gets six thousand people to open a letter, and leaves her own unopened until Sunday.", "tie": "Amara: she borrows the paper moon for every party." },
+        { "id": "priya", "name": "Priya", "age": 47, "archetype": "tech-family", "job": "Studio manager: contracts, leave, keys and the temper of the plotter; keeps the studio’s Core in the comms room, next to the good paper.", "passion": "The plotter, whom she calls Gerald.", "contradiction": "Can make any machine behave, and lives with a cat that does not.", "tie": "Bilal: on Fridays they add up the same column separately, and shake hands if it agrees." },
+        { "id": "bilal", "name": "Bilal", "age": 59, "archetype": "money-keeper", "job": "Bookkeeper on Monday, Wednesday and Friday mornings. In the afternoons he keeps the books of a donkey sanctuary, which he calls the less emotional job.", "passion": "Donkeys, by name.", "contradiction": "Queries every taxi, and signs at once for a donkey that needs a blanket.", "tie": "Tamsin: he brings her the list of jobs nobody has billed, with a carrot taped to it." }
+      ],
+      "why at home": "On a Friday at three a rented font licence ran out, and ninety files for the printer opened in a typeface that looked like a ransom note. The job went out on Monday. Since then the files, the proofs and the fonts they had bought have lived beside the good paper.",
+      "changed": "Two designers became a builder of paper worlds and a paper engineer, the marketing lead edits something one can hold, and the bookkeeper has donkeys. The wall of proofs and the plotter stay, and the plotter has a name."
+    },
+    {
+      "slug": "lintel-and-sill",
+      "place": "practice-townhouse",
+      "displayName": "Lintel & Sill",
+      "tone": "Drawing-office humour, with rain on the skylight.",
+      "house": "The practice bought the townhouse for its staircase, and has been repairing the rest of it between jobs for twenty-two years.",
+      "thread": "In March the village school loses a third of its budget. What does one leave out: the skylight, the bicycle shed or the architect’s pride?",
+      "object": "A model of their own house with a tiny figure for everybody who works in it. Whoever goes to site walks theirs out of the door, and the retired ones sit on the roof.",
+      "argue": "Gutters, with feeling.",
+      "order": "Every drawing has a number. So has the kettle.",
+      "people": [
+        { "id": "gideon", "name": "Gideon", "age": 64, "archetype": "educator", "job": "Principal architect and founder: designs schools and sheds with the same seriousness, teaches whoever is new, and has announced his retirement six times.", "passion": "Explaining a roof with his hands.", "contradiction": "Has built nine schools, and was asked to leave one.", "tie": "Hira: he would like her name on the door after his, and has told everybody but her." },
+        { "id": "hira", "name": "Hira", "age": 35, "archetype": "archivist", "job": "Architect for old buildings: measures what is crooked, crawls through roofs, and draws every beam before anybody touches it.", "passion": "Carpenters’ marks.", "contradiction": "Loves nothing built after 1890, and lives in a new flat because it is warm.", "tie": "Reuben: she says what must stay, he says what will fall down, and they share a flask." },
+        { "id": "reuben", "name": "Reuben", "age": 42, "archetype": "contractor", "job": "Site architect: four days a week on scaffolds in rubber boots, settling on the spot what the drawing forgot.", "passion": "Site dogs.", "contradiction": "Decides in the rain without a second look, and studies every menu to the end.", "tie": "Oskar: he rings him before he agrees to anything, ever since the affair of the chimney." },
+        { "id": "delphine", "name": "Delphine", "age": 50, "archetype": "organiser", "job": "Practice manager: fees, insurance, who is where, and the practice’s Core in the cupboard under the stairs.", "passion": "Minutes that make people laugh.", "contradiction": "Keeps the whole practice to time, and has been meaning to hang one picture since 2016.", "tie": "Rhys: she tells him who has had a haircut, so that he can repaint the figure." },
+        { "id": "oskar", "name": "Oskar", "age": 58, "archetype": "lawyer", "job": "Contracts and permits: was a court clerk, reads what nobody else reads, and works at the reception because it is quiet there.", "passion": "Semicolons.", "contradiction": "Finds the one wrong word in seventy-four pages, and once joined a gym for life by accident.", "tie": "Gideon: he has drawn up his retirement papers six times, and has kept all of them." },
+        { "id": "rhys", "name": "Rhys", "age": 27, "archetype": "host", "job": "Model maker, and the person who looks after birthdays, first days and last days.", "passion": "Trees at one to fifty.", "contradiction": "Has the steadiest hands in the house, and drops every mug.", "tie": "Gideon: he has made a figure of him for the roof, and keeps it in a drawer until he means it." }
+      ],
+      "why at home": "A client had a question about a drawing from the spring. The rented drive kept older versions for thirty days, and this was day thirty-four. Hira measured the wall again, by hand, in the rain.",
+      "changed": "Contracts, people and projects became six temperaments on one staircase. The drawing cabinets and the scale model were already there, and now the model has inhabitants."
+    },
+    {
+      "slug": "posy-and-pail",
+      "place": "shop-backoffice",
+      "displayName": "Posy & Pail",
+      "tone": "Dawn market, wet hands and big feelings on small cards.",
+      "house": "A shop with a striped awning and a cold back room. Rosa began twenty-eight years ago with one bucket on the pavement outside, and went in when it rained.",
+      "thread": "In March the supermarket across the parade puts flowers beside its tills. Can a shop of ten live on weddings, funerals and people who are sorry?",
+      "object": "The pail by the door with the bouquets that were ordered and never fetched. After six anybody may take one, if they say whom it is for.",
+      "argue": "Gypsophila.",
+      "order": "Swept four times a day, and green to the ankles by noon.",
+      "people": [
+        { "id": "rosa", "name": "Rosa", "age": 56, "archetype": "seller", "job": "Owner and head florist: wires, binds and decides, in the workroom from seven.", "passion": "Flowers that have just begun to go over.", "contradiction": "A florist with hay fever, from April to July.", "tie": "Eamon: she draws it on the back of an envelope, and he hangs it from a ceiling." },
+        { "id": "katya", "name": "Katya", "age": 31, "archetype": "marketer", "job": "Takes the orders, writes the shop’s monthly letter, and writes the cards for people who do not know what to put. The shop’s Core stands in her back office.", "passion": "The dozen words that fit on a card.", "contradiction": "Finds words for every stranger, and answers her own mother with a thumb.", "tie": "Rosa: she reads her the difficult cards aloud before the flowers are chosen." },
+        { "id": "olu", "name": "Olu", "age": 38, "archetype": "shift-worker", "job": "Buyer and shop manager: at the flower market at four in the morning, behind the counter until two.", "passion": "The first hour of light in a hall full of lorries.", "contradiction": "Wide awake at four, and has slept through two of his own birthday parties.", "tie": "Maren: they meet at the back door at six, and have never said good morning, only what is missing." },
+        { "id": "eamon", "name": "Eamon", "age": 49, "archetype": "host", "job": "Hangs weddings: arches, ceilings and marquees. Was a stagehand for twenty years, and still tells brides to break a leg.", "passion": "Ladders.", "contradiction": "Builds the most romantic ceilings in the county, and has twice been asked to stop whistling funeral marches.", "tie": "Katya: she warns him when a couple are not speaking." },
+        { "id": "maren", "name": "Maren", "age": 61, "archetype": "money-keeper", "job": "Delivers until noon and keeps the books until four, so she knows both what a bouquet cost and what face it met.", "passion": "Short cuts.", "contradiction": "Adds up a column at a red light, and does not look at the fuel gauge until it blinks.", "tie": "Olu: she has told him for years that her van is not a greenhouse." }
+      ],
+      "why at home": "The order list they rented sent a customer a friendly reminder before his anniversary. It went to his home, and named both addresses. The card file stands in the back office again now, and nobody is reminded of anything unless Katya has read it first.",
+      "changed": "Two people behind the counter became a market buyer and a writer of cards, and the bookkeeper drives the van. The office plan has five people for this shop of ten, so five are in the cast, not six."
+    },
+    {
+      "slug": "hartnoll-joinery",
+      "place": "contractor-yard",
+      "displayName": "Hartnoll Joinery",
+      "tone": "Sawdust, sirens and patience.",
+      "house": "The yard has grown by one shed for every good decade since 1931. The office is the only part of it that was ever planned.",
+      "thread": "A hundred and sixty-eight sash windows for the old infirmary are due in October, and the only man who can hang a curved one retires in July.",
+      "object": "The staircase that leads nowhere: every year’s apprentices add one step. It has forty-eight, it has reached the roof, and this year’s has to go through it.",
+      "argue": "Whether it is square.",
+      "order": "Swept at half past four, to a siren. The estimator’s desk is excused.",
+      "people": [
+        { "id": "cormac", "name": "Cormac", "age": 58, "archetype": "contractor", "job": "Managing director. Came as an apprentice at sixteen, and step number seven is his; walks the yard every morning at seven with a pencil behind his ear.", "passion": "Oak that has been under water.", "contradiction": "Signs for windows by the hundred, and has had one of his own propped open with a wooden spoon since the spring.", "tie": "Una: every March he shows her the machine he would like, with a bow on it." },
+        { "id": "wei", "name": "Wei", "age": 36, "archetype": "tech-family", "job": "Sets the big router and looks after everything with a plug, from the saws to the company’s Core in the comms room.", "passion": "Dust extraction.", "contradiction": "Makes a machine cut to a tenth of a millimetre, and hangs pictures by eye.", "tie": "Stellan: he asks him for the impossible on Mondays and gets it on Thursdays." },
+        { "id": "stellan", "name": "Stellan", "age": 45, "archetype": "gamer", "job": "Production planner: decides which oak meets which saw on which morning, ten weeks ahead, with a thousand cards on one wall.", "passion": "Chess by post, seven games at once.", "contradiction": "Thinks ten weeks ahead, and never has an umbrella.", "tie": "Lucia: she rings from site with bad news, and he has already moved the card." },
+        { "id": "lucia", "name": "Lucia", "age": 40, "archetype": "traveller", "job": "Site manager: fits what the yard has made into houses that have never seen a right angle, from Monday to Thursday, in a different town every fortnight.", "passion": "Landladies, and their breakfasts.", "contradiction": "Can hang a door in any wall, and is locked out of her own flat about once a month.", "tie": "Tariq: she sends him a picture of everything he did not price." },
+        { "id": "tariq", "name": "Tariq", "age": 52, "archetype": "researcher", "job": "Estimator: prices a staircase from a drawing, and an old one from a photograph with a coin in it for scale.", "passion": "Working out how long a thing took in 1890.", "contradiction": "Right about any staircase to the hour, and wrong every evening about when he will be home.", "tie": "Cormac: he is the only one who tells him that a job will lose money." },
+        { "id": "una", "name": "Una", "age": 49, "archetype": "money-keeper", "job": "Finance manager: ninety wages on the last Thursday of the month, and the words “not yet”.", "passion": "Karaoke, twice a year, properly.", "contradiction": "Says not yet to machines the size of a bus, and buys every apprentice a first pencil.", "tie": "Wei: he explains to her what a machine does, and she explains to him what it does to March." }
+      ],
+      "why at home": "The planning service they rented was given up at sixty days’ notice, in the middle of a hotel. Stellan printed a thousand tickets on card, and they finished the job with drawing pins. He has kept the wall, and its twin now lives in the comms room.",
+      "changed": "The systems administrator has sawdust on his sleeves, and contracts became the building site. The timber racks, the sash and the bench stay, and the apprentices’ stair is what every visitor will ask about."
+    },
+    {
+      "slug": "loamfield",
+      "place": "hub-courtyard",
+      "displayName": "Loamfield",
+      "tone": "Muddy science, and patience with worms.",
+      "house": "A seed merchant’s courtyard: laboratories in the lofts, an indoor grove where the carts used to stand, and forty kinds of mud in the porch.",
+      "thread": "In June field seventeen says that it is wet. It has not rained for thirty-one days. Who is wrong: the sensor, the farmer or the map?",
+      "object": "A cube of earth behind glass, a metre each way, cut from the first farmer’s field, with grass on top and worms that have names.",
+      "argue": "What damp means.",
+      "order": "Boots are washed on the way in and on the way out, and the second time matters more.",
+      "people": [
+        { "id": "chiara", "name": "Chiara", "age": 44, "archetype": "researcher", "job": "Head of calibration: teaches every sensor what wet means, in nine soils and one oven, and keeps the laboratory’s Core in the comms room.", "passion": "Clay.", "contradiction": "Argues over a hundredth part of moisture, and has drowned the office fern twice.", "tie": "Yusuf: she does not believe a reading until he has had his hand in it." },
+        { "id": "yusuf", "name": "Yusuf", "age": 30, "archetype": "athlete", "job": "Field tester: buries sensors, digs them up again, and runs between forty fields because the van gets stuck.", "passion": "Hill races in the rain.", "contradiction": "Runs a marathon in mud, and takes the lift to the first floor.", "tie": "Hester: he brings her eggs and complaints from the farms, wrapped separately." },
+        { "id": "oona", "name": "Oona", "age": 38, "archetype": "creative", "job": "Designs the housings: each has to survive a plough, a dog and the opinion of a farmer.", "passion": "Fence posts.", "contradiction": "Designs things to be buried, and minds that nobody sees them.", "tie": "Dilnoza: if a part needs a sentence, she draws it again." },
+        { "id": "dilnoza", "name": "Dilnoza", "age": 46, "archetype": "translator", "job": "Writes the instructions, in six languages, for people with wet gloves and no patience.", "passion": "Verbs.", "contradiction": "Writes so that nobody can misunderstand, and sends messages that need a translator.", "tie": "Oona: she has got rid of three screws by asking what they were called." },
+        { "id": "ewa", "name": "Ewa", "age": 53, "archetype": "tech-family", "job": "Company systems administrator: a hundred and ten accounts, the laboratory network, and a label printer that listens to nobody else.", "passion": "An orange tractor from 1961, half of which is in the courtyard.", "contradiction": "Changes a hundred and ten passwords twice a year, and keeps her door key under the third flowerpot.", "tie": "Chiara: they share a wall and a kettle, and have never agreed on a temperature." },
+        { "id": "hester", "name": "Hester", "age": 41, "archetype": "community-lead", "job": "Programme manager: runs the trial with forty farms, with agreements, visits and the cake without which nobody opens the gate.", "passion": "Other people’s kitchen tables.", "contradiction": "Gets forty farmers into one barn, and cannot get three children into one car.", "tie": "Dilnoza: she reads her the instructions aloud in the voice of the farmer of field seventeen." }
+      ],
+      "why at home": "One of the forty farmers asked where the map of his wet fields was kept, because he was about to let one of them. Hester drew it on the board, arrow by arrow. The last arrow went off the edge. The map is kept in the courtyard now.",
+      "changed": "Firmware became calibration, because wet is a question before it is a number. The others kept their corners and gained mud. The indoor grove, the probes and the pergola stay."
+    }
+  ],
+  "crossings": [
+    { "who": ["brennan","brennan-hollin","brennan-merrow","nguyen"], "fact": "The ticket machines at the tram stops of Dunmere run on John Brennan’s software. Linh Nguyen hears about them every day." },
+    { "who": ["tesfaye","reelwick"], "fact": "The cinema where Bruk Tesfaye is learning to project is one of Reelwick’s nineteen, and the one with the oldest projector." },
+    { "who": ["tesfaye","haddad"], "fact": "The clock at the Quillhaven landing stage is one of Samir Haddad’s nine. It is four minutes slow, because Dawit Tesfaye likes it that way." },
+    { "who": ["haddad","petrov"], "fact": "Where a ladder does not reach, Elena Petrov’s firm takes Samir Haddad up to his clocks." },
+    { "who": ["haddad","watanabe"], "fact": "Yasmin Haddad compares her readings at the weir with Haruo Watanabe’s nine brass pins. They write each other letters." },
+    { "who": ["voss","pannierwell"], "fact": "Takumi Voss sells cargo bikes with Pannierwell batteries. Thirteen of the two hundred and twelve went over his counter." },
+    { "who": ["adler","loamfield"], "fact": "Field seventeen belongs to a dairy farm whose milking robots Noam Adler looks after. In June it reports wet although it has not rained for a month." },
+    { "who": ["adler","halvorsen"], "fact": "Ingrid Halvorsen’s saleroom books Ruth Adler’s vans for its house clearances." },
+    { "who": ["rahimi","posy-and-pail"], "fact": "Eamon of Posy & Pail hangs the ceilings for Parisa Rahimi’s larger weddings." },
+    { "who": ["banerjee","gutterfold"], "fact": "If game one hundred and thirteen is published, Luca of Gutterfold makes its box." },
+    { "who": ["valdivia","gutterfold"], "fact": "Zaid Valdivia writes the words on Gutterfold’s packets, the disputed biscuits included." },
+    { "who": ["cardoso","gutterfold"], "fact": "The print works that closed had printed Gutterfold’s boxes. Tiago Cardoso knows their paper better than they do, and has never met them." },
+    { "who": ["penhallow","curatory"], "fact": "Naledi of Curatory records crane number four for the harbour museum’s guide, with Anwen Penhallow as the voice." },
+    { "who": ["iyer","hartnoll-joinery"], "fact": "The tortoise’s front door was a test piece by the apprentices of Hartnoll Joinery: oak, with a real hinge." },
+    { "who": ["brennan-hollin","lintel-and-sill"], "fact": "If Sally Brennan signs for the fourteen halls, Lintel & Sill will draw the repairs." },
+    { "who": ["gill","dekker"], "fact": "Greet Dekker referees the Stonebeck Strollers’ cup match in July. Nobody has told her about the trench." },
+    { "who": ["moreau","chaudhry"], "fact": "Claire Moreau listens to Imran Chaudhry’s books in her van, and does not know that he reads them in a wardrobe." },
+    { "who": ["moreau","kovacs"], "fact": "Hugo Moreau takes his driving test with Eszter Kovacs in May." },
+    { "who": ["hovsepian","tehrani"], "fact": "Araxi Hovsepian’s crossword and Saeed Tehrani’s obituaries appear in the same county paper. They have never met." },
+    { "who": ["hovsepian","rademaker"], "fact": "Dmitri Rademaker takes his scissors to Hagop Hovsepian on the first Saturday of the month, by bus." },
+    { "who": ["adeniran","steyn"], "fact": "Lift two at the district hospital, on which Matthias Steyn’s nights depend, is one of Kunle Adeniran’s sixty-one." },
+    { "who": ["whitaker","nwachukwu"], "fact": "Hannah Whitaker’s mobile library stops on Pellam Green every second Wednesday, beside Emeka Nwachukwu’s bench." },
+    { "who": ["quintero","kamau"], "fact": "Marisol Quintero delivered Zuri Kamau in August. She was number nine hundred and fifty-six." },
+    { "who": ["sneath","jankowski"], "fact": "Agnieszka Jankowski buried the architect Rhoda Sneath six years ago. Her men moved an armchair, and she made them put it back as it had stood, with its back to the sea." },
+    { "who": ["sneath","nguyen"], "fact": "On the last Sunday in September Corin Sneath takes down a car park beside line three, and Linh Nguyen’s trams stand still until noon." },
+    { "who": ["sneath","brennan-hollin"], "fact": "Jean Brennan once wrote to somebody who makes glass eyes, and was sent six pages and a sample. That was Tilda Sneath." }
+  ],
+  "calendar": [
+    { "month": "January", "weather": "Frost from the third, hard enough for puddles and pipes, and a little snow in the middle of the month.", "note": "Whether the lake froze is told at Halden Water and nowhere else.", "dates": ["School starts again in the first full week"] },
+    { "month": "February", "weather": "Thaw and high water: the rivers stand at the edge of the path and nowhere over it.", "dates": [] },
+    { "month": "March", "weather": "Two gales. The worse one comes in the night of the eleventh, with trees down and slates in the road.", "dates": [] },
+    { "month": "April", "weather": "Cold and bright, and a late frost in the last week that takes the early blossom.", "dates": ["Easter in the first week"] },
+    { "month": "May", "weather": "Warm. The last rain falls on the twenty-sixth.", "dates": ["First Thursday: local elections, with ninety-four polling stations"] },
+    { "month": "June", "weather": "No rain at all. By the twenty-sixth it has been dry for thirty-one days and the lawns are the colour of biscuits.", "dates": ["Exams at the schools","The lifeboat at Oakenholt retires"] },
+    { "month": "July", "weather": "It begins to rain on the first, and rains on most days until the end.", "dates": ["The Stonebeck Strollers’ cup match, in mud","School ends in the third week"] },
+    { "month": "August", "weather": "Hot and still, with two thunderstorms.", "dates": [] },
+    { "month": "September", "weather": "Mild and golden, with fog by the water in the mornings.", "dates": ["School begins in the first week"] },
+    { "month": "October", "weather": "Fog in the first half, wind in the second.", "dates": ["The bridge at Quillhaven opens, and the ferry stops"] },
+    { "month": "November", "weather": "Rain, then the first frost on the twenty-first.", "dates": [] },
+    { "month": "December", "weather": "Grey until the twenty-second, then snow that stays until the twenty-seventh.", "dates": ["The twenty-fourth: the chapel at Pennard Mill is waiting for its organ","The twenty-sixth: nineteen small cinemas are full at once"] }
+  ]
+}

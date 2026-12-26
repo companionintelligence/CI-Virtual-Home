@@ -1,0 +1,481 @@
+{
+ "format": "act/v1",
+ "place": "agency-printworks",
+ "title": "Boxes that tell the truth",
+ "cast": {
+  "freya": {
+   "name": "Freya",
+   "role": {
+    "title": "Founder and creative director, responsible for no",
+    "at": "Gutterfold, an old bindery in Pardew Cross, standing beside the iron column",
+    "since": "Since 2009, after twelve years of making boxes larger than they had to be",
+    "week": "On Mondays she goes along the wall of proofs and takes down whatever is only good. On Tuesdays clients sit on the pink chairs. On Wednesdays she telephones, in the middle of the studio, so that everybody hears what is being turned down. On Thursdays she stands at the cutting table between Amara and Luca and asks what happens when the box is empty. On Fridays she throws things away until five, and gets the ribbons out of the basket again. She starts at eight and is the last to go, once round the yard.",
+    "tools": [
+     "a soft pencil",
+     "a telephone on an iron column, without a chair",
+     "a wastepaper basket as large as a child",
+     "a drawer for every colour of ribbon"
+    ],
+    "people": "Thirteen salaries. Mr Latchford, whom she likes. And Zaid, who writes the words on the packets and always hands in fewer than she has ordered.",
+    "hard": "To say yes, and then to add nothing at all.",
+    "proud": "A box for plasters that one can open with one hand, because the other one is bleeding."
+   },
+   "about": "Decides what leaves the building, and says no standing up.",
+   "body": "f13"
+  },
+  "imani": {
+   "name": "Imani",
+   "role": {
+    "title": "Editor of the quarterly and answerer of angry letters",
+    "at": "The gallery, under the pigeonholes",
+    "since": "Four years",
+    "week": "Mondays are for the post. She reads it aloud to herself, in a friendly voice, to find out what is in it, and sorts it: angry, very angry, with a drawing. From Tuesday to Thursday she answers, by hand, twelve a day, and in between writes her paper: four times a year, sixteen pages, six thousand copies, always about one single box. On Fridays she goes to the supermarket, stands beside a shelf and watches people who cannot get something open. Her own letters she takes home. On Sundays she opens them, all at once.",
+    "tools": [
+     "a fountain pen",
+     "pigeonholes made of cardboard",
+     "a franking machine",
+     "a magnifying glass, for drawings"
+    ],
+    "people": "Six thousand readers, of whom some two hundred are furious at any given time. And Zaid, about commas.",
+    "hard": "Letters in which somebody is right and nothing can be done about it.",
+    "proud": "A man had written six furious letters about the lid of a jar. The seventh was an invitation to his wedding."
+   },
+   "about": "Edits a quarterly on paper and answers everybody who is angry.",
+   "body": "f07"
+  },
+  "luca": {
+   "name": "Luca",
+   "role": {
+    "title": "Paper engineer and opener of other people’s boxes",
+    "at": "The cutting table, lower end",
+    "since": "Twelve years here, and twelve before that with washing machines",
+    "week": "On Mondays and Tuesdays he folds white dummies, without any print, until one of them shuts by itself. On Wednesdays he sits in meetings and folds whatever is lying about. On Thursdays the plotter cuts what he has drawn, and he finds out what he had overlooked: the grain of the board, the fat in a biscuit, people with stiff fingers. On Fridays he opens boxes by other people, from the side that their aunts would take. Eight until five, except when something clicks. Then he stays, to hear it again.",
+    "tools": [
+     "a bone folder, worn to the shape of his thumb",
+     "knives in order of sharpness",
+     "a calliper",
+     "white board, thick and thin",
+     "his ear"
+    ],
+    "people": "Amara, who wants a tree to stand on one leg. A lady in Dunmere with bad hands, who tries out every lid. And somebody at the old print works, now closed, who must have turned the grain for him. Since then the folds crack.",
+    "hard": "People who open a box from the wrong side. They are always right.",
+    "proud": "A lid that says it once, with a click, and never has to repeat itself."
+   },
+   "about": "Makes boxes that close without glue, and listens to all the others.",
+   "body": "m07"
+  },
+  "tamsin": {
+   "name": "Tamsin",
+   "role": {
+    "title": "Studio producer, and traffic on one table",
+    "at": "The desk beside the cutting table, as far as one can see it",
+    "since": "Seven years",
+    "week": "At ten past nine every morning she says who may lie on the table, and until when. On Mondays she takes in what is new and asks each job what it really is: strawberries, fish or potatoes. From Tuesday to Thursday she moves things by a quarter of an hour, rings up printers, and stands beside people with her timer. On Fridays at four she gives out the next week. Her own desk is not in the plan. Twice a year the fire officer comes and photographs it for his course. She holds the lamp for him.",
+    "tools": [
+     "a board with twenty-three magnets",
+     "a kitchen timer",
+     "masking tape, for borders",
+     "a whistle, for emergencies"
+    ],
+    "people": "Thirteen people who only need five minutes. Couriers. And the fire officer, Mr Dunnock, who has asked her never to tidy up.",
+    "hard": "To tell somebody that their emergency is only potatoes.",
+    "proud": "One Friday, four years ago, with nothing on it. She has kept the page from the calendar."
+   },
+   "about": "Keeps twenty-three jobs from meeting on one cutting table.",
+   "body": "f01"
+  },
+  "bilal": {
+   "name": "Bilal",
+   "role": {
+    "title": "Bookkeeper until noon, donkeys after lunch",
+    "at": "The gallery, last desk, with a view of the yard",
+    "since": "Eight years",
+    "week": "Mondays, Wednesdays and Fridays from nine until twelve. On Mondays he enters what has come in and asks about taxis. On Wednesdays he goes through the jobs with a ruler and looks for those that nobody has billed. There are always some, because people here would rather fold than write a bill. On Fridays at half past eleven he adds up the week, by hand, without looking at the screen. At twelve he changes his shoes. In the afternoons he keeps the books of the sanctuary beyond the ring road. That, he says, is the less emotional job.",
+    "tools": [
+     "a ruler",
+     "a green pencil, for doubts",
+     "a ledger without one empty line",
+     "wellingtons"
+    ],
+    "people": "Priya, for the total. Tamsin, for the carrots. Thirty donkeys, and a vet whose bills are a matter of opinion.",
+    "hard": "To ask a grown-up colleague who was in that taxi.",
+    "proud": "In eight years there has not been one gap into which somebody could have written something."
+   },
+   "about": "Keeps the books until noon, and after that those of thirty donkeys.",
+   "body": "m13"
+  }
+ },
+ "scenes": [
+  {
+   "id": "the-ladder-goes-back",
+   "title": "The ladder goes back",
+   "when": "16:20",
+   "room": "Pitch Room",
+   "app": "docuseal",
+   "service": "DocuSign",
+   "outcome": "The contract is signed. Clause six says that nobody may take the last word away.",
+   "things": {
+    "contract": {
+     "is": "the contract with the man with the biscuits",
+     "like": "tablet",
+     "with": "freya"
+    }
+   },
+   "start": {
+    "freya": {
+     "at": "table",
+     "sits": true
+    },
+    "luca": {
+     "behind": "stair hall"
+    },
+    "tamsin": {
+     "at": "table",
+     "sits": true
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "tamsin",
+       "says": "He has signed. Even clause six: the line may not be moved, printed paler or left out."
+      },
+      {
+       "who": "luca",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "luca",
+     "says": "I have four new screws. And there is a ladder in the hall."
+    },
+    {
+     "who": "freya",
+     "says": "The word has been leaning beside the umbrellas since March."
+    },
+    {
+     "who": "tamsin",
+     "says": "Somebody has hung a hat on it."
+    },
+    {
+     "who": "luca",
+     "says": "Shall we? It is only a ladder and four screws."
+    },
+    {
+     "who": "freya",
+     "does": "shows",
+     "what": "contract",
+     "to": "luca",
+     "says": "Read who signed first."
+    },
+    {
+     "who": "luca",
+     "says": "He did. You were standing?"
+    },
+    {
+     "who": "freya",
+     "says": "I say no standing up. I thought I should say yes the same way."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "ask": "Does the word go back over the door?",
+     "answers": [
+      {
+       "answer": "Now, all three of them",
+       "steps": [
+        {
+         "who": "freya",
+         "says": "Now. Before I think about it."
+        },
+        {
+         "who": "luca",
+         "says": "I hold the ladder, and Tamsin says when it is straight."
+        },
+        {
+         "who": "tamsin",
+         "says": "Not before Thursday."
+        },
+        {
+         "who": "freya",
+         "says": "No."
+        }
+       ],
+       "outcome": "The word is over the door again, a little to the left of where it was. Nobody is going to move it."
+      },
+      {
+       "answer": "Not yet, first the first box",
+       "steps": [
+        {
+         "who": "freya",
+         "says": "Not yet. There is something older. The first box is still shut."
+        },
+        {
+         "who": "luca",
+         "says": "You have said no to that for twelve Januaries."
+        },
+        {
+         "who": "freya",
+         "says": "I am saying it standing up again. This time it means yes."
+        },
+        {
+         "who": "luca",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The word waits one day longer. The first box is open, and nobody has touched the biscuit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "not-my-click",
+   "title": "That is not my click",
+   "when": "15:00",
+   "room": "Pitch Room",
+   "app": "opencut",
+   "service": "CapCut",
+   "outcome": "The film has the right click in it, and with it a van.",
+   "things": {
+    "film": {
+     "is": "a short film: two hands and one lid",
+     "like": "tablet",
+     "with": "imani"
+    }
+   },
+   "start": {
+    "imani": {
+     "at": "table",
+     "sits": true
+    },
+    "luca": {
+     "behind": "studio floor"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "imani",
+       "says": "Your hands, one lid, no words. And then one hears the click. Come and listen."
+      },
+      {
+       "who": "luca",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "imani",
+     "does": "shows",
+     "what": "film",
+     "to": "luca"
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "luca",
+     "says": "That is not my click."
+    },
+    {
+     "who": "imani",
+     "says": "It is a click, Luca."
+    },
+    {
+     "who": "luca",
+     "says": "That is the plasters. The board was thicker."
+    },
+    {
+     "who": "imani",
+     "says": "A van went past, just when you closed it. So I took the click from another film."
+    },
+    {
+     "who": "luca",
+     "says": "From the plasters."
+    },
+    {
+     "who": "imani",
+     "says": "I have played it three times. I hear a click."
+    },
+    {
+     "who": "luca",
+     "says": "Shake it. I mean, listen again. It ends too soon."
+    },
+    {
+     "ask": "Which click goes into the film?",
+     "answers": [
+      {
+       "answer": "The right one, with the van",
+       "steps": [
+        {
+         "who": "imani",
+         "says": "The right one has a van in it."
+        },
+        {
+         "who": "luca",
+         "says": "Then a van was there. We make boxes that tell the truth."
+        },
+        {
+         "who": "imani",
+         "says": "Somebody will write in and complain about the van."
+        },
+        {
+         "who": "luca",
+         "says": "And you will answer."
+        }
+       ],
+       "outcome": "It clicks, and a van goes by. Two people have written in to ask what kind of van it was."
+      },
+      {
+       "answer": "They close the lid again, tonight",
+       "steps": [
+        {
+         "who": "luca",
+         "says": "Tonight, when nobody drives. One lid. I will do it once."
+        },
+        {
+         "who": "imani",
+         "says": "And if a van comes?"
+        },
+        {
+         "who": "luca",
+         "says": "Then I do it once more. That is not the same as twice."
+        },
+        {
+         "who": "imani",
+         "does": "nods"
+        }
+       ],
+       "outcome": "At a quarter to seven the whole floor held its breath, and he closed one lid."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ordered-by-nobody",
+   "title": "Ordered by: nobody",
+   "when": "11:20",
+   "room": "Pitch Room",
+   "app": "kimai",
+   "outcome": "The list of hours has a line that nobody pays for, and beside it lies half a carrot.",
+   "things": {
+    "list": {
+     "is": "hours that nobody has billed",
+     "like": "paper",
+     "with": "bilal"
+    }
+   },
+   "start": {
+    "tamsin": {
+     "at": "table",
+     "sits": true
+    },
+    "bilal": {
+     "behind": "studio floor"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "tamsin",
+       "says": "Is that the list of what nobody has billed? Why is there straw on it?"
+      },
+      {
+       "who": "bilal",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "bilal",
+     "says": "It was Wednesday. The donkeys send their regards."
+    },
+    {
+     "who": "bilal",
+     "does": "hands over",
+     "what": "list",
+     "to": "tamsin"
+    },
+    {
+     "who": "tamsin",
+     "does": "reads"
+    },
+    {
+     "who": "tamsin",
+     "says": "Cow. A board game. One drawer, four hours. Ordered by: nobody."
+    },
+    {
+     "who": "bilal",
+     "says": "Who was in this drawer?"
+    },
+    {
+     "who": "tamsin",
+     "says": "That was Luca. The game had a lid and a tray, and nowhere to put half a pencil."
+    },
+    {
+     "who": "bilal",
+     "says": "So he built it a drawer. For half a pencil."
+    },
+    {
+     "ask": "Who pays for the drawer?",
+     "answers": [
+      {
+       "answer": "The house does",
+       "steps": [
+        {
+         "who": "tamsin",
+         "says": "We do. Write: with love."
+        },
+        {
+         "who": "bilal",
+         "says": "I have no column for that."
+        },
+        {
+         "who": "tamsin",
+         "says": "Then put it under training. He has learnt something."
+        },
+        {
+         "who": "bilal",
+         "does": "nods"
+        }
+       ],
+       "outcome": "On the invoice the drawer is a present. The inventor has written back: with a cow."
+      },
+      {
+       "answer": "They ask the woman with the game",
+       "steps": [
+        {
+         "who": "bilal",
+         "says": "I ask her. Politely. With a picture of the pencil."
+        },
+        {
+         "who": "tamsin",
+         "says": "She has made a hundred and twelve games that nobody bought."
+        },
+        {
+         "who": "bilal",
+         "says": "Then she knows what four hours are."
+        },
+        {
+         "who": "tamsin",
+         "says": "You are kinder than your columns, Bilal."
+        }
+       ],
+       "outcome": "She has paid for one hour of the four, in potatoes. It says so on the receipt."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

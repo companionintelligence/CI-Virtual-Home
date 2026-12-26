@@ -4,7 +4,7 @@ import { Tracer, TRIANGLE } from '../light/tracer';
 import { growTree } from '../light/tree';
 
 /** What one looks through; a lampshade hides as much as a wall. */
-const CLEAR: ReadonlySet<string> = new Set(['glass', 'flame', 'pool']);
+const CLEAR: ReadonlySet<string> = new Set(['glass', 'mist', 'flame', 'pool']);
 
 /** A home for casting rays: everything in it that hides what is behind it, but for its plants and for what is `gone`, SETUP or AFTER. */
 export function shapesOf({ batches }: HomePlan, gone: number): Tracer {

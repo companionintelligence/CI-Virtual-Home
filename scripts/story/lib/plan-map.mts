@@ -31,6 +31,13 @@ const r2 = (v: number): number => Math.round(v * 100) / 100;
 const f1 = (v: number): string => { const s = (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ''); return s === '-0' ? '0' : s; };
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Words that stay small in a title as well. */
+const SMALL = /^(an?|and|at|behind|below|by|for|from|in|near|of|off|on|or|over|the|to|under|with)$/;
+/** Whether a name is written as people write already: a word that carries it is small, or it goes on after a comma, as no title does. Then what has a capital is somebody's name: "Sally and John's bedroom", "Stair, by Selam". */
+export const written = (name: string): boolean => name.includes(', ') || name.split(' ').slice(1).some((w) => /^\p{Ll}/u.test(w) && !SMALL.test(w));
+/** What belongs to somebody by name: "Kavya’s room", "Sally and John’s bedroom", "Dr Fenn’s study", and not "Grandchild’s bedroom". */
+export const NAMED = /^(?!(?:Grandchild|Child|Children|Guest|Girl|Boy)[’']s\b)\p{Lu}\p{L}*(?:(?: and)? \p{Lu}\p{L}*)*[’']s\b/u;
+
 /**
  * What the page calls a room. The spec's name in sentence case; "Master" is not a word the site uses ("Primary suite"), nor is "Portal" (the copy rules keep it for
  * the Companion account page; a room called "Portal Frame" is an archway); `labels` is the casting's label for the rooms the family lives in ("Boy's Room" is
@@ -39,6 +46,7 @@ const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'
 export function roomLabel(name: string, labels: Record<string, string> = {}): string {
   if (labels[name]) return labels[name];
   const t = name.replace(/\s+/g, ' ').trim().replace(/^Master\b/i, 'Primary').replace(/\bPortal\b/gi, 'Archway');
+  if (written(t)) return t.charAt(0).toUpperCase() + t.slice(1);
   return t.replace(/^(\S+)(.*)$/, (_a, first: string, rest: string) => first + rest.toLowerCase());
 }
 

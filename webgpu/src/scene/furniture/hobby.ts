@@ -132,6 +132,8 @@ function workbench(p: Piece): void {
   b.box(top, [vx - 0.12, y - 0.15, c + 0.03], [vx + 0.12, y - 0.003, c + 0.062], { bevel: 0.006, bake: false }); b.box(top, [vx - 0.12, y - 0.15, c - 0.002], [vx + 0.12, y - 0.056, c + 0.012], { bevel: 0.004, bake: false });
   b.cylinder(p.paint({ finish: 'brushedSteel' }), [vx, y - 0.1, c - 0.05], [vx, y - 0.1, c + 0.11], 0.0135, { segments: 10 }); mirror((s) => b.cylinder(p.paint({ finish: 'brushedSteel' }), [vx + s * 0.075, y - 0.1, c - 0.05], [vx + s * 0.075, y - 0.1, c + 0.06], 0.008, { segments: 8, caps: false }));
   b.cylinder(steel, [vx, y - 0.1, c + 0.062], [vx, y - 0.1, c + 0.098], 0.022, { segments: 12 }); b.cylinder(p.paint({ finish: 'brushedSteel' }), [vx - 0.06, y - 0.17, c + 0.086], [vx + 0.075, y - 0.012, c + 0.086], 0.0065, { segments: 7 });
+  // Asked for lower than its tool wall, it is a bench alone, for a place under a window.
+  if (p.h < y + 0.35) return;
   // Tool wall: plywood with beveled rails.
   const back = -c + 0.012, high = p.h - 0.005, low = y + 0.045, front = back + 0.018;
   b.box(ply, [-a, y - 0.05, back - 0.012], [a, high, front - 0.004], { bevel: 0.002, occlude: false }); mirror((s) => b.box(frame, [s * (a - 0.06) - 0.03, 0.5, back - 0.012], [s * (a - 0.06) + 0.03, high, back], LOOSE));

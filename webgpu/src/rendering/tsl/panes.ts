@@ -1,5 +1,5 @@
 import type { Node } from 'three/webgpu';
-import { Fn, cameraViewMatrix, cross, faceDirection, normalView, normalWorldGeometry, normalize, select, uv, vec3, vec4 } from 'three/tsl';
+import { Fn, cameraViewMatrix, cross, faceDirection, float, normalView, normalWorldGeometry, normalize, select, uv, vec3, vec4 } from 'three/tsl';
 
 type V3 = Node<'vec3'>;
 
@@ -35,6 +35,9 @@ export function hangPanes({ positions, normals, indices }: Glazing): Float32Arra
   }
   return places;
 }
+
+/** 1 on glass that `hangPanes` found to be curved or narrow, 0 on panes. */
+export const curvedGlass = (): Node<'float'> => { const off = uv().sub(STEPS - 0.5).abs(); return select(off.x.add(off.y).lessThan(1e-3), float(1), float(0)) as unknown as Node<'float'>; };
 
 /** The normal of glass whose texture coordinates come from `hangPanes`, in view space: a little out of true, and drawn in along the seal around it. */
 export const paneNormal = (): V3 => Fn(() => {

@@ -1,0 +1,443 @@
+{
+  "v": 1,
+  "slug": "hartnoll-joinery",
+  "place": "contractor-yard",
+  "kind": "company",
+  "logline": "Ninety people make windows, stairs and shopfronts in five sheds, one for every good decade. In the middle stands a staircase that leads nowhere, and this year somebody has to say what comes after the roof.",
+  "story": "Hartnoll’s makes windows, stairs and shopfronts out of oak, ash and patience. Whenever a decade had been good the yard built itself another shed, so that one can walk through its history in five minutes and get sawdust in one’s shoes. In the middle stands a staircase that leads nowhere. Every year the apprentices add one step. It is in the contract with which Cormac bought the firm, and nobody thought of mentioning a roof.\n\nOn the other side of the beck stands the old infirmary. Thirty-four of the ninety who work here were born in it. It has been empty for twenty years, and is to have flats, a library and a room to dance in, and by the end of October a hundred and sixty-eight new sash windows. A sash window is two frames, four cords and four leads that have to agree. A hundred and fifty-six of these are straight. Twelve belong in the round end, where the day room was, and are curved like the staves of a barrel. They want to lean out.\n\nThere is one man who can hang such a thing so that it goes up with one finger. He is called Hibbert, he made step one, and on the last Friday in July he retires. Asked how he does it, he says: like this. And the staircase has forty-eight steps now, and has arrived at the roof.",
+  "object": {
+    "thing": "A staircase of forty-eight steps, each of another wood and by another hand, turning once and a half round an oak post, from a concrete floor up to a square hole under a blue tarpaulin.",
+    "room": "stair-hall",
+    "why": "It began as a way of using up offcuts, and by now it is in a contract. Every year’s apprentices add one step. It leads nowhere, and everybody who works here has been to the top, stood there for a moment, and come down again. This year’s step has to go through the roof."
+  },
+  "thread": {
+    "question": "A hundred and sixty-eight sash windows for the old infirmary are due in October, twelve of them are curved, and the only man who can hang a curved one retires in July. Who will hang them?",
+    "beats": [
+      { "month": "January", "what": "A hundred and sixty-eight cards go up on Stellan’s wall. The twelve for the curved windows he has bent over the kettle, so that nobody overlooks them. Under the last Friday in July he pins one that is not in the computer. It says: Hibbert, last day." },
+      { "month": "March", "what": "In the night of the eleventh the gale carries off the old roof light, exactly above step forty-eight. For two months they had been quarrelling about who may saw a hole there. The roofer could come at nine. Leave it, says Cormac." },
+      { "month": "May", "what": "Four apprentices try to get out of Hibbert how one hangs a curved sash. He shows them, a hundred and forty times, with the words: like this. So they build a thirteenth window, on which mistakes are allowed, and make them." },
+      { "month": "July", "what": "The twelve went in in June, in the driest week of the year, because it said June on the card. Not in June, Hibbert had said, to three people, and each of them nodded for the others. Now it rains, and all twelve are stuck. Cormac shows the visiting committee how tightly they shut.", "turn": "wrong" },
+      { "month": "August", "what": "For his farewell Hibbert was given a sash of red satin with the word Sash on it in gold. On the Monday after, at five past seven, he is sitting on the edge of the sawpit, in a tie. He is retired, he says. He is not here.", "turn": "funny" },
+      { "month": "October", "what": "When the drawer in step twenty-five neither runs nor sticks, the wood has made up its mind. Hibbert takes off his tie. Four apprentices hang the twelve a second time, in fog and then in wind, and on the last Friday of the month a lady opens every one of them with one finger." },
+      { "month": "December", "what": "Four people can do it now. In the snow the forty-ninth step goes through the roof, into a glass lantern, and in the fourth side of it they have hung the thirteenth window, the one with all the mistakes in it. Hibbert goes up first. At step one he wipes his shoes." }
+    ]
+  },
+  "people": [
+    {
+      "id": "cormac",
+      "name": "Cormac",
+      "age": 58,
+      "role": "Runs the yard, made step seven, and lays his hand on everything",
+      "archetype": "contractor",
+      "look": {
+        "build": "Broad and low, with a list to the right from thirty years of carrying planks on the same shoulder.",
+        "hair": "Grey and short, with a groove above the right ear in which the pencil lies.",
+        "clothes": "A tweed jacket over a work shirt, a folding rule where other people have a handkerchief, and safety boots that he polishes for architects.",
+        "carries": "A piece of black oak the size of a bar of soap. He gives it to people to hold while he is thinking.",
+        "moves": "Goes along walls, never across the middle, with one thumb on whatever is there."
+      },
+      "past": "At sixteen Cormac had a school report that he would rather not have shown. Miss Hartnoll did not ask for it. She gave him a chisel and a piece of oak and said: a square hole, please. It took him three days. She held it up, looked at him through it, and told him to come back on Monday. His step is number seven. It has a knot in it, of which he was ashamed for years. By now every foot looks for that knot, and it shines. When she sold him the firm she wrote one sentence into the contract by hand: the stair is to be continued.",
+      "job": {
+        "title": "Managing director, and step number seven",
+        "at": "Hartnoll Joinery, all five sheds, and a desk that he uses for putting things down on",
+        "since": "Forty-two years, the last fifteen of them with the keys",
+        "week": "At seven he walks through the sheds, before the machines do anything, and lays a hand on what was made yesterday. At eight he signs what Una has put in front of him, and reads it if she is looking. The mornings belong to architects, to whom he gives wood to hold until they stop talking. After lunch he stands behind somebody. On Wednesdays he drives out to a man who is pulling down a barn. On Fridays he goes along Stellan’s wall with his hands behind his back. At half past four he sweeps, from step seven downwards.",
+        "tools": ["a pencil behind the right ear", "a folding rule with the first figures worn off", "his thumb", "a chisel from Miss Hartnoll", "twenty-odd keys, of which he uses four"],
+        "people": "Ninety people, a great many architects who want it thinner, and four apprentices who say Mr only when something is broken.",
+        "hard": "Telling somebody who has planed by hand for thirty years that the router had finished it by lunchtime, and well.",
+        "proud": "In Stonebeck there is a banister of his down which three generations have slid, and nothing has come loose except the generations."
+      },
+      "loves": ["Oak that has been under water", "Apprentices who ask why", "Shavings through which one can read", "Doors that shut with a sigh", "Barns, shortly before the end"],
+      "avoids": ["Filler", "The word timeless", "Meetings without wood in them", "His own kitchen window"],
+      "habits": ["Turns chairs upside down before he sits on them", "Strokes tables in restaurants", "Smells a board and names a village", "Keeps the pencil behind his ear at weddings"],
+      "worry": "That he will be the one in whose time the stair stopped.",
+      "wish": "To saw open the black oak himself, in four years, on a dry morning.",
+      "with": [
+        { "id": "una", "how": "Every March he shows her the machine that he would like, with a bow round it. She looks at the bow, then at March, and says not yet." },
+        { "id": "tariq", "how": "He is the only one who tells him that a job will lose money. Every third one Cormac takes all the same, and they both know which." },
+        { "id": "lucia", "how": "He taught her how to hang a door. She has taught him that one asks the house first." }
+      ],
+      "says": [
+        "Morning. What are you going to be?",
+        "Give me your hand. There. Feel that?",
+        "Leave it.",
+        "Not in that jacket."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "wei",
+      "name": "Wei",
+      "age": 36,
+      "role": "Sets the big router, looks after the Core, and listens to pipes",
+      "archetype": "tech-family",
+      "look": {
+        "build": "Narrow and upright, with steady hands and sawdust in the creases of his elbows, where it stays.",
+        "hair": "Black and straight, cut every six weeks by his mother-in-law, and pressed flat on both sides by ear defenders.",
+        "clothes": "A dark blue fleece, zipped up to the chin, trousers with room for seven screwdrivers, and socks with planets on them, a present from his daughter.",
+        "carries": "A strip of tissue paper on a wire, which he holds up in rooms to see where the air is going.",
+        "moves": "Stops in doorways with his head on one side, because something two sheds away sounds open."
+      },
+      "past": "Wei learned to make parts for microscopes, in a room in which one was not allowed to sneeze. Seven years ago he came to the yard for two days, because the dust extraction was whistling. Out of the pipe he took three pencils, a glove, a wage slip from 1961 and a love letter, folded very small. After that it did not whistle. He stood in the machine shop, held up a piece of tissue paper, and watched the room breathe in. Then he rang the microscopes and asked whether he might stay until Friday. His daughter is four. Every evening she asks what the machine has eaten today.",
+      "job": {
+        "title": "Machines, network and everything else with a plug",
+        "at": "The comms room, the repair room beside it, and the big router under the round roof",
+        "since": "Seven years, after two days that were meant to be enough",
+        "week": "On Mondays Stellan asks him for something impossible, and Lathe goes through the suppliers’ pages with his list. By Tuesday he has said no. On Wednesday he stands beside the router for a long time without switching it on. On Thursday the thing is lying on Stellan’s desk, still warm. In between he unblocks a pipe, mends a plane, reads what is new for the Core before he lets it in, and oils the siren. On the first Friday of the month he vacuums the comms room, although it is sealed. A shed is a shed, he says.",
+        "tools": ["cigarette papers, for setting a cutter", "a dial gauge in a felt bag", "tissue paper on a wire", "seven screwdrivers", "a vacuum cleaner that nobody else may touch"],
+        "people": "The bench wants it by Thursday and Stellan by Monday, and ninety people think that he can also mend toasters. He can.",
+        "hard": "Explaining to a master joiner that the machine is not better than he is. It is only not tired.",
+        "proud": "One can eat an apple in the machine shop."
+      },
+      "loves": ["Dust extraction", "Drawings on which all the measurements are there", "The moment when everything is switched off at once", "Plums", "Being asked by his daughter"],
+      "avoids": ["Compressed air", "The sentence: it was like that already", "People who straighten his pictures", "Glitter"],
+      "habits": ["Holds up tissue paper in restaurants", "Hangs pictures by eye, steps back and is content", "Counts screws aloud", "Tells a four-year-old about gloves"],
+      "worry": "That some night something will have been left on, and that it will not be a lamp.",
+      "wish": "To lay a pipe so straight that one could look through it from the first saw to the yard.",
+      "with": [
+        { "id": "stellan", "how": "On Mondays Stellan asks him for the impossible. On Thursdays he gets it, as a rule without a word." },
+        { "id": "una", "how": "He explains to her what a machine does, and she explains to him what it does to March. Both of them draw while they talk." },
+        { "id": "cormac", "how": "Cormac lays his thumb on what the router has cut, and says nothing. By now Wei can tell four kinds of nothing apart." }
+      ],
+      "says": [
+        "Which slide is open?",
+        "It is straight. It is the wall.",
+        "Two pencils and a glove. Whose glove?",
+        "A tenth. No. The other way."
+      ],
+      "before": "The program in which Wei draws for the router belonged to a plan, and one Monday the plan was called something else. The drawings were all still there. One could look at them and not touch them, seven years behind glass. A pleasant voice on the telephone said that he could touch them again at any time, one level higher up. The oak was already lying on the table. So he measured the screen with a steel rule, typed in what he read, and cut a newel post that was right to a tenth of a millimetre. He told nobody. In the week after that the apprentices were making a shelf for the comms room.",
+      "companion": {
+        "name": "Lathe",
+        "runtime": "OpenClaw",
+        "character": "Clear, quick and literal, like a good apprentice in the first week. It does what is on the list, not what the list means, and says what it has found without an opinion. Since the business with the satin it asks what a word is made of.",
+        "does": "On Mondays it goes through the suppliers’ pages with Wei’s list, compares cords, hinges and glass, and fills baskets as far as the last button. For Lucia it looks for a room in the next town, and lists what the breakfast is.",
+        "never": "It does not press the last button. It orders nothing, pays nothing and writes to no supplier. When a line on the list has two meanings it puts both of them in front of Wei.",
+        "dialogue": [
+          "Wei: Lucia needs a room in Oakenholt from Monday. With breakfast.",
+          "Lathe: Three found. Two say continental. One says full, and asks guests not to start on the council.",
+          "Wei: That one.",
+          "Lathe: The form is filled in as far as the last button. Shall I put: no opinions?",
+          "Wei: Put: looking forward to them."
+        ]
+      }
+    },
+    {
+      "id": "stellan",
+      "name": "Stellan",
+      "age": 45,
+      "role": "Decides which oak meets which saw, ten weeks from now",
+      "archetype": "gamer",
+      "look": {
+        "build": "Long and thin, a little damp about the shoulders, with a stoop from reading the bottom row.",
+        "hair": "Fair, turning grey, and stuck to his forehead from October to April.",
+        "clothes": "A corduroy jacket with a row of drawing pins under the lapel, and shoes that are never quite dry.",
+        "carries": "Blank cards in the inside pocket, a postcard that has to catch the post, and no umbrella.",
+        "moves": "Walks sideways along the wall, slowly from this week into the next but one, and back again fast."
+      },
+      "past": "Stellan used to write the timetables for the county’s buses. He knew which bus had to wait for which, and stood at the stop himself in the rain because he had been thinking about it. Then the timetables were written somewhere else. At Hartnoll’s he was to help out for a month. In the first week everybody who came through the door asked him the same thing: when do I get my oak? He wrote the questions down in the order in which they had to be answered. On the Friday a man from the saws came up the stairs and opened his mouth. Thursday, said Stellan, at ten.",
+      "job": {
+        "title": "Production planner, ten weeks ahead",
+        "at": "The planning room, with his back to the view",
+        "since": "Sixteen years, after one month that was meant to be enough",
+        "week": "On Monday he asks for the impossible. On Tuesday he goes through the sheds with a fistful of cards and has two questions for everybody: what are you waiting for, and who is waiting for you? Wednesday is for lorries. On Thursday he gets the impossible, and has kept a place for it. On Friday he goes along the wall with Cormac, Tariq and Lucia, and by evening ten weeks have moved up by one. The wall has a twin on the Core, for the people at the saws, and he looks after that as well, with two fingers. At lunchtime he posts a card, and gets wet.",
+        "tools": ["a thousand cards in four colours", "drawing pins", "a kettle, for bending cards", "a ladder with three rungs", "a pencil on a string that is too short"],
+        "people": "He is asked by ninety people when they will get their oak, and by one glazier whether he is serious.",
+        "hard": "The wall has no colour for rain, a bad back or a wedding, and he can see all three coming.",
+        "proud": "When the planning service was given up, the last door of the hotel left the yard on a Tuesday, as it said on the card."
+      },
+      "loves": ["Games that take two years", "Other people’s stamps", "Questions to which he has already hung up the answer", "The smell of a new timetable"],
+      "avoids": ["Weather forecasts", "The word urgent, when there is no date after it", "Chess clocks", "Shelters at bus stops, they are always full"],
+      "habits": ["Moves the card while the telephone is still ringing", "Plays seven games of chess by post", "Stands under trees", "Keeps umbrellas that people have lent him, at home, where they are dry"],
+      "worry": "That something has been hanging in its place for so long that he no longer reads it.",
+      "wish": "To have to move a card to the left, just once.",
+      "with": [
+        { "id": "lucia", "how": "She rings up with bad news, and he has already moved the card. She finds that restful, and a little insulting." },
+        { "id": "wei", "how": "He asks for the impossible on a Monday, so that Wei has three days in which to be annoyed." },
+        { "id": "una", "how": "Once she asked him to move the last Thursday of a month. He turned pale, and found it a place." }
+      ],
+      "says": [
+        "I have already moved it.",
+        "Thursday, at ten.",
+        "Who is waiting for you?",
+        "Is it raining? Oh. Yes."
+      ],
+      "before": "Eighty-four doors for a hotel were half way through the sheds when the planning service that the firm rented wrote to everybody who used it. It was giving up, in sixty days, and thanked them for the journey. One could take one’s work along as a list. The list had six thousand lines, and in none of them did it say what was waiting for what. Stellan read it standing up. Then he had a thousand tickets printed on card, emptied the stationery cupboard of drawing pins, and hung up the hotel. It took him a weekend. On the sixtieth day the screen went dark. He was standing on the ladder, and did not notice until lunch.",
+      "companion": null
+    },
+    {
+      "id": "lucia",
+      "name": "Lucia",
+      "age": 40,
+      "role": "Fits straight things into crooked houses, Monday to Thursday, somewhere else",
+      "archetype": "traveller",
+      "look": {
+        "build": "Small and wiry, with the shoulders of somebody who carries doors upstairs, which she does.",
+        "hair": "Dark curls under a woollen hat, with plaster in them, as a rule from the week before.",
+        "clothes": "Trousers with knee pads that clatter, one good coat for landladies, and felt slippers in her bag.",
+        "carries": "In the pocket where other people have their key, a brass plumb bob.",
+        "moves": "Comes into a room backwards, with her eye on the door frame."
+      },
+      "past": "Lucia’s father moved furniture. When she was ten he stood her on the landings, and she called: on its side, feet first. She was right. At sixteen she came to the yard. Step twenty-five is hers, pear wood, with a drawer in the front, because somebody had said that a step cannot have a drawer. The drawer sticks. She has not talked about it much. After her exam she was sent for a fortnight to a house in Stonebeck without one right angle, and she lodged with a Mrs Ormerod, who fried kippers and had opinions. That was twenty years ago. She is still not quite back.",
+      "job": {
+        "title": "Site manager, in a different town every fortnight",
+        "at": "Houses that have never seen a right angle, and on Fridays an almost empty desk in the open office",
+        "since": "Twenty-four years, counted from step twenty-five",
+        "week": "On Monday at six she drives off with a van, two fitters and what the yard has made. By ten she knows in which direction the house is crooked. On Tuesday she rings Stellan. She lodges with landladies and writes up their breakfasts, with a column for opinions. On Thursday evening she puts the week’s pictures on the Core, and then stands in front of her own door. On Fridays she shows Tariq what he did not price. From June on her site is the infirmary, across the beck, and for the first time in years she has to sleep at home.",
+        "tools": ["a spirit level that she does not believe", "a plumb bob", "wedges in three thicknesses", "a plane that fits into a coat pocket", "felt slippers", "a notebook for breakfasts"],
+        "people": "Two fitters, a plasterer who has always been there first, and landladies in half a dozen towns who ask when she is coming again.",
+        "hard": "Telling people that it is not the new door that is crooked, but the house in which they were married.",
+        "proud": "No door that she has hung swings open by itself. Her own she hung so well that one cannot get so much as a card in beside the lock."
+      },
+      "loves": ["Landladies, and their breakfasts", "Houses with a limp", "Fried bread", "Stairs that complain in the right place", "The first night on which a new door is shut"],
+      "avoids": ["Continental breakfasts", "New estates", "The words standard size", "Looking for her key in front of other people"],
+      "habits": ["Knocks on a wall before she says good morning", "Gives marks for eggs", "Brings her own nail for her coat", "Is locked out about once a month"],
+      "worry": "That one day she will come into a house in which everything is square, and not know where to begin.",
+      "wish": "A second cup of tea in her own kitchen, on a Monday.",
+      "with": [
+        { "id": "tariq", "how": "She sends him a picture of everything that he did not price. He keeps them in a folder called Surprises." },
+        { "id": "stellan", "how": "She rings, takes a deep breath, and hears a drawing pin. Then she knows that he has seen it coming." },
+        { "id": "cormac", "how": "He sent her to Stonebeck for a fortnight. She asks him about twice a year whether it is over yet." }
+      ],
+      "says": [
+        "Nothing here is square. Good, then it is at least consistent.",
+        "Is that with fried bread?",
+        "That was not on the drawing.",
+        "I am standing in front of my own door."
+      ],
+      "before": "On Thursday evenings Lucia used to put her pictures into a rented album: sills, corners, what had been behind the plaster. One evening it offered to tidy up. It had found a hundred and eleven pictures that looked alike, and wanted to keep the best. She had one boot off already, and pressed yes. It was a hotel with a hundred and twelve windows. The next day the client rang about number thirty. She had one window left. It was a fine one, with evening sun and a gull. They went through the whole hotel again with a torch, in February, until they had found the gull’s.",
+      "companion": null
+    },
+    {
+      "id": "tariq",
+      "name": "Tariq",
+      "age": 52,
+      "role": "Knows to the hour what a staircase takes, and is late for supper",
+      "archetype": "researcher",
+      "look": {
+        "build": "Solid, round in the shoulders, with a groove across the bridge of his nose from three pairs of glasses.",
+        "hair": "What there is of it is grey, and stands up on the side on which he props his head.",
+        "clothes": "A cardigan buttoned one hole out, with a scale rule in the sleeve, and under it a shirt that was ironed for going home in.",
+        "carries": "Three pairs of glasses: one for drawings, one for photographs, and one for looking for the other two.",
+        "moves": "Gets up with his coat on, sits down again to check one thing, and is still sitting there at seven."
+      },
+      "past": "Tariq wanted to write a thesis about what a joiner earned in 1890. For that he had to know how long such a man took over a staircase, and nobody could tell him. Miss Hartnoll let him have a chair and the old day books. He read for three weeks. At the end he told her, without having been asked, that every staircase she had sold since 1974 was twelve hours too cheap. She went through it overnight. In the morning there was a desk where the chair had been. The thesis has got as far as chapter four. In it a man called R. is making a newel post.",
+      "job": {
+        "title": "Estimator, and the last to put out the light",
+        "at": "The estimating room, on a path between two piles",
+        "since": "Twenty-two years, after three weeks of reading",
+        "week": "In the morning there are drawings on his chair, because there is no room on the desk. A new staircase takes him until lunch. An old one takes two days, because he asks for a photograph with a coin in it, for scale, and then becomes interested. On Wednesdays he tells Cormac which job will lose money. On Thursday evenings Lucia’s pictures come. On Fridays he goes over to the bench with a notebook and asks how long it took, not how long it was supposed to take. At half past five he rings home and says that he is just leaving. He means it.",
+        "tools": ["a magnifying glass", "a scale rule with six edges", "the day book of 1890", "one coin of each kind, in a saucer", "offcuts with hours written on them"],
+        "people": "He tells Cormac what nobody else tells him, and asks fourteen joiners what nobody else asks them. At home a supper is standing under a plate.",
+        "hard": "Seeing at the first glance that something beautiful will not pay.",
+        "proud": "The stairs in the county hall: four hundred and twelve hours reckoned, four hundred and twelve taken. He has kept the offcut."
+      },
+      "loves": ["How long a thing took in 1890", "Pencil marks on the backs of skirting boards", "Mistakes that somebody has hidden well", "The hour after everybody has gone"],
+      "avoids": ["Round numbers", "Being asked for a rough figure", "Brooms", "Clearing up"],
+      "habits": ["Tells people a time at which he will be home", "Talks to R.", "Eats over the drawing and rubs out the crumbs", "Puts things on the third pile"],
+      "worry": "That he will be asked to price something that nobody can make any more.",
+      "wish": "To have lunch with R., once, and ask him what happened on the fourteenth of May.",
+      "with": [
+        { "id": "cormac", "how": "He tells him on Wednesdays which job will lose money. On Thursdays he helps him to lose as little as possible." },
+        { "id": "lucia", "how": "He prices a house on paper, and she sends him a picture of the house." },
+        { "id": "una", "how": "At ten past five she hangs his coat over the back of his chair. At seven it is still hanging there, with him in front of it." }
+      ],
+      "says": [
+        "Not how long it was supposed to take. How long did it take?",
+        "With a coin beside it, please. A real one.",
+        "I am just leaving.",
+        "On a Tuesday, it says here. That will have been the glue."
+      ],
+      "before": "What things take Tariq used to keep in a rented table: the hours, the wood, who made it, how cold it was. He had worked his way from 1890 to a shop counter of 1953 when a grey line appeared under the last row. That was as far as his plan went. For a larger one he would have had to ask Una, and it was March. So he went on by hand, on the backs of drawings, and when the desk was full he laid the sheets out along the corridor. Wei found him there one evening, on his knees, in front of the toilets. He had got to 1961.",
+      "companion": null
+    },
+    {
+      "id": "una",
+      "name": "Una",
+      "age": 49,
+      "role": "Pays ninety wages on a Thursday, and says not yet",
+      "archetype": "money-keeper",
+      "look": {
+        "build": "Tall and straight-backed, with a ribcage that one would not expect behind a calculator.",
+        "hair": "Red turning silver, put up with two pencils, both of them sharp.",
+        "clothes": "Grey wool from Monday to Friday. Behind the door, in a dry cleaner’s bag, silver sequins.",
+        "carries": "A tin of throat lozenges, the key of the safe, and an apprentice’s pencil that nobody came to collect.",
+        "moves": "Crosses the lower yard in a straight line, and lorries wait."
+      },
+      "past": "When Una was ten she stood with her mother in front of the gate of a spinning mill, and on the gate hung a notice that the wages would follow. It was a Friday. Her mother read it twice, and bought bread on the way home as if nothing had happened. The wages did not follow. Una learned bookkeeping. She pays on a Thursday, so that there is still a Friday in case something goes wrong. In twenty-one years the Friday has not been needed. Every new apprentice finds a pencil from her on the first morning. On the first morning, she says, they never have one.",
+      "job": {
+        "title": "Finance manager, ninety wages, last Thursday of the month",
+        "at": "The warmer half of the director’s office, with the connecting door open",
+        "since": "Twenty-one years",
+        "week": "She opens the post with a chisel that some year’s apprentices made for her. The bench writes its hours on whatever is lying about, so they reach her on offcuts. She types them in, and Tariq fetches the wood. Suppliers ring on Tuesdays. She tells them a day, and keeps to it. In the week with the last Thursday nobody speaks to her before noon. The books are on the Core. The wages themselves go to a bureau in Pennard Mill, as they always have, and come back with a stamp. On Fridays she shows Cormac the months to come, one at a time.",
+        "tools": ["a chisel, for letters", "a calculator with a paper roll", "a rubber stamp: not yet", "a green lamp", "lozenges"],
+        "people": "Ninety people who have not once had to ask, suppliers who know which Tuesday, and a managing director with a brochure.",
+        "hard": "Saying not yet to somebody who is right.",
+        "proud": "The wages have not been late once, and only she knows about the year in which it was close."
+      },
+      "loves": ["Karaoke, twice a year, properly", "Columns that come out at the first attempt", "Songs that go up a key just before the end", "Apprentices’ handwriting", "The Friday afterwards"],
+      "avoids": ["Singing sitting down", "Duets", "The word investment before lunch", "Notices on gates"],
+      "habits": ["Sharpens a pencil while somebody is asking her for something", "Warms up her voice in the van", "Says not yet to cake as well", "Turns the calendar over one day late"],
+      "worry": "A last Thursday on which the Friday is needed.",
+      "wish": "One March in which she ties the bow round it herself.",
+      "with": [
+        { "id": "cormac", "how": "It is always the same ribbon. In April she irons it and puts it back into his drawer." },
+        { "id": "wei", "how": "He explains to her what a machine does, and she explains to him what it does to March. In between they eat his plums." },
+        { "id": "tariq", "how": "She is the only one who is allowed to touch his desk. She has never tried." }
+      ],
+      "says": [
+        "Not yet.",
+        "And what does it do in March?",
+        "Read it first. Then sign.",
+        "I am going on last."
+      ],
+      "before": null,
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "reception", "name": "Reception and showroom", "for": ["cormac", "lucia", "una"], "m2": 34, "beside": ["meeting-room", "toilets", "stair-hall", "comms-room", "open-office"], "light": "South, through a window with three kinds of glass in it, so that one can choose.", "needs": "A counter from which one sees both the lorry and the architect, a table for laying wood on, a wall for one small glass case.", "feel": "One lowers one’s voice and wants to stroke something." },
+      { "id": "meeting-room", "name": "Meeting room", "for": ["cormac", "lucia", "una", "tariq", "stellan", "wei"], "m2": 20, "beside": ["reception"], "light": "South, over the upper yard and its birches.", "needs": "A table on which a drawing can lie flat at full size, chairs that are allowed to scrape, a jug.", "feel": "The drawing sits at the head of the table." },
+      { "id": "toilets", "name": "Toilets for visitors and office", "for": ["cormac", "lucia", "una", "tariq", "stellan", "wei"], "m2": 12, "beside": ["reception"], "light": "One high window to the north.", "needs": "Basins that take an arm up to the elbow, a hook that bears a tool belt.", "feel": "The doors are the best in the house, because everybody has time to look at them." },
+      { "id": "comms-room", "name": "Comms room", "for": ["wei"], "m2": 14.5, "beside": ["reception", "repair-room"], "light": "None, apart from one lamp and the small lights of things that are running.", "needs": "Felt under the door, air that has been through two filters, a shelf at chest height, and nothing above it that could fall.", "feel": "The only room without sawdust. It smells of nothing, and one notices." },
+      { "id": "repair-room", "name": "Repair room for everything with a plug", "for": ["wei"], "m2": 16, "beside": ["comms-room", "stair-hall"], "light": "North, even, straight on to the bench.", "needs": "A bench with a rubber mat, sockets in a row, two hundred small drawers, a door through which a planer fits on a trolley.", "feel": "A waiting room for machines." },
+      { "id": "stair-hall", "name": "Apprentices’ stair hall", "for": ["cormac", "lucia", "stellan", "wei", "una", "tariq"], "m2": 40, "beside": ["reception", "repair-room", "bench-shop", "mess-room", "changing-rooms"], "light": "From above: blue, through a tarpaulin, from March to November, and white after that.", "needs": "Height, before anything else. A post that can bear one more, room at the bottom for ninety people with brooms, a floor that may get wet.", "feel": "A well, seen from the wrong end." },
+      { "id": "changing-rooms", "name": "Changing rooms and showers", "for": ["cormac", "lucia", "stellan", "wei"], "m2": 38, "beside": ["stair-hall"], "light": "A roof light, steamed up by ten past five.", "needs": "Ninety lockers, benches, hot water for a whole shift, hooks that bear a wet coat.", "feel": "Soap, sawdust, and what is planned for the weekend." },
+      { "id": "mess-room", "name": "Mess room for two sittings", "for": ["cormac", "lucia", "stellan", "wei", "una", "tariq"], "m2": 40, "beside": ["stair-hall"], "light": "North-east, with the beck, the weir, and whatever is lying on it.", "needs": "Tables that can take an elbow, an urn, a wall for cards from people who have left, doors to the terrace.", "feel": "Loud, short and warm. One sits where one sat yesterday." },
+      { "id": "open-office", "name": "Open office with eight places", "for": ["lucia", "una", "stellan", "tariq"], "m2": 50, "beside": ["reception", "planning-room", "estimating", "directors-office", "kitchen"], "light": "South-west, and through an inner window down on to the machines.", "needs": "Eight desks from eight different years, a long shelf for rolls, a telephone that can be heard in front of the card wall.", "feel": "Quiet, with a hum in the floor." },
+      { "id": "planning-room", "name": "Planning room with the card wall", "for": ["stellan"], "m2": 17, "beside": ["open-office"], "light": "West, which is why the cards on the right are paler.", "needs": "One long wall with nothing else on it, a ladder on a rail, three paces of room to step back, a kettle.", "feel": "A railway station on which only wood changes trains." },
+      { "id": "estimating", "name": "Estimating room", "for": ["tariq"], "m2": 15, "beside": ["open-office"], "light": "South. It gets as far as the top of the third pile.", "needs": "A desk that nobody clears, shelves up to the ceiling, one good lamp, a chair for the person who has to be told.", "feel": "1890, with a radiator." },
+      { "id": "directors-office", "name": "Office of the managing director, and wages", "for": ["cormac", "una"], "m2": 24, "beside": ["open-office"], "light": "South, divided between two rooms. Una has the warmer half.", "needs": "Two desks that cannot see each other, a connecting door, a safe, a hook that bears sequins.", "feel": "On one side it smells of oak, on the other of pencil." },
+      { "id": "kitchen", "name": "Kitchen and copying", "for": ["una", "tariq", "stellan", "lucia"], "m2": 11, "beside": ["open-office"], "light": "A narrow window to the north, over the sink.", "needs": "A kettle for eight, a copier for large sheets, a drawer for biscuits that is labelled screws.", "feel": "Everybody is only here for a moment." },
+      { "id": "timber-hall", "name": "Timber hall of 1931", "for": ["cormac", "stellan", "una"], "m2": 116, "beside": ["machine-shop"], "light": "Through slats, in strips, across the stacks.", "needs": "Wind from two sides and no sun, racks for boards of six metres, doors as wide as a lorry.", "feel": "It smells of four counties, and one’s voice comes back softer than it went." },
+      { "id": "machine-shop", "name": "Machine shop", "for": ["wei", "stellan", "cormac"], "m2": 160, "beside": ["timber-hall", "bench-shop"], "light": "High windows to the north, and a lamp of its own at every blade.", "needs": "Air that is moving, a pipe to every machine, six metres free in front of each saw and behind it, a floor on which one can find a screw.", "feel": "Loud. When everything stops at once it is like snow." },
+      { "id": "bench-shop", "name": "Bench and assembly shop", "for": ["cormac", "tariq", "lucia"], "m2": 160, "beside": ["machine-shop", "stair-hall", "finishing-room"], "light": "Roof lights, and two doors that stand open from April on.", "needs": "Fourteen benches, each at the height of one person, cramps along a whole wall, room for a window to stand upright.", "feel": "Fourteen people who are not talking, and a radio that is." },
+      { "id": "finishing-room", "name": "Finishing room", "for": ["wei", "lucia"], "m2": 26, "beside": ["bench-shop"], "light": "North, so that white stays white.", "needs": "Still air without dust, racks on wheels, a sensor for damp, a door to the loading bay.", "feel": "Linseed oil. One breathes in and wants to own a window." }
+    ],
+    "outside": "Two yards, one of them two metres above the other. The upper one has birches, a bench of offcuts and five stones, on each the year of a shed. In the lower one lorries come in by one gate and leave by the other, so that nobody has to reverse past a stack. Beside the beck lies the old sawpit, now a sunken seat with a table in it, and next to that a black trunk under wet sacks. They need the outside because oak wants wind and people want lunch. On a pole stands a yellow siren, with a swallow’s nest on it. From May to November a glass lantern stands on trestles by the lane, and strangers ring up to ask whether one can rent it.",
+    "arrival": "One comes down Sawpit Lane, looking for an office. What one sees is a staircase, behind glass, turning upwards, and at the top a blue tarpaulin. Where does it lead? one asks at the counter. Nowhere, says whoever is standing there, do go up. One goes up, reads names, comes down, and has forgotten why one is here. Then a siren starts. People come with brooms from all sides, the managing director among them, and somebody puts one into one’s hand. Most visitors sweep. One glazier makes all his appointments for a quarter past four.",
+    "changed": "The card wall became longer than the wall, so they took a door out, laid it on its side and hung the last two weeks on that. For the Core the apprentices made a shelf with twelve dovetails, although it would have been happy on a brick. The stair was to have gone straight up. At step twenty it met a wall, and was given a bend. The sample table in the reception has one leg that is too short, and every joiner who comes in says that he will see to it. The shelf of test pieces hangs perfectly level, because Wei had a cold that week.",
+    "rituals": ["At half past four the siren goes, and ninety people take up a broom. The estimator’s desk is excused.", "When a quarrel about whether a thing is square gets loud, somebody takes the square of 1931 out of its case, with both hands.", "On the first morning a flat red pencil with a name burnt into it lies at every new apprentice’s place.", "When a year’s step is in, the oldest goes up first, and the youngest comes down first.", "On the last Thursday of the month nobody speaks to Una until noon. Then somebody takes her a cup of tea."],
+    "sounds": ["The siren, and after it ninety brooms", "The big router two sheds away, a wasp in a cello", "Water from a tarpaulin, four drops and a pause, on step forty-eight", "Tock: a sash that has arrived", "Somebody going up forty-eight steps, standing still, and coming down again"],
+    "unfinished": ["A staircase", "A black oak that may not be sawn for four years", "Game four, white to move", "A line in the books that is called: not yet", "Chapter four of a thesis"]
+  },
+  "things": [
+    { "id": "apprentice-stair", "thing": "A staircase of forty-eight steps, pale ash beside black walnut beside orange yew, turning round a square oak post, every tread hollowed in the middle, the top one still sharp-edged.", "room": "stair-hall", "at": "in the middle, under the hole in the roof", "whose": "all", "why": "Whoever is asked where it leads says: look at the undersides. That is where the names are.", "use": "Go up, breathe, come down. Avoid the outer edge of number thirty." },
+    { "id": "drawer-step", "thing": "Step twenty-five, reddish pear wood, with a flat drawer let into its front edge, a brass ring, and in it a pencil stub and a milk tooth.", "room": "stair-hall", "at": "on the first bend, at the height of one’s face", "whose": "lucia", "why": "It runs in June and sticks in July, and Lucia used to think that this was her fault.", "use": "Pull the ring. If it does not come, leave it." },
+    { "id": "broom-rack", "thing": "A long rail with ninety brooms hanging on it, heads down, coloured rings round the handles, one of them still in cellophane.", "room": "stair-hall", "at": "along the glass wall", "whose": "all", "why": "The one in the cellophane is Tariq’s. It is renewed when the cellophane gets dusty.", "use": "Take your own colour, start at the top." },
+    { "id": "square-case", "thing": "A shallow walnut case with a glass front, in it a try square of 1931 with a beech stock and a brown steel blade, on green felt.", "room": "reception", "at": "on the wall behind the counter, at eye level", "whose": "all", "why": "It has settled every quarrel since 1931, and nobody has ever asked it for its own papers.", "use": "Take it out with both hands, breathe on it, put it back." },
+    { "id": "sample-table", "thing": "A round table with twelve wedges of wood for a top, one of each kind, like a cake, and one leg a finger’s breadth too short, with a pale oak chip under it.", "room": "reception", "at": "in the window with the three kinds of glass", "whose": "guest", "why": "It has wobbled since 1974 in a house full of joiners.", "use": "Lay a palm on the maple, then on the ash. Do not lean." },
+    { "id": "test-pieces", "thing": "A narrow oak shelf with things the size of a hand on it: a stair, a sash window that opens, a gate, and a gap with a label: front door, oak, real hinge, gone to a tortoise.", "room": "reception", "at": "beside the door to the stair hall", "whose": "all", "why": "They were made for exams. Children’s fingers open and shut the window all day.", "use": "Push up the little sash with a fingernail." },
+    { "id": "card-wall", "thing": "A wall of about a thousand small cards on drawing pins, yellow for oak, white for ash, brown for walnut, blue for lorries, twelve of them bent like roof tiles, and around them thousands of old holes.", "room": "planning-room", "at": "on the long wall, and on a door laid sideways", "whose": "stellan", "why": "The planning service has gone. The holes are still there, and he can read them.", "use": "Pull out a pin, hold it between the lips, step to the right." },
+    { "id": "chess-boards", "thing": "Seven travelling chessboards with pegs, no two alike, each with a pile of postcards beside it under a pebble.", "room": "planning-room", "at": "on the shelf over the radiator", "whose": "stellan", "why": "He has never seen six of his opponents. From July on it is five.", "use": "Move one peg, write four words, look for a stamp." },
+    { "id": "company-core", "thing": "The Companion Core, dark, the size of two smoothing planes side by side, on a birch shelf with twelve dovetails and a strip of felt under it.", "room": "comms-room", "at": "at chest height, opposite the door", "whose": "wei", "why": "It has the cards, the books, the pictures and the hours, and no sawdust.", "use": "Lay a hand on it for a moment, look at the little light, shut the door behind you." },
+    { "id": "pipe-finds", "thing": "A length of clear pipe as long as an arm, corked at both ends, in it what came out of the extraction: three pencils, a leather glove, a wage slip, a letter folded as small as a stamp.", "room": "repair-room", "at": "over the bench, on two hooks", "whose": "wei", "why": "The letter begins with Dearest. Wei has read no further.", "use": "Turn it until the letter lies on top. Hang it up again." },
+    { "id": "leaning-pictures", "thing": "Three framed drawings of the infirmary, front, back and round end, behind glass, all three hanging lower on the left.", "room": "open-office", "at": "on the wall opposite the gallery window", "whose": "wei", "why": "He hung them by eye. They have been straightened by six people and always lean again on Mondays.", "use": "Straighten one. Look round first." },
+    { "id": "breakfast-book", "thing": "A thick notebook with a cover of blue oilcloth, grease spots, a rubber band, columns for town, eggs, bread and opinions.", "room": "open-office", "at": "on Lucia’s desk on Fridays, otherwise in her coat", "whose": "lucia", "why": "Two landladies have asked for a copy, each of the page about the other.", "use": "Open it at the band, write: two, soft, council.", "carried": true },
+    { "id": "big-router", "thing": "A gantry router five metres long, white and petrol blue, the cutter behind a skirt of black bristles, a table full of rubber suction cups like an octopus.", "room": "machine-shop", "at": "in the middle, under the round roof", "whose": "wei", "why": "It cuts the straight ones. For the curved ones it does the first half.", "use": "Shut the hood, press green, stand there with your hands behind your back." },
+    { "id": "thirteenth-window", "thing": "A tall sash window, curved outwards like a stave, bare pine and oak in a stand of rough timber, new white cords, and all over the box pencil strokes in bundles of five.", "room": "bench-shop", "at": "beside the door to the yard", "whose": "all", "why": "On this one mistakes are allowed. The strokes are the mistakes.", "use": "One finger under the rail. Lift, and listen for the tock." },
+    { "id": "hibbert-bench", "thing": "A beech workbench, dark, hollowed at the left end, with a drawer for the left hand and one for the right and a tobacco tin full of wedges.", "room": "bench-shop", "at": "at the north window", "whose": "all", "why": "Since August nobody has been given it, and nobody has asked.", "use": "Dust it. Open the left drawer with the left hand." },
+    { "id": "curved-rack", "thing": "A steel rack on wheels with curved sashes standing one behind another like slices of a barrel, folded brown card between them, white primer.", "room": "finishing-room", "at": "beside the loading door", "whose": "all", "why": "They must not touch each other, and they do try.", "use": "Pull out one by its horns, turn it, let it slide back." },
+    { "id": "estimators-desk", "thing": "A desk under drawings, day books and photographs up to one’s elbow, in the middle a hollow the shape of two forearms, and on the floor in front of it a line where the sweeping stops.", "room": "estimating", "at": "in the middle, between two piles", "whose": "tariq", "why": "The siren does not apply to it. There is a notice, and Una has signed it.", "use": "Pull something out of the third layer. Not the fourth." },
+    { "id": "day-book", "thing": "A narrow day book of 1890 in cracked brown leather, small upright handwriting, hours in quarters, and the ring of a cup on the fourteenth of May.", "room": "estimating", "at": "on top, open, face down when he is out", "whose": "tariq", "why": "It belonged to the joiners who made the infirmary’s first windows. R. was one of them.", "use": "Turn the pages by the corner. Read out: curved." },
+    { "id": "coin-saucer", "thing": "A white saucer with one coin of each kind in it and one of chocolate in gold foil, a bite taken out of it.", "room": "estimating", "at": "on the window sill", "whose": "tariq", "why": "Somebody once laid the chocolate one on a stair, for scale. For two days Tariq reckoned a staircase for giants.", "use": "Hold a coin beside a photograph and shut one eye." },
+    { "id": "bow-brochures", "thing": "A row of brochures for woodworking machines, one for each March, spines to the front, the newest with the creases of a ribbon across it.", "room": "directors-office", "at": "on the shelf over Una’s desk", "whose": "una", "why": "Two of the machines are standing in the shed by now. He has forgotten that she said not yet to those as well.", "use": "Take out the last one, look at the back page, put it in again." },
+    { "id": "not-yet-stamp", "thing": "A rubber stamp with a turned yew handle: not yet, and under it a date that one can set.", "room": "directors-office", "at": "beside the green lamp", "whose": "una", "why": "It is not a no. That is what the date is for.", "use": "Breathe on it, press, look at Cormac." },
+    { "id": "first-pencils", "thing": "A jam jar with flat red carpenter’s pencils in it, a name burnt into each, five of them never sharpened.", "room": "directors-office", "at": "on the window sill", "whose": "una", "why": "Those five were for people who did not come on the Monday. One came six years later, and it was still there.", "use": "Take one out, read it, put it back point upwards." },
+    { "id": "sequin-dress", "thing": "A long dress of silver sequins in a clear bag from the dry cleaner’s, two pinned tickets, a pair of flat shoes tied to the hanger.", "room": "directors-office", "at": "on the hook behind the door", "whose": "una", "why": "Twice a year. When the door is shut quickly it rustles for some time.", "use": "Unzip the bag by a hand, look, zip it up." },
+    { "id": "wooden-spoon", "thing": "A wooden spoon of olive wood, one side pale from the sun, with a notch where a window has been standing on it, and a label on a string: removed during works, one.", "room": "directors-office", "at": "on Cormac’s desk, from October", "whose": "cormac", "why": "At home they had been stirring with a fork since April.", "use": "Weigh it in the hand. Read the label again." },
+    { "id": "karaoke-trolley", "thing": "A sack trolley with a loudspeaker strapped to it, a microphone in a sock, and over everything a grey blanket.", "room": "timber-hall", "at": "behind the second stack, where one does not see it", "whose": "una", "why": "The oak has heard every rehearsal since 1998, and has not repeated a word.", "use": "Pull off the blanket, stand with both feet apart, look at the furthest board." },
+    { "id": "red-sash", "thing": "A sash of red satin with gold letters on it: Sash. A little sawdust in the hem.", "room": "mess-room", "at": "on a nail over the place where Hibbert sat", "whose": "all", "why": "It is the wrong kind of sash, and exactly the right length.", "use": "Read it aloud to somebody who is new." },
+    { "id": "hibbert-locker", "thing": "A grey steel locker with a dented door, number one, on the upper shelf soap, plasters and a little chessboard with pegs, inside the door a calendar without pictures.", "room": "changing-rooms", "at": "the first in the row, beside the door", "whose": "all", "why": "It is empty from August on. They have left the number on.", "use": "Open it with a thump at the bottom left." },
+    { "id": "black-trunk", "thing": "An oak trunk seven metres long, black right through, on three bearers under wet sacks, its ends painted with wax.", "room": "garden", "at": "beside the beck, in the shade", "whose": "cormac", "why": "It was lying in the beck before there was a mill. It must dry, but slowly, or it splits.", "use": "Wet the sacks, knock, put an ear against it." },
+    { "id": "glass-lantern", "thing": "A lantern of larch and glass, two and a half metres square, with a small hipped roof, a window in each of three sides and rough boards in the fourth.", "room": "garden", "at": "on trestles in the upper yard, its corners wrapped in blankets", "whose": "all", "why": "Everybody calls it the hat. For the fourth side nobody has had an idea yet.", "use": "Walk round it once. Look through it at somebody." },
+    { "id": "sawpit-seat", "thing": "The old sawpit, chest-deep and lined with boards, with a bench along three sides and a door laid on barrels as a table.", "room": "garden", "at": "in the lower yard, beside the beck", "whose": "all", "why": "One man used to stand above here, and one below, in the dust. Nobody has to ask which of them was the apprentice.", "use": "Climb down three steps, unwrap a sandwich, look at boots." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "07:00", "to": "08:00", "who": ["cormac"], "room": "timber-hall", "at": "the first board of the stack", "doing": "Walks his round and leaves his palm on the oak until it is no longer cold.", "says": "Morning. What are you going to be?" },
+      { "from": "07:30", "to": "09:15", "who": ["wei"], "room": "machine-shop", "at": "big-router", "doing": "Lays a cigarette paper under the cutter, turns the spindle by hand and holds his breath." },
+      { "from": "08:00", "to": "10:00", "who": ["stellan"], "room": "planning-room", "at": "card-wall", "doing": "Takes yesterday down, card by card, and holds four pins between his lips." },
+      { "from": "08:30", "to": "10:00", "who": ["una"], "room": "directors-office", "at": "not-yet-stamp", "doing": "Opens the post with a chisel and stamps one letter out of five." },
+      { "from": "09:00", "to": "10:00", "who": ["cormac"], "room": "bench-shop", "at": "thirteenth-window", "doing": "Runs his thumb along a rail behind an apprentice and says nothing until it stops." },
+      { "from": "09:00", "to": "12:00", "who": ["lucia"], "room": "away", "at": "a stairwell in which nothing is square", "doing": "Holds the spirit level against a wall, turns it round, and does not believe that either.", "says": "Good, then it is at least consistent." },
+      { "from": "09:00", "to": "12:30", "who": ["tariq"], "room": "estimating", "at": "coin-saucer", "doing": "Works out a staircase from a photograph, with a magnifying glass, a coin and one eye shut." },
+      { "from": "09:15", "to": "12:30", "who": ["wei"], "room": "repair-room", "at": "pipe-finds", "doing": "Takes a planer motor apart and lays the screws out in the order in which they will be missed." },
+      { "from": "10:00", "to": "10:20", "who": ["cormac", "stellan", "una"], "room": "mess-room", "at": "red-sash", "doing": "Drink tea standing up, beside people who have been awake since five." },
+      { "from": "10:20", "to": "12:30", "who": ["cormac"], "room": "reception", "at": "sample-table", "doing": "Puts an architect’s hand on the ash and waits until she stops talking.", "says": "There. Feel that?" },
+      { "from": "10:20", "to": "12:30", "who": ["stellan"], "room": "open-office", "at": "the telephone on the long shelf", "doing": "Listens to Lucia breathing in, stretches his arm through the door and moves a card.", "says": "I have already moved it." },
+      { "from": "10:20", "to": "12:30", "who": ["una"], "room": "directors-office", "at": "bow-brochures", "doing": "Reads hours off thirty offcuts, types them in and stacks the wood for Tariq." },
+      { "from": "12:00", "to": "13:00", "who": ["lucia"], "room": "away", "at": "a wall in the sun", "doing": "Eats what a landlady has packed and writes a mark for it." },
+      { "from": "12:30", "to": "13:15", "who": ["cormac", "wei", "stellan", "una"], "room": "garden", "at": "sawpit-seat", "doing": "Sit below ground level with sandwiches and quarrel about a corner.", "says": "It is square." },
+      { "from": "12:30", "to": "14:00", "who": ["tariq"], "room": "estimating", "at": "estimators-desk", "doing": "Eats over a drawing and rubs a crumb out of the second floor." },
+      { "from": "13:00", "to": "17:00", "who": ["lucia"], "room": "away", "at": "a door that is new and a wall that is not", "doing": "Planes off a shaving, tries, planes off half a shaving, and hears it click." },
+      { "from": "13:15", "to": "14:30", "who": ["una", "cormac"], "room": "directors-office", "at": "bow-brochures", "doing": "Turns her screen round and lets him look for a gap in the year.", "says": "And what does it do in March?" },
+      { "from": "13:15", "to": "14:30", "who": ["wei"], "room": "machine-shop", "at": "the pipe over the first saw", "doing": "Holds tissue paper up into the draught and listens towards the roof.", "says": "Which slide is open?" },
+      { "from": "13:15", "to": "14:30", "who": ["stellan"], "room": "planning-room", "at": "chess-boards", "doing": "Moves a peg on the fourth board, moves it back, and goes to look for a stamp." },
+      { "from": "14:00", "to": "16:30", "who": ["tariq"], "room": "bench-shop", "at": "hibbert-bench", "doing": "Asks three joiners how long it took and collects their offcuts in his cardigan." },
+      { "from": "14:30", "to": "16:30", "who": ["cormac"], "room": "garden", "at": "black-trunk", "doing": "Wets the sacks, knocks, and lays his ear against the wood." },
+      { "from": "14:30", "to": "16:30", "who": ["wei", "stellan"], "room": "comms-room", "at": "company-core", "doing": "Reads out the cards of the week, one by one, while the other nods at a list." },
+      { "from": "14:30", "to": "16:30", "who": ["una"], "room": "open-office", "at": "leaning-pictures", "doing": "Goes round eight desks with a form, straightening three pictures on the way." },
+      { "from": "16:30", "to": "17:00", "who": ["cormac", "wei", "stellan", "una"], "room": "stair-hall", "at": "broom-rack", "doing": "Take their brooms off the rail while the siren is still going and begin at the top." },
+      { "from": "16:30", "to": "18:45", "who": ["tariq"], "room": "estimating", "at": "day-book", "doing": "Hears the brooms stop in front of his door, and rings home.", "says": "I am just leaving." },
+      { "from": "17:00", "to": "17:30", "who": ["stellan"], "room": "planning-room", "at": "card-wall", "doing": "Puts out the lamp, sees that it is raining, and looks for an umbrella that he does not have." }
+    ],
+    "friday": [
+      { "from": "07:00", "to": "09:00", "who": ["cormac"], "room": "machine-shop", "at": "big-router", "doing": "Goes from machine to machine and touches each of them once, like horses." },
+      { "from": "08:00", "to": "09:30", "who": ["lucia"], "room": "open-office", "at": "breakfast-book", "doing": "Empties four days out of a bag: wedges, a jar of jam, a stranger’s door handle." },
+      { "from": "08:30", "to": "10:30", "who": ["una"], "room": "directors-office", "at": "first-pencils", "doing": "Looks at next month from three sides and sharpens a pencil over it." },
+      { "from": "09:00", "to": "09:30", "who": ["tariq"], "room": "reception", "at": "test-pieces", "doing": "Opens and shuts the little window with a fingernail and works out how long it took." },
+      { "from": "09:00", "to": "10:30", "who": ["wei"], "room": "comms-room", "at": "company-core", "doing": "Reads what is new, vacuums round it, and wipes the vacuum cleaner.", "says": "A shed is a shed." },
+      { "from": "09:00", "to": "10:30", "who": ["stellan"], "room": "planning-room", "at": "card-wall", "doing": "Stands with his nose in week ten and a hand in week two." },
+      { "from": "09:00", "to": "10:30", "who": ["cormac"], "room": "reception", "at": "square-case", "doing": "Takes the square out for two joiners who are no longer speaking to each other." },
+      { "from": "09:30", "to": "10:30", "who": ["lucia", "tariq"], "room": "estimating", "at": "estimators-desk", "doing": "Lays twelve pictures on top of everything else, one after another, like a hand of cards.", "says": "That was not on the drawing." },
+      { "from": "10:30", "to": "12:00", "who": ["stellan", "cormac", "lucia", "tariq"], "room": "planning-room", "at": "card-wall", "doing": "Go along the wall from left to right, hands behind their backs.", "says": "Who is waiting for you?" },
+      { "from": "10:30", "to": "12:30", "who": ["wei"], "room": "finishing-room", "at": "curved-rack", "doing": "Holds his tissue paper against the crack of the door and is satisfied with it." },
+      { "from": "10:30", "to": "12:30", "who": ["una"], "room": "kitchen", "at": "the drawer labelled screws", "doing": "Copies sixty sheets and eats two biscuits for which there is no receipt." },
+      { "from": "12:00", "to": "13:15", "who": ["cormac", "stellan", "lucia", "tariq"], "room": "garden", "at": "sawpit-seat", "doing": "Eat in a row and watch four apprentices with one window." },
+      { "from": "12:30", "to": "13:15", "who": ["una", "wei"], "room": "garden", "at": "glass-lantern", "doing": "Walk round it with plums and spit the stones into the birches.", "says": "Whose idea was the hat?" },
+      { "from": "13:15", "to": "16:30", "who": ["tariq", "lucia"], "room": "bench-shop", "at": "hibbert-bench", "doing": "Write down hours, and beside them what went wrong.", "says": "Not how long it was supposed to take." },
+      { "from": "13:15", "to": "16:30", "who": ["cormac", "una"], "room": "meeting-room", "at": "the long table, under a drawing at full size", "doing": "Tell a client three things that he wants to hear, and one that he does not." },
+      { "from": "13:15", "to": "16:30", "who": ["wei", "stellan"], "room": "machine-shop", "at": "big-router", "doing": "Watches a stair string come out of the machine and does not say that it was impossible." },
+      { "from": "16:30", "to": "17:00", "who": ["cormac", "wei", "stellan", "una", "lucia"], "room": "stair-hall", "at": "broom-rack", "doing": "Sweep down from step forty-eight, each of them slower on a step of their own." },
+      { "from": "16:30", "to": "19:00", "who": ["tariq"], "room": "estimating", "at": "estimators-desk", "doing": "Puts on his coat, sits down again and checks one thing." },
+      { "from": "17:30", "to": "18:15", "who": ["lucia"], "room": "away", "at": "her own front door", "doing": "Turns out six pockets, finds a plumb bob, and knocks, although she lives alone.", "says": "I am standing in front of my own door." },
+      { "from": "18:00", "to": "19:00", "who": ["una"], "room": "timber-hall", "at": "karaoke-trolley", "doing": "Pulls off the blanket, takes off her shoes and begins four bars too early." }
+    ]
+  },
+  "scenes": [
+    { "id": "bent-cards", "title": "Twelve of them are bent", "when": "08:20 on the first Monday in January", "who": ["stellan", "wei"], "room": "planning-room", "at": "card-wall", "happens": "Stellan is hanging up the year. A hundred and sixty-eight cards for the infirmary, and the twelve curved ones he has held over the kettle until they bent. The wall has a twin on the Core, for the people at the saws, and Wei is comparing the two. One of yours is missing in mine, he says. The last Friday in July: Hibbert, last day. Stellan is looking for a drawing pin. He had got as far as the H.", "app": "planka", "service": "trello", "why": "The planning service that they rented was given up in the middle of a hotel. The wall dates from that weekend. Its twin is on their own Core now, one floor below.", "agent": null, "approval": null, "xr": null },
+    { "id": "four-years", "title": "Morning or afternoon?", "when": "07:30 on a morning of high water in February", "who": ["cormac", "stellan"], "room": "garden", "at": "black-trunk", "happens": "The beck has brought something. It is lying across the weir, black, seven metres long, and Cormac is standing beside it up to his hips, one arm over it, as if it were a horse. Oak, he says. That was down there before there was a mill. When do you want to saw it? calls Stellan from the bank. In four years, says Cormac, if it dries slowly. Stellan takes a blank card out of his jacket. Morning or afternoon?", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "leave-it", "title": "Leave it", "when": "06:50 on the twelfth of March", "who": ["cormac", "una"], "room": "stair-hall", "at": "apprentice-stair", "happens": "For two months they have been quarrelling about who may saw a hole in a concrete roof, how large, and what the insurance would say. In the night the gale has come and fetched the old roof light. Now there is a hole, square, exactly above step forty-eight, with a jackdaw sitting on the edge. Rain is falling on the top step. The roofer can be here at nine, says Una. Cormac has his head back. Leave it, he says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "line-below", "title": "The line below", "when": "14:10 in the last week of March", "who": ["cormac", "una"], "room": "directors-office", "at": "bow-brochures", "happens": "This March it is a planer with four heads, and round the brochure there is a bow. Una turns her screen so that he can see: ninety wages, oak for a hundred and sixty-eight windows. Not yet, she says. He unties the bow. What she has not shown him is the line below. It is called Not yet, and something has gone into it every month since the first brochure. By now it would do for two heads.", "app": "akaunting", "service": "xero", "why": "In the rented books every reader counted as a user, so Cormac used to see March on paper, in April. Now the two of them look at it on the same screen.", "agent": null, "approval": null, "xr": null },
+    { "id": "needs-a-hat", "title": "It needs a hat", "when": "10:40 on a cold bright day in April", "who": ["wei", "cormac"], "room": "stair-hall", "at": "apprentice-stair", "happens": "Wei walks up forty-eight steps, a telephone held out in front of him, and down again. Now the stair is standing on the screen, no bigger than a nesting box, with names on things. Bucket. Door. On the stair it says shelf, and four apprentices are offended. Cormac holds half a match above the last step. That is a person. The feet would still be at work, and the head out in the rain. It needs a hat, he says.", "app": "ci-web-xr-scan", "service": null, "why": "From below one does not see the roof, and from the roof one does not see the stair. In the small model one sees both. Before they sawed anything somebody went up with a rule.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "The stair hall as a small model on a screen: a stair winding round a post, the grey underside of the roof with a square hole in it, and floating beside the stair the word shelf." } },
+    { "id": "for-which-window", "title": "For which window?", "when": "08:50 on a Monday in April", "who": ["wei"], "room": "comms-room", "at": "company-core", "happens": "On Mondays Lathe goes through the suppliers’ pages with Wei’s list and fills baskets as far as the last button. Cords for a hundred and sixty-eight sashes, it said. It has found three offers, in satin, with or without fringe, gold lettering on request. Windows, types Wei. The sashes are windows. Then the fringe is out, answers Lathe. Wei is about to empty the basket when he thinks of a certain card. Leave one. Red. For which window? asks Lathe.", "app": "ci-openclaw", "service": null, "why": "Thirty lines, eleven suppliers, and each of them hides the cord somewhere else. Lathe looks over the yard’s own internet line. What is ordered in the end is ordered by Wei.", "agent": "wei", "approval": "wei", "xr": null },
+    { "id": "hands-in-pockets", "title": "Hands in his pockets", "when": "15:30 on a warm day in May", "who": ["tariq", "wei"], "room": "bench-shop", "at": "thirteenth-window", "happens": "For a week they have been recording how Hibbert hangs a curved sash. Tariq has printed out what was said. You take it here, it says, and then like this. Not like this. Like this. He has counted: a hundred and forty times. The four apprentices look at one another. Then Juno asks Hibbert to explain it again, with his hands in his pockets. He opens his mouth. He shuts it. It wants to lean out, he says at last.", "app": "whisper-webui", "service": null, "why": "What a man can do was to stay in the yard when he goes. The recording was turned into text on the Core. What it lacked could only be seen when it was written down.", "agent": null, "approval": null, "xr": null },
+    { "id": "not-even-looking", "title": "She is not even looking", "when": "11:15 on a Friday in May", "who": ["tariq", "lucia"], "room": "estimating", "at": "estimators-desk", "happens": "The infirmary has sent a picture of its day room in 1912. With depth it has become a room: in front two iron beds, behind them the round wall with twelve windows. Tariq is looking at the sills. Lucia is looking at a nurse, who is pushing up the third window while she talks to somebody in bed. She is not even looking. Lucia tries it in the air. With one finger, she says. Tariq writes that down.", "app": "ci-photo-time-machine", "service": null, "why": "The print is the size of a playing card. With depth one can see what stands in front of what. How deep a sill is was measured over there afterwards, with a rule.", "agent": null, "approval": null, "xr": { "product": "Photo Time Machine", "sees": "The day room of 1912 with depth: two iron beds in front, a nurse in the middle with one arm raised, behind her the curved windows, and beyond them nothing but pale grey." } },
+    { "id": "not-in-june", "title": "Not in June", "when": "16:00 on a hot Thursday in June", "who": ["stellan", "lucia", "wei"], "room": "finishing-room", "at": "curved-rack", "happens": "It has not rained for twenty-four days. The sensor in the finishing room shows air as dry as a biscuit. Today the twelve curved ones go out, because a committee would like to see the day room, and because it says June on the card. Hibbert holds the door open. Not in June, he says. Stellan nods, for Lucia. Lucia nods, for Wei. Wei nods, because Stellan will surely have it on a card. The van drives off.", "app": "home-assistant", "service": "google-home", "why": "For the damp in the finishing room Wei has hung up a sensor. It showed the right figure. It cannot say what follows from it.", "agent": null, "approval": null, "xr": null },
+    { "id": "step-twenty-five", "title": "It sticks in July", "when": "10:10 on a wet Wednesday in July", "who": ["lucia"], "room": "stair-hall", "at": "drawer-step", "happens": "Lucia comes in from the infirmary, wet through, a brass handle in her fist. It has come off. All twelve are stuck, as if painted shut, and at two the committee is coming. She sits down on the stair and pulls at the drawer in step twenty-five, her own. She would like something to open. That sticks in July, says Hibbert, who is sweeping. In June it runs. For twenty-four years Lucia had thought that she had made it badly.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "game-four", "title": "Number four", "when": "15:20 on the last Friday in July", "who": ["stellan"], "room": "changing-rooms", "at": "hibbert-locker", "happens": "Hibbert is clearing out his locker. On the upper shelf, between soap and plasters, stands a little chessboard with pegs. Stellan, who has brought him a carton, knows the position. It has been upstairs since February, on his fourth board, and he is losing. Number four writes with a broad pencil, from a post office box. Six years, says Stellan. Why did you never say? Hibbert wraps the board in a towel. You would have walked over, he says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "in-gold", "title": "In gold it says: Sash", "when": "16:30 on the last Friday in July", "who": ["cormac", "wei", "stellan", "lucia", "tariq", "una"], "room": "mess-room", "at": "red-sash", "happens": "Ninety people, three cakes, and then the siren goes. Nobody moves. Does one sweep at a farewell? Cormac has a speech in one of his pockets. Hibbert is wearing what they have given him, red satin, right across his chest, and on it in gold: Sash. He puts down his plate and goes to fetch his broom. Eighty-nine people go after him. Last of all one hears cellophane tearing. That is Tariq, who has been excused for twenty-two years.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "not-here", "title": "I am not here", "when": "07:05 on the first Monday in August", "who": ["cormac", "stellan"], "room": "garden", "at": "sawpit-seat", "happens": "Hibbert is sitting on the edge of the sawpit, in a tie. He is retired. He only wants to see whether it is going to be hot. Cormac, on his round, looks at the tie and walks on. Outside the bench shop four apprentices put one finger under the thirteenth window. It rises by a hand, leans out, stops. They turn round. Hibbert shakes his head, hardly at all. What was it? calls Osei. I am not here, says Hibbert.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "behind-the-leads", "title": "Something against the rattling", "when": "14:00 on a hot day in August", "who": ["una", "lucia"], "room": "bench-shop", "at": "hibbert-bench", "happens": "In the old box of window one hundred and four something was wedged behind the leads, against the rattling: a temperature chart from 1926. A name, seven days, a line that climbs and on the Sunday comes down. Blaise, the youngest, would like to frame it. Una reads the name and folds the sheet along its creases. That was hers, she says. It goes into the new box, in the same place. A second sheet follows, with four new names.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "that-explains", "title": "That explains a good deal", "when": "17:40 on a Thursday in September", "who": ["lucia", "tariq", "una"], "room": "open-office", "at": "leaning-pictures", "happens": "On Thursdays Lucia puts the week on the Core: every window of the infirmary, from inside and from outside. Tariq is looking for what he has not priced. At number seventy-three he lays his head on one side. That leans, he says. The house leans, says Lucia. The window is the only straight thing there. Una stops behind them in her coat. I was born behind that one, she says. She looks for some time. That explains a good deal.", "app": "immich", "service": "google-photos", "why": "A rented album once offered to tidy up, and kept the best of a hundred and twelve windows. Here a hundred and sixty-eight are allowed to look alike.", "agent": null, "approval": null, "xr": null },
+    { "id": "on-the-landing", "title": "Toast, no opinions", "when": "08:10 on a Friday in September", "who": ["lucia", "stellan"], "room": "open-office", "at": "breakfast-book", "happens": "Since the summer Lucia has been building within sight of the yard, and has to sleep at home. Stellan is looking for a pencil, and finds the oilcloth book open. Own kitchen, it says. Toast, no opinions. The next day the same. Then: Mrs Dallow, two eggs, fried bread, strong views on bus shelters. Who is that? My neighbour, says Lucia. I asked for full board. She pats the plumb bob in her pocket. She has my key as well.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "well-then", "title": "Well then", "when": "12:20 on a golden day at the end of September", "who": ["lucia", "cormac"], "room": "garden", "at": "sawpit-seat", "happens": "In June the drawer in step twenty-five falls on one’s foot, in July it will not come at all. This morning it came when asked. Lucia carries it across the yard, a milk tooth rolling about in it. By the sawpit four apprentices stand round the thirteenth window, eyes shut. One finger. It rises, slows down, arrives. Tock. Lucia holds out the drawer. Hibbert looks into it, then at the sky. Well then, he says, and takes off his tie.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-spoon", "title": "Removed during works, one", "when": "07:50 on a Monday in October", "who": ["cormac", "stellan"], "room": "directors-office", "at": "wooden-spoon", "happens": "There is a card that Stellan has moved every Monday since April, always by a week: kitchen window, Cormac, broken cord. Then four apprentices needed a really old window to practise on, somewhere where it did not matter, and Cormac said of course before he had thought about it. This morning a wooden spoon is lying on his desk, with a label on a string: removed during works, one. Received by. He looks round at the door. Then he signs.", "app": "planka", "service": "trello", "why": "On the wall as well as on its twin a card can only be moved or done. This one had been moved twenty-six times, and both of them had kept count.", "agent": null, "approval": null, "xr": null },
+    { "id": "same-finger", "title": "The same finger", "when": "14:30 on the last Friday in October", "who": ["cormac", "lucia", "una"], "room": "reception", "at": "sample-table", "happens": "Mrs Ames, who speaks for the infirmary, has been over there all morning, while the wind leaned on the windows. The straight ones she pushed up with the palm of her hand. For the twelve curved ones she took off a glove. On page seven it says: opens with one finger. Lucia had insisted. Now Mrs Ames is standing at the sample table with a tablet. Where? she asks. There, says Una. She signs with the same finger.", "app": "docuseal", "service": "docusign", "why": "The papers for a building used to go to a rented signing service and come back when everybody had left. This time all of them are standing round one table.", "agent": null, "approval": null, "xr": null },
+    { "id": "out-of-what", "title": "Out of what?", "when": "18:20 on a wet evening in November", "who": ["tariq", "una"], "room": "timber-hall", "at": "karaoke-trolley", "happens": "Tariq has added up what four apprentices wrote on offcuts. The first curved window took a hundred and ninety hours, the last one thirty-one. He opens the day book of 1890. Curved, it says: thirty-one. He has to tell somebody, and everybody has gone. Only in the timber hall there is a light, and there Una is singing to the oak, with both arms. He waits behind the stack until the end. Thirty-one, he says. Out of what? asks Una.", "app": "grist", "service": "airtable", "why": "The rented table was full in 1953. This one goes from 1890 to last Friday, and next to every figure stands where it comes from.", "agent": null, "approval": null, "xr": null },
+    { "id": "whether-it-is-square", "title": "Three cigarette papers", "when": "11:30 on a frosty day in November", "who": ["wei", "lucia", "cormac"], "room": "reception", "at": "square-case", "happens": "Once a year Wei checks the big router against the square of 1931. This time he turns the square over and tries it the other way round. It is not the router. The square is out, by three cigarette papers, and for ninety-odd years everything has been out with it. That is why it always fitted, says Lucia, and has to sit down. Cormac folds the slip with the figure and pushes it under the short leg of the table.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "start-at-the-top", "title": "They start at the top", "when": "16:25 on the twenty-third of December, in snow", "who": ["cormac", "wei", "stellan", "lucia", "tariq", "una"], "room": "stair-hall", "at": "apprentice-stair", "happens": "The oldest goes first, that is the rule. At step one Hibbert wipes his shoes, as if somebody lived there. Number forty-nine is cherry, and still smells. It goes through the roof, into the glass hat, and there hangs the thirteenth window. One finger. Tock. Snow comes in. Across the beck the electricians are trying out the lights, a hundred and sixty-eight windows at once. Then the siren goes. Ninety people fetch their brooms, and start at the top.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Stellan, who has a thousand cards on a wall and their twin on the Core", "situation": "A beam has split, four doors have to wait two days, and the people at the saws cannot see his wall.", "want": "to move four cards and have the tablet at the saw show it", "so that": "nobody cuts on Tuesday what is not needed until Thursday", "app": "planka", "good": "He moves four cards, and on the tablet at the saw they stand two columns further on without anybody reloading the page, each with the name of the person who moved it." },
+    { "as": "Wei, who has thirty lines of cords, hinges and glass to buy", "situation": "It is Monday, each supplier hides things somewhere else, and one of the thirty words has two meanings.", "want": "three offers for every line, in baskets, and nothing ordered", "so that": "he can press the last button himself, once he has read it", "app": "ci-openclaw", "good": "Every basket says to which line it belongs, no order has gone out, and at the top stands the word sash with both its meanings and a question mark." },
+    { "as": "Wei, who has learnt what dry air does to twelve windows", "situation": "The sensor showed the right figure in June, and nobody had asked it what that meant.", "want": "a lamp beside the loading door that comes on when the air has been too dry for three days", "so that": "the next curved window waits until the wood is ready", "app": "home-assistant", "good": "On the third dry day the yellow lamp is on, it goes out when the air is damp again, and in the history he can show Stellan when that was." },
+    { "as": "Stellan, who nodded when Hibbert said something in a doorway", "situation": "Three people heard it, and each of them believed that another would write it down.", "want": "a page for sentences that are said in passing, with who, where and in what weather", "so that": "the next one can at least be found", "app": "bookstack", "good": "A search for June brings up: not in June, Hibbert, loading door, twenty-four dry days, and the names of the three who nodded." },
+    { "as": "Lucia, who has taken the same picture a hundred and sixty-eight times", "situation": "It is Thursday evening, her knees are wet, and Tariq wants to see number seventy-three from inside.", "want": "all of them in order, and none sorted out for looking like its neighbour", "so that": "she can say on Friday what leans, the window or the house", "app": "immich", "good": "There are as many pictures in the album as on her telephone, number seventy-three is there from both sides, and she has found it by its caption in one search." },
+    { "as": "Tariq, who wants to know what a newel post took in 1890 and what it takes today", "situation": "He has a day book from another century, a cardigan full of offcuts, and twenty past five on the clock.", "want": "both figures next to each other, with the page or the offcut they come from", "so that": "he can tell Cormac on Wednesday whether the job will lose money", "app": "grist", "good": "For newel posts he sees every figure since 1890 in one list, the average agrees with the one that he works out by hand, and no row is missing after 1953." },
+    { "as": "Una, who needs her song without the person who usually sings it", "situation": "The disc with the accompaniments is hers, the tablet is lying on a stack of oak, and in ten days it is her turn.", "want": "to start number eight and hear it from the trolley, all the way through", "so that": "she knows where it goes up a key before anybody is listening", "app": "navidrome", "good": "Number eight plays to the end with nobody singing on it, and on the next evening she finds it at once among the last things played." },
+    { "as": "Cormac, who has twenty-two pages and a client at a table that wobbles", "situation": "Everybody is in the room for once, and one of them has a train to catch.", "want": "to have it read and signed here, page by page", "so that": "nobody has to print, post and wait for a week", "app": "docuseal", "good": "Mrs Ames sees where she still has to sign, signs there with her finger, and before she takes her coat both of them have the same twenty-two pages." }
+  ]
+}

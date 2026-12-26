@@ -1,0 +1,377 @@
+{
+  "v": 1,
+  "slug": "quintero",
+  "place": "cocoon",
+  "kind": "family",
+  "logline": "Marisol brings children into the world at four in the morning, Andres keeps the trains apart, their bed is used in turns, and their daughter takes bets on the thousandth baby, in biscuits.",
+  "story": "The house in Marram Lane came with a birch tree through the roof. Andres and his brother needed seven summers for it, and painted it with what the railway had left over, which was teal. The birch stands at the foot of the stairs now and carries a signal. When the arm is out straight, somebody upstairs is asleep after a night, and nobody runs.\n\nMarisol is the midwife for Corran Hill and six villages. Andres looks after relays, points and level crossings, mostly in the hours when nothing is running. They share one bed, largely in turns, and it has not been cold since the wedding. What they have to say to each other they pin to the signal. There have been whole quarrels that began on a Tuesday and were made up by Thursday without either of them hearing a voice.\n\nBehind the front door lives a dragon. For every child that Marisol delivers Mateo draws it a scale, in the colour of the weather: blue for rain, yellow for sun. That is all the house is told. No name, no village, only a crayon on the ledge in the morning.\n\nIn January there are nine hundred and seventy-one. The thousandth is due this year, and Corran Hill would very much like to know whose it will be. Camila, who is ten, has opened a book on it. The stakes are biscuits. She is not allowed to ask about mothers, and so she asks everybody what the weather is like where they live.",
+  "object": {
+    "thing": "A railway signal arm, red with a white stripe, on the trunk of the birch that once grew through the roof, at the foot of the stairs.",
+    "room": "hall",
+    "why": "When it stands out straight, somebody upstairs is asleep after a night, and nobody runs. A wire goes up from it to a lever beside the bed. If the wire breaks, the arm goes to stop by itself, because Andres trusts nothing that does not fail in that direction. Under it is a ledge for notes, and on some mornings for a crayon."
+  },
+  "thread": {
+    "question": "Marisol has delivered nine hundred and seventy-one babies, and the thousandth is due this year. The whole town has a bet on whose it will be. Is that any of its business?",
+    "beats": [
+      { "month": "January", "what": "On the first Saturday Camila opens her book at the kitchen window: one biscuit, one village, one weather. By noon the queue goes back to the cherry tree, and the lid of the tin does not close any more." },
+      { "month": "April", "what": "The wire between the bed and the signal breaks, and the arm goes to stop, as it should. For a whole Saturday four people creep about in their socks for the sake of somebody asleep upstairs. In the evening they count, and there is nobody up there.", "turn": "funny" },
+      { "month": "July", "what": "At the baker’s somebody says a name aloud, and the woman to whom it belongs is standing two places behind. The next morning she asks for another midwife. Marisol asks to see the book. There are only villages in it. The village in question has sixteen houses.", "turn": "wrong" },
+      { "month": "August", "what": "Camila takes the villages out of the book, a hundred and forty lines, with a rubber. What is left is the weather. Corran Hill needs a week to understand it. Then everybody comes and moves their biscuit." },
+      { "month": "September", "what": "A stranger in a very large coat, on a warm day, puts one ginger biscuit on snow. She would rather not leave a name. That is no longer necessary, says Camila." },
+      { "month": "November", "what": "Nine hundred and ninety-eight, nine hundred and ninety-nine, and then nobody. For more than three weeks people in the street say good morning to Marisol’s telephone." },
+      { "month": "December", "what": "In the night of the 23rd it snows, a colleague cannot get through, and they ring Marisol. Her car stops with an empty tank, at a level crossing with Andres in it. He has kept a can for it for ten years. At dawn a white crayon lies on the ledge, and Corran Hill is told what the weather was." }
+    ]
+  },
+  "people": [
+    {
+      "id": "marisol",
+      "name": "Marisol",
+      "age": 38,
+      "role": "Brings them into the world, and is not allowed near the cooker",
+      "archetype": "shift-worker",
+      "look": {
+        "build": "Short, strong in the shoulders, with dry warm hands that she holds under her arms for a moment before she touches anybody.",
+        "hair": "Dark brown and thick, cut so that it dries in the car. One strand on the left is singed, either from the welding or from the salad.",
+        "clothes": "A blue tunic under a long wool coat, flat shoes that she can kneel in, a watch pinned upside down to her chest. At home a pair of orange railway trousers, rolled up three times.",
+        "carries": "The bag. Nobody else carries it, not even as far as the car.",
+        "moves": "Without hurrying. She sits down on the edges of things, and is suddenly at the door with her coat on."
+      },
+      "past": "Marisol grew up above a hairdresser’s, where people told each other everything, and learnt to sweep and to look at the floor. At nineteen she was a trainee in a bank when a colleague went into labour in the lift. Marisol held her hand, read her the numbers of the floors in a calm voice, and gave notice the same week. Since then she has kept a notebook in which each child has one line: a number, an hour, the weather. Number one says 04:12, hail. She still knows what that kitchen smelt of, and will not tell.",
+      "job": {
+        "title": "Community midwife for a town and six villages",
+        "at": "Corran Hill and six villages; one desk among five midwives, and a small grey car",
+        "since": "Fifteen years, twelve of them in the same car",
+        "week": "From Monday to Friday eight visits a day: first the ones who have arrived, then the ones who are still expected. On Tuesdays the clinic in the chapel hall at Stell, behind a screen that belonged to a puppet theatre. Two nights a week she is on call, from eight until eight. When the telephone rings she asks one question and listens to the breathing behind the answer. In the morning she sleeps, if there is nobody at Crook End. On Thursdays from seven she stands in the night school in a leather apron and welds.",
+        "tools": ["a wooden ear trumpet as long as a hand", "a hanging scale with a cloth", "a watch pinned upside down", "flannels, which she warms on other people’s radiators", "a torch", "a flask that strangers fill for her"],
+        "people": "She answers to a head of service called Philippa, who has done two thousand and does not mention it. About thirty women have her number, and use it at twenty past three.",
+        "hard": "There are nights after which there is no crayon on the ledge. The house does not ask. Somebody runs her a bath, and Mateo signs for the water.",
+        "proud": "That hardly anybody remembers her afterwards. They remember the kitchen, the weather, and who was there."
+      },
+      "loves": ["The first cross look", "A weld that needs no second pass", "Other people’s kitchens at five in the morning", "The side of the bed that is still warm"],
+      "avoids": ["Petrol stations", "The word just, as in just a quick look", "Grandmothers at the greengrocer’s", "Her own oven"],
+      "habits": ["Lays a crayon on the ledge before she takes off her shoes", "Drives with the fuel light on, because it is yellow and not red", "Falls asleep in the middle of a sentence and finishes it at breakfast", "Taps a new gate with her knuckles and listens, as she does with other things"],
+      "worry": "That one night she will be standing in a stranger’s kitchen and thinking of her own.",
+      "wish": "Breakfast with all four of them at one table, at the hour that other people call breakfast.",
+      "with": [
+        { "id": "andres", "how": "She married him because he was the only man she knew who arrived when he had said he would. It was some time before she noticed that he had been waiting round the corner." },
+        { "id": "camila", "how": "Camila may not ask about mothers, so she asks what the weather was like in their village. Marisol answers that as exactly as a ship’s log." },
+        { "id": "mateo", "how": "He puts his ear to her wooden trumpet and reports what he hears. So far he has found the sea, a lorry, and Camila." }
+      ],
+      "says": [
+        "Not yet. Not yet. Now.",
+        "It is yellow, not red.",
+        "I have a crayon for you.",
+        "No names."
+      ],
+      "before": "A mother sent her a picture of her newborn, to say thank you. That evening it came up on the family television between the beach and the dragon, because every picture on Marisol’s telephone went everywhere. The child was four hours old and not hers to show. Who is that, asked Mateo. Nobody, said Marisol, and switched the set off, and she has been sorry about that word ever since. She rang the mother, who laughed. Marisol did not laugh. The same week Andres gave what is theirs and what is not two separate places, with a diagram, and she signed it.",
+      "companion": {
+        "name": "Willow",
+        "runtime": "Hermes",
+        "character": "Precise, brisk and clear, like somebody who has come in out of the cold and wants to get on. Willow says what is missing before it says good morning. After a night on call it keeps to one line, and if the first word she types is no, it stops there.",
+        "does": "On Sundays lays her nights on call beside Andres’s shifts and the school, and marks the mornings on which nobody is awake to look for a sock. Drafts the note to Mrs Tull next door. Keeps the list of what the bag needs before Monday.",
+        "never": "It is told no name, no address and no date that belongs to anybody else: a visit, Thursday, wet road is all it knows. It sends nothing by itself.",
+        "dialogue": [
+          "Willow: Monday: both of you asleep until half past ten.",
+          "Marisol: Who does breakfast?",
+          "Willow: Camila. There is a note to Mrs Tull about the shoes.",
+          "Marisol: What about the shoes?",
+          "Willow: Last Monday there were two left ones."
+        ]
+      }
+    },
+    {
+      "id": "andres",
+      "name": "Andres",
+      "age": 40,
+      "role": "Keeps trains apart, and at home the washing machine from the sleepers",
+      "archetype": "tech-family",
+      "look": {
+        "build": "Long, narrow and careful, as if he had been put together by somebody who read the instructions.",
+        "hair": "Light brown, getting thin, with the ring of a helmet in it that does not go away on holidays.",
+        "clothes": "At work orange from top to bottom with two reflecting bands, and boots with steel caps. At home brown corduroy, and a small screwdriver where other people keep a handkerchief.",
+        "carries": "Two torches, because one is none.",
+        "moves": "Looks right, left and right again before he crosses his own hall."
+      },
+      "past": "When Andres was six the signalman at the crossing let him pull a lever, and a quarter of a mile away an arm went up. He has not got over it. He learnt on relays in glass cases and can tell by the click which is tired. At a wedding he sat beside a woman who had driven for an hour in the rain with the fuel light on. He asked her why. She said it was yellow. He has been thinking about that for thirteen years. When the last wires were taken off the branch line he brought home an arm, two levers and thirty tins of teal.",
+      "job": {
+        "title": "Signalling technician on the railway",
+        "at": "Sixty miles of line from Corran Junction to the coast, seventeen level crossings, and a van full of drawers",
+        "since": "Eighteen years",
+        "week": "On Saturday at ten in the evening the last train is through and the line is handed over. Until Monday at four in the morning he tests points, relays and barriers, changes what is worn and signs for every screw. On Monday he sleeps. Tuesday is free. On Wednesday and Thursday he drives out to faults: a barrier with a wasps’ nest in it, a cable that a badger found interesting. On Friday he writes it all up. If something fails in between, the telephone asks for him by his number.",
+        "tools": ["a relay tester in a leather case", "two torches", "feeler gauges", "a key that opens every cabinet on the line", "a brush for contacts", "a red flag that he has never had to use"],
+        "people": "He answers to the signaller at Corran Junction, a woman called Constance, whose voice he knows better than his brother’s. Nine thousand people a day depend on him, and not one of them has heard of him.",
+        "hard": "When he does it well, nothing happens. After eighteen years of nothing happening he lies awake over one screw, gets dressed, and drives out to look.",
+        "proud": "A barrier that stayed down for four hours one stormy night, because one of his relays was in doubt. There was nothing wrong with the line. He had chosen that relay."
+      },
+      "loves": ["A click that one can feel in one’s teeth", "Lists with a signature on every line", "Monday at four in the afternoon, when all of them are awake", "Handwriting that slopes downhill because it is tired"],
+      "avoids": ["Machines that say something went wrong", "The passenger seat of her car", "Surprises, the nice ones too"],
+      "habits": ["Labels both ends of every cable", "Says the last word of an order back, also at table: potatoes, potatoes", "Files his wife’s notes in a ring binder marked Correspondence", "Changes the petrol in the green can every spring"],
+      "worry": "That something will fail in a direction he has not thought of.",
+      "wish": "One week in which the yellow light in her car does not come on.",
+      "with": [
+        { "id": "marisol", "how": "They write to each other on the backs of fault reports. He has kept every note since the first, which said only: soup, left, warm." },
+        { "id": "camila", "how": "He reads the barometer for her every morning at whatever is his morning, and gets a receipt." },
+        { "id": "mateo", "how": "He made him deputy signalman, with a cap, and a book to sign. It has turned out that Mateo takes the rules more seriously than he does." }
+      ],
+      "says": [
+        "In doubt, stop.",
+        "And what does it do when it breaks?",
+        "Proved?",
+        "Yellow is not a colour. Yellow is a question."
+      ],
+      "before": "The heating hung on a rented service, because the man who put it in had been fond of it. One January night the service had a fault, somewhere far away, and the house went up to thirty degrees with three people asleep in it. Marisol came home at five and found them on the tiles of the bathroom, side by side, like fish. Andres does not mind faults. Everything fails one day, and then it has to fail towards off. He wrote and asked in which direction the service failed. The answer thanked him for his feedback. That weekend he took the thing off the wall and drew a diagram.",
+      "companion": {
+        "name": "Thimble",
+        "runtime": "Hermes",
+        "character": "Steady, patient and practical, a colleague on the late shift who has time. Thimble explains a thing once, from the beginning, and then waits. When it does not know something it says stop, which is why Andres trusts it with the washing machine and with nothing that moves on rails.",
+        "does": "Every night goes through the list of everything in the house that has a plug and writes beside it: proved, or not proved. Prepares new rules for the house one at a time, each with a sentence about what happens when it breaks.",
+        "never": "It changes no setting before somebody has signed. It has no connection to anything that belongs to the railway, and Andres checked that twice.",
+        "dialogue": [
+          "Thimble: The television asked for two hundred and six addresses between midnight and five.",
+          "Andres: What does it want?",
+          "Thimble: It does not say. I have a rule ready. It may ask, and gets no answer.",
+          "Andres: Put it in the book. I sign on Monday.",
+          "Thimble: Mateo has signed already."
+        ]
+      }
+    },
+    {
+      "id": "camila",
+      "name": "Camila",
+      "age": 10,
+      "role": "Keeps the book on the thousandth baby, and keeps it straight",
+      "archetype": "money-keeper",
+      "look": {
+        "build": "Thin and upright, left-handed, with a grey shine of pencil along the edge of that hand.",
+        "hair": "A dark bob with a fringe like a ruled line, which she cuts herself, with a ruler.",
+        "clothes": "The school jumper with the sleeves pushed up. On Saturdays a green eyeshade that somebody at the railway’s pay office no longer needed.",
+        "carries": "A pencil behind each ear, one for stakes and one for payments.",
+        "moves": "As if there were a queue behind her that should not be kept waiting."
+      },
+      "past": "Camila was born at home in the third summer, when there was still a tarpaulin for a roof. Rain, twenty past two. She is not in her mother’s count, and has asked why. Her mother said that she had been busy herself that day. At five she sorted the buttons, at six the spoons. At seven she found out at the school fair that half the raffle tickets had never been put in the bucket, and had it drawn again. The first winner cried. She still thinks about that, and about the second one, who did not even like ham.",
+      "job": {
+        "title": "Pupil in year five, bookmaker on Saturdays",
+        "at": "The primary school in Corran Hill, second row at the window; on Saturdays another window, in her own kitchen",
+        "since": "Year five since September, the book since the first Saturday in January",
+        "week": "School from Monday to Friday, ten to nine until a quarter past three. On Tuesdays fractions, in which she gives extra lessons at break, without charge but with homework. On Fridays swimming, two lengths at a time, because after two she likes to write them down. On Saturdays from ten until noon the kitchen window is open: one biscuit, one line, one receipt. On Sundays she adds it up. On some Mondays she makes breakfast for two without a sound.",
+        "tools": ["an account book with a red spine", "a ruler", "two pencils", "five biscuit tins", "a receipt pad", "a rubber that has got very small since August"],
+        "people": "She answers to a teacher called Mr Whitlock, who has a shortbread on wind. A hundred and forty customers rely on her, and one brother.",
+        "hard": "She knows things. From the washing on the line she can tell whether the night was on a farm, and from the bathwater how it went. None of that may get into the odds.",
+        "proud": "In twelve months not one crumb that she could not account for."
+      },
+      "loves": ["Columns that come out even", "The click of a good tin", "Rules that have a reason", "Being asked for a receipt"],
+      "avoids": ["Rounding", "People who say that it is only biscuits", "The baker’s, since July"],
+      "habits": ["Writes the time beside everything", "Breaks her own biscuit exactly in half and gives the bigger half away", "Counts the dragon from the tail whenever she goes past", "Whispers when the arm is out, also on the telephone, also at school if she forgets"],
+      "worry": "That somebody will win because of something she knew.",
+      "wish": "One page on which nothing had to be rubbed out.",
+      "with": [
+        { "id": "marisol", "how": "She asks what the weather was like. She has noticed that her mother answers a little faster when it went well." },
+        { "id": "andres", "how": "He put one digestive on snow in January, on principle. She has told him what she thinks of his principles." },
+        { "id": "mateo", "how": "She counts the scales for him, because he only counts as far as he likes. The last time that was two hundred and six." }
+      ],
+      "says": [
+        "The book is straight.",
+        "What is the weather like where you live?",
+        "It is not only biscuits.",
+        "No credit."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "mateo",
+      "name": "Mateo",
+      "age": 7,
+      "role": "Deputy signalman, who keeps the quiet by shouting it",
+      "archetype": "maker",
+      "look": {
+        "build": "Small, square and in a hurry, with wax under his fingernails.",
+        "hair": "Black, standing up at the front, with a dent all the way round from the cap.",
+        "clothes": "A railway cap two sizes too large with a folded timetable inside it, above pyjamas, school uniform or swimming trunks.",
+        "carries": "A whistle that he may not blow. He shows it to people instead.",
+        "moves": "Runs when the arm is down. When it is out he walks like a cat and breathes like a horse."
+      },
+      "past": "Mateo was born at the level crossing in Marram Road, because the barrier was down. His father had serviced it that morning and would not hear of lifting it. The train was the 17:52, and Mateo considers it his. At three he drew an animal on the wall behind the front door, where it would not be noticed at once. When it was noticed he said that it was not finished. At five he heard about his mother’s notebook with the weather in it, and in one winter he drew every scale that was missing. The blue crayon had to be bought four times.",
+      "job": {
+        "title": "Pupil in year two, deputy signalman on the stairs",
+        "at": "The primary school in Corran Hill, at the front, so that he does not have to shout; and the third stair at home",
+        "since": "Year two since September, deputy since his sixth birthday",
+        "week": "School from Monday to Friday, ten to nine until a quarter past three. On Wednesdays he is the one who rings the bell, and it is noticed when he is ill. After school he inspects: the arm, the wire, the lamp, the boots. Whoever goes upstairs while the arm is out takes off their shoes and is entered. On mornings with a crayon he draws before breakfast. On Fridays he goes swimming and stays under for longer than people like.",
+        "tools": ["five crayons: blue, yellow, grey, green and white", "a cap", "a book to sign", "a hand lamp with a red and a green glass", "a stool"],
+        "people": "He answers to his father, and while his father is asleep to nobody. The postwoman, Mrs Tull and the man who reads the meter have all taken off their shoes for him.",
+        "hard": "The notes on the signal are in joined writing, and he cannot read joined writing. He has not told anybody. He looks at them for as long as seems right and says: noted.",
+        "proud": "One Sunday he stopped his grandfather halfway up the stairs, in his socks, with a birthday cake."
+      },
+      "loves": ["The moment when the arm drops", "Wax on a warm wall", "The 17:52", "Being asked whether one may pass"],
+      "avoids": ["The white crayon", "Slippers with a bell on them, a present", "Saying how far he can count"],
+      "habits": ["Shouts quiet, and then looks round to see who it was", "Signs with both names and the time, and the time is always ten to four", "Knocks on the birch when he goes past", "Sleeps with the cap on when both of them are out"],
+      "worry": "That the wall is not long enough.",
+      "wish": "To meet one of them and show them which one they are.",
+      "with": [
+        { "id": "marisol", "how": "On mornings with a crayon he sits beside her on the bottom stair until she is asleep. Then he takes off her shoes, left one first, as per the book." },
+        { "id": "camila", "how": "She is the only person he lets through without an entry, because she would check it." },
+        { "id": "andres", "how": "They test the arm together every Monday. His father says proved, and he says proved, and they shake hands." }
+      ],
+      "says": [
+        "Quiet, everybody, quiet.",
+        "Noted.",
+        "Stop. Socks.",
+        "It is not finished."
+      ],
+      "before": null,
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "hall", "name": "Hall, also called the platform", "for": ["marisol", "andres", "camila", "mateo"], "m2": 17, "beside": ["kitchen", "hearth-room", "relay-cupboard", "wc", "kit-room", "landing"], "light": "From the stairs, soft and from above, until noon. When the front door opens, all at once from the south.", "needs": "A door that opens inwards against the dragon’s neck. The signal at the foot of the stairs, seen from the kitchen, the sofa and the front door. A bench for shoes. A wall ten metres long without a single picture on it.", "feel": "Wax, wool, and somebody breathing carefully." },
+      { "id": "kitchen", "name": "Kitchen", "for": ["marisol", "andres", "camila", "mateo"], "m2": 22, "beside": ["hearth-room", "kit-room", "hall"], "light": "East over the sink, early, so that whoever comes home at six gets the sun in the face.", "needs": "A table for four and an account book. A window that opens outwards over a wide sill, with room for a queue outside. The cooker as far from Marisol’s chair as the room allows.", "feel": "Warm milk, a loud clock, and a fire blanket within reach of everybody." },
+      { "id": "hearth-room", "name": "Room with the hearth", "for": ["marisol", "andres", "camila", "mateo"], "m2": 30, "beside": ["hall", "kitchen"], "light": "West in the afternoon. On Mondays at four, when everybody is awake, it lies across the whole floor.", "needs": "A sofa on which a grown-up can lie down and three others still find room. An open fire. The television hangs beside the hearth and not above it, so that one may also look at nothing.", "feel": "Embers, corduroy, and the end of a film." },
+      { "id": "relay-cupboard", "name": "Cupboard under the stairs", "for": ["andres"], "m2": 3, "beside": ["hall"], "light": "One lamp with a green shade, which means that everything is as it should be.", "needs": "Room for one man, sideways. The Core, the cables and the fuses at eye level, with labels that can be read by torchlight. Air at the top and the bottom.", "feel": "A signal box for four people and a washing machine." },
+      { "id": "wc", "name": "Guest toilet", "for": ["marisol", "andres", "camila", "mateo"], "m2": 3, "beside": ["hall"], "light": "A small window with ribbed glass, north.", "needs": "Reachable from the hall without going upstairs, because of the arm. Mrs Tull must be able to find it in the dark.", "feel": "Teal from floor to ceiling, because one tin was already open." },
+      { "id": "kit-room", "name": "Kit room", "for": ["marisol", "andres"], "m2": 8, "beside": ["workshop", "hall", "kitchen"], "light": "A skylight, and under it a line for drying orange things.", "needs": "Two halves with a white line between them: here the bag, clean, on a shelf at hip height, there everything that has been on a railway. A deep sink on each side, and the washing machine exactly on the line.", "feel": "Soap on the left, oil on the right." },
+      { "id": "workshop", "name": "Workshop", "for": ["andres", "marisol"], "m2": 14, "beside": ["kit-room"], "light": "North light through an old signal box window with many small panes.", "needs": "A bench for relays, a vice for gates, double doors to the garden, a floor that forgives sparks. Whatever is loud happens here, and only when the arm is down.", "feel": "Cold iron and teal." },
+      { "id": "landing", "name": "Landing", "for": ["marisol", "andres", "camila", "mateo"], "m2": 8, "beside": ["bedroom", "bathroom", "camila-room", "mateo-room", "hall"], "light": "A round roof window where the birch used to go through.", "needs": "Thick carpet from wall to wall, the only one in the house. Doors that shut without a click. A shelf for shoes that have been taken off on somebody’s account.", "feel": "One whispers here without having decided to." },
+      { "id": "bedroom", "name": "Bedroom", "for": ["marisol", "andres"], "m2": 18, "beside": ["landing"], "light": "None, at any hour: the curtain is a railway tarpaulin. When it is drawn back, the first sun from the east.", "needs": "A bed that can be got into from either side without waking the other. The lever within reach of the pillow. Darkness at ten in the morning, and no wall in common with the bathroom taps.", "feel": "Warm on one side." },
+      { "id": "bathroom", "name": "Bathroom", "for": ["marisol", "andres", "camila", "mateo"], "m2": 8, "beside": ["landing"], "light": "From the west, late, through leaves.", "needs": "A tub for somebody who has been standing all night. Taps that do not sing. A tiled floor that is good for lying on in emergencies.", "feel": "Green soap, steam, and a cap on the edge of the bath." },
+      { "id": "camila-room", "name": "Camila’s room", "for": ["camila"], "m2": 11, "beside": ["landing"], "light": "South, straight on to the desk.", "needs": "A desk that is hers alone, with a drawer that locks. A shelf for five tins when the kitchen is too tempting. The bed is made.", "feel": "Like an office in which somebody is allowed to sleep." },
+      { "id": "mateo-room", "name": "Mateo’s room", "for": ["mateo"], "m2": 11, "beside": ["landing"], "light": "East, the first in the house, at the height of the pillow.", "needs": "Floor to draw on, a door that stays open by the width of a cap, and a view of the landing without getting up.", "feel": "Crayons underfoot, a voice from the loudspeaker." }
+    ],
+    "outside": "The house curls round a small court like something asleep: grey shingles outside, teal boards within. Below it, let into the first garden wall, lies a round pool no bigger than a van and just deep enough for a deputy signalman. By the kitchen window stands the cherry tree, which marks the end of a normal queue. Behind the wall grow beans in rows, each with a number. Along that wall lean garden gates, six of them so far. There is one gap in the wall.",
+    "arrival": "The lane, the gate that is in use this month, the cherry tree. One does not ring: there is a brass knob for it, wired through the cupboard under the stairs, and it only sounds when nobody is asleep. If nothing happens one knocks with one knuckle. The door opens inwards, and what moves aside along the wall is a dragon. Then one sees the arm. If it is out, one takes off one’s shoes.",
+    "changed": "They left the birch where it was, sawed it off under the roof and put in a round window above it. The stairs go round it. Everything made of wood was painted teal in two coats, the shed in three, because the tins had to be used up. The wall behind the front door was to be papered. Then there was an animal on it, and they bought lining paper instead. The brother went home after seven summers and has not picked up a brush since.",
+    "rituals": [
+      "Film night is on Monday at four in the afternoon, with the curtains drawn, because that is when all of them are awake.",
+      "On Monday evening Marisol and Andres read each other the notes of the week aloud, with the right voices.",
+      "On mornings with a crayon nobody asks anything. Mateo draws, Camila counts, and then there is breakfast.",
+      "On the first of May the gate in the wall is changed for the newest one."
+    ],
+    "sounds": [
+      "The clank of the arm going up, and the smaller clank when it drops",
+      "A wire humming in the wall when it is windy",
+      "A child shouting quiet",
+      "The 17:52, far off, twice",
+      "At six in the morning a key that is turned very slowly"
+    ],
+    "unfinished": [
+      "The head of the dragon",
+      "A gap in the garden wall for the other gates",
+      "One tin of teal, unopened, for which nothing is left",
+      "A smoke alarm that has been taken down again, for the time being, by the person who set it off"
+    ]
+  },
+  "things": [
+    { "id": "signal", "thing": "A railway signal arm as long as a man’s leg, red enamel with a white stripe, chipped at the tip, on a birch trunk polished by hands, with a wire running up the stairs.", "room": "hall", "at": "at the foot of the stairs, seen from three doors", "whose": "all", "why": "The birch was here first, the arm came from the branch line, and between them they keep the peace.", "use": "Look at it before you put your foot on the first stair. If it is out, take off your shoes." },
+    { "id": "dragon", "thing": "A dragon in wax crayon on lining paper, a hand high and by now longer than the hall, nine hundred and seventy-one scales in blue, yellow, grey, green, and some that one can only feel.", "room": "hall", "at": "behind the front door and along the whole left wall", "whose": "mateo", "why": "One scale for each child that Marisol has delivered, in the colour of the weather. Nobody has told him any more than that.", "use": "Run a finger along it with your eyes shut. The white ones are smooth." },
+    { "id": "crayon-ledge", "thing": "A narrow oak ledge with a brass edge from a railway carriage, stained by cups, with a bulldog clip for notes and a groove for one crayon.", "room": "hall", "at": "on the birch, under the arm", "whose": "all", "why": "On some mornings it is all the house gets to hear about a night.", "use": "Leave a note. Write clearly. Somebody who cannot read joined writing will say noted." },
+    { "id": "signal-book", "thing": "A long thin train register with a marbled cover, its columns filled in with pencil capitals, on a string with a stub of pencil.", "room": "hall", "at": "on the third stair", "whose": "mateo", "why": "Whoever goes up while the arm is out has to be entered. The time is always ten to four.", "use": "Sign with your name and what you want upstairs." },
+    { "id": "row-of-boots", "thing": "Boots, bag, helmet, lamp, boots, small boots, in one straight row on a strip of rubber conveyor belt.", "room": "hall", "at": "to the right of the front door", "whose": "all", "why": "They stand in the order in which they will be needed, and the order changes every evening.", "use": "Put yours in at the right place. Somebody will move them if it is wrong." },
+    { "id": "petrol-can", "thing": "A dark green five-litre can with a screw cap on a chain and a number plate painted on its side in careful white figures.", "room": "hall", "at": "at the very end of the row, against the wall", "whose": "andres", "why": "It is her number plate. He changes the petrol in it every spring, and nobody has remarked on it for ten years.", "use": "Lift it. For most of the year it is full." },
+    { "id": "bag", "thing": "A black leather bag with a square mouth and worn corners, a luggage label on it that says only: do not.", "room": "kit-room", "at": "on the clean side, handle to the door", "whose": "marisol", "why": "It is packed before she sleeps, whatever the night was like.", "use": "Do not. That means you too." },
+    { "id": "ear-trumpet", "thing": "A wooden ear trumpet as long as a hand, pear wood, dark at the wide end from fifteen years of being held.", "room": "kit-room", "at": "in the side pocket of the bag, or against Mateo’s ear", "whose": "marisol", "why": "She could use something with a battery. She says that this one makes people hold their breath, which is useful.", "use": "Put the wide end on a table, listen at the other, and hear the kitchen clock.", "carried": true },
+    { "id": "white-line", "thing": "A white line across the tiles, as wide as a hand, repainted every January, with a small brass strip that says: change here.", "room": "kit-room", "at": "down the middle of the floor", "whose": "all", "why": "On one side of it is what has touched newborns, on the other what has touched rails.", "use": "Step over it in clean socks." },
+    { "id": "red-book", "thing": "An account book with a red cloth spine, a hundred and forty lines in pencil, the paper of some columns rubbed so thin that one sees the next page through it.", "room": "kitchen", "at": "on the window sill on Saturdays, otherwise in her drawer", "whose": "camila", "why": "The whole town is in it, and since August nobody can be found in it any more.", "use": "Hold a page against the light.", "carried": true },
+    { "id": "biscuit-tins", "thing": "Five biscuit tins with new labels: rain, sun, wind, fog, snow. The rain tin is a large one for assortments, the snow tin once held cough sweets.", "room": "kitchen", "at": "on the dresser, in the order of the odds", "whose": "camila", "why": "The stakes are kept for each weather separately. Nobody in the house may eat them, and there is a list of those who asked.", "use": "Shake the smallest. It holds two." },
+    { "id": "window-sign", "thing": "An enamel sign on a chain, open on one side and closed on the other, with a rail beneath it for a third plate.", "room": "kitchen", "at": "in the kitchen window, seen from the lane", "whose": "camila", "why": "It comes from a ticket office. On 24 December there is a single word in chalk beneath it.", "use": "Turn it round at ten. Turn it back at noon." },
+    { "id": "fire-blanket", "thing": "A fire blanket in a red case with a tear-off strip and a card, on which four dates are entered, with the dish.", "room": "kitchen", "at": "beside the door, at Marisol’s shoulder height", "whose": "marisol", "why": "Soup, porridge, soup, salad. There had been a candle.", "use": "Read the card. Then sit down and let somebody else cook." },
+    { "id": "hat-basket", "thing": "A basket of tiny knitted hats, lemon, white, mint, one in the colours of a football club, all too small for a grapefruit.", "room": "kitchen", "at": "on the table, among the eggs", "whose": "all", "why": "Grandmothers give them to her. In this house eggs wear them, and jam jars, and in frost the garden tap.", "use": "Put one on your egg. It stays warm until the last person is up." },
+    { "id": "station-clock", "thing": "A station clock with two faces and a black rim, one hand slightly bent, that is put right on Mondays by telephone.", "room": "kitchen", "at": "over the door to the hall, so that one sees it from both sides", "whose": "andres", "why": "Nobody else in the house has regular hours.", "use": "Set your watch by it. Constance at the junction has confirmed it." },
+    { "id": "hearth-fender", "thing": "A fender made from a piece of rail, polished on top like a river stone, with two hooks for wet socks.", "room": "hearth-room", "at": "in front of the fire", "whose": "all", "why": "It took four men to bring it in, and Marisol sat on it at once.", "use": "Put both feet on it and let the soles steam." },
+    { "id": "long-sofa", "thing": "A long brown corduroy sofa with one deep hollow at the left end and a blanket with sleeves that nobody admits to having bought.", "room": "hearth-room", "at": "across the room from the fire", "whose": "all", "why": "Somebody is always lying on it. The other three have learnt to sit on what is left.", "use": "Lie down in the hollow. You will be covered up." },
+    { "id": "television", "thing": "A flat television in a frame of teal boards with a small lid that can be shut in front of it, like a fuse box.", "room": "hearth-room", "at": "beside the hearth", "whose": "all", "why": "Andres built the lid after he had found out how often it rings somebody at night.", "use": "Open the lid. The first picture is always the pool." },
+    { "id": "relay-rack", "thing": "A steel rack with cables in four colours, each with a brass tag at both ends, and at the bottom a glass relay that clicks when the front door opens.", "room": "relay-cupboard", "at": "from floor to ceiling, behind the door", "whose": "andres", "why": "He has wired the house as if trains ran on it. So far there has not been a collision.", "use": "Open the door and wait for the click." },
+    { "id": "core", "thing": "The Companion Core, about as big as one of his relays in its glass case, on a shelf of its exact width, with a brass tag that says Core, and under that, in crayon, please knock.", "room": "relay-cupboard", "at": "at eye level, between the fuses and a spare lamp", "whose": "all", "why": "Everything that is theirs is in here. What is not theirs has a place of its own, and a diagram.", "use": "Knock, as requested. Then feel that it is about as warm as a cat." },
+    { "id": "lever-frame", "thing": "Two cast-iron levers with brass catches in a wooden frame, one red, one black, handles worn silver.", "room": "bedroom", "at": "within reach of both pillows", "whose": "andres", "why": "The red one works the arm downstairs. The black one has no purpose yet, and he is thinking about it.", "use": "Squeeze the catch, pull the red lever, and hear it clank at the foot of the stairs." },
+    { "id": "the-bed", "thing": "A wide low bed of railway sleepers planed until they were pale, with two different mattresses and one hollow in the middle.", "room": "bedroom", "at": "head against the inner wall", "whose": "all", "why": "It is used in turns. On Mondays they are in it at the same time, from half past six in the morning.", "use": "Get in on the side that is warm." },
+    { "id": "tarpaulin-curtain", "thing": "A curtain made from a dark green railway tarpaulin, hemmed by hand, the number of a goods wagon still on it in white.", "room": "bedroom", "at": "from wall to wall in front of the window", "whose": "all", "why": "It makes night at any hour. It weighs as much as a child, and on some days there is a child in it.", "use": "Draw it, count to ten, and look for your own hand." },
+    { "id": "story-radio", "thing": "An old wooden radio with cloth over the loudspeaker and new insides, one knob for louder and one for again.", "room": "mateo-room", "at": "beside the bed, on a pile of rule books", "whose": "mateo", "why": "It is the voice for nights when she is on call.", "use": "Turn the second knob. She begins again from the drawer with the keys." },
+    { "id": "welding-helmet", "thing": "A black welding helmet with a small dark window, flowers painted on the inside where nobody sees them.", "room": "workshop", "at": "on a nail above the vice", "whose": "marisol", "why": "She paints one for each gate. Camila borrows it for onions.", "use": "Put it on and look into the lamp. Then close it and see nothing at all." },
+    { "id": "last-tin", "thing": "One tin of teal paint, unopened, a railway number on the lid, and a brush laid across it.", "room": "workshop", "at": "alone in the middle of a long shelf", "whose": "andres", "why": "There were thirty. He walks round the house now and then, looking for something that has been forgotten.", "use": "Shake it. Suggest something." },
+    { "id": "six-gates", "thing": "Six garden gates in black iron, no two alike: one with waves, one with a rail profile, one with a small round hole for a cat that never came.", "room": "garden", "at": "leaning along the wall in the order in which she made them", "whose": "marisol", "why": "She makes about one a year. There is one gap in the wall.", "use": "Swing the one that is hung. It has been the turn of the waves since May." },
+    { "id": "walled-pool", "thing": "A small round pool with walls of field stone, water up to a seven-year-old’s chin, a bucket, a brush, and a painted scale on the side.", "room": "garden", "at": "let into the first garden wall below the court, facing south, out of the wind", "whose": "all", "why": "After a night Marisol sits there with her feet in it. In June Mateo reads the scale every evening, because it does not rain.", "use": "Take off your shoes, sit on the edge, and call out the level." },
+    { "id": "cherry-tree", "thing": "An old cherry tree with a white ring of paint round its trunk at hip height.", "room": "garden", "at": "eight steps from the kitchen window", "whose": "camila", "why": "Beyond the ring one queues for longer than a quarter of an hour, and Camila comes out and says so.", "use": "Stand at the ring and read the sign." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "04:45", "to": "05:15", "who": ["andres"], "room": "hall", "at": "row-of-boots", "doing": "Comes in from the line, puts lamp, helmet and boots into tomorrow’s order, and pulls off his wet gloves finger by finger." },
+      { "from": "05:15", "to": "10:30", "who": ["andres"], "room": "bedroom", "at": "lever-frame", "doing": "Pulls the red lever, listens for the clank downstairs, and lies down on the cold half." },
+      { "from": "06:10", "to": "06:35", "who": ["marisol"], "room": "hall", "at": "crayon-ledge", "doing": "Lays a crayon on the ledge, sits down on the bottom stair and falls asleep with one shoe in her hand." },
+      { "from": "06:35", "to": "10:45", "who": ["marisol"], "room": "bedroom", "at": "the-bed", "doing": "Gets in on the side that is warm by now, with her watch still on." },
+      { "from": "06:35", "to": "07:00", "who": ["mateo"], "room": "hall", "at": "dragon", "doing": "Draws one scale in cap and pyjamas and blows the crumbs of wax off the paper." },
+      { "from": "07:00", "to": "07:50", "who": ["camila", "mateo"], "room": "kitchen", "at": "hat-basket", "doing": "Eat bananas without a sound. She lets the milk run down the inside of the glass, he carries the spoons in a sock." },
+      { "from": "07:50", "to": "08:10", "who": ["camila", "mateo"], "room": "hall", "at": "signal-book", "doing": "Enter breakfast in the book, look for two shoes that belong together, and wait for one knuckle on the door." },
+      { "from": "08:10", "to": "15:30", "who": ["camila", "mateo"], "room": "away", "at": "school, with Mrs Tull", "doing": "Begin to talk at the cherry tree, both at once, and do not stop until the gate of the school." },
+      { "from": "10:30", "to": "12:30", "who": ["andres"], "room": "relay-cupboard", "at": "relay-rack", "doing": "Reads a list by torchlight, opens and shuts the front door, waits for the click and writes: proved." },
+      { "from": "10:45", "to": "11:30", "who": ["marisol"], "room": "garden", "at": "walled-pool", "doing": "Drinks tea with her feet in the water and her coat on." },
+      { "from": "11:30", "to": "12:30", "who": ["marisol"], "room": "workshop", "at": "welding-helmet", "doing": "Files the hinge of gate number seven and taps it with a knuckle." },
+      { "from": "12:30", "to": "13:15", "who": ["andres", "marisol"], "room": "kitchen", "at": "station-clock", "doing": "Eat the soup he has made, at one table, and talk a little hoarsely, like people after a long journey.", "says": "Potatoes. Potatoes." },
+      { "from": "13:15", "to": "15:50", "who": ["marisol"], "room": "away", "at": "four visits", "doing": "Drives to Stell and Crook End with a yellow light on." },
+      { "from": "13:15", "to": "15:30", "who": ["andres"], "room": "workshop", "at": "last-tin", "doing": "Cleans the contacts of an old relay with a brush and looks for something that is not teal yet." },
+      { "from": "15:30", "to": "15:50", "who": ["andres", "camila", "mateo"], "room": "hall", "at": "signal", "doing": "Test the arm, up and down, and shake hands on it. Camila counts the scales from the tail.", "says": "Proved?" },
+      { "from": "15:50", "to": "17:55", "who": ["marisol", "andres", "camila", "mateo"], "room": "hearth-room", "at": "long-sofa", "doing": "Watch the Monday film with the curtains drawn. Marisol sees the first quarter, lying down." },
+      { "from": "17:55", "to": "18:45", "who": ["marisol", "andres", "camila", "mateo"], "room": "kitchen", "at": "hat-basket", "doing": "Have supper, or breakfast, depending on the person, and take the hats off the eggs." },
+      { "from": "18:45", "to": "19:30", "who": ["camila"], "room": "kitchen", "at": "red-book", "doing": "Adds up a column twice, once from the top and once from the bottom, and rules a line." },
+      { "from": "18:45", "to": "19:30", "who": ["mateo", "marisol"], "room": "bathroom", "at": "the tub", "doing": "Listen to the bathwater through a wooden trumpet. He reports that it is the sea." },
+      { "from": "18:45", "to": "19:30", "who": ["andres"], "room": "kitchen", "at": "fire-blanket", "doing": "Washes up, switches the cooker off at the wall, tries all four rings with the back of his hand, and nods." },
+      { "from": "19:30", "to": "22:00", "who": ["mateo"], "room": "mateo-room", "at": "story-radio", "doing": "Lies on his back with the cap on his stomach, and is asleep before the giant comes." },
+      { "from": "19:30", "to": "22:00", "who": ["camila"], "room": "camila-room", "at": "the desk", "doing": "Does her homework, rules tomorrow’s page, puts out the lamp at half past eight and lies very straight." },
+      { "from": "19:30", "to": "22:00", "who": ["marisol", "andres"], "room": "hearth-room", "at": "hearth-fender", "doing": "Read each other the notes of the week aloud, in the voice in which they were meant, with four feet on a rail." }
+    ],
+    "weekend": [
+      { "from": "06:20", "to": "09:15", "who": ["marisol"], "room": "kitchen", "at": "station-clock", "doing": "Drinks tea, eats a raw carrot and leaves the cooker alone." },
+      { "from": "07:00", "to": "08:30", "who": ["andres"], "room": "bedroom", "at": "the-bed", "doing": "Sleeps on his back in the hollow with both arms out, because it is the night before the night." },
+      { "from": "07:00", "to": "09:15", "who": ["mateo"], "room": "hall", "at": "dragon", "doing": "Sharpens five crayons into an egg cup and goes over a yellow scale that has faded." },
+      { "from": "07:00", "to": "09:15", "who": ["camila"], "room": "camila-room", "at": "the desk", "doing": "Rules three columns, sharpens two pencils and tries on the eyeshade." },
+      { "from": "08:30", "to": "09:15", "who": ["andres"], "room": "garden", "at": "cherry-tree", "doing": "Repaints the white ring round the trunk and reads the barometer aloud through the kitchen window." },
+      { "from": "09:15", "to": "10:00", "who": ["marisol", "andres", "camila", "mateo"], "room": "kitchen", "at": "hat-basket", "doing": "Have breakfast at the hour that other people call breakfast, and look at each other." },
+      { "from": "10:00", "to": "12:00", "who": ["camila", "mateo"], "room": "kitchen", "at": "window-sign", "doing": "Take biscuits in through the window, write receipts, and let nobody lean on the sill.", "says": "What is the weather like where you live?" },
+      { "from": "10:00", "to": "12:00", "who": ["marisol"], "room": "workshop", "at": "welding-helmet", "doing": "Grinds a seam on gate number seven until it is as smooth as a tooth." },
+      { "from": "10:00", "to": "12:00", "who": ["andres"], "room": "garden", "at": "six-gates", "doing": "Oils the hinge of the gate that is hung and lets it swing until it shuts by itself." },
+      { "from": "12:00", "to": "13:00", "who": ["marisol", "andres", "camila", "mateo"], "room": "kitchen", "at": "biscuit-tins", "doing": "Eat pancakes around five closed tins. Andres cooks, and Marisol tells him when to breathe." },
+      { "from": "13:00", "to": "14:30", "who": ["marisol", "camila", "mateo"], "room": "garden", "at": "walled-pool", "doing": "Swim in turns, one length each, which is three strokes, and write them down." },
+      { "from": "13:00", "to": "14:30", "who": ["andres"], "room": "relay-cupboard", "at": "core", "doing": "Knocks, opens the door, and signs what Thimble has laid out for him." },
+      { "from": "14:30", "to": "20:15", "who": ["andres"], "room": "bedroom", "at": "tarpaulin-curtain", "doing": "Draws the tarpaulin, pulls the lever and makes a night out of a Saturday afternoon." },
+      { "from": "14:30", "to": "18:00", "who": ["mateo"], "room": "hall", "at": "signal-book", "doing": "Sits on the third stair in his cap and stops two friends, a ball and Mrs Tull.", "says": "Stop. Socks." },
+      { "from": "14:30", "to": "18:00", "who": ["marisol", "camila"], "room": "hearth-room", "at": "long-sofa", "doing": "Play cards for matches, in whispers. Camila keeps the score, Marisol keeps falling asleep." },
+      { "from": "18:00", "to": "20:15", "who": ["marisol", "camila", "mateo"], "room": "kitchen", "at": "fire-blanket", "doing": "Make sandwiches under supervision and put a lantern on the table, unlit." },
+      { "from": "20:15", "to": "21:20", "who": ["marisol", "andres", "camila", "mateo"], "room": "hall", "at": "row-of-boots", "doing": "Send Andres off: Mateo hands him lamp and helmet in the right order, and Marisol wipes teal off his ear." },
+      { "from": "21:20", "to": "22:00", "who": ["andres"], "room": "away", "at": "the line, until Monday", "doing": "Waits in the van at Corran Junction until the last train is through." },
+      { "from": "21:20", "to": "22:00", "who": ["marisol"], "room": "hall", "at": "crayon-ledge", "doing": "Reads a note, turns it over and answers it, sitting on the bottom stair." },
+      { "from": "21:20", "to": "22:00", "who": ["camila", "mateo"], "room": "mateo-room", "at": "story-radio", "doing": "Listen to chapter three, and say the part with the keys along with it." }
+    ]
+  },
+  "scenes": [
+    { "id": "a-biscuit-a-bet", "title": "A biscuit a bet", "when": "10:00 on the first Saturday in January", "who": ["camila", "mateo"], "room": "kitchen", "at": "window-sign", "happens": "Camila opens the kitchen window, puts on the eyeshade and turns the sign round. One biscuit, one village, one weather, and a receipt. Mrs Tull leans in and mentions somebody, with a wink. Names are not taken, says Camila. The baker pushes a broken shortbread across the sill. She lays the halves together, measures them, and writes: one, repaired. By noon the queue reaches the cherry tree, and Mateo walks along it and asks people to wait more quietly.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "white-on-white", "title": "White on white", "when": "07:10 on a snowy morning in January", "who": ["mateo", "marisol"], "room": "hall", "at": "dragon", "happens": "The white crayon is lying on the ledge. Mateo is against it. A white scale on white paper is no use to anybody, he says. Marisol sits on the bottom stair in her coat, asleep from the knees upwards. He draws it all the same, between a blue one and a grey one. Then he takes her hand and pulls one finger along the wall until it slides. Nine hundred and seventy-three, she says, with her eyes shut.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "at-least-it-rings", "title": "At least it rings", "when": "03:20 on a Friday in February", "who": ["andres", "marisol"], "room": "relay-cupboard", "at": "core", "happens": "Thimble has listed what is awake at night in this house. The television, switched off, has tried to reach somebody two hundred and six times since midnight. Andres reads it out in the cupboard door. A rule is ready, he only has to sign. Marisol is sitting on the stairs with a pan of soup that was hot at eight. You were at the junction until three, she says. At least it rings. He signs. Then he eats the soup.", "app": "pi-hole", "service": "adguard", "why": "What the devices in the house ask for used to be known to the telephone company and to nobody here. Now the list is in the cupboard under the stairs.", "agent": "andres", "approval": "andres", "xr": null },
+    { "id": "the-story-with-the-telephone", "title": "The story with the telephone in it", "when": "19:30 on a Wednesday in February", "who": ["mateo", "camila"], "room": "mateo-room", "at": "story-radio", "happens": "For the nights when she is on call Marisol has read the whole book aloud. In chapter three her telephone rings. One hears her say yes, and how often, and sorry, my loves. A drawer. The door. After that comes the empty kitchen. She did it again later, properly. Mateo does not want the proper one. He lies on his back and says along: where are my keys. In the bread bin, says Camila, without looking up.", "app": "audiobookshelf", "service": "audible", "why": "The rented library had a famous actor reading the same book. This voice is on a shelf at home, with both versions, and only one of them is ever asked for.", "agent": null, "approval": null, "xr": null },
+    { "id": "signed-for-the-gale", "title": "Signed for the gale", "when": "02:20 in the night of 11 March", "who": ["mateo", "camila"], "room": "hall", "at": "signal-book", "happens": "Both of them are out. Andres has trees on the line, Marisol has somebody at Crook End, and Mrs Tull, who is looking after them, is asleep on the sofa. Mateo sits on the third stair, cap on straight, the red lamp between his feet. When the signalman is away the deputy is on duty. A wind is not a train, says Camila, and sits down beside him. In the book stands, once for every hour: all stopped. All here.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "nobody-was-asleep", "title": "Nobody was asleep", "when": "18:15 on a Saturday in April", "who": ["andres", "marisol", "camila", "mateo"], "room": "hall", "at": "signal", "happens": "The arm has been out since ten. Andres has put the drill away, Camila has served her customers in a whisper, and Marisol has eaten her crispbread in the garden, because of the crunching. All four are standing at the foot of the stairs in their socks, and Mateo counts. He counts again. Andres follows the wire upwards. It has broken behind the wardrobe, and the arm has done what it should. He has seldom been so proud, he whispers.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "no-fourteen-point-seven", "title": "There is no fourteen point seven", "when": "20:30 on a Thursday in April", "who": ["andres", "camila"], "room": "kitchen", "at": "station-clock", "happens": "Every second year Andres has to recite the rule book to an examiner. A model at home asks him questions from it. When may a train pass a signal at stop if the telephone is dead? He hesitates. Rule fourteen point seven, it helps him: at walking pace. Andres goes down the page with his finger. There is a fourteen point six, and then comes fifteen. In doubt, stop, he says to the screen. Camila gives him full marks.", "app": "anything-llm", "service": "chatgpt", "why": "The rule book belongs to the railway and may not be put into somebody else’s account. Here the book and the questions are in the house, and the mistakes are found by somebody who knows it.", "agent": null, "approval": null, "xr": null },
+    { "id": "under-that-cloud", "title": "Under that cloud", "when": "17:20 on a Thursday in May", "who": ["camila", "mateo"], "room": "garden", "at": "six-gates", "happens": "Mateo wants to know where their mother is, and nobody is allowed to say. Camila holds up the tablet above the garden wall. The names of the six villages stand along the hills, each with its distance, and over one of them hangs the only cloud of the day, with a grey fringe. They both look at it. Blue, says Mateo. Camila lowers the tablet. On Saturday the window is open again. She did not hear that, she says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Compass", "sees": "Low green hills behind a garden wall, and above them six small names with distances, spaced along the sky like washing. Over one of them stands a single cloud with rain under it." } },
+    { "id": "the-tree-was-first", "title": "The tree was here first", "when": "16:40 on a Monday in May", "who": ["andres", "marisol", "camila", "mateo"], "room": "hearth-room", "at": "long-sofa", "happens": "Mateo no longer believes in the birch. So the old picture goes up, with depth, and one can lean in at a door that was not there. The trunk rises through both floors, leaves in the bedroom. At the foot of it stands Andres’s brother with a saw, looking at Marisol. She is sitting on the only stair, eating a sandwich and shaking her head. Mateo goes out into the hall and takes off his cap to the post.", "app": "ci-photo-time-machine", "service": null, "why": "Seven summers lay in an account of the brother’s, under a password with a girlfriend in it. They have moved into the house that is in them.", "agent": null, "approval": null, "xr": { "product": "Photo Time Machine", "sees": "A ruined hall as deep as a stage: in front a woman with a sandwich on a single stair, behind her a birch trunk going up through a hole in the ceiling, and beside it a young man with a saw and no instructions." } },
+    { "id": "breakfast-without-a-sound", "title": "Breakfast without a sound", "when": "07:20 on a Monday in June", "who": ["camila", "mateo"], "room": "kitchen", "at": "hat-basket", "happens": "Willow found the gap: on this Monday both of them come home at dawn, and nobody is awake until Mrs Tull knocks. It drafted a plan, and Marisol crossed out the cornflakes. So there are bananas. Camila lets the milk run down the inside of the glass. Mateo brings the spoons in a sock. Then he stands up, proud, and catches the lid of the bread bin with his elbow. They look at the ceiling. It snores, in two voices.", "app": "radicale", "service": "google-calendar", "why": "Three rented calendars, for nights, shifts and school, did not know each other. In one at home the hole between them can be seen in time.", "agent": "marisol", "approval": "marisol", "xr": null },
+    { "id": "fourteen-houses", "title": "A village with sixteen houses", "when": "16:30 on a Tuesday in July", "who": ["marisol", "camila"], "room": "kitchen", "at": "red-book", "happens": "It is raining. Marisol sits down at the table in her wet coat and asks for the book. At the baker’s somebody said a name, and the woman to whom it belongs was standing behind them. She would like another midwife, please. Marisol reads every line. There are no names in it, says Camila, only villages. That one has sixteen houses, says Marisol. Camila takes the pencil from behind her ear, and does not know where to put it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-column-goes", "title": "The column goes", "when": "11:15 on a Tuesday in August", "who": ["camila", "andres"], "room": "kitchen", "at": "red-book", "happens": "The book also exists as a table, because a table adds up by itself. Camila deletes the column called village and dusts off her hands. And yesterday’s version, asks Andres, who has come down for water. She looks. In the history they are all still there, all sixteen houses. So she makes a new table, types in a hundred and forty lines and throws the old one away. Then she opens the red book and begins again, with the rubber.", "app": "grist", "service": "airtable", "why": "The rented table kept every version, for convenience, and she was not able to say where. This one is at home, and it was in her hand to begin a clean one.", "agent": null, "approval": null, "xr": null },
+    { "id": "how-long-is-a-dragon", "title": "How long is a dragon", "when": "15:40 during a thunderstorm in August", "who": ["mateo", "andres"], "room": "hall", "at": "dragon", "happens": "Andres has led the telephone along the wall, twice, and now the hall stands on the bottom stair as a model. Nobody has ever seen the dragon whole. At a thousand scales, Andres works out, the neck will reach the front door. Mateo had not thought of that. They turn the little hall to and fro. The head could go on to the door itself, and look out whenever somebody opens. Every time, asks Andres. Every time, says Mateo.", "app": "ci-web-xr-scan", "service": null, "why": "A decorator’s service would have measured the wall for them from pictures. The hall is only of interest to the four people who live in it, and it stays with them.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "A small bright model of a hall, standing on a stair: the row of boots, the post with its red arm, and along the wall a strip of many colours that ends just before the front door." } },
+    { "id": "which-one-am-i", "title": "Which one am I?", "when": "16:10 on a Friday in September", "who": ["mateo", "camila"], "room": "hall", "at": "dragon", "happens": "The girl who brings the paper has a question. She is thirteen, and one of them: in October, in a thunderstorm. Names they do not have, but thunder they have. Camila finds the line. Mateo walks back along the wall with one finger, almost to the tail. A green one with a yellow zigzag. The girl bends down and looks at herself. Would there be room for a second zigzag, she asks. It was a very big thunderstorm.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-ginger-on-snow", "title": "One ginger, on snow", "when": "11:50 on a warm Saturday in September", "who": ["camila", "mateo"], "room": "kitchen", "at": "biscuit-tins", "happens": "Shortly before noon comes a woman whom nobody knows, in a coat much too large for the day. What is the weather like where you live, asks Camila. The woman says that it is nice to be asked only that. She puts down a ginger biscuit. Snow. That is sixty to one, Camila has to point out. A name is not necessary, not any more. So I have heard, says the woman, and tucks the receipt into her glove.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "what-counts-as-quiet", "title": "What counts as quiet", "when": "14:05 on a Thursday in October", "who": ["marisol"], "room": "hall", "at": "crayon-ledge", "happens": "His note says that a washing machine is not quiet. Hers says that it hums in the same key as he does. His: not when it spins. Hers: then invent something. Today there is a drawing under the clip. When the arm is out the machine may be filled, but it will not start until the arm drops. Marisol pushes the arm down by hand. Behind the kitchen something begins to hum. Read this one aloud on Monday, she writes.", "app": "home-assistant", "service": "google-home", "why": "The washing machine wanted an account, a birthday and a password before it would wait. Now it listens to a signal at the foot of the stairs, and the rule for it hangs in the cupboard.", "agent": null, "approval": null, "xr": null },
+    { "id": "now-turn-it-down", "title": "Now turn it down", "when": "05:20 on a Friday in October", "who": ["marisol"], "room": "kitchen", "at": "fire-blanket", "happens": "Tonight Marisol has talked a father, a grandmother and a large dog through the worst of it. Now she would like an egg. She rings Andres at his crossing. Is the pan warm, he asks. Good. You are doing very well. Is the butter in? He can hear it from there. Not yet, he says. Breathe. Not yet. Now. She breaks the egg. And now turn it down, says Andres, very calmly. Down. The other way.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "not-ours", "title": "Not ours", "when": "16:20 on a Monday in November", "who": ["mateo", "marisol"], "room": "hearth-room", "at": "television", "happens": "The television shows the year: the pool, the newest gate, the dragon. Mateo wants to know why there is never a baby in it, when she has so many. They are not ours, says Marisol. There is a second album, which comes up nowhere. Somebody says thank you with a picture, she looks at it, she answers, and by Sunday it is gone. But the scales are ours, he says. Marisol makes room beside her. The scales are yours.", "app": "immich", "service": "google-photos", "why": "Her telephone used to send every picture everywhere, the thank-yous included. Here what is theirs and what is not have two places, and a diagram that she signed.", "agent": null, "approval": null, "xr": null },
+    { "id": "nine-hundred-and-ninety-nine", "title": "Nine hundred and ninety-nine", "when": "11:30 on a Saturday in December", "who": ["marisol", "camila", "mateo"], "room": "kitchen", "at": "window-sign", "happens": "Nobody has been born for twenty-three days. In the queue they talk about the weather as if in church. Marisol’s telephone rings on the draining board, and the whole kitchen stops chewing. She dries her hands. Yes, she says. And how often? And how long is it in between? She nods. That is quite normal, she says, don’t push it. Somebody at the cherry tree has taken off his hat. It is Andres’s brother. It is about his windscreen wipers.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-barrier-was-up", "title": "The barrier was up", "when": "06:10 on 24 December", "who": ["andres"], "room": "hall", "at": "petrol-can", "happens": "At ten past two, in the thickest snow, a small grey car stopped at Andres’s crossing, although the barrier was up. He will say no more than that. Now he puts his things into tomorrow’s order: lamp, helmet, boots. The green can comes last. It has stood here full for ten years, with her number plate on it. He shakes it. Then he puts it back at the end of the row, very gently, although nobody is asleep yet.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-weather-was-snow", "title": "A thousand", "when": "08:05 on 24 December", "who": ["mateo", "camila"], "room": "hall", "at": "dragon", "happens": "The arm is out. On the ledge lies the white crayon. Mateo fetches the stool and counts on from yesterday, without cheating. Then he draws, with his tongue between his teeth. Camila lays her cheek against the wall and shuts one eye. There is nothing to be seen, unless one knows where. On the sign in the kitchen window she chalks one word: snow. By half past eight all Corran Hill has read it, and that is all it knows.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "sixty-to-one", "title": "Sixty to one", "when": "15:30 on 24 December", "who": ["camila", "marisol", "andres", "mateo"], "room": "kitchen", "at": "biscuit-tins", "happens": "There are two biscuits in the snow tin. For his digestive Andres accepts a handshake. The lady with the big coat is owed sixty in ginger, and left no name. Willow has multiplied the recipe. Andres does the oven. Marisol sits at the far end of the table, where she cannot set fire to anything, and packs. How shall we find her, asks Camila. Marisol ties a bow round the tin. She is going over that way tomorrow, she says.", "app": "mealie", "service": "paprika", "why": "The recipe came from Andres’s mother and had been photographed into a rented recipe box, crumbs and all. At home it can be multiplied, and corrected in red.", "agent": "marisol", "approval": "andres", "xr": null }
+  ],
+  "userStories": [
+    { "as": "Camila, who keeps a book with a hundred and forty people in it", "situation": "In a village with sixteen houses a village is as good as a name, and she has just understood that.", "want": "to have a table that adds up by weather and holds nothing by which anybody can be recognised", "so that": "she can keep the book straight without knowing too much", "app": "grist", "good": "The new table has no column for villages, the old one is gone with its history, and the totals for the five weathers are the same as before." },
+    { "as": "Marisol, who is thanked with pictures of other people’s children", "situation": "On Sunday evening the television in the living room shows the best of the week, and three children are watching, one of them from next door.", "want": "to keep such pictures in a second place that comes up nowhere", "so that": "she can look at them once, say thank you, and delete them", "app": "immich", "good": "The slides on the television show the pool and the dragon, and after a month of nights there has not been one newborn among them." },
+    { "as": "Marisol, who comes home at six and has to be somewhere at one", "situation": "Two nights on call, his shifts and the school timetable change every week, and each comes from a different office.", "want": "to see on Sunday on which mornings nobody is awake, with a note to Mrs Tull already drafted", "so that": "there are two shoes that belong together on Monday", "app": "ci-hermes", "good": "The Monday is marked, the draft mentions the shoes and no reason for the night, and it waits until Marisol has sent it." },
+    { "as": "Andres, who wants to know what his house does at three in the morning", "situation": "Everybody is asleep or out, and something keeps asking for addresses that he does not recognise.", "want": "a list of which device asked for what, and a rule that he signs himself", "so that": "a television that is switched off behaves like one", "app": "pi-hole", "good": "The list names the television and the hour. After he has switched on the rule the same questions are still in it, marked as refused, and the Monday film plays as before." },
+    { "as": "Andres, who has to know a rule book by heart", "situation": "The exam is in three weeks, he has an hour in the evening, and the book is not his to pass on.", "want": "to be asked questions from exactly this book, and to see the paragraph behind each answer", "so that": "he notices when the machine has made up a rule", "app": "anything-llm", "good": "For every answer a page of the rule book is shown. Where there is none, he can see that, and there is no fourteen point seven." },
+    { "as": "Mateo, who can only fall asleep when somebody says where the keys are", "situation": "His mother is on call, there are two recordings of chapter three, and one of them is the wrong one because it is right.", "want": "to hear the version with the telephone, from the place where he fell asleep yesterday", "so that": "he can say it along with her", "app": "audiobookshelf", "good": "After the second knob is turned it goes on at the drawer with the keys, and tomorrow it will again." },
+    { "as": "Andres, who trusts nothing that does not fail towards stop", "situation": "Somebody sleeps by day, the washing machine is full, and the next person in the kitchen does not think of either.", "want": "the washing machine to start only when the arm of the signal has dropped", "so that": "nobody has to remember anything and nobody has to whisper about laundry", "app": "home-assistant", "good": "With the arm out the machine stays filled and still. When the arm drops it starts. When the contact is unplugged, it does not start at all." },
+    { "as": "Mateo and Andres, who have to know how long a dragon can get", "situation": "A thousand is getting nearer, the wall has a door in it, and nobody wants to measure around the boots.", "want": "a model of the hall with the dragon in it that can be turned round on the stairs", "so that": "the head is planned before it is needed", "app": "ci-web-xr-scan", "good": "The wall, the door and the post are where they are in the hall, and the measuring tape says the same as the model to within a scale or two." }
+  ]
+}

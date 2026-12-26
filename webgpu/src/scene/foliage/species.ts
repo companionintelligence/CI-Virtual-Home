@@ -83,16 +83,63 @@ export const SPECIES = {
   'weeping-cherry': { kind: 'tree', height: 7.5, spread: 7.4, leaf: '#7d9a45', bloom: ['#eab8cc', '#b9a2d8'] },
   /** A few metres of a vineyard's row along the plant's own x, seen from across a valley. */
   'vine-row': { kind: 'shrub', height: 1.5, spread: 5.7, leaf: '#5b6d33' },
+  /** What stands in winter where the same without `bare-` stood in summer; `leaf` is the bark of its twigs. */
+  'bare-oak': { kind: 'tree', height: 9, spread: 8, leaf: '#6a5e52' },
+  'bare-linden': { kind: 'tree', height: 8, spread: 5.4, leaf: '#6b5a4c' },
+  'bare-birch': { kind: 'tree', height: 8, spread: 3.8, leaf: '#5c4a42' },
+  'bare-apple': { kind: 'tree', height: 4, spread: 3.8, leaf: '#665a4d' },
+  'bare-viburnum': { kind: 'shrub', height: 1.4, spread: 1.4, leaf: '#6d5747' },
+  /** Bent one way by a wind that never stops; it leans to where its `rot` looks. */
+  'wind-palm': { kind: 'tree', height: 5.4, spread: 7, leaf: '#5c7f36' },
+  /** A forest oak whose crown begins above a house, and the leafy end of one of its limbs. */
+  'old-oak': { kind: 'tree', height: 13, spread: 12.5, leaf: '#5d7a33' },
+  'oak-bough': { kind: 'shrub', height: 1.1, spread: 4, leaf: '#5d7a33' },
+  /** Plants of old gardens, yards and shores. */
+  hollyhock: { kind: 'flower', height: 1.9, spread: 0.7, leaf: '#5b7d3c', bloom: ['#c9698a', '#7a2433', '#f0dfc4', '#e3a7b4'] },
+  elder: { kind: 'shrub', height: 2.75, spread: 2.5, leaf: '#587a35', bloom: ['#f1ecd6'] },
+  honeysuckle: { kind: 'climber', height: 1, spread: 1, leaf: '#54783c', bloom: ['#f3e3b8'] },
+  fig: { kind: 'shrub', height: 2.7, spread: 2.7, leaf: '#527436', bloom: ['#5b3f52'] },
+  pear: { kind: 'tree', height: 5.6, spread: 3.4, leaf: '#587c38', bloom: ['#b9a83f'] },
+  /** One pole each: in a row 0.3 m apart, or leaning together. */
+  'runner-bean': { kind: 'groundcover', height: 2.2, spread: 0.46, leaf: '#557f38', bloom: ['#c8321f'] },
+  'cane-tomato': { kind: 'groundcover', height: 1.75, spread: 0.52, leaf: '#4c7a33', bloom: ['#c4301f'] },
+  dahlia: { kind: 'flower', height: 1, spread: 0.8, leaf: '#4a6d33', bloom: ['#a3243a', '#e08a3c', '#e9b7c0', '#5e1f38', '#f0e2c8'] },
+  /** An agave in the year it flowers, its stalk as high as a house. */
+  'agave-bloom': { kind: 'shrub', height: 5.2, spread: 1.7, leaf: '#8aa392', bloom: ['#e6b422'] },
+  'dry-reed': { kind: 'grass', height: 1.95, spread: 0.8, leaf: '#c2a873', bloom: ['#b39a78'], aquatic: true },
+  'old-pine': { kind: 'tree', height: 12.4, spread: 6.6, leaf: '#4b6a3a' },
+  leek: { kind: 'groundcover', height: 0.52, spread: 0.42, leaf: '#7b9a80' },
+  /** Leafy side shoots of fruit trees that are trained on a wall. */
+  spur: { kind: 'flower', height: 0.26, spread: 0.32, leaf: '#58793a' },
+  'fig-spur': { kind: 'flower', height: 0.28, spread: 0.42, leaf: '#527436' },
 } as const satisfies Record<string, SpeciesInfo>;
 export type SpeciesName = keyof typeof SPECIES;
 export const speciesInfo = (name: SpeciesName): SpeciesInfo => SPECIES[name];
 /** Trees whose twigs hang almost to the ground. */
 export const weeps = (name: SpeciesName): boolean => name === 'willow' || name === 'weeping-cherry';
 
+/** What becomes of a species in winter; null for what dies down to the ground. Those not listed keep their leaves. */
+const WINTER: Partial<Record<SpeciesName, SpeciesName | null>> = {
+  oak: 'bare-oak', 'old-oak': 'bare-oak', 'oak-bough': null, linden: 'bare-linden', maple: 'bare-apple', birch: 'bare-birch', willow: 'bare-birch', cherry: 'bare-apple', apple: 'bare-apple', 'weeping-cherry': 'bare-birch', hydrangea: 'bare-viburnum', viburnum: 'bare-viburnum', rose: 'bare-viburnum',
+  delphinium: null, salvia: null, allium: null, daisy: null, tulip: null, zinnia: null, iris: null, 'water-lily': null, hosta: null, fern: null, lettuce: null, tomato: null, sedum: null, echeveria: null, wisteria: null, 'climbing-rose': null, vine: null, lavender: null,
+  hollyhock: null, elder: 'bare-viburnum', honeysuckle: null, fig: 'bare-viburnum', pear: 'bare-apple', 'runner-bean': null, 'cane-tomato': null, dahlia: null, spur: null, 'fig-spur': null, reed: 'dry-reed',
+};
+/** A plant as it stands in winter, or null. */
+export function wintered<P extends Pick<Plant, 'species' | 'height' | 'spread' | 'leaf' | 'bloom'>>(plant: P): P | null {
+  const { species, height, spread } = settled(plant), to = WINTER[species];
+  if (to === undefined) return plant;
+  if (to === null) return null;
+  // As tall and as wide as it was, whatever it grows from now.
+  const { leaf: _leaf, bloom: _bloom, ...rest } = plant;
+  return { ...rest, species: to, height, spread: spread * speciesInfo(species).spread / speciesInfo(to).spread } as P;
+}
+
 /** How far from the stem the longest leaf or shoot of a kind reaches, against half its `spread`; 1.15 for those not listed. */
 const REACH: Partial<Record<SpeciesName, number>> = {
   oak: 1.25, linden: 1.3, birch: 1.3, cherry: 1.2, apple: 1.2, citrus: 1.5, olive: 1.4, pine: 1.3, cypress: 1.4, palm: 1.2, hydrangea: 1.75, viburnum: 1.5, rhododendron: 1.45, laurel: 1.6, juniper: 1.3, yew: 1.35, boxwood: 1.3, rosemary: 1.4, rose: 1.4,
   'topiary-ball': 1.2, 'topiary-cone': 1.25, 'prickly-pear': 1.4, lavender: 1.3, delphinium: 1.45, allium: 1.65, tulip: 1.65, iris: 1.35, fern: 1.25, lettuce: 1.35, miscanthus: 2.45, 'fountain-grass': 1.6, 'dry-grass': 1.65, fescue: 1.6, reed: 2.45,
+  hollyhock: 1.2, elder: 1.35, fig: 1.6, pear: 1.3, 'runner-bean': 1.2, 'cane-tomato': 1.05, dahlia: 1.1, 'agave-bloom': 1.2, 'dry-reed': 2.2, 'old-pine': 1.3, leek: 1.3,
+  'bare-viburnum': 1.4, 'wind-palm': 1.4, 'old-oak': 1.25, 'oak-bough': 1.4,
 };
 export const reachOf = (name: SpeciesName): number => REACH[name] ?? 1.15;
 
@@ -117,6 +164,7 @@ const ALSO: Readonly<Record<string, SpeciesName>> = {
   shrub: 'viburnum', shrubs: 'viburnum', bush: 'viburnum', mound: 'viburnum', spreading: 'juniper', flowering: 'rhododendron', broadleaf: 'laurel', 'box-edging': 'boxwood', cactus: 'saguaro', silver: 'artemisia', succulent: 'echeveria', groundcover: 'vinca',
   spike: 'delphinium', bloom: 'zinnia', flowers: 'zinnia', flower: 'zinnia', herbs: 'rosemary', trailing: 'vinca',
   tussock: 'dry-grass', 'oat-grass': 'dry-grass', straw: 'dry-grass',
+  'tomato-canes': 'cane-tomato', beans: 'runner-bean', bean: 'runner-bean', leeks: 'leek', bulrush: 'reed', bulrushes: 'reed', elderflower: 'elder',
   grass: 'fountain-grass', 'grass-tall': 'miscanthus', 'grass-low': 'fescue', climber: 'ivy',
 };
 const TREES: Readonly<Record<string, SpeciesName>> = { columnar: 'cypress' };

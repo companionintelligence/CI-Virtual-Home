@@ -1,0 +1,460 @@
+{
+ "format": "act/v1",
+ "place": "dev-shop-unit",
+ "title": "What are you proud of?",
+ "cast": {
+  "yara": {
+   "name": "Yara",
+   "role": {
+    "title": "Founder, asks museums what they are proud of",
+    "at": "Curatory, 6 Cartwheel Park, and other people’s galleries",
+    "since": "Seven years, after twelve on the chair",
+    "week": "On Mondays she rings up four museums and asks how the roof is. On Tuesdays and Wednesdays she is out with the chair, and sits in a room for two hours before she says anything about it. On Thursdays she writes offers that are too long, and Rashida cuts them. On Fridays at four the labels of the week are read out, and each of them may strike out a word. In between she does whatever a boss does: wages, landlord, the bass from the gym. At five she switches on the seven windows herself.",
+    "tools": [
+     "a folding chair with a number on it",
+     "old entrance tickets, for notes",
+     "a torch for rooms into which nobody goes",
+     "a very long telephone list"
+    ],
+    "people": "Ten colleagues and their rents. And directors who also wind the clock, sell the tickets and sweep up.",
+    "hard": "Selling people less, when they are afraid that they have not got enough.",
+    "proud": "A room in Merrow in which people now stand for seven minutes. There is nothing in it but an anvil."
+   },
+   "about": "Founder, sat on a folding chair for twelve years.",
+   "body": "f13"
+  },
+  "ilse": {
+   "name": "Ilse",
+   "role": {
+    "title": "Installer of guides and teacher of volunteers",
+    "at": "A guest house near a museum, and the room without a window",
+    "since": "Six years",
+    "week": "Two nights in every museum, usually from Tuesday to Thursday. On the first day she lays cables, on the second she teaches volunteers who have never needed one. In the evening she eats whatever they have cooked. On Mondays she is here, updates the Core, coils up cables, and tells Dmitri who has broken what. On Fridays she drives to wherever something hums. In a museum she finds every fuse box at once. For the way from the coffee machine to the van she allows ten minutes.",
+    "tools": [
+     "a suitcase with a cable for every kind of wall",
+     "a head torch",
+     "slippers for parquet",
+     "sheets in very large type",
+     "a tester that beeps"
+    ],
+    "people": "Volunteers between seventy and ninety-three, who call her child and are usually right.",
+    "hard": "Leaving again on the third day, when they have just begun to tell her things.",
+    "proud": "A gentleman of eighty-eight who now shows the others how it is done."
+   },
+   "about": "Carries the guides to the museums, gets lost on the way to the van.",
+   "body": "f01"
+  },
+  "dmitri": {
+   "name": "Dmitri",
+   "role": {
+    "title": "Handset mender with six hundred patients",
+    "at": "The workshop floor, seven metres of bench under the round skylights",
+    "since": "Seven years, from the first box on",
+    "week": "On Mondays the crates come back from the museums. He unscrews each handset, shakes it over a jar, cleans it, mends it, and listens to it from beginning to end, because a voice can also be broken in the middle. That is about thirty a day. On Wednesdays he charges, on Thursdays he packs, by number, never by alphabet. On Fridays he does things that nobody has asked for: hinges, the lamp in the toilet, a tile for the tile shop. He is spoken to about ten times a day, and answers four of them.",
+    "tools": [
+     "a set of very small screwdrivers",
+     "a loupe",
+     "a soldering iron with a cork handle",
+     "a brush made of badger hair",
+     "six hundred numbered pigeonholes"
+    ],
+    "people": "Six hundred handsets, and whoever is standing in front of a glass case somewhere and hears nothing.",
+    "hard": "Finding out that nothing is broken, and somebody was only holding it the wrong way round.",
+    "proud": "Handset 88, which was in a goat, and works."
+   },
+   "about": "Mends voices, keeps a jar, would rather not talk.",
+   "body": "m05"
+  },
+  "rashida": {
+   "name": "Rashida",
+   "role": {
+    "title": "Label writer, sixty words per object",
+    "at": "The mezzanine, opposite whatever is standing there today",
+    "since": "Six years",
+    "week": "Two objects a week. On Mondays and Wednesdays she sits opposite one of them for three hours, without a telephone and without a word. In the afternoons she writes, and crosses out until it hurts. On Tuesdays she cuts what other people have written, Yara above all. On Thursdays she rings up people who know better: a farrier, a dentist, somebody’s aunt. On Fridays at four she reads aloud, standing, and everybody may take away a word. She has never yet lost a verb.",
+    "tools": [
+     "a kitchen timer",
+     "white gloves",
+     "a pencil and scissors",
+     "a locked glass case for adjectives",
+     "a list of verbs that have not been used for a while"
+    ],
+    "people": "Objects, which do not answer. And people who are standing in front of them in wet shoes and have half a minute.",
+    "hard": "The fifty-nine words that were good as well.",
+    "proud": "A label for a child’s boot that has no adjective, and in front of which nobody says anything."
+   },
+   "about": "Writes sixty words after three hours alone with a thing.",
+   "body": "f07"
+  },
+  "joaquin": {
+   "name": "Joaquin",
+   "role": {
+    "title": "Grant writer until noon, archive reader after it",
+    "at": "A desk by the north window, and the county archive, seat six",
+    "since": "Four years",
+    "week": "Mornings are forms: what for, how much, why now, and once, how do you measure wonder? Twelve applications a year, of which five succeed. On Tuesday and Thursday afternoons he is in the archive, seat six, with a pencil, because ink is forbidden. He checks every date on every label, and finds something wrong with one in three. On Wednesdays he has been baking lately. On Fridays he strikes out a word and defends a footnote. He looks at the weather forecast in the morning and dresses for it.",
+    "tools": [
+     "a pencil",
+     "a ruler for reading old hands line by line",
+     "a folder of footnotes",
+     "an umbrella",
+     "a round cake tin"
+    ],
+    "people": "Foundations whose names nobody can pronounce. And museums that have a hole in the roof and are too polite to mention it.",
+    "hard": "Knowing something before the others do, and having to sit at lunch with them.",
+    "proud": "Footnote four for the thimble. It is longer than the label, and true."
+   },
+   "about": "Finds money in the mornings, facts in the afternoons, bakes.",
+   "body": "m07"
+  }
+ },
+ "scenes": [
+  {
+   "id": "one-comb",
+   "title": "One comb, antler",
+   "when": "16:50",
+   "room": "Meeting Room",
+   "outcome": "A bill has turned up. The oldest comb in the county is younger than the bus stop.",
+   "things": {
+    "bill": {
+     "is": "a copy of a bill from 1923",
+     "like": "paper",
+     "with": "joaquin"
+    }
+   },
+   "start": {
+    "rashida": {
+     "at": "table",
+     "sits": true
+    },
+    "joaquin": {
+     "behind": "open office"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "rashida",
+       "says": "How old is that comb exactly? I need sixty words by tomorrow, and I have one."
+      },
+      {
+       "who": "joaquin",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "joaquin",
+     "says": "Which word have you got?"
+    },
+    {
+     "who": "rashida",
+     "says": "Ancient."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "joaquin",
+     "says": "And according to whom?"
+    },
+    {
+     "who": "rashida",
+     "says": "According to the last label. And the one before it. What is that in your hand?"
+    },
+    {
+     "who": "joaquin",
+     "says": "I was looking for the bill for a roof."
+    },
+    {
+     "who": "joaquin",
+     "does": "hands over",
+     "what": "bill",
+     "to": "rashida"
+    },
+    {
+     "who": "rashida",
+     "does": "reads"
+    },
+    {
+     "who": "rashida",
+     "says": "One comb, antler, in the old style, for the pageant. 1923."
+    },
+    {
+     "ask": "What does the label say?",
+     "answers": [
+      {
+       "answer": "The truth, in sixty words",
+       "steps": [
+        {
+         "who": "rashida",
+         "says": "Then I have fifty-nine to go."
+        },
+        {
+         "who": "joaquin",
+         "says": "They are proud of that comb."
+        },
+        {
+         "who": "rashida",
+         "says": "So they should be. Somebody made it so well that a county believed it for a hundred years."
+        },
+        {
+         "who": "joaquin",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The label has sixty words, and ancient is not among them. People stand in front of it for longer than before."
+      },
+      {
+       "answer": "Nothing yet, first there is cake",
+       "steps": [
+        {
+         "who": "joaquin",
+         "says": "Not a word yet. Tomorrow there is cake."
+        },
+        {
+         "who": "rashida",
+         "says": "You bake whenever there is something wrong."
+        },
+        {
+         "who": "joaquin",
+         "says": "Poppy seed."
+        },
+        {
+         "who": "rashida",
+         "says": "Then it is serious."
+        }
+       ],
+       "outcome": "In the kitchen there is cake. By four o’clock everybody has understood that something is wrong."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how-sorry",
+   "title": "Sorted by how sorry",
+   "when": "11:20",
+   "room": "Meeting Room",
+   "app": "baserow",
+   "service": "Airtable",
+   "outcome": "Six hundred broken handsets stand in one table, and the sorriest come first.",
+   "things": {
+    "table": {
+     "is": "a table of broken handsets",
+     "like": "tablet",
+     "with": "ilse"
+    }
+   },
+   "start": {
+    "dmitri": {
+     "at": "table",
+     "sits": true
+    },
+    "ilse": {
+     "behind": "reception"
+    }
+   },
+   "steps": [
+    {
+     "who": "ilse",
+     "does": "comes in",
+     "to": "table",
+     "says": "I have made a new field for every broken handset. Who, and how sorry."
+    },
+    {
+     "who": "dmitri",
+     "says": "I need: which cable."
+    },
+    {
+     "who": "ilse",
+     "says": "That is there too. But look."
+    },
+    {
+     "who": "ilse",
+     "does": "shows",
+     "what": "table",
+     "to": "dmitri",
+     "says": "A guard in Merrow: very. A school class: all of them. A gentleman of eighty-six: not at all, it was ugly."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "dmitri",
+     "says": "He is right. It was."
+    },
+    {
+     "who": "ilse",
+     "says": "You can sort it now. By museum, or by date."
+    },
+    {
+     "who": "dmitri",
+     "says": "Turn it over. I mean, scroll."
+    },
+    {
+     "ask": "How does Dmitri sort his patients?",
+     "answers": [
+      {
+       "answer": "The sorriest first",
+       "steps": [
+        {
+         "who": "dmitri",
+         "says": "The sorriest first. They will be lying awake."
+        },
+        {
+         "who": "ilse",
+         "says": "And the gentleman of eighty-six?"
+        },
+        {
+         "who": "dmitri",
+         "says": "He waits until Friday. And then he gets his back in green."
+        },
+        {
+         "who": "ilse",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The guard in Merrow had his voice back by Thursday, and slept."
+      },
+      {
+       "answer": "The ugly one first",
+       "steps": [
+        {
+         "who": "dmitri",
+         "says": "The ugly one. He is the only one who told us something."
+        },
+        {
+         "who": "ilse",
+         "says": "And the guard who lies awake?"
+        },
+        {
+         "who": "dmitri",
+         "says": "Ring him. You say it better. Say that it was the cable."
+        },
+        {
+         "who": "ilse",
+         "says": "Was it?"
+        }
+       ],
+       "outcome": "The gentleman of eighty-six has a green one. He has dropped it again, and he was sorry."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "we-have-a-sword",
+   "title": "We have got a sword",
+   "when": "15:40",
+   "room": "Meeting Room",
+   "app": "espocrm",
+   "service": "Salesforce",
+   "outcome": "Every museum that rings has a field for what the thing really is, and none of them has to whisper.",
+   "things": {
+    "list": {
+     "is": "museums that have rung, and what they really have",
+     "like": "tablet",
+     "with": "ilse"
+    }
+   },
+   "start": {
+    "ilse": {
+     "at": "table",
+     "sits": true
+    },
+    "yara": {
+     "behind": "open office"
+    }
+   },
+   "steps": [
+    {
+     "who": "yara",
+     "does": "comes in",
+     "to": "table",
+     "says": "Another one has just rung, in a low voice. They have got a sword. What do we do with people who whisper?"
+    },
+    {
+     "who": "ilse",
+     "says": "I have a new field for them. What is it really?"
+    },
+    {
+     "who": "yara",
+     "says": "And?"
+    },
+    {
+     "who": "ilse",
+     "does": "shows",
+     "what": "list",
+     "to": "yara",
+     "says": "A crusader’s sword, from an opera. A mammoth’s tooth, from a cow. A pirate’s map with a telephone number on the back."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "yara",
+     "says": "They do not want to be found out."
+    },
+    {
+     "who": "ilse",
+     "says": "No. They want to be asked."
+    },
+    {
+     "ask": "What does Yara ask the museum with the sword?",
+     "answers": [
+      {
+       "answer": "What are you proud of?",
+       "steps": [
+        {
+         "who": "yara",
+         "says": "What are you proud of? I will ask them that. Not about the sword."
+        },
+        {
+         "who": "ilse",
+         "says": "They will tell you about the sword."
+        },
+        {
+         "who": "yara",
+         "says": "Then they will tell me about the opera."
+        },
+        {
+         "who": "ilse",
+         "does": "nods"
+        }
+       ],
+       "outcome": "They talked for an hour about a tenor who fell off the stage with it, and got up again."
+      },
+      {
+       "answer": "Which opera was it?",
+       "steps": [
+        {
+         "who": "yara",
+         "says": "Which opera?"
+        },
+        {
+         "who": "ilse",
+         "says": "Just like that? On the telephone?"
+        },
+        {
+         "who": "yara",
+         "says": "Whoever whispers has been waiting for somebody to say it first."
+        },
+        {
+         "who": "ilse",
+         "does": "hands over",
+         "what": "list",
+         "to": "yara",
+         "says": "Then take the cow as well."
+        }
+       ],
+       "outcome": "It was the third act. The sword has a label now, and at weekends somebody sings beside it."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

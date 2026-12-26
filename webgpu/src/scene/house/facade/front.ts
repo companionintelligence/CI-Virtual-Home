@@ -5,7 +5,7 @@ import { DEEP, fitOf, onFace, type Fit } from '../shell/holes';
 import { headPoints } from '../shell/joinery';
 import { courseAt, markOf, type Outside } from '../shell/outside';
 import { framing } from '../stairs/looks';
-import { OUTWARD, volumeAt, wallPoint, type WallHole } from '../walls';
+import { OUTWARD, underGable, volumeAt, wallPoint, type WallHole } from '../walls';
 
 /** Trim laps over the edge of its hole by this much, so that no strip of wall shows between it and the frame. */
 export const LAP = 0.004;
@@ -51,10 +51,12 @@ export class Front {
     for (let d = 0; d < most; d += 0.02) {
       const x = way * (from + d + 0.01);
       if (heights.some((y) => outside.solid(this.point(x, y, 0.03)))) return Math.max(0, d - 0.02);
-      if (heights.some((y) => !outside.solid(this.point(x, y, -0.05)))) return Math.max(0, d - (this.fit.boarded ? 0.13 : 0.015));
+      if (heights.some((y) => !outside.solid(this.point(x, y, -0.05)) && !this.inGable(x, y))) return Math.max(0, d - (this.fit.boarded ? 0.13 : 0.015));
     }
     return Math.max(0, most);
   }
+  /** Whether the wall goes on there under the gable of its roof, over the storey's own walls. */
+  private inGable(x: number, y: number): boolean { const { house, hole: { run, at, sill } } = this, high = underGable(house.spec.roofs ?? [], run.level, run.side, run.line, at + this.way * x); return high !== null && sill + y < run.level.floor + high; }
   /** The nearest hole in the same wall that starts past `from`, with the distances of its edges from the middle of this one. */
   private next(way: 1 | -1, from: number): { hole: WallHole; gap: number; end: number } | undefined {
     const { hole, house } = this, along = way * this.way;

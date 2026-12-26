@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
+import { shutOff, type Shut } from '../../src/navigation/reach';
 import { Site } from '../../src/navigation/Site';
 import { steadily } from '../../src/scene/geometry/steadyMath';
 import { planHouse } from '../../src/scene/house/planHouse';
@@ -14,7 +15,7 @@ import { standOutside, type Shown } from './outside';
 import { lensFor, RoomPicker, SHAPES, type Judged } from './rooms';
 
 interface Found { room: string; name: string; at: readonly [Landing, Landing]; judged: readonly [Judged, Judged] }
-interface Answer { id: string; found: Found[]; none: string[]; /** Where the whole of it is seen from, if not from where it would be by itself. */ outside?: Landing | null; shown?: readonly [Shown, Shown]; problem?: string }
+interface Answer { id: string; found: Found[]; none: string[]; /** Where the whole of it is seen from, if not from where it would be by itself. */ outside?: Landing | null; shown?: readonly [Shown, Shown]; /** What nobody can walk to. */ shut?: Shut[]; problem?: string }
 /** `scripts/landings.json`: by place and room, and `outside` for the first look at the whole of it. */
 type Landings = Record<string, NonNullable<HomePlan['landings']>>;
 
@@ -33,12 +34,12 @@ function work(root: string, id: string): Answer {
   const office = officeOf(id), read = (path: string): unknown => JSON.parse(readFileSync(`${root}/${path}`, 'utf8'));
   const spec = id === COASTAL ? null : office ? { ...office.spec as HouseSpec, stage: (read('src/scene/office/stage.json') as Record<string, HouseSpec['stage']>)[id] ?? [] } : read(`public/homes/${id}.json`) as HouseSpec;
   // The trees make way for the first look at a home, and they stand before its windows too.
-  const seen = spec && steadily(() => standOutside(spec)), plan = spec ? steadily(() => planHouse({ ...spec, landings: seen!.at ? { outside: [seen!.at, seen!.at] } : {} })) : coastal(), picker = new RoomPicker(plan, new Site(plan, createGround(plan.ground))), found: Found[] = [], none: string[] = [];
+  const seen = spec && steadily(() => standOutside(spec)), plan = spec ? steadily(() => planHouse({ ...spec, landings: seen!.at ? { outside: [seen!.at, seen!.at] } : {} })) : coastal(), site = new Site(plan, createGround(plan.ground)), picker = new RoomPicker(plan, site), found: Found[] = [], none: string[] = [];
   for (const room of plan.rooms) if (room.indoor) {
     const [wide, tall] = [SHAPES.wide, SHAPES.tall].map((aspect) => picker.pick(room, lensFor(aspect)));
     if (wide && tall) found.push({ room: room.id, name: room.name, at: [rounded(wide.landing), rounded(tall.landing)], judged: [wide.judged, tall.judged] }); else none.push(room.name);
   }
-  return { id, found, none, ...(seen && { outside: seen.at, shown: [seen.was, seen.is] as const }) };
+  return { id, found, none, shut: shutOff(plan, site), ...(seen && { outside: seen.at, shown: [seen.was, seen.is] as const }) };
 }
 
 async function main(root: string, args: readonly string[]): Promise<void> {
@@ -59,6 +60,8 @@ async function main(root: string, args: readonly string[]): Promise<void> {
   else if (!existsSync(file) || readFileSync(file, 'utf8') !== text) { console.error('scripts/landings.json is not up to date: run pnpm aim:rooms'); process.exitCode = 1; }
   console.log(`${answers.reduce((n, a) => n + a.found.length, 0)} rooms of ${answers.length} places in ${((performance.now() - from) / 1000).toFixed(1)} s`);
   for (const { id, none } of answers) if (none.length > 0) console.log(`  ${id}: nowhere to stand in ${none.join(', ')}; the visit finds a place by itself`);
+  // Other people's flats and flat roofs are meant to be out of reach, so this only tells.
+  for (const { id, shut = [] } of answers) if (shut.length > 0) console.log(`  ${id}: no way on foot leads to ${shut.map(({ kind, name, at, size }) => `the ${kind} ${name} (${size.toFixed(0)} m2 at ${at.map((v) => v.toFixed(1)).join(', ')})`).join(', ')}`);
   if (process.env.AIM_REPORT) writeFileSync(process.env.AIM_REPORT, JSON.stringify(answers));
 }
 

@@ -16,3 +16,6 @@ export const exposureFromEV100 = (ev100: number): number => 1 / (1.2 * 2 ** ev10
 
 /** The EV100 an incident-light meter reads (calibration constant C = 250). */
 export const ev100FromLux = (illuminance: number): number => Math.log2(Math.max(illuminance, 1e-3) * 100 / 250);
+
+/** What one lamp under water sends out of it, in lumens, and its color. Most of its light stays in the pool: what meets the surface at a slant is thrown back, and water keeps the red. */
+export const POOL_LAMP = { lumens: 650, color: [0.58, 0.92, 1] } as const;

@@ -32,7 +32,7 @@ export class TourView implements Disposable {
   private readonly chapters: Panel;
   private readonly observer: ResizeObserver;
   /** Stops that are part of the tour, as indices into the story. */
-  private readonly told: number[];
+  private told: readonly number[];
   private card: HTMLElement | null = null;
   /** The width of the card where it is not the usual one. */
   private width = '';
@@ -64,7 +64,16 @@ export class TourView implements Disposable {
     this.arrange(null);
   }
 
-  get layout(): Layout { return layoutOf(this.window); }
+  /** Another way through the story: the scrubber has its stops. */
+  follow(stops: readonly number[]): void {
+    this.told = stops;
+    this.scrubber.max = String(stops.length - 1);
+    this.scrubber.style.setProperty('--ticks', this.ticks());
+    delete this.scrubber.dataset.at;
+  }
+
+  /** Captions lie along the bottom of every window. */
+  get layout(): Layout { return this.card?.dataset.kind ? 'sheet' : layoutOf(this.window); }
   get window(): Size { return { w: window.innerWidth, h: window.innerHeight }; }
   /** What the bars and an open panel take off the window. */
   get insets(): Insets {
@@ -181,7 +190,7 @@ export class TourView implements Disposable {
   private position(index: number): number { let at = 0; this.told.forEach((i, n) => { if (i <= index) at = n; }); return at; }
   private name(index: number): void {
     const beat = this.story.beats[index]!, chapter = this.story.chapters.find((c) => c.id === beat.chapter), at = this.position(index) + 1;
-    this.count.textContent = beat.aside ? 'Extra' : `${at} / ${this.told.length}`;
+    this.count.textContent = !this.told.includes(index) ? 'Extra' : `${at} / ${this.told.length}`;
     this.chapterName.textContent = chapter?.title ?? '';
     this.scrubber.setAttribute('aria-valuetext', `Stop ${at} of ${this.told.length}, ${chapter ? `${chapter.title}: ` : ''}${beat.title}`);
   }

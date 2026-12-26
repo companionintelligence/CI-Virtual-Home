@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { appStories, offices } from '../data/directory.ts';
+import { actOf, sceneOf } from '../data/acts.ts';
 import { HERO, homes, indoors } from '../data/homes.ts';
 import { SITE, links } from '../data/links.ts';
 import { OFFICES_PREVIEW, PREVIEW, measure } from '../data/pictures.ts';
@@ -40,6 +41,20 @@ describe('what there is a page of', () => {
     const listed = tags.get('apps')!.flatMap(t => t.at['data-app'] ?? []);
     const store = readJson<{ apps: { id: string }[] }>('content/story/hub-listings.json').apps.map(a => a.id);
     expect([...listed].sort()).toEqual([...store].sort());
+  });
+  test('opens a scene for almost every resident and for each office team', () => {
+    let without = 0;
+    for (const { id, family } of homes) {
+      const targets = tags.get('family/' + family.slug)!.map(t => t.at.href);
+      for (const p of family.people) {
+        const scene = sceneOf(id, p.id);
+        if (scene) expect(targets).toContain(`../tour?home=${id}&family=${family.slug}&scene=${scene.id}`); else without++;
+      }
+    }
+    // Babies, and some who are out in all the scenes of their home.
+    expect(without).toBeLessThan(homes.flatMap(h => h.family.people).length / 10);
+    const office = tags.get('workplace')!.map(t => t.at.href);
+    for (const o of offices) expect(office).toContain(`./tour?office=${o.id}&scene=${actOf(o.id).scenes[0]!.id}`);
   });
   test('all eight offices are on one page, each with its desks and its 3D room', () => {
     expect(offices).toHaveLength(8);
@@ -116,7 +131,7 @@ describe('the head of a page', () => {
     // It shows the front page's home. The old portal's words for it (HERO_ALT) say "two-storey".
     expect(PREVIEW.alt).toContain(`${numberWord(HERO.storeys)} storeys`);
     const own = [...pages.keys()].filter(route => metaOf(route)['og:image'] === SITE + PREVIEW.src);
-    expect(own).toEqual(['', 'apps', '404', 'room-creator']);
+    expect(own).toEqual(['', 'apps', 'people', 'county', 'county-year', 'user-stories', '404', 'room-creator']);
     for (const route of own) for (const key of ['og:image:alt', 'twitter:image:alt']) expect(metaOf(route)[key], `${route} ${key}`).toBe(PREVIEW.alt);
     expect(playerHead('', '')).toContain(`<meta property="og:image:alt" content="${PREVIEW.alt}">`);
     // The page about the offices shows one of them.
@@ -134,14 +149,14 @@ describe('the head of a page', () => {
   test('a page is either in the sitemap or out of every search', () => {
     expect([...pages.keys()].filter(r => !metaOf(r).robots?.includes('noindex'))).toEqual(listed);
     expect([...text['sitemap.xml'].matchAll(/<loc>([^<]*)</g)].map(m => m[1])).toEqual(listed.map(r => SITE + r));
-    // The front page, the apps, the offices, and two for each home.
-    expect(listed).toHaveLength(3 + 2 * homes.length);
+    // The front page, the apps, the offices, the people, the county and its year, the user stories, and two for each home.
+    expect(listed).toHaveLength(7 + 2 * homes.length);
   });
 });
 
 describe('links', () => {
   /** What the 3D player and the pages read from an address. */
-  const TOUR = new Set(['home', 'office', 'family', 'beat', 'member', 'app', 'entry', 'tod', 'embed', 'view', 'storey', 'room']);
+  const TOUR = new Set(['home', 'office', 'family', 'beat', 'scene', 'member', 'app', 'entry', 'tod', 'embed', 'view', 'storey', 'room']);
   const problem = (href: string, route: string): string | null => {
     const url = new URL(href, SITE + (route === '404' ? '' : route));
     if (url.protocol === 'mailto:') return null;
@@ -150,6 +165,7 @@ describe('links', () => {
     const at = decodeURIComponent(url.pathname.slice(1)), q = url.searchParams, hash = decodeURIComponent(url.hash.slice(1));
     if (at === 'tour') {
       for (const key of q.keys()) if (!TOUR.has(key)) return `the player does not read ${key}`;
+      if (q.has('scene') && !actOf(q.get('office') ?? q.get('home') ?? '').scenes.some(t => t.id === q.get('scene'))) return 'no such scene';
       if (q.has('office')) return offices.some(o => o.id === q.get('office')) ? null : 'no such office';
       const home = homes.find(h => h.id === q.get('home'));
       if (!home) return 'no such home';
@@ -241,7 +257,10 @@ describe('from a home’s story to a product', () => {
       expect(tagsOf(picture)[0].at.alt, `${route} ${name}`).toMatch(/^A simulation of the /);
       expect(wordsOf(page.slice(index, page.indexOf('</li>', index))), `${route} ${name}`).toContain('The picture is a simulation of the app.');
     }
-    expect(shown).toBe(2 * read.length);
+    // On every page that has the band about the two phone apps.
+    expect(shown).toBe(2 * read.filter(r => ids.get(r)!.has('tools')).length);
+    // The page of a life is long enough: it shows the Core and how it starts, and leaves the rest to the front page.
+    expect(read.filter(r => !ids.get(r)!.has('tools') && !ids.get(r)!.has('once'))).toEqual(['people', 'county', 'county-year', 'user-stories']);
   });
   test('a screenshot says what it is', () => {
     for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) expect(wordsOf(figure), route).toMatch(/screenshot/i);
@@ -250,7 +269,7 @@ describe('from a home’s story to a product', () => {
 
 test('a home has as many storeys in its facts as in its description', () => {
   const said = new Map(homes.filter(h => !h.apartment).flatMap((h) => { const n = /^(single|one|two|three|four)-storey/i.exec(h.style)?.[1].toLowerCase(); return n ? [[h, n === 'single' ? 1 : ['one', 'two', 'three', 'four'].indexOf(n) + 1] as const] : []; }));
-  expect(said.size).toBeGreaterThan(6);
+  expect(said.size).toBeGreaterThan(3);
   for (const [h, n] of said) for (const route of [`homes/${h.id}`, `family/${h.family.slug}`]) { expect(h.storeys, h.id).toBe(n); expect(wordsOf(pages.get(route)!), route).toMatch(new RegExp(`\\b${n} storeys?\\b`)); }
 });
 

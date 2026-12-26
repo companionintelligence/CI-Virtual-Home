@@ -4,11 +4,15 @@ import { insideOutline } from '../../landscape/outline';
 import { blend } from '../surfaces';
 import { buildBarrier, inPool, wallTopOf } from './barriers';
 import type { Entry, Garden, Hard } from './garden';
+import { levelled } from './groundwork';
+import { isPart } from './parts';
 import { centroid, gap, slab } from './shapes';
 import { clearOfWalls, withHouse } from './structures';
 import { clearInPool, plinth, type Water } from './water';
 
 /** Entries that are ground, water, walls, structures or plants, and have builders of their own. */
+/** Paint and chalk on what is there: it stands on nothing of its own. */
+const PAINT = new Set(['step-edges', 'chalked-dent', 'track-mark']);
 const BUILT = new Set(['path', 'patio', 'driveway', 'turf', 'deck', 'terrace', 'steps', 'stair', 'pool', 'pond', 'rill', 'basin', 'hottub', 'turtle-pool', 'wall-low', 'fence', 'hedge', 'planter', 'garden-beds', 'pergola', 'gazebo', 'greenhouse', 'string-lights', 'climber', 'tree', 'cypress', 'palm', 'shrub', 'cactus', 'flowers', 'rock', 'bed', 'planting', 'grove', 'scatter']);
 const ALSO: Readonly<Record<string, string>> = { bench: 'garden-bench' };
 /** Room for the pushed-in chairs around a table whose size is given without them. */
@@ -49,6 +53,9 @@ function spill(g: Garden, { item, i }: Entry, [x, z]: Vec2, pool: Water): void {
   g.take('wall', slab([x, z], long + 0.08, across + 0.08, way * 180 / Math.PI), i);
 }
 
+/** What lies as the ground lies: nobody lays a stone plate under a heap, a stack of pallets or a lorry. */
+const LIES: ReadonlySet<string> = new Set(['car', 'track-mark', 'lorry', 'work-van', 'heap', 'pallets', 'crates', 'wood-pile', 'concrete-mixer', 'cable-drum', 'rubble-skip', 'hen-house', 'duck-house', 'cold-frame', 'trial-rails', 'horse-trough', 'rain-post', 'ladder', 'wheelbarrow', 'pot-pyramid', 'washing-line', 'rotary-line', 'log-store', 'compost-bin', 'hive', 'goal', 'scaffold']);
+
 /** Sets everything that stands in the garden as an object: cars, seats, grills, fountains, play sets. */
 export function placeObjects(g: Garden, waters: readonly Water[]): void {
   const { b, house, palette } = g, bicycles = g.entries.filter(({ item }) => item.type === 'bicycle' && item.at);
@@ -60,13 +67,15 @@ export function placeObjects(g: Garden, waters: readonly Water[]): void {
   }
   for (const entry of g.entries) {
     const { item, i } = entry;
-    if (BUILT.has(item.type)) continue;
+    if (BUILT.has(item.type) || isPart(item.type)) continue;
     const type = ALSO[item.type] ?? item.type, def = PIECES[type], [x, z] = item.at ?? [0, 0], turn = (item.rot ?? 0) + (item.type === 'bicycle' && item.at && jammed(entry) ? 90 : 0), pool = waters.find((o) => o.kind !== 'pond' && insideOutline(o.outline, x, z));
     if (!def) { g.problem(`nothing is called ${item.type}`); continue; }
     const w = item.w ?? (item.r ? item.r * 2 : def.size[0]), d = item.d ?? (item.r ? item.r * 2 : def.size[2]), h = item.h ?? def.size[1], y = pool ? Math.max(g.standAt(x, z, item.y), pool.surface + 0.04) : g.standAt(x, z, item.y), seats = type === 'patio-set' && item.r ? 2 * SEATS : 0, [dx, dz] = clearOfWalls(g, [x, z], w + seats, d + seats, turn, y, h), aside = item.type === 'mailbox' ? offPath(g, [x + dx, z + dz], w) : null, stand = pool ? clearInPool(g, pool, [x, z], w / 2) : null, at: Vec2 = stand?.at ?? aside ?? [x + dx, z + dz];
     const level = [...house.levels].sort((p, q) => Math.abs(p.floor - y) - Math.abs(q.floor - y))[0]!.id, { y: _, at: __, rot: ___, ...rest } = item;
     if (pool) plinth(g, pool, at, y, type === 'garden-fountain' ? stand!.r : Math.min(w, d) * 0.38);
-    placeItem({ b, zone: house.covers(level, at[0], at[1]) ? house.zoneAt(level, at[0], at[1]) : house.yardAt(at[0], at[1]), level, item: { ...rest, type, ...(stand && stand.r < w / 2 ? { r: stand.r } : {}) }, at, floor: y, turn, palette, ceiling: 3, seed: `${house.spec.id}:site:${i}`, luminaires: house.luminaires, items: house.items });
+    // A car stands as its drive slopes, chalk lies as its path does, and what people put down in a yard lies as the ground does, its uprights still upright; anything else gets a level base.
+    const drives = LIES.has(type) && g.slopes(at[0], at[1], g.house.landAt(at[0], at[1])) && y - house.landAt(at[0], at[1]) < 0.2, floor = pool || drives || PAINT.has(type) ? y : levelled(g, at, w, d, turn, y), place = (floor: number): unknown => placeItem({ b, zone: house.covers(level, at[0], at[1]) ? house.zoneAt(level, at[0], at[1]) : house.yardAt(at[0], at[1]), level, item: { ...rest, type, ...(stand && stand.r < w / 2 ? { r: stand.r } : {}) }, at, floor, turn, palette, ceiling: 3, seed: `${house.spec.id}:site:${i}`, luminaires: house.luminaires, items: house.items });
+    if (drives) { const e = Math.max(1.2, Math.min(2.4, Math.max(w, d) * 0.36)), fx = (house.landAt(at[0] + e, at[1]) - house.landAt(at[0] - e, at[1])) / (2 * e), fz = (house.landAt(at[0], at[1] + e) - house.landAt(at[0], at[1] - e)) / (2 * e); if (Math.hypot(fx, fz) < 0.004) place(floor); else b.drape((px, pz) => (px - at[0]) * fx + (pz - at[1]) * fz, () => place(floor), Infinity); } else place(floor);
     if (y - g.groundAt(at[0], at[1]) < 0.4) g.take('object', slab(at, w, d, turn), i);
   }
 }

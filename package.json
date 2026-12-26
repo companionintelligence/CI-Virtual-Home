@@ -55,6 +55,8 @@
     "story:props:capture": "node --experimental-strip-types scripts/audit-story-props.mts",
     "story:props:report": "python3 -B scripts/story-prop-report.py",
     "story:cast": "node --experimental-strip-types scripts/story/build-casting.mts",
+    "story:names": "node --experimental-strip-types scripts/story/rename-companions.mts",
+    "story:store": "node --experimental-strip-types scripts/story/store-now.mts",
     "story:cast-lint": "node --experimental-strip-types scripts/story/cast-lint.mts",
     "story:copy": "node --experimental-strip-types scripts/story/check-copy.mts",
     "story:services": "node --experimental-strip-types scripts/story/build-services.mts",

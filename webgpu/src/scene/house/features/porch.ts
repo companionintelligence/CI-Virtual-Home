@@ -14,7 +14,7 @@ import type { RailLook } from '../stairs/rails';
 import { blend } from '../surfaces';
 import type { PorchFeature, Roof } from '../types';
 import { FACING, OUTWARD, volumeAt, wallTop } from '../walls';
-import { buildPlatform, buildSteps, clearOf, deckOf, wallsAt, type Deck } from './platform';
+import { buildPlatform, buildSteps, clearOf, deckOf, wallsAt, footOf, under, type Deck } from './platform';
 import { bracket, buildPost, type PostStyle } from './posts';
 
 export interface Porch {
@@ -72,7 +72,7 @@ function planPorch(house: House, spec: PorchFeature): Porch | null {
   const busy = [...doors.map((h): Span => [h.at - h.w / 2 - 0.12 - size / 2, h.at + h.w / 2 + 0.12 + size / 2]), ...(way ? [[way.at - way.w / 2 - size / 2 - 0.02, way.at + way.w / 2 + size / 2 + 0.02] as Span] : [])];
   const evenly = Array.from({ length: n }, (_, i) => first + (last - first) * i / (n - 1)).map((t, i) => { const k = busy.find(([p, q]) => t > p && t < q); return !k || i === 0 || i === n - 1 ? t : Math.min(last, Math.max(first, t - k[0] < k[1] - t ? k[0] : k[1])); });
   const placed = evenly.filter((t, i) => evenly.findIndex((o) => Math.abs(o - t) < size + 0.15) === i && (t === first || t === last || !busy.some(([p, q]) => t > p + 0.02 && t < q - 0.02)));
-  const wanted = spec.rail === false || (spec.rail === undefined && y - house.grade <= 0.6) ? null : typeof spec.rail === 'object' ? spec.rail : {};
+  const wanted = spec.rail === false || (spec.rail === undefined && y - house.landAround(across ? { x: from, z: Math.min(line, line + out * depth), w: to - from, d: depth } : { x: Math.min(line, line + out * depth), z: from, w: depth, d: to - from }, 0.3).low <= 0.6) ? null : typeof spec.rail === 'object' ? spec.rail : {};
   const rail = wanted ? railLook(house, wanted.style === 'glass' ? 'glass' : wanted.style === 'metal' ? 'metal' : wanted.style === 'spindle' && (style === 'turned' || house.palette.style.key === 'cottage') ? 'colonial' : 'timber', wanted.color ?? (style === 'steel' ? undefined : color), wanted.h ?? 0.92) : null;
   const row = line + out * (depth - inset), posts = (spec.roof ?? 'shed') !== 'none' || spec.posts ? placed.map((at) => (across ? { x: at, z: row, at } : { x: row, z: at, at })) : [];
   return { spec, level, side, line, from, to, depth, y, deck: deckOf(house, spec.floorColor, true), way, posts, size, style, surface: framing(color, style === 'steel'), rail, heads: behind.map((h) => h.head), under: y + 2.5, plate: y + 2.7, roof: null, runsOn: { from: false, to: false }, back: {}, on: {} };
@@ -139,10 +139,11 @@ export function buildPorches(house: House): void {
   for (const group of groupsOf(porches)) {
     const { side, y, deck } = group[0]!, across = acrossOf(side), out = outward(side), rectOf = (p: Porch): Rect => (across ? { x: p.from, z: Math.min(p.line, p.line + out * p.depth), w: p.to - p.from, d: p.depth } : { x: Math.min(p.line, p.line + out * p.depth), z: p.from, w: p.depth, d: p.to - p.from });
     const { rects, edges } = clearOf(house, group.map(rectOf), y), posts = group.flatMap((q) => q.posts.map((o) => ({ x: o.x, z: o.z, size: q.size })));
-    buildPlatform(house, rects, edges, y, deck, { base: house.grade, upright: across });
+    buildPlatform(house, rects, edges, y, deck, { base: under(house, rects), upright: across });
     for (const p of group) {
       const front = p.line + out * p.depth, mine = rectOf(p);
-      if (p.way && y - house.grade > 0.2) buildSteps(house, { side, at: across ? [p.way.at, y, front] : [front, y, p.way.at], w: p.way.w, base: house.grade, deck });
+      const at: Vec3 | null = p.way && (across ? [p.way.at, y, front] : [front, y, p.way.at]), base = at ? footOf(house, side, at) : y;
+      if (p.way && at && y - base > 0.2) buildSteps(house, { side, at, w: p.way.w, base, deck });
       if (p.rail) railEdges(b, edges.flatMap((e): RailEdge[] => {
         // The stretch of the shared edge that belongs to this porch.
         const along = acrossOf(e.side), [lo, hi, near] = along ? [mine.x, mine.x + mine.w, Math.min(Math.abs(e.line - mine.z), Math.abs(e.line - mine.z - mine.d))] : [mine.z, mine.z + mine.d, Math.min(Math.abs(e.line - mine.x), Math.abs(e.line - mine.x - mine.w))], from = Math.max(e.from, lo), to = Math.min(e.to, hi);

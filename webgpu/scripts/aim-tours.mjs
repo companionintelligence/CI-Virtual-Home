@@ -1,5 +1,6 @@
 // Works out where the camera stands at every stop of the tours, against what is really built: pnpm aim:tours [story]... (all of them without one).
 // Run it again after a change to a home, its furniture or its garden, or to a story. It writes scripts/cameras.json, from which build-stories.mjs takes them; with --check it only says whether that is up to date.
+import './help.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

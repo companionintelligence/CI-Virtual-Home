@@ -4,15 +4,21 @@ import type { Piece } from '../../kit';
 import { clamp, ease, inset, oval, ripple, roundRect, spread, type Shop } from './shape';
 
 export interface PleatOptions { x0: number; x1: number; y0: number; y1: number; z: number; folds: number; /** Metres from the middle of a fold to its crest. */ depth: number; random: () => number; /** Held back at this height, toward its outer edge. */ tie?: { y: number; side: -1 | 1 } | null; /** Heading: sewn in pinches, or running in one even wave. */ pinched?: boolean; rows?: number }
-/** Cloth hanging in folds that open and wander a little on their way down. */
+/**
+ * Cloth hanging in folds. They leave the heading evenly and fall as they like: some wide, some narrow, one or two sinking into their neighbors on the way down, all of it
+ * drifting a little to the side, and the hem never quite level.
+ */
 export function pleats(k: Shop, brush: Brush, { x0, x1, y0, y1, z, folds, depth, random, tie = null, pinched = true, rows = 4 }: PleatOptions): void {
-  const w = x1 - x0, h = y1 - y0, wander = ripple(random, w * 0.9), sway = ripple(random, 1.3), fine = k.b.quality >= 0.75, each = k.b.segments(9, 5), gather = (y: number): number => (!tie ? 0 : y > tie.y ? Math.exp(-(Math.pow((y - tie.y) / 0.62, 2))) : 1 - 0.3 * ease(0, tie.y, tie.y - y)), at = tie ? (tie.y - y0) / h : 0, levels = tie ? (fine ? [0, 0.1, at * 0.45, at * 0.66, at * 0.84, at * 0.95, at, at + 0.05, at + 0.12, at + 0.21, at + 0.32, 0.86, 0.94, 1] : [0, 0.12, at * 0.72, at, at + 0.12, 0.72, 0.94, 1]) : [...spread(fine && rows > 3 ? 5 : rows, 0, 0.93), 1], outer = tie && tie.side > 0 ? x1 : x0;
+  const w = x1 - x0, h = y1 - y0, wander = ripple(random, w * 0.9), sway = ripple(random, 1.3), fine = k.b.quality >= 0.75, each = k.b.segments(8, 5), gather = (y: number): number => (!tie ? 0 : y > tie.y ? Math.exp(-(Math.pow((y - tie.y) / 0.62, 2))) : 1 - 0.3 * ease(0, tie.y, tie.y - y)), at = tie ? (tie.y - y0) / h : 0, levels = tie ? (fine ? [0, 0.1, at * 0.45, at * 0.66, at * 0.84, at * 0.95, at, at + 0.05, at + 0.12, at + 0.21, at + 0.32, 0.86, 0.94, 1] : [0, 0.12, at * 0.72, at, at + 0.12, 0.72, 0.94, 1]) : fine && rows > 3 ? [0, 0.12, 0.27, 0.43, 0.6, 0.77, 0.92, 1] : [...spread(fine ? 4 : rows, 0, 0.92), 1], outer = tie && tie.side > 0 ? x1 : x0;
+  // Every fold from the heading down: how wide it is there, how far it stands out, and at which height it begins to sink away.
+  const fall = Array.from({ length: folds }, (_, i) => ({ wide: 0.66 + random() * 0.84, out: 0.74 + random() * 0.4, sinks: i > 0 && i < folds - 1 && random() < 0.24 ? 0.3 + random() * 0.4 : -1 })), total = (v: number): number[] => { const loose = 1 - ease(0.35, 0.98, v), stops = [0]; for (const { wide, sinks } of fall) stops.push(stops[stops.length - 1]! + 1 + (wide * (sinks > v ? 1 - 0.38 * ease(0, 0.35, sinks - v) : 1) - 1) * loose); return stops.map((s) => s / stops[folds]!); }, edges = new Map<number, number[]>(), stops = (v: number): number[] => { const had = edges.get(v); if (had) return had; const made = total(v); edges.set(v, made); return made; };
   const point = (u: number, v: number): Vec3 => {
-    const y = y0 + h * v, held = gather(y), head = ease(0.88, 0.99, v), t = u + wander(u * w, y * 0.4) * 0.045 * (1 - head) * Math.sin(u * Math.PI), q = (t * folds + 0.5) * 2 * Math.PI, deep = depth * (pinched ? 1 - 0.42 * head : 1) * (0.82 + 0.18 * sway(u * 5, y * 0.8)) * (1 - 0.35 * held) * (1 + 0.16 * (1 - v));
+    const y = y0 + h * v, held = gather(y), head = ease(0.88, 0.99, v), b = stops(v), i = Math.min(folds - 1, Math.floor(u * folds + 1e-6)), f = u * folds - i, { out, sinks } = fall[i]!, stands = (1 + (out - 1) * (1 - head)) * (sinks > v ? 1 - 0.72 * ease(0, 0.35, sinks - v) : 1);
+    const t = b[i]! + (b[i + 1]! - b[i]!) * f + wander(u * w, y * 0.4) * 0.03 * (1 - head) * Math.sin(u * Math.PI), q = f * 2 * Math.PI, deep = depth * (pinched ? 1 - 0.42 * head : 1) * (0.82 + 0.18 * sway(u * 5, y * 0.8)) * (1 - 0.35 * held) * (1 + 0.24 * (1 - v));
     // Both edges turn to the wall and no fold laps over, so the sunlit back never shows from the room.
-    let x = x0 + w * t + w / folds * 0.07 * Math.sin(2 * q) * (1 - 0.6 * head);
+    let x = x0 + w * t + w * (b[i + 1]! - b[i]!) * 0.05 * Math.sin(2 * q) * (1 - 0.6 * head);
     x = outer + (x - outer) * (1 - 0.62 * held) * (tie ? 1 : 1 + 0.02 * (1 - v));
-    return [x, y, z + deep * Math.cos(q) + held * 0.012];
+    return [x + 0.014 * sway(y * 0.7, 3) * (1 - head) * (tie ? 0 : 1), y + (v < 1e-6 ? 0.009 * (1 + wander(u * w * 1.7, 5)) * Math.min(1, h / 2) : 0), z + deep * stands * (1 - Math.cos(q)) - Math.min(deep, depth) + held * 0.012];
   };
   k.sheet(brush, folds * each, levels.length - 1, (u, v) => { const n = levels.length - 1, i = Math.min(n - 1, Math.floor(v * n + 1e-6)), a = levels[i]!, b = levels[i + 1]!; return point(u, a + (b - a) * (v * n - i)); }, { exact: true, dim: ([, y, c]) => 0.56 + 0.44 * clamp((c - z) / depth * 0.5 + 0.6) - 0.1 * Math.exp(-(Math.pow((y - y1) / 0.05, 2))) });
   // A sash drawn tight around it, higher at the side where it is held.

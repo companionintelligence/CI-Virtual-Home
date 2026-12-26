@@ -58,8 +58,8 @@ export function markOn(house: House, { facing, at, behind }: Pick<Panel, 'facing
 export function paintWalls(house: House, interior: Interior): WallFace[] {
   const { b } = house, planes = new Map<string, Panel[]>(), holes = interior.holes(), floors = floorsOf(house, interior.level), faces: WallFace[] = [];
   for (const p of interior.panels()) {
-    // Partitions under a roof end along its slope and are built with it in mind.
-    if (interior.attic && p.behind.kind === 'screen') continue;
+    // Partitions under a roof end along its slope and are built with it in mind; beside a stair that goes on up they end at the next floor.
+    if (interior.attic && p.behind.kind === 'screen' && !p.cell.well) continue;
     const key = `${p.facing}${p.at.toFixed(4)}`, list = planes.get(key);
     if (list) list.push(p); else planes.set(key, [p]);
   }

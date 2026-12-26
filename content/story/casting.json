@@ -2,7 +2,7 @@
  "v": 2,
  "generated": "2026-10-22",
  "source": "content/story/cast-plan.json, content/houses/*.json and *.plan.json, content/story/roles.json: built by scripts/story/build-casting.mts, never edited by hand",
- "note": "Casting for the persona homes (the houses and the six apartments). Each family has members with an archetype (organiser, builder, gamer, learner, maker, host), a room in this house and an anchor chain that ends in a room or universal role. `members[].anchors` follow roles.json strictly; `anchorGaps` lists furniture roles.json does not yet list. `rooms`, `roles`, `coreSpot` and `homeFlags` are derived from the house files; the validator re-derives counts, so they are informational. `coreWalk` is an approximation (a straight line, no pathfinding): the planner track is authoritative. `house` is internal and never appears on a public surface.",
+ "note": "Casting for the persona homes (the houses and the six apartments). Each family has members with an archetype (organiser, builder, gamer, learner, maker, host), a room in this house and an anchor chain that ends in a room or universal role. `members[].anchors` follow roles.json strictly; `anchorGaps` lists furniture roles.json does not yet list. `rooms`, `roles`, `coreSpot` and `homeFlags` are derived from the house files; the validator re-derives counts, so they are informational. `coreWalk` is an approximation (a straight line, no pathfinding): the planner track is authoritative. `house` is internal and never appears on a public surface. `apart` has the household whose home is designed in the WebGPU program and has no file in content/houses, as far as an entry can be written without one; readers of the lives and the new site take both lists.",
  "households": {
   "solo-or-couple": "Solo, couple, no children at home",
   "young-family": "Young family (children under 13)",
@@ -466,7 +466,7 @@
      "roomRoles": ["living"],
      "anchors": ["couch","room:living"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Marlow"
+     "companion": "Quorum"
     },
     {"id":"kunle","name":"Kunle","age":49,"role":"parent","archetype":"builder","work":"firmware contractor","room":"Garage","level":"l1","roomRoles":["garage"],"anchors":["room:garage"],"sleepsIn":"Primary Bedroom","companion":"Tilly"},
     {"id":"tobi","name":"Tobi","age":17,"role":"teen","archetype":"gamer","work":"sixth form","room":"Loft Bedroom","level":"l4","roomRoles":["bedroom"],"anchors":["bed","room:bedroom"],"sleepsIn":"Loft Bedroom"},
@@ -602,7 +602,7 @@
      "roomRoles": ["living","office"],
      "anchors": ["dining-table","room:office"],
      "sleepsIn": "Primary Suite",
-     "companion": "Sorrel"
+     "companion": "Backstroke"
     },
     {"id":"bence","name":"Bence","age":16,"role":"teen","archetype":"gamer","work":"secondary school","room":"TV Room","level":"l1","roomRoles":["living"],"anchors":["tv","couch","room:living"],"sleepsIn":"East Bedroom"},
     {"id":"reka","name":"Reka","age":13,"role":"teen","archetype":"learner","work":"secondary school","room":"West Bedroom","level":"l2","roomRoles":["bedroom"],"anchors":["bookshelf","room:bedroom"],"sleepsIn":"West Bedroom"}
@@ -713,7 +713,7 @@
      "sleepsIn": "Primary Suite",
      "companion": "Pippin"
     },
-    {"id":"samir","name":"Samir","age":48,"role":"parent","archetype":"builder","work":"technical lead at the studio","room":"Lounge","level":"l1","roomRoles":["living"],"anchors":["room:living"],"sleepsIn":"Primary Suite","companion":"Nutmeg"},
+    {"id":"samir","name":"Samir","age":48,"role":"parent","archetype":"builder","work":"technical lead at the studio","room":"Lounge","level":"l1","roomRoles":["living"],"anchors":["room:living"],"sleepsIn":"Primary Suite","companion":"Belfry"},
     {"id":"yasmin","name":"Yasmin","age":20,"role":"adult-child","archetype":"learner","work":"university student","room":"Bedroom Two","level":"l2","roomRoles":["bedroom"],"anchors":["room:bedroom"],"sleepsIn":"Bedroom Two"}
    ],
    "signatureApps": ["ci-openclaw","twenty","nextcloud","forgejo","open-webui","wallos","drawio"],
@@ -954,7 +954,7 @@
      "roomRoles": ["living","office"],
      "anchors": ["couch","room:office"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Fennel"
+     "companion": "Baton"
     },
     {
      "id": "dawit",
@@ -1322,7 +1322,7 @@
      "roomRoles": ["kitchen","dining"],
      "anchors": ["dining-table","room:dining"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Cricket"
+     "companion": "Mitten"
     },
     {
      "id": "duc",
@@ -2164,7 +2164,7 @@
      "roomRoles": ["office"],
      "anchors": ["desk","couch","room:office"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Saffron"
+     "companion": "Retort"
     },
     {
      "id": "hagop",
@@ -2178,7 +2178,7 @@
      "roomRoles": ["living"],
      "anchors": ["room:living"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Walnut"
+     "companion": "Strop"
     },
     {"id":"nare","name":"Nare","age":11,"role":"child","archetype":"learner","work":"primary school","room":"Guest Bedroom","level":"l1","roomRoles":["bedroom"],"anchors":["room:bedroom"],"sleepsIn":"Guest Bedroom"}
    ],
@@ -2526,7 +2526,7 @@
      "roomRoles": ["kitchen"],
      "anchors": ["fridge","range","room:kitchen"],
      "sleepsIn": "Primary Suite",
-     "companion": "Cinnamon"
+     "companion": "Jumpseat"
     },
     {
      "id": "haruo",
@@ -2540,7 +2540,7 @@
      "roomRoles": ["living"],
      "anchors": ["music","room:living"],
      "sleepsIn": "Primary Suite",
-     "companion": "Sesame"
+     "companion": "Legend"
     },
     {
      "id": "emi",
@@ -2554,7 +2554,7 @@
      "roomRoles": ["bedroom"],
      "anchors": ["desk","room:bedroom"],
      "sleepsIn": "Bedroom Two",
-     "companion": "Chestnut"
+     "companion": "Elbow"
     },
     {"id":"kenji","name":"Kenji","age":9,"role":"child","archetype":"learner","work":"primary school","room":"Bedroom Three","level":"l2","roomRoles":["bedroom"],"anchors":["desk","room:bedroom"],"sleepsIn":"Bedroom Three"},
     {"id":"sora","name":"Sora","age":0,"role":"baby","archetype":null,"room":"Nursery","level":"l2","roomRoles":["bedroom","kids"],"anchors":["room:bedroom"],"sleepsIn":"Nursery"}
@@ -2797,7 +2797,7 @@
      "roomRoles": ["office"],
      "anchors": ["desk","room:office"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Quince"
+     "companion": "Witness"
     },
     {
      "id": "kian",
@@ -2811,7 +2811,7 @@
      "roomRoles": ["bedroom"],
      "anchors": ["music","room:bedroom"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Plum"
+     "companion": "Fret"
     }
    ],
    "signatureApps": ["ci-hermes","ci-planning","opnform","navidrome","audiomass","baikal","vaultwarden"],
@@ -3162,7 +3162,7 @@
      "roomRoles": ["living"],
      "anchors": ["desk","couch","room:living"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Sorbet"
+     "companion": "Spoilsport"
     },
     {
      "id": "rohan",
@@ -3390,7 +3390,7 @@
    "fitNote": "The spec has no bedroom: the stories are daytime only and never show anyone asleep.",
    "members": [
     {"id":"malia","name":"Malia","age":44,"role":"partner","archetype":"maker","work":"botanical illustrator","room":"Sunroom","level":"l1","roomRoles":["living"],"anchors":["easel","room:living"],"companion":"Marigold"},
-    {"id":"sione","name":"Sione","age":46,"role":"partner","archetype":"builder","work":"freelance web developer","room":"Study","level":"l1","roomRoles":["office"],"anchors":["desk","room:office"],"companion":"Chai"}
+    {"id":"sione","name":"Sione","age":46,"role":"partner","archetype":"builder","work":"freelance web developer","room":"Study","level":"l1","roomRoles":["office"],"anchors":["desk","room:office"],"companion":"Canopy"}
    ],
    "signatureApps": ["ci-memory","inkscape","immich","n8n","wordpress","open-webui","wallos"],
    "beatApps": {
@@ -3491,7 +3491,7 @@
      "roomRoles": ["kitchen"],
      "anchors": ["kitchen-island","fridge","range","room:kitchen"],
      "sleepsIn": "Primary Suite",
-     "companion": "Cardamom"
+     "companion": "Dugout"
     },
     {
      "id": "jaswinder",
@@ -3505,7 +3505,7 @@
      "roomRoles": ["living"],
      "anchors": ["couch","room:living"],
      "sleepsIn": "Primary Suite",
-     "companion": "Cumin"
+     "companion": "Moraine"
     }
    ],
    "signatureApps": ["ci-hermes","immich","jellyfin","home-assistant","hortusfox","airtrail","firefly-iii"],
@@ -3722,7 +3722,7 @@
      "roomRoles": ["living"],
      "anchors": ["room:living"],
      "sleepsIn": "Sleeping Platform",
-     "companion": "Pomelo"
+     "companion": "Hyphen"
     },
     {
      "id": "ximena",
@@ -3736,7 +3736,7 @@
      "roomRoles": ["office","garage"],
      "anchors": ["desk","bookshelf","room:office"],
      "sleepsIn": "Sleeping Platform",
-     "companion": "Cacao"
+     "companion": "Squeegee"
     }
    ],
    "signatureApps": ["ci-memory","penpot","photoprism","ghost","baserow","invoice-ninja","postiz"],
@@ -3849,7 +3849,7 @@
      "roomRoles": ["living"],
      "anchors": ["room:living"],
      "sleepsIn": "Bedroom",
-     "companion": "Sumac"
+     "companion": "Margin"
     },
     {
      "id": "saeed",
@@ -3863,7 +3863,7 @@
      "roomRoles": ["office"],
      "anchors": ["desk","bookshelf","room:office"],
      "sleepsIn": "Bedroom",
-     "companion": "Barberry"
+     "companion": "Footnote"
     }
    ],
    "signatureApps": ["ci-hermes","invoice-ninja","obsidian","umami","hi-events","twenty","archivebox"],
@@ -3990,7 +3990,7 @@
      "roomRoles": ["office"],
      "anchors": ["desk","room:office"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Rooibos"
+     "companion": "Soapbox"
     },
     {
      "id": "matthias",
@@ -4004,7 +4004,7 @@
      "roomRoles": ["dining"],
      "anchors": ["dining-table","room:dining"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Caraway"
+     "companion": "Castor"
     },
     {"id":"tamsin","name":"Tamsin","age":6,"role":"child","archetype":"maker","work":"primary school","room":"Kids' Room","level":"l2","roomRoles":["bedroom","kids"],"anchors":["easel","desk","room:bedroom"],"sleepsIn":"Kids' Room"}
    ],
@@ -4119,7 +4119,7 @@
      "roomRoles": ["office"],
      "anchors": ["desk","bookshelf","room:office"],
      "sleepsIn": "Primary Suite",
-     "companion": "Paprika"
+     "companion": "Proviso"
     },
     {
      "id": "takumi",
@@ -4133,7 +4133,7 @@
      "roomRoles": ["living","office"],
      "anchors": ["desk","bookshelf","room:office"],
      "sleepsIn": "Primary Suite",
-     "companion": "Matcha"
+     "companion": "Mudguard"
     },
     {"id":"anouk","name":"Anouk","age":16,"role":"teen","archetype":"gamer","work":"sixth form","room":"Living Room","level":"l3","roomRoles":["living"],"anchors":["couch","room:living"],"sleepsIn":"Bedroom Two"},
     {"id":"yara","name":"Yara","age":14,"role":"teen","archetype":"learner","work":"secondary school","room":"Bedroom Three","level":"l3","roomRoles":["bedroom"],"anchors":["room:bedroom"],"sleepsIn":"Bedroom Three"}
@@ -4255,7 +4255,7 @@
      "roomRoles": ["office"],
      "anchors": ["desk","bookshelf","room:office"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Tamarind"
+     "companion": "Smudge"
     },
     {
      "id": "anwen",
@@ -4269,7 +4269,7 @@
      "roomRoles": ["kitchen"],
      "anchors": ["fridge","range","room:kitchen"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Fenugreek"
+     "companion": "Ballast"
     },
     {"id":"petra","name":"Petra","age":9,"role":"child","archetype":"learner","work":"primary school","room":"Grandchild's Bedroom","level":"l1","roomRoles":["bedroom","kids"],"anchors":["desk","room:kids"],"sleepsIn":"Grandchild's Bedroom"}
    ],
@@ -4375,7 +4375,7 @@
      "roomRoles": ["kitchen","dining"],
      "anchors": ["dining-table","kitchen-island","room:dining"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Clove"
+     "companion": "Syllable"
     },
     {
      "id": "chike",
@@ -4389,7 +4389,7 @@
      "roomRoles": ["office"],
      "anchors": ["desk","room:office"],
      "sleepsIn": "Primary Bedroom",
-     "companion": "Cassia"
+     "companion": "Landmark"
     },
     {"id":"ayaan","name":"Ayaan","age":13,"role":"teen","archetype":"learner","work":"secondary school","room":"Bedroom Two","level":"l3","roomRoles":["bedroom"],"anchors":["room:bedroom"],"sleepsIn":"Bedroom Two"},
     {"id":"dmitri","name":"Dmitri","age":16,"role":"teen","archetype":"gamer","work":"sixth form","room":"Living Room","level":"l2","roomRoles":["living"],"anchors":["desk","couch","room:living"],"sleepsIn":"Bedroom Three"}
@@ -4479,6 +4479,61 @@
    "categoryHints": ["home","food","iot","productivity","privacy","kids","media"],
    "anchorsToUse": ["oval-dining-table/kitchen-and-dining/1","breakfast-bar/kitchen-and-dining/1","writing-desk/study-landing/1","tuxedo-sofa/living-room/1"],
    "eyelessAnchors": []
+  }
+ ],
+ "apart": [
+  {
+   "slug": "sneath",
+   "house": "coastal-hillside",
+   "surname": "Sneath",
+   "place": "Kettle Head",
+   "address": {
+    "line": "1 Lookout Lane",
+    "place": "Kettle Head"
+   },
+   "business": false,
+   "businessText": null,
+   "narrator": "v-storyteller-m",
+   "tenure": "owner",
+   "storeys": 2,
+   "areaSqm": 264,
+   "homeStyle": "modern",
+   "household_text": "Three grown siblings who inherited the house from their mother, its architect, and take turns in it, four months each. The ranger of the coast path lives in the storey below, all the year round.",
+   "care": "What they write in the house book stays on the Core, and nothing under it says who has read it.",
+   "reason": "One bedroom, a study with a door that shuts, and a glass wall in front of which one person can be alone: a house that three grown siblings can only have in turns.",
+   "fitNote": "The bedroom is for whoever has the house. Halima sleeps in the storey below, which the size counts and today's drawing does not show yet; until it does, she is found in the great room.",
+   "members": [
+    {
+     "id": "corin",
+     "name": "Corin",
+     "age": 58,
+     "role": "housemate",
+     "archetype": "collector",
+     "work": "demolition engineer with a firm of four",
+     "room": "Living, dining and kitchen",
+     "companion": "Thrift",
+     "runtime": "OpenClaw",
+     "voice": "v-deep-m",
+     "sleepsIn": "Bedroom"
+    },
+    {"id":"tilda","name":"Tilda","age":54,"role":"housemate","archetype":"housemate","work":"ocularist, paints eyes","room":"Living, dining and kitchen","sleepsIn":"Bedroom"},
+    {"id":"ansel","name":"Ansel","age":49,"role":"housemate","archetype":"translator","work":"sign-language interpreter","room":"Living, dining and kitchen","sleepsIn":"Bedroom"},
+    {"id":"halima","name":"Halima","age":40,"role":"housemate","archetype":"host","work":"ranger of the coast path","room":"Living, dining and kitchen","companion":"Turnstone","runtime":"Hermes","voice":"v-clear-f"}
+   ],
+   "signatureApps": ["ci-hermes","ci-openclaw","bookstack","home-assistant","jellyfin","paperless","docuseal"],
+   "beatApps": {
+    "food": "mealie"
+   },
+   "coreRoom": "Study",
+   "coreSpot": {
+    "room": "Study",
+    "surface": "desk",
+    "furniture": "office-desk"
+   },
+   "frontDoor": {
+    "side": "N",
+    "aboveGround": false
+   }
   }
  ]
 }

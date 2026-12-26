@@ -1,9 +1,10 @@
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, MeshBasicNodeMaterial, RepeatWrapping, RGBAFormat, UnsignedByteType, type CubeTexture, type Node, type Texture } from 'three/webgpu';
-import { Fn, attribute, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cos, cubeTexture, dFdx, dFdy, dot, exp, exp2, float, floor, fract, length, log2, max, mix, mod, normalize, positionLocal, positionWorld, pow, reflect, screenUV, sin, smoothstep, texture, time, vec2, vec3, vec4 } from 'three/tsl';
+import { Fn, attribute, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cos, cubeTexture, dFdx, dFdy, dot, exp, exp2, float, floor, fract, length, log2, max, mix, mod, normalWorldGeometry, normalize, positionLocal, positionWorld, pow, reflect, screenUV, sin, smoothstep, texture, time, vec2, vec3, vec4 } from 'three/tsl';
 import { lux } from '../../core/photometry';
 import { seeded } from '../../scene/noise';
 import type { RoomProbe } from './bpcemNode';
-import { windowFilm } from '../toneMapping';
+import { lapping, pelted, rainRings } from '../../scene/living/wet';
+import { windowLight } from '../toneMapping';
 import type { HeightFog } from './heightFogNode';
 import type { SkyUniforms } from './skyNode';
 
@@ -74,6 +75,7 @@ export interface PoolWaterOptions {
   pond?: boolean;
   /** Mirror image of the terrace, sampled with the ripples' offset; null reflects the court's probe. */
   planar?: ((offset: V2) => V3) | null;
+  /** Whether rain falls on it. */ living?: boolean;
 }
 
 /** What `planar` multiplies its offset by, see `HomeGenerator.buildWater`. */
@@ -87,15 +89,15 @@ const RAYS = [-1.25, -0.52, 0, 0.52, 1.25] as const;
  * Pool surface. Reflection and in-scattered light are composited over the tiles below with premultiplied alpha, which needs no
  * copy of the frame, so both eyes and tile-based GPUs are safe. What the water takes out of the color of the tiles is in their own.
  */
-export function poolWaterMaterial({ variant, ripples, sky, court, depth, lamps, pond = false, planar = null }: PoolWaterOptions): MeshBasicNodeMaterial {
+export function poolWaterMaterial({ variant, ripples, sky, court, depth, lamps, pond = false, planar = null, living = false }: PoolWaterOptions): MeshBasicNodeMaterial {
   const material = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, premultipliedAlpha: true, fog: false });
   material.name = 'pool-water';
   material.outputNode = Fn(() => {
     const toEye = normalize(cameraPosition.sub(positionWorld)).toVar(), at = positionWorld.xz as unknown as V2, span = max(length(dFdx(at)), length(dFdy(at))).toVar();
-    const slope = rippleSlope(ripples, at, pond ? 3.4 : 2.6, pond ? 0.07 : 0.11, variant).mul(pond ? 0.075 : 0.19).toVar();
+    const slope = rippleSlope(ripples, at, pond ? 3.4 : 2.6, pond ? 0.07 : 0.11, variant).mul(pond ? 0.075 : 0.19).add(living ? rainRings(at, span as unknown as F) : 0).toVar();
     const normal = normalize(vec3(slope.x.negate(), 1, slope.y.negate())).toVar(), cosine = max(dot(normal, toEye), 0.02).toVar();
     // Ripples too small for the pixel hold the mirror back where one looks along the water, and smear what it shows.
-    const rough = smoothstep(0.004, 0.14, span).mul(pond ? 0.045 : 0.06).add(0.012).toVar(), f = mirroring(cosine as unknown as F, rough as unknown as F).toVar();
+    const rough = smoothstep(0.004, 0.14, span).mul(pond ? 0.045 : 0.06).add(0.012).add(living ? pelted(span as unknown as F).mul(0.06) : 0).toVar(), f = mirroring(cosine as unknown as F, rough as unknown as F).toVar();
     const bounced = reflect(toEye.negate(), normal).toVar(), up = normalize(vec3(bounced.x, bounced.y.abs().add(planar ? 0 : rough), bounced.z)).toVar();
     let mirrored: V3;
     if (planar) {
@@ -120,7 +122,7 @@ export function poolWaterMaterial({ variant, ripples, sky, court, depth, lamps, 
     const facing = dot(slope, sky.lightDirection.xz).mul(pond ? -4 : -3.2).clamp(-0.4, 0.8).add(1), body = (pond ? vec3(0.02, 0.034, 0.02) : vec3(0.012, 0.13, 0.18)).mul(facing).mul(sky.groundLuminance.mul(1 / 0.17)).add(vec3(0.005, 0.055, 0.082).mul(lamps).mul(slope.x.add(slope.y.mul(0.6)).mul(5.5).add(1).clamp(0.4, 2))).mul(clear.oneMinus());
     const color = vec3(mirrored).mul(f).add(body.mul(f.oneMinus())).add(glint(up as unknown as V3, sky, float(variant === 'mobile' ? 900 : 2600) as unknown as F).mul(f));
     // It lies outdoors, and from a room all of that is held back.
-    return vec4(color.mul(windowFilm), clear.mul(f.oneMinus()).oneMinus());
+    return vec4(color.mul(windowLight), clear.mul(f.oneMinus()).oneMinus());
   })();
   return material;
 }
@@ -128,9 +130,10 @@ export function poolWaterMaterial({ variant, ripples, sky, court, depth, lamps, 
 export interface OpenWaterOptions {
   variant: WaterVariant; ripples: Texture; sky: SkyUniforms; skyCube: CubeTexture; fog: HeightFog;
   /** Height of the surface. */ level: number;
-  /** 1 for the sea, less for sheltered water. */ waves: number;
+  /** 1 for the sea, less for sheltered water. */ waves: number; /** Hardly a breath of wind. */ calm?: boolean;
   /** What stands around the water, caught from its middle; without it only the sky is mirrored. */ around?: RoomProbe | null;
   /** Whether the ground shows through the shallows. Needs the ground under it to be drawn, and an attribute `depth`. */ clear: boolean;
+  /** Whether it laps at its bank and rain falls on it. */ living?: boolean;
 }
 
 /** Where water open to the horizon begins to rise toward the eye's own height, and where it gets there, in metres from the home. */
@@ -143,7 +146,7 @@ export const MURK = { fresh: [0.012, 0.033, 0.031], sea: [0.006, 0.034, 0.05] } 
  * is too small to see roughens the mirror instead. It hazes itself, with the very sky it runs into, so that no line is left where they
  * meet. Composited with premultiplied alpha where the ground shows through; that takes no copy of the frame.
  */
-export function openWaterMaterial({ variant, ripples, sky, skyCube, fog, level, waves, around = null, clear }: OpenWaterOptions): MeshBasicNodeMaterial {
+export function openWaterMaterial({ variant, ripples, sky, skyCube, fog, level, waves, calm = false, around = null, clear, living = false }: OpenWaterOptions): MeshBasicNodeMaterial {
   const material = new MeshBasicNodeMaterial({ transparent: clear, depthWrite: !clear, premultipliedAlpha: true, fog: false }), desktop = variant === 'desktop', open = waves > 0.5;
   material.name = 'open-water';
   // Looking along the water, a pixel is many times as deep as it is wide.
@@ -151,7 +154,7 @@ export function openWaterMaterial({ variant, ripples, sky, skyCube, fog, level, 
   if (open) material.positionNode = vec3(positionLocal.x, mix(positionLocal.y, max(cameraPosition.y.add(9), positionLocal.y), smoothstep(HORIZON.from, HORIZON.to, length(positionLocal.xz))), positionLocal.z);
   const above = (direction: V3): V3 => cubeTexture(skyCube, direction).level(0 as unknown as F).rgb as unknown as V3;
   material.outputNode = Fn(() => {
-    const away = cameraPosition.sub(positionWorld).toVar(), distance = (length(away) as unknown as F).toVar(), toEye = away.div(distance).toVar(), at = positionWorld.xz as unknown as V2, depth = clear ? attribute<'float'>('depth', 'float').toVar() : float(9);
+    const away = cameraPosition.sub(positionWorld).toVar(), distance = (length(away) as unknown as F).toVar(), toEye = away.div(distance).toVar(), at = positionWorld.xz as unknown as V2, depth = clear ? attribute<'float'>('depth', 'float').add(living ? lapping(at) : 0).toVar() : float(9);
     // The sides of a pixel on the water. The gradients are taken once and scaled, or they would jump where the wave size does.
     const dx = dFdx(at).toVar(), dy = dFdy(at).toVar(), wide = length(dx).toVar(), tall = length(dy).toVar(), span = max(wide, tall).toVar(), octave = log2(max(wide.mul(tall).sqrt().mul(open ? 2.2 : 1.3), 1)).toVar(), size = exp2(floor(octave)).toVar();
     const read = (tile: F, x: number, y: number, speed: number): Node<'vec4'> => texture(ripples, at.div(tile).add(vec2(x, y).mul(time.mul(speed).div(tile)))).grad(dx.div(tile), dy.div(tile)) as unknown as Node<'vec4'>;
@@ -160,12 +163,12 @@ export function openWaterMaterial({ variant, ripples, sky, skyCube, fog, level, 
     // Close by, wavelets a hand's breadth long.
     const near = smoothstep(open ? 6 : 20, open ? 46 : 120, distance).oneMinus().toVar(), fine = rippleSlope(ripples, at, open ? 4.3 : 1.7, open ? 0.32 : 0.2, variant).mul(near);
     // Breezes roughen whole patches while others lie like glass.
-    const gust = texture(ripples, at.div(open ? 260 : 118).add(time.mul(0.0009))).x.mul(0.62).add(texture(ripples, at.div(open ? 97 : 47).sub(time.mul(0.0014))).y.mul(0.38)), breeze = smoothstep(0.36, 0.66, gust).toVar(), wind = breeze.mul(0.95).add(0.2).mul(smoothstep(0, 0.35, depth).mul(0.8).add(0.2)).toVar();
+    const gust = texture(ripples, at.div(open ? 260 : 118).add(time.mul(0.0009))).x.mul(0.62).add(texture(ripples, at.div(open ? 97 : 47).sub(time.mul(0.0014))).y.mul(0.38)), breeze = smoothstep(0.36, 0.66, gust).toVar(), wind = breeze.mul(calm ? 0.24 : 0.95).add(calm ? 0.07 : 0.2).mul(smoothstep(0, 0.35, depth).mul(0.8).add(0.2)).toVar();
     // Far off, where a pixel holds many ripples, the long ones have to show by themselves.
     // From above there is no far shore to mirror, and the flanks of the ripples alone tell that it is water.
-    const slope = rolling.mul(open ? float(0.2 + waves * 0.22) : smoothstep(22, 90, distance).mul(0.3).add(0.2).mul(smoothstep(0.3, 0.75, toEye.y).mul(1.6).add(1))).add(fine.mul(0.29)).mul(wind).toVar(), normal = normalize(vec3(slope.x.negate(), 1, slope.y.negate())).toVar(), cosine = max(dot(normal, toEye), 0.012).toVar();
+    const slope = rolling.mul(open ? float(0.2 + waves * 0.22) : smoothstep(22, 90, distance).mul(0.3).add(0.2).mul(smoothstep(0.3, 0.75, toEye.y).mul(1.6).add(1))).add(fine.mul(0.29)).mul(wind).add(living ? rainRings(at, span as unknown as F) : 0).toVar(), normal = normalize(vec3(slope.x.negate(), 1, slope.y.negate())).toVar(), cosine = max(dot(normal, toEye), 0.012).toVar();
     // Slopes too small for the pixel also turn the mirror toward higher sky.
-    const rough = float(0.03 + waves * 0.12).mul(wind).mul(smoothstep(0.02, 1.6, span).mul(0.8).add(0.2)).toVar(), many = smoothstep(0.05, 2.4, span).toVar();
+    const rough = float(0.03 + waves * 0.12).mul(wind).mul(smoothstep(0.02, 1.6, span).mul(0.8).add(0.2)).add(living ? pelted(span as unknown as F).mul(0.13) : 0).toVar(), many = smoothstep(0.05, 2.4, span).toVar();
     // Of the ripples in a far pixel the eye sees the sides that face it. They mirror less, and a sky higher up, so water is dark where the wind is and bright where it lies still.
     const f = mirroring(cosine.add(rough.mul(many).mul(1.7)) as unknown as F, rough as unknown as F).toVar();
     const bounced = reflect(toEye.negate(), normal).toVar(), rise = bounced.y.abs().add(rough.mul(many.mul(0.7).add(0.9))).add(0.004).add(open ? 0 : breeze.mul(0.42).add(0.08).mul(many)).max(open ? 0 : toEye.y.mul(0.85)).toVar(), toward = (y: Node<'float'>): V3 => normalize(vec3(bounced.x, y, bounced.z)) as unknown as V3, up = toward(rise).toVar() as unknown as V3, light = sky.groundLuminance.mul(1 / 0.17).toVar();
@@ -189,7 +192,7 @@ export function openWaterMaterial({ variant, ripples, sky, skyCube, fog, level, 
     }
     // Toward the horizon the path through the air grows without end, whatever the mesh does.
     const path = max(distance, max(cameraPosition.y.sub(level), 0.5).div(max(toEye.y, 1e-5))), air = above(normalize(vec3(toEye.x.negate(), 0.014, toEye.z.negate())) as unknown as V3), hazed = exp(path.mul(fog.density).mul(-0.9)).oneMinus().mul(smoothstep(HORIZON.from, HORIZON.to, distance).mul(0.22).add(0.78));
-    color = mix(color, air.mul(alpha), hazed).mul(windowFilm) as unknown as typeof color;
+    color = mix(color, air.mul(alpha), hazed).mul(windowLight) as unknown as typeof color;
     // Where the bed comes up the sheet fades out instead of ending in a line.
     const edge = clear ? smoothstep(-0.005, 0.05, depth) : float(1);
     return vec4(color.mul(edge), alpha.mul(edge));
@@ -233,7 +236,9 @@ export const causticLight = (albedo: V3, options: CausticOptions): V3 => Fn(() =
 
 /** Faint shimmer thrown up from the pool onto a soffit or ceiling nearby. */
 export const shimmerLight = (albedo: V3, center: V2, reach: F, { sky, sunLux, lamps }: CausticOptions): V3 => Fn(() => {
-  const near = smoothstep(reach, reach.mul(0.25), length(positionWorld.xz.sub(center))), focus = causticPattern(positionWorld.xz.mul(0.6) as unknown as V2, time.mul(0.6) as unknown as F);
+  const near = smoothstep(reach, reach.mul(0.25), length(positionWorld.xz.sub(center))), n = normalWorldGeometry, wall = n.y.abs().oneMinus().max(0);
+  // A wall takes the pattern as if it were folded down onto the water. Seen from above alone it would be the same all the way up, and draw bars.
+  const focus = causticPattern(positionWorld.xz.add(n.xz.mul(wall).mul(positionWorld.y)).mul(0.6) as unknown as V2, time.mul(0.6) as unknown as F);
   return vec3(albedo).mul(focus.mul(focus)).mul(near).mul(vec3(1, 0.95, 0.85).mul(sunLux.mul(sky.lightDirection.y.max(0))).mul(0.02 / Math.PI).add(vec3(0.3, 0.8, 1).mul(lamps).mul(0.006)));
 })() as unknown as V3;
 

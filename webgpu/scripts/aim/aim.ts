@@ -2,7 +2,7 @@ import { facing, headingOf } from '../../src/navigation/pose';
 import type { Site } from '../../src/navigation/Site';
 import { markOf, tellingPlaces, type RoleTable, type StoryPlace } from '../../src/player/places';
 import type { Story } from '../../src/player/story';
-import { findView, Outside, spotsFor, wishFor, type StopView, type Wish } from '../../src/player/views';
+import { findView, free, Outside, spotsFor, wishFor, type StopView, type Wish } from '../../src/player/views';
 import { blocking } from '../../src/scene/foliage/crowns';
 import type { Aabb, Vec3 } from '../../src/scene/geometry/MeshBuilder';
 import type { HomePlan } from '../../src/scene/plan';
@@ -37,6 +37,9 @@ const SCREENS = /television|(^|-)tv/, BEFORE = 0.35;
 /** The share of the usual distance that is tried when nothing is seen from there. */
 const CLOSER = 0.5;
 
+/** A camera is written down in whole centimetres. The player has to be able to stand there as well: a spot on the edge of a room may round to the other side of it. */
+export const written = (eye: Readonly<Vec3>): Vec3 => eye.map((v) => Math.round(v * 100) / 100) as unknown as Vec3;
+
 export interface Look { eye: Vec3; total: number; /** Shares of the subject seen, and of the picture taken by what is nearer. */ seen: number; near: number; /** Part of the picture. */ fills: number }
 export interface Aimed { beat: string; type: string; view: StopView | null; /** What the player finds by itself, and what was found here. */ usual: Look | null; best: Look | null; /** Which of its places it is told at: 0 for the one that is meant. */ nth: number }
 
@@ -60,7 +63,7 @@ export function aimStory(story: Story, plan: HomePlan, places: readonly StoryPla
         for (const { eye, score } of spotsFor(site, { ...wish, reach: wish.reach * near }, site.ground, before, lying ? LYING : TRIES).sort((a, b) => b.score - a.score)) {
           if (best && score + SEEN + OTHERS + LARGE <= best.total) break;
           const look = judge(eye, score, best?.total);
-          if (look && look.seen >= LEAST && (!best || look.total > best.total) && (wish.inside || outside.open(eye, wish.focus))) best = look;
+          if (look && look.seen >= LEAST && (!best || look.total > best.total) && (wish.inside || outside.open(eye, wish.focus)) && free(site, written(eye), wish.inside, 0.2)) best = look;
         }
         if (best) break;
       }

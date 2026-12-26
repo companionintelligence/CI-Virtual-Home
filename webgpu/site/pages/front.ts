@@ -10,12 +10,14 @@ import { offices, questionsIn } from '../data/directory.ts';
 import { HERO, homeByFamily, homes } from '../data/homes.ts';
 import type { Home } from '../data/homes.ts';
 import { SITE, links } from '../data/links.ts';
+import { lifeAt } from '../data/lives.ts';
 import { highlights, momentsOf } from '../data/moments.ts';
 import type { Moment } from '../data/moments.ts';
 import { above, apart } from '../data/opened.ts';
 import type { Place } from '../data/opened.ts';
 import { besides, categories, count, featured, kinds, pairs, proof, strip } from '../data/pairs.ts';
 import type { Pair } from '../data/pairs.ts';
+import { somebodies } from '../data/people.ts';
 import { PREVIEW, picture, render } from '../data/pictures.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
 import { capital, numberWord } from '../data/words.ts';
@@ -97,16 +99,29 @@ function rented(ctx: Ctx): Html {
   <div class="answers">${all.map((a, i) => answer(ctx, a, i))}<p class="vh" role="status" data-said></p></div></div>`);
 }
 
+/** Three of the people whose lives the site tells, in three kinds of work and as many houses as there are. */
+function like(ctx: Ctx): Html | false {
+  const told = somebodies.filter(s => s.says && !s.company), three: typeof told = [];
+  for (const other of [(s: (typeof told)[number]) => three.every(t => t.house !== s.house && t.does[0] !== s.does[0]), (s: (typeof told)[number]) => three.every(t => t.does[0] !== s.does[0]), () => true])
+    for (const s of told) if (three.length < 3 && !three.includes(s) && other(s)) three.push(s);
+  return three.length === 3 && section({
+    id: 'people', eyebrow: 'The people', title: 'Find somebody like you', cls: 'like',
+    lede: 'By what they do all day, when they work, whom they live with and what they rent.',
+    aside: html`<p class="actions">${button(at(ctx, 'people'), 'See all the people')}${button(at(ctx, 'county'), 'See where they all live', { look: 'link' })}</p>`,
+  }, html`<ul class="like-three">${three.map(s => html`<li style="--disc:var(--${s.colour})"><q>${s.says}</q><div><span class="disc" aria-hidden="true">${s.initial}</span><p><b><a class="cover" href="${at(ctx, s.path)}" data-campaign>${s.name}</a></b> ${s.age}<span>${s.job}</span><span>${s.house}${s.town && `, ${s.town}`}</span></p></div></li>`)}</ul>`);
+}
+
 function films(ctx: Ctx): Html {
   const shown = homes.filter((h): h is Home & { feature: NonNullable<Home['feature']> } => !!h.feature);
   return section({
     id: 'films', eyebrow: `${capital(numberWord(shown.length))} short films`, title: 'Watch one job come home', cls: 'films-band',
-    lede: 'Each film shows one task in one home and names the app that does it. Then try the task yourself in the room.',
+    // A film was made with the people of the old story. Where its home shows its life now, somebody else lives there.
+    lede: `Each film shows one task in one home and names the app that does it. ${shown.some(h => lifeAt(h.id)) ? 'The people in them are an earlier cast.' : 'Then try the task yourself in the room.'}`,
   }, html`<ul class="films rail">${shown.map((h) => {
     const s = uncloud[h.id as keyof typeof uncloud], inside = picture(h.id, 'inside') ?? picture(h.id, 'wide')!;
     return html`<li class="film" data-film>
     <a class="film-play" href="${at(ctx, h.feature.film)}" aria-label="Play the film. ${h.feature.hook}">${img(ctx, inside, { sizes: '(max-width: 900px) 72vw, 20vw' })}<span class="film-mark">${icon('play')}</span></a>
-    <div class="film-text"><p class="home-family">${s.person} at ${h.name}</p><h3>${h.feature.hook}</h3>${pairLine(ctx, h.feature.appId, s.app, s.alternative)}<p class="film-line">${h.feature.description}</p>
+    <div class="film-text"><p class="home-family">${lifeAt(h.id) ? html`${h.name}, with an earlier cast` : html`${s.person} at ${h.name}`}</p><h3>${h.feature.hook}</h3>${pairLine(ctx, h.feature.appId, s.app, s.alternative)}${!lifeAt(h.id) && html`<p class="film-line">${h.feature.description}</p>`}
       <p class="moment-go"><a href="${tour(ctx, { home: h.id, family: h.family.slug, beat: h.feature.beat })}" data-campaign aria-label="Try it in 3D at ${h.name}">${icon('cube')}Try it in 3D</a></p></div></li>`;
   })}</ul>`);
 }
@@ -162,7 +177,7 @@ export function frontPage(ctx: Ctx): Page {
     }],
     // An address that names a home or an office goes to the player, as it always has.
     first: `(function(q){if(q.get('home')||q.get('office'))location.replace('tour'+location.search)})(new URLSearchParams(location.search))`,
-    body: html`${hero(ctx)}${rented(ctx)}${films(ctx)}${gallery(ctx)}${coreBand(ctx, { title: 'One small computer runs the house', shown: HERO })}${hubBand(ctx)}${store(ctx)}${memoryBand(ctx)}${agentsBand(ctx, featured.slice(0, 3).map(s => homeByFamily.get(s)!.family), { double: true, names: true })}${toolsBand(ctx)}${OFFICES_PUBLIC && work(ctx)}${startBand()}${closing({ body: claim('who-for') })}
+    body: html`${hero(ctx)}${like(ctx)}${rented(ctx)}${films(ctx)}${gallery(ctx)}${coreBand(ctx, { title: 'One small computer runs the house', shown: HERO })}${hubBand(ctx)}${store(ctx)}${memoryBand(ctx)}${agentsBand(ctx, featured.slice(0, 3).map(s => homeByFamily.get(s)!.family), { double: true, names: true })}${toolsBand(ctx)}${OFFICES_PUBLIC && work(ctx)}${startBand()}${closing({ body: claim('who-for') })}
 <dialog class="player" data-player aria-label="Film"><button type="button" class="player-close" data-close aria-label="Close">${icon('close')}</button><video controls playsinline preload="none" width="540" height="960"></video><p class="player-fail" hidden>Video unavailable. You can still step inside the home.</p><p class="actions"></p></dialog>`,
     fine: ['fictional-family', ...(OFFICES_PUBLIC ? ['fictional-company'] : []), 'synthetic-voice'],
   };

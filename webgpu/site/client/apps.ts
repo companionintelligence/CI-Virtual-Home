@@ -39,8 +39,8 @@ if (form && list) {
   const deepen = (): void => {
     if (whole) return;
     whole = true;
-    directory().then(({ stories }) => {
-      const byId = new Map(stories.map(s => [s.id, s]));
+    directory().then(({ stories, scenes }) => {
+      const byId = new Map([...stories, ...scenes ?? []].map(s => [s.id, s]));
       for (const e of entries) { const s = byId.get(e.id); if (s) e.words += ` ${folded(`${s.action} ${s.outcome}`)}`; }
       if (search.value) filter();
     }, () => { whole = false; });
@@ -66,8 +66,8 @@ if (panel && body) {
     const where = data.places.find(p => p.id === s.place);
     body.replaceChildren(
       make('div', { class: 'panel-top' }, logoOf(s), make('div', {}, make('h2', {}, s.name), against(s) && make('p', {}, against(s)))),
-      make('p', { class: 'panel-hook' }, s.hook), make('p', { class: 'panel-place' }, `${where ? `${where.name}, ${s.room.toLowerCase()}` : 'At work'}. ${s.family ? 'Fictional family. Real software.' : 'Fictional company. Real software.'}`),
-      ...tell(s, data.checked, !!where));
+      make('p', { class: 'panel-hook' }, s.hook), make('p', { class: 'panel-place' }, `${s.loose ? 'At home' : where ? `${where.name}, ${s.scene ? s.room : s.room.toLowerCase()}` : 'At work'}. ${s.family ? 'Fictional family. Real software.' : 'Fictional company. Real software.'}`),
+      ...tell(s, data.checked, !!where && !s.loose));
     panel.setAttribute('aria-label', s.name);
     panel.showModal();
     panel.scrollTop = 0;
@@ -76,6 +76,6 @@ if (panel && body) {
     const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-story]');
     if (!link || !plainClick(e)) return;
     e.preventDefault();
-    directory().then((data) => { const s = data.stories.find(x => x.id === link.dataset.story); if (s) open(s, data); else location.assign(link.href); }, () => location.assign(link.href));
+    directory().then((data) => { const s = [...data.scenes ?? [], ...data.stories].find(x => x.id === link.dataset.story); if (s) open(s, data); else location.assign(link.href); }, () => location.assign(link.href));
   });
 }

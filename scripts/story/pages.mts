@@ -123,11 +123,11 @@ export function homeNote(h: House): string {
 /**
  * The footer's fine print: what claims.json's `where` puts in "the footer" of a family page, from scripts/story/lib/fine-print.mts (the 'family-footer' surface).
  * `agents`: a member's companion is named on the page (attribution-agents, not-frontier); `narration`: the tour has a voice (synthetic-voice); `logos`: the page shows an
- * app's logo (names-logos-owners, which stands with names-owners until the pages say "alternative to").
+ * app's logo (names-logos-owners, which stands with names-owners as long as these pages say "replaces").
  */
 export function footer(claims: any, house: House, o: { agents?: boolean; narration?: boolean; logos?: boolean } = {}): string {
   // (site-practises, "no third-party requests, no cookies, no analytics", is not said here: the deployed site adds Google Analytics, so the line would be false there)
-  const facts: Facts = { agents: !!o.agents, narration: !!o.narration, logos: !!o.logos };
+  const facts: Facts = { agents: !!o.agents, narration: !!o.narration, logos: !!o.logos, replaces: true };
   return `<footer class="site-foot">
     <div class="foot-grid">
       <div>

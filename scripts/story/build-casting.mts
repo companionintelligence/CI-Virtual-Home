@@ -47,8 +47,17 @@ export interface PlanFamily {
   reason: string; household_text: string; care: string; fitNote?: string; reviewNeeded?: string[];
   signatureApps: string[]; beatApps?: Partial<Record<Topic, string>>; members: PlanMember[];
 }
+/**
+ * A household whose home has no file in content/houses, because it is designed in the WebGPU program (webgpu/src/scene/homes): today the coastal residence.
+ * What the others have from their house file (`home`) and from content/families (the address, a companion's runtime and voice) stands in the plan for it.
+ */
+export interface PlanApart extends Omit<PlanFamily, 'flagship' | 'household' | 'members'> {
+  address: { line: string; place: string };
+  home: { storeys: number; areaSqm: number; style: string; core: { room: string; surface: 'desk' | 'shelf'; furniture: string }; door: 'N' | 'E' | 'S' | 'W' };
+  members: (PlanMember & { runtime?: 'Hermes' | 'OpenClaw'; voice?: string })[];
+}
 /** `homesWithoutFamily`: house id → why no family lives there (yet). A home is allowed none only when it is listed (cast-lint.mts). Empty since the six apartments were cast (reference/APARTMENTS.md); a new kind of home, such as an office, would be listed until its family moves in. */
-export interface Plan { v: number; generated: string; note: string; households: Record<string, string>; retiredSlugs: string[]; homesWithoutFamily?: Record<string, string>; families: PlanFamily[] }
+export interface Plan { v: number; generated: string; note: string; households: Record<string, string>; retiredSlugs: string[]; homesWithoutFamily?: Record<string, string>; families: PlanFamily[]; apart?: PlanApart[] }
 
 // ---- anchor preferences per archetype (reference/story/personas.md) -------------------------------------------------------
 /** item roles an archetype stands at, in preference order. The chain always ends in a room role or a universal role. */
@@ -388,13 +397,23 @@ export function build(): Built {
     fam.eyelessAnchors = [];
     families.push(fam);
   }
+  /** The same entry as far as it can be said without a house file. It stands in a list of its own: whoever walks through `families` finds a house for each. */
+  const apart = (plan.apart ?? []).map(({ slug, house, surname, place, address, business, businessText, narrator, tenure, household_text, care, reason, fitNote, home, members, signatureApps, beatApps, reviewNeeded }) => {
+    if (fs.existsSync(path.join(ROOT, 'content', 'houses', `${house}.json`))) problems.push(`${slug}: ${house} has a file in content/houses, so the household belongs in "families"`);
+    return {
+      slug, house, surname, place, address, business, businessText: businessText ?? null, narrator, tenure, storeys: home.storeys, areaSqm: home.areaSqm, homeStyle: home.style,
+      household_text, care, reason, ...(fitNote && { fitNote }), members: members.map(({ sleepsIn, ...m }) => ({ ...m, ...(sleepsIn && { sleepsIn }) })), signatureApps, ...(beatApps && { beatApps }), ...(reviewNeeded?.length && { reviewNeeded }),
+      coreRoom: home.core.room, coreSpot: home.core, frontDoor: { side: home.door, aboveGround: false },
+    };
+  });
   const casting = {
     v: 2,
     generated: plan.generated,
     source: 'content/story/cast-plan.json, content/houses/*.json and *.plan.json, content/story/roles.json: built by scripts/story/build-casting.mts, never edited by hand',
-    note: 'Casting for the persona homes (the houses and the six apartments). Each family has members with an archetype (organiser, builder, gamer, learner, maker, host), a room in this house and an anchor chain that ends in a room or universal role. `members[].anchors` follow roles.json strictly; `anchorGaps` lists furniture roles.json does not yet list. `rooms`, `roles`, `coreSpot` and `homeFlags` are derived from the house files; the validator re-derives counts, so they are informational. `coreWalk` is an approximation (a straight line, no pathfinding): the planner track is authoritative. `house` is internal and never appears on a public surface.',
+    note: 'Casting for the persona homes (the houses and the six apartments). Each family has members with an archetype (organiser, builder, gamer, learner, maker, host), a room in this house and an anchor chain that ends in a room or universal role. `members[].anchors` follow roles.json strictly; `anchorGaps` lists furniture roles.json does not yet list. `rooms`, `roles`, `coreSpot` and `homeFlags` are derived from the house files; the validator re-derives counts, so they are informational. `coreWalk` is an approximation (a straight line, no pathfinding): the planner track is authoritative. `house` is internal and never appears on a public surface. `apart` has the household whose home is designed in the WebGPU program and has no file in content/houses, as far as an entry can be written without one; readers of the lives and the new site take both lists.',
     households: plan.households,
     families,
+    ...(apart.length && { apart }),
   };
   const json = format(casting);
   const md = renderMd(plan, casting, houses);
@@ -467,6 +486,11 @@ function renderMd(plan: Plan, casting: any, houses: Map<string, HouseInfo>): str
   for (const f of fams) {
     L.push(`- \`${f.house}\` (${f.slug}, ${f.household}${f.business ? ', business' : ''}): ${f.reason}${f.fitNote ? ` ${f.fitNote}` : ''}`);
   }
+  if (casting.apart?.length) {
+    L.push('', '## Designed homes', '');
+    L.push('Homes of the WebGPU program (`webgpu/src/scene/homes`) without a file in `content/houses`. The old engine and its counts leave them out; the lives and the new site know them.', '');
+    for (const f of casting.apart) L.push(`- \`${f.house}\`: The ${f.surname} family (\`${f.slug}\`), ${f.address.line}, ${f.place}. ${f.members.map((m: any) => `${m.name} ${m.age} ${m.archetype}${m.companion ? ` with ${m.companion} (${m.runtime}, ${m.voice})` : ''}`).join('; ')}. The Core is in the ${f.coreRoom}. ${f.reason}${f.fitNote ? ` ${f.fitNote}` : ''}`);
+  }
   // the homes that are allowed to have no family: the plan lists them (cast-lint.mts holds the list to the homes), and the site gives each a plain card and its own page
   const without = Object.entries(plan.homesWithoutFamily ?? {}).sort((a, b) => a[0].localeCompare(b[0]));
   if (without.length) {
@@ -500,6 +524,6 @@ function main(): void {
   }
   fs.writeFileSync(castingPath, castingText);
   fs.writeFileSync(mdPath, b.md);
-  console.log(`wrote content/story/casting.json (${b.casting.families.length} families) and reference/story/cast.md`);
+  console.log(`wrote content/story/casting.json (${b.casting.families.length} families${b.casting.apart ? `, ${b.casting.apart.length} in a designed home` : ''}) and reference/story/cast.md`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

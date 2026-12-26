@@ -1,6 +1,7 @@
 import type { Surface } from '../../geometry/MeshBuilder';
 import type { House } from '../context';
-import { floorSurface, lightnessOf, stained, woodFinish } from '../surfaces';
+import { floorSurface, framing, stained, woodFinish } from '../surfaces';
+export { framing } from '../surfaces';
 import type { FloorKind } from '../types';
 import type { StairPlan } from './plan';
 import type { RailLook, RailStyle } from './rails';
@@ -11,21 +12,12 @@ const WOODS: Partial<Record<FloorKind, Surface>> = {
 /** Treads cut from one board, or from the stone a floor is laid with. */
 export const boardSurface = (kind: FloorKind): Surface => WOODS[kind] ?? floorSurface(kind);
 
-const warmth = (hex: string): number => { const n = Number.parseInt(hex.slice(1), 16); return ((n >> 16) - (n & 255)) / 255; };
-/** What a color stands for on a string, a post or a beam: steel, stained wood or paint. */
-export function framing(color: string, steel: boolean): Surface {
-  const light = lightnessOf(color), warm = warmth(color);
-  if (warm > 0.1 && light < 0.68) return { finish: woodFinish(color), color };
-  if (steel && light < 0.7) return { finish: light < 0.32 ? 'blackMetal' : 'brushedSteel', color };
-  return { finish: 'paintedWood', color };
-}
-
 const PAINT: Surface = { finish: 'paintedWood', color: '#f1eee7' };
 /** The railings round a hole in a floor: their height, and how far outside its edge they stand. */
 export const GUARD = { h: 1.02, out: 0.03 } as const;
 const RAILS: Record<House['palette']['style']['key'], RailStyle> = { modern: 'glass', scandi: 'glass', 'mid-century': 'glass', industrial: 'metal', mediterranean: 'metal', tropical: 'timber', craftsman: 'timber', farmhouse: 'timber', cottage: 'colonial' };
 /** The railing a home would have where its spec names none, and how each kind is made there. */
-export const usualRail = (house: House): RailStyle => RAILS[house.palette.style.key];
+export const usualRail = (house: House): RailStyle => house.spec.rails ?? RAILS[house.palette.style.key];
 export function railLook(house: House, style: RailStyle, color?: string, h = 1): RailLook {
   const { style: { key, wood }, metal } = house.palette, warm = key === 'scandi' || key === 'mid-century' || key === 'tropical', timber: Surface = { finish: woodFinish(wood[0]!), color: wood[0]! }, dark: Surface = { finish: 'walnut', color: '#5f3f2a' };
   const plain: Surface = metal.finish === 'brass' || metal.finish === 'bronze' ? { finish: 'blackMetal' } : metal;

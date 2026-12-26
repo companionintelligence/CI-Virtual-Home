@@ -1,3 +1,4 @@
+import { secondsOf } from '../life/pace';
 import type { Beat, Clip, Story } from './story';
 
 /**
@@ -22,6 +23,7 @@ const words = (text: string | undefined): number => text?.split(/\s+/).filter(Bo
 
 /** Seconds a stop is shown for: as long as its words take to read, or to hear. */
 export function secondsFor(beat: Beat, clips: Readonly<Record<string, Clip>> | null = null): number {
+  if (beat.told) return secondsOf(beat.told);
   const main = clips?.[beat.id], reply = clips?.[`${beat.id}.say`], least = beat.seconds ?? 0;
   if (main) return Math.max(least, main.ms / 1000 + (reply ? SPOKEN_GAP + reply.ms / 1000 : 0) + SPOKEN_REST);
   const read = words(beat.title) + words(beat.body) + words(beat.quote?.text) + words(beat.note) + (beat.steps?.rows ?? []).reduce((n, row) => n + words(row), 0);
@@ -35,6 +37,8 @@ export class Director {
   private seconds = 1;
   private readonly holds = new Set<string>();
   private readonly listeners = new Set<(change: Change) => void>();
+  /** The stops of the way that was chosen; null for the whole tour. */
+  private way: ReadonlySet<number> | null = null;
 
   /** With `calm` the tour opens paused, and moves on by itself only once the visitor has pressed play. */
   constructor(readonly story: Story, start: number | null = null, private readonly calm = false, private clips: Readonly<Record<string, Clip>> | null = null) {
@@ -52,6 +56,12 @@ export class Director {
   get running(): boolean { return this.current.phase === 'playing' || this.current.phase === 'paused'; }
 
   subscribe(listener: (change: Change) => void): () => void { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; }
+
+  /** Keeps to some of the stops, such as those of one person; with null to all that are part of the tour. */
+  follow(way: ReadonlySet<number> | null): void { this.way = way; }
+  /** The stops on the way, in their order. */
+  get stops(): number[] { return this.story.beats.flatMap((_, i) => (this.passes(i) ? [i] : [])); }
+  private passes(i: number): boolean { return this.way ? this.way.has(i) : !this.story.beats[i]!.aside; }
 
   /** Begins at a stop, or at the one the address asked for. */
   start(index = this.current.index): void { this.enter(index, this.calm ? 'paused' : 'playing'); }
@@ -112,7 +122,7 @@ export class Director {
   /** The next stop that is part of the tour, passing by those that are only listed. */
   private ahead(step: 1 | -1): number | null {
     const { beats } = this.story;
-    for (let i = this.current.index + step; i >= 0 && i < beats.length; i += step) if (!beats[i]!.aside) return i;
+    for (let i = this.current.index + step; i >= 0 && i < beats.length; i += step) if (this.passes(i)) return i;
     return null;
   }
   private clamped(index: number): number { return Math.min(this.story.beats.length - 1, Math.max(0, Math.round(index))); }

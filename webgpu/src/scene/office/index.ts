@@ -6,6 +6,7 @@ import type { Office } from './layout';
 import type { StageStop } from '../house/types';
 import { agencyPrintworks } from './agencyPrintworks';
 import { contractorYard } from './contractorYard';
+import { DESIGNED } from './designed';
 import { devShopUnit } from './devShopUnit';
 import { garageLab } from './garageLab';
 import { hubCourtyard } from './hubCourtyard';
@@ -16,7 +17,9 @@ import { startupLoft } from './startupLoft';
 import stage from './stage.json';
 import landings from './landings.json';
 
-const ALL: readonly Office[] = [agencyPrintworks, contractorYard, devShopUnit, garageLab, hubCourtyard, practiceTownhouse, shopBackoffice, startupLoft];
+const DRAWN: readonly Office[] = [agencyPrintworks, contractorYard, devShopUnit, garageLab, hubCourtyard, practiceTownhouse, shopBackoffice, startupLoft];
+/** An office that has been designed anew stands in the place of the older one. */
+const ALL = DRAWN.map((o) => DESIGNED.find((d) => d.id === o.id) ?? o);
 const BY_ID = new Map(ALL.map((o) => [o.id, o]));
 
 /** The offices there are, with the names they go by. */

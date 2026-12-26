@@ -1,4 +1,5 @@
 import { homeTop, type HomeCut, type HomeView } from '../scene/OpenHome';
+import { firstView } from '../scene/firstView';
 import type { HomePlan } from '../scene/plan';
 import { riseOf, TURN, type Skyline } from './skyline';
 
@@ -38,7 +39,7 @@ export function outlookOn({ mode, cut }: HomeView, skyline: Skyline, storey: num
 }
 
 /** Where one first stands to look at a home: radians around it from south toward east. */
-export const frontOf = ({ viewpoint: { eye, target } }: Pick<HomePlan, 'viewpoint'>): number => Math.atan2(eye[0] - target[0], eye[2] - target[2]);
+export const frontOf = (plan: Pick<HomePlan, 'viewpoint' | 'shown'>): number => { const { eye, target } = firstView(plan); return Math.atan2(eye[0] - target[0], eye[2] - target[2]); };
 
 /** The place of a cut at which it takes nothing away. */
 export const wholeAt = ({ flip = false }: HomeCut): number => (flip ? 0 : 1);

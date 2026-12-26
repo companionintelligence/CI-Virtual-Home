@@ -1,0 +1,385 @@
+{
+  "v": 1,
+  "slug": "posy-and-pail",
+  "place": "shop-backoffice",
+  "kind": "company",
+  "logline": "Beside the door of a flower shop stands a pail with the bouquets that were never fetched, and anybody who says whom it is for may take one. In March the supermarket opposite begins to sell tulips.",
+  "story": "Twenty-eight years ago Rosa stood on the pavement outside number six with a bucket of anemones that had to be looked at that same day. At four it began to rain. The shop behind her was empty and the door was not locked, so she went in. The landlord found her there the next morning. She had swept.\n\nThere are ten of them now. At four Olu is at the flower market, and at five the buckets roll into the cold window, which is lit before anything else on the parade. Rosa binds. Eamon hangs weddings from ceilings. Maren drives everything out, and afterwards writes down what it cost and what sort of face it met. Katya writes the cards for people who do not know what to put. There is room on them for a dozen words. Most people would need only three.\n\nWhat holds them together is a pail beside the door. In it are the bouquets that were ordered and never fetched, and after six anybody may have one who says whom it is for. The answers are in an exercise book on a string, and so far nobody has done anything with them. What is unfinished is a sum. The shop lives on weddings, on funerals and on people who are sorry. In March the supermarket opposite puts flowers beside its tills. Rosa went across to have a look. She came back, said tulips, and swept the shop for the fifth time that day.",
+  "object": {
+    "thing": "A dented zinc pail beside the door, with a chalk mark inside it for the water, and in it two or three bouquets, on each of them a name that has been crossed out.",
+    "room": "shop",
+    "why": "Somebody changed his mind, somebody forgot, somebody had made the whole thing up. Rosa has never thrown one of them away. After six they belong to anybody who says whom they are for. What people answer is in an exercise book on a string, and there is more of the town in it than there is in the town hall."
+  },
+  "thread": {
+    "question": "The supermarket opposite sells tulips beside its tills. Can a shop of ten live on weddings, funerals and people who are sorry, or is there something else that people need flowers for?",
+    "beats": [
+      { "month": "January", "what": "Maren adds up the year, and it stands on three legs: weddings, funerals, and people who are sorry. The third leg is the longest. What do we do, asks Rosa, if people start behaving better?" },
+      { "month": "March", "what": "Across the parade tulips in cellophane are standing beside the tills. In the night of the eleventh the gale takes the shop’s awning and puts it down in front of the supermarket’s entrance, as though somebody had delivered it." },
+      { "month": "April", "what": "Rosa sends all ten of them across, one after another, to buy the supermarket’s flowers until there are none left. The supermarket concludes that flowers do extremely well here, and makes its stand twice as long.", "turn": "funny" },
+      { "month": "June", "what": "On the one Saturday with two weddings Olu, who has been up at three for thirteen years, sleeps until twenty to eight. Eighteen front gardens in the next street are shorn. The hotel in which the second wedding took place does not ring again.", "turn": "wrong" },
+      { "month": "July", "what": "It rains, and on Tuesdays now nobody comes in at all. Olu has to take Mondays off. He is awake at three all the same, and begins to write down what he knows." },
+      { "month": "August", "what": "Katya reads aloud from the exercise book beside the pail. For my knee. For the driving test, failed. There are a hundred and twelve entries, and not one of them is something for which anybody orders flowers." },
+      { "month": "September", "what": "Beside the pail there are now twenty jam jars, three stems in each, and a card: for small reasons. By noon they have gone. The manager from opposite stands in the queue." },
+      { "month": "December", "what": "The woman from checkout three, who has taken something out of the pail every evening since the spring, asks for work. On her first morning she asks a customer whether he has a loyalty card." }
+    ]
+  },
+  "people": [
+    {
+      "id": "rosa",
+      "name": "Rosa",
+      "age": 56,
+      "role": "Owner, binds from seven, cannot smell anything until July",
+      "archetype": "seller",
+      "look": {
+        "build": "Small and solid, planted behind her bench as if she had been there before the house.",
+        "hair": "Short grey curls with a leaf in them, a different one every day.",
+        "clothes": "A green apron over a man’s shirt, and clogs. For funerals she has a black apron.",
+        "carries": "A knife with a curved blade, a roll of string round her wrist, and a handkerchief up either sleeve.",
+        "moves": "She walks backwards away from things, in order to look at them."
+      },
+      "past": "Rosa typed the letters at an undertaker’s and counted the wreaths. The ribbon always came from the same reel: with deep sympathy, sixty metres. In her lunch hour she sat behind the chapel, beside the heap on which the wreaths ended up. On the third day, she noticed, they were more beautiful than on the first. Nobody else knew that, because by then everybody had gone home. She asked the wholesaler what he did with flowers that had been open for a day. He threw them away, he said. When? she asked. On Fridays, towards noon. She was there at ten, with a bucket.",
+      "job": {
+        "title": "Owner and head florist",
+        "at": "Posy & Pail, 14 Market Parade, second bench from the door",
+        "since": "Twenty-eight years, since a Friday when it rained",
+        "week": "From seven she stands at her bench and binds whatever Olu has brought, before anybody can say what they would like. At nine the orders come. Mondays are funerals, because people die at weekends too and somebody has to be ready. On Wednesdays she draws ceilings on the backs of envelopes. On Thursdays and Fridays it is weddings until it gets dark. On Saturdays she stands in front, because she wants to see who comes in. She sweeps four times a day. On Sundays she goes for a walk and will not look at gardens.",
+        "tools": ["a knife with a curved blade", "string", "wire in four thicknesses", "a bucket of handkerchiefs", "the backs of envelopes"],
+        "people": "Nine people who have to be paid on the last day of the month. And everybody who comes in and says: something nice.",
+        "hard": "Every evening she decides what will still be beautiful tomorrow, and is wrong about a tenth of it.",
+        "proud": "She has never sold a flower without saying how long it would last."
+      },
+      "loves": ["Flowers that have just begun to go over", "The first cold morning in October", "Customers who do not know the name of anything", "A clean floor, for as long as it lasts"],
+      "avoids": ["Gypsophila", "Cellophane", "The word arrangement", "Pollen, from April to July"],
+      "habits": ["Puts a leaf behind her ear and forgets it", "Draws ceilings on envelopes, the stamp side up", "Sweeps when she has to decide something", "Sneezes three times, never twice"],
+      "worry": "That it was the bucket people liked, and not the shop.",
+      "wish": "A whole May with a nose.",
+      "with": [
+        { "id": "eamon", "how": "She draws it on an envelope, and he hangs it from a ceiling. Neither has ever asked how the other is going to do it." },
+        { "id": "maren", "how": "From April to July Maren has to come to the bench and tell her what it smells of." },
+        { "id": "katya", "how": "Katya reads her the difficult cards aloud, and only then does Rosa choose the flowers." }
+      ],
+      "says": [
+        "That will last until Thursday. Look at it on Wednesday.",
+        "Who ordered gypsophila?",
+        "What does it smell of?",
+        "It was never locked."
+      ],
+      "before": "The address book of the shop was with a rented service that also wanted to be a florist. Under every order it suggested something of its own: people who chose this also chose a balloon. Rosa did not notice for a year, because she never looks at the screen. Then a widow came in with a printout. For the late Mr Haye, it said, white lilies, and below that: how about a teddy bear? Rosa sat down on the bench on which customers otherwise sit. The next day she had the wooden drawer with the cards brought down again from the loft.",
+      "companion": null
+    },
+    {
+      "id": "katya",
+      "name": "Katya",
+      "age": 31,
+      "role": "Writes cards for people who have no words, keeps the Core",
+      "archetype": "marketer",
+      "look": {
+        "build": "Slender, a little stooped, like somebody reading over a shoulder.",
+        "hair": "A smooth brown bob, tucked behind the ear on the side on which she listens.",
+        "clothes": "Dark jumpers, because of the ink, and round her neck the glasses that she is looking for.",
+        "carries": "A black fountain pen, and a stack of white cards in her back pocket.",
+        "moves": "Quietly, and stops in the doorway until a sentence is finished."
+      },
+      "past": "For five years Katya answered complaints for a railway. There were thirty sentences for it, and they could be put together with keys: we regret, unfortunately, we hope. One day a man wrote that he had missed his mother by seven minutes. None of the thirty fitted. She wrote one of her own, by hand. That was not in the system, she was told. Two weeks later he was standing at the counter, wanting to show the letter to somebody. She resigned and kept the pen. In a flower shop on Market Parade there was a notice: wanted, somebody for the cards.",
+      "job": {
+        "title": "Writer of cards, and of a letter every month",
+        "at": "The back office, between the shop and the workroom",
+        "since": "Four years",
+        "week": "First thing she reads the orders and sorts them, not by time but by how difficult they are. By noon the cards are done, sixty on a Friday, three hundred in the week of the fourteenth of February. In the afternoon she talks to people who say on the telephone that it is nothing much. On Tuesdays she looks after the Core, which usually means dusting it. On the twentieth she begins the letter that goes to eight hundred people on the first. There is never anything on offer in it. She writes until five, and at home she writes nothing at all.",
+        "tools": ["a black fountain pen", "white cards with room for a dozen words", "a long wooden drawer full of names", "a telephone with a very soft bell"],
+        "people": "People who have been standing in front of an empty card for ten minutes. And eight hundred readers, a few of whom write back.",
+        "hard": "Knowing who sent what to whom, and greeting both of them in the same way.",
+        "proud": "A card with two words on it. It is hanging over somebody’s sink, and has been for three years."
+      },
+      "loves": ["The dozen words that fit on a card", "Handwriting that slopes to the left", "People who cross something out", "The half hour before the shop opens"],
+      "avoids": ["Verses", "The word forever", "Hearts, drawn", "Telephone calls from her mother during the day"],
+      "habits": ["Taps words out on the desk with the cap of her pen, up to twelve, and then begins again with fewer", "Answers her mother with a thumb", "Writes the address first, to warm up", "Asks: what would you say if he were standing here?"],
+      "worry": "That she uses up her words on strangers.",
+      "wish": "A card for her mother that she does not cross out.",
+      "with": [
+        { "id": "rosa", "how": "She reads her the difficult ones. Rosa listens with her back to her, and by the end she has a stem in her hand." },
+        { "id": "eamon", "how": "When a couple are not speaking she lays a pencil across his appointment book. Two pencils mean: nor are the mothers." }
+      ],
+      "says": [
+        "What would you say if he were standing here?",
+        "That is fourteen. Which two?",
+        "I am not allowed to know that, and I don’t.",
+        "Leave it. It is true."
+      ],
+      "before": "The list of orders was rented, and it was attentive. It noticed that a customer ordered roses twice every May, for two addresses. So as to be of help, it wrote to him ten days before: your anniversary is coming up. It wrote to him at home, on the family’s computer, and named both addresses. He came in himself and was very quiet. He did not shout. He only asked whether they had meant well. Katya took the list offline that same afternoon. Since then nobody has been reminded of anything unless she has read it, and slept on it.",
+      "companion": {
+        "name": "Pennant",
+        "runtime": "Hermes",
+        "character": "A warm storyteller’s voice, and with it the habit of beginning in everybody’s childhood. Katya has taught it the number twelve, and it regards that as a challenge. For funerals it becomes brief of its own accord.",
+        "does": "Every morning it drafts three cards for each customer who has written: I don’t know what to put. For the letter of the month it collects what was in the buckets.",
+        "never": "It reminds nobody of anything, and it sends nothing. It may not use the word forever, and it is not told for whom the second bunch is.",
+        "dialogue": [
+          "Pennant: For Mr Abbot’s wife I have: in the spring of the year in which",
+          "Katya: Twelve words, Pennant.",
+          "Pennant: He has forgotten the wedding day.",
+          "Katya: Then six.",
+          "Pennant: I know what day it was.",
+          "Katya: That is six. And he does, now."
+        ]
+      }
+    },
+    {
+      "id": "olu",
+      "name": "Olu",
+      "age": 38,
+      "role": "Buys at four in the morning, sells until two, is asleep by three",
+      "archetype": "shift-worker",
+      "look": {
+        "build": "Tall and loose, with hands that can carry eight bunches at once.",
+        "hair": "Very short, with a pencil in it that he does not feel.",
+        "clothes": "Three jumpers, one over the other, which he takes off in the course of the morning, and boots for wet concrete.",
+        "carries": "A torch, a roll of notes, and a tulip that he has not paid for.",
+        "moves": "Lightly, as though the floor were still slippery."
+      },
+      "past": "For six years Olu drove a refrigerated lorry full of tulips and knew them only as cartons, in the dark. One morning in April it broke down on a hill. So that they would not get too warm, he carried them out: four thousand tulips on a grass verge. Then the sun came up. He sat down in front of them. He was a day late with the delivery. In the market hall he asked who actually got these things. Somebody pointed to a small woman who was sneezing. He carried her buckets to her van, and then he got in.",
+      "job": {
+        "title": "Flower buyer and shop manager",
+        "at": "The market hall by the harbour, gate three, and then behind the counter",
+        "since": "Thirteen years",
+        "week": "He gets up at three. From four until five he walks through the hall, says very little, and touches stems. At five he backs into the passage and rolls the buckets into the cold window. At six he tells Maren what is missing. From nine until two he sells, and most of that consists of waiting. At three he is asleep. On Fridays he goes to the market twice. On Mondays he is off, since July. In the evenings his family have supper, and he has breakfast in his head. He has slept through two of his own birthday parties, one of them in a paper hat.",
+        "tools": ["a torch", "buckets with holes for fingers", "a knife", "a roll of notes with a rubber band", "a list that he does not look at"],
+        "people": "Bernard at gate three, who puts the good ones aside for him. And a wife who hands him over to the day at three in the afternoon like a watchman.",
+        "hard": "Buying for people who will only know on Friday what they needed on Tuesday.",
+        "proud": "In thirteen years not one box of tulips that did not squeak."
+      },
+      "loves": ["The first hour of light in a hall full of lorries", "Tulips, when they squeak", "People who point", "Tea out of a lid"],
+      "avoids": ["Parties that begin in the evening", "The word fresh on a sign", "Alarm clocks with music", "Good mornings that last too long"],
+      "habits": ["Judges roses with his eyes shut", "Says what is missing instead of good morning", "Takes off a jumper every two hours", "Puts a flower behind the windscreen wiper of whoever is parked in front of the passage"],
+      "worry": "That one day he will not wake up, and nobody will notice until six.",
+      "wish": "To stay awake at a birthday until the cake.",
+      "with": [
+        { "id": "maren", "how": "They meet at the back door at six and have never said good morning, only what is missing." },
+        { "id": "rosa", "how": "He brings what is good, and not what was ordered. She swears, and then she binds it." }
+      ],
+      "says": [
+        "No lilies.",
+        "Point at it. That is enough.",
+        "They have to squeak.",
+        "Take your time. I have been up since three."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "eamon",
+      "name": "Eamon",
+      "age": 49,
+      "role": "Hangs weddings from ceilings, whistles the wrong thing",
+      "archetype": "host",
+      "look": {
+        "build": "Long and bony, with the neck of somebody who has been looking up for thirty years.",
+        "hair": "Sandy, thin on top. He says that is where the light falls.",
+        "clothes": "Black from head to foot, so that nobody sees him, and a leather belt with hooks.",
+        "carries": "A ladder, always, even to lunch, and an envelope with a drawing on it.",
+        "moves": "Without a sound, and close to the wall, as people walk behind a backdrop."
+      },
+      "past": "Eamon hung the sky for twenty years. In the theatre in Tarnmouth he pulled up clouds, let down moons, and dropped a chandelier in the third act, every evening, to within a hand’s breadth of the floor. Then the theatre was going to be a car park. At the end a plywood moon was left over that nobody wanted. He was carrying it down Market Parade on his back when a woman ran out of a flower shop. Could he hang a cherry tree from the ceiling of a hotel? He looked at the envelope in her hand. And when is it supposed to fall? he asked.",
+      "job": {
+        "title": "Hanger of ceilings, arches and marquees",
+        "at": "The workroom, under the oak beam, and other people’s halls",
+        "since": "Seven years, after twenty in the flies",
+        "week": "Mondays he takes down what has been hanging since Saturday. On Tuesdays couples come up to the bay room, sit on the shell chairs, and say what they do not want. On Wednesdays he drives to barns and knocks on beams. On Thursdays everything is hung on trial from the oak beam in the workroom, at the height of a hand. On Fridays he builds, often until midnight. Saturdays he stands at the back in the dark, with a rope in his hand, although there is nothing left to pull. Now and then it is one of Parisa Rahimi’s larger weddings, and he hangs the ceiling for it.",
+        "tools": ["three ladders", "chains and shackles", "a plumb line", "black gloves", "a torch with a red filter"],
+        "people": "Couples, two of each. And every caretaker in the county who has the key to the roof.",
+        "hard": "Lying awake on a Saturday night, although everything is holding.",
+        "proud": "Two hundred ceilings, and not one petal has come down before the speeches."
+      },
+      "loves": ["Ladders", "The moment when people come in and look up", "Knots with names", "Barns that have been swept"],
+      "avoids": ["The words: can it go a bit higher?", "Balloons", "Standing in a photograph", "Applause, when it is meant for him"],
+      "habits": ["Whistles funeral marches when he is happy", "Tells brides to break a leg", "Carries a ladder even when he does not need one", "Touches every beam twice before he trusts it"],
+      "worry": "That something will fall one day, and it will not be the third act.",
+      "wish": "To be asked, just once, for a chandelier that falls.",
+      "with": [
+        { "id": "katya", "how": "She warns him when a couple are not speaking. He then puts the chairs closer together, or gives them something to hold." },
+        { "id": "rosa", "how": "Her drawings have no measurements. He has never told her that he could not do without the coffee rings." }
+      ],
+      "says": [
+        "Break a leg.",
+        "And when is it supposed to fall?",
+        "Both of you, please. Higher.",
+        "That beam and I know each other."
+      ],
+      "before": "For his plans he used a rented page with a room that could be turned round. It was pretty. It put in chandeliers where there were none, so that it looked more festive. Eamon got used to thinking them away. Then a caretaker took one of these pictures for the order, and had his own chandelier taken down in time for the wedding. It had been hanging there for a hundred and ten years. They got it back up by two o’clock. Eamon had it in his arms the whole morning. Now he measures barns himself, and what is hanging there is hanging there.",
+      "companion": null
+    },
+    {
+      "id": "maren",
+      "name": "Maren",
+      "age": 61,
+      "role": "Delivers until noon, keeps the books until four",
+      "archetype": "money-keeper",
+      "look": {
+        "build": "Compact and brisk, with one elbow browner than the other, from the van window.",
+        "hair": "White, cut short, with parting and conviction.",
+        "clothes": "A waxed jacket with a pencil in it, driving shoes, and for the books a cardigan with leather buttons.",
+        "carries": "A clipboard, and sweets for dogs.",
+        "moves": "She has already gone round the corner."
+      },
+      "past": "For twenty-nine years Maren kept the books for a firm that sold pumps, and never saw one. When the firm moved she was fifty-two and was offered a course. Instead she drove flowers for a week, to help out, over Mother’s Day. On the second day a man opened the door in his pyjamas. He saw the bouquet and had to sit down on the stairs. She had entered it herself that same morning, under sundries. She stood there for a moment with her clipboard. Since then there has been one more column in her books. It is headed: what sort of face.",
+      "job": {
+        "title": "Delivery driver until noon, bookkeeper after it",
+        "at": "The van, and a desk under the roof of number six",
+        "since": "Eight years, after twenty-nine in pumps",
+        "week": "At six she is at the back door. By noon she has rung thirty bells and used at least four short cuts, one of which is a car park. She waits until the door has closed again, and writes one word beside the address. After lunch she sits up in the loft among the dried roses and enters it all, the figures on the left, the faces on the right. On Thursdays she sends out bills. On the last day of the month she pays everybody and then goes for a swim. The fuel gauge she regards as an opinion.",
+        "tools": ["a white van", "a clipboard on a string", "a ledger with an extra column", "a pencil behind the sun visor", "a map with lines drawn on it by hand"],
+        "people": "Whoever opens the door. And Rosa, who only ever wants to know whether it is enough.",
+        "hard": "Ringing again, because the first time somebody looked through the curtain and did not come.",
+        "proud": "From the cemetery to the hospital in six minutes, without breaking a single rule that is written down."
+      },
+      "loves": ["Short cuts", "Columns that come out", "Dogs behind garden gates", "Faces, just before they know who it is from"],
+      "avoids": ["Roundabouts", "The petrol station by the harbour", "Round sums", "Being offered tea when there are lilies in the van"],
+      "habits": ["Adds up at red lights, and is annoyed when it turns green", "Knocks on the fuel gauge", "Holds the bouquet in front of her own face when the door opens", "Knows the dogs on her round by their surnames"],
+      "worry": "That one day there will be nothing to write in the last column.",
+      "wish": "A way to the hospital that does not go past the cemetery.",
+      "with": [
+        { "id": "olu", "how": "For years she has been telling him that her van is not a greenhouse. He goes on forgetting ferns in it." },
+        { "id": "rosa", "how": "She does not say what they have earned. She says: until the middle of the month." }
+      ],
+      "says": [
+        "This van is not a greenhouse.",
+        "That will do until the fifteenth.",
+        "There is a way behind the baths.",
+        "He cried, but nicely."
+      ],
+      "before": "For a year the rounds were planned by a rented page that knew the quickest way. It was in fact quick. It knew no gates, no market day, and nothing about the ferry. After a while it began to give marks: Maren, you could have saved four minutes today at the Haye address. That was the address at which she had sat down in the kitchen for a moment, because somebody had asked her to. She read it at a red light. When it turned green she wound down the window. The telephone was found by the street sweepers. It still works, and lives in a drawer.",
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "shop", "name": "Shop with a chequered floor", "for": ["rosa", "katya", "olu", "eamon", "maren"], "m2": 24, "beside": ["cold-window", "back-office", "workroom", "landing"], "light": "From the street, under a striped awning, and from the side out of the cold window, blue.", "needs": "A till, a table for whatever is best today, a bench for people without words, and a place beside the door for a pail.", "feel": "Smells of cut stems. Under it there is wet stone." },
+      { "id": "cold-window", "name": "Cold window", "for": ["olu"], "m2": 11, "beside": ["shop", "passage"], "light": "From within, from five in the morning. To the street it is a lit picture, with breath on it.", "needs": "Four degrees, three rows of buckets, and a door to each side so that nobody has to carry anything past customers.", "feel": "Whoever goes in for a rose comes out more awake." },
+      { "id": "passage", "name": "Covered passage", "for": ["olu", "maren"], "m2": 9, "beside": ["cold-window", "wash-room", "workroom"], "light": "From both ends, and in between it is always a little evening.", "needs": "Room for a van with its doors open, a drain, and a back door at which something can be said.", "feel": "It is six o’clock here for longer than it is elsewhere." },
+      { "id": "wash-room", "name": "Sink, coats, toilet", "for": ["rosa", "katya", "olu", "eamon", "maren"], "m2": 6, "beside": ["passage"], "light": "A high window with ivy in front of it.", "needs": "A stone sink in which a child could be bathed, hooks for wet jackets, and a lot of soap.", "feel": "Green rims round everything." },
+      { "id": "back-office", "name": "Back office with the Core", "for": ["katya"], "m2": 11.5, "beside": ["shop", "workroom"], "light": "Second hand, through a pane to the shop.", "needs": "A desk for a pen, a drawer for names, quiet for the telephone, and the Core where nothing can be spilt over it.", "feel": "The driest room in the house. People lower their voices when they look in." },
+      { "id": "workroom", "name": "Workroom in the coach house", "for": ["rosa", "eamon"], "m2": 50, "beside": ["shop", "passage", "back-office", "back-cold-room"], "light": "From the north, from high up, even and without mercy.", "needs": "Four benches, sinks along the wall, one oak beam that will bear a whole ceiling, and a floor that can be hosed.", "feel": "Cold hands, loud radio, and leaves up to the ankles by noon." },
+      { "id": "back-cold-room", "name": "Cold room for weddings", "for": ["rosa"], "m2": 9, "beside": ["workroom"], "light": "None, until somebody opens it.", "needs": "Shelves for what must not be seen, and a curtain in case the bride drops in.", "feel": "In here everything is white and holds its breath." },
+      { "id": "landing", "name": "Stair and landing", "for": ["rosa", "katya", "olu", "eamon", "maren"], "m2": 6, "beside": ["shop", "bay-room", "kitchen", "upstairs-toilet", "loft"], "light": "From above, through dust from dried petals.", "needs": "A stair wide enough for a ladder with a man on it.", "feel": "It is known by the squeak on the fourth step who is coming." },
+      { "id": "bay-room", "name": "Bay room for weddings", "for": ["eamon"], "m2": 20, "beside": ["landing"], "light": "From the south, over the parade, in three directions at once.", "needs": "A round table, four chairs, a box of handkerchiefs under the table where nobody has to ask for it.", "feel": "A room in which people have said yes, and it depends." },
+      { "id": "kitchen", "name": "Kitchen for ten", "for": ["rosa", "katya", "olu", "eamon", "maren"], "m2": 19, "beside": ["landing"], "light": "From the north, over the roof of the coach house.", "needs": "A table for ten, a stove for one large pot, and a shelf for alarm clocks.", "feel": "The only room without a flower in it. That was put to the vote." },
+      { "id": "upstairs-toilet", "name": "Upstairs toilet", "for": ["rosa", "katya", "olu", "eamon", "maren"], "m2": 3, "beside": ["landing"], "light": "A skylight.", "needs": "A lock that brides can work with gloves on.", "feel": "Somebody has written good luck on the inside of the door, in pencil." },
+      { "id": "loft", "name": "Drying loft and the books", "for": ["maren"], "m2": 33, "beside": ["landing"], "light": "From a dormer in the morning, and from a roof light at noon, through roses hanging upside down.", "needs": "Hooks, ribbon in the order of the rainbow, dry air, and a desk that is far away from any bucket.", "feel": "Rustles. Like the inside of an old letter." }
+    ],
+    "outside": "In front the pavement is theirs as far as the kerb: buckets on steps, an awning that has been a metre shorter since March, and the pail beside the door. The street sweeper lifts his broom when he comes to it. At the back lies the yard with room for a van, a water butt, and a gate on to a lane that is on none of the maps except Maren’s. They need room to turn, a tap that does not freeze, and a wall on which Eamon can lean three ladders without anybody walking under them.",
+    "arrival": "It smells before it rings. The door has a bell on a spring, but nobody looks up at once: whoever comes in is given a moment. If they point at something, that is enough. If they say something nice, Rosa asks for whom, and since when. If they say nothing, Olu moves a fern aside, and behind it there is a bench. After six the light in the shop is off and the window is still lit. Then people stop beside the pail, look round, and tell an exercise book something that they have told nobody.",
+    "changed": "Rosa took out the shop window and had a cold room built in its place, so that the street sees the flowers and the flowers do not see the sun. Eamon pulled the oak beam into the coach house, from a ship, and hung his moon beside it. Olu knocked a hatch through into the passage. Maren cleared a corner of the loft of statice, for a desk, and drew a line on the floor that no bucket may cross. The awning was cut to the length that the gale had left, and Eamon sews at the hem whenever somebody is late.",
+    "rituals": ["At six in the morning Olu tells Maren what is missing.", "The shop is swept four times a day. On bad days five.", "After six the pail belongs to everybody, and the book is beside it.", "On the first of the month Katya’s letter goes out, and there is nothing on offer in it."],
+    "sounds": ["Tulips, squeaking", "A bell on a spring, and then nothing for a moment", "Three sneezes", "A funeral march, whistled, high up", "A broom"],
+    "unfinished": ["A sum with three legs", "The sixth blue urn", "A metre of awning, on somebody else’s roof", "Whether gypsophila is a flower"]
+  },
+  "things": [
+    { "id": "zinc-pail", "thing": "A dented zinc pail with a chalk mark inside it, in it two or three bouquets in paper, on each a name with a line through it.", "room": "shop", "at": "to the right of the door, half inside and half outside", "whose": "all", "why": "Rosa bought it on the second day, for the rain that came through the roof. The roof has been mended.", "use": "Lift out a bouquet and say whom it is for. Aloud." },
+    { "id": "for-whom-book", "thing": "A school exercise book on a string, its cover wavy from wet hands, on it in ink: For whom. A pencil stub is tied on as well.", "room": "shop", "at": "on a nail over the pail", "whose": "all", "why": "It is the third. The other two are in the loft, and nobody has added them up.", "use": "Leaf back, and read something with a hand over the name." },
+    { "id": "silent-bench", "thing": "A narrow oak bench behind a fern as big as an umbrella, its seat polished in two places.", "room": "shop", "at": "between the till and the cold window", "whose": "olu", "why": "It comes from a chapel. Most people sit there for three minutes, and then they know.", "use": "Move the fern aside and sit down. Nobody will ask." },
+    { "id": "first-bucket", "thing": "A small enamel bucket, blue, with a hole in its bottom and a rust stain in the shape of a boot.", "room": "shop", "at": "on a shelf over the till, turned with the hole to the wall", "whose": "rosa", "why": "It is the one from the pavement. It leaked on the first day already, and she told nobody.", "use": "Hold it up to the light and look for the hole." },
+    { "id": "jam-jars", "thing": "A row of jam jars, three stems in each, tied with string, in front of them a card: for small reasons.", "room": "shop", "at": "on the lowest step beside the pail, since September", "whose": "rosa", "why": "No jar is like another. Neither are the reasons, says Olu, but he does not repeat them.", "use": "Take one, and think which it is." },
+    { "id": "rolling-buckets", "thing": "Thirty black buckets on wheels, numbered in chalk, in three rows, the first at the height of a child’s nose.", "room": "cold-window", "at": "in front of the pane to the street, and behind it", "whose": "olu", "why": "He arranges them for people going past at six who are not going to buy anything.", "use": "Push one sideways. It wants to go to the left." },
+    { "id": "missing-slate", "thing": "A roof slate on a nail beside the back door, with a list in chalk that has only one heading: Not there.", "room": "passage", "at": "beside the back door, at the height of Maren’s eyes", "whose": "olu", "why": "It has been wiped so often that it is grey. Lilies have been on it since Tuesday.", "use": "Write down what you are missing." },
+    { "id": "stone-sink", "thing": "A stone sink with a green rim and a tap with a rag round it, beside it a brush on a chain.", "room": "wash-room", "at": "under the high window", "whose": "all", "why": "Ten pairs of hands. The green does not come off before Sunday, and Rosa says that it is not supposed to.", "use": "Wash your hands, and look at the water." },
+    { "id": "companion-core", "thing": "The Companion Core, dark, hardly bigger than a block of florist’s foam, alone on a shelf over a desk, and beneath it a notice in ink: no ferns.", "room": "back-office", "at": "on the shelf, above the height of a watering can", "whose": "katya", "why": "The notice is there because of the one fern. Katya dusts them both on Tuesdays.", "use": "Read the notice, and then find the ring that the flowerpot left." },
+    { "id": "name-drawer", "thing": "A long wooden drawer full of index cards, some white, some yellow, seven with a red corner.", "room": "back-office", "at": "under the desk, with a key in it that is always turned", "whose": "katya", "why": "A red corner means: do not remind, do not ring, do not say hello in the street.", "use": "Try to pull it open. That is right." },
+    { "id": "railway-pen", "thing": "A black fountain pen with a railway’s emblem on its cap, half worn away by a thumb.", "room": "back-office", "at": "in a glass with ferns in it, nib down", "whose": "katya", "why": "It has written we regret more often than anybody ought to, and has been making up for it.", "use": "Write three words with it. Not more." },
+    { "id": "white-cards", "thing": "A wooden seed tray full of small white cards, blank, standing upright like seedlings, and beside it a second one full of cards on which something has been crossed out.", "room": "back-office", "at": "to the left of the blotter", "whose": "katya", "why": "She does not throw away what is in the second tray. Some of them were nearly right.", "use": "Take a blank card and count to twelve." },
+    { "id": "ships-beam", "thing": "An oak beam from a ship, five metres long, with chains and hooks on it, and scratches from everything that has ever hung there.", "room": "workroom", "at": "across the whole room, three metres up", "whose": "eamon", "why": "Every ceiling hangs here for a day before it is allowed to hang over people.", "use": "Pull the left-hand chain, slowly, and look up." },
+    { "id": "plywood-moon", "thing": "A moon of plywood, a metre and a half across, silver paint, with a dent on its left side, on a single rope.", "room": "workroom", "at": "beside the beam, a little higher than it need be", "whose": "eamon", "why": "It has gone up four thousand times. In the shop it has only ever been full.", "use": "Turn it round. On the back it says: act two." },
+    { "id": "envelope-line", "thing": "A wire with twenty envelopes on it, held by clothes pegs, on each of them a ceiling, drawn in biro, with coffee rings.", "room": "workroom", "at": "over the second bench", "whose": "rosa", "why": "He keeps them all. On one of them the coffee ring became an arch.", "use": "Take one down and turn it round until you know where up is." },
+    { "id": "disputed-bucket", "thing": "A bucket of gypsophila with a notice on it: only if they insist.", "room": "workroom", "at": "in the farthest corner, behind the hose", "whose": "rosa", "why": "Olu says that it is a flower. Eamon says that it is weather. Rosa does not say anything, but the bucket keeps moving.", "use": "Shake it, and look at the floor." },
+    { "id": "handkerchief-box", "thing": "A wooden wine crate nailed to a bench, full of folded men’s handkerchiefs, checked, all of them ironed.", "room": "workroom", "at": "at the left end of the second bench", "whose": "rosa", "why": "Maren’s husband irons them. He says that it is the only thing he understands about flowers.", "use": "Take one. You will need it by May." },
+    { "id": "wedding-curtain", "thing": "A thick grey curtain on brass rings in front of a shelf, on it a card: Not yet.", "room": "back-cold-room", "at": "across the back wall", "whose": "rosa", "why": "Three brides have looked behind it. Two of them wish that they had not.", "use": "Take hold of the edge, and let go of it again." },
+    { "id": "squeaking-step", "thing": "A stair tread with a brass edge worn down to nothing, that gives a different note for each foot.", "room": "landing", "at": "the fourth from the bottom", "whose": "all", "why": "Katya can tell by it whether a couple are coming up, or two people.", "use": "Step on it on the left, and then on the right." },
+    { "id": "shell-chairs", "thing": "Four small armchairs with backs like scallop shells, faded pink, round a table on which there is nothing.", "room": "bay-room", "at": "in the bay, all of them facing in", "whose": "eamon", "why": "They come from the foyer of the theatre. One of them creaks when somebody is lying.", "use": "Sit down. Is it you?" },
+    { "id": "trial-garland", "thing": "A garland six metres long made of cloth leaves, rolled up in a hatbox, with a loop at each end.", "room": "bay-room", "at": "under the round table, beside the handkerchiefs", "whose": "eamon", "why": "It only has one purpose. Two people have to hold it.", "use": "Take one end, and find somebody for the other." },
+    { "id": "five-clocks", "thing": "Five alarm clocks in a row, no two alike, all of them set to three.", "room": "kitchen", "at": "on the shelf over the stove, faces to the wall", "whose": "olu", "why": "He was given all five on the same Monday, and has used none.", "use": "Wind up the smallest one, and take it away from the others." },
+    { "id": "rainbow-rack", "thing": "A rack with a hundred and forty reels of ribbon in the order of the rainbow, with one gap in it, between moss and olive.", "room": "loft", "at": "along the whole slope of the roof", "whose": "katya", "why": "The gap is soft green velvet. It took eighteen messages to get to that.", "use": "Run a finger across it from red to violet." },
+    { "id": "sympathy-reel", "thing": "A wooden reel with a last few metres of black ribbon, on it in silver, over and over again: with deep sympathy.", "room": "loft", "at": "on a nail of its own", "whose": "rosa", "why": "She brought it with her from the undertaker’s, so as not to use it.", "use": "Unroll it until the sentence stops." },
+    { "id": "face-ledger", "thing": "A ledger with a green spine and one more column than the others, headed in pencil: what sort of face.", "room": "loft", "at": "on Maren’s desk, open", "whose": "maren", "why": "The tax office asked about it once. She explained it, and it was quiet on the telephone for a while.", "use": "Read down the right-hand column only." },
+    { "id": "white-van", "thing": "A white van with moss in the rubber of its windows and a fern in the passenger’s seat, the needle of its gauge at the very bottom.", "room": "garden", "at": "in the yard, nose to the gate", "whose": "maren", "why": "The fern was left behind in May. It wears a seat belt.", "use": "Knock on the gauge." },
+    { "id": "short-awning", "thing": "A green and white striped awning with a hem that somebody has sewn by hand, a metre shorter on the left.", "room": "garden", "at": "over the pavement, in front of the shop", "whose": "all", "why": "The missing metre has been on the roof of the supermarket since March. It can be seen from the bay.", "use": "Stand under the left end in the rain." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "05:10", "to": "06:00", "who": ["olu"], "room": "cold-window", "at": "rolling-buckets", "doing": "Rolls buckets sideways out of a van into a lit window and turns each a little towards the street." },
+      { "from": "06:00", "to": "06:15", "who": ["olu", "maren"], "room": "passage", "at": "missing-slate", "doing": "Stand at the back door and count on their fingers.", "says": "No lilies." },
+      { "from": "07:00", "to": "09:00", "who": ["rosa"], "room": "workroom", "at": "envelope-line", "doing": "Turns a bunch in her left hand and adds a stem at every turn." },
+      { "from": "09:00", "to": "12:00", "who": ["maren"], "room": "away", "at": "somebody’s front door", "doing": "Holds a bouquet in front of her own face, rings, and lowers it slowly." },
+      { "from": "09:00", "to": "11:00", "who": ["olu"], "room": "shop", "at": "silent-bench", "doing": "Strips leaves beside somebody who is still thinking.", "says": "Take your time. I have been up since three." },
+      { "from": "09:00", "to": "10:30", "who": ["katya"], "room": "back-office", "at": "white-cards", "doing": "Reads an order, shuts her eyes, and taps the desk with the cap of a pen." },
+      { "from": "09:00", "to": "10:30", "who": ["rosa"], "room": "workroom", "at": "handkerchief-box", "doing": "Walks backwards away from a wreath, sneezes three times, and goes back to it." },
+      { "from": "09:00", "to": "10:30", "who": ["eamon"], "room": "workroom", "at": "ships-beam", "doing": "Lets out a chain by a hand’s breadth and tilts his head." },
+      { "from": "10:30", "to": "11:30", "who": ["katya", "rosa"], "room": "workroom", "at": "disputed-bucket", "doing": "Stand at the bench, the one reading a card aloud, the other with her back to her, looking for a stem." },
+      { "from": "10:30", "to": "12:00", "who": ["eamon"], "room": "bay-room", "at": "trial-garland", "doing": "Hands a couple the two ends of a garland and steps back.", "says": "Both of you, please. Higher." },
+      { "from": "11:00", "to": "12:30", "who": ["olu"], "room": "cold-window", "at": "rolling-buckets", "doing": "Fetches roses in shirtsleeves and comes out with steam on his arms." },
+      { "from": "11:30", "to": "12:30", "who": ["rosa"], "room": "shop", "at": "zinc-pail", "doing": "Sweeps from the back to the front, round the pail, and out." },
+      { "from": "11:30", "to": "12:30", "who": ["katya"], "room": "back-office", "at": "companion-core", "doing": "Dusts, reads something aloud that is much too long, and shakes her head." },
+      { "from": "12:00", "to": "12:30", "who": ["maren"], "room": "garden", "at": "white-van", "doing": "Reverses into the yard, knocks on the fuel gauge, and nods at a fern." },
+      { "from": "12:00", "to": "12:30", "who": ["eamon"], "room": "landing", "at": "squeaking-step", "doing": "Carries a ladder upstairs that nobody needs there." },
+      { "from": "12:30", "to": "13:15", "who": ["rosa", "katya", "olu", "eamon", "maren"], "room": "kitchen", "at": "five-clocks", "doing": "Eat out of one large pot, with green hands, and argue about gypsophila." },
+      { "from": "13:15", "to": "14:00", "who": ["olu"], "room": "shop", "at": "silent-bench", "doing": "Takes off his last jumper and writes on a paper bag what has to be here tomorrow." },
+      { "from": "13:15", "to": "15:00", "who": ["rosa", "eamon"], "room": "workroom", "at": "ships-beam", "doing": "Hold an envelope against the light and turn it round.", "says": "And when is it supposed to fall?" },
+      { "from": "13:15", "to": "16:00", "who": ["maren"], "room": "loft", "at": "face-ledger", "doing": "Enters figures on the left and a word on the right." },
+      { "from": "13:15", "to": "15:00", "who": ["katya"], "room": "back-office", "at": "name-drawer", "doing": "Listens on the telephone for a long time and writes down four words." },
+      { "from": "14:00", "to": "17:00", "who": ["olu"], "room": "away", "at": "his bed", "doing": "Sleeps with the curtains drawn, in the middle of the brightest hour." },
+      { "from": "15:00", "to": "17:00", "who": ["rosa"], "room": "shop", "at": "jam-jars", "doing": "Ties string round three stems, bites it off, and moves a jar by a finger’s breadth." },
+      { "from": "15:00", "to": "17:00", "who": ["eamon"], "room": "garden", "at": "short-awning", "doing": "Stands on the ladder and sews a hem from below." },
+      { "from": "15:00", "to": "17:00", "who": ["katya"], "room": "loft", "at": "rainbow-rack", "doing": "Holds a card against one ribbon after another." },
+      { "from": "16:00", "to": "17:00", "who": ["maren"], "room": "away", "at": "the swimming baths, by the back way", "doing": "Swims on her back and adds something up." }
+    ],
+    "friday": [
+      { "from": "05:10", "to": "06:00", "who": ["olu"], "room": "cold-window", "at": "rolling-buckets", "doing": "Unloads for the second time that night and leans two armfuls of white against his chin." },
+      { "from": "06:00", "to": "06:15", "who": ["olu", "maren"], "room": "passage", "at": "missing-slate", "doing": "Look at a slate on which there is nothing, and do not quite know what to do." },
+      { "from": "09:00", "to": "12:30", "who": ["rosa"], "room": "workroom", "at": "envelope-line", "doing": "Binds without looking up, a queue of vases at her elbow." },
+      { "from": "09:00", "to": "12:30", "who": ["katya"], "room": "back-office", "at": "railway-pen", "doing": "Writes sixty cards by hand and blows on each of them." },
+      { "from": "09:00", "to": "12:30", "who": ["olu"], "room": "shop", "at": "zinc-pail", "doing": "Sells with both hands, and points to the bench with his chin.", "says": "Point at it. That is enough." },
+      { "from": "09:00", "to": "12:30", "who": ["eamon"], "room": "workroom", "at": "plywood-moon", "doing": "Takes down a ceiling, branch by branch, and lays it in a crate in the order in which it will go up again." },
+      { "from": "09:00", "to": "12:30", "who": ["maren"], "room": "away", "at": "the way behind the baths", "doing": "Drives past the same church for the third time, from three different sides." },
+      { "from": "12:30", "to": "13:00", "who": ["rosa", "katya", "olu", "eamon", "maren"], "room": "kitchen", "at": "five-clocks", "doing": "Eat standing up, and one of them carries his plate down to the van." },
+      { "from": "13:00", "to": "14:00", "who": ["olu"], "room": "shop", "at": "for-whom-book", "doing": "Sharpens a pencil stub and ties it back on to its string." },
+      { "from": "13:00", "to": "15:00", "who": ["rosa", "katya"], "room": "back-cold-room", "at": "wedding-curtain", "doing": "Count what is white, twice, and pull the curtain across." },
+      { "from": "13:00", "to": "15:00", "who": ["eamon"], "room": "garden", "at": "white-van", "doing": "Straps three ladders to the roof and whistles something slow." },
+      { "from": "13:00", "to": "16:00", "who": ["maren"], "room": "loft", "at": "face-ledger", "doing": "Counts out nine envelopes and does not write anything on the tenth." },
+      { "from": "14:00", "to": "17:00", "who": ["olu"], "room": "away", "at": "his bed, for two hours only", "doing": "Sleeps in his socks, with his boots side by side in front of the bed." },
+      { "from": "15:00", "to": "17:00", "who": ["eamon"], "room": "away", "at": "a hall with a high ceiling", "doing": "Stands on the top rung with his arms full of blossom and touches a beam twice." },
+      { "from": "15:00", "to": "17:00", "who": ["rosa"], "room": "shop", "at": "jam-jars", "doing": "Waits on people who have thought of it on the way home.", "says": "That will last until Thursday. Look at it on Wednesday." },
+      { "from": "15:00", "to": "17:00", "who": ["katya"], "room": "shop", "at": "silent-bench", "doing": "Sits down beside a man with an empty card and does not say anything." },
+      { "from": "16:00", "to": "17:00", "who": ["maren"], "room": "garden", "at": "white-van", "doing": "Sits in the van in the yard with a pencil, although it is not at a red light." }
+    ]
+  },
+  "scenes": [
+    { "id": "third-leg", "title": "The third leg", "when": "16:00 on the first Monday in January", "who": ["maren", "rosa"], "room": "loft", "at": "face-ledger", "happens": "Maren has put the year into Grist, and it stands on three legs. Weddings. Funerals. The third is the longest: people who are sorry. Rosa bends down to it. She had always thought it was love. In February it is, says Maren, for two days. Rosa looks out of the dormer at the parade, where a man is coming round the corner with his collar up. What do we do, she asks, if they start behaving better?", "app": "grist", "service": "airtable", "why": "The rented table drew conclusions. Grist on the Core draws a line, and the two of them draw their own.", "agent": null, "approval": null, "xr": null },
+    { "id": "twelve-words", "title": "Fourteen. Which two?", "when": "09:20 on the 13th of February", "who": ["katya"], "room": "back-office", "at": "white-cards", "happens": "Eighty orders, and in twenty-six of them it says: I don’t know what to put. Pennant has drafted three cards for each. The one for Mr Lisle begins with his childhood. Twelve words, types Katya. It comes back: with all my love, as every year, although I never say it, your Tom. Fourteen, she counts. She strikes out as every year. No. She puts it back. Then she strikes out with all my love, and has to get up.", "app": "ci-hermes", "service": null, "why": "Pennant drafts on the Core, and its drafts pass through the chat service that Katya chose. What goes on the card she writes herself, with a pen.", "agent": "katya", "approval": "katya", "xr": null },
+    { "id": "turned-key", "title": "The key is turned", "when": "11:15 on a Thursday in February", "who": ["katya", "olu"], "room": "back-office", "at": "name-drawer", "happens": "A man in a good coat would like to know whether his wife orders flowers here, and for whom. He asks politely. Katya puts her hand on the drawer. The key is turned. I am not allowed to know that, she says. He nods, and does not go. What does she like? asks Olu from the door. The man thinks for so long that Olu moves the fern aside. After three minutes he rings her up, and asks her.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "delivered", "title": "Delivered to the door", "when": "07:40 on the 12th of March", "who": ["rosa"], "room": "garden", "at": "short-awning", "happens": "In the night the gale took the awning. Now it is lying in front of the supermarket’s entrance, folded, as though somebody had delivered it. The manager stands beside it in his tie. Behind him, by the tills, there is something red in cellophane. Is that yours? he asks. The awning is, says Rosa. He takes the heavy end, and they carry it across the parade. He is nice, she says at lunch. That is the worst of it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "sold-out", "title": "Sold out by ten", "when": "10:10 on a Friday in April", "who": ["rosa", "katya", "olu", "eamon", "maren"], "room": "back-cold-room", "at": "wedding-curtain", "happens": "They went across one at a time, Eamon in a hat. By ten the supermarket had no flowers left. Now sixty bunches are standing behind the curtain. Rosa takes off the cellophane and says of each what is wrong with it. At the nineteenth she stops. Those are really not bad, she says. Maren enters the lot under education. On Monday the stand across the road is twice as long. Flowers do extremely well here, the manager tells Olu.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "six-metres", "title": "A couple, not speaking", "when": "10:30 on a Tuesday in April", "who": ["eamon", "katya"], "room": "bay-room", "at": "trial-garland", "happens": "In the calendar it says: half past ten, bay room, a couple. Below that Katya has added: not speaking. Eamon gets out the hatbox and hands each of them an end of the garland. It is six metres long, and it sags. Higher, he says from the ladder. No, both of you. You are pulling, she says. I am holding, he says. By quarter to they can be heard in the shop. Good, says Eamon on the stairs.", "app": "baikal", "service": "google-calendar", "why": "The appointments used to be with a service that invited everybody who was mentioned in them. Now the calendar is on the Core, and such a note stays among the five of them.", "agent": null, "approval": null, "xr": null },
+    { "id": "cauliflower", "title": "White, but not gypsophila", "when": "06:30 on a Friday in May", "who": ["olu", "rosa", "eamon"], "room": "workroom", "at": "disputed-bucket", "happens": "The bride wants white, and on no account gypsophila. Olu has come back from the market with four crates of cauliflower. It was next to the hydrangeas, he says, and it was dark. Eamon has to hold on to the ladder. Rosa does not laugh. She breaks off a floret, puts it between two roses, and walks backwards. Four crates are too many all the same. Tandoor knows seven recipes for it, and by Thursday so do they.", "app": "tandoor", "service": "paprika", "why": "The rented page wanted to know how many of them were on a diet. On the Core it is ten people, one pot, and seven times cauliflower.", "agent": null, "approval": null, "xr": null },
+    { "id": "their-song", "title": "She hums it, he hums it differently", "when": "15:20 on a Tuesday in May", "who": ["eamon", "rosa"], "room": "workroom", "at": "plywood-moon", "happens": "The couple want their own music for the entrance, only they do not know what it is called. She hums it. He hums it differently. It was playing when they met. Up on the ladder Eamon, without thinking, whistles it to the end. Rosa shuts her eyes. That’s it, they both cry. He finds it in Navidrome, on the third of his old records. Where did you meet? asks Rosa. At a funeral, they say. At the back.", "app": "navidrome", "service": "spotify", "why": "It is Eamon’s own music from the theatre, copied record by record on to the Core. A rented list would have played them something for weddings.", "agent": null, "approval": null, "xr": null },
+    { "id": "chandelier", "title": "A metre lower", "when": "17:00 on a Wednesday in May", "who": ["eamon", "rosa"], "room": "workroom", "at": "ships-beam", "happens": "Eamon has walked through the barn with his telephone, and now it stands on Rosa’s bench with small names in it. Beam. Beam. Ladder. And up in the hay, behind the last beam: lamp, blanket, shoes. He had not noticed that. The shoes are good ones, side by side. The bride’s father had said that nobody ever went up there. He had said it twice. Rosa reaches for an envelope. We’ll hang the ceiling a metre lower, she says.", "app": "ci-web-xr-scan", "service": null, "why": "The model was made on the Core out of a walk with a telephone, and shows what is there, as well as it can. A rented plan had only ever added chandeliers.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "A barn as long as a forearm on a workbench, with its roof open: beams, a ladder, hay, and small labels floating over them. Behind the last beam three of them hang close together: lamp, blanket, shoes." } },
+    { "id": "twenty-to-eight", "title": "Twenty to eight", "when": "07:40 on the first Saturday in June", "who": ["rosa", "katya", "olu", "eamon", "maren"], "room": "passage", "at": "missing-slate", "happens": "At six nobody is at the back door to tell Maren what is missing. At twenty to eight Olu wakes, one boot on. It is the only Saturday with two weddings. The market hall has been hosed down. Rosa looks at the empty window. Then she takes her knife and rings at the first door in the next street. By ten, eighteen front gardens are bare. The first wedding smells of mint and elder. For the second there is fern.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "ten-past-three", "title": "Set to three", "when": "08:30 on a Monday in June, two days later", "who": ["olu", "maren", "katya", "eamon", "rosa"], "room": "kitchen", "at": "five-clocks", "happens": "Each of them had thought of it alone. Now five alarm clocks are standing on the kitchen table, one with a cockerel, and Olu says thank you five times. He sets them all, so that nobody is hurt. At two he goes home and forgets them. At three they go off above the shop, and lights come on all along the parade. Olu does not hear it. He is at the market already. He has been awake since one.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "what-does-it-smell-of", "title": "A clean sheet", "when": "08:40 on a hot Thursday in June", "who": ["rosa", "maren"], "room": "workroom", "at": "handkerchief-box", "happens": "From April to July Rosa smells nothing. So before her round Maren has to come and say. She bends over the bunch and shuts her eyes. A clean sheet, she says. And at the back a pencil. Rosa pulls out a stem. And now? A clean sheet, and somebody has slept in it. Rosa puts in a sprig that looks like nothing at all. This time Maren does not answer. She takes the bunch, and drives the long way round.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "they-have-to-squeak", "title": "Tulips have to squeak", "when": "09:00 on a rainy Monday in July", "who": ["olu", "katya"], "room": "kitchen", "at": "five-clocks", "happens": "On his empty Mondays Olu dictates what he knows, and Katya puts it into BookStack. Page one: tulips have to squeak. Page two: buy roses with your eyes shut. Page five: if it stands right at the front, ask yourself why. He looks out at the rain. Last page: if I am not there at six. Gate three, ask for Bernard. Nothing about the weather. Say that it is for me. Katya counts. It would fit on a card.", "app": "bookstack", "service": "notion", "why": "The shop’s notes used to be on a rented page in which only Katya could find her way about. Now there is a book on the Core, and the two Saturday girls have read it more often than he has.", "agent": null, "approval": null, "xr": null },
+    { "id": "for-whom", "title": "For my knee", "when": "18:20 on a hot Tuesday in August", "who": ["katya", "rosa"], "room": "shop", "at": "for-whom-book", "happens": "Katya has the exercise book in her lap and reads aloud, without the names. For my knee. For the lady upstairs, the baby has slept. For the driving test, failed. For nobody, may I put that? A hundred and twelve entries since the spring. Nobody orders flowers for that, says Rosa. No, says Katya, they would never have come in. Rosa turns to the last page. She knows the writing. For my mother, who only ever gets a thumb.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "small-reasons", "title": "He lets the others go first", "when": "09:05 on a foggy Tuesday in September", "who": ["rosa", "olu"], "room": "shop", "at": "jam-jars", "happens": "Twenty jam jars, three stems in each, and a card in Katya’s writing: for small reasons. At five past nine the manager from opposite is standing in the queue. What do I need for one of those? he asks. A reason, says Olu, but a small one. The manager thinks, and lets the people behind him go first. My checkout three says good morning to me, he says at last. Since April. Olu gives him the jar with the blue.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-can", "title": "Thursday, one can", "when": "12:20 on a windy Thursday in October", "who": ["maren", "olu"], "room": "garden", "at": "white-van", "happens": "LubeLogger has had nothing under fuel for three weeks. Now Maren enters: Thursday, one can. Olu looks at her shoes. The gauge had stopped blinking at the cemetery hill, she says. So she put the wreath over her shoulder and walked. A procession made room for her, and the widow took her arm. At the grave it was the wrong name. And the wreath? asks Olu. We carried it across, says Maren. She wanted to see who it was.", "app": "lubelogger", "service": "fuelly", "why": "LubeLogger on the Core gives no marks for driving. It writes down what she tells it, even if it is a can.", "agent": null, "approval": null, "xr": null },
+    { "id": "nothing-missing", "title": "Lilies too", "when": "06:00 on the last Friday in October", "who": ["olu", "maren"], "room": "passage", "at": "missing-slate", "happens": "At six Olu is standing at the back door, as always. Maren takes the pencil from behind the sun visor. Nothing, says Olu. What do you mean, nothing? Everything is there. Lilies too. The slate has been wiped, and is quite black. In eight years that has not happened. The engine ticks. Neither of them knows what comes next. Well, says Maren, and gets in, and winds down the window again. Then I suppose it is good morning.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "smells-of-tea", "title": "There is not much this month", "when": "10:30 on the 2nd of November", "who": ["katya", "olu"], "room": "shop", "at": "zinc-pail", "happens": "Katya’s letter for November has four sentences. There is not much this month. What there is, is brown. Come in the mornings, when the light is behind it. It smells of tea. Listmonk sent it off yesterday. Now a dozen people are standing in the shop, a little embarrassed, and none of them wants to begin. Something brown, please, says the first. Olu goes into the cold window for the third time.", "app": "listmonk", "service": "mailchimp", "why": "The rented page for letters used to propose a more cheerful subject line. In Listmonk on the Core it says what is in the buckets, and it goes out by their own mail account.", "agent": null, "approval": null, "xr": null },
+    { "id": "set-to-spring", "title": "Due date: spring", "when": "15:10 on a wet Thursday in November", "who": ["maren", "rosa"], "room": "loft", "at": "sympathy-reel", "happens": "In Invoice Ninja a wreath has been waiting for seven weeks, and has turned red. Send a reminder? Maren reads the name. She had been at that door. The lady had stood there with the wreath and not known where to put it. Maren changes the due date. Spring, she types. The program wants a number, she gives it the first of April. We can’t live on that, says Rosa. No, says Maren, and prints out the next one.", "app": "invoice-ninja", "service": "freshbooks", "why": "Rented accounts send such letters by themselves after thirty days, with kind regards. On the Core a reminder waits until Maren has read it.", "agent": null, "approval": null, "xr": null },
+    { "id": "soft-in-there", "title": "Past herself, through the door", "when": "17:30 on a Wednesday in November", "who": ["rosa", "katya"], "room": "bay-room", "at": "shell-chairs", "happens": "The landlord had come to photograph number six for the advertisement, and in the doorway stood a woman with a blue bucket. Now the picture hangs in the bay room and has depth: wet pavement, a peeling frame, Rosa at twenty-eight. She leans in, past herself, through the open door. In there it is only soft, says Katya, nobody photographed that. I know what is in there, says Rosa, and goes on leaning. It needs sweeping.", "app": "ci-photo-time-machine", "service": null, "why": "The landlord’s pictures lay in an envelope for twenty-eight years. Katya scanned them at her desk, and the scene was made on the Core.", "agent": null, "approval": null, "xr": { "product": "Photo Time Machine", "sees": "A shop front as large as life in a dark room: wet pavement, peeling paint, a woman in a doorway with a small blue bucket. The door behind her is open. Past the threshold it is grey and soft, like breath on a pane." } },
+    { "id": "loyalty-card", "title": "Have you got a loyalty card?", "when": "09:10 on the 1st of December", "who": ["rosa", "olu", "katya"], "room": "shop", "at": "first-bucket", "happens": "It is Jo’s first morning. Until last week she was checkout three. An old gentleman would like a rose. Have you got a loyalty card? she asks. It goes quiet. Olu looks into a bucket. The gentleman gets out his wallet and searches, thoroughly, behind the stamps. Then he lays one on the counter. Posy & Pail, it says, in Rosa’s writing, ten squares, nine of them stamped. Rosa has to sneeze, in December. I had forgotten those, she says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "ordered-by-me", "title": "Ordered and not fetched", "when": "18:10 on the 24th of December", "who": ["rosa", "katya"], "room": "shop", "at": "zinc-pail", "happens": "For the first time everything has been fetched, and the pail is empty. Outside a man in a bus driver’s cap stops, looks in, and puts the pencil down again. Rosa carries the pail to the back. When she returns she has to walk sideways, it is so full. Those are the best we have, says Katya. They have been ordered, says Rosa. By whom? By me. She crosses out her name. And I haven’t fetched them.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Katya, who writes for people without words", "situation": "It is the thirteenth of February, and twenty-six people do not know what to put.", "want": "three drafts for each of them, short enough for a small card", "so that": "she can begin by crossing something out", "app": "ci-hermes", "good": "Ten words, and in the case of Mr Lisle only she knows that love had been in it." },
+    { "as": "Eamon, who has a couple at half past ten who are not speaking", "situation": "The appointment is in the calendar, and he is up a ladder.", "want": "a note on it that only the five of them can see", "so that": "he has the garland ready and not the pastries", "app": "baikal", "good": "They were heard as far as the shop, and booked the arch." },
+    { "as": "Olu, who has been buying in his head for thirteen years", "situation": "He overslept once, and nobody knew whom to ask.", "want": "a book that somebody can read at gate three with a torch in their teeth", "so that": "the window is full even if he is not there", "app": "bookstack", "good": "In August one of the Saturday girls bought alone, and all of the tulips squeaked." },
+    { "as": "Maren, who knows what sort of face it was", "situation": "A bill has turned red, and it is for a wreath.", "want": "to decide for herself when it is due", "so that": "nobody gets a letter from her that she would not hand over at the door", "app": "invoice-ninja", "good": "The lady came in March, before it was due, and stayed for coffee." },
+    { "as": "Rosa, who never looks at a screen", "situation": "The year is over, and she wants to know whether it is enough.", "want": "to see in three rows what they live on", "so that": "she can decide what to stand beside the pail", "app": "grist", "good": "There is a fourth row now. It is short, and it is headed: small reasons." },
+    { "as": "Katya, whose letter has nothing on offer", "situation": "Eight hundred people get it, and in November there is hardly anything there.", "want": "to send four sentences without anybody making them more cheerful", "so that": "whoever comes knows that it is brown", "app": "listmonk", "good": "A dozen people by half past ten, and all of the brown had gone by two." },
+    { "as": "Eamon, who has to hang a moon in a barn that is an hour away", "situation": "He has been there once and has forgotten how far it is from beam to beam.", "want": "to have the barn on the bench and walk round it", "so that": "he takes the right chain with him", "app": "ci-web-xr-scan", "good": "The chain was right, and nobody at the wedding looked up into the hay." }
+  ]
+}

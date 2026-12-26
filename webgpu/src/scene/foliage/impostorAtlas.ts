@@ -2,7 +2,7 @@ import { linear } from './color';
 import { speciesInfo, type SpeciesName } from './species';
 
 /** The plants that have pictures for the distance. Each has two files in public/impostors, so that a home fetches those of its own trees only: brightness and outline, and in fewer texels normals above hues. */
-export const PICTURED = ['oak', 'linden', 'maple', 'birch', 'willow', 'cherry', 'weeping-cherry', 'apple', 'citrus', 'olive', 'spruce', 'pine', 'cypress', 'palm', 'fan-palm', 'viburnum'] as const satisfies readonly SpeciesName[];
+export const PICTURED = ['oak', 'linden', 'maple', 'birch', 'willow', 'cherry', 'weeping-cherry', 'apple', 'citrus', 'olive', 'spruce', 'pine', 'cypress', 'palm', 'fan-palm', 'viburnum', 'bare-oak', 'bare-linden', 'bare-birch', 'bare-apple', 'bare-viburnum', 'wind-palm', 'old-oak'] as const satisfies readonly SpeciesName[];
 export type Pictured = (typeof PICTURED)[number];
 export const isPictured = (species: SpeciesName): species is Pictured => (PICTURED as readonly SpeciesName[]).includes(species);
 
@@ -48,10 +48,10 @@ export type Rgb = readonly [number, number, number];
 export type Hues = readonly [wood: Rgb, crown: Rgb, fruit: Rgb];
 /** Mean color of the wood of each model. */
 export const WOOD: Readonly<Record<Pictured, string>> = {
-  oak: '#716960', linden: '#726a60', maple: '#64584d', birch: '#c6c3bb', willow: '#70685e', cherry: '#5f4d46', 'weeping-cherry': '#665a53', apple: '#71685f', citrus: '#6f675e', olive: '#78726a', spruce: '#5a5044', pine: '#7c604b', cypress: '#615446', palm: '#7d7468', 'fan-palm': '#776c5e', viburnum: '#65594b',
+  oak: '#716960', 'old-oak': '#716960', 'wind-palm': '#7d7468', linden: '#726a60', maple: '#64584d', birch: '#c6c3bb', willow: '#70685e', cherry: '#5f4d46', 'weeping-cherry': '#665a53', apple: '#71685f', citrus: '#6f675e', olive: '#78726a', spruce: '#5a5044', pine: '#7c604b', cypress: '#615446', palm: '#7d7468', 'fan-palm': '#776c5e', viburnum: '#65594b', 'bare-oak': '#716960', 'bare-linden': '#726a60', 'bare-birch': '#c6c3bb', 'bare-apple': '#71685f', 'bare-viburnum': '#70685f',
 };
 /** What covers a crown differs a little from the color its species is known by: leaves are warmer, fronds redder and petals pinker. */
-const TWIG: Rgb = [0.98, 1, 0.87], FROND: Rgb = [1.1, 1, 1.03], PETAL: Rgb = [1.15, 0.96, 0.99], RIPE: Partial<Record<Pictured, Rgb>> = { palm: FROND, 'fan-palm': FROND, cherry: PETAL, 'weeping-cherry': PETAL };
+const TWIG: Rgb = [0.98, 1, 0.87], FROND: Rgb = [1.1, 1, 1.03], PETAL: Rgb = [1.15, 0.96, 0.99], BARK: Rgb = [1, 1, 1], RIPE: Partial<Record<Pictured, Rgb>> = { palm: FROND, 'wind-palm': FROND, 'fan-palm': FROND, cherry: PETAL, 'weeping-cherry': PETAL, 'bare-oak': BARK, 'bare-linden': BARK, 'bare-birch': BARK, 'bare-apple': BARK, 'bare-viburnum': BARK };
 /** Whether the crown of a species is all blossom. */
 export const blossoms = (species: SpeciesName): boolean => species === 'cherry' || species === 'weeping-cherry';
 /** The hues of a plant with this leaf and bloom color. */

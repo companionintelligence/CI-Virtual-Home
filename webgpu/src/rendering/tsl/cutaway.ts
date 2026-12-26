@@ -65,6 +65,8 @@ export class Cutaway {
   readonly focus = uniform(0);
   /** How far each place is from what a storey covers, two squares a storey from the second up, for under and over its floor: 0.5 on its edge, more inside, by `COVER_SPAN`. */
   readonly covers = texture(emptyCover());
+  /** North-west corner of the hill that is cut away around the home, and 1 over its width and its depth: 0 where there is none. The last square of `covers` says how far the earth is gone there, above 0.5 where it is. */
+  readonly dug = uniform(new Vector4());
   /** Metres that each building around the lot has gone down into the ground to make way; below 0 once it throws no shadow any more. */
   readonly sunk = Array.from({ length: BUILDINGS }, () => 0);
   private readonly depths = uniformArray(this.sunk, 'float');
@@ -83,7 +85,8 @@ export class Cutaway {
 
   constructor() {
     const packed = attribute<'vec4'>('normal', 'vec4').w.mul(32767).round().toInt() as unknown as { shiftRight(n: number): I };
-    this.side = packed.shiftRight(FINISH_BITS);
+    // Where bones bend a normal, its fourth number arrives as 1, which no wall has: figures are part of none.
+    this.side = select((packed as unknown as I).equal(32767), int(0), packed.shiftRight(FINISH_BITS)) as unknown as I;
     const p = positionWorld as unknown as V3;
     this.standing = this.cutting.lessThan(0.5).or(this.within(p).not()).or(dot(this.plane.xyz, p).lessThan(this.plane.w)).and(this.depth().greaterThanEqual(0)) as unknown as Node<'bool'>;
   }
@@ -106,7 +109,7 @@ export class Cutaway {
   /** Metres to the nearest cut; nothing is left where it falls below 0. `sinking`: metres more that walls sink. */
   private left(sinking: number): F {
     return Fn(() => {
-      const p = this.place.toVar(), { slice, base, walls, plane, above } = this, side = this.side.toVar(), { none, south, east, north, partition, lid } = WALL_SIDE;
+      const p = this.place.toVar(), { slice, base, walls, plane, above } = this, side = this.side.toVar(), { none, south, east, north, partition, lid, ground } = WALL_SIDE;
       const outside = select(side.equal(south), walls.x, select(side.equal(east), walls.y, select(side.equal(north), walls.z, walls.w))), reach = select(side.equal(partition), this.partitions, outside).sub(sinking);
       const isWall = side.greaterThan(none).and(side.lessThan(WALL_SIDE.within)), over = select(p.y.greaterThan(above.z.add(OVER_FLOOR)), float(1), float(0)).toVar() as unknown as F, at = this.behind(p as unknown as V3, side as unknown as I, over).toVar() as unknown as V2;
       const bare = isWall.and(above.x.greaterThan(0.5)).and(this.away(at, float(0) as unknown as F).greaterThan(WALL_EDGE));
@@ -115,8 +118,18 @@ export class Cutaway {
       const height = select(side.equal(lid), float(NEVER), min(p.y.sub(slice.x), min(slice.y, top).sub(p.y)));
       // A lower wall that runs on past the storey over it is another slice's from there on.
       const parted = select(isWall.and(above.x.notEqual(0)), float(WALL_EDGE).sub(this.away(at, over)).mul(above.x), float(NEVER));
-      return select(this.inHome(p as unknown as V3), min(height, min(parted, plane.w.sub(dot(plane.xyz, p)))), select(slice.x.lessThan(GROUND / 2), float(1), float(-1)));
+      // What stands around the home, or before it on the ground, goes with the earth under it.
+      const around = select(slice.x.lessThan(GROUND / 2), this.stands(p as unknown as V3), float(1)).toVar();
+      // What lies on the ground runs on past the home as the ground does, and ends where that is cut away.
+      return select(side.equal(ground), around, select(this.inHome(p as unknown as V3), min(select(side.equal(none), around, float(NEVER)), min(height, min(parted, plane.w.sub(dot(plane.xyz, p))))), select(slice.x.lessThan(GROUND / 2).and(side.lessThan(WALL_SIDE.building)), around, select(slice.x.lessThan(GROUND / 2), float(1), float(-1)))));
     })() as unknown as F;
+  }
+
+  /** 1 where there is earth to stand on, and -1 where that has been cut away. */
+  private stands(p: V3): F {
+    const { dug, covers, rows } = this, at = p.xz.sub(dug.xy).mul(dug.zw).toVar(), inside = at.x.greaterThan(0).and(at.y.greaterThan(0)).and(at.x.lessThan(1)).and(at.y.lessThan(1)), edge = 0.5 / COVER_PLACES;
+    const gone = covers.sample(vec2(at.x, rows.sub(1).add(at.y.clamp(edge, 1 - edge)).div(rows))).level(float(0)).r.greaterThan(0.6);
+    return select(inside.and(dug.z.greaterThan(0)).and(gone), float(-1), float(1)) as unknown as F;
   }
 
   /** Where to look a wall up in `covers`: at its foot, or, for what is over the floor, as far behind it as a bay may stand out. From 0 to 1 across the home. */

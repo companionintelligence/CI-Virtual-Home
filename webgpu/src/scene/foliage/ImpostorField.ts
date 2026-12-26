@@ -4,11 +4,13 @@ import {
 } from 'three/tsl';
 import type { TierFeatures } from '../../core/features';
 import type { SkyUniforms } from '../../rendering/tsl/skyNode';
+import type { WinterState } from '../../rendering/tsl/winterNode';
 import { ResourceScope, type Disposable } from '../../core/ResourceScope';
 import { DETAIL_LAYER, SHADE_LAYER } from '../../rendering/layers';
 import { DETAIL_LAYERS } from './detail';
 import { ATLAS, blossoms, frameOf, huesOf, isPictured, type Pictured, type Rgb } from './impostorAtlas';
 import { amongLeaves, coverOf, coverSamples, LeafMaterial, packColor, preparesOcclusion, restless, unpackColor } from './plantMaterial';
+import type { LandLie } from '../landscape/landLie';
 import type { HomePlan } from '../plan';
 import { recast, SHADELESS, type Standing } from './PlantField';
 import { speciesInfo } from './species';
@@ -44,13 +46,13 @@ export class ImpostorField implements Disposable {
   private readonly lights: LightsNode;
 
   /** Plants before `distant` also exist as models: they start out hidden, and cameras inside a room never see their pictures. `detail` is the one of the models. */
-  constructor(plants: readonly Standing[], private readonly distant: number, atlas: ImpostorAtlas, { detail, sky, lights, features }: { detail: Texture; sky: SkyUniforms; lights: LightsNode; features: TierFeatures }) {
+  constructor(plants: readonly Standing[], private readonly distant: number, atlas: ImpostorAtlas, { detail, sky, lights, features, winter = null, hills = null }: { detail: Texture; sky: SkyUniforms; lights: LightsNode; features: TierFeatures; winter?: WinterState | null; /** What shades the far ones. */ hills?: LandLie | null }) {
     // The far ones come first, so that leaving out the others only takes a smaller count.
     const pictured = plants.map((_, i) => i).filter((i) => hasPicture(plants[i]!, i >= distant)), order = [...pictured.filter((i) => i >= distant), ...pictured.filter((i) => i < distant)], far = order.filter((i) => i >= distant).length;
     this.first = far; this.lights = lights;
     const species = [...new Set(order.map((i) => plants[i]!.species as Pictured))], pictures = atlas.pictures(species);
     this.scope.own(pictures.bright); this.scope.own(pictures.normal);
-    const places = new Float32Array(order.length * 4), states = new Float32Array(order.length * 4), tints = new Float32Array(order.length * 4), hues = new Float32Array(order.length * 4);
+    const places = new Float32Array(order.length * 4), states = new Float32Array(order.length * 4), tints = new Float32Array(order.length * 4), hues = new Float32Array(order.length * 4), lies = new Float32Array(order.length * 2).fill(-1);
     this.slots = new Int32Array(plants.length).fill(-1);
     order.forEach((i, slot) => {
       const p = plants[i]!, info = speciesInfo(p.species), tall = p.height / info.height, { across, up, middle, room } = frameOf(p.species), [wood, crown, fruit] = huesOf(p.species as Pictured, p.leaf, p.bloom), pack = (c: Rgb, by: Rgb = [1, 1, 1]): number => packColor([c[0] * by[0] * p.tone, c[1] * by[1] * p.tone, c[2] * by[2] * p.tone]);
@@ -58,8 +60,10 @@ export class ImpostorField implements Disposable {
       states.set([species.indexOf(p.species as Pictured), across * p.spread, up * tall, middle * room * tall], slot * 4);
       tints.set([...crown.map((v) => v * p.tone), i < distant ? 0 : 1], slot * 4);
       hues.set([pack(wood), pack(fruit), pack(crown, blossoms(p.species) ? PASSED.petals : PASSED.leaves), STRANDS[p.species as Pictured] ?? 1], slot * 4);
+      if (hills && i >= distant) lies.set(hills.place(p.x, p.z), slot * 2);
       this.slots[i] = slot;
     });
+    hills?.plant(plants.slice(distant).flatMap((p) => { if (!hasPicture(p, true)) return []; const { across, up, middle } = frameOf(p.species as Pictured), tall = p.height / speciesInfo(p.species).height; return [{ x: p.x, z: p.z, middle: middle * tall, high: up * tall, wide: across * p.spread, bare: p.species.startsWith('bare-') }]; }));
     this.rest = Float32Array.from(order, (_, slot) => places[slot * 4 + 1]!);
     const cards = (name: string, count: number, material: LeafMaterial, layer: number, place: InstancedBufferAttribute, state: InstancedBufferAttribute): Mesh<InstancedBufferGeometry> => {
       const geometry = this.scope.own(new InstancedBufferGeometry()), mesh = new Mesh(geometry, this.scope.own(material));
@@ -77,11 +81,12 @@ export class ImpostorField implements Disposable {
     this.shade = cards('impostors.shade', far, shadeMaterial(pictures, sky), SHADE_LAYER, new InstancedBufferAttribute(places.slice(0, Math.max(1, far) * 4), 4), new InstancedBufferAttribute(states.slice(0, Math.max(1, far) * 4), 4));
     // Where the shade has a height, the pictures have how much of the plant is there.
     order.forEach((_, slot) => { states[slot * 4 + 3] = 1; });
-    this.mesh = cards('impostors', order.length, impostorMaterial(pictures, detail, sky, lights, features.screenSpace === null), DETAIL_LAYER, this.places = new InstancedBufferAttribute(places, 4), this.states = new InstancedBufferAttribute(states, 4));
+    this.mesh = cards('impostors', order.length, impostorMaterial(pictures, detail, sky, lights, features.screenSpace === null, winter, hills), DETAIL_LAYER, this.places = new InstancedBufferAttribute(places, 4), this.states = new InstancedBufferAttribute(states, 4));
     this.shade.castShadow = true;
     const { geometry } = this.mesh;
     geometry.setAttribute('tint', this.tints = new InstancedBufferAttribute(tints, 4));
     geometry.setAttribute('hues', new InstancedBufferAttribute(hues, 4));
+    if (hills) geometry.setAttribute('lie', new InstancedBufferAttribute(lies, 2));
     this.mesh.onBeforeRender = (renderer, _scene, camera: Camera) => { geometry.instanceCount = camera.parent?.type === 'CubeCamera' ? far : preparesOcclusion(renderer as unknown as WebGPURenderer, features) ? 0 : order.length; };
   }
 
@@ -118,9 +123,11 @@ export class ImpostorField implements Disposable {
 /** Texels of a picture that the pattern of leaves spans which it gets up close. */
 const LEAVES = 36;
 /** How far that pattern is drawn out into hanging strands, 1 for plain leaves. Fronds are large enough to do without. */
-const STRANDS: Partial<Record<Pictured, number>> = { willow: 1.9, 'weeping-cherry': 1.9, palm: 0, 'fan-palm': 0 };
+const STRANDS: Partial<Record<Pictured, number>> = { willow: 1.9, 'weeping-cherry': 1.9, palm: 0, 'wind-palm': 0, 'fan-palm': 0, 'bare-oak': 0, 'bare-linden': 0, 'bare-birch': 0, 'bare-apple': 0, 'bare-viburnum': 0 };
 /** The light that leaves and petals let through, against their own color. */
 const PASSED = { leaves: [0.5, 0.54, 0.18], petals: [0.4, 0.4, 0.4] } as const satisfies Record<string, Rgb>;
+/** What of that light comes through the crown of a far tree, which is seen as a whole. */
+const DENSE = 0.45;
 /** Share of the way from one picture to the next over which they blend. */
 const DISSOLVE = 0.18;
 /** Where in a sheet its pictures lie: how much of its width and height they take, and how far down they begin. */
@@ -162,7 +169,8 @@ function shadeMaterial(pictures: Pictures, sky: SkyUniforms): LeafMaterial {
 }
 
 /** `smooth`: the picture has several samples a pixel. */
-function impostorMaterial(pictures: Pictures, detail: Texture, sky: SkyUniforms, lights: LightsNode, smooth: boolean): LeafMaterial {
+function impostorMaterial(pictures: Pictures, detail: Texture, sky: SkyUniforms, lights: LightsNode, smooth: boolean, winter: WinterState | null, hills: LandLie | null): LeafMaterial {
+  const lie = hills && attribute<'vec2'>('lie', 'vec2');
   const material = new LeafMaterial({ side: DoubleSide, roughness: 0.8, metalness: 0 }), tint = varying(attribute<'vec4'>('tint', 'vec4')), state = attribute<'vec4'>('state', 'vec4'), hues = attribute<'vec4'>('hues', 'vec4'), place = attribute<'vec4'>('place', 'vec4');
   const wood = varying(vec4(unpackColor(hues.x as unknown as F), state.w)), fruit = varying(vec4(unpackColor(hues.y as unknown as F), hues.w.greaterThan(0).select(float(1), float(0)))), through = varying(unpackColor(hues.z as unknown as F)), there = wood.w;
   const card = cardNode(pictures, cameraPosition.sub(place.xyz) as unknown as V3, state.z as unknown as F), picture = card.read(), faces = card.facing(), hue = faces.w.mul(2).toVar();
@@ -175,15 +183,26 @@ function impostorMaterial(pictures: Pictures, detail: Texture, sky: SkyUniforms,
   const drawn = hues.w.max(0.1), at = varying(positionGeometry.xy.mul(state.yz).div(state.y.mul(state.z).sqrt()).mul(ATLAS.cell / LEAVES / 2).mul(vec2(drawn, drawn.reciprocal())).add(fract(place.xz))), leafy = (texture(detail, at) as unknown as { depth(layer: unknown): V4 }).depth(int(DETAIL_LAYERS.foliage)).toVar(), fine = leafy.r.mul(2).mul(leafy.a.mul(1.2).add(0.4)).sub(1).mul(1.8).clamp(-0.8, 1).mul(near).toVar();
   const bright = picture.r.mul(ATLAS.brightest).mul(fine.add(1)).toVar();
   material.colorNode = mix(mix(wood.rgb, tint.rgb, hue.clamp(0, 1)), fruit.rgb, hue.sub(1).clamp(0, 1)).mul(bright);
-  material.passed = through.mul(bright).mul(hue.clamp(0, 1)) as unknown as V3;
+  material.passed = through.mul(bright).mul(hue.clamp(0, 1)).mul(hills ? select(lie!.x.lessThan(0), float(1), float(DENSE)) : 1) as unknown as V3;
   // Coverage thins in small mips; a lower threshold there keeps far trees from evaporating.
   const farness = smoothstep(40, 260, cameraPosition.sub(positionWorld).length());
-  const edge = sub(0.42, farness.mul(0.24)), around = mix(picture.a, select(close, card.read(3).a, float(1)), near).toVar(), alpha = around.add(fine.mul(around).mul(around.oneMinus()).mul(4)) as unknown as F, shown = interleavedGradientNoise(screenCoordinate.xy).greaterThanEqual(float(1).sub(tint.w)), cover = coverOf(alpha, edge as unknown as F).mul(there.min(1)).toVar() as unknown as F;
+  // Bare twigs are thinner than a texel and cover only a part of it.
+  const edge = winter ? select(hues.w.greaterThan(0), sub(0.42, farness.mul(0.24)), sub(0.17, farness.mul(0.06))) : sub(0.42, farness.mul(0.24)), around = mix(picture.a, select(close, card.read(3).a, float(1)), near).toVar(), alpha = around.add(fine.mul(around).mul(around.oneMinus()).mul(4)) as unknown as F, shown = interleavedGradientNoise(screenCoordinate.xy).greaterThanEqual(float(1).sub(tint.w)), cover = coverOf(alpha, edge as unknown as F).mul(there.min(1)).toVar() as unknown as F;
   material.maskNode = shown.and(smooth ? cover.greaterThan(0.04) : alpha.greaterThan(edge).and(there.greaterThanEqual(1).or(restless().lessThan(there)))) as unknown as typeof material.maskNode;
   if (smooth) coverSamples(material, cover);
   // What light does not reach does not mirror the sky either.
   material.open = picture.r.mul(3.4).sub(0.15).clamp(0, 1).mul(hue.clamp(0, 1)) as unknown as F;
   material.normalNode = cameraViewMatrix.mul(vec4(faces.xyz, 0)).xyz.normalize().add(vec3(leafy.yz.mul(2).sub(1).mul(near.mul(2.5)), 0)).normalize();
+  if (hills) {
+    // One share of light for the whole tree: its hill is far larger than it.
+    const light = hills.light(lie as unknown as V2, place.y as unknown as F, cameraPosition.xz.sub(place.xz).length() as unknown as F), open = varying(select(lie!.x.lessThan(0), vec2(1), vec2(light.sun, light.sky)));
+    material.hills = { sun: open.x as unknown as F, sky: open.y as unknown as F };
+    material.aoNode = open.y as unknown as typeof material.aoNode;
+  }
+  if (winter) {
+    const share = winter.onLeaves(faces.y.add(bright.sub(0.8).mul(0.3)) as unknown as F).toVar() as unknown as F;
+    material.colorNode = winter.blanched(material.colorNode as unknown as V3, share); material.passed = material.passed.mul(share.oneMinus()) as unknown as V3;
+  }
   material.lightsNode = lights;
   return material;
 }

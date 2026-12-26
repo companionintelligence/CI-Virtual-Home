@@ -2,7 +2,7 @@ import {
   DataTexture, LinearFilter, RGBAFormat, RenderPipeline as NodePipeline, UnsignedByteType, type Camera, type DirectionalLight, type Node, type NodeBuilder, type PassNode, type PerspectiveCamera, type Scene, type Texture, type TextureNode, type WebGPURenderer,
 } from 'three/webgpu';
 import {
-  Fn, If, Loop, context, convertToTexture, depthToViewZ, emissive, exp, float, getViewPosition, interleavedGradientNoise, isBackgroundDepth, max, metalness, mix, mrt, mx_noise_float, normalView, output, pass, pow, roughness, rtt,
+  Fn, If, Loop, context, convertToTexture, depthToViewZ, exp, float, getViewPosition, interleavedGradientNoise, isBackgroundDepth, max, metalness, mix, mrt, mx_noise_float, normalView, output, pass, pow, roughness, rtt,
   screenCoordinate, screenUV, smoothstep, step, texture, time, toneMappingExposure, uniform, uv, vec2, vec3, vec4,
 } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
@@ -19,11 +19,13 @@ import { temporalReproject } from 'three/addons/tsl/display/TemporalReprojectNod
 import type { TierFeatures } from '../../core/features';
 import { ResourceScope, type Disposable } from '../../core/ResourceScope';
 import { seeded } from '../../scene/noise';
-import { trueLight, windowFilm } from '../toneMapping';
+import { trueLight, windowLight } from '../toneMapping';
 import { contactShadow } from '../tsl/contactShadow';
-import { outdoorsOf, type HeightFog } from '../tsl/heightFogNode';
+import { grainTexture, throughLens } from '../tsl/lensNode';
+import { MIST, outdoorsOf, type HeightFog } from '../tsl/heightFogNode';
 import { surfaceMotion } from '../tsl/motion';
 import { drawMirrors } from '../tsl/planarReflection';
+import { glowing } from '../tsl/airy';
 import { steadyPicture } from '../tsl/steadyPicture';
 import { StereoView } from '../../xr/StereoView';
 
@@ -136,14 +138,14 @@ export class RenderPipeline implements Disposable {
   async prepare(): Promise<void> {
     const { renderer, scene, camera } = this.context, { transparent } = renderer;
     if (renderer.xr.isPresenting) return;
-    if (this.graph === null) await renderer.compileAsync(scene, camera);
+    // What a pass draws is listed at once, and only its shaders take their time: those of all passes side by side, or each would wait for the slowest of the one before.
+    const built: Promise<unknown>[] = this.graph === null ? [renderer.compileAsync(scene, camera)] : [];
     for (const drawn of this.scenes) {
-      // What a pass draws is listed at once, and only its shaders take their time.
       renderer.transparent = drawn.transparent;
-      const built = drawn.compileAsync(renderer);
+      built.push(drawn.compileAsync(renderer));
       renderer.transparent = transparent;
-      await built;
     }
+    await Promise.all(built);
   }
 
   dispose(): void {
@@ -209,7 +211,7 @@ export class RenderPipeline implements Disposable {
   private enhanced(scope: ResourceScope): V4 {
     const { camera } = this.context, { ambientOcclusion, bloom: glow } = this.features;
     const beauty = this.scene(scope);
-    beauty.setMRT(mrt({ output, emissive: vec4(emissive, 1) }));
+    beauty.setMRT(mrt({ output, emissive: glowing }));
     if (ambientOcclusion) {
       const depth = this.scene(scope, { samples: 0 });
       depth.name = 'depth';
@@ -225,9 +227,10 @@ export class RenderPipeline implements Disposable {
       beauty.contextNode = context({ ao: read(fine, camera).r }) as unknown as typeof beauty.contextNode;
     }
     const color = beauty.getTextureNode('output') as unknown as V4;
-    if (!glow) return color;
+    const picture = this.photographed(scope, color, color as unknown as TextureNode);
+    if (!glow) return picture;
     const halo = this.own(scope, bloom(this.glare(color, beauty.getTextureNode('emissive') as unknown as V4), glow.strength, glow.radius, glow.threshold));
-    return color.add(vec4(halo.rgb.div(exposure), 0)) as unknown as V4;
+    return picture.add(vec4(halo.rgb.div(exposure), 0)) as unknown as V4;
   }
 
   /** Tier 2. */
@@ -243,7 +246,7 @@ export class RenderPipeline implements Disposable {
     const depth = before.getTextureNode('depth') as unknown as TextureNode, surface = before.getTextureNode('output') as unknown as TextureNode, motion = before.getTextureNode('velocity') as unknown as TextureNode;
     const beauty = this.scene(scope, { samples: 0 });
     beauty.name = 'beauty';
-    beauty.setMRT(mrt({ output, emissive: vec4(emissive, 1) }));
+    beauty.setMRT(mrt({ output, emissive: glowing }));
 
     const shading: Record<string, unknown> = { solidDepth: read(depth, camera).r };
     let ambient = float(1) as unknown as F, direct = float(1) as unknown as F;
@@ -296,13 +299,15 @@ export class RenderPipeline implements Disposable {
       const clear = color, soft = this.upsample(rays.getTextureNode() as unknown as TextureNode, depth);
       color = Fn(() => {
         const seen = vec4(clear.rgb, 1).toVar();
-        If(shafts.greaterThan(0), () => { seen.rgb.assign(mix(seen.rgb, fog.sunColor.rgb.mul(1.5).mul(windowFilm), soft.r.mul(0.28).mul(shafts))); });
+        If(shafts.greaterThan(0), () => { seen.rgb.assign(mix(seen.rgb, fog.sunColor.rgb.mul(1.5).mul(windowLight), soft.r.mul(0.28).mul(shafts))); });
         return seen;
       })() as unknown as V4;
     }
-    const composed = this.own(scope, convertToTexture(color));
+    // What floats in the air noted down where it is, see `airy`.
+    const composed = this.own(scope, convertToTexture(vec4(color.rgb, beauty.getTextureNode('output').a)));
     let picture = composed as unknown as V4;
     if (screenSpace.temporalAntialiasing) picture = (this.own(scope, steadyPicture(composed as unknown as TextureNode, depth, motion, camera)) as unknown as { getTextureNode(): TextureNode }).getTextureNode() as unknown as V4;
+    const gathered = picture as unknown as TextureNode;
     if (screenSpace.depthOfField) {
       const { aperture, focusDistance } = this, sharp = picture as unknown as TextureNode, away = (before.getViewZNode() as unknown as F).negate();
       // How soft something is, below 0 before the plane in focus and above it behind: 1 is as soft as it gets. A lens goes by the difference of the reciprocal distances.
@@ -311,7 +316,8 @@ export class RenderPipeline implements Disposable {
       picture = mix(sharp as unknown as V4, blurred as unknown as V4, smoothstep(0, 0.06, aperture)) as unknown as V4;
     }
     // What the gathered picture holds in its fourth number is no opacity.
-    if (!glow) return vec4(picture.rgb, 1) as unknown as V4;
+    const seen = this.photographed(scope, picture, gathered);
+    if (!glow) return vec4(seen.rgb, 1) as unknown as V4;
     const halo = this.own(scope, bloom(this.glare(picture, beauty.getTextureNode('emissive') as unknown as V4), glow.strength, glow.radius, glow.threshold)), glareTexture = (halo as unknown as { getTextureNode(): TextureNode }).getTextureNode();
     let light = vec3(halo.rgb) as unknown as V3;
     if (screenSpace.lensflare) {
@@ -319,8 +325,11 @@ export class RenderPipeline implements Disposable {
       const spread = this.own(scope, convertToTexture(ghosts));
       light = light.add(spread.rgb.mul(vec3(0.5, 0.75, 1)).mul(screenSpace.lensflare.strength)).add((lensDirt(glareTexture as unknown as V4, this.dirt(scope), float(screenSpace.lensflare.dirt)) as unknown as V4).rgb) as unknown as V3;
     }
-    return vec4(picture.rgb.add(light.div(exposure)), 1) as unknown as V4;
+    return vec4(seen.rgb.add(light.div(exposure)), 1) as unknown as V4;
   }
+
+  /** `picture` as a camera takes it. Only what is never seen with two eyes comes this way. */
+  private photographed(scope: ResourceScope, picture: V4, sharp: TextureNode): V4 { return throughLens(picture, sharp, texture(this.own(scope, grainTexture())) as unknown as TextureNode); }
 
   private dirt(scope: ResourceScope): TextureNode { return texture(this.own(scope, createDirtTexture())) as unknown as TextureNode; }
 
@@ -336,16 +345,16 @@ export class RenderPipeline implements Disposable {
         // Steps lengthen with distance, where the eye needs less.
         const t = float(i).add(jitter).div(settings.steps), at = t.mul(t).mul(reach).toVar(), p = eye.add(dir.mul(at)).toVar();
         const cloud = mx_noise_float(p.mul(vec3(0.021, 0.055, 0.021)).add(vec3(time.mul(0.02), 0, time.mul(0.012)))).add(mx_noise_float(p.mul(0.075).add(vec3(0, time.mul(0.03), 7))).mul(0.45));
-        sum.addAssign(thickness(p.y as unknown as F).mul(cloud.mul(1.5).add(1).max(0)).mul(at.sub(previous)));
+        sum.addAssign(thickness(p.y as unknown as F).mul(exp(at.div(-MIST))).mul(cloud.mul(1.5).add(1).max(0)).mul(at.sub(previous)));
         previous.assign(at);
       });
       // Past the marched stretch the mist is even, so its closed form is exact.
-      const rise = dir.y.mul(falloff).toVar(), rest = length.sub(reach).max(0).toVar(), x = rise.mul(rest).toVar();
+      const rise = dir.y.mul(falloff).add(1 / MIST).toVar(), rest = length.sub(reach).max(0).toVar(), x = rise.mul(rest).toVar();
       const slope = x.abs().greaterThan(1e-4).select(float(1).sub(exp(x.negate().clamp(-40, 40))).div(x), float(1));
-      sum.addAssign(thickness(eye.y.add(dir.y.mul(reach)) as unknown as F).mul(slope).mul(rest));
-      const haze = float(1).sub(exp(sum.mul(fog.density).negate())), toSun = pow(max(dir.dot(fog.sunDirection), 0), 8);
+      sum.addAssign(thickness(eye.y.add(dir.y.mul(reach)) as unknown as F).mul(exp(reach.div(-MIST))).mul(slope).mul(rest));
+      const haze = float(1).sub(exp(sum.mul(fog.density).mul(fog.mist).negate())), toSun = pow(max(dir.dot(fog.sunDirection), 0), 8);
       // The dome already contains its own haze.
-      return vec4(mix(fog.color.rgb, fog.sunColor.rgb, toSun).mul(windowFilm), haze.clamp(0, 1).mul(isBackgroundDepth(raw).select(float(0), float(1))));
+      return vec4(mix(fog.color.rgb, fog.sunColor.rgb, toSun).mul(windowLight), haze.clamp(0, 1).mul(isBackgroundDepth(raw).select(float(0), float(1))));
     })();
     const low = this.own(scope, rtt(marched as unknown as V4, null, null, { depthBuffer: false }));
     low.setResolutionScale(settings.resolutionScale);

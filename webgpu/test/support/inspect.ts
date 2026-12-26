@@ -5,8 +5,8 @@ import { finishPart } from '../../src/scene/walls';
 type Vec3 = readonly [number, number, number];
 export interface Hit { t: number; triangle: number; front: boolean }
 
-const CLEAR = new Set(['glass', 'frosted']), TWO_SIDED = new Set(['thin', 'shade', 'flame']);
-const SEEN_THROUGH = new Set(['glass', 'frosted', 'shade', 'lens', 'flame', 'pool']);
+const CLEAR = new Set(['glass', 'frosted', 'mist']), TWO_SIDED = new Set(['thin', 'shade', 'flame']);
+const SEEN_THROUGH = new Set(['glass', 'frosted', 'mist', 'shade', 'lens', 'flame', 'pool', 'milky']);
 const LEAF = 6;
 
 /** Every triangle of a planned home, for casting rays through it on the CPU. */

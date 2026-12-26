@@ -1,5 +1,6 @@
 // Makes the narrow copies of the renders that phones and cards load: public/renders/w<width>/<name>.webp. Run it after new renders: pnpm site:pictures
 // It needs ffmpeg with libwebp, and does only what is missing or older than its render.
+import '../../scripts/help.mjs';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, renameSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';

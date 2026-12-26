@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { PerspectiveCamera, Scene, Vector3, Vector4, WebGLCoordinateSystem, WebGPUCoordinateSystem, type Vector2, type WebGPURenderer } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
-import { aimMirror, drawMirrors, inPicture, lookingGlasses, PlanarReflection, type Flat } from '../src/rendering/tsl/planarReflection';
+import { aimMirror, drawMirrors, drawPlain, inPicture, lookingGlasses, PlanarReflection, type Flat } from '../src/rendering/tsl/planarReflection';
 import { planHouse } from '../src/scene/house/planHouse';
 import { seeded } from '../src/scene/noise';
 import type { PlanRoom } from '../src/scene/plan';
@@ -69,6 +69,21 @@ describe('mirror images', () => {
     for (const [take, left] of [[undo, 1], [last, 0]] as const) { take(); draw(3.5); expect(state.shown ? 1 : 0).toBe(left); }
   });
 
+  it('are drawn in the same way as the light of a room is captured, so that neither throws away the shaders of the other', () => {
+    const before = {} as WebGPURenderer['contextNode'], asked: unknown[] = [], scene = new Scene(), mirror = new PlanarReflection(0.5, { temporal: true });
+    const renderer = { coordinateSystem: WebGPUCoordinateSystem, reversedDepthBuffer: true, contextNode: before, getDrawingBufferSize: (to: Vector2) => to.set(1280, 720), getRenderTarget: () => null, setRenderTarget: () => {}, render: () => { asked.push(renderer.contextNode); } } as unknown as WebGPURenderer;
+    const viewer = new PerspectiveCamera(60, 16 / 9, 0.05, 900);
+    viewer.position.set(0, 1.6, 2.2); viewer.rotation.set(-0.25, 0, 0, 'YXZ');
+    mirror.add(scene);
+    mirror.place({ kind: 'floor', normal: [0, 1, 0], at: 0, room: 0, corners: [[-5, 0, 0], [5, 0, 0], [5, 0, 5], [-5, 0, 5]] }, { closed: true, inside: true });
+    drawMirrors(renderer, scene, viewer);
+    drawPlain(renderer, () => { asked.push(renderer.contextNode); });
+    expect(asked).toHaveLength(2);
+    expect(asked[0]).toBe(asked[1]);
+    expect(asked[0]).not.toBe(before);
+    expect(() => { drawPlain(renderer, () => { throw new Error('lost'); }); }).toThrow('lost');
+    expect(renderer.contextNode).toBe(before);
+  });
   it('take up the part of the picture that their mirror does', () => {
     const camera = new PerspectiveCamera(90, 1, 0.05, 100), sheet = (x0: number, x1: number, z = -2): Vec3[] => [[x0, -9, z], [x1, -9, z], [x1, 9, z], [x0, 9, z]];
     camera.updateMatrixWorld();

@@ -111,13 +111,28 @@ function skirt(b: MeshBuilder, zone: Zone, edges: readonly Edge[], top: number, 
   }
 }
 
+/** The highest step, and how deep one is. */
+const RISER = 0.175, GOING = 0.31;
+/** Height of the ground that steps reach which lead down from the middle of an edge, out of the side they are on: farther down a slope it lies lower. The height itself where the ground there is no lower. */
+export function footOf(house: House, side: Side, [x, y, z]: Vec3): number {
+  const o = OUTWARD[side];
+  if (!house.land) return house.grade;
+  for (let n = 1; n < 40; n++) { const out = (n - 1) * GOING + 0.12, low = house.landAt(x + o[0] * out, z + o[2] * out); if (y - n * RISER <= low + 0.02) return Math.min(y, low); }
+  house.problem(`steps from ${x.toFixed(1)}, ${z.toFixed(1)} find no ground`);
+  return house.landAt(x, z);
+}
+/** The lowest ground under a floor in the open, and a hand deeper where it slopes. */
+export const under = (house: House, rects: readonly Rect[]): number => (house.land ? Math.min(...rects.map((r) => house.landAround(r).low)) - 0.1 : house.grade);
+
 export interface StepsOptions { /** Local +Z leads down the steps. */ side: Side; /** Middle of the top edge. */ at: Vec3; w: number; base: number; deck: Deck }
 /** Steps from an edge down to `base`. Returns their run. */
 export function buildSteps(house: House, { side, at, w, base, deck }: StepsOptions): { run: number; n: number; going: number; riser: number } {
-  const { b } = house, rise = at[1] - base, n = Math.max(1, Math.ceil(rise / 0.175 - 0.05)), riser = rise / n, going = 0.31, run = (n - 1) * going, zone = house.yardAt(at[0], at[2]), wood = deck.kind === 'boards', o = OUTWARD[side];
+  const { b } = house, rise = at[1] - base, n = Math.max(1, Math.ceil(rise / RISER - 0.05)), riser = rise / n, going = GOING, run = (n - 1) * going, zone = house.yardAt(at[0], at[2]), wood = deck.kind === 'boards', o = OUTWARD[side];
   if (n < 2) return { run: 0, n, going, riser };
+  // Where the ground falls across the last step, its front goes down to the lowest of it.
+  const end = [at[0] + o[0] * run, at[2] + o[2] * run] as const, last: Rect = acrossOf(side) ? { x: end[0] - w / 2, z: end[1] - 0.05, w, d: 0.1 } : { x: end[0] - 0.05, z: end[1] - w / 2, w: 0.1, d: w }, deep = 0.06 + (house.land && house.spec.asDrawn ? Math.min(0.6, Math.max(0, base - house.landAround(last).low)) : 0);
   b.place(at, FACING[side], () => {
-    const tread = b.batch(zone, deck.kind === 'boards' ? deck.edge : deck.kind === 'tiles' ? deck.edge : deck.top), body = b.batch(zone, wood ? deck.base : deck.kind === 'slab' ? deck.top : deck.base), half = w / 2, profile: Vec2[] = [[0, -rise - 0.06]];
+    const tread = b.batch(zone, deck.kind === 'boards' ? deck.edge : deck.kind === 'tiles' ? deck.edge : deck.top), body = b.batch(zone, wood ? deck.base : deck.kind === 'slab' ? deck.top : deck.base), half = w / 2, profile: Vec2[] = [[0, -rise - deep]];
     for (let k = 1; k < n; k++) {
       const y = -k * riser, z0 = (k - 1) * going, z1 = z0 + going;
       if (wood) {
@@ -128,13 +143,13 @@ export function buildSteps(house: House, { side, at, w, base, deck }: StepsOptio
         const lip = deck.kind === 'slab' ? 0 : 0.045;
         if (lip > 0) b.box(tread, [-half - 0.015, y - lip, z0], [half + 0.015, y, z1 + 0.022], { skip: ['N', 'B'], bevel: 0.008, occlude: false });
         else { b.quad(tread, [-half, y, z1 - 0.01], [w, 0, 0], [0, 0, -going + 0.01]); b.quad(tread, [-half, y - 0.01, z1], [w, 0, 0], [0, 0.01, -0.01], { bake: false }); }
-        b.quad(body, [-half, y - riser - (k === n - 1 ? 0.06 : 0), z1], [w, 0, 0], [0, riser - Math.max(lip, 0.01) + (k === n - 1 ? 0.06 : 0), 0]);
+        b.quad(body, [-half, y - riser - (k === n - 1 ? deep : 0), z1], [w, 0, 0], [0, riser - Math.max(lip, 0.01) + (k === n - 1 ? deep : 0), 0]);
       }
       profile.push([z0, y - (wood ? 0.036 : 0.0)], [z1, y - (wood ? 0.036 : 0.0)]);
       b.occluder([-half, y - riser, z0], [half, y - 0.02, z1]);
       b.collider([-half, y - riser - 0.05, z0], [half, y, z1]);
     }
-    profile.push([run, -rise - 0.06]);
+    profile.push([run, -rise - deep]);
     for (const s of [1, -1] as const) {
       const x = s * (wood ? half - 0.01 : half), ring = profile.map(([z, y]): Vec3 => [x, y, z]);
       b.polygon(body, s > 0 ? ring : [...ring].reverse(), { bake: false });

@@ -1,4 +1,5 @@
 import type { Brush, Surface, Vec2, Vec3 } from '../../../geometry/MeshBuilder';
+import type { MoveKind } from '../../../living/marks';
 import { lightnessOf } from '../../../house/surfaces';
 import type { Piece } from '../../kit';
 import { INK, LOOSE, outOfWall, timber, times } from './common';
@@ -7,10 +8,10 @@ import { INK, LOOSE, outOfWall, timber, times } from './common';
 function face(p: Piece, r: number, y: number, marks: Brush, hands: Brush, accent: Brush): void {
   const { b } = p, minutes = Math.floor(p.random() * 12) * 5 + Math.floor(p.random() * 5), hours = Math.floor(p.random() * 12) + minutes / 60, seconds = Math.floor(p.random() * 60), thin = Math.max(0.001, r * 0.011);
   for (let i = 0; i < 12; i++) b.place([0, y, 0], -i * 30, () => { const major = i % 3 === 0, long = r * (major ? 0.15 : 0.09), wide = Math.max(0.002, r * (major ? 0.034 : 0.02)); b.box(marks, [-wide / 2, 0, -r * 0.93], [wide / 2, 0.0012, -r * 0.93 + long], { ...LOOSE, skip: ['B'] }); });
-  const hand = (turn: number, long: number, tail: number, wide: number, lift: number, brush: Brush): void => { b.place([0, y + lift, 0], -turn, () => b.prism(brush, [[-wide * 0.32, tail], [wide * 0.32, tail], [wide / 2, 0], [wide * 0.28, -long], [-wide * 0.28, -long], [-wide / 2, 0]], 0, 0.0018, { bake: false })); };
-  hand(hours * 30, r * 0.52, r * 0.12, Math.max(0.005, r * 0.062), 0.003, hands);
-  hand(minutes * 6, r * 0.79, r * 0.14, Math.max(0.004, r * 0.044), 0.0055, hands);
-  hand(seconds * 6, r * 0.82, r * 0.2, Math.max(0.002, r * 0.015), 0.008, accent);
+  const hand = (kind: MoveKind, turn: number, long: number, tail: number, wide: number, lift: number, brush: Brush): void => { b.turning(kind, [0, y, 0], [0, -1, 0], () => b.place([0, y + lift, 0], -turn, () => b.prism(brush, [[-wide * 0.32, tail], [wide * 0.32, tail], [wide / 2, 0], [wide * 0.28, -long], [-wide * 0.28, -long], [-wide / 2, 0]], 0, 0.0018, { bake: false })), turn); };
+  hand('hour', hours * 30, r * 0.52, r * 0.12, Math.max(0.005, r * 0.062), 0.003, hands);
+  hand('minute', minutes * 6, r * 0.79, r * 0.14, Math.max(0.004, r * 0.044), 0.0055, hands);
+  hand('second', seconds * 6, r * 0.82, r * 0.2, Math.max(0.002, r * 0.015), 0.008, accent);
   b.lathe(hands, [0, y, 0], [[r * 0.036, 0], [r * 0.036, 0.0095], [r * 0.026, 0.0112], [0, 0.0115]], 12, 40);
   b.lathe(accent, [0, y + 0.0112, 0], [[r * 0.016, 0], [r * 0.013, thin * 1.2], [0, thin * 1.4]], 8, 60);
 }

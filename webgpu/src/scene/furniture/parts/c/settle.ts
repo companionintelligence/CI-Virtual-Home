@@ -129,11 +129,22 @@ export class Settler {
     if (!def) { this.house.problem(`furniture: nothing builds "${item.type}"`); return null; }
     const raise = def.mount === 'ceiling' ? 0 : typeof item.y === 'number' ? item.y : def.mount === 'wall' ? def.mountY ?? 1.2 : 0, floor = base - raise;
     const [w, h, d] = sizeOf(item, def), wall = wallBehind(this.storeys, spot.moved(0, -d / 2), base, base + h), part = hung || def.mount === 'wall' ? wall : def.mount === 'ceiling' ? hungFrom(this.house, room, spot.at, ceiling, item.crook !== undefined) : item.type === 'column' ? columnOf(this.house, this.storeys, spot, base, base + h) : def.mount === 'front' ? this.carriedBy(room, spot.moved(0, -d / 2 - 0.02), base) : def.mount === 'top' || Math.max(w, d) < SMALL ? this.carriedBy(room, spot, base) : PART.loose;
-    const { when } = b;
+    const { when, part: outer } = b;
     if (when === WHEN.always && this.unpacked.length > 0) { const own = spot.box(w, d, base, base + h); if (this.unpacked.some((o) => meet(o, own))) b.when = WHEN.after; }
+    let broken: string | null = null;
     // A neighbor's flat is looked into and walked through, but nobody stops at its things.
-    const all = added(b, () => b.roughly(whoseIs(room.spec) === 'others' ? PASSING : 1, () => { placeItem({ b, zone: room.zone, level: room.level.id, item, at: spot.at, floor, turn: spot.turn, palette: room.palette, ceiling: ceiling - floor, seed, luminaires, items, wall, part }); }));
+    const all = added(b, () => b.roughly(whoseIs(room.spec) === 'others' ? PASSING : 1, () => {
+      try { placeItem({ b, zone: room.zone, level: room.level.id, item, at: spot.at, floor, turn: spot.turn, palette: room.palette, ceiling: ceiling - floor, seed, luminaires, items, wall, part }); } catch (error) { broken = error instanceof Error ? error.message : String(error); }
+    }));
     b.when = when;
+    // One thing with a wrong option goes without the rest of the furniture going with it.
+    if (broken !== null) {
+      b.part = outer;
+      this.house.problem(`furniture: "${item.type}" at ${spot.at.map((v) => v.toFixed(1)).join(', ')} in ${room.name} cannot be built: ${broken}`);
+      for (const { batch: { indices }, from, to } of all) indices.fill(indices[from]!, from, to);
+      b.untidy = true;
+      return null;
+    }
     const parts = all.filter(solidly);
     let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
     for (const { batch: { positions: q, indices }, from, to } of parts) for (let i = from; i < to; i++) {
@@ -152,9 +163,10 @@ export class Settler {
 
   /** Takes away something that stands on a top, as if it had never been set down. */
   remove(it: Standing): void {
-    const { b: { colliders, occluders }, items } = this.house, own = ({ min, max }: Aabb): boolean => [0, 1, 2].every((k) => min[k]! > it.box.min[k]! - 0.01 && max[k]! < it.box.max[k]! + 0.01), at = items.findLastIndex((i) => i.type === it.type && i.at[0] === it.spot.at[0] && i.at[2] === it.spot.at[1]);
+    const { b: { colliders, occluders, marks }, items } = this.house, own = ({ min, max }: Aabb): boolean => [0, 1, 2].every((k) => min[k]! > it.box.min[k]! - 0.01 && max[k]! < it.box.max[k]! + 0.01), at = items.findLastIndex((i) => i.type === it.type && i.at[0] === it.spot.at[0] && i.at[2] === it.spot.at[1]);
     this.standing.splice(this.standing.indexOf(it), 1);
     if (at >= 0) items.splice(at, 1);
+    for (let i = marks.length - 1; i >= 0; i--) if (own({ min: marks[i]!.at, max: marks[i]!.at })) marks.splice(i, 1);
     for (const list of [colliders, occluders]) for (let i = list.length - 1; i >= 0; i--) if (own(list[i]!)) list.splice(i, 1);
     // Others are known by where their triangles lie in a batch, so these stay there without a size until everything is in place.
     for (const { batch: { indices }, from, to } of [...it.parts, ...it.soft]) indices.fill(indices[from]!, from, to);
@@ -166,10 +178,10 @@ export class Settler {
     for (const [u, v] of [[0, 0], [0.35, 0.35], [-0.35, 0.35], [0.35, -0.35], [-0.35, -0.35]] as const) { const [x, z] = spot.to(u * w, v * d), away = nearest(solid, x, wanted + up, z, DOWN, up + 0.7); if (away < Infinity) heights.push(wanted + up - away); }
     return consensus(heights, 0.015, wanted)?.value ?? null;
   }
-  /** The floor under an outline or, outdoors where none was built, the open lot not far below it. */
+  /** The floor under an outline or, outdoors where none was built, the open ground not far below it. */
   groundUnder(room: HouseRoom, spot: Spot, w: number, d: number, wanted: number): number {
-    const { grade } = this.house;
-    return this.floorUnder(room, spot, w, d, wanted) ?? (!room.indoor && Math.abs(wanted - grade) < 1 ? grade : wanted);
+    const land = this.house.landAt(...spot.at);
+    return this.floorUnder(room, spot, w, d, wanted) ?? (!room.indoor && Math.abs(wanted - land) < 1 ? land : wanted);
   }
   /** Whether part of the building, or with `all` of anything that stands there, reaches into something `w` by `d` between two heights. */
   struck(room: HouseRoom, spot: Spot, w: number, d: number, y0: number, y1: number, all = false): boolean {
@@ -263,6 +275,11 @@ export class Settler {
     }));
     return doors;
   }
+  /** The doorways that a room is entered by. */
+  doorsOf(room: HouseRoom): { from: number; to: number; line: number; long: 0 | 2 }[] {
+    const { level } = room;
+    return this.doorways(level).filter(({ from, to, line, long }) => { const middle = (from + to) / 2; return [-0.3, 0.3].some((off) => Settler.inside(room, long ? [line + off, middle] : [middle, line + off])); });
+  }
   /** Whether something on the floor stands in the way through a door: a hand's breadth beside the frame does not. */
   blocks({ level }: HouseRoom, spot: Spot, w: number, d: number): boolean {
     const { min, max } = spot.box(w, d, 0, 0);
@@ -275,7 +292,7 @@ export class Settler {
       if (!Settler.inside(room, at.at, room.indoor ? -0.08 : 0.8) || taken(at.box(w, d, base, base + h)) || this.overHole(room, at, w, d) || this.hinders(room, at, w, d) || this.blocks(room, at, w, d) || this.struck(room, at, w, d, base + 0.05, base + Math.min(h, 1.9)) || this.narrows(room, at, w, d, base)) continue;
       const floor = this.floorUnder(room, at, w, d, base);
       // Over the open lot nothing was built to stand on; higher up there is only air.
-      if ((floor === null ? !room.indoor && Math.abs(base - this.house.grade) < 1 : Math.abs(floor - base) < 0.03) && (!beside || Math.max(...this.pressed(room, at, w, d, base + 0.3, base + 1.5, 0.3)) > -0.3)) return at;
+      if ((floor === null ? !room.indoor && Math.abs(base - this.house.landAt(...at.at)) < 1 : Math.abs(floor - base) < 0.03) && (!beside || Math.max(...this.pressed(room, at, w, d, base + 0.3, base + 1.5, 0.3)) > -0.3)) return at;
     }
     return null;
   }
@@ -465,8 +482,8 @@ export class Settler {
   sink(room: HouseRoom, spot: Spot, w: number, d: number, wanted: number, flat?: number): number | null {
     const solid = this.around(room, spot.box(w, d, wanted - 0.35, wanted + 0.4)), heights: number[] = [];
     for (const u of [-0.4, -0.2, 0, 0.2, 0.4]) for (const v of [-0.3, 0, 0.3]) { const [x, z] = spot.to(u * w, v * d), away = nearest(solid, x, wanted + 0.4, z, DOWN, 0.75); if (away < Infinity) heights.push(wanted + 0.4 - away); }
-    // A ray that begins inside of something, such as a tall cushion, has met no ground.
-    if (flat !== undefined && (Math.max(...heights) > wanted + 0.396 || Math.max(...heights) - Math.min(...heights) > flat)) return null;
+    // A ray that begins inside of something, such as a tall cushion, has met no ground; one that meets nothing went down past an edge.
+    if (flat !== undefined && (heights.length < 15 || Math.max(...heights) > wanted + 0.396 || Math.max(...heights) - Math.min(...heights) > flat)) return null;
     const level = consensus(heights, 0.035, wanted);
     return level ? Math.max(...heights.filter((y) => Math.abs(y - level.value) <= 0.035)) - 0.012 : null;
   }

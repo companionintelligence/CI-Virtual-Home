@@ -1,0 +1,352 @@
+{
+  "v": 1,
+  "slug": "nguyen",
+  "place": "modernhome-nora",
+  "kind": "family",
+  "logline": "An architect lent the Nguyens his glass tower for a year, with a list of things not to do. That was six years ago. Point four is holes. There are two hundred and fourteen, and he comes home in December.",
+  "story": "The architect went to Portugal for a year, to build a harbour office. He left the Nguyens the keys to the black tower at the end of Tarnwick Close, three floors of stairs behind glass with a white wall up the middle, and a laminated list of twenty-six things that one does not do in it. That was six years ago. They have kept twenty-four of them.\n\nDuc runs the lost property office of the Dunmere trams. What nobody has fetched after three years he may take home, and does, with a bad conscience and a label. Linh drives line three, from the harbour to the hospital, and throws away whatever stands still. Between the two of them Bao, who is eight, saw a trombone slide, a crutch and a white wall, and asked for the drill. Now a marble falls through three floors, by way of umbrella ribs, a soup ladle and a collection plate. Mai, who is eleven, stands at the bottom with a stopwatch. The aim is one minute exactly. The record is fifty-three seconds.\n\nThe wall can be seen from the whole street, and so can the marble, and so can Linh in her boxing shorts, but nobody has mentioned it so far. In January a postcard comes, the first in six years. He is looking forward to his wall, writes the architect. Behind Linh, who is reading it aloud on the stairs, something rolls by.",
+  "object": {
+    "thing": "A marble run through three floors of stair tower: a trombone slide, two crutches, the ribs of thirty umbrellas, a soup ladle and at the bottom a brass collection plate, held by two hundred and fourteen screws.",
+    "room": "stair-tower",
+    "why": "Every part was left on a tram and never asked for again. Duc knows the day and the stop, Bao knows what it is now. A marble needs the best part of a minute to get past all of it, and wherever one is in the house one stops and listens until the plate rings. It is the only thing they own together, and it is screwed to somebody else’s wall."
+  },
+  "thread": {
+    "question": "The architect comes home in December, to a white wall with two hundred and fourteen holes in it. What does one tell a man like that, and will they have to move out?",
+    "beats": [
+      { "month": "January", "what": "A postcard from Portugal, the first in six years. The architect will be home for Christmas and is looking forward to his wall. Linh reads it out on the stairs, while a marble runs past behind her." },
+      { "month": "March", "what": "Duc counts the holes, gives each of them a number and enters all the parts in a list. It does not make anything better, he says, but it is tidier now. Part ninety-six: small red booklet, stiff, serves as a ramp. That evening he looks for his passport.", "turn": "funny" },
+      { "month": "April", "what": "They practise on hole number one. The filler is whiter than the wall, the paint is whiter than the filler. By the evening there is a cloud on the wall as big as a cow, and they know that the architect’s white was never white." },
+      { "month": "June", "what": "A man asks at Duc’s counter for the slide of a trombone, lost five years ago. By the rules he is two years too late. It is the fast bit below the second floor, and Duc brings him home to fetch it. He listens to a marble go through it, and lends it to them until the autumn." },
+      { "month": "October", "what": "On a video site Mai finds a film of their stairs, taken from the street, pyjamas and all. They hang up shower curtains, which is point two on the list. In the evening the neighbours ring at the door, one after the other, and ask what has happened to the marble." },
+      { "month": "November", "what": "They do the decent thing. In one week they take everything down, fill two hundred and thirteen holes and paint the wall in the right white. Part ninety-six turns out to have Duc’s photograph in it. The tower is spotless, and nobody uses the stairs any more than they have to.", "turn": "wrong" },
+      { "month": "December", "what": "The architect stands before his perfect wall and asks where it is. Number twelve has sent him films of it for years, and that is why he has come. Everything has a number, and nothing that Linh threw away got further than Bao’s bed. He does not want the house back. He wants a drill, and a key for Sundays." }
+    ]
+  },
+  "people": [
+    {
+      "id": "linh",
+      "name": "Linh",
+      "age": 39,
+      "role": "Drives line three, boxes on the roof, stops for gloves",
+      "archetype": "shift-worker",
+      "look": {
+        "build": "Short and solid, with a boxer’s shoulders and a small plaster on her forehead, always in the same place, from the glass door to the patio.",
+        "hair": "Black, twisted up and held with a brass key that belongs to a tram.",
+        "clothes": "At work a dark green driver’s jacket with a number three on the collar, sunglasses and flat shoes. At home faded red shorts, a hooded jumper and wrapped hands.",
+        "carries": "One glove. She has not noticed yet.",
+        "moves": "Fast, with short stops. Before she crosses the living room she looks left and right."
+      },
+      "past": "Linh grew up on the sixth floor above the harbour terminus, and could tell by the squeal of the bend who was driving. At twenty-four she was a bicycle courier and came under a tram, with the front wheel only. The driver climbed down, sat on the kerb beside her and shook much more than she did. She ended up holding his hand until somebody came. This ought to be done by people with better nerves, she thought, and rang the depot on the Monday. In her second winter on line three she lost a glove, and went to the counter under the arches. It took seven more.",
+      "job": {
+        "title": "Tram driver on line three",
+        "at": "Dunmere Tramways, from the depot behind the fish market: harbour to hospital and back, twenty-two stops",
+        "since": "Fourteen years",
+        "week": "One week she drives the first tram, at ten to five, full of nurses who do not speak. The next week she drives the last one home, full of people who do. In between lie bends, wet leaves, a school class with a kayak. At every second stop somebody tells her what the ticket machine has just done to him. In the small print on the machines it says J. Brennan, and she sometimes wonders how he sleeps. When a glove is lying beside the track she stops, climbs down and picks it up. There has been a letter about that. She has it in her locker, under the gloves.",
+        "tools": ["a brass key for the points", "sand, for leaves", "a bell with two tones, one of them polite", "sunglasses for the harbour bend at six", "a grabber on a stick", "a cloth bag marked gloves"],
+        "people": "A controller called Purvis, who talks to her out of a loudspeaker and is mostly eating. Two hundred and ten passengers when it is full, and in the first tram the same twenty every morning.",
+        "hard": "People who run. In the mirror she has to decide for them, while two hundred others look at their watches.",
+        "proud": "In fourteen years she has never shut the door on anybody who was running. It is in her file, as a complaint."
+      },
+      "loves": ["The harbour bend at sunrise, with nobody standing", "Hitting something that swings back", "Empty surfaces", "The sound of the plate, when she is lying in bed after the early shift", "The line without current: one Sunday in September a car park came down beside it, and until noon nobody ran", "Being recognised without the jacket"],
+      "avoids": ["Clean glass", "Duc’s shelves on a day when she is tidying", "Explaining to the school why she was asleep at noon", "The word landlord"],
+      "habits": ["Throws away whatever has not moved for a week, and does it while everybody is out", "Says sorry to the patio door", "Rings an invisible bell with her heel before she goes round a corner", "Lends her keys and has new ones cut"],
+      "worry": "That they have made themselves at home in something that was lent to them for a year.",
+      "wish": "To come home at noon one day and find everything gone except the people. And then the marble run, after all.",
+      "with": [
+        { "id": "duc", "how": "She handed in a glove at his counter every Tuesday for two months. He entered each of them, thanked her and gave her a receipt. At the eighth he put all of them side by side and looked at them, and then at her hands." },
+        { "id": "bao", "how": "Lends him her keys, because a bunch of keys is the best counterweight there is. She has four sets now, and none of them in her pocket." }
+      ],
+      "says": [
+        "Does anybody need this? No? Good.",
+        "I stopped for a glove. The rest of you can wait for a glove.",
+        "Sorry. Oh. It is only the door.",
+        "Left, right, and then you go."
+      ],
+      "before": "The telephone lay on Duc’s counter on a Thursday, between a lunch box and a flute. He puts forgotten telephones into a tray, and if they ring he answers: lost property. This one rang, and it said home. It was Linh’s, and he was the one who was calling. Eight years of the children were on it, the ferry, both first teeth, Bao asleep in a drum, and they were nowhere else. She laughed. He did not laugh, he turned the thing over and looked for a label. That weekend they copied it all home, and he gave it a number.",
+      "companion": {
+        "name": "Mitten",
+        "runtime": "OpenClaw",
+        "character": "Quick, exact and cheerful at any hour, like a conductor who has sold tickets in a bend. It talks in stops: done, next, done. It says what is missing before it says what is there.",
+        "does": "It goes through the pages of the school, the swimming baths and the shift office with its own browser while Linh is asleep in the middle of the day. It fills in the forms as far as the line on which a mother has to say yes.",
+        "never": "It agrees to no trip, swaps no shift, and does not tell the school why the last form was three days late.",
+        "dialogue": [
+          "Linh: Is the form for the planetarium done?",
+          "Mitten: All but two boxes. Can she sit still, and is there anything we should know?",
+          "Linh: Yes. And yes.",
+          "Mitten: The second box is rather small.",
+          "Linh: Write that she will be timing it.",
+          "Mitten: It is written. The button is yours."
+        ]
+      }
+    },
+    {
+      "id": "duc",
+      "name": "Duc",
+      "age": 41,
+      "role": "Finds the owners of everything except his own passport",
+      "archetype": "collector",
+      "look": {
+        "build": "Narrow and upright, with long fingers and one shoulder lower than the other, from a bag that is always full on the way home.",
+        "hair": "Short and black, parted with a ruler, grey exactly along the parting.",
+        "clothes": "A brown shop coat with a name badge and a pencil in every pocket. At home a cardigan on which he has numbered the buttons, since he once began with the wrong one.",
+        "carries": "A label printer on a strap, like other people a camera.",
+        "moves": "Bends down for everything that lies on the ground, turns it over once and looks round for somebody."
+      },
+      "past": "At six Duc took a purse back to a lady on the fourth floor, was given a boiled sweet, and thought about it for a week. He studied how one looks after libraries, and got a post in a cellar with twelve thousand maps that nobody had asked to see. After two years he read an advertisement: a sense of order, and patience with umbrellas. On his first day at the counter a man described a lost cap for twenty minutes, down to the lining. It was not there. He thanked Duc and went away relieved. Since then Duc knows that finding things is half of the job.",
+      "job": {
+        "title": "Head of a tram company’s lost property office",
+        "at": "Dunmere Tramways, lost property: a counter under the arches of the harbour terminus, open from ten to four",
+        "since": "Seventeen years, the last six without a superior, because nobody has applied",
+        "week": "Mondays are the worst, when the weekend comes in: eighty umbrellas, one shoe, a cake. Umbrellas are sorted by colour and then by handle. Teeth go into a drawer. Telephones lie in a tray until Wednesday and then in a cupboard, where they go on ringing. He never opens a diary further than the name. From Tuesday to Thursday people come and describe, and he lets them finish. On Friday he writes to everybody whose name is sewn into something. After three years a thing belongs to nobody. Then he signs a form, puts it into his bag and takes it home as if he had stolen it.",
+        "tools": ["a label printer with a wheel", "cotton gloves", "a hook on a pole for the high shelves", "a register in three colours of ink", "a bell, which should be rung only once", "a magnifying glass for name tapes"],
+        "people": "Tove, his apprentice, who can tell a hospital umbrella from a harbour umbrella by the smell. A lady who comes on the first of every month and asks for an umbrella that she has never owned.",
+        "hard": "A single child’s shoe. Nobody comes for it. They buy a new pair, and the other one waits at home.",
+        "proud": "A man got his wedding ring back after seven years. It was in the finger of a glove, and Duc had been through four hundred of them."
+      },
+      "loves": ["The moment before somebody says: that is it", "Drawers that run", "Name tapes sewn in by grandmothers", "The eight gloves over the stove", "A box with a number that is the right one"],
+      "avoids": ["Bin day", "Drawer seventeen in front of the children", "The question what exactly lent means", "Airports, for the time being"],
+      "habits": ["Numbers things while he is thinking", "Asks: where did you have it last?", "Goes through the bins on Wednesday evening and calls it a walk", "Reads the register aloud to himself on the tram, with the voices"],
+      "worry": "That he will have to write down their own address one day under: items to be collected.",
+      "wish": "To find his own passport by his own method.",
+      "with": [
+        { "id": "linh", "how": "She throws away, he fetches back. Between them they move about a wheelbarrow of things a month, once round the house, and neither has mentioned it for years." },
+        { "id": "bao", "how": "Brings him whatever the rules allow, and does not say what it was. It is their game. The collection plate was a hat, then a moon, and then the end." }
+      ],
+      "says": [
+        "Where did you have it last?",
+        "It is not lost. It has not been found yet.",
+        "That has a number.",
+        "Three times out of four. Of the fourth we speak later."
+      ],
+      "before": "Duc used to keep his notes in a rented notebook that meant well. When he wrote down that his passport was gone, it offered him a photographer, two kinds of insurance and a film about a man with a second life. He looked at it for some time. He is used to people telling him what they have lost, and in seventeen years he has learned not to make suggestions. The next day he moved his notes home, twenty-eight pages of them. They now lie in a place that has never yet asked him anything, and he enters under every item where it was seen last.",
+      "companion": {
+        "name": "Ember",
+        "runtime": "Hermes",
+        "character": "Courteous and thorough, like somebody who has answered letters from the public for thirty years and still reads them to the end. It never says lost if it can say not yet found. Like Duc it has a weakness for numbered paragraphs.",
+        "does": "In the evening Duc tells it what he could not finish at the counter: a letter to a paint maker, an answer to a man with a trombone, and for some months now a letter to the landlord. In the morning there is a draft.",
+        "never": "It posts nothing, admits to no hole, and promises no owner a thing that has not been found.",
+        "dialogue": [
+          "Duc: Dear Mr Severin. There is something about the wall.",
+          "Ember: I have that. Is there a second sentence?",
+          "Duc: Two hundred and fourteen.",
+          "Ember: Two hundred and fourteen what?",
+          "Duc: Leave it there. I will think about it tomorrow.",
+          "Ember: This is the seventh letter that ends at this point."
+        ]
+      }
+    },
+    {
+      "id": "mai",
+      "name": "Mai",
+      "age": 11,
+      "role": "Head of testing, with a stopwatch and no opinion beforehand",
+      "archetype": "researcher",
+      "look": {
+        "build": "Tall for eleven, thin, very straight, with a pencil groove in the middle finger.",
+        "hair": "Black, cut in a line along the jaw, the fringe clipped back with a paper clip.",
+        "clothes": "A white shirt of Duc’s with the sleeves rolled up, as a laboratory coat, over leggings with a hole at the knee. A stopwatch on a ribbon.",
+        "carries": "The current report, in a clear folder, and the last one, for comparison.",
+        "moves": "Goes down stairs without looking at them, counting."
+      },
+      "past": "Mai was born on line three, two stops before the hospital, on a Thursday at twenty past two. The driver had a form for lost property and none for this, so he entered her in the book of the day: one girl, healthy, claimed at once by the mother. She has looked it up. She thinks it is the most careful thing that anybody has ever written about her. At six she was given a stopwatch that somebody had left on the last tram, and the first thing that she timed was a marble on the stairs. It took nineteen seconds, and nobody could tell her why.",
+      "job": {
+        "title": "Year six, and approval of all changes to the run",
+        "at": "Canal Street School, third row; after four the foot of the stairs, beside the plate",
+        "since": "The first report was three years ago, on the back of a menu",
+        "week": "At school she is good at everything that can be checked. After four she tests: ten runs for every change, the same marble, the roof door shut, brother quiet. Then she writes the report: question, method, result, what I had expected, although she does not like that part. The report has a number, and there are a hundred and eighteen of them. On Fridays she reads it aloud at supper. Her mother asks what it means in stops. On Sundays she works out why a second is missing, and that is the best day.",
+        "tools": ["a stopwatch with a scratched back", "one green glass marble, the official one", "a thermometer", "clear folders", "a pencil on the wrong side of worn out"],
+        "people": "A maths teacher who writes “and why?” under everything that is right. A brother who changes the thing while she is measuring it.",
+        "hard": "Writing down a result that she had been hoping for. She always measures those twice.",
+        "proud": "She was wrong in report seventy-one, noticed it in ninety, and left both of them in the folder."
+      },
+      "loves": ["The silence between letting go and the first click", "Surprises, as long as they can be repeated", "Tables in which the last column comes out", "The number three tram, on which she is in the book"],
+      "avoids": ["The words about and roughly", "Being asked what she thinks will happen", "Films with the ending given away, and films without one"],
+      "habits": ["Says the date before she says anything important", "Times her father looking for his glasses", "Measures everything three times, and people once"],
+      "worry": "That one second is missing for a reason that is not physics.",
+      "wish": "Sixty point nought, and nobody touching anything.",
+      "with": [
+        { "id": "bao", "how": "He builds, she signs it off. They have never once agreed beforehand, and neither would touch a screw if the other were away." },
+        { "id": "duc", "how": "The only grown-up who keeps records as she does. On Saturdays they put labels on things together and hardly speak." }
+      ],
+      "says": [
+        "That is not a reason. That is a feeling.",
+        "Fifty-one point four. Again.",
+        "Nobody breathe on it.",
+        "What do you mean, a problem? What is the question?"
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "bao",
+      "name": "Bao",
+      "age": 8,
+      "role": "Builds first and asks when it is holding",
+      "archetype": "maker",
+      "look": {
+        "build": "Small and springy, with a gap where two front teeth were and a graze on one elbow, usually the left.",
+        "hair": "Black, standing up in a cowlick, with plaster dust in it like a very old man.",
+        "clothes": "Swimming goggles on his forehead, against sawdust, a jumper with a tram on it, a belt with a screwdriver, and bare feet, because the stairs hold better that way.",
+        "carries": "A screw in his mouth, although he has been told.",
+        "moves": "Up on all fours, down on his seat, and across the void by the handrail, when Linh is at work."
+      },
+      "past": "Bao was two when they moved in. He went up all fifty-four steps on his hands and knees before the first box was unpacked, and has considered them his ever since. At three he let a marble drop from the top, by accident. It hopped all the way down and stopped in his father’s shoe. He heard it again until supper. The next day his father came home with a piece of gutter that somebody had forgotten on line one, and said nothing, and laid it on the stairs. His mother drilled the first hole, for her jacket. That is not what she says today.",
+      "job": {
+        "title": "Year three, and construction",
+        "at": "Canal Street School, beside the window; after four the scaffold on the second floor, which is a ladder and a drawer",
+        "since": "The first screw was when he was four. It is still there and holds nothing",
+        "week": "At school he is waiting for four o’clock. Then he looks at what his father has brought, turns it round until it is something else, and holds it against the wall. If the marble likes it he screws it on. The drill is only for when somebody is standing underneath, so Duc stands underneath, with a book. On Wednesdays he takes something away again, because the loop needs space. The loop is as wide as a bicycle wheel, it is a bicycle wheel, and the marble has fallen out of it a hundred and six times. Mai has that in a table.",
+        "tools": ["a drill with a green handle, on loan from his mother", "a screwdriver on a string", "swimming goggles", "kitchen clips", "three bunches of keys, as weights"],
+        "people": "Duc, who stands underneath. A friend called Sami, who holds the other end and wants to go home.",
+        "hard": "Waiting for ten measurements while the next idea is getting cold.",
+        "proud": "The crutches. They meet in the middle like a railway bridge, and nobody thinks of a leg any more."
+      },
+      "loves": ["The click with which the ladle tips over", "Things of which one no longer sees what they were", "Height", "His mother’s keys, all three of them", "Screws that somebody has left over"],
+      "avoids": ["Drawer seventeen, in which there are teeth", "Plans", "Saying in advance what it will be", "The bath, in a way"],
+      "habits": ["Hides what his mother is about to throw away under his bed", "Asks: do we need this door?", "Listens to the wall before he drills"],
+      "worry": "That the man with the list will come at a time when he is at school.",
+      "wish": "Once round the loop, and out again on the right side.",
+      "with": [
+        { "id": "linh", "how": "He asks her for her keys every morning at breakfast, very politely. She gives them to him and is always surprised at the depot." },
+        { "id": "mai", "how": "He listens to her reports for the one word at the end. When it says approved he runs up the stairs before she has shut the folder." }
+      ],
+      "says": [
+        "It is holding. Can I do it?",
+        "That is not a crutch. It used to be one.",
+        "I only need it until it works.",
+        "Ask me when it is finished."
+      ],
+      "before": null,
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "hall", "name": "Hall at the foot of the tower", "for": ["linh", "duc", "mai", "bao"], "m2": 9, "beside": ["stair-tower", "wc", "kitchen"], "light": "What comes down through three floors of stairs. At noon one stands at the bottom of a well.", "needs": "The front door, a bench, hooks for a uniform and a shop coat, and a stool exactly beside the brass plate for whoever has the stopwatch.", "feel": "One speaks more softly in here. One might miss it." },
+      { "id": "stair-tower", "name": "Stair tower", "for": ["bao", "mai", "duc", "linh"], "m2": 18, "beside": ["hall", "living", "bedroom", "mai-room", "bao-room", "bathroom", "returns-room", "roof-room"], "light": "Glass to the street and glass to the court, from the pavement to the roof. The long side between them is the wall.", "needs": "Fifty-four steps round an open middle, landings on which four people can stand with their heads back, a handrail that holds a boy, and one white wall, three floors high.", "feel": "Like being inside a clock that somebody has made out of umbrellas." },
+      { "id": "wc", "name": "Guest toilet", "for": ["duc", "linh", "mai", "bao"], "m2": 2, "beside": ["hall"], "light": "None. The architect considered it.", "needs": "A lamp and a lock. The switch is outside, which Bao knows.", "feel": "Lined with timetables from 1974 to today, in order." },
+      { "id": "kitchen", "name": "Kitchen on the court", "for": ["linh", "duc", "mai", "bao"], "m2": 24, "beside": ["hall", "living"], "light": "From the court, over a white wall, all day and without sun.", "needs": "A table for four with a drawer for each of them, a board that shows whether Linh is early, late or free, and a line over the stove for gloves.", "feel": "Everything is within reach and has a sticker saying what it is." },
+      { "id": "living", "name": "Living room on the patio", "for": ["duc", "mai", "bao", "linh"], "m2": 31, "beside": ["kitchen", "stair-tower"], "light": "South, through three glass doors that nobody would see if it were not for the paper trams.", "needs": "A long low sofa, glass doors with something on them at the height of a forehead, a floor on which marbles roll to one place, so that one can find them.", "feel": "White, large and slightly downhill." },
+      { "id": "bedroom", "name": "Bedroom without daylight", "for": ["linh", "duc"], "m2": 16, "beside": ["stair-tower"], "light": "A blind like in a photographer’s darkroom. In an early week night begins at two in the afternoon.", "needs": "A bed that can be reached from both sides in the dark, a wardrobe with nothing standing on it, a door that shuts without a click, and a wall with the marble behind it.", "feel": "Black, quiet, and once in a while a very distant ringing." },
+      { "id": "mai-room", "name": "Mai’s room", "for": ["mai"], "m2": 12, "beside": ["stair-tower"], "light": "South, across the court and its wall. From here she can see line three stop, and who gets out.", "needs": "A desk as long as the wall, a shelf for a hundred and eighteen reports with space for the rest, a clock that is right.", "feel": "Cool and exact, with one drawer that has been left untidy, as a control." },
+      { "id": "bao-room", "name": "Bao’s room", "for": ["bao"], "m2": 12, "beside": ["stair-tower"], "light": "South across the court, in stripes, because a ladder leans against the window.", "needs": "A high bed with a great deal of space under it. Nobody looks there. That has been agreed.", "feel": "A workshop with a pillow in it." },
+      { "id": "bathroom", "name": "Bathroom", "for": ["linh", "duc", "mai", "bao"], "m2": 8, "beside": ["stair-tower"], "light": "A dome in the ceiling. When the moon is full one bathes in it.", "needs": "A shower without a glass wall, by request of Linh, four hooks, and a plug on a chain that cannot be used elsewhere.", "feel": "The one room in which nothing rolls." },
+      { "id": "returns-room", "name": "Returns", "for": ["duc"], "m2": 10, "beside": ["stair-tower"], "light": "A strip window under the ceiling, and one lamp that can be pulled down.", "needs": "Shelves to the ceiling with numbered boxes, a table for cleaning things, a cupboard with a lock for what has a name in it, and a chair for somebody who would like to describe something.", "feel": "A small branch of the office. It smells of rubber, camphor and other people’s hallways." },
+      { "id": "roof-room", "name": "Roof room, where it starts", "for": ["mai", "bao"], "m2": 14, "beside": ["stair-tower", "roof-terrace"], "light": "All of it, from everywhere.", "needs": "A gate for one marble at child height, a cushion to kneel on, a door to the terrace that closes tightly, for reasons that are in report sixty-four.", "feel": "One holds one’s breath in here, for quite practical reasons." },
+      { "id": "roof-terrace", "name": "Roof terrace", "for": ["linh"], "m2": 26, "beside": ["roof-room"], "light": "Sun from ten until it sets behind the gasworks.", "needs": "A frame for a heavy bag, bolted to the floor and to nothing else, a cold plunge pool with a wooden lid, a chair, and a rail from which the whole of line three can be seen.", "feel": "Wind, chlorine, and a thudding that the street has taken for building work for six years." }
+    ],
+    "outside": "Tarnwick Close is a street of brick houses with bins in front, and at its end stands a black tower. It has three floors of glass, one side to the street and one to the court, and beside it lies a low pale part with one orange bush in the middle. Whoever stands at the tram stop on the corner can see right into the stairs. By now people let one tram go for it. The family needs the court for bicycles, the roof for boxing, and in theory a little more curtain.",
+    "arrival": "The front door is black in a black wall, and one finds it by the doormat. Inside, one looks up at once. There is a white wall three floors high, and across it goes something made of brass, bamboo and rubber that nobody can explain to himself so quickly. A girl on a stool puts a finger to her lips. Then one hears it, far up: a click, a long roll, and it is coming closer.",
+    "changed": "According to the lease, nothing. In fact they have taken out two shower screens, stuck paper trams on to seven glass doors, filled one room with other people’s boxes and put two hundred and fourteen screws into the wall. The white cloud on the first landing has been there since April. It was an attempt.",
+    "rituals": ["The first marble of the day is let go at seven, and nobody pours tea until the plate has rung.", "On Fridays Mai reads out her report, and Linh asks what that is in stops.", "On Wednesday evenings Duc goes for a walk along the bins and comes back heavier.", "Whenever Linh loses a glove it is hung over the stove for a week before anybody mentions it."],
+    "sounds": ["A click, a long roll, a ladle tipping, and at the end the plate", "Dull blows from the roof, in threes", "The wheel of the label printer", "Linh’s forehead against glass, and then: sorry", "Line three taking the bend at the end of the close"],
+    "unfinished": ["The loop", "The last seven seconds", "The cloud on the first landing", "A trombone slide that was to be fetched in the autumn, and was forgotten", "A letter to the landlord, of which there are seven beginnings", "Drawer seventeen"]
+  },
+  "things": [
+    { "id": "marble-run", "thing": "A marble run ten metres high on a white wall: gutter, umbrella ribs, a brass trombone slide, two aluminium crutches meeting like a bridge, a tipping soup ladle, each part with a round numbered sticker beside its screw.", "room": "stair-tower", "at": "on the one solid wall, from the roof room down to the hall", "whose": "all", "why": "It began with a coat hook and one marble. Nobody can say on which day it became too late.", "use": "Let the green marble go at the top and walk down beside it. You will lose at the ladle." },
+    { "id": "collection-plate", "thing": "A brass collection plate lined with green felt, the felt worn through in the middle, one dent for every report.", "room": "hall", "at": "on the floor at the foot of the wall, beside a three-legged stool", "whose": "mai", "why": "It was left on line three on an Easter Sunday, empty. Duc wrote to every parish along the track.", "use": "Listen. When it rings, press." },
+    { "id": "starting-gate", "thing": "A brass ear trumpet with its narrow end sawn off, a clothes peg as a gate, and a bowl with one green marble in it.", "room": "roof-room", "at": "beside the stair opening, at the height of Bao’s chin", "whose": "bao", "why": "The lady who had lost it bought a better one, and wished it luck.", "use": "Kneel, breathe out, open the peg." },
+    { "id": "architects-list", "thing": "A laminated sheet with twenty-six points in very small capitals. 1: no shoes. 2: no curtains. 3: nothing that climbs. 4: no holes.", "room": "hall", "at": "beside the front door, stuck up with tape, since it could not very well be screwed", "whose": "guest", "why": "It is the first thing they were given, before the keys. Point four has a thumbprint on it.", "use": "Read down as far as four and look up." },
+    { "id": "white-cloud", "thing": "A patch of paint as big as a cow, a little whiter than the wall, with a second, larger one around it that was meant to help.", "room": "stair-tower", "at": "on the wall at the first landing, around hole number one", "whose": "all", "why": "April. In the morning it was a hole, and by evening it was weather.", "use": "Squint. It goes away if you do not know about it." },
+    { "id": "red-booklet", "thing": "A small stiff booklet with a dark red cover, wedged slantwise under a length of gutter, its gold print rubbed off by marbles. Beside it a sticker: 96.", "room": "stair-tower", "at": "just above the second landing, face down", "whose": "duc", "why": "It is exactly thick enough. Bao found it in March in the drawer with the maps.", "use": "Look at it, and then for a long time at Duc." },
+    { "id": "key-weights", "thing": "Three identical bunches of keys on brass rings, hung on strings over cotton reels, so that they go up when a ladle comes down.", "room": "stair-tower", "at": "at three places on the wall, always just out of reach", "whose": "linh", "why": "Front door, bicycle, locker, letter box. Nothing else in the house is so exactly heavy enough.", "use": "Lift one off and hear what stops working." },
+    { "id": "bicycle-loop", "thing": "The rim of a child’s bicycle wheel, mounted upright, a strip of curtain rail inside it, and beneath it a fishing net.", "room": "stair-tower", "at": "on the second floor, where the marble is at its fastest", "whose": "bao", "why": "The net has caught a hundred and six marbles, one screwdriver and a slice of toast.", "use": "Send it through and hold your hand open underneath." },
+    { "id": "bowler-hat", "thing": "A black bowler hat, size fifty-nine, with a paper label inside: found, line two, New Year’s Day.", "room": "hall", "at": "on the uppermost hook, over the shop coat", "whose": "duc", "why": "It fits nobody they know. Duc tries it on the postmen.", "use": "Try it. If it fits, say nothing until you are outside." },
+    { "id": "eight-gloves", "thing": "Eight single gloves on a washing line with wooden pegs, all left hands, wool, leather and one with a hole, each with a brown lost property tag and a date.", "room": "kitchen", "at": "over the stove, from the window to the clock", "whose": "linh", "why": "Eight Tuesdays. The dates are a week apart, and at the last one the handwriting is unsteady.", "use": "Read the tags from left to right." },
+    { "id": "shift-board", "thing": "A tin board with a wooden tram on a magnet and three stations: early, late, home. The paint at home is the least worn.", "room": "kitchen", "at": "beside the fridge, at Bao’s height", "whose": "all", "why": "Otherwise nobody would know whether one may shout before four.", "use": "Push the tram to the right station and look at the clock." },
+    { "id": "four-drawers", "thing": "A birch table with four drawers, a tram, a tag, a stopwatch and a screw burned into the four knobs.", "room": "kitchen", "at": "in the middle, long side to the court", "whose": "all", "why": "Linh may empty the table, but not the drawers. That is their peace treaty with her.", "use": "Open your own. Do not look into the one with the screw." },
+    { "id": "paper-trams", "thing": "A row of small green trams cut out of timetable paper, stuck on glass, seven to a door, at a height of a metre fifty-five.", "room": "living", "at": "on all three doors to the patio", "whose": "linh", "why": "She still finds the gap between tram four and tram five.", "use": "Follow line three with a finger, and then look for the handle." },
+    { "id": "downhill-corner", "thing": "A shallow blue dish on the floor, and in it whatever has rolled there since yesterday: two marbles, a grape, a battery.", "room": "living", "at": "in the south-west corner, where everything ends up", "whose": "all", "why": "The floor falls by one centimetre. The architect knew. It is point nineteen.", "use": "Put down something round anywhere in the room and wait." },
+    { "id": "companion-core", "thing": "The Companion Core, no bigger than a forgotten lunch box, on a shelf between boxes 12 and 14, with a round sticker on it: 13.", "room": "returns-room", "at": "at eye level, on felt, with a gap on both sides", "whose": "all", "why": "Duc had never given the number thirteen to anything, because it would have been unfair to the owner.", "use": "Read the sticker. Do not ring for it." },
+    { "id": "numbered-boxes", "thing": "Some sixty grey cardboard boxes on steel shelves, each with a number and one word: spectacles, reins, left shoes, not yet known.", "room": "returns-room", "at": "along both walls, up to the ceiling", "whose": "duc", "why": "What nobody has asked for in three years gets a second chance here.", "use": "Take down “not yet known” and make a suggestion." },
+    { "id": "drawer-seventeen", "thing": "A flat oak drawer with a brass handle, a red label, and inside, on cotton wool, four sets of teeth, two of them smiling.", "room": "returns-room", "at": "in the cabinet beside the door, below hip height", "whose": "duc", "why": "Somebody might still come. One cannot throw away a thing like that, and one cannot screw it to a wall.", "use": "Say “seventeen” to Bao and watch how fast he is." },
+    { "id": "label-printer", "thing": "A hand-held label printer with a wheel of letters and blue tape, a groove worn in its grip, on a leather strap.", "room": "returns-room", "at": "on a hook of its own beside the lamp, or round his neck", "whose": "duc", "why": "It was handed in in 2009 without a label.", "use": "Turn to a letter, squeeze, and stick your name on something.", "carried": true },
+    { "id": "red-bag", "thing": "A boxing bag sewn from the green and red cloth of old tram seats, as heavy as a grown man, with a pale patch at the height of a chin.", "room": "roof-terrace", "at": "on a frame of its own, bolted to a paving slab", "whose": "linh", "why": "The seats came from the last wooden trams. She had sat on them as a girl.", "use": "Three blows, one step back, and mind that it returns." },
+    { "id": "plunge-pool", "thing": "A round steel pool, chest deep, with a lid of planks that one can walk on. Empty from October to May.", "room": "roof-terrace", "at": "behind the bag, out of the wind", "whose": "linh", "why": "After the late shift she sits in it up to her neck and looks for the last tram.", "use": "Lift the third plank and see who has hidden what." },
+    { "id": "first-screw", "thing": "One brass coat hook with a round head, its sticker number 1, painted over in white three times, with nothing on it.", "room": "stair-tower", "at": "on the first landing, at the height of a grown woman’s arm", "whose": "linh", "why": "She says that it was there when they moved in. There is a photograph.", "use": "Hang your jacket on it and hum." },
+    { "id": "reports", "thing": "A hundred and eighteen clear folders with squared paper, blue spines, numbered, the first one on the back of a menu.", "room": "mai-room", "at": "on the shelf over the desk, seventy-one and ninety with a red dot", "whose": "mai", "why": "Everything that anybody might ever want to know about a marble in this house.", "use": "Take out seventy-one and find the mistake. She has." },
+    { "id": "under-the-bed", "thing": "The dark space under a high bed, full to the slats: a bird cage, a gramophone arm, half a globe, everything in towels.", "room": "bao-room", "at": "behind a curtain made of a tram blind that reads “not in service”", "whose": "bao", "why": "Whatever his mother throws away on Wednesday morning has moved in here by Tuesday night.", "use": "Lift the blind, count to three, let it fall." },
+    { "id": "first-postcard", "thing": "A postcard of a white harbour wall with nothing on it, and on the back three lines in very small capitals.", "room": "hall", "at": "stuck into the edge of the list, at point four", "whose": "guest", "why": "The first sign of life from the architect. The stamp has a crane on it.", "use": "Turn it over, read it, turn it back quickly." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "03:50", "to": "04:20", "who": ["linh"], "room": "stair-tower", "at": "key-weights", "doing": "Comes down the stairs in socks, shoes in one hand, and takes back one bunch of keys." },
+      { "from": "04:20", "to": "13:20", "who": ["linh"], "room": "away", "at": "line three, harbour to hospital", "doing": "Drives into the sunrise with twenty people, and stops for something small beside the track." },
+      { "from": "06:40", "to": "07:00", "who": ["duc"], "room": "kitchen", "at": "eight-gloves", "doing": "Buttons his cardigan by numbers and looks at the gloves until the kettle whistles." },
+      { "from": "07:00", "to": "07:20", "who": ["mai"], "room": "roof-room", "at": "starting-gate", "doing": "Kneels, breathes out and lets the first marble of the day go.", "says": "Nobody breathe on it." },
+      { "from": "07:00", "to": "07:20", "who": ["bao"], "room": "stair-tower", "at": "marble-run", "doing": "Slides down fifty-four steps on his seat beside the marble and loses at the ladle." },
+      { "from": "07:00", "to": "07:20", "who": ["duc"], "room": "hall", "at": "collection-plate", "doing": "Stands beside the plate with the teapot in his hand and waits for it to ring." },
+      { "from": "07:20", "to": "08:15", "who": ["bao", "mai", "duc"], "room": "kitchen", "at": "four-drawers", "doing": "Eats porridge with a screw in his cheek and asks whether anybody needs the bread knife." },
+      { "from": "08:15", "to": "15:30", "who": ["mai", "bao"], "room": "away", "at": "Canal Street School", "doing": "Walk to school along the tracks, she counting sleepers, he picking up what lies between them." },
+      { "from": "08:15", "to": "09:20", "who": ["duc"], "room": "returns-room", "at": "numbered-boxes", "doing": "Takes a crutch out of a towel, turns it over once and puts it back for Bao." },
+      { "from": "09:20", "to": "16:30", "who": ["duc"], "room": "away", "at": "the counter under the arches", "doing": "Lets somebody describe an umbrella to the end.", "says": "Where did you have it last?" },
+      { "from": "13:20", "to": "13:45", "who": ["linh"], "room": "living", "at": "paper-trams", "doing": "Walks into the gap between tram four and tram five and apologises to it.", "says": "Sorry. Oh. It is only the door." },
+      { "from": "13:45", "to": "15:30", "who": ["linh"], "room": "bedroom", "at": "the bed, in the dark", "doing": "Lies flat on her back and sleeps with one heel pressed down, as if there were a bell under it." },
+      { "from": "15:30", "to": "16:00", "who": ["mai", "bao"], "room": "kitchen", "at": "shift-board", "doing": "Look at the wooden tram and take their shoes off without a sound." },
+      { "from": "15:30", "to": "16:00", "who": ["linh"], "room": "kitchen", "at": "the fridge", "doing": "Drinks water out of the jug with her eyes shut and a pillow mark across her cheek." },
+      { "from": "16:00", "to": "17:30", "who": ["bao"], "room": "stair-tower", "at": "bicycle-loop", "doing": "Hangs over the rail with goggles on and bends a curtain rail by a finger’s breadth." },
+      { "from": "16:00", "to": "17:30", "who": ["mai"], "room": "mai-room", "at": "reports", "doing": "Writes down ten figures, looks at the lowest one and measures it again." },
+      { "from": "16:00", "to": "17:00", "who": ["linh"], "room": "roof-terrace", "at": "red-bag", "doing": "Hits three times, steps back and lets the bag come home." },
+      { "from": "16:30", "to": "17:30", "who": ["duc"], "room": "stair-tower", "at": "under the ladder, on the second landing", "doing": "Stands underneath with a book and one hand up in the air." },
+      { "from": "17:00", "to": "17:30", "who": ["linh"], "room": "living", "at": "downhill-corner", "doing": "Empties the blue dish, asks the empty room whether anybody needs a battery and drops it into the bin.", "says": "Does anybody need this? No? Good." },
+      { "from": "17:30", "to": "19:00", "who": ["linh", "duc", "bao", "mai"], "room": "kitchen", "at": "four-drawers", "doing": "Cook, lay the table and pass the pan from hand to hand over the gloves." },
+      { "from": "19:00", "to": "20:00", "who": ["duc", "linh"], "room": "returns-room", "at": "label-printer", "doing": "Prints a number and sticks it on something that she has just picked up to throw away.", "says": "That has a number." },
+      { "from": "19:00", "to": "20:00", "who": ["mai", "bao"], "room": "hall", "at": "collection-plate", "doing": "Presses the stopwatch when the plate rings and holds it out to him without a word." },
+      { "from": "20:00", "to": "22:00", "who": ["bao"], "room": "bao-room", "at": "under-the-bed", "doing": "Pushes a bird cage further back with his foot and pretends to be asleep." },
+      { "from": "20:00", "to": "22:00", "who": ["mai"], "room": "mai-room", "at": "the window over the court", "doing": "Reads about tides and looks up whenever line three stops behind the wall." },
+      { "from": "20:00", "to": "22:00", "who": ["linh"], "room": "bedroom", "at": "the bed", "doing": "Winds the bandages for her hands into two rolls and is asleep before the second." },
+      { "from": "20:00", "to": "22:00", "who": ["duc"], "room": "returns-room", "at": "numbered-boxes", "doing": "Goes through the pockets of every coat that he has ever owned." }
+    ],
+    "weekend": [
+      { "from": "07:00", "to": "08:30", "who": ["linh"], "room": "roof-terrace", "at": "plunge-pool", "doing": "Sits in cold water up to her chin and checks whether the trams are running on time." },
+      { "from": "07:00", "to": "08:30", "who": ["bao"], "room": "stair-tower", "at": "marble-run", "doing": "Listens to the wall with one ear and knocks on it with a knuckle.", "says": "It is holding. Can I do it?" },
+      { "from": "07:00", "to": "08:30", "who": ["mai"], "room": "mai-room", "at": "reports", "doing": "Works out in bed where a second could have got to." },
+      { "from": "07:00", "to": "08:30", "who": ["duc"], "room": "kitchen", "at": "eight-gloves", "doing": "Fries bread, turns down the flame under the gloves and turns round the third one." },
+      { "from": "08:30", "to": "09:30", "who": ["duc", "linh", "mai", "bao"], "room": "kitchen", "at": "four-drawers", "doing": "Has breakfast and tells them, with the voices, who came to the counter this week." },
+      { "from": "09:30", "to": "10:15", "who": ["linh"], "room": "living", "at": "downhill-corner", "doing": "Carries a full sack through the room, looks left and right and sets it down in the hall." },
+      { "from": "09:30", "to": "12:00", "who": ["duc", "mai"], "room": "returns-room", "at": "numbered-boxes", "doing": "Clean spectacles, breathe on them, and stick a number on every pair." },
+      { "from": "09:30", "to": "10:30", "who": ["bao"], "room": "hall", "at": "the sack by the front door", "doing": "Takes a gramophone arm out of the sack and puts in a cushion of the same size." },
+      { "from": "10:15", "to": "12:00", "who": ["linh"], "room": "roof-terrace", "at": "red-bag", "doing": "Beats two carpets because she is up here anyway, and then the bag." },
+      { "from": "10:30", "to": "12:00", "who": ["bao"], "room": "bao-room", "at": "under-the-bed", "doing": "Lies on his stomach with a torch and unwraps a gramophone arm like a sandwich." },
+      { "from": "12:00", "to": "13:30", "who": ["bao", "mai", "linh", "duc"], "room": "stair-tower", "at": "bicycle-loop", "doing": "Drills, with three people standing underneath, two of whom are looking at the list." },
+      { "from": "13:30", "to": "14:30", "who": ["linh", "duc", "mai", "bao"], "room": "living", "at": "the floor", "doing": "Eat noodles on the floor and let the grapes roll to whoever wants one." },
+      { "from": "14:30", "to": "17:00", "who": ["linh", "bao"], "room": "away", "at": "the flea market behind the depot", "doing": "Sells three things from the sack, while he buys two of them back." },
+      { "from": "14:30", "to": "17:00", "who": ["mai", "duc"], "room": "hall", "at": "collection-plate", "doing": "Takes ten times in a row, and he writes them down in three colours.", "says": "Fifty-one point four. Again." },
+      { "from": "17:00", "to": "18:30", "who": ["mai", "bao"], "room": "roof-room", "at": "starting-gate", "doing": "Argue in whispers about a clothes peg." },
+      { "from": "17:00", "to": "18:30", "who": ["linh", "duc"], "room": "roof-terrace", "at": "red-bag", "doing": "Shows him where to put his feet, and he holds the bag like somebody helping with a wardrobe." },
+      { "from": "18:30", "to": "20:00", "who": ["duc", "linh", "mai", "bao"], "room": "kitchen", "at": "four-drawers", "doing": "Reads the register aloud between two helpings of rice.", "says": "Three times out of four. Of the fourth we speak later." },
+      { "from": "20:00", "to": "22:00", "who": ["linh", "duc", "mai", "bao"], "room": "stair-tower", "at": "the first landing, with blankets", "doing": "Lie on the landing with the light off and guess from the sound where it is." }
+    ]
+  },
+  "scenes": [
+    { "id": "looking-forward-to-the-wall", "title": "He is looking forward to his wall", "when": "16:45 on the second Wednesday in January", "who": ["linh", "duc", "bao"], "room": "stair-tower", "at": "marble-run", "happens": "The postcard shows a bare harbour wall. Linh reads it out on the first landing. Home for Christmas, writes the architect. After six years he is looking forward to the light, the stairs and above all his wall. Behind her head there is a click, and something begins to roll. They wait politely, as one does when a train goes by. It goes through the trombone, over the crutches, tips the ladle. The plate rings. Which wall? asks Bao.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-first-hole", "title": "Who drilled the first one", "when": "15:30 on a Sunday in February", "who": ["linh", "duc", "mai", "bao"], "room": "living", "at": "downhill-corner", "happens": "How white was the wall? They look for the stairs in the pictures of six years, and go backwards. The loop disappears. The crutches disappear. The trombone grows shorter, Bao too, until there is only somebody in a nappy on the bottom step and, high above him, a single hook. Beside it stands somebody with a drill and her jacket over her arm. It is quiet in the living room. That hook, says Linh, was there when we moved in.", "app": "immich", "service": "google-photos", "why": "Since the Thursday with the telephone all pictures of the children are on the Core as well. One can ask them for stairs, and get more of an answer than one of them likes.", "agent": null, "approval": null, "xr": null },
+    { "id": "as-built", "title": "The plan comes afterwards", "when": "17:10 on a Friday in March", "who": ["mai", "bao"], "room": "roof-room", "at": "starting-gate", "happens": "Mai signs nothing off without a drawing. Bao thinks that this is a trick, but he draws: the ladle, the gutter, an arrow, a bird. She holds the sheet against the wall. Everything is right, down to the last screw. When did he draw this? Now, he says. And when did he build it? On Tuesday. Then it is not a plan, says Mai. He looks at the drawing with his head on one side, and adds a second bird.", "app": "excalidraw", "service": "miro", "why": "The drawing is a sheet in the browser, on the Core in Returns. Both of them can draw on it at once, which was a mistake.", "agent": null, "approval": null, "xr": null },
+    { "id": "part-ninety-six", "title": "Part ninety-six", "when": "20:30 on the last Thursday in March", "who": ["duc"], "room": "stair-tower", "at": "red-booklet", "happens": "Duc is entering the run, from top to bottom, with a torch in his mouth: number, what it is, where it was found. Ninety-four, umbrella rib, line two. Ninety-five, bicycle bell, mute. Ninety-six, small red booklet, stiff, serves as a ramp. He sticks on the number and presses it down with his thumb. At a quarter past ten he has finished. Then he goes to the drawer with the maps to look at his passport. It is not there.", "app": "homebox", "service": "sortly", "why": "A rented notebook had ideas of its own about what belongs to whom. On the Core every part of the run has an entry, this one too.", "agent": null, "approval": null, "xr": null },
+    { "id": "cloud-like-a-cow", "title": "A cloud the size of a cow", "when": "14:00 on the third Saturday in April", "who": ["linh", "duc", "bao", "mai"], "room": "stair-tower", "at": "white-cloud", "happens": "They want to practise on number one. The filler is a little whiter than the wall. So Linh paints over it, and the paint is whiter than the filler. She paints the edge of that. One has to feather it out, says Duc, he has read about it. By four o’clock there is a cloud on the wall, and by five it has legs. Mai goes down to the street to look at it. It is facing left, she reports.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "drainpipe-between", "title": "Between the eggs and the oranges", "when": "18:15 on a Monday in May", "who": ["linh", "bao"], "room": "kitchen", "at": "four-drawers", "happens": "Before the first tram Linh copied the list on to a ticket, without reading it. After the shift she buys: eggs. Oranges, crossed out by herself, put back by Duc. Drainpipe, two metres. She is at the builders’ yard before she begins to wonder. At home she puts everything on the table, the pipe across it. Who wrote this? Bao looks it up. It is on the list, he says. And it is the good kind, with a bend.", "app": "homehub", "service": "cozi", "why": "The shopping used to be on slips that Linh threw away. Now there is one list for the household on the Core, and all four of them know how it works.", "agent": null, "approval": null, "xr": null },
+    { "id": "jar-for-the-holes", "title": "A coin for every hole", "when": "19:20 on a Thursday in May", "who": ["linh", "bao", "duc"], "room": "kitchen", "at": "eight-gloves", "happens": "The architect has their deposit, and Linh does not think that it will be enough. So for every hole in the wall she drops a coin into a jar. It takes all evening. Bao kneels on his chair and watches it fill up. He looks at the jar. He looks through the open door at the wall. Then he gets down, very quietly, and one can hear him in the hall unwinding the cable of the drill.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "anything-we-should-know", "title": "Anything we should know", "when": "14:10 on a Tuesday in June", "who": ["linh"], "room": "kitchen", "at": "shift-board", "happens": "Mai’s class is going to the planetarium. Linh comes from the early shift and can no longer tell a box from a line. Mitten has filled in the school’s form: name, number, no allergies. Two fields are marked. Is she afraid of the dark? Linh writes no. Is there anything we should know? She looks at the stairs. Mai will want to know who checked the stars, she writes. Then she presses send, with one glove on.", "app": "ci-openclaw", "service": null, "why": "Mitten used its own browser on the Core to open the school’s page over the home internet. The yes is Linh’s, and so is the sentence.", "agent": "linh", "approval": "linh", "xr": null },
+    { "id": "slide-of-a-trombone", "title": "The slide belongs to a trombone", "when": "17:30 on a Friday in June", "who": ["duc", "bao", "mai"], "room": "stair-tower", "at": "marble-run", "happens": "The man has the rest of the trombone in a case. Five years ago he fell asleep on line three. Duc has his form ready, and Bao has gone white. The man looks up at the wall and asks whether he may. Mai lets one go. It comes down, shoots into his slide with a sound like a very small train, and out at the other end. It never ran so well for me, he says. Until the autumn, then.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "nothing-in-the-way", "title": "If there is nothing in the way", "when": "16:40 on a rainy Sunday in July", "who": ["linh", "mai", "bao"], "room": "kitchen", "at": "four-drawers", "happens": "With their mother beside them they may ask the computer a question. Mai chooses it. How long does a marble take from ten metres up? It explains gravity, very friendly, with a formula, and arrives at one second and a half. Mai lays her notebook beside it. Fifty-three. It apologises. It had assumed that there was nothing in the way. The three of them turn round and look through the door. There is everything in the way, says Bao.", "app": "open-webui", "service": "chatgpt", "why": "The question goes to a model on their own Core, and Linh sits beside them while they ask it. It is good at gravity and has never seen a ladle.", "agent": null, "approval": null, "xr": null },
+    { "id": "more-boxing", "title": "Recommendation, more boxing", "when": "18:40 on the last Friday in July", "who": ["mai", "linh", "duc"], "room": "kitchen", "at": "shift-board", "happens": "Report one hundred and twenty. On some days the marble is slower, and Mai has drawn all her figures as dots. She has tried temperature. She has tried Bao. Then she laid the shift board over it, and the slow days stood in a row: early shift, sunny, after four. On those days their mother is boxing, the roof door is open, and a draught comes up the tower and holds the marble back. Recommendation, she reads: more boxing.", "app": "jupyterlab", "service": null, "why": "A hundred and eighteen reports became one table on the Core. The dots are drawn there, and Mai can change a line and see all of them move.", "agent": null, "approval": null, "xr": null },
+    { "id": "somebody-dropped-a-glove", "title": "Why the tram is standing there", "when": "22:15 on a hot Friday in August", "who": ["linh", "duc", "mai"], "room": "roof-terrace", "at": "plunge-pool", "happens": "They sit round the pool with their feet in it. Mai holds up the telephone, and the dark town gets its stops back: fish market, canal bridge, hospital. Between them creeps a string of light, the last number three. At the fish market it stops, and stays. Points, says Duc. No, says Linh, and takes his binoculars. The driver has climbed down and is walking back along the track with a torch. I taught her myself in May, she says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Compass", "sees": "Labels floating over a dark town seen from a roof: fish market, canal bridge, hospital, each with its distance, and between them one short string of lit windows that is not moving." } },
+    { "id": "ten-to-four", "title": "Ten to four in the morning", "when": "03:50 on a Monday in August", "who": ["linh", "bao"], "room": "stair-tower", "at": "key-weights", "happens": "In early weeks the lamp on the stairs comes up at ten to four, bright enough to find a glass door. Linh goes down in her socks. Below the first bend something is sitting on the steps in pyjamas and goggles. He only wanted to see whether it runs at night. She looks at the clock. She sits down beside him, puts the marble into his hand and a finger to her lips. From the tram stop somebody waves.", "app": "home-assistant", "service": "apple-homekit", "why": "Lamp, blind and shift calendar used to be three apps that did not know each other. Now one rule on the Core puts the light on in early weeks, and dims it.", "agent": null, "approval": null, "xr": null },
+    { "id": "where-things-are-lost", "title": "The crutches were on their way home", "when": "11:00 on the second Sunday in September", "who": ["duc", "bao", "mai"], "room": "returns-room", "at": "numbered-boxes", "happens": "Duc has the register, Bao has the pictures of the parts, and each is pinned to where it was found. The umbrella ribs lie all along the harbour. The ear trumpet belongs to the concert hall. The crutches Bao wants to pin to the hospital. No, says Duc, and turns the page. Line three, away from the hospital, second stop. Bao thinks about it with the pin in his hand. Somebody got up and forgot them, he says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Atlas", "sees": "A tabletop map of a harbour town with one tram line drawn in green, and along it small pictures standing upright on pins: umbrellas, an ear trumpet, a ladle, a pair of crutches." } },
+    { "id": "one-spoon-of-black", "title": "So that the white is not alone", "when": "19:45 on a Tuesday in September", "who": ["duc", "mai"], "room": "returns-room", "at": "label-printer", "happens": "Duc has found the owner of a colour. The tin in the cellar had half a label, the label had a harbour, and in the harbour there is a paint maker of eighty who answers by hand. Mai types in his letter and has it translated. Chalk, linseed, one spoon of black, so that the white is not alone. That is a mistake, she says, and looks up the words one by one. It is not a mistake.", "app": "libretranslate", "service": "google-translate", "why": "The old man’s letter was typed in and translated on the Core. Mai could check every word herself, and did.", "agent": null, "approval": null, "xr": null },
+    { "id": "not-see-it-any-more", "title": "We cannot see it any more", "when": "19:10 on the first Friday in October", "who": ["linh", "duc", "bao", "mai"], "room": "hall", "at": "architects-list", "happens": "Mai has found their stairs on a video site, filmed from the street: Duc in pyjamas, Linh in her shorts, and the marble. That evening they hang seven shower curtains in the tower, which is point two. At ten past seven the bell rings. Is anybody ill? asks number eight. At half past it is the lady from the tram stop, with a broken egg timer. She has always done her egg by them, she says. Four marbles.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-eighth-letter", "title": "The eighth letter", "when": "22:00 on the last Sunday in October", "who": ["duc"], "room": "returns-room", "at": "companion-core", "happens": "Ember has seven beginnings in store, and all of them stop at two hundred and fourteen. This evening Duc dictates it differently. Dear Mr Severin, the wall will be as you left it. Is there a second sentence? asks Ember. Duc listens. Upstairs somebody is running down beside a marble in bare feet. No, he says. Ember sets it out. He reads it three times. It is a good letter, clear and polite. He sends it.", "app": "ci-hermes", "service": null, "why": "The drafts are on the Core. The letter went out through his own post, after he had read it, and that was his decision.", "agent": "duc", "approval": "duc", "xr": null },
+    { "id": "found-by-his-own-method", "title": "Found by his own method", "when": "15:20 on the third Saturday in November", "who": ["duc", "bao", "linh"], "room": "stair-tower", "at": "red-booklet", "happens": "They take it down from top to bottom. Linh has the sack, Bao counts what goes into it. Ninety-four, umbrella rib. Ninety-five, bell. Ninety-six, reads Duc from his list, small red booklet, stiff, and pulls it out from under the gutter. He turns it over once, as he always does, and looks round for somebody. Then he opens it to find a name. It is a good photograph. Where did you have it last? asks Linh.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "where-is-it", "title": "And where is it?", "when": "16:05 on the twenty-second of December", "who": ["linh", "duc", "mai", "bao"], "room": "hall", "at": "collection-plate", "happens": "The architect has snow on his hat and takes off his shoes, point one. He looks up. Three floors of white, not a hole, not a cloud, one spoon of black in it. It is very beautiful, he says. And where is it? He holds out his telephone. Number twelve has been filming it for him for years. He had cancelled a building for this. Nobody says anything. From upstairs, muffled, comes the sound of a bed being emptied.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "two-hundred-and-fifteen", "title": "Number two hundred and fifteen", "when": "17:40 on the twenty-seventh of December", "who": ["bao", "mai", "duc", "linh"], "room": "stair-tower", "at": "bicycle-loop", "happens": "Everything has a number, so on the fifth day it is hanging again. Only at the loop does the architect ask for a pencil. Two centimetres to the left, he says, and takes the drill, and stands on his own list. The marble comes, goes up, hangs at the top for as long as a thought, and leaves on the right side. The plate rings. Mai looks at her watch, and then again. Sixty-one. She takes a new folder.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Linh, who comes home at noon with a day behind her", "situation": "The school wants a form back by tomorrow, and she has been awake since half past three.", "want": "to find it filled in, except for what only a mother knows", "so that": "she can say yes with her eyes half shut and still have read it", "app": "ci-openclaw", "good": "The open questions are at the top, nothing has been agreed to for her, and the school’s page is there to look at." },
+    { "as": "Duc, who writes to people about things they have lost", "situation": "In the evening he has three letters in his head and all of them end in the middle.", "want": "drafts that keep his unfinished sentences unfinished", "so that": "he sees the next day which of them he really has to write", "app": "ci-hermes", "good": "A missing sentence is marked and not made up, old beginnings can be found again, and nothing is posted." },
+    { "as": "Duc, who labels a marble run on somebody else’s wall", "situation": "Two hundred parts have to come down in one week, and go up again in the same place if things turn out well.", "want": "a list in which every part has a number, a picture, a place and a finder", "so that": "an eight-year-old can hand him number ninety-six when he calls for it", "app": "homebox", "good": "Searching for a colour also finds a booklet, the list can be printed for the stairs, and a wrong entry can be laughed at later." },
+    { "as": "Linh, whose telephone was once handed in at her husband’s counter", "situation": "There are eight years of pictures on a thing that she takes to work, in a jacket with a hole in the pocket.", "want": "new pictures to be stored at home whenever she comes in at the door", "so that": "next time only a telephone is missing", "app": "immich", "good": "She can see on the telephone which pictures have arrived, and Duc finds the same ones at home without asking for her jacket." },
+    { "as": "Mai, eleven, with a letter that she cannot read", "situation": "It is written by hand in Portuguese, and it matters whether it says spoon or shovel.", "want": "to have a sentence translated and to look at single words again", "so that": "she can tell a mistake from a surprise", "app": "libretranslate", "good": "Original and translation stand side by side, one word can be tried on its own, and she needs no account for it." },
+    { "as": "Linh, who shares a house with three people and lives at another time of day", "situation": "In early weeks one of them sleeps at two in the afternoon, and the others come home at half past three.", "want": "lamp, blind and bell to follow the shift calendar", "so that": "nobody has to be told on the doormat to be quiet", "app": "home-assistant", "good": "Pushing the shift is enough, the light on the stairs is dim and not off, and a free week looks like a free week." },
+    { "as": "Bao, who can write, but would rather not say why", "situation": "He needs two metres of drainpipe and knows who does the shopping.", "want": "to put something on the family’s list himself", "so that": "it gets bought along with the oranges", "app": "homehub", "good": "The entry shows who made it, it can be crossed out again with a finger, and there is a laugh in it for the one who reads it in the shop." }
+  ]
+}

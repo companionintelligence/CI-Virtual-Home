@@ -88,7 +88,7 @@ function shrink(color: Float32Array, normal: Float32Array, cell: number): Float6
   return filled;
 }
 /** What a texel's brightness becomes, so that a picture is as bright and has as much contrast as its model has where both can be seen: measured side by side at three times of day. */
-const LIKE: Readonly<Record<Pictured, number>> = { oak: 1.33, linden: 1.6, maple: 1.46, birch: 1.61, willow: 0.93, cherry: 1.5, 'weeping-cherry': 1.36, apple: 1.26, citrus: 1.05, olive: 1.03, cypress: 2.1, palm: 1.56, 'fan-palm': 1.15, spruce: 1.67, pine: 1.04, viburnum: 1.23 };
+const LIKE: Readonly<Record<Pictured, number>> = { oak: 1.33, linden: 1.6, maple: 1.46, birch: 1.61, willow: 0.93, cherry: 1.5, 'weeping-cherry': 1.36, apple: 1.26, citrus: 1.05, olive: 1.03, cypress: 2.1, palm: 1.56, 'fan-palm': 1.15, spruce: 1.67, pine: 1.04, viburnum: 1.23, 'bare-oak': 1.3, 'bare-linden': 1.3, 'bare-birch': 1.3, 'bare-apple': 1.3, 'bare-viburnum': 1.3, 'wind-palm': 1.56, 'old-oak': 1.33 };
 const lift = (species: Pictured, brightness: number): number => LIKE[species] * brightness ** 0.85;
 /** Leaves of slightly different hues count as one, for the file's sake. */
 const settle = (hue: number): number => { const off = hue - 0.5; return 0.5 + Math.sign(off) * 0.5 * Math.min(1, Math.max(0, (Math.abs(off) - 0.13) / 0.33)); };
@@ -96,7 +96,8 @@ const settle = (hue: number): number => { const off = hue - 0.5; return 0.5 + Ma
 const SPREAD = 4, small = ATLAS.cell * ATLAS.normals, medium = ATLAS.cell * ATLAS.hues, below = SHEET_HEIGHT * ATLAS.normals, byte = (v: number): number => Math.round(Math.min(1, Math.max(0, v * 0.5 + 0.5)) * 255);
 const base64 = (bytes: Uint8Array): string => { let text = ''; for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(text); };
 const sheets: { name: string; srgb: boolean; width: number; height: number; data: string }[] = [];
-for (const species of PICTURED) {
+const wanted = new URLSearchParams(location.search).get('only')?.split(',');
+for (const species of PICTURED.filter((name) => !wanted || wanted.includes(name))) {
   const { across, up, middle } = frameOf(species), mesh = new Mesh(geometryOf(species), colors), bright = new Uint8Array(SHEET_WIDTH * SHEET_HEIGHT * 4), shape = new Uint8Array(SHAPE_WIDTH * SHAPE_HEIGHT * 4).fill(128);
   scene.clear();
   scene.add(mesh);

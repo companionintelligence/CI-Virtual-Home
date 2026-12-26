@@ -22,6 +22,10 @@ export interface Mode {
 }
 
 const WALK = 1.6, RUN = 3.8, STROLL = 2.1;
+/** How much slower a visitor gets with each metre a slope climbs or falls per metre, and the steepest climb that the eyes follow at once, since a slope has no steps to smooth out. */
+const UPHILL = 0.75, DOWNHILL = 0.4, RAMP = 0.75;
+/** Share of a slope that whoever walks up or down it by themselves tilts their gaze by, and how many metres ahead they look for it. */
+const TILT = 0.4, AHEAD = 2.5;
 const UPRIGHT = 1.45;
 /** Metres one wants to see ahead at the end of a walk. */
 const OPEN = 2.4;
@@ -39,6 +43,9 @@ export class WalkMode implements Mode {
   private speed: [number, number] = [0, 0];
   private route: { corners: Vec3[]; goal: Vec3; /** What the walk is meant to end in front of. */ look: Vec3 | null; stalled: number; /** How often the way was looked up anew. */ detours: number; /** The visitor is looking around on the way. */ free: boolean } | null = null;
 
+  /** What the eyes stay on, on the way and after it, until the visitor looks or steers elsewhere: somebody who leads them. Null from it means the way ahead. */
+  watch: (() => Vec3 | null) | null = null;
+
   constructor(private readonly site: Site) {}
 
   get walking(): boolean { return this.route !== null; }
@@ -51,12 +58,13 @@ export class WalkMode implements Mode {
   }
 
   stand(feet: Vec3, yaw: number, pitch = 0): void {
-    this.feet = feet; this.level = feet[1]; this.yaw = this.goalYaw = yaw; this.pitch = this.goalPitch = pitch; this.speed = [0, 0]; this.route = null;
+    this.feet = feet; this.level = feet[1]; this.yaw = this.goalYaw = yaw; this.pitch = this.goalPitch = pitch; this.speed = [0, 0]; this.route = null; this.watch = null;
   }
 
   turn(yaw: number, pitch: number): void {
     this.goalYaw += yaw; this.goalPitch = clamp(this.goalPitch + pitch, -UPRIGHT, UPRIGHT);
     if (this.route) this.route.free = true;
+    if (yaw !== 0 || pitch !== 0) this.watch = null;
   }
   slide(): void { /* A visitor goes where they walk. */ }
   zoom(): void { /* Eyes do not zoom. */ }
@@ -74,10 +82,13 @@ export class WalkMode implements Mode {
     let goal: readonly [number, number] = [0, 0];
     if (asked > 0.01) {
       const pace = (fast ? RUN : WALK) / Math.max(1, asked), f = facing(this.yaw);
-      goal = [(Math.cos(this.yaw) * right + f[0] * forward) * pace, (-Math.sin(this.yaw) * right + f[2] * forward) * pace];
-      this.route = null;
+      goal = this.effort((Math.cos(this.yaw) * right + f[0] * forward) * pace, (-Math.sin(this.yaw) * right + f[2] * forward) * pace);
+      this.route = null; this.watch = null;
     } else if (this.route) goal = this.follow(delta);
+    const seen = this.watch?.() ?? null;
+    if (seen && !this.route?.free) this.face(seen, delta, 3.2);
     this.speed = [approach(this.speed[0], goal[0], 11, delta), approach(this.speed[1], goal[1], 11, delta)];
+    const before = this.feet, open = this.open;
     if (Math.hypot(...this.speed) > 0.005) {
       const [x, , z] = this.feet;
       this.feet = space.move(this.feet, this.speed[0] * delta, this.speed[1] * delta);
@@ -91,6 +102,8 @@ export class WalkMode implements Mode {
       }
       if (went < Math.hypot(...this.speed) * 0.9) this.speed = [...real];
     }
+    // On a slope the eyes go up and down with the feet.
+    if (open && this.open) { const run = Math.hypot(this.feet[0] - before[0], this.feet[2] - before[2]) * RAMP; this.level += clamp(this.feet[1] - before[1], -run, run); }
     // Someone who climbs onto something high does it slowly; on a stair the eyes keep up with the legs.
     const rise = delta * Math.max(2, Math.hypot(...this.speed) * 1.3);
     this.level += clamp(approach(this.level, this.feet[1], 12, delta) - this.level, -rise, rise);
@@ -108,10 +121,10 @@ export class WalkMode implements Mode {
       route.corners.shift();
     }
     const next = route.corners[0], toward = next ?? route.look;
-    if (toward && !route.free) {
+    if (toward && !route.free && !this.watch?.()) {
       const dx = toward[0] - x, dz = toward[2] - z, turn = turnTo(this.goalYaw, headingOf(dx, dz));
       if (Math.hypot(dx, dz) > 0.35) this.goalYaw += clamp(turn * 3, -2.2, 2.2) * delta;
-      this.goalPitch = approach(this.goalPitch, next || !route.look ? 0 : clamp(Math.atan2(route.look[1] - this.level - EYE, Math.hypot(dx, dz)), -0.6, 0.4), 2, delta);
+      this.goalPitch = approach(this.goalPitch, next || !route.look ? this.tilt(dx, dz) : clamp(Math.atan2(route.look[1] - this.level - EYE, Math.hypot(dx, dz)), -0.6, 0.4), 2, delta);
       if (!next && Math.abs(turn) < 0.05) this.route = null;
     }
     if (!next) {
@@ -122,7 +135,29 @@ export class WalkMode implements Mode {
     let rest = 0, last: readonly number[] = [x, 0, z];
     for (const c of route.corners) { rest += Math.hypot(c[0] - last[0]!, c[2] - last[2]!); last = c; }
     const dx = next[0] - x, dz = next[2] - z, left = Math.hypot(dx, dz), pace = Math.min(STROLL, rest * 2.4 + 0.2, left / delta);
-    return [dx / left * pace, dz / left * pace];
+    return this.effort(dx / left * pace, dz / left * pace);
+  }
+
+  /** On the open ground of a lot that is not level. */
+  private get open(): boolean { const [x, y, z] = this.feet!; return this.site.space.open(x, z, y); }
+
+  /** Metres the ground climbs with every metre in a direction, 0 on floors and stairs. */
+  private slope(dx: number, dz: number, reach: number): number {
+    const run = Math.hypot(dx, dz), { relief } = this.site.space, [x, y, z] = this.feet!;
+    return !relief || run < 1e-6 || !this.open ? 0 : clamp((relief.at(x + dx / run * reach, z + dz / run * reach) - y) / reach, -0.8, 0.8);
+  }
+
+  /** A speed as legs have it on a slope: less uphill, and a little less downhill. */
+  private effort(dx: number, dz: number): [number, number] { const s = this.slope(dx, dz, 0.5), k = 1 - (s > 0 ? UPHILL * s : -DOWNHILL * s); return [dx * k, dz * k]; }
+
+  private tilt(dx: number, dz: number): number { return Math.atan(this.slope(dx, dz, Math.min(AHEAD, Math.max(0.5, Math.hypot(dx, dz))))) * TILT; }
+
+  /** Turns to a point, at a pace that nobody gets dizzy from. */
+  private face([x, y, z]: Vec3, delta: number, most: number): void {
+    const dx = x - this.feet![0], dz = z - this.feet![2];
+    if (Math.hypot(dx, dz) < 0.35) return;
+    this.goalYaw += clamp(turnTo(this.goalYaw, headingOf(dx, dz)) * 3, -most, most) * delta;
+    this.goalPitch = approach(this.goalPitch, clamp(Math.atan2(y - this.level - EYE, Math.hypot(dx, dz)), -0.6, 0.4), 3, delta);
   }
 
   /** What to turn to for whoever has walked up to a wall: a point in the best view from there. Null when the way ahead is open. */

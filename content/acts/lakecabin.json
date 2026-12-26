@@ -1,0 +1,285 @@
+{
+ "format": "act/v1",
+ "place": "lakecabin",
+ "title": "Two swans on the ice",
+ "cast": {
+  "noor": {
+   "name": "Noor",
+   "role": {
+    "title": "Lake scientist for a regional water board",
+    "at": "The water board, outpost Halden Water: one boat, one microscope and herself",
+    "since": "Eight years, the last four of them on the spot",
+    "week": "On Mondays and Thursdays she goes out to the buoy, whatever it looks like. She lets down a white disc and writes down the metre at which it disappears. She takes the temperature at every metre, down to thirty-one. Once a month she brings up mud in a clear tube, grey, black, grey, and carries it ashore upright, as if it were asleep. On the other days she sits at the microscope and counts creatures with names like countesses. The board gets a table, and every spring a form, which she signs between two telephone calls.",
+    "tools": [
+     "a white disc on a knotted line",
+     "a thermometer on thirty-one metres of cable",
+     "a clear tube for mud",
+     "a microscope",
+     "labels that can be written on when wet",
+     "a flask"
+    ],
+    "people": "Mrs Ardley at the board, who has never seen the lake and adds up its columns. A fisherman called Pask, who asks every Monday what she has caught.",
+    "hard": "Explaining on the telephone what it is good for. The lake is no help.",
+    "proud": "In one of her mud cores she has found the winter in which they first put salt on the road. It is two millimetres thick."
+   },
+   "about": "Reads the lake from the top down and writes down when it freezes.",
+   "body": "f09"
+  },
+  "imran": {
+   "name": "Imran",
+   "role": {
+    "title": "Narrator of audiobooks",
+    "at": "Himself, for four publishers. Studio: a wardrobe with seven duvets",
+    "since": "Twelve years, the last four of them in this wardrobe",
+    "week": "He reads when Zara is asleep, because a wardrobe keeps out a swan and not a daughter. First he marks the chapter in four colours: who is speaking, and who is lying. Then he shuts the doors, eats a piece of apple and reads with one hand on his stomach. Two hours are enough. After that the villain hurts his throat. In the evening he cuts: breath, stomach, jetty, swan. Two books a month, a western in the morning and a romance after lunch, because it does not work the other way round. Once it was a history of drains. He did it as an epic.",
+    "tools": [
+     "a microphone on a breadboard",
+     "seven duvets",
+     "pencils in four colours",
+     "green apples",
+     "a card index of voices",
+     "a sign for the door: do not knock, wave"
+    ],
+    "people": "A sound editor called Ragna, who can hear from his breathing what there was for lunch. Claire Moreau listens to his books in her van, and does not know about the wardrobe.",
+    "hard": "Volume four, when somebody comes back whom he gave a cough in volume one.",
+    "proud": "The history of drains, nineteen hours. A plumber wrote to him that he had cried."
+   },
+   "about": "Reads westerns and romances aloud, in a wardrobe.",
+   "body": "m07"
+  }
+ },
+ "scenes": [
+  {
+   "id": "the-swans-stay",
+   "title": "The second reviewer",
+   "when": "17:10",
+   "room": "Lake room",
+   "outcome": "Noor has written one more answer to the second reviewer, and the swans are still in the article.",
+   "things": {
+    "letter": {
+     "is": "what the second reviewer says",
+     "like": "letter",
+     "with": "noor"
+    }
+   },
+   "start": {
+    "noor": {
+     "at": "mission-armchair",
+     "sits": true
+    },
+    "imran": {
+     "behind": "Kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "noor",
+       "says": "The second reviewer likes it very much. He would only like the swans taken out."
+      },
+      {
+       "who": "imran",
+       "does": "comes in",
+       "to": "noor"
+      }
+     ]
+    },
+    {
+     "who": "imran",
+     "says": "Out of the lake, or out of the sentence?"
+    },
+    {
+     "who": "noor",
+     "does": "hands over",
+     "what": "letter",
+     "to": "imran",
+     "says": "Read it. In the voice that you keep for villains."
+    },
+    {
+     "who": "imran",
+     "does": "reads",
+     "says": "The author may wish to remove the birds, as they are not part of the method."
+    },
+    {
+     "who": "noor",
+     "does": "points at",
+     "at": "bow-window",
+     "says": "They were the method. They kept that hole open in turns, all night, and the lake was not shut."
+    },
+    {
+     "who": "imran",
+     "does": "looks at",
+     "at": "bow-window",
+     "says": "And where does he think they ought to go?"
+    },
+    {
+     "ask": "What does Noor write back?",
+     "answers": [
+      {
+       "answer": "The swans stay in",
+       "steps": [
+        {
+         "who": "noor",
+         "says": "The swans stay. I counted them, like everything else out there."
+        },
+        {
+         "who": "imran",
+         "says": "Read it to me again. With a pause before the swans."
+        },
+        {
+         "who": "noor",
+         "says": "It is an answer to a journal, not a western."
+        },
+        {
+         "who": "imran",
+         "does": "nods",
+         "says": "Everything is a western."
+        }
+       ],
+       "outcome": "Of her four answers this is the shortest. It has not been sent, and the swans are still in the middle of the article."
+      },
+      {
+       "answer": "They may move into a footnote",
+       "steps": [
+        {
+         "who": "noor",
+         "says": "A footnote. With the date, the hour, and which of them was asleep."
+        },
+        {
+         "who": "imran",
+         "says": "A footnote with feathers."
+        },
+        {
+         "who": "noor",
+         "says": "Nobody reads footnotes."
+        },
+        {
+         "who": "imran",
+         "does": "hands over",
+         "what": "letter",
+         "to": "noor",
+         "says": "I do. Aloud. It will be the best page in the book."
+        }
+       ],
+       "outcome": "On page nine there is a footnote now, and it is the only one that Imran reads aloud."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-towers-are-for",
+   "title": "What towers are for",
+   "when": "20:30",
+   "room": "Lake room",
+   "app": "foldergram",
+   "outcome": "The towers of half a year stand in one row, on their own Core.",
+   "things": {
+    "tablet": {
+     "is": "a row of pictures of a tower of blocks, one for each month",
+     "like": "tablet",
+     "with": "imran"
+    }
+   },
+   "start": {
+    "imran": {
+     "at": "sofa",
+     "sits": true
+    },
+    "noor": {
+     "behind": "Kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "imran",
+       "says": "January, one block. February, two. Come and look, I am worried about our daughter."
+      },
+      {
+       "who": "noor",
+       "does": "comes in",
+       "to": "imran"
+      }
+     ]
+    },
+    {
+     "who": "noor",
+     "says": "What has she done?"
+    },
+    {
+     "who": "imran",
+     "says": "April, seven, with her arms up. May, ten. Ten is a marvel. I read that somewhere."
+    },
+    {
+     "who": "imran",
+     "does": "shows",
+     "what": "tablet",
+     "to": "noor",
+     "says": "And this is June."
+    },
+    {
+     "who": "noor",
+     "says": "That is a heap."
+    },
+    {
+     "who": "imran",
+     "says": "A heap. And she sits behind it and beams. She has got worse, Noor."
+    },
+    {
+     "who": "noor",
+     "does": "points at",
+     "at": "building-blocks",
+     "says": "She has not got worse. She has found out what they are for."
+    },
+    {
+     "ask": "What does he photograph in July?",
+     "answers": [
+      {
+       "answer": "The tower, just before",
+       "steps": [
+        {
+         "who": "imran",
+         "says": "Then I have to be quick."
+        },
+        {
+         "who": "noor",
+         "says": "You have to be under the table by the time she says again."
+        },
+        {
+         "who": "imran",
+         "says": "I am good under things. I work in a wardrobe."
+        }
+       ],
+       "outcome": "July shows a tower, and at the edge of the picture a very small hand."
+      },
+      {
+       "answer": "The fall",
+       "steps": [
+        {
+         "who": "noor",
+         "says": "Take the moment when it falls. That is her work. The tower is only ours."
+        },
+        {
+         "who": "imran",
+         "says": "It will be a blur."
+        },
+        {
+         "who": "noor",
+         "says": "So is she."
+        },
+        {
+         "who": "imran",
+         "does": "nods"
+        }
+       ],
+       "outcome": "July is out of focus, and it is the best of all of them."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

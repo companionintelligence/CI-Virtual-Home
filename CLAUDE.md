@@ -399,7 +399,8 @@ Never re-bless to make a red gate green, and never on a machine whose profile di
   size only, that under `assets/props/` and `models/` there is no symlink, no file whose extension is a model, scene,
   image, texture, archive or DCC-project format (the `BANNED_EXT` list, any case) and no other file over 1 MiB, unless
   that exact path is in its allowlist with a reason. It never reads content, so a small pack file renamed to a harmless
-  extension, or one placed outside those two directories, is not caught. All other third-party images, textures and
+  extension, or one placed outside those two directories, is not caught. One more exception, by the owner's decision of 2026-12-25: the twelve Microsoft Rocketbox adults and their
+  motion clips in `webgpu/public/people/` (MIT; licence text beside them, row in THIRD_PARTY.md), and no other figure. All other third-party images, textures and
   models stay forbidden, and textures stay procedural (`assets/textures.ts`).
 - This repo is proprietary: no open-source licence file. New dependencies go in THIRD_PARTY.md.
 

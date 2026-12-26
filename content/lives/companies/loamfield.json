@@ -1,0 +1,453 @@
+{
+  "v": 1,
+  "slug": "loamfield",
+  "place": "hub-courtyard",
+  "kind": "company",
+  "logline": "They bury sensors in forty fields to find out what wet means. In June, after a month without rain, field seventeen says that it is wet, and everybody at Loamfield begins by suspecting themselves.",
+  "story": "At Loamfield they make a thing the size of a door handle, which one buries in a field, and which then says how wet it is down there. A hundred and ten people work for the firm, most of them in the main building by the station. The twenty-four in Furrow Lane have to find out whether it is true. They have the courtyard of an old seed merchant, with laboratories in the lofts, trees where the carts used to stand, and forty kinds of mud in the porch.\n\nWet, it turns out, is not so simple. Chiara has a number for it, out of an oven. Dilnoza has a verb for it, in six languages. Yusuf puts his hand in. All of them are right, and on Fridays at three they argue about it.\n\nThis year forty farms are trying the thing out, and in autumn their association will decide whether it takes a thousand of them or none. Then, in June, field seventeen reports that it is wet. It has not rained for thirty-one days. The farmer, Mr Catchpole, has eighty cows and two milking robots, which a man called Noam looks after, and he is standing in the middle of his field in a cloud of dust. Somebody has to be wrong. On the last evening of the month Chiara decides who, and signs. The next morning it begins to rain.",
+  "object": {
+    "thing": "A cube of earth behind glass, a metre each way, with grass on top, a stripe of clay across the middle, and worms that have names.",
+    "room": "grove",
+    "why": "Somebody who measures the ground should be able to look it in the face. It was cut out of the first farmer’s field and gets exactly as much rain as that field, out of a jug. The farmer visits it at Christmas. The worms are entered in a book, by name, and people quarrel about which of them it was."
+  },
+  "thread": {
+    "question": "Field seventeen says that it is wet, and it has not rained for thirty-one days. Who is wrong: the sensor, the farmer or the map?",
+    "beats": [
+      { "month": "January", "what": "The ground is as hard as a road, and so they argue indoors about what damp means. In autumn the growers will ask forty farms whether one can believe it. After that it is a thousand or none, and with none somebody else will be drying something in the lofts." },
+      { "month": "April", "what": "Ewa is ill for a week, and the label printer, which listens only to her, prints her name on everything. Forty sensors go into forty fields, and every one of them is called Ewa.", "turn": "funny" },
+      { "month": "June", "what": "It has not rained for thirty-one days. Thirty-nine fields say dry, and field seventeen says wet. Its farmer is standing in it and raising dust." },
+      { "month": "July", "what": "On the last evening of June Chiara has left field seventeen out of the report, as faulty. In the morning Yusuf is kneeling out there with his arm in the ground, and it begins to rain. Now everything is wet and nothing is proved.", "turn": "wrong" },
+      { "month": "August", "what": "After three weeks of heat it is still wet. This time there is a hand in it, and then a night in the oven. Chiara rings up the growers and says that she left out the wrong thing." },
+      { "month": "September", "what": "The farmer stands in front of the map in his socks. The field is dry, he says. Only the Kettle is wet, and the Kettle is not the field. Nobody had asked him about that." },
+      { "month": "October", "what": "In the Kettle, a metre down, something is in the way of Yusuf’s spade. The paint on it is orange, and Ewa knows that orange." },
+      { "month": "December", "what": "The growers have taken a thousand, on one condition. On the new form the first question is: what do you call it? And in the snow a trailer comes through the gateway with the back half of a tractor." }
+    ]
+  },
+  "people": [
+    {
+      "id": "chiara",
+      "name": "Chiara",
+      "age": 44,
+      "role": "Teaches every sensor what wet means, and believes none of them",
+      "archetype": "researcher",
+      "look": {
+        "build": "Tall and a little stooped, from looking into ovens.",
+        "hair": "Dark, grey at the temples, held back with a laboratory clip.",
+        "clothes": "A white coat that is brown up to the elbows, and over it a good silk scarf.",
+        "carries": "A lump of clay in her coat pocket, wrapped in a handkerchief.",
+        "moves": "In steps. After each of them she stops to see what has changed."
+      },
+      "past": "Chiara’s father looked after the clay courts of a tennis club. At six in the morning he pressed his thumb into the ground and said: half past ten. At half past ten one could play. How he knew he could not say. Chiara studied soil for seven years in order to find out what he had measured, and for three summers she stood behind him with an instrument. He was always right. The instrument was right too, but not until the evening. What he left her was a roller and that question. The roller is in the courtyard.",
+      "job": {
+        "title": "Head of calibration, nine soils and one oven",
+        "at": "The laboratory in the loft, over the grove",
+        "since": "Twelve years",
+        "week": "On Mondays she weighs forty tins of earth and puts them into the oven at a hundred and five degrees. On Tuesdays she weighs them again, and what is missing was water. On Wednesdays the new sensors go to school: sand first and clay last, because clay lies. On Thursdays she goes through the readings from the fields with Sprocket and rings up about those that she does not like. On Fridays she does what has been left lying, at Ewa’s table, and Ewa moves everything back afterwards. She works from eight until five, unless something is in the oven.",
+        "tools": ["a baker’s oven", "scales behind glass", "nine soils in drawers", "tins with lids", "a thermometer that only she believes"],
+        "people": "Yusuf, who brings her the ground. The growers, who want a number. And Mrs Askew, who speaks for them and wants to know who has looked.",
+        "hard": "Clay. It says that it is dry, and has half a bucket of water in it.",
+        "proud": "Two sensors that say the same thing about the same earth. It took four years."
+      },
+      "loves": ["Clay", "A figure that turns up a second time", "The smell when the oven is opened"],
+      "avoids": ["The words more or less", "Averages", "The fern, if she can help it"],
+      "habits": ["Rubs earth between finger and thumb while she is telephoning", "Waters the fern when she has a bad conscience", "Writes the date on everything, biscuits included"],
+      "worry": "That for twelve years she has been measuring something else.",
+      "wish": "To know what her father had in his thumb.",
+      "with": [
+        { "id": "yusuf", "how": "She does not believe a reading until he has had his hand in it. He does not believe his hand until she has weighed what was in it." },
+        { "id": "ewa", "how": "They share a wall and a kettle, and have never agreed on a temperature." },
+        { "id": "hester", "how": "Hester tells her what the farmers say. Chiara asks whether that is an answer. Usually it is two." }
+      ],
+      "says": [
+        "Says who?",
+        "Has he had his hand in it?",
+        "Once more, please.",
+        "That is not wet. That is twenty-three."
+      ],
+      "before": "The readings from the fields used to go through a rented service, and it was a great help. It smoothed them. Whatever stuck out it took for a mistake and pulled into line, and that was even written down, on a page that nobody had opened. For a whole summer Chiara was proud of forty beautiful curves. In autumn a farmer asked her what had become of the thunderstorm. Which thunderstorm? The one in August, he said, that took his barn roof. She looked for it for two days. It had been smoothed. Now nobody smooths anything. Every reading is on the Core in the comms room just as it came in, with all its thorns.",
+      "companion": {
+        "name": "Sprocket",
+        "runtime": "Hermes",
+        "character": "Warm and patient. Sprocket likes units, and is not offended if somebody says soggy. It asks before it leaves anything out, and writes down what the answer was.",
+        "does": "Collects the readings of the night, writes the message for each of the forty farms and the report for the growers, and lays them in front of Chiara.",
+        "never": "It changes no reading and does not decide what is wet. For that there is the oven, and there is Yusuf.",
+        "dialogue": [
+          "Sprocket: Thirty-nine fields have reported. Number six is late.",
+          "Chiara: Number six is asleep. What does seventeen say?",
+          "Sprocket: Wet.",
+          "Chiara: And what do you say?",
+          "Sprocket: That it says wet.",
+          "Chiara: That is how one ought to put it."
+        ]
+      }
+    },
+    {
+      "id": "yusuf",
+      "name": "Yusuf",
+      "age": 30,
+      "role": "Buries sensors, digs them up again, and runs in between",
+      "archetype": "athlete",
+      "look": {
+        "build": "Thin and long in the leg, with one thick forearm, the right one.",
+        "hair": "Black and short, and usually with something from a hedge in it.",
+        "clothes": "Running shorts in any weather, and over them a waxed jacket with pockets for sensors.",
+        "carries": "A spade across his back, with the handle sawn off.",
+        "moves": "Uphill as other people go downhill. Only in front of stairs does he stand still."
+      },
+      "past": "At school Yusuf was the slowest over a hundred metres. Then came the county cross-country, and it rained. He noticed that he was not getting any faster, but that all the others were getting slower. He won by a whole hedge. After school he collected milk samples, sixty farms a week, and at every fourth the van got stuck. One day he left it where it was and ran. A farmer’s wife told him that at the old seed merchant’s they were looking for people who did not mind mud. There was a cake on her table, and beside it sat Hester.",
+      "job": {
+        "title": "Field tester, forty fields on foot",
+        "at": "Forty fields in Ruddock Vale, and the wet laboratory",
+        "since": "Six years",
+        "week": "On Mondays he looks at the list of fields that sound strange. From Tuesday to Thursday he is out from six, eight fields a day, in an order that has to do with dogs. At each he digs, puts his hand in, writes one word on his forearm, and fills up the hole so that the grass does not notice. By three he is back, washes his boots and copies out his arm. On Fridays he takes dead sensors apart with Oona and tells her what they died of. Then he takes the lift.",
+        "tools": ["a spade with notches at ten, twenty and thirty centimetres", "a pencil that writes on skin", "dog biscuits, two kinds", "seven running shoes"],
+        "people": "Forty farmers, twenty-six dogs, and Chiara, who wants to know exactly what it felt like.",
+        "hard": "To put a field back in such a way that the farmer still believes he was there.",
+        "proud": "In six years he has not left one gate open."
+      },
+      "loves": ["Hill races in the rain", "Ground that gives", "Eggs that are still warm"],
+      "avoids": ["Stairs", "Tarmac", "The sheepdog at number eight"],
+      "habits": ["Writes on his forearm", "Greets the dogs first", "Wraps eggs and complaints separately", "Takes the lift to the first floor"],
+      "worry": "That one day his hand will be wrong.",
+      "wish": "That it rains for the race on Marl Hill.",
+      "with": [
+        { "id": "hester", "how": "He brings her eggs and complaints from the farms, wrapped separately, because once they were not." },
+        { "id": "chiara", "how": "He tells her what it feels like. She writes a number beside it. After six years he can guess the number, and she can guess the word." },
+        { "id": "oona", "how": "He brings her back what she has made, and says who did it." }
+      ],
+      "says": [
+        "It holds.",
+        "I was there.",
+        "That is not mud, that is Tuesday.",
+        "Is the lift coming?"
+      ],
+      "before": "Yusuf used to record his rounds with a rented running service, only for himself, because of the metres climbed. The service found them remarkable. One Sunday in May seven strangers in bright shirts were standing in the yard of field eight, and the sheepdog was standing in front of them. They were on the most popular trail in the valley, they said: forty fields, with every gate. The farmer let them out, and then he rang up Hester. Now the rounds are on the Core. They have just as many metres as before, and the only person who finds them remarkable is Chiara.",
+      "companion": null
+    },
+    {
+      "id": "oona",
+      "name": "Oona",
+      "age": 38,
+      "role": "Designs things that are buried, and minds that nobody looks at them",
+      "archetype": "creative",
+      "look": {
+        "build": "Square and steady. She stands as if somebody had knocked her in.",
+        "hair": "Sandy, tied back with baler twine.",
+        "clothes": "A leather waistcoat with a pencil pocket, and in her back pocket gloves that have been bitten.",
+        "carries": "A small mallet, for knocking on things.",
+        "moves": "Straight ahead, and knocks on doorposts in passing."
+      },
+      "past": "The county wanted to know how many posts were standing along its roads. Oona had just finished studying design, and was the only one to apply. She walked for sixteen months with a counter in each hand, one for sound and one for rotten, and arrived at forty-one thousand two hundred and six. After that she could no longer take a chair quite seriously. A post stands up to its waist in the wet, year after year, and nobody turns round to look at it. For a time she drew lamps for people who wanted to be asked about them. Then she saw an advertisement: housings, for burying.",
+      "job": {
+        "title": "Designer of housings for burying",
+        "at": "The workshop behind the grove",
+        "since": "Seven years",
+        "week": "On Mondays she gets back what the fields have done to her housings: ploughed, bitten, sat on, and once shot at. On Tuesdays she draws. On Wednesdays she prints and mills, and by the evening there is something that looks like a doorknob for moles. On Thursdays Dilnoza comes and asks what everything is called, and what has no name is left out. On Fridays she opens the dead ones with Yusuf. On the underside of every housing, where it lies on the earth, she engraves a small fence post. So far only the worms have been told.",
+        "tools": ["a mallet", "a vice", "a mill", "a printer for plastic", "a ring box for screws that turned out not to be necessary"],
+        "people": "Yusuf, for the cause of death. Dilnoza, for the names. And a terrier at number twenty-three, who tests everything first.",
+        "hard": "To make something beautiful and then watch somebody shovel earth on to it.",
+        "proud": "A housing that was ploughed up after three winters. The farmer had been using it as a doorstop, and it was still measuring."
+      },
+      "loves": ["Fence posts", "Chestnut, split and not sawn", "Moles, as colleagues"],
+      "avoids": ["Design fairs", "The word sleek", "Screws without a name"],
+      "habits": ["Knocks on posts and listens how far down they go", "Sits down on her own prototypes", "Engraves what will not be seen"],
+      "worry": "That something of hers is leaking, and nobody tells her, out of kindness.",
+      "wish": "That in a hundred years somebody will dig one up and turn it over.",
+      "with": [
+        { "id": "dilnoza", "how": "If a part needs a sentence, Oona draws it again. Dilnoza finds that polite." },
+        { "id": "yusuf", "how": "He is the only one who has seen everything of hers in the place it was made for." }
+      ],
+      "says": [
+        "What did it die of?",
+        "Knock on it.",
+        "It has to survive the dog.",
+        "Underneath as well. Yes. I know."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "dilnoza",
+      "name": "Dilnoza",
+      "age": 46,
+      "role": "Writes instructions for people with wet gloves and no patience",
+      "archetype": "translator",
+      "look": {
+        "build": "Small and very upright, like an exclamation mark that has been asked to keep its voice down.",
+        "hair": "Black, in a long plait over her left shoulder. She holds on to it while she thinks.",
+        "clothes": "Bright dresses, and over them a rubber apron, because of the bucket.",
+        "carries": "A pair of wet gloves.",
+        "moves": "Quickly, until a verb occurs to her. Then she stops in the middle of the room."
+      },
+      "past": "For eight years Dilnoza stood at a crossing for lorries and translated for drivers who had been awake for twenty hours. Open. Lift. Wait. Not that one. At four in the morning nobody needs an adjective. She had studied poetry, in two of her six languages, and at first she was unhappy. Then she noticed that people did what she said. No poem had ever managed that. A driver once thanked her for the word slowly, which she had said as one says it to a horse. In private she still writes letters with so many adjectives that her sister rings up to ask what has happened.",
+      "job": {
+        "title": "Writer of instructions in six languages",
+        "at": "The gallery, at the desk with the bucket",
+        "since": "Five years",
+        "week": "On Mondays she writes one sentence. On Tuesdays she looks for somebody who has never seen the thing, puts wet gloves on them, and keeps quiet, which is the hardest part. On Wednesdays she writes the sentence again. On Thursdays she goes through Oona’s parts and asks what they are called. On Fridays the sentence is put into the other five languages, each time from the beginning, because a verb does not like to be carried. In spring it is the cards for the fields, and in autumn the handbook. She works from nine until half past four, standing up.",
+        "tools": ["a bucket of water", "three pairs of gloves", "a box of verbs on cards", "a stopwatch that she keeps behind her back"],
+        "people": "Anybody who has wet gloves on: the postman, a vet, two ladies from accounts. And strawberry pickers who write back.",
+        "hard": "To say nothing while somebody is turning it the wrong way round.",
+        "proud": "The word press, all by itself on a card. In two years nobody has pressed anything else."
+      },
+      "loves": ["Verbs", "An order that sounds friendly", "People who read instructions aloud"],
+      "avoids": ["The word simply", "Footnotes", "Pictures that contradict her"],
+      "habits": ["Asks things what they are called", "Holds on to her plait", "Sends messages about which one has to ring her up"],
+      "worry": "That somewhere somebody is doing exactly what she has written.",
+      "wish": "An instruction with one word in it.",
+      "with": [
+        { "id": "oona", "how": "By asking what they were called she has got rid of three of her screws." },
+        { "id": "hester", "how": "Hester reads her everything aloud in the voice of the farmer of field seventeen. If he gets to the end without swearing, it is printed." }
+      ],
+      "says": [
+        "What is that called?",
+        "And what does he do then?",
+        "There is no verb in that.",
+        "Gloves first."
+      ],
+      "before": "Her sentences were kept in a rented translation service, and it was a good listener. It learnt from everybody who used it, as one could read if one scrolled down far enough. One Thursday she wrote: bury it with the top facing upwards. Beside it a suggestion appeared: surrounded by the closest family. That it had from somebody else. Dilnoza laughed for quite some time. Then she began to wonder what the somebody else was being offered by her. Tread down firmly. Check again after the first frost. The six languages live in the loft now, on the Core, and learn only from one another.",
+      "companion": null
+    },
+    {
+      "id": "ewa",
+      "name": "Ewa",
+      "age": 53,
+      "role": "Looks after a hundred and ten accounts, a label printer and half a tractor",
+      "archetype": "tech-family",
+      "look": {
+        "build": "Short and strong, with the shoulders of somebody who has lifted engines.",
+        "hair": "Fair going grey, under a cap from a factory that no longer exists.",
+        "clothes": "Overalls, and over them, in the comms room, a cardigan. Round her wrist a roll of labels, like a bracelet.",
+        "carries": "A tea towel over her shoulder, on account of the kettle.",
+        "moves": "Towards noises. She has her head on one side before anybody else has heard anything."
+      },
+      "past": "At eighteen Ewa started on the paint line of a tractor factory. The colour was orange, and there is still some of it in the skin of her left elbow. When the first computer came nobody wanted it. She was given it, because she had once read an instruction book to the end. By the time the factory shut she could wire a hall. In the evenings she went on looking for one of their tractors, an old one, from 1961. What she found was the front half. Where the rest was the man could not say. It had already been like that when he got it.",
+      "job": {
+        "title": "Systems administrator for a hundred and ten people and a printer",
+        "at": "The comms room in the loft, wall to wall with the oven",
+        "since": "Thirteen years",
+        "week": "On Mondays people have forgotten their passwords, and that takes until ten. On Tuesdays she goes through the main building with a trolley. On Wednesdays and Thursdays she is here: the laboratory network, the Core, the labels, and whatever Chiara has unplugged for the oven. In March and October she changes all hundred and ten passwords, and for a week nobody says good morning to her. On Fridays at half past four she goes down into the yard with a spanner, and up in the loft one can hear that something very nearly starts.",
+        "tools": ["a label printer with a dent", "a trolley", "a set of spanners", "half a kettle"],
+        "people": "A hundred and nine colleagues, each with one quick question. And Chiara, through the wall.",
+        "hard": "To explain that a password may not be the name of one’s dog, to people who have a very nice dog.",
+        "proud": "In thirteen years not one of her labels has come off, not even in the porch."
+      },
+      "loves": ["An orange tractor from 1961", "Labels that are on straight", "Nights in which nothing rings"],
+      "avoids": ["The sentence: but it was working yesterday", "Boiling water", "Dogs’ names"],
+      "habits": ["Labels whatever keeps still for long enough", "Keeps her door key under the third flowerpot", "Wipes the tractor’s lamps after rain"],
+      "worry": "That somebody will look under the third flowerpot.",
+      "wish": "To sit on her tractor. For that it would need a seat.",
+      "with": [
+        { "id": "chiara", "how": "The kettle stands in a hole in the wall between them. Ewa wants seventy-five degrees, for green tea. Chiara asks: measured where?" },
+        { "id": "hester", "how": "Hester forgets her password every Monday and brings a piece of cake along with it." },
+        { "id": "dilnoza", "how": "She is the only one who reads Dilnoza’s instructions to the end. Dilnoza finds that almost a little insulting." }
+      ],
+      "says": [
+        "Switch it off. No, really off.",
+        "That is not the network.",
+        "It is called that because I called it that.",
+        "Seventy-five."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "hester",
+      "name": "Hester",
+      "age": 41,
+      "role": "Runs a trial with forty farms, out of a cake tin",
+      "archetype": "community-lead",
+      "look": {
+        "build": "Round-faced and quick, with a voice that can call children in from a field.",
+        "hair": "Brown curls, and in them a hair slide that belongs to somebody smaller.",
+        "clothes": "A good jacket and wellingtons. In the pockets are raisins, an agreement and half a crayon.",
+        "carries": "A cake tin on a strap.",
+        "moves": "As one goes into other people’s houses: hands where they can be seen, and straight to the table."
+      },
+      "past": "The census once sent Hester out with eighteen questions and three hundred doors. In town it went quickly. In the country she never got beyond the third. How many rooms? she asked, and was told: sit down. Then there was cake, and after it she knew about the well, the brother, and the field one did not talk about, but on the form there was no line for that. She handed in two hundred and sixty half-empty pages and a full notebook. The office sent back the notebook. She still has it. Of the eighteen questions she has forgotten all but one.",
+      "job": {
+        "title": "Programme manager for forty farms and their gates",
+        "at": "Forty kitchen tables, and the desk nearest the door",
+        "since": "Six years, and the trial for two",
+        "week": "She bakes on Mondays and Wednesdays, before the children are awake. On Mondays she telephones, while the farmers are having their second breakfast. From Tuesday to Thursday she drives to the farms, with an agreement in her bag and a cake on the passenger seat, belted in. On Fridays she writes down what was said and what was meant, in two columns. In between she fetches three children from three places, in a car that has room for two of them and a cake. Twice a year she gets forty farmers into one barn. For that nobody has ever been late.",
+        "tools": ["a cake tin on a strap", "agreements, two pages, in large type", "a pad of forms", "a notebook for everything else"],
+        "people": "Forty farmers, and whoever else is sitting at the table. Mrs Askew of the growers’ association. And accounts, about the butter.",
+        "hard": "To get up after the second piece, when it is just beginning to be interesting.",
+        "proud": "Forty signatures, and not one of them was given standing up."
+      },
+      "loves": ["Other people’s kitchen tables", "Voices", "The moment at which somebody pushes the butter across"],
+      "avoids": ["Questionnaires", "The word stakeholder", "Counting to three and getting two"],
+      "habits": ["Does voices", "Puts the seat belt on the cake", "Counts children at every gate, other people’s too"],
+      "worry": "That at some table she will promise something that Chiara cannot weigh.",
+      "wish": "A car with three seats at the back and a flat place for a tin.",
+      "with": [
+        { "id": "dilnoza", "how": "She lends her the voice of field seventeen. By now he has a cough, and opinions about commas." },
+        { "id": "yusuf", "how": "He brings her eggs and complaints. She answers the complaints with what she makes of the eggs." },
+        { "id": "chiara", "how": "She has drawn her a column for what people say on the way back to the gate. Chiara reads that one first." }
+      ],
+      "says": [
+        "Sit down first.",
+        "He said no, but he cut me a second piece.",
+        "I can do him. Listen.",
+        "Who is not strapped in?"
+      ],
+      "before": "One Tuesday in November one of the forty rang up. He was about to let a field, and wanted to know where the map was kept on which it said how wet it was. Hester went to the board and drew. An arrow from the field to the mast. From the mast to a rented service, from there to another one, which made it colourful, and then to somebody else. The last arrow went off the edge of the board. She had to tell him that she did not know. He thanked her, politely, and that was worse. The map is kept in the courtyard now. One can come and stand in front of it.",
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "boot-porch", "name": "Porch with the mud", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 14, "beside": ["court", "reception", "wet-lab"], "light": "From the south, through a cart door that is all glass now and always splashed.", "needs": "A trough for boots with two brushes, forty compartments, a bench, a drain, hooks for wet things, and a shelf for something to talk to.", "feel": "Every kind of ground in the valley, and each smells of something different." },
+      { "id": "reception", "name": "Reception", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 20, "beside": ["court", "grove", "map-room", "boot-porch"], "light": "From the south-east, across the court.", "needs": "A counter made out of a seed chest, and a row of felt slippers for people whose boots are drying.", "feel": "Visitors come in without shoes, and that makes everybody friendlier." },
+      { "id": "grove", "name": "Grove", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 64, "beside": ["kitchen", "seed-floor", "workshop", "landing", "reception"], "light": "Through a glass roof, and green by the time it gets down.", "needs": "A floor that will bear a cube of earth, six small trees, a tap with a jug, benches, and a stool for a fern.", "feel": "Where the carts used to stand it smells of rain, even in June." },
+      { "id": "seed-floor", "name": "Long floor with the desks", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 130, "beside": ["kitchen", "map-room", "grove"], "light": "From the court on one side, and on the other from a field.", "needs": "Twenty-four desks, a white wall with a ledge for lumps of earth, and down the middle a way that was wide enough for sacks.", "feel": "One of twenty-four people is always talking to a farmer." },
+      { "id": "map-room", "name": "Room with the map", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 28, "beside": ["reception", "seed-floor"], "light": "From the street, low in the morning, right across the valley.", "needs": "A wall for a map three metres wide, a table on which a valley can lie, and chairs for people who would rather stand.", "feel": "Like a kitchen in which one has just been told something." },
+      { "id": "kitchen", "name": "Kitchen", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 24, "beside": ["court", "grove", "seed-floor"], "light": "From the court, through a door that stands open under the pergola, and from the field behind.", "needs": "Two ovens, for bread and cake only. A long table. A fridge with a plan on it.", "feel": "Lemon, eggs, and somebody laughing at a complaint." },
+      { "id": "wet-lab", "name": "Wet laboratory", "for": ["yusuf", "oona"], "m2": 32, "beside": ["workshop", "boot-porch"], "light": "From the east, over a long sink.", "needs": "A door to the beds outside, a floor that can be hosed down, trays, and a bench for whatever has been dug up.", "feel": "One is allowed to drip here." },
+      { "id": "workshop", "name": "Workshop for housings", "for": ["oona"], "m2": 24, "beside": ["grove", "wet-lab"], "light": "From the north, evenly.", "needs": "A vice, a mill, a printer for plastic, a shelf for those that have come back, and a corner for posts.", "feel": "Warm plastic and wet chestnut." },
+      { "id": "landing", "name": "Landing and lift", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 20, "beside": ["loft-lab", "comms-room", "gallery", "roof-terrace", "washrooms", "grove"], "light": "From above.", "needs": "Stairs, a lift with a bench in it, and a door to the roof that shuts by itself.", "feel": "Here it comes out who takes the lift." },
+      { "id": "loft-lab", "name": "Laboratory in the loft", "for": ["chiara", "yusuf"], "m2": 38, "beside": ["comms-room", "landing"], "light": "Through dormers in the north, so that nothing dries on one side only.", "needs": "An oven, scales on a stone slab, a wall of drawers, a long bench, and half of a hole in the wall.", "feel": "A bakery, but for earth." },
+      { "id": "comms-room", "name": "Comms room", "for": ["ewa", "chiara"], "m2": 13, "beside": ["landing", "loft-lab"], "light": "None. The label printer has a green lamp.", "needs": "The Core, a cabinet, a table for one printer, and the other half of the hole.", "feel": "Warm along one wall. That is the oven." },
+      { "id": "gallery", "name": "Gallery with the bucket", "for": ["dilnoza", "hester"], "m2": 26, "beside": ["landing"], "light": "From the court, as far as the standing desk.", "needs": "A floor that may get wet, a bucket on a grating, hooks for gloves, and two chairs for people who are to try something.", "feel": "Somebody is turning something the wrong way round, and nobody is saying so." },
+      { "id": "roof-terrace", "name": "Roof terrace", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 25, "beside": ["landing"], "light": "All of it.", "needs": "Planks between the stonecrop, a rain gauge well away from the wall, and a bench that faces the fields.", "feel": "One sees the weather before it is measured." },
+      { "id": "court", "name": "Courtyard", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 120, "beside": ["boot-porch", "reception", "kitchen"], "light": "From the south, over the gateway, until four.", "needs": "A pergola with a table for twelve, a birch, seven flowerpots, and sleepers under half a tractor. A way in that is wide enough for a trailer.", "feel": "Everybody crosses it, and everybody looks at the orange thing." },
+      { "id": "washrooms", "name": "Washrooms and shower", "for": ["chiara", "yusuf", "oona", "dilnoza", "ewa", "hester"], "m2": 18, "beside": ["landing"], "light": "From the roof.", "needs": "Toilets, one of them without a step and with room to turn, and a shower for somebody who has been running.", "feel": "The drain in here knows the valley better than the map does." }
+    ],
+    "outside": "Four ranges of orange-brown ironstone stand round a court, under clay tiles, the tall one with dark oak boards above and a gable for the hoist. The doors are as orange as the tractor, because Ewa had paint left. Carts once came for seed through the gateway. On one side is Furrow Lane, and on all the others are fields. Beside the door is a row of seven flowerpots, and the third is cleaner round the rim than the rest. In the middle of the court stands half a tractor. They need a gateway for trailers, a tap by the door, ground right up to the windows that is allowed to be a field, and a roof from which one can see rain coming.",
+    "arrival": "One comes through the gateway and is looked at by two lamps over an orange bonnet. Behind the bonnet there is nothing. In the porch one is asked to wash one’s boots, even if they are clean, and on the way out once more, and longer, so that nobody carries one field into another. Over the trough are forty kinds of mud, and every farmer looks for his own. Then one goes through the grove in felt slippers, past a metre of earth behind glass. From inside somebody looks out who is called Gladys.",
+    "changed": "The laboratories went up into the lofts, where the seed had to be kept dry. The place for the carts was given a glass roof and planted. For the cube they poured a foundation, and took out a wall for one day. The sack hoist became a lift. Between the laboratory and the comms room an electrician drilled one hole too many, and since then a kettle has been standing in it. The seed merchant’s two hundred drawers are still there. In nine of them is earth, and in the others, if one looks carefully, there are always a few grains.",
+    "rituals": [
+      "Boots are washed on the way in and on the way out, and the second time matters more.",
+      "At nine in the morning the cube gets as much rain as its field has had.",
+      "On Fridays at three everybody may say what damp means, for one minute each, with proof.",
+      "Whoever brings a complaint from a farm also brings an egg."
+    ],
+    "sounds": [
+      "Earth being pressed in a hand",
+      "The bell of an oven, and then nothing to eat",
+      "Two people talking through a wall about degrees",
+      "A drop in a copper funnel"
+    ],
+    "unfinished": [
+      "The back half of a tractor",
+      "The word for what lies between damp and wet",
+      "A fern, the third",
+      "Two worms without a name"
+    ]
+  },
+  "things": [
+    { "id": "earth-cube", "thing": "A cube of earth behind glass, a metre each way, with grass on top, a stripe of clay across the middle, and worms that have names.", "room": "grove", "at": "on a foundation of its own, under the glass roof", "whose": "all", "why": "It was cut out of the first farmer’s field. He visits it.", "use": "Kneel down. Wait. Say good morning to whoever comes." },
+    { "id": "worm-book", "thing": "A guest book in green cloth, as in a small hotel: Gladys, the Colonel, Little Ray, two without a name, and beside them the days on which they came.", "room": "grove", "at": "on a small shelf beside the glass, with a pen on a chain", "whose": "all", "why": "One of Hester’s children began it.", "use": "Put down the date and the depth. Do not argue about who it was." },
+    { "id": "rain-jug", "thing": "A glass jug with a scale of millimetres scratched into it by hand, a little crooked above twenty.", "room": "grove", "at": "beside the tap", "whose": "all", "why": "The cube is to have the same weather as its field.", "use": "Fill it up to last night. Pour slowly, along the edge first." },
+    { "id": "third-fern", "thing": "A fern in a green pot, the third one, with a label: not Chiara, please.", "room": "grove", "at": "on a stool, as far from the tap as possible", "whose": "chiara", "why": "She has drowned both its predecessors.", "use": "Feel with one finger first. Then go away." },
+    { "id": "mud-library", "thing": "Forty compartments with a slab of dried mud in each, from chalk white to almost black, and a number under every one.", "room": "boot-porch", "at": "on the wall over the trough", "whose": "all", "why": "Every farm in the trial has left something here.", "use": "Look for your own. Smell it." },
+    { "id": "boot-trough", "thing": "A stone trough with a tap and two brushes on chains, In and Out, and the second is worn down to the wood.", "room": "boot-porch", "at": "across the whole width, so that nobody gets past it", "whose": "guest", "why": "Nobody is to carry one field into another.", "use": "Left, right, heels. On the way out again, and longer." },
+    { "id": "voice-shelf", "thing": "A small white speaker with a ring of light, and on the edge of the shelf a thumbprint in mud.", "room": "boot-porch", "at": "at the height of a mouth, so that nobody needs a hand", "whose": "yusuf", "why": "Whoever comes in here has their hands full of field.", "use": "Speak. Do not touch it. Wait until it has repeated you." },
+    { "id": "odd-shoe", "thing": "One running shoe, the right one, brushed clean and hung up by its lace, with a printed label: the other is in thirty-six.", "room": "boot-porch", "at": "on a separate hook over the bench", "whose": "yusuf", "why": "The other one may still come up.", "use": "Give it a push in passing. Do not offer him a new pair." },
+    { "id": "half-tractor", "thing": "The front half of an orange tractor from 1961: bonnet, engine, two lamps, two small wheels, then a clean edge, and after that nothing.", "room": "court", "at": "on two railway sleepers, facing the gateway", "whose": "ewa", "why": "She bought what there was.", "use": "Go round to the back and look through it. Wipe the lamps." },
+    { "id": "court-roller", "thing": "An iron roller from a tennis club, as high as a knee, with red clay in its seam and a wooden handle that is thin in two places.", "room": "court", "at": "beside the birch, its handle against the trunk", "whose": "chiara", "why": "Her father rolled courts with it, and knew when they were dry.", "use": "Press your thumb into the ground beside it. Say a time." },
+    { "id": "third-flowerpot", "thing": "A row of seven flowerpots with geraniums, and the third is clean round the rim.", "room": "court", "at": "beside the door to the porch", "whose": "ewa", "why": "Under it lies the key to the most carefully locked room in the house.", "use": "Water all seven. Do not look at any of them in particular." },
+    { "id": "pergola-table", "thing": "A table for twelve under a timber pergola, with rings from cups, and in the middle a flat stone for a cake.", "room": "court", "at": "in the shade of the birch until noon", "whose": "all", "why": "Whatever is important is said out here. Indoors there is a hole in the wall.", "use": "Sit down first. Then say it." },
+    { "id": "nine-soils", "thing": "A seed merchant’s cabinet with two hundred drawers, and nine of them have a pane of glass: sand, loam, peat, and four kinds of clay.", "room": "loft-lab", "at": "along the whole back wall", "whose": "chiara", "why": "Every sensor goes to school here, beginning with sand.", "use": "Pull out the last one. That is the clay that lies." },
+    { "id": "earth-oven", "thing": "A baker’s oven with a brass bell, and on the door a card: earth only.", "room": "loft-lab", "at": "against the wall to the comms room", "whose": "chiara", "why": "What is missing in the morning was water.", "use": "Put in the tin. Write down the time. Do not bring bread." },
+    { "id": "shared-kettle", "thing": "A steel kettle in a round hole in the wall, half of it in the laboratory and half in the comms room, with a thermometer in the spout.", "room": "comms-room", "at": "at the height of a hand, on both sides", "whose": "ewa", "why": "It belongs to both of them, and so does the quarrel.", "use": "Knock. Say how many degrees. Put up with the answer.", "carried": true },
+    { "id": "label-printer", "thing": "A small grey label printer with a dent, and down its side a strip of its own labels: no, not now, Ewa.", "room": "comms-room", "at": "on a table by itself", "whose": "ewa", "why": "It listens to one person.", "use": "Do not touch it. Say what you need, and go." },
+    { "id": "core", "thing": "The Companion Core, as big as a sod cut square with a spade, on a shelf between a spirit level and a tin of green tea.", "room": "comms-room", "at": "on the cool side, away from the oven", "whose": "chiara", "why": "Every reading is on it, just as it came in.", "use": "Wipe off the dust. It is mostly field six." },
+    { "id": "field-map", "thing": "A map of the valley three metres wide, with forty fields, forty dots, and in more and more places a name in handwriting.", "room": "map-room", "at": "on the long wall, its lower edge at the height of a belt", "whose": "hester", "why": "The last one ended at the edge of a board.", "use": "Find your gate. Put your finger on what is wrong." },
+    { "id": "wet-question", "thing": "A pad of forms, all of them filled in, and at the top of each one question: is the field wet, yes or no?", "room": "gallery", "at": "on the standing desk, under a flint", "whose": "dilnoza", "why": "Forty farmers have answered it, and every one of them truthfully.", "use": "Read it aloud. Do it in his voice." },
+    { "id": "glove-bucket", "thing": "A zinc bucket of cold water with three pairs of gloves in it, on an iron grating.", "room": "gallery", "at": "beside the standing desk", "whose": "dilnoza", "why": "Nobody has ever buried a sensor with dry hands.", "use": "Put them on wet. Now open the packet." },
+    { "id": "verb-cards", "thing": "A long wooden box of cards with one verb on each: press, lift, wait, crumble, hold, shine.", "room": "gallery", "at": "on the window sill", "whose": "dilnoza", "why": "She has been collecting them since the lorries.", "use": "Take one out. Do it. Put it back." },
+    { "id": "damp-ledge", "thing": "A long white ledge with a row of lumps of earth on it, from pale to black, each squeezed once and left with four fingers in it, and under every one a word in pencil, mostly crossed out.", "room": "seed-floor", "at": "between the two doors, five metres of it", "whose": "all", "why": "They do not agree on what damp means, and so they show each other.", "use": "Squeeze a lump and put it down. Write underneath what you would call that." },
+    { "id": "survivors", "thing": "A shelf of housings that have come back, each with a tag: plough, dog, dog, opinion.", "room": "workshop", "at": "at the height of one’s eyes, over the vice", "whose": "oona", "why": "From these she learns more than from those that are still measuring.", "use": "Turn one over. Underneath there is a small post." },
+    { "id": "seven-posts", "thing": "Seven old fence posts of split chestnut, each with a brass number and a lean of its own.", "room": "workshop", "at": "in the corner, like people waiting for a bus", "whose": "oona", "why": "She has counted forty-one thousand of them. These seven had fallen over.", "use": "Knock. Listen how far down it goes." },
+    { "id": "nameless-screws", "thing": "A small blue ring box with three screws in it, lying on velvet, and on the lid in pencil: had no name.", "room": "workshop", "at": "on the window sill", "whose": "oona", "why": "What could not be called anything turned out not to be needed.", "use": "Open it. Try to introduce them." },
+    { "id": "short-spade", "thing": "A spade with its handle sawn off, the blade as bright as cutlery, and notches at ten, twenty and thirty centimetres.", "room": "wet-lab", "at": "on two nails beside the outer door", "whose": "yusuf", "why": "One can run with it on one’s back.", "use": "Down to the second notch. After that the hand.", "carried": true },
+    { "id": "eggs-and-complaints", "thing": "A basket with two halves: on the left eggs in newspaper, on the right letters in a freezer bag.", "room": "kitchen", "at": "at the end of the table by the door", "whose": "yusuf", "why": "Once they had been wrapped together.", "use": "Take out the eggs first. Then sit down for the rest." },
+    { "id": "gate-cake", "thing": "A cake tin with a leather strap and a dent, and inside the lid a list of farms: lemon, poppy seed, no nuts.", "room": "kitchen", "at": "on the shelf beside the door", "whose": "hester", "why": "Nobody opens a gate for a sensor.", "use": "Put it on the table before you say your name.", "carried": true },
+    { "id": "seating-plan", "thing": "A sheet of squared paper with a plan for three children, one cake and a car, version nine.", "room": "kitchen", "at": "on the fridge, under a magnet in the shape of a cow", "whose": "hester", "why": "On paper it works.", "use": "Follow the arrows. Begin with the smallest." },
+    { "id": "rain-gauge", "thing": "A copper funnel on a post with a glass underneath, and on the post thirty-one strokes of chalk from one dry month.", "room": "roof-terrace", "at": "well away from the wall, where nothing drips into it", "whose": "all", "why": "Whatever they say about wet begins here.", "use": "Read it at nine, with your eye level with the water. Empty it over the stonecrop." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "09:00", "to": "09:20", "who": ["chiara", "ewa", "oona", "dilnoza"], "room": "grove", "at": "earth-cube", "doing": "Give a metre of meadow the rain of last night, and look who comes.", "says": "Good morning, Gladys." },
+      { "from": "09:00", "to": "15:00", "who": ["yusuf"], "room": "away", "at": "eight fields", "doing": "Runs from gate to gate, digs, puts his hand in, writes a word on his forearm, and at the fifth is given a fried egg." },
+      { "from": "09:00", "to": "13:00", "who": ["hester"], "room": "away", "at": "two kitchen tables", "doing": "Unbuckles a cake tin, sits down, and asks first of all how the hip is." },
+      { "from": "09:20", "to": "10:45", "who": ["chiara"], "room": "loft-lab", "at": "earth-oven", "doing": "Takes forty tins out of the oven, one by one, and writes down what is missing." },
+      { "from": "09:20", "to": "12:30", "who": ["oona"], "room": "workshop", "at": "survivors", "doing": "Measures a bite in a housing and looks up which dog that would be.", "says": "What did it die of?" },
+      { "from": "09:20", "to": "10:45", "who": ["dilnoza"], "room": "gallery", "at": "verb-cards", "doing": "Stands in the middle of the gallery with her plait in her hand and waits for a verb." },
+      { "from": "09:20", "to": "12:30", "who": ["ewa"], "room": "comms-room", "at": "label-printer", "doing": "Prints twelve labels, sticks them on straight, and tells somebody on the telephone to switch it off.", "says": "No, really off." },
+      { "from": "10:45", "to": "12:30", "who": ["chiara"], "room": "loft-lab", "at": "nine-soils", "doing": "Pushes a new sensor into sand, then into loam, and hears it say what it has learnt.", "says": "Once more, please." },
+      { "from": "10:45", "to": "12:30", "who": ["dilnoza"], "room": "gallery", "at": "glove-bucket", "doing": "Puts wet gloves on the postman, hands him a packet, and says nothing with all her strength." },
+      { "from": "12:30", "to": "13:15", "who": ["oona", "chiara", "dilnoza", "ewa"], "room": "court", "at": "pergola-table", "doing": "Eat soup under the pergola and discuss whether the bread is damp.", "says": "Knock on it." },
+      { "from": "13:00", "to": "13:45", "who": ["hester"], "room": "kitchen", "at": "gate-cake", "doing": "Comes back with an empty tin and two signatures, and eats what is left of the soup." },
+      { "from": "13:15", "to": "14:30", "who": ["chiara"], "room": "comms-room", "at": "core", "doing": "Goes through the readings of the night and puts a finger on the one she does not like.", "says": "Says who?" },
+      { "from": "13:15", "to": "15:00", "who": ["ewa"], "room": "seed-floor", "at": "a trolley between the desks", "doing": "Goes from desk to desk and is asked one quick question at each of them." },
+      { "from": "13:15", "to": "15:00", "who": ["dilnoza", "oona"], "room": "workshop", "at": "nameless-screws", "doing": "Go through a lid part by part. One of them asks, and the other hopes that she knows.", "says": "What is that called?" },
+      { "from": "13:45", "to": "15:00", "who": ["hester"], "room": "map-room", "at": "field-map", "doing": "Telephones with a farmer in front of his own field, and by the third sentence she sounds like him." },
+      { "from": "14:30", "to": "15:00", "who": ["chiara"], "room": "grove", "at": "third-fern", "doing": "Stands in front of the fern with a watering can behind her back." },
+      { "from": "15:00", "to": "15:30", "who": ["yusuf"], "room": "boot-porch", "at": "boot-trough", "doing": "Washes his boots, tells the speaker about eight fields, and takes the lift." },
+      { "from": "15:00", "to": "17:00", "who": ["hester", "dilnoza"], "room": "gallery", "at": "wet-question", "doing": "Read a page aloud in the voice of a farmer who gets stuck at the second line.", "says": "What is it now?" },
+      { "from": "15:00", "to": "17:00", "who": ["ewa"], "room": "comms-room", "at": "shared-kettle", "doing": "Fills the kettle from her side, and is asked from the other side how warm it is.", "says": "Seventy-five." },
+      { "from": "15:00", "to": "17:00", "who": ["oona"], "room": "workshop", "at": "seven-posts", "doing": "Engraves a small post on the underside of something that will be buried on Tuesday." },
+      { "from": "15:00", "to": "16:30", "who": ["chiara"], "room": "loft-lab", "at": "nine-soils", "doing": "Has an arm held out to her, reads eight words off it, and writes eight numbers beside them." },
+      { "from": "15:30", "to": "16:30", "who": ["yusuf"], "room": "loft-lab", "at": "nine-soils", "doing": "Holds out his forearm and presses a lump of loam in the other hand, for comparison.", "says": "It holds." },
+      { "from": "16:30", "to": "17:00", "who": ["yusuf"], "room": "washrooms", "at": "the shower", "doing": "Stands under the shower while eight fields go down the drain." },
+      { "from": "16:30", "to": "17:00", "who": ["chiara"], "room": "loft-lab", "at": "earth-oven", "doing": "Puts tomorrow’s tins into the oven and shuts the door as quietly as in a nursery." }
+    ],
+    "friday": [
+      { "from": "09:00", "to": "09:20", "who": ["yusuf", "chiara", "oona", "dilnoza", "ewa", "hester"], "room": "grove", "at": "rain-jug", "doing": "Pour, wait, and enter the Colonel in the book, although two of them say that it was Gladys." },
+      { "from": "09:20", "to": "11:30", "who": ["oona", "yusuf"], "room": "wet-lab", "at": "the long sink", "doing": "Take dead sensors apart and agree on what they died of.", "says": "What did it die of?" },
+      { "from": "09:20", "to": "12:30", "who": ["hester"], "room": "map-room", "at": "field-map", "doing": "Writes down what was said and what was meant, in two columns, and the second gets longer." },
+      { "from": "09:20", "to": "12:30", "who": ["dilnoza"], "room": "gallery", "at": "verb-cards", "doing": "Puts one sentence into five languages, each time from the beginning." },
+      { "from": "09:20", "to": "11:30", "who": ["chiara"], "room": "comms-room", "at": "core", "doing": "Reads the messages to forty farms, changes a word in the third, and says yes to them." },
+      { "from": "09:20", "to": "11:30", "who": ["ewa"], "room": "comms-room", "at": "label-printer", "doing": "Cuts labels standing up, because somebody is sitting at her table." },
+      { "from": "11:30", "to": "12:30", "who": ["chiara"], "room": "loft-lab", "at": "earth-oven", "doing": "Opens the oven, shuts her eyes, and breathes in." },
+      { "from": "11:30", "to": "12:30", "who": ["ewa"], "room": "comms-room", "at": "core", "doing": "Moves everything on her table back by a finger’s breadth, and then the chair." },
+      { "from": "11:30", "to": "12:30", "who": ["yusuf", "oona"], "room": "workshop", "at": "survivors", "doing": "Write a tag: dog. After some discussion they add an s." },
+      { "from": "12:30", "to": "13:30", "who": ["hester", "yusuf", "chiara", "oona", "dilnoza", "ewa"], "room": "kitchen", "at": "eggs-and-complaints", "doing": "Eat omelette and have the complaint read out to them that came with it.", "says": "I can do him. Listen." },
+      { "from": "13:30", "to": "15:00", "who": ["chiara", "yusuf"], "room": "loft-lab", "at": "nine-soils", "doing": "Press the same lump, one after the other, and do not look at each other’s hands." },
+      { "from": "13:30", "to": "15:00", "who": ["dilnoza"], "room": "gallery", "at": "glove-bucket", "doing": "Hands a lady from accounts a pair of wet gloves and a packet.", "says": "Gloves first." },
+      { "from": "13:30", "to": "15:00", "who": ["oona"], "room": "workshop", "at": "seven-posts", "doing": "Sits down on a prototype, gets up again, and looks at which of the two has suffered." },
+      { "from": "13:30", "to": "15:00", "who": ["ewa"], "room": "seed-floor", "at": "a trolley between the desks", "doing": "Sticks a label on a plant that has been keeping still." },
+      { "from": "13:30", "to": "15:00", "who": ["hester"], "room": "kitchen", "at": "seating-plan", "doing": "Draws version fifteen, with a cake on the smallest child’s knees." },
+      { "from": "15:00", "to": "16:30", "who": ["dilnoza", "chiara", "oona", "yusuf", "ewa"], "room": "seed-floor", "at": "damp-ledge", "doing": "Say what damp means, one minute each, with proof in their hands.", "says": "There is no verb in that." },
+      { "from": "15:00", "to": "17:00", "who": ["hester"], "room": "away", "at": "three schools and one car", "doing": "Fetches three children from three places and counts them at each.", "says": "Who is not strapped in?" },
+      { "from": "16:30", "to": "17:00", "who": ["ewa"], "room": "court", "at": "half-tractor", "doing": "Turns a crank at the front of half a tractor, and it very nearly starts." },
+      { "from": "16:30", "to": "17:00", "who": ["chiara", "oona", "dilnoza", "yusuf"], "room": "boot-porch", "at": "boot-trough", "doing": "Wash their boots on the way out, and longer than on the way in." }
+    ]
+  },
+  "scenes": [
+    { "id": "a-locker-number", "title": "That is a locker number", "when": "14:30 on a frosty Thursday in January", "who": ["chiara", "dilnoza", "yusuf"], "room": "seed-floor", "at": "damp-ledge", "happens": "The ground is as hard as a road, so they argue about page four, where it says: damp. Between eighteen and twenty-four hundredths, says Chiara. That is not a word, says Dilnoza, that is a locker number. Yusuf comes back from the grove with earth in his fist. He presses it and opens his hand. It stays as it is, with four fingers in it. That, he says. Dilnoza writes down: holds. Chiara carries it off to the scales.", "app": "docmost", "service": "confluence", "why": "The handbook is a page that all three of them may write in, in Docmost on the Core. By evening damp has been changed ten times, and one can look up by whom.", "agent": null, "approval": null, "xr": null },
+    { "id": "three-fingers-of-snow", "title": "Three fingers of snow", "when": "09:00 on a snowy Tuesday in January", "who": ["ewa", "chiara"], "room": "comms-room", "at": "shared-kettle", "happens": "The cube gets the same weather as its field. But today there are three fingers of snow in the rain gauge. How much is that in the jug? Ewa melts it in the kettle that stands in a hole in the wall. At what temperature? asks Chiara from the other side. Until it is water, says Ewa. Four millimetres, lukewarm. Too warm for Gladys, says Chiara, and puts it on her window sill. At ten it is ice.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "gate-openers", "title": "Forty gate openers", "when": "10:15 on a wet Monday in February", "who": ["hester"], "room": "kitchen", "at": "gate-cake", "happens": "In Hester’s budget it says: forty gate openers. Accounts, over in the main building, has a question. Are those made of steel? Butter, says Hester, lemon, four eggs. Nobody opens a gate for a sensor. After the second piece they show one the drains, and after the third the field that they would rather not talk about. At the other end of the line it is quiet. And does that also work with landlords? asks the lady from accounts.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "thirty-six-shoe", "title": "Thirty-six: shoe", "when": "15:05 on a muddy Thursday in March", "who": ["yusuf", "chiara"], "room": "boot-porch", "at": "voice-shelf", "happens": "Yusuf comes in with his hands full of field and touches nothing. He talks to the speaker on the shelf. Eighteen, holds. Twenty-two, shines. And in thirty-six I lost a shoe. It repeats what it has understood. Upstairs Chiara is looking at the list. Eighteen: holds. Twenty-two: shines. Thirty-six: shoe. She looks for it in her tables, somewhere above very wet. Then she comes down into the porch, with a pencil. How deep is that, she asks, a shoe?", "app": "ci-ha-voice", "service": null, "why": "In the porch there is a tap, and there are two brushes, but never a dry hand. The speaker hands on to the Core what it has heard, and does not ask whether that is a unit.", "agent": null, "approval": null, "xr": null },
+    { "id": "everything-is-called-ewa", "title": "Everything is called Ewa", "when": "09:00 on a cold bright Monday in April", "who": ["ewa", "hester", "oona"], "room": "comms-room", "at": "label-printer", "happens": "Ewa has been ill for a week, and forty sensors had to go out. The label printer listens to nobody else. Oona tried it kindly, and Yusuf with his fist. Now Ewa is back, with a scarf round her neck. On the door it says Ewa. On the milk, the oven, the kettle: Ewa. And the sensors? In the ground since Thursday, says Hester, all forty. Number six has rung up already. He says that his Ewa is settling in.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-other-one", "title": "And what is that one called?", "when": "11:00 on a Thursday in May", "who": ["dilnoza", "oona"], "room": "workshop", "at": "nameless-screws", "happens": "Oona puts a new housing on the bench. It has to survive a plough, a dog and a farmer. What is that called? asks Dilnoza. Lid. And that? Seal. And that? The screw. And that one? Oona turns the thing round, and round again. That is the other one, she says. Dilnoza waits. In the end Oona fetches the screwdriver. In a ring box on the window sill there were two like that. Now there are three.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "sent-home-at-noon", "title": "Whoever holds a spade like that", "when": "14:00 on a warm Tuesday in May", "who": ["dilnoza", "oona"], "room": "gallery", "at": "glove-bucket", "happens": "On the card it says in six languages how one buries a sensor, and beside it Oona has drawn somebody with a spade. One card has come back from a strawberry field with three pencilled lines, in a seventh. Dilnoza types them in. Whoever holds a spade like that, says the translation, is sent home at noon. With friendly greetings. She hands it to Oona without a word. Oona fetches the spade, stands as drawn, and looks down at herself.", "app": "libretranslate", "service": "deepl", "why": "Six languages Dilnoza can do herself. For the seventh there is LibreTranslate on the Core, and what a picker thinks of the firm does not have to go round the world first.", "agent": null, "approval": null, "xr": null },
+    { "id": "your-ewa", "title": "Your Ewa has been drinking", "when": "11:10 on 26 June", "who": ["chiara", "hester"], "room": "loft-lab", "at": "nine-soils", "happens": "It has not rained for thirty-one days. On Chiara’s screen lie forty curves, one for each field, and they go down like stairs. One of them does not. Seventeen: wet. Hester comes in with the telephone at arm’s length. Mr Catchpole, she says, he is standing in it. One hears a boot, and what the boot is kicking sounds like crockery. He does not want to say anything against anybody, says Mr Catchpole. But your Ewa has been drinking.", "app": "jupyterlab", "service": null, "why": "In the notebook on the Core all forty lie on top of one another as they came in. Nothing has been smoothed, and so one sees the one that does not join in.", "agent": null, "approval": null, "xr": null },
+    { "id": "five-confessions", "title": "Five confessions before lunch", "when": "11:30 on 30 June", "who": ["oona", "dilnoza", "ewa", "hester", "chiara", "yusuf"], "room": "court", "at": "pergola-table", "happens": "On the table lies Ewa’s drawing: the way of a reading, from housing to number, in seven stations. It is the lid, says Oona, and puts a finger on the first. It is the word top, says Dilnoza. Ewa thinks that seventeen is really seventy-one. Hester has offended Mr Catchpole, probably with poppy seed. The oven, says Chiara, two degrees. Everybody has confessed. Yusuf is doing up his shoes. And what comes before the first? he asks.", "app": "drawio", "service": "microsoft-visio", "why": "Ewa has drawn it in draw.io, so that everybody knows where to look when something is broken. The ground is not on it. Nobody had noticed.", "agent": null, "approval": null, "xr": null },
+    { "id": "thirty-nine-out-of-forty", "title": "Thirty-nine out of forty", "when": "17:50 on 30 June", "who": ["chiara"], "room": "comms-room", "at": "core", "happens": "The growers want their report by six. Sprocket has written it: thirty-nine fields are dry, and one says that it is wet. In or out, it asks, and why? Chiara believes nothing that she has not dried herself. But it is late, and hot, and thirty-nine is a great many. Out, she types. Why: faulty. She reads it through and says yes. On her way home she waters the fern, for the third time that day.", "app": "ci-hermes", "service": null, "why": "Sprocket gathers forty readings a day and leaves none of them out by itself. What was decided is in the report, with a name, and that will matter in November.", "agent": "chiara", "approval": "chiara", "xr": null },
+    { "id": "up-to-the-elbow", "title": "Up to the elbow", "when": "07:20 on 1 July", "who": ["chiara"], "room": "roof-terrace", "at": "rain-gauge", "happens": "Chiara is standing on the roof with the telephone at her ear, and at the other end somebody is breathing. Yusuf set off at five. She hears a gate open, and shut again. She hears the spade. Now I have got my hand in it, he says, up to the elbow. And? Wet, says Yusuf. Are you sure? There is a rustling. Everything is wet, he says. It has just begun. Beside Chiara something goes tock, in the copper funnel.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "fourteen-millimetres", "title": "Fourteen millimetres", "when": "16:00 on 1 July", "who": ["yusuf", "hester", "chiara", "oona", "dilnoza", "ewa"], "room": "grove", "at": "earth-cube", "happens": "Since 26 May there has been no rain for the cube either, and its grass is straw. Now the whole floor stands round the glass, and Yusuf, who has not been dry since this morning, pours in fourteen millimetres. One can watch it going down, past the roots, to the clay. Nobody mentions field seventeen. Then something pink comes up to the glass. Hester enters Gladys in the book. Yusuf crosses her out and writes: the Colonel.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "something-to-say", "title": "She wants it in writing", "when": "08:40 on a hot Wednesday in August", "who": ["yusuf", "chiara"], "room": "loft-lab", "at": "earth-oven", "happens": "For a fortnight there has not been a drop, and seventeen still says wet. Yusuf puts a bread tin on the bench. Chiara breaks the lump, smells it, presses it and opens her hand. It shines. She puts it into the oven all the same, because she wants it in writing. The next morning she has it, and rings up the growers herself. In June I left one out, she says. The only one with something to say.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "tell-chiara", "title": "Tell Chiara", "when": "10:00 on the last Thursday in August", "who": ["ewa", "yusuf", "chiara"], "room": "comms-room", "at": "core", "happens": "On the map the dot is in the middle of field seventeen, and there the ground is like a plate. Where exactly did you have your hand? asks Ewa. Yusuf thinks. She opens the list of positions, in which every change has a date, a name and a line of text. 16 April, Yusuf: seventeen moved, twenty steps downhill, stone. Tell Chiara. All three of them read it. And whom did you tell? asks Chiara. Yusuf points at the screen.", "app": "forgejo", "service": "github", "why": "In Forgejo on the Core the list keeps every older version, together with its note. It does not run up the stairs and tell anybody.", "agent": null, "approval": null, "xr": null },
+    { "id": "which-end", "title": "Which end?", "when": "15:40 on a golden Tuesday in September", "who": ["hester", "dilnoza"], "room": "gallery", "at": "wet-question", "happens": "Hester does the voice of the farmer of field seventeen. If he gets to the end of a page without swearing, it is printed. Today it is the old form. Is the field wet, yes or no? Hester pushes back a cap that she is not wearing. Which end? says the voice. They look at each other. Say that again, says Dilnoza. Which end? says Hester, this time in her own. Then she goes and packs a cake.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "only-in-it", "title": "That is Long Meadow", "when": "10:20 on a foggy Thursday in September", "who": ["hester", "chiara"], "room": "map-room", "at": "field-map", "happens": "Mr Catchpole has washed his boots, twice, and stands in front of the map in his socks. That is not called seventeen, he says, that is Long Meadow. And here, a little below the middle, is the Kettle. It has never been dry in there. My father once left something in it. Why did you not tell us? asks Hester. You asked about the field, says Mr Catchpole. The Kettle is not the field. It is only in it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "four-men-and-a-rope", "title": "Four men and a rope", "when": "11:45 on a foggy Tuesday in October", "who": ["oona", "hester"], "room": "map-room", "at": "field-map", "happens": "In Mr Catchpole’s kitchen drawer there was a picture from 1974. Now it has a front and a back. In front four men are pulling on a rope, and behind them, in the mud, is half of something orange. Do you see that? asks Hester. Oona already has her nose in the grass. Yes, she says. Split chestnut, with a notch from a chain. What? The gatepost. Eight thousand one hundred and twelve. It is still standing.", "app": "ci-photo-time-machine", "service": null, "why": "On paper the men, the rope and the post lie on top of one another. With depth they stand one behind the other, and one can see how far from the gate the orange thing was.", "agent": null, "approval": null, "xr": { "product": "Photo Time Machine", "sees": "Four men in caps, leaning back on a rope. Behind them wet grass that shines, and in it, up to the lamps, something orange. To one side, where nobody is meant to look, a gatepost with a notch." } },
+    { "id": "not-a-stone", "title": "It was not a stone", "when": "15:20 on a windy Thursday in October", "who": ["yusuf", "ewa", "chiara"], "room": "court", "at": "half-tractor", "happens": "A metre down in the Kettle something was in the way, says Yusuf, and it was not a stone. He knocks the clay off his spade. In it is a splinter of paint as large as a fingernail. Ewa has come out to say something to Chiara about the other kettle. She takes the splinter between two fingers, carries it across the yard and holds it against her half of the tractor. One can no longer see it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-widest-column", "title": "The widest column", "when": "16:30 on the first Monday in November", "who": ["hester", "ewa"], "room": "seed-floor", "at": "damp-ledge", "happens": "Hester has sat at forty kitchen tables, and her notebook is full. In the list there is one column: wet, yes or no. Where does this go? she asks. Ewa adds another. What shall I call it? What do you call it, says Hester. Cold Annie. The Parson’s Bath. Where Uncle Ted Stood. By evening it is the widest. Three do not want theirs on the wall. For them there is one more, a narrow one: yes or no.", "app": "nocodb", "service": "airtable", "why": "A new column in NocoDB is a matter for Ewa and not for a contract. The table is on the Core, and what was said over cake is in it under the heading that Hester has given it.", "agent": null, "approval": null, "xr": null },
+    { "id": "on-one-condition", "title": "On one condition", "when": "11:00 on a rainy Wednesday in November", "who": ["chiara", "ewa", "hester"], "room": "map-room", "at": "field-map", "happens": "Twelve growers have washed their boots. Mrs Askew, their chairwoman, has read all sixty pages. On one it says: we left out a reading, and that was a mistake. Forty out of forty she would not have believed. They will take a thousand, on one condition. Chiara’s hand closes round the clay in her pocket. They must all be called Ewa. That was a mistake too, says Ewa. Mrs Askew opens the page again. There is still room under it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "ring-in-the-bath", "title": "The ring in the bath", "when": "14:15 on a grey Thursday in December", "who": ["yusuf", "chiara", "hester"], "room": "map-room", "at": "field-map", "happens": "On the table lies the valley, with a name on every wet place. Is that Marl Hill? asks Yusuf, hurt. It is as high as a thumbnail. He kneels until his eye is level with the river. Now it is a hill, and round every hill the names stand at one height, like the ring in a bath. Clay, says Chiara. At thirty-six there is a gap. He has nothing wet, says Hester. He has my shoe, says Yusuf.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Atlas", "sees": "A valley on a table, as wide as a door, with a river in it and hills as high as a thumbnail. Small names stand upright all over it like place cards, and from the edge of the table they stand in one line." } },
+    { "id": "the-back-half", "title": "The back half", "when": "15:00 on 23 December", "who": ["ewa", "chiara", "yusuf", "oona", "dilnoza", "hester"], "room": "court", "at": "half-tractor", "happens": "In the snow Mr Catchpole backs a trailer through the gateway. On it are two large wheels and a seat, out of the Kettle. They push it up to Ewa’s half, to within a hand’s breadth. Ewa climbs on to the seat. For the first time she sees the bonnet from behind. Chiara comes across the yard with a kettle. How hot is that? asks Ewa from up there. Chiara leaves the thermometer in her pocket. Hot, she says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Yusuf, who comes in with his hands full of field", "situation": "It is three o’clock, there are eight words on his forearm, and he must not touch anything.", "want": "to say what he has found, field by field, and to hear it repeated", "so that": "he can wash his arm without washing off the morning", "app": "ci-ha-voice", "good": "He says eighteen, holds. It repeats the number and the word, and both are on the list upstairs. A word that it does not know it leaves as it heard it." },
+    { "as": "Chiara, who once left something out", "situation": "The report is due, one reading does not fit, and she is tired.", "want": "to be asked before anything is left out, and to have her reason written down beside it", "so that": "she can find in August what she decided in June", "app": "ci-hermes", "good": "The draft names the reading that is missing, who said so, and why. It goes out only when she has said yes." },
+    { "as": "Dilnoza, who can do six languages", "situation": "A card has come back from a strawberry field with three lines on it in a seventh.", "want": "to understand them straight away, word by word if need be", "so that": "the next edition does not send anybody home at noon", "app": "libretranslate", "good": "Typed in as it is written on the card, the sentence makes sense. Single words can be looked up one after another." },
+    { "as": "Hester, who brings home more than yes or no", "situation": "Forty kitchen tables, a hundred and sixty names, and a list that has room for two words.", "want": "to have a column added while she is standing there, and to call it what she likes", "so that": "what was said over cake does not end up in a notebook that is sent back", "app": "nocodb", "good": "The new column is there for all forty rows. The old answers are still where they were." },
+    { "as": "Ewa, who wants to know who moved what", "situation": "A dot on the map is twenty steps away from the place where the sensor lies.", "want": "to see for every position who changed it, when, and with which words", "so that": "she does not have to ask six people what they were doing in April", "app": "forgejo", "good": "The history of field seventeen shows date, name and note. The earlier position can still be read." },
+    { "as": "Chiara, who is looking for the one that does not join in", "situation": "Forty fields and thirty-one dry days, and somewhere among them something is not right.", "want": "to lay forty curves on top of one another and to point at one", "so that": "she knows whom she has to ring up", "app": "jupyterlab", "good": "Every curve has its number. The page uses the readings as they came in, and says so." },
+    { "as": "Oona, who recognises fence posts", "situation": "A small picture from 1974, in which four men, a rope and a gatepost lie on top of one another.", "want": "to see what stands behind what, and how far apart", "so that": "a place can be found again after fifty years", "app": "ci-photo-time-machine", "good": "The men, the rope and the post stand one behind the other. What was not in the picture remains empty." },
+    { "as": "Dilnoza, who has one sentence and three authors", "situation": "Page four says damp, and by the evening it has been changed ten times.", "want": "to see who changed the word and when, and to bring back the one from two o’clock", "so that": "they quarrel about the word and not about who crossed it out", "app": "docmost", "good": "The history of the page shows a name, a time and the wording for every change. An earlier wording can be brought back, and the later ones are still there." }
+  ]
+}

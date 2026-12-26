@@ -103,7 +103,7 @@ export function planFlight(air: Airspace, from: Pose, to: Pose): Flight | null {
     return way && new Flight(rounded(space, [a, ...way, b]), from, to, 'foot');
   }
   if (!feetA && !feetB) {
-    const over = Math.max(a[1], b[1], air.top + 2);
+    const over = Math.max(a[1], b[1], air.top + 2, air.crest(a, b) + 2);
     for (const rise of [0, 4, 10]) {
       const middle: Vec3 = [(a[0] + b[0]) / 2, over + rise, (a[2] + b[2]) / 2];
       if (air.open(a, middle) && air.open(middle, b)) return new Flight(rounded(space, sampled([a, middle, b])), from, to, 'air');

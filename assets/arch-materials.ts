@@ -38,7 +38,8 @@ export function createArchMaterials(THREE: any, kit: any) {
   const plain = (color: number, extra: any = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...extra });
 
   // ---- exterior cladding: { kind, color } → the wall's outward face (userData.cladding drives its trim style)
-  const CLAD_SET = { stucco: 'stucco', siding: 'siding', brick: 'brick', stone: 'stone', timber: 'timber', corrugated: 'corrugated', 'board-and-batten': 'timber', concrete: 'concrete', shingle: 'siding' };
+  const CLAD_SET = { stucco: 'stucco', siding: 'siding', brick: 'brick', stone: 'stone', timber: 'timber', corrugated: 'corrugated', 'board-and-batten': 'timber', concrete: 'concrete', shingle: 'siding',
+    'hand-brick': 'brick', ashlar: 'stone', fieldstone: 'stone', flint: 'stone', 'rammed-earth': 'stucco', limewash: 'stucco', 'board-concrete': 'stucco', larch: 'timber', charred: 'timber', zinc: 'corrugated', copper: 'corrugated' };
   function cladding({ kind = 'stucco', color = '#f1f5f9' }: any = {}) {
     if (kit && typeof kit.claddingFor === 'function') return kit.claddingFor({ kind, color });   // S1's, once it exists
     const c = hexOf(color, 0xf1f5f9), k = CLAD_SET[kind] ? kind : 'stucco';
@@ -46,7 +47,7 @@ export function createArchMaterials(THREE: any, kit: any) {
       const set = k === 'concrete' ? setOf('concrete', { exterior: true, period: 2.4, joints: 1.2, color: c }) : setOf(CLAD_SET[k], { color: c });
       const mat = set ? pbr(set, { mode: 'auto' }) : plain(c);
       // the wall's trim style reads this: brick and stone take masonry heads and sills, stucco a band, the rest casings
-      mat.userData.cladding = k === 'concrete' ? 'stucco' : k === 'board-and-batten' || k === 'shingle' ? (k === 'shingle' ? 'siding' : 'timber') : k;
+      mat.userData.cladding = k === 'concrete' ? 'stucco' : k === 'board-and-batten' || k === 'shingle' ? (k === 'shingle' ? 'siding' : 'timber') : CLAD_SET[k];
       mat.userData.archKind = k;
       return mat;
     });

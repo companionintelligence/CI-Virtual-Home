@@ -1,0 +1,119 @@
+{
+  "$comment": "What every companion says alike in the homes and offices. What each says for itself is in own.json beside this file. {name}: the companion. {person}: whom it is there for. {household}: 'the Halvorsen family'. webgpu/scripts/build-companions.mjs fills these in, holds every sentence to content/story/claims.json and writes webgpu/public/companions/ and said.txt, which lists all of it for a reader.",
+  "scripted": "Written beforehand. No model answers here.",
+  "about": "Companions live on a screen, a speaker or a headset. Here you see one as a light.",
+  "greetings": [
+    "Hello. I am {name}, {person}’s companion.",
+    "Good to see you. I am {name}. I am here for {person}.",
+    "I am {name}, {person}’s companion. Do look around.",
+    "Welcome in. {name} is my name. I am {person}’s companion."
+  ],
+  "officeGreetings": [
+    "Hello. I am {name}, the companion of {person} here.",
+    "Good to see you. I am {name}. I am here for {person}."
+  ],
+  "kind": "I am software. My name is the family’s idea.",
+  "officeKind": "I am software. My name is the team’s idea.",
+  "questions": {
+    "do": {
+      "ask": "What do you do here?",
+      "after": "I run on the Companion Core, a computer in this home.",
+      "afterOffice": "I run on the Companion Core, a computer in this office."
+    },
+    "hears": {
+      "ask": "What do you hear and see?",
+      "answer": [
+        "I read what {person} sends me, and what {person} has connected to me. Until somebody does that, nothing is connected.",
+        "I do not listen to this room, and I do not watch it."
+      ],
+      "runtime": {
+        "Hermes": "What {person} types to me goes through the chat app that {person} chose. The rest is done on the Core here.",
+        "OpenClaw": "I work on the Core here. When I open a web page, whoever runs that page sees a visit."
+      },
+      "children": "Nobody under sixteen has a companion of their own."
+    },
+    "never": {
+      "ask": "What do you never do?",
+      "before": "I never send, sign or pay for anything myself."
+    },
+    "decides": {
+      "ask": "Who decides?",
+      "answer": [
+        "{person} does. I prepare things, and {person} says yes or no.",
+        "What costs money or goes to somebody else always waits for that yes."
+      ]
+    },
+    "show": {
+      "ask": "Show me something"
+    }
+  },
+  "tour": {
+    "start": [
+      "This way. I will go ahead.",
+      "Gladly. Three places, then I leave you in peace.",
+      "Come along. I go at walking pace."
+    ],
+    "core": "This is the Companion Core of {household}, the computer that I run on. It stands here in the house.",
+    "officeCore": "This is the Companion Core of this office, the computer that I run on. It stands here in the building.",
+    "end": [
+      "That is the short way round. The rest is yours to find.",
+      "That was my round. Stay as long as you like."
+    ],
+    "lost": "I cannot find a way there. Let us stay here.",
+    "waits": "I will wait here.",
+    "shows": "Come and look. I will go ahead.",
+    "next": "On to the next place.",
+    "pass": "May I come past?",
+    "coming": "I am on my way."
+  },
+  "leaves": [
+    "I will be by the Core.",
+    "Then I leave you to it."
+  ],
+  "back": [
+    "Here I am.",
+    "Back again."
+  ],
+  "shape": {
+    "figure": "A figure, if you prefer one. I am still software.",
+    "light": "And a light again."
+  },
+  "doing": {
+    "home": {
+      "core": "resting by the Core",
+      "counter": "at the counter, with {person}’s list",
+      "desk": "at {person}’s desk",
+      "table": "at the table",
+      "window": "looking out of the window",
+      "shelf": "by the shelf",
+      "sofa": "on the sofa",
+      "chair": "in the chair",
+      "bench": "on the bench",
+      "plants": "beside the plants",
+      "door": "at the door"
+    },
+    "office": {
+      "core": "resting by the Core",
+      "counter": "at the counter",
+      "desk": "at a desk",
+      "table": "at the table",
+      "window": "looking out of the window",
+      "shelf": "by the shelf",
+      "sofa": "on the sofa",
+      "chair": "in the chair",
+      "bench": "on the bench",
+      "plants": "beside the plants",
+      "door": "at the door"
+    }
+  },
+  "officePeople": {
+    "Firmware lead": "the firmware lead"
+  },
+  "invite": {
+    "home": "{names} live here too. Say hello.",
+    "one": "{names} lives here too. Say hello.",
+    "office": "{names} works here too. Say hello.",
+    "press": "Say hello",
+    "close": "Not now"
+  }
+}

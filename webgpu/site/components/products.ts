@@ -39,7 +39,7 @@ function coreHome(ctx: Ctx, h: Home, named: boolean): Html | null {
   if (!o || !room) return null;
   const words = coreSpot(h, named);
   return html`<figure class="core-home">${opened(ctx, o, { sizes: '(max-width: 900px) 92vw, 34vw', alt: `${h.name} without its roof, seen from above.`, marks: [coreMark(h, o)] })}
-    <figcaption><span>${words}</span><a href="${lookInto(ctx, h, h.family.corePlace)}" data-campaign>${icon('dollhouse')}Look ${inRoom(room).replace(/^in /, 'into ')}</a></figcaption></figure>`;
+    <figcaption><span>${words}</span><a href="${lookInto(ctx, h, h.family.corePlace)}" data-campaign>${icon('dollhouse')}Look ${inRoom(room).replace(/^(in|on) /, 'into ')}</a></figcaption></figure>`;
 }
 /** `home`: the page is about this home. `shown`: it is about them all, and shows the Core in this one. */
 export const coreBand = (ctx: Ctx, o: { title?: string; home?: Home; shown?: Home; honest?: 'claim' | 'disclosure'; picture?: 'chalk' | 'charcoal' } = {}): Html => {

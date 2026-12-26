@@ -1,0 +1,425 @@
+{
+ "format": "act/v1",
+ "place": "newcrest",
+ "title": "Ninety loaves and one birch",
+ "cast": {
+  "elena": {
+   "name": "Elena",
+   "role": {
+    "title": "Steeplejack with a firm of three",
+    "at": "Petrov and Amos, high work: a shed behind the chapel, and wherever something sticks up",
+    "since": "Eighteen years at the trade, seven of them as the owner",
+    "week": "She leaves at twenty past seven and is home by four, that is the rule since Mila. Mondays are for looking: she stands under a spire with field glasses and dictates cracks to herself. From Tuesday to Thursday she holds the rope at the bottom, orders lime and iron, and talks to vicars, insurers and one man who owns a gasometer. Every second Friday the firm takes the county’s clock keeper up to where his ladder does not reach. In the evenings, when the other two are asleep, she writes quotes in the roof room and draws a weathercock.",
+    "tools": [
+     "two ropes and a third for the tea",
+     "a harness with a dated tag",
+     "hooks, dogs and iron bands",
+     "a hammer for listening",
+     "field glasses",
+     "lime putty in a tub with a lid",
+     "an aluminium sandwich tin on a cord"
+    ],
+    "people": "Josie is twenty-two and goes up everything, singing. Amos is sixty-three, sorts hooks and says nothing in a particular way. She answers to a trust, two bishops and anybody who lives underneath.",
+    "hard": "Standing at the bottom with the rope in her hand while somebody else is up there, and keeping her voice as if it were nothing.",
+    "proud": "The spire at Thornham, which had leaned since 1740. She did not straighten it. She made sure that it can go on leaning."
+   },
+   "about": "Mends what is higher than other people’s ladders, checks the back door three times.",
+   "body": "f01"
+  },
+  "nikolai": {
+   "name": "Nikolai",
+   "role": {
+    "title": "Baker with a hatch",
+    "at": "The stone kitchen at home, with an oven from 1887 and a hatch on to the lane",
+    "since": "Ten years at other people’s ovens, four at this one",
+    "week": "From Tuesday to Friday he gets up at twenty to two. He feeds the starter, shapes, fires, bakes ninety loaves in three batches, and opens the shutter at half past six. When the last loaf has gone, usually before half past eight, he hangs out the sign that says gone, sweeps, and lies down at the same time as Mila. In the afternoon he writes the list for the next night. Mondays are for the mill: twelve sacks, by van, and a talk about rain. At weekends he sleeps, and dreams that something is in the oven.",
+    "tools": [
+     "an ash peel two and a half metres long",
+     "proofing baskets of cane",
+     "a razor blade on a stick",
+     "brass scales",
+     "a slate and chalk",
+     "a sling for the baby"
+    ],
+    "people": "Four hundred people on a bad hill road depend on him before work. He answers to a miller called Osric, who thinks that all bread was better in his father’s time.",
+    "hard": "The hour between three and four, when the dough is resting and he is not, and everybody he loves is asleep above the ceiling.",
+    "proud": "In four years the shutter has opened late once, by six minutes, and that was the day on which Mila was born, on the way down the hill."
+   },
+   "about": "Bakes by night, sells by dawn, sleeps when he is told to.",
+   "body": "m01"
+  },
+  "nettle": {
+   "name": "Nettle",
+   "light": "elena"
+  }
+ },
+ "scenes": [
+  {
+   "id": "the-stain",
+   "title": "The stain is the recipe",
+   "when": "11:15",
+   "room": "Stone kitchen with the bread oven",
+   "app": "bookstack",
+   "service": "Notion",
+   "outcome": "The recipe is in the bakehouse book, both sides of it, stain included.",
+   "things": {
+    "card": {
+     "is": "an old recipe card with a dark stain in the middle",
+     "like": "card",
+     "with": "nikolai"
+    },
+    "book": {
+     "is": "the bakehouse book, open on a tablet",
+     "like": "tablet",
+     "on": "table"
+    }
+   },
+   "start": {
+    "elena": {
+     "at": "table",
+     "doing": "types"
+    },
+    "nikolai": {
+     "at": "bread-rack"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "elena",
+       "says": "Your mother’s dumplings go into the bakehouse book today. Read me the card, and I will type."
+      },
+      {
+       "who": "nikolai",
+       "does": "goes to",
+       "to": "brass-scales"
+      }
+     ]
+    },
+    {
+     "who": "nikolai",
+     "says": "Fill with what there is.",
+     "to": "elena"
+    },
+    {
+     "who": "elena",
+     "says": "Yes. And then?",
+     "to": "nikolai"
+    },
+    {
+     "who": "nikolai",
+     "says": "That is the card."
+    },
+    {
+     "who": "elena",
+     "says": "I work from drawings, Nikolai. Fill with what?"
+    },
+    {
+     "who": "nikolai",
+     "does": "goes to",
+     "to": "bread-hatch",
+     "says": "There is a stain in the middle. I need the light from the hatch."
+    },
+    {
+     "who": "nikolai",
+     "says": "Dark, with a reddish edge. It is older than I am."
+    },
+    {
+     "who": "elena",
+     "says": "You are not going to lick it.",
+     "to": "nikolai"
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "nikolai",
+     "does": "shows",
+     "what": "card",
+     "to": "elena",
+     "says": "Plum."
+    },
+    {
+     "ask": "What do they write into the book?",
+     "answers": [
+      {
+       "answer": "What it says, and a picture of the stain",
+       "steps": [
+        {
+         "who": "elena",
+         "says": "Then I type what is there. And under it we put the stain."
+        },
+        {
+         "who": "nikolai",
+         "says": "Both sides. On the back it is stronger."
+        },
+        {
+         "who": "elena",
+         "says": "And whoever wants to know has to look."
+        }
+       ],
+       "outcome": "The book says: fill with what there is. Under it is a picture of the card, both sides."
+      },
+      {
+       "answer": "Plum, so that Mila will know",
+       "steps": [
+        {
+         "who": "nikolai",
+         "says": "Write plum. Mila should not have to lick it."
+        },
+        {
+         "who": "elena",
+         "says": "Mila licks everything."
+        },
+        {
+         "who": "nikolai",
+         "says": "Then she will find it out twice."
+        },
+        {
+         "who": "elena",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The book says plum, and there is a tray of them in the hatch by ten."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harbour-scene",
+   "title": "They have never got past the harbour",
+   "when": "20:50",
+   "room": "Stove and grey sofa",
+   "app": "jellyfin",
+   "service": "Plex",
+   "outcome": "They know the harbour by heart, and one of them has known the end since May.",
+   "start": {
+    "elena": {
+     "at": "sofa",
+     "sits": true
+    },
+    "nikolai": {
+     "behind": "Table with three high chairs"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "elena",
+       "says": "Twelve evenings, and we have never got past the harbour. Tonight the thunder keeps us awake."
+      },
+      {
+       "who": "nikolai",
+       "does": "comes in",
+       "to": "elena"
+      }
+     ]
+    },
+    {
+     "who": "nikolai",
+     "does": "looks at",
+     "at": "wall-tv",
+     "says": "You have hung the screen higher."
+    },
+    {
+     "who": "elena",
+     "says": "Mila has found the last hook. Look, the ship casts off."
+    },
+    {
+     "who": "nikolai",
+     "says": "I have never seen it cast off."
+    },
+    {
+     "who": "elena",
+     "says": "There is a new face. Who is that?"
+    },
+    {
+     "who": "nikolai",
+     "says": "The brother."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "elena",
+     "says": "How do you know that? We have never been here before.",
+     "to": "nikolai"
+    },
+    {
+     "who": "nikolai",
+     "says": "Mrs Ennis told me. At the hatch, in May.",
+     "to": "elena"
+    },
+    {
+     "who": "elena",
+     "says": "And the end?"
+    },
+    {
+     "ask": "What does he do now?",
+     "answers": [
+      {
+       "answer": "He tells her the end",
+       "steps": [
+        {
+         "who": "nikolai",
+         "says": "The end as well. She had flour on her nose, I could not stop her."
+        },
+        {
+         "who": "elena",
+         "says": "Tell me. I hang on chimneys, I can take it."
+        },
+        {
+         "who": "nikolai",
+         "says": "They come back to the harbour."
+        },
+        {
+         "who": "elena",
+         "says": "Good. That bit I like."
+        }
+       ],
+       "outcome": "She knows the end now, and they watch the harbour again, because it is good."
+      },
+      {
+       "answer": "He keeps quiet until it comes",
+       "steps": [
+        {
+         "who": "nikolai",
+         "says": "I will not say another word."
+        },
+        {
+         "who": "elena",
+         "says": "You will breathe in. Whenever it matters, you breathe in."
+        },
+        {
+         "who": "nikolai",
+         "says": "Then I sit at the other end."
+        },
+        {
+         "who": "elena",
+         "says": "And I get the blanket. All of it."
+        }
+       ],
+       "outcome": "He says nothing for forty minutes. At the harbour master he breathes in, and she looks at him."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "item-twelve",
+   "title": "Item twelve",
+   "when": "20:15",
+   "room": "Roof room with the tall window",
+   "app": "ci-hermes",
+   "outcome": "The quote goes off with fourteen items and thirteen names.",
+   "things": {
+    "quote": {
+     "is": "the quote for the brickworks chimney, two pages",
+     "like": "paper",
+     "with": "elena"
+    }
+   },
+   "start": {
+    "elena": {
+     "at": "desk",
+     "sits": true
+    },
+    "nettle": {
+     "at": "desk"
+    }
+   },
+   "steps": [
+    {
+     "who": "elena",
+     "does": "reads",
+     "what": "quote",
+     "says": "Fourteen items, out of what I shouted into the wind. Read me the names behind them."
+    },
+    {
+     "who": "nettle",
+     "says": "Crown, Amos. Band, Josie. Scaffold, Josie. Lime, Amos.",
+     "to": "elena"
+    },
+    {
+     "who": "elena",
+     "says": "And twelve?",
+     "to": "nettle"
+    },
+    {
+     "who": "nettle",
+     "says": "Item twelve is a birch, about as tall as a man, at fifty-two metres. Nobody stands behind it."
+    },
+    {
+     "who": "elena",
+     "does": "looks at",
+     "at": "field-glasses",
+     "says": "It is too dark to see it from here."
+    },
+    {
+     "who": "nettle",
+     "says": "It is as high up as it was at noon.",
+     "to": "elena"
+    },
+    {
+     "wait": 1.4
+    },
+    {
+     "who": "elena",
+     "says": "The lime is wrong. Eleven tubs, not nine."
+    },
+    {
+     "who": "nettle",
+     "says": "Eleven tubs. Then only twelve is open.",
+     "to": "elena"
+    },
+    {
+     "ask": "What does she send tonight?",
+     "answers": [
+      {
+       "answer": "The quote, with the question mark in it",
+       "steps": [
+        {
+         "who": "elena",
+         "says": "Leave the question mark where it is. They may know that we are still asking.",
+         "to": "nettle"
+        },
+        {
+         "who": "nettle",
+         "says": "It goes when you say so."
+        },
+        {
+         "who": "elena",
+         "does": "nods",
+         "says": "Now. Before I count the rungs."
+        }
+       ],
+       "outcome": "The quote goes off with fourteen items, thirteen names and one question mark."
+      },
+      {
+       "answer": "Nothing until breakfast",
+       "steps": [
+        {
+         "who": "elena",
+         "says": "Nothing tonight. First I ask the man who is asleep down there.",
+         "to": "nettle"
+        },
+        {
+         "who": "nettle",
+         "says": "At breakfast, on the lid of the flour bin?"
+        },
+        {
+         "who": "elena",
+         "says": "Where else. He is awake then, and I am brave."
+        }
+       ],
+       "outcome": "The quote stays on the Core until breakfast, with a space behind item twelve."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

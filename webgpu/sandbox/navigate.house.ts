@@ -2,6 +2,7 @@
 import { NavigationController } from '../src/navigation/NavigationController';
 import { planHome } from '../src/scene/homePlan';
 import { coastalHillside } from '../src/scene/homes/coastalHillside';
+import { bring } from '../src/scene/furniture/things';
 import { planHouse } from '../src/scene/house/planHouse';
 import type { HouseSpec } from '../src/scene/house/types';
 import type { HomeView } from '../src/scene/OpenHome';
@@ -9,6 +10,8 @@ import type { HomePlan, PlanRoom } from '../src/scene/plan';
 import { parseHomeSpec } from '../src/scene/schema/HomeSpec';
 import { Fade } from '../src/xr/Fade';
 import { query, stage } from './stage';
+
+await bring('all');
 
 export async function openHouse(id: string, app: HTMLElement, ui: HTMLElement, bar: HTMLElement): Promise<void> {
   const plan: HomePlan = id === 'default' ? planHome(parseHomeSpec(coastalHillside)) : planHouse(await (await fetch(`../homes/${id}.json`)).json() as HouseSpec), { eye, target } = plan.viewpoint;

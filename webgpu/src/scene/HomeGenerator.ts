@@ -1,10 +1,11 @@
 import { Box2, Box3, BufferAttribute, BufferGeometry, Color, DataUtils, Group, Mesh, Path, Shape, ShapeGeometry, Sphere, Vector2, Vector3, type Camera, type DataTexture, type EventDispatcher, type Material, type Scene, type WebGPURenderer } from 'three/webgpu';
 import { cameraPosition, float, positionWorld, vec2, vec3 } from 'three/tsl';
 import type { TierFeatures } from '../core/features';
-import { candela, nits } from '../core/photometry';
+import { candela, nits, POOL_LAMP } from '../core/photometry';
 import { EYE_SECONDS, type RoomLight } from '../core/ExposureController';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { DETAIL_LAYER, FLOOR_LAYER } from '../rendering/layers';
+import { windowFilm } from '../rendering/toneMapping';
 import { hangPanes } from '../rendering/tsl/panes';
 import { Sight, ZonedMesh } from '../rendering/ZonedMesh';
 import type { F, V2, V3 } from '../rendering/materials/patterns';
@@ -18,16 +19,21 @@ import { directionTexture, HomeMaterials, lightTexture, mixLight, occlusionTextu
 import { openWaterView } from './landscape/around';
 import { Landscape } from './landscape/Landscape';
 import { OpenHome, type HomeView } from './OpenHome';
+import { Pit } from './Pit';
 import { lampsByDay } from './lamplit';
+import { Life, spinning, swings, weathersides, type Spot } from './living/Life';
 import type { ModelBatch } from './models/load';
 import { modelLights, modelMaterial } from './models/modelMaterial';
+import { Rolling } from './Rolling';
 import type { HomePlan, Luminaire, PackedBatch, PlanRoom, WaterPlan } from './plan';
 import { findPortals, Lookout } from './portals';
-import type { Rgb } from './atmosphere';
+import { luminance, type Rgb } from './atmosphere';
 import type { SkyAndLightingSystem } from './SkyAndLightingSystem';
 import { RoomWhite, roomPaint } from './RoomWhite';
 import { Contacts } from './Contacts';
+import { RoomAir } from './RoomAir';
 import { Sunbeams } from './Sunbeams';
+import { builtInto } from './groundNormal';
 import { createGround } from './terrain';
 
 const WARM = 2700, FIRE = 1900;
@@ -83,8 +89,8 @@ export function zoneLamps(plan: HomePlan, limit: number): ZoneLamp[] {
     }
   }
   for (const water of plan.waters) if (water.lights.length > 0) {
-    const lights = water.lights.map((position): Luminaire => ({ zone: water.zone, kind: 'pendant', position, lumens: 1500, facing: [0, 1, 0] }));
-    for (const lamp of mergeLamps(lights, Math.max(1, Math.min(3, limit - 1)))) add(water.zone, 'round', lamp.position, new Color(0.42, 0.88, 1), candela(lamp.lumens / (4 * Math.PI)), 7);
+    const lights = water.lights.map((position): Luminaire => ({ zone: water.zone, kind: 'pendant', position, lumens: POOL_LAMP.lumens, facing: [0, 1, 0] }));
+    for (const lamp of mergeLamps(lights, Math.max(1, Math.min(3, limit - 1)))) add(water.zone, 'round', lamp.position, new Color(...POOL_LAMP.color), candela(lamp.lumens / (4 * Math.PI)), 7);
   }
   return lamps.filter((lamp, i) => lamps.slice(0, i).filter((other) => other.zone === lamp.zone).length < LAMPS_PER_ZONE);
 }
@@ -105,7 +111,7 @@ export function spacesOf({ rooms, openings }: Pick<HomePlan, 'rooms' | 'openings
 }
 
 /** Steady noise from the clock alone, so both eyes and every device see the same flame. */
-export const flicker = (t: number): number => 0.86 + 0.09 * Math.sin(t * 9.1 + 1.3 * Math.sin(t * 3.7)) + 0.05 * Math.sin(t * 23.7 + 2 * Math.sin(t * 5.3));
+export const flicker = (t: number): number => 0.86 + 0.09 * Math.sin(t * 9.1 + 1.3 * Math.sin(t * 3.7)) + 0.05 * Math.sin(t * 15.7 + 1.1 * Math.sin(t * 2.3));
 
 /** The middle of the pool's near end, where its light lands on the soffit. */
 function poolLight(plan: HomePlan): (PoolLight & { zone: string }) | undefined {
@@ -140,6 +146,20 @@ export class Home implements Disposable {
   foliage: FoliageImpostorSystem | null = null;
   private readonly scope = new ResourceScope();
   private readonly pool: ReturnType<typeof poolLight>;
+  private air: RoomAir | null = null;
+  /** Whether sparks or dust move in the room. Leaves outside are seen through a window, which counts by itself. */
+  get airMoving(): boolean { return this.air?.inside ?? false; }
+  /** The light on open ground as it is shown from here. */
+  private readonly daylit = new Color();
+  private life: Life | null = null;
+  /** What lives in the home has come to rest, see `asleep`. */
+  get resting(): boolean { return this.life?.resting ?? true; }
+  /** It rains, but the home does not show it yet. */
+  get gathering(): boolean { return this.life?.gathering ?? false; }
+  /** Nobody has touched a phone for a while: all that lives comes to rest, so that the picture may stay as it is. */
+  asleep = false;
+  /** Where in a room something moves, and from how near one sees it. */
+  get spots(): readonly Spot[] { return this.life?.spots ?? []; }
   private beams: Sunbeams | null = null;
   private contacts: Contacts | null = null;
   /** Sends the light computed beforehand again, after it has been mixed anew. */
@@ -148,8 +168,11 @@ export class Home implements Disposable {
   private readonly built: { mesh: Mesh; batch: PackedBatch }[] = [];
   private readonly waters: { object: Mesh; at: Vector3 }[] = [];
   private opening: OpenHome | null = null;
+  /** What is cut out of the hill while the home is open, where it stands in one. */
+  private pit: Pit | null = null;
   private land: Landscape | null = null;
   private sight: Sight | null = null;
+  private rolling: Rolling | null = null;
   private unpacking = false;
   /** The cut that the sun's shadows were last drawn with. */
   private shaded = '';
@@ -168,7 +191,7 @@ export class Home implements Disposable {
   private revision = -1;
   private skies = -1;
 
-  constructor(private readonly scene: Scene, readonly plan: HomePlan, readonly features: TierFeatures, private readonly lighting: SkyAndLightingSystem, readonly materials: HomeMaterials, private readonly atlas: ImpostorAtlas, private readonly light: LightField | null = null, private readonly models: readonly ModelBatch[] = []) {
+  constructor(private readonly renderer: WebGPURenderer, private readonly scene: Scene, readonly plan: HomePlan, readonly features: TierFeatures, private readonly lighting: SkyAndLightingSystem, readonly materials: HomeMaterials, private readonly atlas: ImpostorAtlas, private readonly light: LightField | null = null, private readonly models: readonly ModelBatch[] = []) {
     this.group.name = `home:${plan.id}`;
     this.landscape.name = 'landscape';
     this.bounds = new Box3(new Vector3(...plan.bounds.min), new Vector3(...plan.bounds.max));
@@ -186,12 +209,13 @@ export class Home implements Disposable {
       const { width, height, data } = plan.atlas, index = new Map(plan.rooms.map((room, i) => [room.id, i]));
       this.white = light && new RoomWhite(plan, light);
       this.paint = light ? [] : roomPaint(plan);
-      materials.groundLight.load(light, this.ground);
+      materials.groundLight.load(light, this.ground, builtInto(plan.ground));
+      materials.groundHeight.load(plan.bounds, this.ground);
       this.mix();
       const map = light && this.scope.own(lightTexture(light.map, light.width, light.height));
       if (map) this.resend.push(() => { map.needsUpdate = true; });
       yield;
-      materials.load({ occlusion: this.scope.own(occlusionTexture(data, width, height)), light: map && { map, bent: this.scope.own(directionTexture(light.bent, light.width, light.height)) }, finishes: new Set(plan.batches.flatMap((b) => b.finishes)), prints: plan.prints, pool: this.pool });
+      materials.load({ place: plan.id, occlusion: this.scope.own(occlusionTexture(data, width, height)), light: map && { map, bent: this.scope.own(directionTexture(light.bent, light.width, light.height)) }, finishes: new Set(plan.batches.flatMap((b) => b.finishes)), prints: plan.prints, pool: this.pool });
       const lamplit = lampsByDay(plan);
       // What open water mirrors is caught like a room, as one zone more.
       const wide = openWaterView(plan.ground), around = plan.rooms.length;
@@ -206,15 +230,17 @@ export class Home implements Disposable {
       const gaps = findPortals(plan.rooms, [...plan.occluders, ...plan.screens ?? []]), sight = this.sight = new Sight([...plan.batches, ...this.models].flatMap((b) => b.ranges), { rooms: plan.rooms, gaps });
       plan.batches.forEach((batch, i) => { this.buildBatch(batch, sight, light?.vertices[i]); });
       this.buildModels(sight);
+      if (plan.rolls) { this.rolling = new Rolling(plan.rolls, materials, features, this.scope); this.group.add(this.rolling.group); }
       const ripples = this.scope.own(createRippleTexture());
       const pools = plan.waters.flatMap((water) => this.buildWater(water, ripples, index.get(water.zone) ?? OPEN_SKY) ?? []);
       if (materials.mirror) this.scope.defer(materials.mirror.load([...lookingGlasses(plan.batches, plan.rooms), ...pools], new Lookout(gaps, plan.rooms)));
       const { sunlight, sunLux, library } = materials;
       yield;
-      const land = this.land = this.scope.own(new Landscape({ plan, features, ground: this.ground, middle: this.bounds.getCenter(new Vector3()), library, lighting, lights: sunlight, ripples, around: wide && materials.zones.probe(around) }));
+      materials.winter?.load(plan.ground.kind === 'lot' ? plan.ground.winter : undefined);
+      const land = this.land = this.scope.own(new Landscape({ renderer: this.renderer, winter: materials.winter, plan, features, ground: this.ground, middle: this.bounds.getCenter(new Vector3()), library, lighting, lights: sunlight, ripples, around: wide && materials.zones.probe(around) }));
       this.landscape.add(land.group);
       yield;
-      this.foliage = this.scope.own(new FoliageImpostorSystem({ plan, features, ground: this.ground, sky: lighting.sky, sunLux: sunLux as unknown as F, lights: sunlight, atlas, cutaway: materials.cutaway }));
+      this.foliage = this.scope.own(new FoliageImpostorSystem({ winter: materials.winter, plan, features, ground: this.ground, sky: lighting.sky, sunLux: sunLux as unknown as F, lights: sunlight, atlas, cutaway: materials.cutaway, hills: land.lie }));
       this.landscape.add(this.foliage.group);
       yield;
       materials.groundLight.shade(this.landscape);
@@ -224,6 +250,14 @@ export class Home implements Disposable {
         this.beams = this.scope.own(new Sunbeams(plan, features.maxSunbeams));
         this.probes.excluded.add(this.beams.mesh);
         this.group.add(this.beams.mesh);
+        this.air = this.scope.own(new RoomAir(plan, this.ground, features.maxSunbeams, features.living > 0, features.screenSpace?.temporalAntialiasing ?? false));
+        this.probes.excluded.add(this.air.mesh);
+        this.group.add(this.air.mesh);
+      }
+      if (features.living > 0) {
+        const life = this.life = new Life(plan, this.ground, lighting, this.built.slice(0, plan.batches.length).map(({ mesh }) => mesh), this.group, features.living as 1 | 2, features.screenSpace?.temporalAntialiasing ?? false);
+        this.scope.defer(() => { life.dispose(); });
+        for (const mesh of life.meshes) this.probes.excluded.add(mesh);
       }
       if (!features.ambientOcclusion) {
         this.contacts = this.scope.own(new Contacts(plan));
@@ -281,10 +315,16 @@ export class Home implements Disposable {
       this.opening.camera = this.watched;
       this.probes.excluded.add(this.opening.group);
       this.group.add(this.opening.group);
+      const { earth } = this.opening;
+      if (earth && this.land) {
+        this.pit = this.scope.own(new Pit(earth, this.land.group, { library: materials.library, lights: materials.sunlight }));
+        this.landscape.add(this.pit.group);
+        if (this.foliage) this.pit.mow(this.foliage.group);
+      }
       this.group.updateMatrixWorld(true);
     }
     this.opening.show(view, atOnce, eye);
-    if (atOnce) { this.opening.update(0, eye, true); this.shadeCut(); this.foliage?.update(eye, this.opened, 0, true); }
+    if (atOnce) { this.opening.update(0, eye, true); this.digHill(); this.shadeCut(); this.foliage?.update(eye, this.opened, 0, true); }
     // Shaders are built beforehand for what is visible, and in the frames of an open home these are not.
     if (this.beams) this.beams.mesh.visible = !this.opened;
     if (this.contacts) this.contacts.mesh.visible = !this.opened;
@@ -295,12 +335,14 @@ export class Home implements Disposable {
     const { lighting, materials } = this, passed = elapsed - this.now;
     this.now = elapsed;
     lighting.opened = this.opened !== null;
+    this.land?.update(this.air?.still ? 0 : elapsed);
     if (this.revision !== lighting.revision) { this.revision = lighting.revision; this.placeBeams(); }
     // Everything the hour changes in a room changes together, and before its light is measured.
     const relit = this.skies !== lighting.skies;
     if (relit) { this.mix(); this.probes.relight(); }
     if (this.opening?.opened) {
       this.opening.update(passed, viewer ?? null);
+      this.digHill();
       this.shadeCut();
       materials.cutaway.exposure.value = lighting.exposure.ev100;
       const { balance } = lighting.exposure;
@@ -311,9 +353,12 @@ export class Home implements Disposable {
         materials.zones.meter(i, [own[0] / balance[0], own[1] / balance[1], own[2] / balance[2]], ev + SHOWN_DARKER);
       });
     }
+    if (this.rolling) { this.rolling.group.visible = !this.opened; this.rolling.update(elapsed); }
     if (this.beams) { this.beams.mesh.visible = !this.opened; this.beams.expose(lighting.exposure.exposure); }
     if (this.contacts) this.contacts.mesh.visible = !this.opened;
     if (viewer) {
+      this.air?.update(elapsed, viewer, lighting.sky.sunDirection.value, lighting.exposure.exposure, this.beams?.lit ?? [], !!this.opened, this.daylit.copy(lighting.ambience.outdoor).multiplyScalar(windowFilm.value), lighting.rain);
+      this.life?.update({ elapsed, viewer, exposure: lighting.exposure.exposure, opened: this.opened !== null, reduced: this.air?.still ?? false, asleep: this.asleep });
       this.foliage?.update(viewer, this.opened, passed);
       const room = this.roomAt(viewer);
       materials.mirror?.place(room ? this.floors[this.plan.rooms.indexOf(room)]! : null, { closed: !this.opened, inside: room !== null });
@@ -330,10 +375,19 @@ export class Home implements Disposable {
 
   dispose(): void { this.scope.dispose(); }
 
+  /** Takes the earth away before the rooms of an open home, as far as it is open by now. */
+  private digHill(): void {
+    const { pit, opening, opened } = this;
+    if (!pit || !opening) return;
+    // The land gets materials of its own for that, and those have to know the light around the home as well.
+    if (pit.show(opened ? opening.opening : null, opening.dug)) this.materials.groundLight.shade(this.landscape);
+  }
+
   /** The sun falls into the side a plane has opened, and where a building has made way, so its shadows are drawn anew when one of them has moved. */
   private shadeCut(): void {
     const { plane: { value: plane }, cutting: { value: cutting } } = this.materials.cutaway, now = cutting > 0 ? `${plane.x} ${plane.y} ${plane.z} ${plane.w.toFixed(3)}` : '', gone = this.opened?.cleared.join() ?? '';
     if (now === this.shaded && gone === this.unbuilt) return;
+    if (gone !== this.unbuilt) this.materials.groundLight.clear((this.opened?.cleared ?? []).map((i) => this.plan.neighbours![i]!));
     this.lighting.invalidateShadow(gone !== this.unbuilt);
     this.shaded = now;
     this.unbuilt = gone;
@@ -378,6 +432,7 @@ export class Home implements Disposable {
     mixLight(light, this.plan.atlas.slots, daylight);
     this.white?.measure();
     this.materials.groundLight.mixed(daylight.sky, FLAME);
+    this.materials.skyLux.value = Math.max(luminance(daylight.sky), 1e-3);
     for (const send of this.resend) send();
   }
 
@@ -415,12 +470,17 @@ export class Home implements Disposable {
     geometry.setIndex(new BufferAttribute(batch.indices, 1));
     geometry.boundingBox = new Box3(new Vector3(...bounds.min), new Vector3(...bounds.max));
     geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new Sphere());
-    const mesh = new ZonedMesh(geometry, this.materials.get(kind, batch.shimmer), batch.ranges, sight);
+    if (this.features.living > 0 && kind === 'glass') geometry.setAttribute('weatherside', weathersides(this.plan, batch));
+    const sway = this.features.living > 0 && kind === 'thin' ? swings(this.plan, this.plan.batches.indexOf(batch), batch.positions.length / 3, batch.positions) : null;
+    if (sway) geometry.setAttribute('sway', sway);
+    const spins = this.features.living > 0 && this.features.screenSpace?.temporalAntialiasing && kind === 'surface' ? spinning(this.plan, this.plan.batches.indexOf(batch), batch.positions.length / 3) : null;
+    if (spins) geometry.setAttribute('spins', spins);
+    const mesh = new ZonedMesh(geometry, this.materials.get(kind, batch.shimmer, false, sway ? 'sways' : spins ? 'spins' : null), batch.ranges, sight);
     mesh.name = `${level}/${kind}`;
     mesh.castShadow = batch.castShadow && (kind === 'surface' || kind === 'thin' || kind === 'shade');
-    mesh.receiveShadow = !['glass', 'frosted', 'lens', 'flame'].includes(kind);
+    mesh.receiveShadow = !['glass', 'frosted', 'mist', 'lens', 'flame', 'milky'].includes(kind);
     mesh.userData.batch = { level, kind };
-    if (kind === 'glass' || kind === 'frosted') mesh.renderOrder = 2;
+    if (kind === 'glass' || kind === 'frosted' || kind === 'mist') mesh.renderOrder = 2;
     else if (kind === 'flame') mesh.renderOrder = 1;
     else this.solid.push({ mesh, level, floor: kind === 'floor' });
     if (kind === 'floor') mesh.layers.set(FLOOR_LAYER);
@@ -477,7 +537,7 @@ export class Home implements Disposable {
     // While something else has the image, the garden's probe stands in for it.
     const court = this.materials.zones.probe(zone), away = positionWorld.sub(cameraPosition), still = court.radiance(vec3(away.x, away.y.abs(), away.z) as unknown as V3, float(0.05) as unknown as F).toVar() as unknown as V3;
     const planar = hero ? (offset: V2): V3 => mirror.water(offset.mul(vec2(0.35, 0.5)) as unknown as V2, still) : null;
-    const material = this.scope.own(poolWaterMaterial({ variant: this.features.water, ripples, sky: this.lighting.sky, court, depth: plan.surface - plan.floor, lamps: (plan.lights.length > 0 ? this.lighting.lampLevel : float(0)) as unknown as F, pond: plan.kind === 'pond', planar }));
+    const material = this.scope.own(poolWaterMaterial({ variant: this.features.water, ripples, sky: this.lighting.sky, court, depth: plan.surface - plan.floor, lamps: (plan.lights.length > 0 ? this.lighting.lampLevel : float(0)) as unknown as F, pond: plan.kind === 'pond', planar, living: this.features.living > 0 }));
     const water = new Mesh(geometry, material);
     water.name = `water:${plan.kind}`;
     water.position.y = plan.surface;
@@ -514,7 +574,7 @@ export class HomeGenerator implements Disposable {
   *steps(plan: HomePlan, features: TierFeatures, light: LightField | null = null, models: readonly ModelBatch[] = []): Generator<void, Home> {
     // Freed first: a headset cannot hold two homes at once.
     this.clear();
-    const home = this.home = new Home(this.scene, plan, features, this.lighting, this.materialsFor(features, light !== null), this.atlas, light, models);
+    const home = this.home = new Home(this.renderer, this.scene, plan, features, this.lighting, this.materialsFor(features, light !== null, plan.ground.kind === 'lot' && plan.ground.winter !== undefined), this.atlas, light, models);
     yield* home.raise();
     this.lighting.setShadowBounds(home.shadowBounds);
     return home;
@@ -532,11 +592,11 @@ export class HomeGenerator implements Disposable {
   }
 
   /** The materials outlive homes, and are made again only for a tier that draws them differently. */
-  private materialsFor(features: TierFeatures, baked: boolean): HomeMaterials {
-    const { materialSize, parallaxSteps, parallaxFadeEnd, roomProbeSize, diffuseCones, planarReflection, screenSpace } = features, key = JSON.stringify([materialSize, parallaxSteps, parallaxFadeEnd, roomProbeSize, diffuseCones, planarReflection, screenSpace?.floorReflection ?? null, baked]);
+  private materialsFor(features: TierFeatures, baked: boolean, wintry: boolean): HomeMaterials {
+    const { materialSize, parallaxSteps, parallaxFadeEnd, roomProbeSize, diffuseCones, planarReflection, screenSpace, living } = features, key = JSON.stringify([materialSize, parallaxSteps, parallaxFadeEnd, roomProbeSize, diffuseCones, planarReflection, screenSpace?.floorReflection ?? null, living > 0, baked, ...(wintry ? ['winter'] : [])]);
     if (this.materials?.key !== key) {
       this.materials?.set.dispose();
-      this.materials = { key, set: new HomeMaterials(this.renderer, this.scene, features, this.lighting, baked) };
+      this.materials = { key, set: new HomeMaterials(this.renderer, this.scene, features, this.lighting, baked, wintry) };
     }
     return this.materials.set;
   }

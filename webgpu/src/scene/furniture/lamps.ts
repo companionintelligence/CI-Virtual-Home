@@ -184,9 +184,14 @@ export const lamps: PieceSet = {
   } },
   'table-lamp': { size: [0.3, 0.53, 0.3], mount: 'top', build(p) {
     if (p.item.lamp === 'tripod') { lamps['tripod-table-lamp']!.build(p); return; }
-    const { b } = p, metal = p.paint(p.palette.metal); tableBase(p, tableLook(p), 0.31);
-    if (roomHead(p, metal, 0.31, 0.76, 500)) return;
-    clothShade(p, 0.3, 0.505, 0.15, 0.11); bulb(p, [0, 0.31, 0]); b.tube(metal, [[0, 0.3, 0], [0, 0.505, 0]], 0.0032, { segments: 6 }); finial(b, metal, [0, 0.498, 0]); p.lamp([0, 0.375, 0], 500, 'shade');
+    // A home may ask for a lower or a higher one: it is the same lamp, smaller or larger.
+    const { b } = p, metal = p.paint(p.palette.metal), build = (): void => {
+      tableBase(p, tableLook(p), 0.31);
+      if (roomHead(p, metal, 0.31, 0.76, 500)) return;
+      clothShade(p, 0.3, 0.505, 0.15, 0.11); bulb(p, [0, 0.31, 0]); b.tube(metal, [[0, 0.3, 0], [0, 0.505, 0]], 0.0032, { segments: 6 }); finial(b, metal, [0, 0.498, 0]); p.lamp([0, 0.375, 0], 500, 'shade');
+    };
+    const k = p.h / 0.53;
+    if (Math.abs(k - 1) < 0.02) build(); else b.place([0, 0, 0], 0, () => b.roughly(Math.min(1, 0.4 + 0.6 * k), build), { scale: k });
   } },
   'ginger-lamp': { size: [0.34, 0.57, 0.34], mount: 'top', build(p) {
     const { b } = p, color = p.item.color ?? p.palette.accent, jar = p.paint({ finish: 'porcelain', color }), band = p.paint({ finish: 'porcelain', color: blend(color, lightnessOf(color) > 0.55 ? '#33475c' : '#f1ece0', 0.75) }), wood = p.paint({ finish: 'ebony', color: '#2d211a' }), brass = p.paint({ finish: 'brass' });

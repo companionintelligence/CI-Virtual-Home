@@ -7,6 +7,7 @@ import { whoseIs } from '../src/scene/house/context';
 import { planHouse, type HousePlan } from '../src/scene/house/planHouse';
 import { fitToMetric } from '../src/scene/house/metric';
 import { STYLES } from '../src/scene/house/styles';
+import { landHeight } from '../src/scene/landscape/land';
 import type { HouseSpec } from '../src/scene/house/types';
 import { flaws } from './support/flaws';
 
@@ -31,6 +32,14 @@ it('keeps the style bundles equal to the source', () => { expect(STYLES).toEqual
 describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
   it('fits metric heights: doors 2.4 m, rooms 3.0 to 3.6 m, storeys still stacked', () => {
     const fitted = fitToMetric(spec);
+    // A home designed here is built as it is drawn, with rooms as high as people build them.
+    if (spec.asDrawn) {
+      expect(fitted.levels.map((l) => [l.id, l.y])).toEqual(spec.levels.map((l) => [l.id, l.y]));
+      // A storey reaches up to the floor over it.
+      for (const l of fitted.levels) expect(l.height).toBeGreaterThanOrEqual(spec.levels.find((o) => o.id === l.id)!.height);
+      for (const l of fitted.levels) for (const o of l.openings ?? []) if (l.knee === undefined) { expect(l.clear).toBeGreaterThan(2.19); expect((o.sill ?? 0) + (o.h ?? 0)).toBeLessThanOrEqual(l.height + 0.01); }
+      return;
+    }
     for (const l of fitted.levels) {
       const source = spec.levels.find((o) => o.id === l.id)!, low = source.knee !== undefined || (source.height < 2 && l.height < 2);
       if (!low) { expect(l.clear).toBeGreaterThan(2.99); expect(l.clear).toBeLessThan(3.61); }
@@ -66,12 +75,13 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
     expect(wrong).toEqual([]);
   });
   it('has its ridge, its chimneys and its foot in the opening view', () => {
-    const { storeys, viewpoint: { eye: [x, y, z], target } } = planOf(spec), run = Math.hypot(target[0] - x, target[2] - z), dx = (target[0] - x) / run, dz = (target[2] - z) / run, slope = Math.atan2(target[1] - y, run);
+    const { storeys, ground, viewpoint: { eye: [x, y, z], target } } = planOf(spec), land = ground.kind === 'lot' && landHeight(ground) || (() => 0), run = Math.hypot(target[0] - x, target[2] - z), dx = (target[0] - x) / run, dz = (target[2] - z) / run, slope = Math.atan2(target[1] - y, run);
     const up = (px: number, py: number, pz: number): number => Math.tan(Math.atan2(py - y, (px - x) * dx + (pz - z) * dz) - slope) / 0.414, { footprint } = spec.levels.reduce((a, b) => (a.y < b.y ? a : b));
     for (const { x0, z0, x1, z1, tops } of storeys.flatMap((s) => s.roofs ?? [])) {
       const n = Math.sqrt(tops.length);
       tops.forEach((top, i) => { expect(up(x0 + (x1 - x0) * (i % n) / (n - 1), top, z0 + (z1 - z0) * Math.floor(i / n) / (n - 1))).toBeLessThan(0.88); });
     }
-    for (const r of footprint) for (const px of [r.x, r.x + r.w]) for (const pz of [r.z, r.z + r.d]) expect(up(px, 0, pz)).toBeGreaterThan(-0.9);
+    // The foot is where the home comes out of the land: one that stands in a hill has it higher than the street.
+    for (const r of footprint) for (const px of [r.x, r.x + r.w]) for (const pz of [r.z, r.z + r.d]) expect(up(px, land(px, pz), pz)).toBeGreaterThan(-0.95);
   });
 });

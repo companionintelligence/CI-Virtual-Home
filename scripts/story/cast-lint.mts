@@ -15,6 +15,8 @@
 //                follows the plan's size, see N below), the 14 story-rich apps in at least three, each of the ten topics possible
 //                in at least ten, small-business share reachable, gamer in at most 12, organiser, builder and learner in at
 //                least 8, narrator counts equal voices.json (whose quotas add up to the number of families)
+//   apart        the household of a designed home (no file in content/houses): the same rules for names, ages, companions, apps and words, and what
+//                its entry has to say itself: the address, the runtime and the voice
 //   uniqueness   surname, place, companion name, first name (at most twice); none of it repeated outside the flagship
 //   apps         every signature app is in the catalog, story-safe, boot-tested and has a QA screenshot (else it is listed
 //                in the family's reviewNeeded, which the owner must then clear in reviewed.json)
@@ -70,7 +72,7 @@ const NEW_ARCHETYPES = ARCHETYPES.slice(14);
 const PERSONAS = J('content', 'story', 'personas.json') as { archetypes: Record<string, { apps: string[] }> };
 const POOLS = {
   organiser: new Set('ci-planning nextcloud libreoffice onlyoffice collabora-online cryptpad paperless papra stirling-pdf bentopdf vaultwarden joplin bookstack n8n yuvomi homehub akaunting invoice-ninja invio twenty espocrm kimai docuseal opnform nocodb wordpress wallos firefly-iii monetr spliit vikunja planka donetick baikal'.split(' ')),
-  builder: new Set('code-server forgejo gitea open-webui ci-openclaw jupyterlab n8n activepieces opencode aider uptime-kuma pi-hole'.split(' ')),
+  builder: new Set('code-server forgejo gitea open-webui ci-openclaw jupyterlab n8n activepieces opencode uptime-kuma pi-hole'.split(' ')),
   gamer: new Set('steam-headless jellyfin immich'.split(' ')),
   learner: new Set('open-webui anything-llm libretranslate obsidian logseq jupyterlab ci-spellbook koodo-reader booklore audiobookshelf calibre-web kokoro razzia readeck linkwarden'.split(' ')),
   maker: new Set('immich ci-planning obsidian jellyfin penpot inkscape excalidraw tldraw drawio blockbench audiomass navidrome mstream photoprism librephotos foldergram wordpress'.split(' ')),
@@ -329,6 +331,36 @@ for (const [name, owners] of firstNames) {
   if (outside.length > FIRST_NAME_MAX) E('fleet', `first name ${name} is used ${outside.length} times outside the flagship (${outside.join(', ')})`);
 }
 for (const f of flagFams) for (const m of f.members) if (m.companion) for (const o of nonFlag) for (const om of o.members) if (om.companion === m.companion) E('fleet', `companion ${m.companion} is in the flagship and in ${o.slug}`);
+
+// ---- households of designed homes (`apart`) ----------------------------------------------------------------------------------------------------
+// They count in nothing above or below: the numbers of the fleet are those of the homes that the old engine has.
+const APART_KEYS = new Set([...FAM_KEYS, 'address', 'home']), APART_MEM_KEYS = new Set([...MEM_KEYS, 'runtime', 'voice']);
+for (const f of plan.apart ?? []) {
+  const at = f.slug;
+  for (const k of Object.keys(f)) if (!APART_KEYS.has(k)) E(at, `unknown key ${k}`);
+  if (index.some((h) => h.id === f.house)) E(at, `${f.house} is in content/houses/index.json: the household belongs in "families"`);
+  if (f.slug !== f.surname.toLowerCase() || plan.retiredSlugs.includes(f.slug) || fams.some((x) => x.slug === f.slug)) E(at, 'the slug is the surname in lower case, and nobody else has or had it');
+  if (!/^[A-Z][A-Za-z' ]{3,30}$/.test(f.place) || placeOwners.has(f.place.toLowerCase())) E(at, `place "${f.place}" does not match the schema or belongs to ${placeOwners.get(f.place.toLowerCase())?.join(', ')}`);
+  if (!f.address?.line || f.address.place !== f.place) E(at, 'address: a line for the street, and the same place');
+  if (!f.home?.core?.room || !(f.home.areaSqm > 0)) E(at, 'home: how large it is and where the Core stands');
+  for (const key of ['reason', 'household_text', 'care', 'fitNote', 'businessText'] as const) copy(`${at}.${key}`, f[key]);
+  const ready = (who: string, voice?: string): void => { if (voices.voices[voice ?? '']?.status !== 'ready') E(who, `voice ${voice} is not ready in voices.json`); };
+  ready(at, f.narrator);
+  for (const id of allApps(f as unknown as PlanFamily)) if (!apps.has(id) || apps.get(id).storySafe === 'avoid') E(at, `${id} is not in the catalog or not for stories`);
+  for (const m of f.members) {
+    const mat = `${at}/${m.id}`, name = m.name.toLowerCase();
+    for (const k of Object.keys(m)) if (!APART_MEM_KEYS.has(k)) E(mat, `unknown key ${k}`);
+    if (!ROLE_ENUM.includes(m.role) || !ARCHETYPES.includes(m.archetype as Archetype)) E(mat, `role ${m.role} or archetype ${m.archetype} is unknown`);
+    if (m.work && m.work.length > 60) E(mat, 'work is longer than 60 characters');
+    copy(`${mat}.work`, m.work);
+    if (Object.keys(FLAG).some((x) => x.toLowerCase() === name) || (firstNames.get(name)?.length ?? 0) >= FIRST_NAME_MAX) E(mat, `first name ${m.name} is used often enough`);
+    if (!m.companion) { if (m.runtime || m.voice) E(mat, 'a runtime or a voice without a companion'); continue; }
+    if (m.age < COMPANION_AGE) E(mat, `nobody under ${COMPANION_AGE} has a companion (age rule 16)`);
+    if (!/^[A-Z][a-z]{2,13}$/.test(m.companion) || catalogWords.has(m.companion.toLowerCase()) || fams.some((x) => x.members.some((y) => y.companion === m.companion))) E(mat, `companion name ${m.companion} does not match the schema, is an app or is somebody else's`);
+    if (m.runtime !== 'Hermes' && m.runtime !== 'OpenClaw') E(mat, `runtime ${m.runtime}`);
+    ready(mat, m.voice);
+  }
+}
 
 // ---- fleet counts -------------------------------------------------------------------------------------------------------------------------
 const appFamilies = new Map<string, string[]>();

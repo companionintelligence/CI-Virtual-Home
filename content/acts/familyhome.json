@@ -1,0 +1,304 @@
+{
+ "format": "act/v1",
+ "place": "familyhome",
+ "title": "Hens may borrow too",
+ "cast": {
+  "hannah": {
+   "name": "Hannah",
+   "role": {
+    "title": "Driver and librarian of the county’s mobile library",
+    "at": "A green lorry with two steps, a skylight and thirty-one stops",
+    "since": "Ten years",
+    "week": "Monday to Thursday on the road from half past eight, four stops a day, engine off, doors open. Every second Wednesday it is Pellam Green, beside Emeka Nwachukwu’s bench. And on every Wednesday at ten to one the round crosses Callum’s at the bus shelter at Cobble Cross. On Fridays the library stands in the drive at home: she sweeps it out, mends spines at the kitchen table and packs boxes for people who can no longer manage two steps. Before she goes to bed on Sunday she says the stops aloud, all thirty-one, in order.",
+    "tools": [
+     "a date stamp with three wheels",
+     "paste, linen tape and a bone folder",
+     "two wheel chocks",
+     "a stool for the top shelf",
+     "a torch for the bottom one",
+     "a licence for lorries"
+    ],
+    "people": "She answers to a department of leisure that also looks after swimming baths and bowling greens. Some six hundred readers depend on her, and she is not allowed to ask any of them for anything.",
+    "hard": "When a box comes back from the house of somebody who has died, she is the one who checks the books in. She shakes each of them over the table. What falls out she reads once and puts into an envelope for the family.",
+    "proud": "In ten years she has recommended the wrong book four times. One of the four was a novel about a divorce, for Callum, before the wedding. He read it twice."
+   },
+   "about": "Drives two thousand four hundred books round the county and mends them on Fridays.",
+   "body": "f01"
+  },
+  "callum": {
+   "name": "Callum",
+   "role": {
+    "title": "Postman on the parish round",
+    "at": "The sorting office behind the station, then four hundred and twelve letter boxes in Cobblesby and up the hill",
+    "since": "Twelve years",
+    "week": "Monday to Saturday, up at twenty to five, every third Saturday free. From half past five he stands at the frame and sorts by hand what the machine could not read, which is the part he likes best. At seven he sets out, partly on foot and partly by bicycle: four hundred and twelve letter boxes, nine dogs and a goose. At one he is at home, takes over Alfie from the neighbour or from Hannah, cooks, feeds the hens, and after tea unlocks the pillar box, which is on no plan at all.",
+    "tools": [
+     "a red bag with two straps",
+     "a bicycle with a tray over the front wheel",
+     "a rubber finger for sorting",
+     "dog biscuits of three kinds",
+     "cards that say sorry, you were out",
+     "a pencil for addresses the machine gave up on"
+    ],
+    "people": "He answers to a manager called Lorraine, who once walked the round with him with a stopwatch, and has not brought it out since.",
+    "hard": "He knows who has stopped getting letters. There is nothing about that in the rules. So he rings the bell and asks for a signature for something that does not need one.",
+    "proud": "A postcard addressed to the lady with the blue door where the biscuits are. She had it by ten."
+   },
+   "about": "Brings everybody their post, and owes one letter himself.",
+   "body": "m01"
+  },
+  "nell": {
+   "name": "Nell",
+   "age": 7,
+   "role": {
+    "title": "Pupil in year two, librarian to five hens",
+    "at": "The village school in Cobblesby; an orange crate in the hen house",
+    "since": "Year two since September, the hens since she was five",
+    "week": "School from Monday to Friday until a quarter past three. On Mondays there are ten new words, and on Fridays they are tested. At half past three she opens the hen library, reads aloud and asks for quiet. After tea comes the pillar box. On Fridays she peels old labels off for her mother. In the holidays she goes along in the lorry, sits up at the front, and talks to people, which she is allowed to do.",
+    "tools": [
+     "a date stamp",
+     "an ink pad in a soap tin",
+     "six picture books in an orange crate",
+     "library cards cut from cereal packets",
+     "a list of what Alfie has posted, and where"
+    ],
+    "people": "She answers to her teacher, Miss Penrose, and in some matters to Duchess. Five hens and one brother depend on her, and since the spring fifty-six other people.",
+    "hard": "She can tell when she has spelt something wrong, because grown-ups’ mouths go small. They say that it is lovely. Nobody says which word it is.",
+    "proud": "She once got a book back from the goat at number thirty."
+   },
+   "about": "Librarian to the hens, and the one who is allowed to ask.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "two-pages-of-three",
+   "title": "Two pages of three",
+   "when": "18:20",
+   "room": "Dining Room",
+   "outcome": "The village knows about page one, from somebody who is seven and not on the staff.",
+   "things": {
+    "letter": {
+     "is": "a letter from the county, in three pages",
+     "like": "letter",
+     "with": "hannah"
+    }
+   },
+   "start": {
+    "hannah": {
+     "at": "table",
+     "sits": true
+    },
+    "callum": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "hannah",
+       "says": "The mobile library will end in August, unless sixty more people borrow by July. That is page one."
+      },
+      {
+       "who": "callum",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "callum",
+     "says": "And page two?"
+    },
+    {
+     "who": "hannah",
+     "says": "Staff may not ask anybody to."
+    },
+    {
+     "who": "callum",
+     "says": "So you stand there with two thousand books and say nothing."
+    },
+    {
+     "who": "hannah",
+     "says": "I am not allowed to ask. I am only standing here."
+    },
+    {
+     "who": "nell",
+     "says": "Are hens staff?"
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "callum",
+     "says": "No."
+    },
+    {
+     "who": "nell",
+     "says": "Am I?"
+    },
+    {
+     "ask": "What do they tell Nell?",
+     "answers": [
+      {
+       "answer": "That she is not staff",
+       "steps": [
+        {
+         "who": "hannah",
+         "says": "You are not staff."
+        },
+        {
+         "who": "nell",
+         "says": "Then I will ask. Loudly."
+        },
+        {
+         "who": "callum",
+         "says": "I go past every door in this parish. I could be followed by somebody."
+        },
+        {
+         "who": "hannah",
+         "says": "I have not heard that. I am only standing here."
+        }
+       ],
+       "outcome": "By Friday Nell has asked everybody, with a date stamp. Fifty-one to go."
+      },
+      {
+       "answer": "To read the third page first",
+       "steps": [
+        {
+         "who": "callum",
+         "says": "You have not said what is on page three."
+        },
+        {
+         "who": "hannah",
+         "says": "I folded it up. It is only the ending."
+        },
+        {
+         "who": "callum",
+         "says": "Hannah. You drive a library."
+        },
+        {
+         "who": "hannah",
+         "does": "hands over",
+         "what": "letter",
+         "to": "callum",
+         "says": "Then you read it. And do not tell me who did it."
+        }
+       ],
+       "outcome": "The third page is on the table. It says: we would be sorry."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silence-one",
+   "title": "Silence, one",
+   "when": "17:20",
+   "room": "Dining Room",
+   "app": "kitchenowl",
+   "outcome": "The list has been worked off. Behind the last line there is a tick too.",
+   "things": {
+    "list": {
+     "is": "the shopping list, with four kinds of handwriting in it",
+     "like": "phone",
+     "with": "callum"
+    }
+   },
+   "start": {
+    "hannah": {
+     "at": "table",
+     "sits": true
+    },
+    "callum": {
+     "behind": "front door"
+    }
+   },
+   "steps": [
+    {
+     "who": "callum",
+     "does": "comes in",
+     "to": "table",
+     "says": "Bananas, four wishes, one bunch. Eggs, crossed out by Nell, we have hens. Then there is one that I could not find."
+    },
+    {
+     "who": "hannah",
+     "says": "What does it say?"
+    },
+    {
+     "who": "callum",
+     "does": "shows",
+     "what": "list",
+     "to": "hannah",
+     "says": "Silence, one."
+    },
+    {
+     "who": "nell",
+     "says": "Shush. I am reading."
+    },
+    {
+     "who": "hannah",
+     "says": "She has been reading to me since four. And telling me to be quiet."
+    },
+    {
+     "who": "callum",
+     "says": "Did they have it in two sizes?"
+    },
+    {
+     "who": "hannah",
+     "says": "A small one would do."
+    },
+    {
+     "ask": "How does Callum get hold of one silence?",
+     "answers": [
+      {
+       "answer": "He takes the children to the hens",
+       "steps": [
+        {
+         "who": "callum",
+         "says": "Nell, the hens have been asking for you. Their books are overdue."
+        },
+        {
+         "who": "nell",
+         "says": "All five?"
+        },
+        {
+         "who": "callum",
+         "says": "It has an address on it. It has to go."
+        },
+        {
+         "who": "hannah",
+         "does": "nods"
+        }
+       ],
+       "outcome": "It was quiet for three quarters of an hour. The hens have heard the whole book."
+      },
+      {
+       "answer": "He sits down and reads her something",
+       "steps": [
+        {
+         "who": "callum",
+         "says": "I could read to you. Then at least it is a different voice."
+        },
+        {
+         "who": "hannah",
+         "says": "Not the last chapter."
+        },
+        {
+         "who": "callum",
+         "says": "I will stop before anybody finds out."
+        },
+        {
+         "who": "hannah",
+         "says": "Then sit down."
+        }
+       ],
+       "outcome": "It was not silence. She has crossed it out on the list, and written: better."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

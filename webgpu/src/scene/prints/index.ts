@@ -6,6 +6,9 @@ import { rgb, lab } from './color';
 import { marginOf, type PlacedPrint } from './places';
 import type { Painted, PaintJob } from './worker';
 
+/** Milliseconds until it is tried once more to fetch what paints the prints. */
+const AGAIN = 4000;
+
 export interface PrintAtlas extends Disposable {
   /** Holds each print where the plan placed it. A print shows its ground color until it is painted. */
   readonly texture: DataArrayTexture;
@@ -16,9 +19,9 @@ export interface PrintAtlas extends Disposable {
 
 /**
  * Paints a home's prints into one texture array, off the page's thread where the browser allows it. The layers appear one by one; the pixels leave
- * main memory once all of them are on the GPU. `size`: texels along a layer's side.
+ * main memory once all of them are on the GPU. `size`: texels along a layer's side. `place`: id of the home, for what it takes to paint them.
  */
-export function createPrintAtlas(prints: readonly PlacedPrint[], { size, renderer }: { size: number; renderer: WebGPURenderer }): PrintAtlas {
+export function createPrintAtlas(prints: readonly PlacedPrint[], { size, renderer, place = '' }: { size: number; renderer: WebGPURenderer; place?: string }): PrintAtlas {
   const layers = Math.max(2, ...prints.map((p) => p.layer + 1)), length = size * size, texels = new Uint32Array(length * layers), bytes = new Uint8Array(texels.buffer);
   const waiting = Array.from({ length: layers }, () => 0), squares = prints.map(({ layer, x, y, span }) => {
     const side = size * span, margin = side * marginOf(span);
@@ -62,13 +65,14 @@ export function createPrintAtlas(prints: readonly PlacedPrint[], { size, rendere
     if (left === 0) finish();
   };
   const jobs = prints.map((print, index) => ({ index, print, size: squares[index]!.inner }));
-  /** Paints on the page, one print at a time so that it stays responsive. */
-  const here = async (rest: typeof jobs): Promise<void> => {
-    const { paintPrint } = await import('./paint');
+  /** Paints on the page, one print at a time so that it stays responsive. `gone`: what to do if what it takes for that does not come. */
+  const here = async (rest: typeof jobs, gone?: () => void): Promise<void> => {
+    const paint = await import('./paint').catch((error: unknown) => { if (!gone) throw error; gone(); });
+    if (!paint) return;
     for (const { index, print, size: side } of rest) {
       if (!open) return;
       const pixels = new Uint8ClampedArray(side * side * 4);
-      paintPrint(print, side, pixels);
+      paint.paintPrint(print, side, pixels);
       arrive({ index, pixels });
       await new Promise((resolve) => { setTimeout(resolve); });
     }
@@ -77,13 +81,20 @@ export function createPrintAtlas(prints: readonly PlacedPrint[], { size, rendere
   else if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') void here(jobs);
   else {
     const hands = Math.min(jobs.length, Math.max(1, Math.min(4, Math.floor(navigator.hardwareConcurrency / 2))));
-    for (let i = 0; i < hands; i++) {
-      const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), mine = jobs.filter((_, k) => k % hands === i), missing = new Set(mine.map(({ index }) => index));
+    const hand = (mine: typeof jobs): void => {
+      const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), missing = new Set(mine.map(({ index }) => index));
       worker.onmessage = ({ data }: MessageEvent<Painted>) => { missing.delete(data.index); arrive(data); };
-      worker.onerror = (event) => { event.preventDefault(); worker.terminate(); void here(mine.filter(({ index }) => missing.has(index))); };
-      worker.postMessage(mine satisfies PaintJob);
+      worker.onerror = (event) => {
+        event.preventDefault();
+        worker.terminate();
+        const rest = mine.filter(({ index }) => missing.has(index));
+        // Without a connection the page cannot do it either. The home stands already, and its pictures follow once the line is back.
+        void here(rest, () => { setTimeout(() => { if (open) hand(rest); }, AGAIN); });
+      };
+      worker.postMessage({ place, pictures: mine } satisfies PaintJob);
       workers.push(worker);
-    }
+    };
+    for (let i = 0; i < hands; i++) hand(jobs.filter((_, k) => k % hands === i));
   }
   return {
     texture, count: prints.length, ready,

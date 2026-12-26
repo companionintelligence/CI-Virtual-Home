@@ -11,25 +11,26 @@ import { SunShadow } from '../rendering/sunShadow';
 import type { HeightFog } from '../rendering/tsl/heightFogNode';
 import { CloudMap, type CloudLight } from '../rendering/tsl/cloudMap';
 import { atmosphereNode, NIGHT_SKY, SkyUniforms, skyDomeNode } from '../rendering/tsl/skyNode';
-import { nightEyes, openShade, whiteBalance, windowFilm } from '../rendering/toneMapping';
+import { nightEyes, openShade, roomDepth, whiteBalance, windowFilm, windowLight, windowWhite } from '../rendering/toneMapping';
 import { Journey } from './journey';
 import { ATMOSPHERE, kelvinToLinear, luminance, multiScatter, skyIlluminance, skyLuminance, sunAt, transmittance, type Rgb, type SunPosition } from './atmosphere';
 
 /** Beyond the farthest hill, and within the reach of the cameras that capture a room's probe. */
 const DOME_RADIUS = 2900;
 
-export type LightingPreset = 'overcast-morning' | 'bright-midday' | 'golden-hour' | 'blue-hour';
+export type LightingPreset = 'overcast-morning' | 'bright-midday' | 'golden-hour' | 'blue-hour' | 'rainy-afternoon';
 
-export interface Weather { /** Local solar time. */ hour: number; overcast: number; /** Share of the sky under cumulus. */ cloudCover: number; /** And under thin ice cloud. */ cirrus: number; haze: number; /** Exposure compensation in stops. */ compensation: number }
+export interface Weather { /** Local solar time. */ hour: number; overcast: number; /** Share of the sky under cumulus. */ cloudCover: number; /** And under thin ice cloud. */ cirrus: number; haze: number; /** 0 to 1. */ rain?: number; /** Exposure compensation in stops. */ compensation: number }
 
 export const LIGHTING_PRESETS: Record<LightingPreset, { label: string; weather: Weather }> = {
   'overcast-morning': { label: 'Overcast Morning', weather: { hour: 9, overcast: 0.96, cloudCover: 0, cirrus: 0, haze: 1.8, compensation: 1.05 } },
   'bright-midday': { label: 'Bright Midday', weather: { hour: 12.8, overcast: 0, cloudCover: 0.3, cirrus: 0.25, haze: 1, compensation: 1.2 } },
   'golden-hour': { label: 'Golden Hour', weather: { hour: 16.9, overcast: 0, cloudCover: 0.3, cirrus: 0.55, haze: 1.3, compensation: 0 } },
   'blue-hour': { label: 'Blue Hour Twilight', weather: { hour: 17.88, overcast: 0, cloudCover: 0.3, cirrus: 0.4, haze: 0.7, compensation: -1.2 } },
+  'rainy-afternoon': { label: 'Rainy Afternoon', weather: { hour: 14.6, overcast: 1, cloudCover: 0, cirrus: 0, haze: 3.4, rain: 0.85, compensation: 0.7 } },
 };
 
-export interface LightingQuality { shadowMapSize: number; skySize: number; clouds: boolean }
+export interface LightingQuality { shadowMapSize: number; skySize: number; clouds: boolean; /** Edges of shade as soft as what casts them is far away. */ sunEdges?: boolean }
 
 /** The light of the open sky in lux and linear color, for whatever is baked from it. */
 export interface Daylight {
@@ -52,6 +53,14 @@ const HIDDEN = 0.6, SENT_LOW = 0.206, SENT_HIGH = 0.032;
 /** While the sun moves, the sky is drawn and the light of the rooms is mixed again at most this often, less so on phones and headsets; reflections wait until it rests. */
 const REDRAW_SECONDS = { fine: 0.08, plain: 0.12 };
 const SETTLE_SECONDS = 0.45;
+
+/**
+ * How many times as bright as white paper on the ground the glow over the horizon gets once the sun is down. With light that is scattered once only, the sky there fades far too slowly:
+ * with the sun eight degrees down it would be fifty times as bright, burn out in every picture, and light the clouds as if it were noon.
+ */
+const GLOW = 3.5;
+/** One over that luminance in nits, for so many lux on the ground; none by day. */
+const glareOf = (dark: number, groundLux: number): number => dark * Math.PI / (GLOW * Math.max(groundLux, 1e-3));
 
 const setColor = (target: Color, c: Rgb, scale: number): void => { target.setRGB(c[0] * scale, c[1] * scale, c[2] * scale); };
 const smoothstep = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -125,16 +134,16 @@ export class SkyAndLightingSystem implements Disposable {
     this.cloudyScene.add(inner((cubeTexture(this.clear.texture as CubeTexture, direction) as unknown as { rgb: Node<'vec3'> }).rgb.mul((cloud as unknown as { a: Node<'float'> }).a).add((cloud as unknown as { rgb: Node<'vec3'> }).rgb) as unknown as Node<'vec3'>));
 
     const domeMaterial = this.scope.own(new MeshBasicNodeMaterial({ side: BackSide, depthWrite: false, fog: false }));
-    domeMaterial.colorNode = skyDomeNode(direction, this.clear.texture as CubeTexture, this.sky, (at) => this.clouds.over(at)).mul(windowFilm);
+    domeMaterial.colorNode = skyDomeNode(direction, this.clear.texture as CubeTexture, this.sky, (at) => this.clouds.over(at)).mul(windowLight);
     this.dome = new Mesh(this.scope.own(new SphereGeometry(DOME_RADIUS, 64, 40)), domeMaterial);
     this.dome.name = 'sky-dome';
     this.dome.frustumCulled = false;
     // Last of all that is solid, so that it is worked out only where nothing stands before it.
     this.dome.renderOrder = 1000;
 
-    this.shadow = new SunShadow(this.sun, quality.shadowMapSize, quality.clouds ? 5 : 3, quality.clouds ? 2048 : 1024);
+    this.shadow = new SunShadow(this.sun, quality.shadowMapSize, quality.sunEdges ? 'sun' : quality.clouds ? 5 : 3, quality.clouds ? 2048 : 1024);
     scene.add(this.dome, this.sun, this.sun.target);
-    this.scope.defer(() => { scene.remove(this.dome, this.sun, this.sun.target); this.sun.dispose(); windowFilm.value = 1; openShade.value.set(1, 0); nightEyes.value = 0; });
+    this.scope.defer(() => { scene.remove(this.dome, this.sun, this.sun.target); this.sun.dispose(); windowFilm.value = 1; windowWhite.value.setRGB(1, 1, 1); openShade.value.set(1, 0); roomDepth.value = 0; nightEyes.value = 0; });
     this.refresh(true);
   }
 
@@ -147,6 +156,8 @@ export class SkyAndLightingSystem implements Disposable {
   get hour(): number { return this.weather.hour; }
   /** 1 under a closed cover of cloud. */
   get overcast(): number { return this.weather.overcast; }
+  /** 0 to 1. */
+  get rain(): number { return this.weather.rain ?? 0; }
   /** Stops that the look of this weather is brighter by outdoors than a camera would make it. */
   get compensation(): number { return this.weather.compensation; }
   /** Changes together with `revision`. */
@@ -160,16 +171,21 @@ export class SkyAndLightingSystem implements Disposable {
   /** The sun has arrived, and everyone who waits for its light has been told. */
   get resting(): boolean { return !this.journey && this.untilSettled === null && !this.stale; }
 
-  applyPreset(name: LightingPreset): void {
+  /** The hour and its sky, for whoever changes them and wants them back. */
+  get now(): Weather { return { ...this.weather }; }
+
+  applyPreset(name: LightingPreset): void { this.apply(LIGHTING_PRESETS[name].weather); }
+  /** An hour with a sky of its own, at once. */
+  apply(weather: Weather): void {
     this.journey = null;
-    this.weather = { ...LIGHTING_PRESETS[name].weather };
+    this.weather = { ...weather };
     this.refresh();
     this.exposure.settle();
     this.notify();
   }
 
   /** Lets the sun travel there and the weather change on the way, where `applyPreset` has both there at once. */
-  travelTo(name: LightingPreset): void { this.journey = new Journey(this.weather, LIGHTING_PRESETS[name].weather); }
+  travelTo(to: LightingPreset | Weather): void { this.journey = new Journey(this.weather, typeof to === 'string' ? LIGHTING_PRESETS[to].weather : to); }
 
   /** Moves the sun only and keeps the weather. Safe to call on every slider event. */
   setHour(hour: number): void {
@@ -188,6 +204,8 @@ export class SkyAndLightingSystem implements Disposable {
 
   /** Draws the home's shadows again with the next frame, with `land` those around it too: call when a caster moved. */
   invalidateShadow(land = false): void { this.shadow.redraw(land); }
+  /** The same where only somebody has moved who is on the `MOVING_LAYER`, which costs a small part of it. */
+  moveShadow(): void { this.shadow.moved(); }
 
   /** Runs when the light has changed and come to rest, so room reflections can be recaptured. */
   onSettled(listener: () => void): () => void {
@@ -198,7 +216,9 @@ export class SkyAndLightingSystem implements Disposable {
   update(delta: number): void {
     whiteBalance.value.setRGB(...this.exposure.balance);
     windowFilm.value = this.exposure.film;
+    windowWhite.value.setRGB(...this.exposure.filmWhite);
     nightEyes.value = this.opened ? 0 : this.dark * (1 - this.exposure.indoors);
+    roomDepth.value = this.exposure.indoors * openShade.value.y;
     this.fog.indoors.value = this.exposure.indoors;
     this.sinceDrawn += delta;
     if (this.journey) {
@@ -273,7 +293,7 @@ export class SkyAndLightingSystem implements Disposable {
     // What falls on level ground, per channel: the sky with the glow of the night, then the sun and the moon.
     const open = clear.map((c) => c * (1 - overcast) + deckLux * overcast + 0.15 * night) as unknown as Rgb, beam = through.map((c) => c * ATMOSPHERE.solarLux * visible) as unknown as Rgb;
     const land = (sky: Rgb): Rgb => sky.map((c, i) => c + beam[i]! * Math.max(0, up) + MOON_TINT[i]! / luminance(MOON_TINT) * moonLux * moon[1]) as unknown as Rgb;
-    const onClouds = this.cloudLight(sun, clear, land(open), night, moon, moonLux), low = onClouds.low.toArray(), high = onClouds.high.toArray();
+    const dark = smoothstep(0.02, -0.08, sun.elevation), onClouds = this.cloudLight(sun, clear, land(open), night, moon, moonLux), low = onClouds.low.toArray(), high = onClouds.high.toArray();
     // Clouds hide some of the sky and send down more than they hide, as read back from the finished pictures over a day.
     const sent = low.map((c, i) => (c * SENT_LOW * cloudCover + high[i]! * SENT_HIGH * cirrus) / LIGHT_SCALE) as unknown as Rgb, diffuse = open.map((c, i) => c * (1 - HIDDEN * cloudCover) + sent[i]!) as unknown as Rgb, ground = land(diffuse), groundLux = luminance(ground);
     // What single clouds send down comes mostly from high up, as from a deck of them; a fifth counts as clear sky.
@@ -289,18 +309,22 @@ export class SkyAndLightingSystem implements Disposable {
     setColor(this.sky.sunLuminance.value, sunTint, Math.min(18_000, direct * visible * 14_700 * LIGHT_SCALE) * smoothstep(0.9, 0.5, overcast));
 
     this.sky.night.value = night * (1 - overcast);
-    const dark = smoothstep(0.02, -0.08, sun.elevation), zenith = skyLuminance([0, 1, 0], sun, haze), glow = luminance(zenith);
-    setColor(this.sky.twilight.value, [glow * 0.62, glow * 0.95, glow * 1.9], 0.8 * dark * LIGHT_SCALE);
+    this.sky.glare.value = glareOf(dark, groundLux) / LIGHT_SCALE;
+    const zenith = skyLuminance([0, 1, 0], sun, haze), glow = luminance(zenith);
+    const dusk = [0.62, 0.95, 1.9].map((c) => c * glow * 0.8 * dark) as unknown as Rgb;
+    setColor(this.sky.twilight.value, dusk, LIGHT_SCALE);
     this.exposure.setOutdoorWhite(6500 - 1000 * dark);
     this.dark = dark;
     this.lampLevel.value = Math.max(smoothstep(0.14, -0.05, sun.elevation), overcast * 0.35);
 
     const sideways: [number, number, number] = [sun.direction[0] * -0.5, 0.05, sun.direction[2] * -0.5], length = Math.hypot(...sideways);
-    const horizon = skyLuminance([sideways[0] / length, sideways[1] / length, sideways[2] / length], sun, haze), deck = deckLux / (7 * Math.PI) * 3;
+    // Far hills at dusk are as blue as the sky over them, which has that light from the high air too.
+    const horizon = skyLuminance([sideways[0] / length, sideways[1] / length, sideways[2] / length], sun, haze).map((c, i) => Math.hypot(c, dusk[i]!)) as unknown as Rgb, deck = deckLux / (7 * Math.PI) * 3;
     setColor(this.fog.color.value, horizon.map((c, i) => (c + NIGHT_SKY[i]! * 2 * night) * (1 - overcast) + deck * overcast) as unknown as Rgb, LIGHT_SCALE);
     setColor(this.fog.sunColor.value, sunTint, (luminance(horizon) * (1 + 1.6 * (1 - overcast)) * (1 - overcast) + deck * overcast + 0.03 * night) * LIGHT_SCALE);
     this.fog.sunDirection.value.copy(this.sky.sunDirection.value);
     this.fog.density.value = 0.00035 * haze * (1 + overcast);
+    this.fog.setAir(haze * (1 + overcast));
 
     const warm = kelvinToLinear(2700);
     setColor(this.ambience.outdoor, [ground[0] + 0.35, ground[1] + 0.35, ground[2] + 0.35], LIGHT_SCALE);
@@ -326,7 +350,7 @@ export class SkyAndLightingSystem implements Disposable {
     // The dust and moisture of the long way through low air, which the clear-sky model leaves out, are what turn a low sun's light gold.
     const through = (height: number, dust: number): Rgb => { const c = transmittance(height, up, haze).map((v, i) => v * Math.exp(-dust * DUST[i]! / Math.max(up + 0.03, 0.05))) as unknown as Rgb, gray = luminance(c) * ATMOSPHERE.impurity; return c.map((v) => (v * (1 - ATMOSPHERE.impurity) + gray) * ATMOSPHERE.solarLux) as unknown as Rgb; };
     // Once the sun is down, the glow over the horizon lights them from the side, and the rest of them turns to dull lilac.
-    const dusk = smoothstep(0.01, -0.05, sun.elevation), glow = luminance(skyLuminance([x / flat * 0.998, 0.06, z / flat * 0.998], sun, haze)) * 0.08 * dusk, low = through(1.6, 0.075), high = through(8.6, 0.06), sky = luminance(clear);
+    const dusk = smoothstep(0.01, -0.05, sun.elevation), bright = luminance(skyLuminance([x / flat * 0.998, 0.06, z / flat * 0.998], sun, haze)), glow = bright / (1 + bright * glareOf(smoothstep(0.02, -0.08, sun.elevation), luminance(land))) * 0.08 * dusk, low = through(1.6, 0.075), high = through(8.6, 0.06), sky = luminance(clear);
     const color = (c: (i: number) => number): Color => { const out = new Color(); setColor(out, [c(0), c(1), c(2)], LIGHT_SCALE); return out; }, extra = (i: number): number => glow * AFTERGLOW[i]! + (dark ? MOON_TINT[i]! * moonLux : 0);
     return {
       key: dark ? new Vector3(...moon) : new Vector3(x, Math.max(y, 0.05), z).normalize(), low: color((i) => low[i]! + extra(i)), high: color((i) => high[i]! + extra(i) * 1.6),

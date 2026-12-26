@@ -1,6 +1,9 @@
 // Writes the public copies of the homes: node scripts/build-homes.mjs (Node 24, or --experimental-strip-types before that). They carry no credits and no filed titles, only the display name.
+import './help.mjs';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { adaptHome } from './lived-in.mjs';
+import { factsOf, readDesigns, stopsOf } from './designs.mjs';
 
 const root = join(import.meta.dirname, '..', '..'), out = join(import.meta.dirname, '..', 'public', 'homes'), { displayName } = await import(join(root, 'assets', 'home-names.ts')), { unitOf } = await import(join(root, 'scripts', 'apartment-unit.mts'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), fail = (id, what) => { throw new Error(`${id}: ${what} has changed. See whether a visitor can walk everywhere now, and correct or drop the entry in PASSAGES.`); };
@@ -234,25 +237,43 @@ function shareOut(spec) {
   if (apartment) for (const level of spec.levels) for (const room of level.rooms) if (!rooms.has(`${level.id}/${room.name}`)) room.whose = room.program === 'hall' || /\b(landing|stair|hall|lobby|common)\b/i.test(room.name) ? 'shared' : 'others';
 }
 
+// Homes with a design of their own come from it alone: none of the corrections above are for them.
+const designs = await readDesigns();
+writeFileSync(join(import.meta.dirname, '..', 'site', 'data', 'designs.json'), `${JSON.stringify(Object.fromEntries([...designs].map(([id, d]) => [id, factsOf(d)])), null, 1)}\n`);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const homes = [];
+const write = (spec) => {
+  if (landings[spec.id]) spec.landings = landings[spec.id];
+  writeFileSync(join(out, `${spec.id}.json`), JSON.stringify(spec));
+  homes.push({ id: spec.id, name: spec.name, storeys: spec.levels.length, rooms: spec.levels.reduce((n, l) => n + (l.rooms?.length ?? 0), 0) });
+};
+/** The same home from its design, with the things of those stories that still have their place in it. */
+function writeDesign({ id, spec: { author: _author, ...spec } }) {
+  const { kept, lost } = stopsOf(id, spec), stays = new Set(kept.map(([beat]) => beat));
+  if (lost.length > 0) console.log(`${id}: ${lost.length} stops of its stories have lost what they showed in the old home and are left out: ${lost.join(', ')}. node scripts/adopt-design.mjs ${id} clears them away.`);
+  // A design may say itself what in a building is not the family's.
+  if (!spec.levels.some((l) => l.rooms.some((r) => r.whose))) shareOut(spec);
+  write({ ...spec, stage: [...ARRIVAL, ...stageOf(id).filter((s) => stays.has(s.id))] });
+}
 for (const file of readdirSync(join(root, 'content', 'houses')).sort()) {
   if (!file.endsWith('.json') || file.endsWith('.plan.json') || file === 'index.json') continue;
+  const design = designs.get(file.replace(/\.json$/, ''));
+  if (design) { writeDesign(design); designs.delete(design.id); continue; }
   const { author: _author, source: _source, $schema: _schema, fixture: _fixture, ...spec } = JSON.parse(readFileSync(join(root, 'content', 'houses', file), 'utf8'));
   spec.name = displayName(spec);
   PASSAGES[spec.id]?.(spec);
+  adaptHome(spec);
   furnish(spec);
   TOLD[spec.id]?.(pieceOf(spec), spec);
   shareOut(spec);
   spec.stage = [...ARRIVAL, ...stageOf(spec.id)];
-  if (landings[spec.id]) spec.landings = landings[spec.id];
-  writeFileSync(join(out, `${spec.id}.json`), JSON.stringify(spec));
-  homes.push({ id: spec.id, name: spec.name, storeys: spec.levels.length, rooms: spec.levels.reduce((n, l) => n + (l.rooms?.length ?? 0), 0) });
+  write(spec);
 }
+if (designs.size > 0) throw new Error(`${[...designs.keys()].join(', ')}: a design of a home that content/houses does not know. The list of homes is kept there.`);
 writeFileSync(join(out, 'index.json'), JSON.stringify(homes));
-// The offices are part of the program, so what their stories bring along is as well.
-const folder = join(import.meta.dirname, '..', 'src', 'scene', 'office'), offices = readdirSync(join(import.meta.dirname, '..', 'stage')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).filter((id) => !homes.some((h) => h.id === id)).sort();
+// The offices are part of the program, so what their stories bring along is as well. One whose stories have lost their places still has its places to stand.
+const folder = join(import.meta.dirname, '..', 'src', 'scene', 'office'), offices = [...new Set([...readdirSync(join(import.meta.dirname, '..', 'stage')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')), ...Object.keys(landings)])].filter((id) => id !== 'coastal-hillside' && !homes.some((h) => h.id === id)).sort();
 writeFileSync(join(folder, 'stage.json'), `${JSON.stringify(Object.fromEntries(offices.map((id) => [id, stageOf(id)])))}\n`);
 writeFileSync(join(folder, 'landings.json'), `${JSON.stringify(Object.fromEntries(offices.map((id) => [id, landings[id] ?? {}])))}\n`);
 console.log(`${homes.length} homes and ${offices.length} offices`);

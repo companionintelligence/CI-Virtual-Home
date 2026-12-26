@@ -1,13 +1,16 @@
 import type { Aabb, Vec2, Vec3 } from '../scene/geometry/MeshBuilder';
 import type { Walkable } from '../scene/plan';
 import { NavGrid } from './NavGrid';
+import { Relief, STRIDE, type Height } from './Relief';
 import { HEADROOM, HIPS, RADIUS, SIDEWAYS, STEP } from './visitor';
 
 type Rect = Walkable['rect'];
 /** Water nobody walks into: [x, z] corners in order. */
 export interface Water { outline: readonly Vec2[]; holes?: readonly (readonly Vec2[])[]; surface: number }
 /** The parts of a home's plan that decide where people can go. */
-export interface WalkSource { colliders: readonly Aabb[]; walkable: readonly Walkable[]; waters?: readonly Water[]; /** The colliders of each thing a visitor could push aside, such as a chair or a potted plant. */ light?: readonly (readonly Aabb[])[] }
+export interface WalkSource { colliders: readonly Aabb[]; walkable: readonly Walkable[]; waters?: readonly Water[]; /** The colliders of each thing a visitor could push aside, such as a chair or a potted plant. */ light?: readonly (readonly Aabb[])[]; /** How the open ground lies, for floors that follow it. */ land?: Height }
+/** A floor, a stair, or the open ground of a lot. */
+export type Floor = Walkable & { readonly relief?: Relief };
 export interface RayHit { point: Vec3; distance: number; /** Dry floor, met from above. */ floor: boolean }
 
 const SAME = 1e-4;
@@ -23,6 +26,12 @@ const FREEBOARD = 0.25;
 const LAID = 0.1;
 /** Plans give a winding stair as patches smaller than this. */
 const PATCH = 0.4;
+/** Steps, terraces and doors this close make up for ground that is too steep to stand on, as long as they are this near to its height: that is where one gets on and off them. */
+const BESIDE = 0.35, EVEN = 0.25;
+/** Metres from one place to the next that is looked at along a straight way. */
+const GRAIN = 0.1;
+/** Metres someone who goes along a bank keeps away from it with each metre, so that its bends do not hold them. */
+const AWAY = 0.25;
 /** Depth of a straight stair from its treads to its underside. */
 const FLIGHT = 0.3;
 /** What a body meets: a box, or the flank of a straight stair for someone beside it. */
@@ -35,7 +44,8 @@ const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(
 const within = (r: Rect, x: number, z: number): boolean => x >= r.x - SAME && x <= r.x + r.w + SAME && z >= r.z - SAME && z <= r.z + r.d + SAME;
 
 /** The height of a floor or stair at a point; outside its outline, at the nearest edge. */
-export function heightOf(s: Walkable, x: number, z: number): number {
+export function heightOf(s: Floor, x: number, z: number): number {
+  if (s.relief) return s.relief.at(x, z);
   if (!s.rise) return s.y;
   const t = s.rise.axis === 'x' ? (x - s.rect.x) / s.rect.w : (z - s.rect.z) / s.rect.d;
   return s.y + (s.rise.y1 - s.y) * clamp(t, 0, 1);
@@ -60,6 +70,13 @@ function inside(outline: readonly Vec2[], x: number, z: number): boolean {
     if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd;
   }
   return odd;
+}
+
+const wet = ({ outline, holes }: Water, x: number, z: number): boolean => inside(outline, x, z) && !(holes ?? []).some((h) => inside(h, x, z));
+
+function aroundAll(rects: readonly Rect[]): Rect {
+  const x = Math.min(...rects.map((r) => r.x)), z = Math.min(...rects.map((r) => r.z));
+  return { x, z, w: Math.max(...rects.map((r) => r.x + r.w)) - x, d: Math.max(...rects.map((r) => r.z + r.d)) - z };
 }
 
 /** Things with a footprint, looked up by square metre. */
@@ -92,9 +109,9 @@ class Ends {
 export class Part {
   readonly solidEnds: Ends;
   readonly floorEnds: Ends;
-  constructor(readonly solids: readonly Aabb[], readonly floors: readonly Walkable[]) { this.solidEnds = new Ends(solids); this.floorEnds = new Ends(floors.map(boxOf)); }
+  constructor(readonly solids: readonly Aabb[], readonly floors: readonly Floor[]) { this.solidEnds = new Ends(solids); this.floorEnds = new Ends(floors.map(boxOf)); }
 }
-const boxOf = ({ rect: { x, z, w, d }, y, rise }: Walkable): Aabb => ({ min: [x, Math.min(y, rise?.y1 ?? y), z], max: [x + w, Math.max(y, rise?.y1 ?? y), z + d] });
+const boxOf = ({ rect: { x, z, w, d }, y, rise, relief }: Floor): Aabb => (relief ? { min: [x, -Infinity, z], max: [x + w, Infinity, z + d] } : { min: [x, Math.min(y, rise?.y1 ?? y), z], max: [x + w, Math.max(y, rise?.y1 ?? y), z + d] });
 
 /**
  * Where a visitor can stand and walk in a home of any number of storeys. Every question names the height it is asked from, so
@@ -102,8 +119,12 @@ const boxOf = ({ rect: { x, z, w, d }, y, rise }: Walkable): Aabb => ({ min: [x,
  */
 export class WalkSpace {
   /** Floors and stairs, with the thresholds that join them. */
-  readonly floors: readonly Walkable[];
-  private readonly floorSquares = new Squares<Walkable>();
+  readonly floors: readonly Floor[];
+  /** The open ground, where that is not level. */
+  readonly relief: Relief | null;
+  private readonly floorSquares = new Squares<Floor>();
+  /** Floors that someone on open ground beside them can step onto. */
+  private readonly edges = new Squares<Walkable>();
   private readonly winders = new Squares<Walkable>();
   private readonly solids: Aabb[];
   private readonly all: Part;
@@ -116,7 +137,10 @@ export class WalkSpace {
   private readonly work = this.survey();
 
   constructor(source: WalkSource) {
-    this.floors = [...source.walkable, ...thresholds(source.walkable)];
+    const open = source.walkable.filter((f) => f.ground), { land } = source, relief = this.relief = land && open.length > 0 ? new Relief(land, aroundAll(open.map((f) => f.rect))) : null;
+    const walkable = relief ? source.walkable.map((f): Floor => (f.ground ? { ...f, relief } : f)) : source.walkable;
+    this.floors = [...walkable, ...thresholds(walkable)];
+    if (relief) for (const f of this.floors) if (!f.relief) this.edges.add(f, f.rect.x - BESIDE, f.rect.z - BESIDE, f.rect.x + f.rect.w + BESIDE, f.rect.z + f.rect.d + BESIDE);
     const stairs = this.floors.filter((f) => f.rise), winding = stairs.filter((f) => Math.max(f.rect.w, f.rect.d) < PATCH), index = (f: Walkable, squares: Squares<Walkable>): void => squares.add(f, f.rect.x - SAME, f.rect.z - SAME, f.rect.x + f.rect.w + SAME, f.rect.z + f.rect.d + SAME);
     for (const f of this.floors) index(f, this.floorSquares);
     for (const f of winding) index(f, this.winders);
@@ -153,10 +177,43 @@ export class WalkSpace {
   /** Heights of the floors at a point where a visitor would fit, whatever furniture is there. */
   floorsAt(x: number, z: number): number[] {
     const level: number[] = [], rising: number[] = [];
-    for (const f of this.floorSquares.at(x, z)) if (within(f.rect, x, z)) (f.rise ? rising : level).push(heightOf(f, x, z));
+    let land: number | null = null;
+    for (const f of this.floorSquares.at(x, z)) if (within(f.rect, x, z)) { if (f.relief) land = f.relief.at(x, z); else (f.rise ? rising : level).push(heightOf(f, x, z)); }
+    // Where a floor lies a little way under the ground, someone has dug it out: the half landing of a cellar stair.
+    if (land !== null) { if (level.length === 0 && rising.length === 0) return this.stands(x, z, land) ? [land] : []; if (this.stands(x, z, land) && !level.some((y) => y < land! - LOW && y > land! - HEADROOM)) level.push(land); }
     // A floor drawn across a stairwell is open wherever the stair passes close beneath it.
     const all = rising.length === 0 ? level : [...rising, ...level.filter((y) => !rising.some((r) => r < y - FLUSH && r > y - HEADROOM))];
     return all.filter((y) => !all.some((o) => o > y + FLUSH && o < y + HEADROOM) && !rising.some((o) => o > y + FLUSH && o < y + HEADROOM + FLIGHT) && !this.flooded(x, z, y));
+  }
+
+  /** Whether someone could stand on open ground at this height: not in water, however deep, and not where it is too steep, but for the edge of what one steps onto. */
+  private stands(x: number, z: number, y: number): boolean {
+    if (this.waters.some((w) => y < w.surface + FREEBOARD && wet(w, x, z))) return false;
+    return !this.relief!.steep(x, z) || this.edges.at(x, z).some((f) => {
+      const { rect: { x: x0, z: z0, w, d } } = f, px = clamp(x, x0, x0 + w), pz = clamp(z, z0, z0 + d);
+      return Math.hypot(px - x, pz - z) < BESIDE && Math.abs(heightOf(f, px, pz) - y) < EVEN;
+    });
+  }
+
+  /** How a disc lies on open ground, for the marker; null on a level floor or a stair. */
+  lie([x, y, z]: Vec3, across: number): { up: Vec3; over: number } | null {
+    if (!this.relief || !(this.open(x, z, y) || this.floorAt(x, z, y, FLUSH) === null)) return null;
+    const { relief } = this, r = across / 2, up = relief.normal(x, z, r);
+    let over = 0;
+    for (let k = 0; k < 8; k++) { const dx = Math.cos(k * Math.PI / 4) * r, dz = Math.sin(k * Math.PI / 4) * r; over = Math.max(over, (relief.at(x + dx, z + dz) - y) * up[1] + dx * up[0] + dz * up[2]); }
+    return { up, over: Math.min(over, 0.15) };
+  }
+
+  /** Whether a floor of this height is the open ground, which joins what lies beside it without a check for steps. */
+  open(x: number, z: number, y: number): boolean { return this.relief !== null && Math.abs(this.relief.at(x, z) - y) < 1e-3; }
+
+  /** Which way is up from the floor someone stands on: straight up, but on slopes and stairs. */
+  normal(x: number, z: number, y: number): Vec3 {
+    if (this.open(x, z, y)) return this.relief!.normal(x, z);
+    const f = this.floorSquares.at(x, z).find((s) => s.rise && within(s.rect, x, z) && Math.abs(heightOf(s, x, z) - y) < FLUSH);
+    if (!f?.rise) return [0, 1, 0];
+    const { rise: { axis, y1 }, rect } = f, slope = (y1 - f.y) / (axis === 'x' ? rect.w : rect.d), long = Math.hypot(1, slope);
+    return axis === 'x' ? [-slope / long, 1 / long, 0] : [0, 1 / long, -slope / long];
   }
 
   /** The floor at a point that can be reached from height `y`, or null at a drop, a wall of stairs or water. */
@@ -220,16 +277,35 @@ export class WalkSpace {
     let at = from;
     for (let i = 0; i < steps; i++) {
       // A step too high from here may be within reach a little further up a stair.
-      const next = this.step(at, sx, sz) ?? this.step(at, sx / 3, sz / 3) ?? (sx !== 0 && sz !== 0 ? this.step(at, sx, 0) ?? this.step(at, 0, sz) : null);
+      const next = this.step(at, sx, sz) ?? this.step(at, sx / 3, sz / 3) ?? this.stride(at, sx, sz) ?? (sx !== 0 && sz !== 0 ? this.step(at, sx, 0) ?? this.step(at, 0, sz) : null) ?? this.along(at, sx, sz);
       if (!next) break;
       at = next;
     }
     return at;
   }
 
+  /**
+   * Goes over a strip of a bank that is too narrow to be seen, as the net of ways does: beside steps in a slope one may lie between what they make up for and
+   * level ground. Nothing but the ground may be in the way, and it ends on the ground.
+   */
+  private stride([x, y, z]: Vec3, dx: number, dz: number): Vec3 | null {
+    const k = 2 * GRAIN / Math.hypot(dx, dz), to = this.relief && k > 1 && k < Infinity && !this.blocked(x + dx, z + dz, y) ? this.step([x, y, z], dx * k, dz * k) : null;
+    return to && this.open(to[0], to[2], to[1]) ? to : null;
+  }
+
+  /** Goes on along a bank or the edge of a wall that runs across the way, with as much of the step as leads that way. */
+  private along([x, y, z]: Vec3, dx: number, dz: number): Vec3 | null {
+    if (!this.open(x, z, y)) return null;
+    // The slope that is in the way lies ahead, not underfoot.
+    const run = Math.hypot(dx, dz) || 1, [nx, , nz] = this.relief!.normal(x + dx / run * STRIDE / 2, z + dz / run * STRIDE / 2, STRIDE / 2), steep = Math.hypot(nx, nz);
+    if (steep < 1e-3) return null;
+    const share = (dz * nx - dx * nz) / steep, tx = -nz / steep * share, tz = nx / steep * share, away = Math.abs(share) * AWAY * (dx * nx + dz * nz > 0 ? -1 : 1) / steep;
+    return Math.abs(share) < 1e-4 ? null : this.step([x, y, z], tx, tz) ?? this.step([x, y, z], tx + nx * away, tz + nz * away);
+  }
+
   /** Whether a straight walk between two standing places meets nothing, and no step higher than `step`. */
   clear(a: Vec3, b: Vec3, radius = RADIUS, step = STEP): boolean {
-    const run = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.ceil(run / 0.1));
+    const run = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.ceil(run / GRAIN));
     let y: number | null = a[1];
     for (let i = 1; i <= n; i++) {
       const x = a[0] + (b[0] - a[0]) * i / n, z = a[2] + (b[2] - a[2]) * i / n;
@@ -267,7 +343,17 @@ export class WalkSpace {
     end = Math.min(wall, far) + LAID; x1 = x0 + dx * end; y1 = y0 + dy * end; z1 = z0 + dz * end;
     for (let i = 0; i < floors.length; i++) {
       if (floorEnds.apart(i, x0, y0, z0, x1, y1, z1)) continue;
-      const f = floors[i]!, slope = f.rise ? (f.rise.y1 - f.y) / (f.rise.axis === 'x' ? f.rect.w : f.rect.d) : 0, along = f.rise?.axis === 'z' ? 2 : 0, start = along === 2 ? f.rect.z : f.rect.x;
+      const f = floors[i]!;
+      if (f.relief) {
+        const t = f.relief.meets(origin, direction, Math.min(distance, end)), pool = this.surface(origin, direction, f.rect);
+        if (pool < Math.min(t, distance, end)) { distance = pool; floor = false; continue; }
+        if (!(t > SAME && t < distance && t < end)) continue;
+        const x = x0 + dx * t, z = z0 + dz * t, y = y0 + dy * t;
+        if (!within(f.rect, x, z)) continue;
+        distance = t; floor = y0 > y && this.floorsAt(x, z).some((h) => Math.abs(h - y) < FLUSH);
+        continue;
+      }
+      const slope = f.rise ? (f.rise.y1 - f.y) / (f.rise.axis === 'x' ? f.rect.w : f.rect.d) : 0, along = f.rise?.axis === 'z' ? 2 : 0, start = along === 2 ? f.rect.z : f.rect.x;
       const fall = direction[1] - slope * direction[along]!, t = (f.y + slope * (origin[along]! - start) - origin[1]) / fall;
       // A floor and the top of the slab under it are met together, and it is the floor that counts.
       if (!(t > SAME && t < distance && t < end)) continue;
@@ -307,7 +393,17 @@ export class WalkSpace {
 
   /** Whether someone or something at a height is in water, or only just over it. */
   flooded(x: number, z: number, y: number): boolean {
-    return this.waters.some((w) => y < w.surface + FREEBOARD && y > w.surface - HEADROOM && inside(w.outline, x, z) && !(w.holes ?? []).some((h) => inside(h, x, z)));
+    return this.waters.some((w) => y < w.surface + FREEBOARD && y > w.surface - HEADROOM && wet(w, x, z));
+  }
+
+  /** The surface of the water at a point, or null on dry land. */
+  water(x: number, z: number): number | null { return this.waters.reduce((top: number | null, w) => (wet(w, x, z) ? Math.max(top ?? -Infinity, w.surface) : top), null); }
+
+  /** Metres along a ray to where it meets open water on a lot whose ground follows its bed, or infinity. */
+  private surface([ox, oy, oz]: Vec3, [dx, dy, dz]: Vec3, rect: Rect): number {
+    let least = Infinity;
+    if (dy < 0) for (const w of this.waters) { const t = (w.surface - oy) / dy, x = ox + dx * t, z = oz + dz * t; if (t > SAME && t < least && within(rect, x, z) && wet(w, x, z)) least = t; }
+    return least;
   }
 }
 
@@ -337,14 +433,21 @@ function carries(stair: Walkable, c: Aabb): boolean {
 const tops = ({ min, max }: Aabb, { rect: { x, z, w, d }, y }: Walkable): boolean => max[1] - min[1] < LAID && y < max[1] && y > max[1] - HEADROOM && min[0] < x + w && max[0] > x && min[2] < z + d && max[2] > z;
 
 /** Short floors across the gaps between neighbors: the depth of a wall, or the joint between a stair and its landing. */
-function thresholds(floors: readonly Walkable[]): Walkable[] {
-  const out: Walkable[] = [];
+function thresholds(floors: readonly Floor[]): Floor[] {
+  const out: Floor[] = [];
   for (const axis of ['x', 'z'] as const) {
     const [across, size, span] = axis === 'x' ? ['z', 'w', 'd'] as const : ['x', 'd', 'w'] as const, level = (f: Walkable, at: number): number => heightOf(f, axis === 'x' ? at : f.rect.x, axis === 'x' ? f.rect.z : at);
     for (const a of floors) for (const b of floors) {
       const end = a.rect[axis] + a.rect[size], start = b.rect[axis], gap = start - end;
+      if (gap <= SAME || gap > GAP) continue;
+      if (a.relief || b.relief) {
+        // Between a lot and its sidewalk there is ground too, whatever its height.
+        const from = Math.max(a.rect[across], b.rect[across]), to = Math.min(a.rect[across] + a.rect[span], b.rect[across] + b.rect[span]);
+        if (to > from) out.push({ rect: axis === 'x' ? { x: end, z: from, w: gap, d: to - from } : { x: from, z: end, w: to - from, d: gap }, y: a.y, ground: true, relief: (a.relief ?? b.relief)! });
+        continue;
+      }
       // A stair that climbs along the gap has no single height there.
-      if (gap <= SAME || gap > GAP || (a.rise && a.rise.axis !== axis) || (b.rise && b.rise.axis !== axis)) continue;
+      if ( (a.rise && a.rise.axis !== axis) || (b.rise && b.rise.axis !== axis)) continue;
       const from = Math.max(a.rect[across], b.rect[across]), to = Math.min(a.rect[across] + a.rect[span], b.rect[across] + b.rect[span]), y = level(a, end), y1 = level(b, start);
       if (to - from < 2 * RADIUS || Math.abs(y1 - y) > STEP) continue;
       out.push({ rect: axis === 'x' ? { x: end, z: from, w: gap, d: to - from } : { x: from, z: end, w: to - from, d: gap }, y, ...(Math.abs(y1 - y) > SAME ? { rise: { axis, y1 } } : {}) });

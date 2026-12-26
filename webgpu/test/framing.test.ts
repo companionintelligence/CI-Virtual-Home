@@ -59,12 +59,15 @@ it.each(Object.keys(chosen))('shows %s from where a person can stand, with nothi
   }
 });
 
-it('proposes cameras in rooms and outside that pass its own inspection, no two alike', { timeout: 90_000 }, () => {
-  const plan = planOf('starter18k'), eyes = photographerOf(plan), shots = eyes.propose('tall', 6), [w, h] = VIEWS.tall;
+/** One home for all that looks for cameras: getting to know it takes seconds. */
+let known: { plan: HomePlan; eyes: ReturnType<typeof photographerOf> } | undefined;
+const starter = (): NonNullable<typeof known> => { if (!known) { const plan = planOf('starter18k'); known = { plan, eyes: photographerOf(plan) }; } return known; };
+
+it.each([['in rooms', 'inside', true], ['outside', 'wide', false]] as const)('proposes cameras %s that pass its own inspection, no two alike', { timeout: 120_000 }, (_, view, inside) => {
+  const { plan, eyes } = starter(), shots = eyes.propose(view, 4), [w, h] = VIEWS[view];
   expect(shots.flatMap((s) => eyes.inspect(s, w / h).faults)).toEqual([]);
-  expect(new Set(shots.map(({ eye, yaw }) => `${eye} ${yaw}`)).size).toBe(6);
-  for (const { eye, room, hour } of shots) { expect(indoors(plan, eye)).toBe(room !== null); expect(hour).toBeGreaterThanOrEqual(8); expect(hour).toBeLessThanOrEqual(17); }
-  expect(shots.some(({ room }) => room === null) && shots.some(({ room }) => room !== null)).toBe(true);
+  expect(new Set(shots.map(({ eye, yaw }) => `${eye} ${yaw}`)).size).toBe(4);
+  for (const { eye, room, hour } of shots) { expect(room !== null).toBe(inside); expect(indoors(plan, eye)).toBe(inside); expect(hour).toBeGreaterThanOrEqual(8); expect(hour).toBeLessThanOrEqual(17); }
 });
 
 it('draws the outline of a closed home around its roofs and under its lowest floor', { timeout: 60_000 }, () => {
@@ -88,7 +91,7 @@ it('draws the outline of a closed home around its roofs and under its lowest flo
 it('lifts floors as far as an opened home does', () => { expect([APART, ROOF_APART]).toEqual([OPENED_APART, OPENED_ROOF_APART]); });
 
 it('looks at a home from above, whole in the picture, and leaves room for its floors one above the other', { timeout: 60_000 }, () => {
-  const eyes = photographerOf(planOf('starter18k')), [w, h] = VIEWS.above, near = eyes.propose('above', 1)[0]!, far = eyes.propose('apart', 1)[0]!;
+  const { eyes } = starter(), [w, h] = VIEWS.above, near = eyes.propose('above', 1)[0]!, far = eyes.propose('apart', 1)[0]!;
   const size = ([left, top, right, low]: readonly number[]): number => Math.max(right! - left!, low! - top!), inside = (frame: readonly number[]): boolean => frame.every((v) => v > 0 && v < 1);
   expect([near, far].flatMap((shot) => eyes.inspect(shot, w / h).faults)).toEqual([]);
   expect(size(eyes.frameOf(near, w / h))).toBeCloseTo(0.76, 2);

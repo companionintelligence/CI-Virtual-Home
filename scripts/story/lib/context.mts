@@ -34,7 +34,7 @@ export interface ClaimsFile {
 }
 export type PersonasFile = import('../../../assets/story/types.ts').PersonasFile;
 export interface CatalogFile {
-  apps: CatalogApp[]; excluded?: { id: string; name?: string; kind?: string; reason?: string }[]; notInStore: { apps: { id: string; name: string; replaces?: string; visibility?: string }[] };
+  apps: CatalogApp[]; excluded?: { id: string; name?: string; kind?: string; reason?: string; inLiveStore?: boolean }[]; notInStore: { apps: { id: string; name: string; replaces?: string; visibility?: string }[] };
   meta?: { top15?: { id: string; name: string; qa?: string }[]; [k: string]: any };
 }
 

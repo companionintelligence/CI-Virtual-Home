@@ -1,0 +1,430 @@
+{
+  "v": 1,
+  "slug": "reelwick",
+  "place": "startup-loft",
+  "kind": "company",
+  "logline": "Six people under the roof of a maltings help nineteen small cinemas to put their lights out at eight, and on their brick wall hangs a red telephone that everybody is glad not to hear.",
+  "story": "Reelwick writes the program with which nineteen small cinemas sell their tickets. A small cinema is one screen, a volunteer at the box office, and as a rule a dog. The program has very little to do, and has to do it at five to eight, in the dark, with twenty people in the queue.\n\nMarit knows what that is like. She tore tickets at the Lantern, two streets away, and later she ran it, until the roof came in. What was left was the last row of seats. She put it up in this loft, because the wall opposite is at exactly the right distance, and asked her old projectionist whether he understood computers. No, said Anselm, but I can hear when one is ill.\n\nNow there are six of them. On Tuesdays the program learns something new, on Thursdays there is a film, and on the arch between the desks hangs a red telephone with a real bell. Nineteen cinemas have its number, for one purpose only: when a film cannot begin.\n\nEverything points to the twenty-sixth of December. People have had two days of family, it is dark at four, and they all want to go to the pictures. Nineteen times it is full, and nineteen times it is eight o’clock. Last year the telephone rang four times. Marit has written the four times on popcorn bags and hung them up in the kitchen. Fewer, she says. None at all, says Anselm, would worry him.",
+  "object": {
+    "thing": "A red wall telephone with a dial, a cloth-covered cord and a real bell under its hood, on the brick arch at the height of everybody’s ear, and below it, in the only socket of that wall, a small grey adapter.",
+    "room": "desks",
+    "why": "It hung between the box office and the projection room of the Lantern. It has one purpose: somewhere a cinema cannot start its film. When it rings everybody stops in the middle of a word. Whoever is nearest picks it up and says the sentence that Anselm has taught them: Reelwick, there is plenty of time. There is never plenty of time."
+  },
+  "thread": {
+    "question": "On the evening of the twenty-sixth of December nineteen small cinemas are full at once. Last year the red telephone rang four times: how often will it ring this winter?",
+    "beats": [
+      { "month": "January", "what": "On four popcorn bags stand the times at which the red telephone rang. One was a picture upside down, one a projector that would not, one a ticket two metres long, and one a lady who wanted to know what was on. Each bag is given to somebody, to be dealt with by December." },
+      { "month": "March", "what": "In the gale the electricity goes in Oakenholt, twelve minutes before the end of a film, and thirty people will not go home until they know. Kofi tells the end down the red telephone. At the other end somebody repeats it aloud in the dark." },
+      { "month": "April", "what": "At twenty to ten in the evening, in a hotel bar, Kofi promises the owner of the Regent a full house on a wet Tuesday before the year is out. There is a rule against promises after nine. Now there is a promise." },
+      { "month": "July", "what": "It rains at last, and all nineteen are full. Femi has been talked into a tiny repair on a Friday. On Saturday seat G7 is sold twice, everywhere. The red telephone rings nineteen times, once for each. From now on Friday is written on the wall.", "turn": "wrong" },
+      { "month": "August", "what": "Nineteen folding chairs, painted wine red, each with a brass plate: G7½. They go out by van, one to every cinema, with an apology that has only one unfortunately in it. Nobody knows yet what they will be good for." },
+      { "month": "October", "what": "For Odile’s birthday Anselm shows a silent film, because the two of them have argued about the volume for eight years. After five minutes she turns round and asks whether it could be a little quieter.", "turn": "funny" },
+      { "month": "November", "what": "It is a Tuesday, it is pouring, and at the Regent they are showing something with subtitles. The owner rings the red number. He has an emergency: it is full. Even the half chair has gone, to the two people who met in July in front of G7." },
+      { "month": "December", "what": "On the twenty-sixth, at eight, nineteen lamps come on, and the telephone does not ring. At twenty-five past, Femi finds its plug beside the vacuum cleaner. It rings at once. All is well, says a voice, but why does nobody answer? So it was one call, and the emergency was here." }
+    ]
+  },
+  "people": [
+    {
+      "id": "marit",
+      "name": "Marit",
+      "age": 48,
+      "role": "Rings nineteen cinemas awake, and sleeps through every film",
+      "archetype": "business-owner",
+      "look": {
+        "build": "Small and straight, with a right thumb that is broader than the left from tearing tickets.",
+        "hair": "Ash blonde, put up in a hurry with whatever is lying about, often a film clip.",
+        "clothes": "An usherette’s red jacket with one epaulette, jeans, good shoes, which she takes off to telephone.",
+        "carries": "A roll of red tickets in her pocket. She tears them off one by one while she is thinking, and leaves a trail.",
+        "moves": "Goes down every passage as if it were dark and people were already seated."
+      },
+      "past": "At fourteen Marit tore tickets at the Lantern, and at sixteen she could tell from a coat which film it wanted. Later it was hers: two hundred and eight seats, of which one could not be sold when it rained, G7. For twelve years she kept it going, with subtitles, with soup, with a pianist who only knew waltzes. Then the roof came in, on a Monday, when there was nobody under it. She sold the seats row by row. The last row, she said, had gone already. It stood in her hall. Visitors sat down on it and waited for something to begin.",
+      "job": {
+        "title": "Founder and chief executive, with a torn ticket in every pocket",
+        "at": "Reelwick, top floor of the maltings, mostly on her feet between the window and the telephone cord",
+        "since": "Eight years, since the winter after the Lantern",
+        "week": "She comes at nine and says little until ten, because before that cinema owners are asleep. Then she rings three of them a day, each of them about once in ten days: how was Tuesday, what is the roof doing, who is at the box office. Wednesdays are for money, with Odile. On Thursdays there is a film for the staff, and by ten past she is asleep. On Fridays she asks one thing only: is everybody ready for eight? From the twentieth of December on she makes no more appointments, and buys oranges for six.",
+        "tools": ["a telephone cord that reaches as far as the window", "a brass ticket punch", "a roll of red tickets", "nineteen numbers in her own handwriting", "a torch with a red glass"],
+        "people": "Five people here, nineteen owners out there, and through them all those in the county who would rather not stay at home on a Tuesday.",
+        "hard": "Telling an old friend, who has had eight people in on a Saturday, that it is not the program.",
+        "proud": "When she began there were thirteen of them, and each of the thirteen is still open."
+      },
+      "loves": ["A full house on a wet Tuesday", "The smell of a foyer half an hour before", "Strangers who laugh at the same moment", "Coats on arms", "The last ten people, who never want to go"],
+      "avoids": ["Sentences with the word content", "Sitting at the edge", "Matinées in sunshine", "Finding out how it ends"],
+      "habits": ["Tears tickets when she thinks", "Takes off her shoes to telephone", "Looks up at the back wall when something goes wrong", "Falls asleep ten minutes after the lights go down"],
+      "worry": "That one of the nineteen will ring up on the ordinary number, during the day, and take a deep breath first.",
+      "wish": "To see the end of a film, any one, with her own eyes.",
+      "with": [
+        { "id": "anselm", "how": "He was her projectionist. When something goes wrong she still looks up at a point above the last row, and as a rule he is standing there." },
+        { "id": "kofi", "how": "She taught him never to promise anything after nine in the evening. She learned it from the man who sold her the roof." },
+        { "id": "odile", "how": "On Wednesdays they go through the money. Odile reads aloud, Marit says yes or no, and both of them mean Marit." }
+      ],
+      "says": [
+        "How was Tuesday?",
+        "One moment, I have to take my shoes off.",
+        "Subtitles do not matter. By the middle you will all be crying anyway.",
+        "I only shut my eyes for a moment. Who got whom?"
+      ],
+      "before": "What the company rented was on a whiteboard, in Marit’s writing, so that she could see it while she was telephoning. One Monday one of the services changed its name, and she no longer knew which line it was. While she was on hold she counted. There were thirty-four. For five of them she could not say what they did, and for two of them nobody could. A friendly voice came on and asked for her customer number. Which one? said Marit. Then she went to Anselm in the comms room and asked what a company of six needs, if it is honest. He held up one hand. After a while he held up the other one as well.",
+      "companion": null
+    },
+    {
+      "id": "anselm",
+      "name": "Anselm",
+      "age": 57,
+      "role": "Keeps seven hundred trailers, the Core and everybody’s nerve",
+      "archetype": "collector",
+      "look": {
+        "build": "Tall and stooped, from twenty-two years in a room with a low ceiling, with large, clean, unhurried hands.",
+        "hair": "A white beard, cut off straight at the bottom like the end of a film, and eyebrows that could hold a pencil.",
+        "clothes": "A grey shop coat, white cotton gloves in the breast pocket, shoes with felt under them.",
+        "carries": "A roll of splicing tape on his thumb like a ring, a small torch, and peppermints for people who cough.",
+        "moves": "Walks once round every machine, clockwise, before he touches it."
+      },
+      "past": "At twenty-seven Anselm was an electrician, and went up to the projection room of the Lantern to change a fuse. The projectionist was glad that somebody had come. He was only going to get cigarettes, he said, and was not seen again. The film was running. In twenty minutes the first reel would be over, and somebody had to do something. He stayed for twenty-two years. In 1998 he sat downstairs for once, in the fourth row, and in the second act the picture jumped, and it was four seconds before anybody moved. Since that evening he has not watched a film that he did not start himself.",
+      "job": {
+        "title": "Technical director, and a projectionist by nature",
+        "at": "The comms room, the bench beside it, and behind the steering wheel of a yellow van",
+        "since": "Eight years here, twenty-two in the projection room of the Lantern",
+        "week": "On Mondays nineteen cinemas hold a receiver against their projector, and he says: belt, or: lamp, or: very nice. On Tuesdays he stands behind Femi with his hands behind his back. On two days he is out with the van, wherever the picture is upside down, or green, or both. He looks after the Core, reads what is new before he puts it in, and writes down what was said on the red telephone. On Thursdays he threads the film. The cinema where Bruk Tesfaye is learning to project is one of Reelwick’s nineteen, and the one with the oldest projector.",
+        "tools": ["two cotton gloves, one for each side of a film", "a splicing bench with two cranks", "an oil can with a long neck", "a toothbrush", "a dentist’s mirror", "lenses in egg boxes"],
+        "people": "Marit asks him, Femi learns from him, and nineteen projectionists believe him when he says that there is plenty of time.",
+        "hard": "At five to eight there must be nothing in his voice.",
+        "proud": "Thirty thousand changes of reel that nobody noticed. He would not know how to prove it."
+      },
+      "loves": ["The click before the first picture", "Dust in the beam", "Trailers for films that turned out worse", "People who stay until the last name", "Good leather belts"],
+      "avoids": ["Popcorn", "Sitting downstairs", "Anything with a pause button", "The words: it is only the sound"],
+      "habits": ["Listens to a machine before he looks at it", "Says good evening to empty rooms", "Keeps beer mats", "Turns round at every fourth sentence, in case"],
+      "worry": "That one evening somebody will ask him something and he will have to look it up.",
+      "wish": "To see a film from beginning to end without turning round once.",
+      "with": [
+        { "id": "marit", "how": "He has known her since she was eighteen and made him tea without being asked. It was dreadful tea. He has never mentioned it. She still makes it." },
+        { "id": "femi", "how": "He shows him what a projectionist does with his hands at five to eight, slowly, several times. Femi writes it down as rules, and has got as far as twelve." },
+        { "id": "odile", "how": "They have disagreed about the volume since the first day. Each of them chooses the other’s birthday film, and both take trouble over it." }
+      ],
+      "says": [
+        "Reelwick, there is plenty of time.",
+        "Hold the receiver against it. No, against the projector.",
+        "It is not broken. It is sulking.",
+        "Which way round is it upside down?"
+      ],
+      "before": "What was said on the red telephone went into a chat service that they rented: four years of talk with nineteen cinemas. Then the service changed its plan, and whatever was older than a season slid out of reach. One evening in November the oldest projector would not start. How did you do it last time? asked the voice. Anselm knew that it was written down somewhere. He went through the pockets of three jackets. In the lining of the third was a beer mat with seventeen steps in ballpoint and the ring of a glass through step three. He read it out. Now such things have a handbook, and the beer mat has a frame.",
+      "companion": {
+        "name": "Rivet",
+        "runtime": "Hermes",
+        "character": "Terse, steady and never in a hurry, like somebody who has often stood in a dark room at five to eight. It uses few adjectives and does not apologise. When a step is missing in the notes it asks for it by its number.",
+        "does": "After every call on the red telephone Anselm types a few words, and Rivet drafts a page for the handbook from them: what one hears, what one does first, what one leaves alone. On Tuesdays it drafts two sentences for nineteen box offices about what is new.",
+        "never": "It does not answer the telephone, and it writes to no cinema. Everything goes through Anselm’s hands, and he takes out one sentence on principle.",
+        "dialogue": [
+          "Anselm: Regent. Picture upside down. Reel wound the wrong way. Rewound. Good.",
+          "Rivet: One: stop. Two: rewind. What does one hear when it is wrong?",
+          "Anselm: The audience.",
+          "Rivet: Noted. What does one leave alone?",
+          "Anselm: The lamp. And the manager."
+        ]
+      }
+    },
+    {
+      "id": "femi",
+      "name": "Femi",
+      "age": 29,
+      "role": "Writes a program that must not surprise anybody, and suspects the wrong person",
+      "archetype": "builder",
+      "look": {
+        "build": "Slight, with a long neck. He sits on one foot, so that he is taller on Mondays than on Fridays.",
+        "hair": "Short and dense, with a dent on the left side where he props up his head.",
+        "clothes": "A cardigan with a paperback in the pocket. On Tuesdays an ironed shirt, just in case.",
+        "carries": "A crime novel whose last chapter he has shut with a paper clip.",
+        "moves": "Gets up after everything he has finished and walks once round the projector."
+      },
+      "past": "Femi’s mother sold tickets for the night coaches. He did his homework behind the glass, and at ten he knew how people behave when the queue is long and the machine says no. At university he wrote a program that was to guess the murderer in crime novels. It was wrong as often as he was. His first job was in a bank, where every surprise came with a meeting. One evening, at a small cinema, two people held tickets for the same seat. They looked at each other, then at the woman behind the glass. She looked at the machine. Femi looked away. He could have written it.",
+      "job": {
+        "title": "The only programmer in the room",
+        "at": "The desk with its back to the arch, so that the red telephone rings into his neck",
+        "since": "Three years",
+        "week": "On Mondays he sits beside Anselm and writes down why something sounds ill. On Tuesday mornings at ten the new version goes out, and then he stands under the red telephone until twenty past. The program itself runs in a rented computer centre, where nineteen box offices can reach it. On Wednesdays he reads what has annoyed them. On Thursdays he builds, on Fridays he repairs nothing at all, and since July that is written on the wall. On Saturdays he goes to one of the nineteen, sits at the back, and does not look at the film.",
+        "tools": ["a keyboard on which the letter E is worn away", "twelve rules in pencil", "ten customers made of paper", "a stopwatch, half of it Anika’s", "a pair of cotton gloves that are too big for him"],
+        "people": "Anika judges his work, Anselm teaches him, and he answers to a woman of eighty-one who sells the tickets at the Little Palace.",
+        "hard": "Finding out what happens when two people want the same thing in the same second.",
+        "proud": "He changed everything underneath, for five months, and the lady at the Little Palace said that she had not noticed anything."
+      },
+      "loves": ["Being wrong on page two hundred", "Tuesdays at twenty past ten", "Old people who press buttons properly", "The gardener", "Quiet logs"],
+      "avoids": ["Fridays", "The sentence: it is only one line", "Being told who it was", "Popcorn on keyboards"],
+      "habits": ["Announces the culprit too early", "Reads his own work aloud in somebody else’s voice", "Counts how many people hold the same ticket", "Eats standing under the red telephone"],
+      "worry": "Two people, one seat, and he is sitting in the row behind.",
+      "wish": "To be right once, about anybody.",
+      "with": [
+        { "id": "anika", "how": "She takes a button away. He puts it back. They settle it with a stopwatch and a volunteer, and both write down what they wanted to see." },
+        { "id": "anselm", "how": "He has twelve rules from him by now. The twelfth is: put the list down." },
+        { "id": "odile", "how": "She lends him her crime novels. In front of each she writes how far she got before she knew." }
+      ],
+      "says": [
+        "Not on a Friday.",
+        "It was the gardener. No? Then it was the other gardener.",
+        "What happens when two people press that at the same moment?",
+        "It does nothing. That is the best thing about it."
+      ],
+      "before": "The program’s own text lay with a rented host for code. One Friday at ten to eight there was a drawing of a spanner on its page, and it said that they would be back soon. But Femi needed one line, for a box office in Hollowmere with twenty people in front of it. He knew it by heart, all but one sign. He tried the signs one after another, and it was the seventh. By then the film had begun, and the twenty had seen it from the beginning, because the woman at the box office had simply waved them through. On Monday he asked Anselm whether there was room beside the beer mats.",
+      "companion": null
+    },
+    {
+      "id": "anika",
+      "name": "Anika",
+      "age": 33,
+      "role": "Takes words away until the rest can be read in the dark",
+      "archetype": "creative",
+      "look": {
+        "build": "Tall and narrow, with ink on the side of her left hand. When she looks at type she screws up one eye.",
+        "hair": "Black, blunt, cut to the level of her chin, with a parting like a ruled line.",
+        "clothes": "Dark blue, always, without anything written on it, and over it a bottle green coat with twenty-two buttons.",
+        "carries": "A small torch with the marks of teeth on it.",
+        "moves": "Steps back from everything, with her head on one side, until she bumps into somebody."
+      },
+      "past": "At ten Anika was given a coat from a second-hand shop, bottle green, twenty-two buttons, much too big. In the lining was a ticket. Stalls, F, a star, a Thursday, and a hole where somebody had torn it. The letters were so good that she slept with it under her pillow. She has been looking for the cinema since then, and for the film. In the meantime she has four hundred others. She studied lettering and worked for a bank, on forms on which people were to make as few mistakes as possible. They made the same ones. The coat fits now.",
+      "job": {
+        "title": "Designer of everything a box office has to read",
+        "at": "The desk under the roof light, and one evening a month behind a popcorn counter",
+        "since": "Four years",
+        "week": "She draws in the mornings: large, few words, dark ground. After lunch she takes one word away. On Tuesdays she stands beside Femi and says nothing. When Kofi visits a cinema for the first time she comes along and draws while he talks: where the light falls, where the queue bends, what is stuck to the till. One evening a month she works at the box office of one of the nineteen, behind the popcorn, with a torch between her teeth, and uses what she has drawn. On the next morning she takes away another word.",
+        "tools": ["a torch", "a pencil with a soft lead", "ten customers made of paper", "a magnifying glass for perforations", "a stopwatch, half of it Femi’s"],
+        "people": "She answers to people who have never heard her name and who find in half a second what they are looking for, or do not.",
+        "hard": "Taking something away that somebody was fond of.",
+        "proud": "A ticket on which one finds one’s seat with one’s thumb."
+      },
+      "loves": ["Tickets from the thirties", "The number seven, when somebody has given it a waist", "Darkness, as a condition of work", "Empty space with a reason", "Buttons, on coats"],
+      "avoids": ["Words like experience", "Two kinds of type on one ticket", "Exclamation marks", "Zips"],
+      "habits": ["Reads things aloud with a torch between her teeth", "Counts words on fire doors", "Buttons all twenty-two, also when she is only going to the wharf", "Turns over other people’s bookmarks in case they are tickets"],
+      "worry": "That the last word that she takes away was the one.",
+      "wish": "To find the other half of a ticket: stalls, F, a star.",
+      "with": [
+        { "id": "femi", "how": "She has measured it. She is right about buttons two times out of three. It is the third time that she thinks about." },
+        { "id": "kofi", "how": "On first visits he talks and she draws. When they come out he knows the dog, and she knows where the queue will be." },
+        { "id": "marit", "how": "Marit tears her tickets. That is what they are for. Anika looks the other way." }
+      ],
+      "says": [
+        "Which word can go?",
+        "Read it to me. With the torch in your mouth.",
+        "That is not a typeface. That is an accident.",
+        "One button. One."
+      ],
+      "before": "The tickets were drawn on a rented board, in letters that came with it. One morning in May the tickets of nineteen cinemas looked different. The letters now belonged to another plan, and in their place stood some that the board considered to be similar. They were wider by a hair. Full house broke into two lines, and at the Little Palace it said: row F, seat. After that there was only the edge. Anika laid the ticket beside one from 1931 and looked at the pair of them for an afternoon. Then she asked Anselm for a board that stays where one has put it.",
+      "companion": null
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi",
+      "age": 41,
+      "role": "Signs up cinemas, learns their dogs by heart, and stays for the film",
+      "archetype": "marketer",
+      "look": {
+        "build": "Broad and well upholstered, with a voice that arrives a little before he does.",
+        "hair": "Shaved on Sundays, with a grey shadow by Thursday.",
+        "clothes": "One good suit the colour of strong tea, with dog hair on both knees, and a scarf that somebody at the Harbour Lights knitted for him.",
+        "carries": "A bag with a clean shirt, dog biscuits, and at least one hotel key that ought to be somewhere else.",
+        "moves": "Sits down on the floor when there is a dog, whoever else may be present."
+      },
+      "past": "Kofi sold vacuum cleaners, from door to door, in the last two years in which people opened the door. He had a red one for showing, with a cable of two metres, because nobody has longer halls than that. Where there was a dog he was asked in. By eight in the evening he had finished, in a different town each day, and the only place with a light on was the cinema. Afterwards the owner locked up, and they talked on the steps. When Marit asked whether he could sell something that one does not see, he said that he had been doing that already. It was called suction.",
+      "job": {
+        "title": "The one who goes by slow train",
+        "at": "Towns with one screen, two evenings a week, and otherwise the desk beside the map",
+        "since": "Six years",
+        "week": "Two evenings a week he is out, by slow train, in towns with one screen. He talks to the owner until six, lies on his hotel bed until seven, and at eight he is in his seat, whatever is on. He stays to the last name. After that people tell him things. On Thursdays he writes all of it down, and Marit reads it. On Fridays he rings those who have not rung. In December he does not sign anybody up. He says that one does not talk to somebody about new shoes while they are running.",
+        "tools": ["a timetable for slow trains", "dog biscuits", "a card index", "a folding ruler for foyers", "a red vacuum cleaner, retired"],
+        "people": "He answers to Marit, and to nineteen owners who tell him what they do not tell her.",
+        "hard": "The walk back to the hotel, when somebody has shown him the books and was cheerful about it.",
+        "proud": "Seven of the nineteen say that they were on the point of giving up when he happened to come by. He had got out at the wrong station twice."
+      },
+      "loves": ["Small towns after the last showing", "Heaters that click", "Owners who tear the tickets themselves", "Terriers", "The sentence: you are the only one tonight, but we will show it"],
+      "avoids": ["Fast trains", "Presentations", "Cats, reluctantly", "Leaving before the last name"],
+      "habits": ["Knows the name of every owner’s dog, and asks the night porter for the number of his room", "Pays for his ticket", "Brings back hotel keys", "Promises too much between nine and ten"],
+      "worry": "That he will keep a promise a year too late.",
+      "wish": "A twentieth. Only one. With a balcony.",
+      "with": [
+        { "id": "marit", "how": "She reads his notes on Thursdays, and before anything else she looks at the time of day in the margin." },
+        { "id": "anselm", "how": "He brings him beer mats from every town. Anselm turns them over at once and looks disappointed." },
+        { "id": "femi", "how": "Femi suspects him on principle. Kofi feels honoured, and always has an alibi, except for the number of the room." }
+      ],
+      "says": [
+        "And how is Usher?",
+        "I only said that it might be possible.",
+        "Good evening. Would you happen to know which room I am in?",
+        "I stayed for the names."
+      ],
+      "before": "Kofi kept his cinemas in a rented card index, with a field for everything: owner, seats, last visit. One field he had added himself: dog. One morning it was grey. Fields of one’s own belonged to a larger plan now. He was standing in front of the Harbour Lights at the time, with his finger on the bell, and behind the door somebody was barking. He looked at the grey field. He rang. The door opened, and he and the dog regarded each other. Trudy, said Kofi, at random. It was Trudy. He did not want to go through that nineteen times. In the card index on the Core the dog comes first, before the owner.",
+      "companion": null
+    },
+    {
+      "id": "odile",
+      "name": "Odile",
+      "age": 52,
+      "role": "Has the keys, the rota, and the last word about popcorn",
+      "archetype": "organiser",
+      "look": {
+        "build": "Round and quick, with small feet. She can stand still for an hour if it is dark enough.",
+        "hair": "Copper, freshly done on Thursdays, held by a pencil from which the paint has been bitten.",
+        "clothes": "Black from head to foot, as in the wings, with a bunch of keys on a belt that does not jingle because each of them has a sock.",
+        "carries": "A roll of white tape, for marking where somebody is to stand.",
+        "moves": "Comes in from the side. One turns round, and there she is."
+      },
+      "past": "Odile’s father had a sweet stall at fairs. At six she could hear from the popping when a pan was ready. At nineteen she ran away, not to the circus but from it, as a stage manager: seventeen years, twelve actors, two lorries, eight o’clock every evening, in another town. She could say places, please, in four languages, and in all of them it meant that somebody was looking for a shoe. Then her knees had had enough of loading ramps. On her first day here Anselm showed a film. She stood at the back and said: too loud. He said: too quiet. She took off her coat and stayed.",
+      "job": {
+        "title": "Office and people lead, formerly of the wings",
+        "at": "Behind the old ticket window in the lobby, with a view of the stairs",
+        "since": "Eight years, a week less than Anselm",
+        "week": "On Mondays she makes the plan for the week with white tape on the floor, since nobody reads paper. On Wednesdays she goes through the money with Marit. On Thursdays there is the film: she makes the list of who sits where, puts out the lights and stands at the back. Wages are on the last Friday. She knows who begins, who leaves and who has a key, and every Friday she compares the hooks with the list. In December she makes the rota for the twenty-sixth, laminates it, and nobody may be ill.",
+        "tools": ["a laminated rota", "three felt pens, of which one is allowed", "white tape", "nineteen hooks for keys", "a torch, held low", "a red vacuum cleaner with a short cable"],
+        "people": "Five people who would otherwise forget to eat. She answers to Marit, and at eight in the evening nobody answers to anybody but her.",
+        "hard": "Telling somebody on a Friday that it will not work out, and then walking with them to the tram.",
+        "proud": "In eight years not one film on a Thursday has begun late. Once it began without Marit."
+      },
+      "loves": ["The moment in which it goes dark and nobody has coughed yet", "Labels", "Clean aisles", "Butter, slightly burnt", "Punctual people with bad excuses"],
+      "avoids": ["Loud music", "Open drawers", "Being asked what is in her handbag", "The front row"],
+      "habits": ["Says places, please, before every meeting", "Hears from the lobby when somebody opens a bag", "Vacuums on Thursdays after ten, alone", "Knows after thirty pages who it was"],
+      "worry": "That somebody will look into the bag of the vacuum cleaner.",
+      "wish": "One evening in the stalls, with a large one, sweet, and without anybody who knows her.",
+      "with": [
+        { "id": "anselm", "how": "When he turns it up she turns it down. In the middle, for about a minute, it is right, and both of them think that they have won." },
+        { "id": "femi", "how": "He would make a good detective, she says, if it were not for the end." },
+        { "id": "marit", "how": "She lays a blanket over her at ten past eight. It is on the rota." }
+      ],
+      "says": [
+        "Places, please.",
+        "Not in there. Not with that bag.",
+        "Who has key seven?",
+        "It is too loud.",
+        "Crumbs. I do not know whose."
+      ],
+      "before": "Who had a key was in a rented list for small teams. When somebody left she took him out, and then he was out. One Thursday at seven a former colleague was standing in the loft, a nice man, with a bag of crisps. He had only wanted to see the film. For a year he had not been on the list, but nobody had told the door. They let him stay. He got N12, and no crisps. Now the list is on the Core and beside it, in the lobby, hang nineteen hooks, and on Fridays Odile goes from the one to the other with her finger.",
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "lobby", "name": "Lobby with the ticket window", "for": ["odile", "marit", "anselm", "femi", "anika", "kofi"], "m2": 12, "beside": ["washrooms", "cinema", "kiln-room", "desks"], "light": "A low arched window to the yard, and a lamp over the stairs that means: open.", "needs": "A window with bars behind which somebody sits and sees who is coming, hooks for coats and for keys, room for a queue of six.", "feel": "One wants to buy a ticket as soon as one comes in." },
+      { "id": "washrooms", "name": "Washrooms and shower", "for": ["odile", "marit", "anselm", "femi", "anika", "kofi"], "m2": 11, "beside": ["lobby"], "light": "None, bulbs round the mirror.", "needs": "Three basins, one door wide enough for everybody, a shower for people who have come out of a projection room.", "feel": "A dressing room with better plumbing." },
+      { "id": "desks", "name": "Desks for six, with the red telephone", "for": ["femi", "anika", "kofi", "marit", "anselm", "odile"], "m2": 50, "beside": ["lobby", "kitchen", "comms-room", "hoist-cabin"], "light": "Roof lights from above, steady, and low windows at the height of one’s knees.", "needs": "Six places in earshot of one bell, a map one can stand in front of, a cord that reaches to the window.", "feel": "Calm that is listening with one ear." },
+      { "id": "kitchen", "name": "Kitchen with the marble table", "for": ["odile", "marit", "anselm", "femi", "anika", "kofi"], "m2": 24, "beside": ["desks", "cinema"], "light": "West, low, until half past four in winter.", "needs": "A big pan with a lid, a table for eight, a wall for lists, a door to the cinema with a rule on it.", "feel": "Smells of coffee. Sometimes, faintly, of butter. Nobody mentions it." },
+      { "id": "cinema", "name": "Cinema with twelve seats", "for": ["odile", "anselm", "marit", "femi", "anika", "kofi"], "m2": 56, "beside": ["lobby", "kitchen", "projector-bench"], "light": "One great pane to the south, behind a curtain. When the curtain is open the yard watches as well.", "needs": "Eleven metres and twenty centimetres between a lens and a white wall, twelve seats on two steps, a floor on which nothing crunches.", "feel": "Dust, velvet, and the feeling that it is about to begin." },
+      { "id": "comms-room", "name": "Comms room", "for": ["anselm", "femi"], "m2": 14.5, "beside": ["desks", "projector-bench"], "light": "None. A lamp with a pull cord.", "needs": "Steady coolness, a shelf at the height of the eyes, a wall on which everything has a label, one chair.", "feel": "The projection room of a house in which computers are shown." },
+      { "id": "projector-bench", "name": "Bench for projectors and film", "for": ["anselm", "femi"], "m2": 10, "beside": ["comms-room", "cinema"], "light": "A roof light, right over the hands.", "needs": "A bench that does not wobble, racks for seven hundred tins, a vice with leather jaws, white paper to put things down on.", "feel": "Vinegar, oil and patience." },
+      { "id": "kiln-room", "name": "Round table under the cowl", "for": ["marit", "kofi", "anika", "femi", "odile", "anselm"], "m2": 24, "beside": ["lobby"], "light": "From above, out of the cowl, round and travelling. In rain a few drops as well.", "needs": "A table for eight, walls that take pencil, a place for a bucket.", "feel": "One speaks more slowly in it, because every sentence goes up first." },
+      { "id": "hoist-cabin", "name": "Hoist cabin over the wharf", "for": ["femi", "marit"], "m2": 5, "beside": ["desks"], "light": "North, glass over the canal.", "needs": "Two seats, a shelf for paperbacks, a hook one could hang a piano on.", "feel": "A box at the opera, if the opera were a canal." }
+    ],
+    "outside": "A yard with setts, a red door and a round wooden ticket kiosk that stands about by itself, because Marit could not leave it behind. A yellow van with a projector in it, in parts. In the north, two metres lower, the wharf with two bollards and a bench. They need the yard because on Thursdays people stand in it and watch the film through the big pane, without sound. The kiosk takes in parcels. The wharf is for telephone calls that are not going well.",
+    "arrival": "One comes through an arch into a yard, and high up under the roof a film is running behind a pane of glass. Two people are standing in the snow with chips and watching it. One goes up three flights. On the second landing it smells of malt, on the third of something else. In the lobby somebody is sitting behind bars, looks at the clock and says: you have four minutes. One had only wanted to deliver something. One gets a ticket all the same. It is a beautiful ticket.",
+    "changed": "The partition walls of the last tenant, who sold tiles, were taken out until the eleven metres twenty were there. The screen is not a screen but the wall itself, plastered three times. Over the socket under the arch hangs the red telephone, where a clock was to have hung. The kiln has a round table, because nobody could think of anything else for a round light. The twelve seats came up on the hoist, four at a time. At N7 the floor was reinforced. It creaks nevertheless.",
+    "rituals": ["On Mondays at half past ten nineteen projectors speak on the telephone, one after another.", "After every new version somebody stands under the red telephone until twenty past ten.", "On Thursdays at seven it goes dark, and at ten past seven Odile fetches a blanket.", "At five to eight in the evening, wherever they are, all six of them look at a clock."],
+    "sounds": ["The bell of the red telephone, and then nothing at all, from six people", "A ticket being torn off, and another one", "The click before the first picture", "Late on Thursdays, a vacuum cleaner"],
+    "unfinished": ["Four popcorn bags on a wall", "Rule thirteen", "A ticket: stalls, F, a star", "The end of sixty-one films, for Marit"]
+  },
+  "things": [
+    { "id": "red-telephone", "thing": "A red wall telephone with a dial, the enamel chipped at the hook, a cloth-covered cord 4 m long, a brass bell under the hood, a small grey adapter in the socket below.", "room": "desks", "at": "on the brick arch, at the height of an ear", "whose": "all", "why": "Without the grey adapter it would be an ornament.", "use": "Lift the receiver, say one sentence, reach for a pencil." },
+    { "id": "hotel-keys", "thing": "A glass bowl from a foyer with some thirty hotel keys in it, brass tags, plastic cards, one wooden pear.", "room": "desks", "at": "on Kofi’s desk", "whose": "kofi", "why": "He means to send them back. He does not know from where they are.", "use": "Drop one in. Fish out the pear." },
+    { "id": "dog-map", "thing": "A map of the county, varnished yellow, nineteen red pins, on each of them a paper flag with a name: Usher, Trudy, Bishop, Interval.", "room": "desks", "at": "on the wall beside the hoist cabin", "whose": "kofi", "why": "The names are those of the dogs. Two of them are cats.", "use": "Put a finger on a pin and say good morning to it." },
+    { "id": "stub-drawers", "thing": "A flat plan chest of pear wood with a glass top, under it four hundred torn cinema tickets, laid out by the shape of the seven.", "room": "desks", "at": "beside Anika’s desk, under the roof light", "whose": "anika", "why": "They all had an evening.", "use": "Pull out the third drawer, hold your breath, lift one with tweezers." },
+    { "id": "stopwatch", "thing": "A steel stopwatch on a shoelace, the glass scratched, two names on the back in nail varnish.", "room": "desks", "at": "on a hook between two desks", "whose": "femi", "why": "It has settled more quarrels here than Marit has.", "use": "Press, look at somebody, press.", "carried": true },
+    { "id": "friday-sign", "thing": "An enamel sign from a cinema door with new letters stuck over the old ones: not on a Friday.", "room": "desks", "at": "over Femi’s screen, from July", "whose": "femi", "why": "Before that it said: no admittance during the performance.", "use": "Straighten it on Fridays at nine." },
+    { "id": "popcorn-bags", "thing": "Four red and white striped paper bags, empty, pinned up in a row, on each a time in thick felt pen.", "room": "kitchen", "at": "on the wall over the coffee", "whose": "marit", "why": "They were full when the telephone rang.", "use": "Read them from left to right. Take one down when it has been dealt with." },
+    { "id": "marble-table", "thing": "A long table with a grey marble top from the counter of a foyer, a groove worn into the edge where people put down their coins.", "room": "kitchen", "at": "along the low windows", "whose": "all", "why": "In the groove one can roll a pea from one end to the other. They have.", "use": "Sit down, put your elbow into somebody else’s evening." },
+    { "id": "rota-board", "thing": "A laminated sheet the size of a door, squares for every Thursday, a felt pen on a string, corners cut round with nail scissors.", "room": "kitchen", "at": "beside the door to the desks", "whose": "odile", "why": "It says who threads, who sweeps and who fetches the blanket.", "use": "Wipe out a name with your sleeve. Write it back at once." },
+    { "id": "vacuum-cleaner", "thing": "A round red vacuum cleaner on three wheels, a salesman’s model, with a cable of two metres and a plug mended with white tape.", "room": "kitchen", "at": "in the corner beside the door to the desks", "whose": "odile", "why": "It was made for showing, in small halls. It needs a socket every two metres.", "use": "Pull it along by the hose, look for a socket, change something over.", "carried": true },
+    { "id": "last-row", "thing": "Twelve folding seats of wine-red plush on cast-iron feet, bald at the elbows, brass numbers from N1 to N12.", "room": "cinema", "at": "on two steps, their backs to the great pane", "whose": "marit", "why": "The last row of the Lantern. Officially it was sold.", "use": "Fold down N7 with your knee and wait for the creak." },
+    { "id": "loft-projector", "thing": "A film projector the green of a tram, as tall as a man, on an iron foot, two reels like cartwheels, an oil tin underneath.", "room": "cinema", "at": "on a platform behind the last row", "whose": "anselm", "why": "It came out of the Lantern before the bailiffs did.", "use": "Walk round it once. Then open the small door, and thread." },
+    { "id": "white-wall", "thing": "A plastered wall 5.4 m wide and 3.2 m high, so white that it looks damp, a black line round it by hand.", "room": "cinema", "at": "opposite the pane, 11.2 m from the lens", "whose": "all", "why": "Whoever leans on it is spoken to.", "use": "Hold up a hand in the beam and make a dog." },
+    { "id": "company-core", "thing": "The Companion Core, a plain case, smaller than the film tins on either side of it, on a wall shelf, a paper label in front of it: reel one of one.", "room": "comms-room", "at": "at the height of the eyes, under the lamp with the cord", "whose": "anselm", "why": "It keeps what the company has said to itself.", "use": "Pull the cord of the lamp, read the label, straighten it." },
+    { "id": "beer-mat", "thing": "A round beer mat in a picture frame, seventeen steps on it in blue ballpoint, going round in a spiral, the ring of a glass through step three.", "room": "comms-room", "at": "beside the shelf, on a nail of its own", "whose": "anselm", "why": "For one winter it was the company’s most important document.", "use": "Turn your head with the writing until it hurts." },
+    { "id": "nineteen-lights", "thing": "A flat screen in a black passe-partout with nineteen small bars in rows, green, each with the name of a cinema.", "room": "comms-room", "at": "over the chair, where a projection room has its window", "whose": "femi", "why": "Femi looks at it as others look at a fire.", "use": "Look for the one that is not green. Look at the clock." },
+    { "id": "trailer-tins", "thing": "Seven hundred flat tins, grey, yellow and rusty, a strip of white tape on every edge, written on by one hand.", "room": "projector-bench", "at": "in racks up to the roof beams", "whose": "anselm", "why": "Two minutes each, and most of them promise too much.", "use": "Pull one out by its edge, blow on it, read, push it back." },
+    { "id": "splicing-bench", "thing": "A bench with a glass plate lit from below, a crank at each end, a small guillotine, white gloves on a hook.", "room": "projector-bench", "at": "under the roof light", "whose": "anselm", "why": "He has mended kisses on it, and one shipwreck.", "use": "Turn both cranks slowly until the torn place lies on the light." },
+    { "id": "half-chair", "thing": "A folding chair of beech, painted wine red, a brass plate on its back: G7½.", "room": "lobby", "at": "leaning beside the ticket window, from August", "whose": "all", "why": "Nineteen others like it are out in the county. This is number twenty, for whoever comes.", "use": "Unfold it, sit down, take up slightly less room." },
+    { "id": "ticket-window", "thing": "A box-office window of oak with brass bars, a hole for the voice and a hollow for the money, a stool behind it, a cushion.", "room": "lobby", "at": "between the stairs and the desks", "whose": "odile", "why": "It was the Lantern’s. She can see from it who has a bag.", "use": "Bend down to the hole and ask for one." },
+    { "id": "key-hooks", "thing": "Nineteen brass hooks in two rows on green baize, a key on each, every key in a little knitted sock.", "room": "lobby", "at": "behind the ticket window", "whose": "odile", "why": "In the wings one must not hear them.", "use": "Take the sock off key seven. Find out why nobody did before." },
+    { "id": "buttoned-coat", "thing": "A bottle green wool coat with twenty-two cloth-covered buttons down the front, the lining mended twice in the same place.", "room": "lobby", "at": "on the third hook", "whose": "anika", "why": "She fights for one button fewer, except here.", "use": "Button it up from the bottom. Allow for it when you leave." },
+    { "id": "round-table", "thing": "A round table for eight made from the lid of a brewing vat, a hole in the middle, a tin bucket standing under it.", "room": "kiln-room", "at": "directly under the cowl", "whose": "all", "why": "The light goes round it once a day, and so does the coffee.", "use": "Move your cup along with the sun." },
+    { "id": "crime-novels", "thing": "A shelf of crime novels with cracked spines, paper clips on the last chapters, in front of each in pencil a name that is wrong.", "room": "hoist-cabin", "at": "over the left-hand seat", "whose": "femi", "why": "On the last page, in other handwriting, the right one, and a page number.", "use": "Take one out. Resist the paper clip." },
+    { "id": "projector-van", "thing": "A small yellow van with a sliding door, inside it a projector in five parts under blankets, lenses in egg boxes, a camp bed.", "room": "garden", "at": "in the yard, with its nose to the arch", "whose": "anselm", "why": "It has got a film started in every one of the nineteen towns.", "use": "Slide the door open, lift the lid of an egg box, choose." },
+    { "id": "ticket-kiosk", "thing": "A round wooden kiosk with a pointed roof, cream and red, one shutter hanging, a parcel in the money hollow.", "room": "garden", "at": "in the middle of the yard", "whose": "marit", "why": "It stood in front of the Lantern. Nobody asked for it back.", "use": "Knock on the shutter. Somebody always does." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "08:20", "to": "09:00", "who": ["odile"], "room": "lobby", "at": "key-hooks", "doing": "Unlocks, puts on the lamp over the stairs and counts the hooks with one finger." },
+      { "from": "08:40", "to": "10:00", "who": ["anselm"], "room": "comms-room", "at": "company-core", "doing": "Reads what is new before he puts it in, line by line, along a ruler." },
+      { "from": "09:00", "to": "10:00", "who": ["femi"], "room": "desks", "at": "the desk with its back to the arch", "doing": "Reads his own changes aloud in somebody else’s voice.", "says": "What happens when two people press that at the same moment?" },
+      { "from": "09:00", "to": "10:00", "who": ["anika"], "room": "desks", "at": "stub-drawers", "doing": "Lays a stub from 1931 beside the screen and shuts one eye." },
+      { "from": "09:00", "to": "09:30", "who": ["kofi"], "room": "away", "at": "the ticket window at the station", "doing": "Buys a single to a town with one screen and asks after the clerk’s spaniel." },
+      { "from": "09:00", "to": "10:00", "who": ["marit", "odile"], "room": "kitchen", "at": "rota-board", "doing": "Drink coffee without talking and wipe a name out of Thursday." },
+      { "from": "09:30", "to": "10:00", "who": ["kofi"], "room": "desks", "at": "hotel-keys", "doing": "Empties his pockets and drops a key into the bowl with his eyes shut." },
+      { "from": "10:00", "to": "10:20", "who": ["femi", "anselm", "anika"], "room": "desks", "at": "red-telephone", "doing": "Releases the new version and stands under the telephone with his hands in his pockets.", "says": "It does nothing. That is the best thing about it." },
+      { "from": "10:00", "to": "12:30", "who": ["marit"], "room": "desks", "at": "the low window, as far as the cord reaches", "doing": "Rings three cinemas awake, barefoot, and tears off tickets while she listens.", "says": "How was it last night?" },
+      { "from": "10:00", "to": "12:30", "who": ["kofi"], "room": "kiln-room", "at": "round-table", "doing": "Draws a foyer from memory, with the damp patch and the basket for the dog." },
+      { "from": "10:00", "to": "12:30", "who": ["odile"], "room": "lobby", "at": "ticket-window", "doing": "Pays bills and pushes the receipts out to herself through the hollow." },
+      { "from": "10:20", "to": "12:30", "who": ["femi", "anika"], "room": "desks", "at": "stopwatch", "doing": "Sell tickets to ten customers made of paper and take turns at being slow." },
+      { "from": "10:20", "to": "12:30", "who": ["anselm"], "room": "projector-bench", "at": "splicing-bench", "doing": "Cuts out two torn frames and joins a kiss together again." },
+      { "from": "12:30", "to": "13:15", "who": ["marit", "anselm", "femi", "anika", "kofi", "odile"], "room": "kitchen", "at": "marble-table", "doing": "Eat soup and argue whether popcorn is food.", "says": "It is a noise with butter on it." },
+      { "from": "13:15", "to": "14:30", "who": ["anselm", "femi"], "room": "cinema", "at": "loft-projector", "doing": "Threads a film with his eyes shut and has Femi do it with his open." },
+      { "from": "13:15", "to": "15:00", "who": ["marit"], "room": "hoist-cabin", "at": "the right-hand seat", "doing": "Listens to an owner for a long time and looks at the canal." },
+      { "from": "13:15", "to": "14:30", "who": ["anika", "kofi"], "room": "desks", "at": "dog-map", "doing": "Stand in front of the map and work out where the queue will bend." },
+      { "from": "13:15", "to": "15:00", "who": ["odile"], "room": "washrooms", "at": "the bulbs round the mirror", "doing": "Screws in three bulbs and tries out her face for telling somebody no." },
+      { "from": "14:30", "to": "17:00", "who": ["kofi"], "room": "away", "at": "a slow train, then a foyer with a heater", "doing": "Sits down on the floor and is sniffed at." },
+      { "from": "14:30", "to": "17:00", "who": ["anselm"], "room": "garden", "at": "projector-van", "doing": "Wraps lenses in shirts and lays them in an egg box." },
+      { "from": "14:30", "to": "15:45", "who": ["femi", "anika"], "room": "kiln-room", "at": "round-table", "doing": "Watch a volunteer look for a button and do not help her." },
+      { "from": "15:00", "to": "17:00", "who": ["marit", "odile"], "room": "lobby", "at": "ticket-window", "doing": "Go through who is coming on Thursday and where the tall ones are to sit.", "says": "Not N7." },
+      { "from": "15:45", "to": "17:00", "who": ["femi", "anika"], "room": "desks", "at": "stopwatch", "doing": "Move a button two fingers to the left and argue about one of the fingers." },
+      { "from": "17:00", "to": "18:00", "who": ["marit", "odile", "femi", "anika", "anselm"], "room": "kitchen", "at": "popcorn-bags", "doing": "Put their cups in the sink and look, one after another, at the bags." },
+      { "from": "19:30", "to": "20:30", "who": ["anselm", "femi"], "room": "desks", "at": "red-telephone", "doing": "Play draughts under it until half past eight, without looking up." }
+    ],
+    "friday": [
+      { "from": "08:50", "to": "09:30", "who": ["femi"], "room": "desks", "at": "friday-sign", "doing": "Straightens the sign and sits down on his hands.", "says": "Not on a Friday." },
+      { "from": "09:00", "to": "10:30", "who": ["odile"], "room": "lobby", "at": "key-hooks", "doing": "Goes from the list to the hooks and back, and takes a sock off." },
+      { "from": "09:00", "to": "10:30", "who": ["anselm", "marit"], "room": "desks", "at": "red-telephone", "doing": "Lifts the receiver, listens for the tone and lays it down like an egg." },
+      { "from": "09:00", "to": "12:30", "who": ["kofi"], "room": "desks", "at": "dog-map", "doing": "Rings those who have not rung, in the order of their dogs.", "says": "And how is Usher?" },
+      { "from": "09:00", "to": "12:30", "who": ["anika"], "room": "desks", "at": "stub-drawers", "doing": "Takes one word away, puts it back, takes away the other one." },
+      { "from": "09:30", "to": "12:30", "who": ["femi"], "room": "comms-room", "at": "nineteen-lights", "doing": "Watches nineteen green bars being green." },
+      { "from": "10:30", "to": "12:30", "who": ["anselm", "odile"], "room": "cinema", "at": "last-row", "doing": "Tighten twelve seats, one with a spanner and one with remarks." },
+      { "from": "10:30", "to": "12:30", "who": ["marit"], "room": "kiln-room", "at": "round-table", "doing": "Looks at figures with her shoes off and moves her cup along with the sun." },
+      { "from": "12:30", "to": "13:15", "who": ["marit", "anselm", "femi", "anika", "kofi", "odile"], "room": "kitchen", "at": "marble-table", "doing": "Eat rolls, and pass round the names of those who are nervous today." },
+      { "from": "13:15", "to": "15:00", "who": ["marit", "odile"], "room": "lobby", "at": "ticket-window", "doing": "Count wages into six envelopes and put a ticket into each." },
+      { "from": "13:15", "to": "15:00", "who": ["anselm"], "room": "projector-bench", "at": "trailer-tins", "doing": "Looks for two minutes from 1974 and finds three others." },
+      { "from": "13:15", "to": "15:00", "who": ["femi", "anika"], "room": "hoist-cabin", "at": "crime-novels", "doing": "Reads aloud up to the paper clip and names somebody.", "says": "It was the gardener." },
+      { "from": "13:15", "to": "15:00", "who": ["kofi"], "room": "garden", "at": "ticket-kiosk", "doing": "Telephones, walking round and round it." },
+      { "from": "15:00", "to": "16:30", "who": ["marit", "anselm", "femi", "anika", "kofi", "odile"], "room": "kiln-room", "at": "round-table", "doing": "Go through nineteen evenings, one after another, a minute for each.", "says": "Places, please." },
+      { "from": "16:30", "to": "17:00", "who": ["odile"], "room": "cinema", "at": "last-row", "doing": "Sweeps between the seats by hand, on her knees, and is quick about it." },
+      { "from": "16:30", "to": "17:00", "who": ["anselm", "femi"], "room": "comms-room", "at": "company-core", "doing": "Write down what was said on the telephone this week, and by whom." },
+      { "from": "16:30", "to": "17:00", "who": ["marit", "anika", "kofi"], "room": "desks", "at": "red-telephone", "doing": "Coil cables, put on coats and stay all the same." },
+      { "from": "19:45", "to": "20:30", "who": ["marit", "anselm", "femi", "odile"], "room": "desks", "at": "red-telephone", "doing": "Sit there with sandwiches and look at a clock." }
+    ]
+  },
+  "scenes": [
+    { "id": "four-times", "title": "Four times", "when": "10:20 on the first Tuesday in January", "who": ["marit", "anselm", "femi", "anika", "kofi", "odile"], "room": "kitchen", "at": "popcorn-bags", "happens": "On four popcorn bags stand four times: 17:10, 19:52, 19:58, 20:15. That is how often the red telephone rang on the twenty-sixth. A picture upside down: Anselm takes that one. A projector that would not start: Anika. A ticket two metres long: Femi. The fourth was a lady who wanted to know what was on. The number had been in a programme, under information. Nobody looks at Kofi, who had the programmes printed. He takes the bag.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "by-ear", "title": "By ear", "when": "10:40 on a frosty Monday in January", "who": ["anselm", "femi"], "room": "desks", "at": "red-telephone", "happens": "On Mondays nineteen cinemas hold a receiver against their projector, and Anselm listens. Belt, he says. Lamp. Very nice. Femi sits beside him and writes down why, because one day somebody else will have to know. At number twelve Anselm says nothing for a while. Then he asks whether the projectionist is in. No, says a voice, he is having a tooth out. That is your popcorn machine, says Anselm. He clears his throat. It is in excellent order.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "step-one", "title": "Step one", "when": "19:40 on a Thursday in February", "who": ["anika", "anselm"], "room": "comms-room", "at": "beer-mat", "happens": "Out of the seventeen steps on the beer mat Anika has made six, large enough to be read with a torch between one’s teeth. The first to go was number one: say good evening to it. Tonight they tried her sheet on the oldest projector, word by word, and nothing moved. Show me how you say it, she asks Anselm. He bends down. In doing so he pushes a door shut with his hip. She puts step one back.", "app": "penpot", "service": "figma", "why": "The sheets for the projection rooms are on the Core, beside the beer mat, and on no rented board. When a step has to come back, it is back the same evening.", "agent": null, "approval": null, "xr": null },
+    { "id": "no-alibi", "title": "No alibi", "when": "09:20 on a Friday in March", "who": ["femi", "kofi", "odile"], "room": "cinema", "at": "last-row", "happens": "Between N6 and N7 there are crumbs, and in here popcorn is forbidden. Femi, who has read sixty crime novels, takes charge. He draws the last row, enters who sat where, and asks Kofi where he was last night. In a hotel, says Kofi, in Stonebeck. Which room? Kofi thinks about it for a long time. Behind them the vacuum cleaner starts. When Femi turns round to secure the evidence Odile is winding up the cable. Hardly anything, she says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "twelve-minutes", "title": "Twelve minutes before the end", "when": "21:40 in the gale of the eleventh of March", "who": ["marit", "kofi"], "room": "desks", "at": "red-telephone", "happens": "In Oakenholt the electricity has gone, says the voice on the red telephone, twelve minutes before the end. Thirty people are sitting in the dark and will not go home. They want to know whether she gets on the train. Marit slept through that one. She hands the receiver to Kofi, who always stays until the last name. He tells it slowly, and over there somebody repeats it aloud, sentence by sentence. When he has finished the line crackles. Applause.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "nineteen-dogs", "title": "The names of nineteen dogs", "when": "11:10 on a Wednesday in April", "who": ["odile", "femi", "kofi"], "room": "desks", "at": "dog-map", "happens": "Femi is putting the keys to nineteen box offices into the vault, and Odile reads them out of her notebook. Usher. Trudy. Bishop. Interval. Kofi, who is passing with a cup, stands still. Those are the dogs, he says. For six years he has been carrying the whole county about in his head. They ring all nineteen: would they please think of something else? By the evening fifteen have done so. They have taken the dog before.", "app": "vaultwarden", "service": "1password", "why": "Half of the keys were in a notebook, and half in a rented vault that belonged to somebody who has left. There is one vault, on the Core, and Odile sees who has which.", "agent": null, "approval": null, "xr": null },
+    { "id": "which-tuesday", "title": "On which Tuesday?", "when": "10:05 on a Thursday in April", "who": ["marit", "kofi"], "room": "desks", "at": "hotel-keys", "happens": "Kofi has written up his journey, as one should. The Regent in Stonebeck: one screen, dog Usher, owner in low spirits. Under agreements it says: a full house on a wet Tuesday, before the year is out. Marit reads that twice. Never promise anything after nine in the evening, she taught him. In the margin stands the time, 21:40. Kofi is studying a hotel key. She goes to the window and looks at the sky. On which Tuesday? she asks.", "app": "twenty", "service": "salesforce", "why": "Who was promised what used to be in a rented card index with a field for everything but that. Now it is on the Core, and Marit reads it on Thursdays, margin first.", "agent": null, "approval": null, "xr": null },
+    { "id": "line-twelve", "title": "Line twelve", "when": "14:30 on a Wednesday in May", "who": ["odile", "marit"], "room": "kitchen", "at": "marble-table", "happens": "Odile reads out what the company rents, and Marit says yes or no. At line twelve they both say: what is that? A fax number. Nobody knows who wanted it. Before she cancels it Odile looks inside. A hundred and fifty-six sheets. Every Wednesday the Harbour Lights has sent in its programme, by hand, with small drawings, and underneath each time: hoping this finds you. Odile lays them on the marble, one beside the other. Yes, says Marit.", "app": "wallos", "service": "rocket-money", "why": "The list of what they rent used to be on a whiteboard, and before that nowhere. On the Core each line has a date and a name, and line twelve now has a reason.", "agent": null, "approval": null, "xr": null },
+    { "id": "it-does-nothing", "title": "It does nothing", "when": "15:10 on a warm Monday in May", "who": ["anika", "femi"], "room": "kiln-room", "at": "round-table", "happens": "Anika has taken a button away, and Femi has put it back. So Mrs Crouch is sitting at the round table, eighty-one, who sells the tickets at the Little Palace, with ten paper customers and the stopwatch running. Without the button she is quicker. But each time she looks for it, and each time she is sorry. In the evening there is a button again. It says done. Beside it, in the code, Femi writes: does nothing, please leave.", "app": "forgejo", "service": "github", "why": "The program’s own text is on the Core, with the reasons beside it. In two years somebody will want to take this button out, and will find the line about Mrs Crouch.", "agent": null, "approval": null, "xr": null },
+    { "id": "at-last", "title": "At last", "when": "16:20 on the first of July", "who": ["marit", "odile", "kofi"], "room": "garden", "at": "ticket-kiosk", "happens": "Thirty-five dry days, nineteen cinemas with their doors open, and nobody inside. Now the first drops make dark spots on the setts, as big as coins. People run, hold newspapers over their heads, fetch in washing. From the top floor of the maltings comes applause. Then the red door opens, and Marit walks out into the yard in her usherette’s jacket, without shoes. She holds out one hand, palm up, as if somebody were going to give her a ticket.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "g-seven", "title": "G7, good evening", "when": "20:05 on a wet Saturday in July", "who": ["anselm", "femi"], "room": "desks", "at": "red-telephone", "happens": "Nothing new before a weekend. But the Regent had asked so nicely on Friday, and it was only one line. Now all nineteen are full, and the red telephone is ringing for the eighth time. There is plenty of time, says Anselm, and then: G7. Yes. Twice. The ninth call Femi takes himself, standing up straight. It is the Regent. There are two people in front of me, says the owner. They have begun to talk.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "seven-times", "title": "Seven times unfortunately", "when": "11:00 on the Sunday after that", "who": ["anselm", "femi"], "room": "comms-room", "at": "company-core", "happens": "Nineteen cinemas have to be told what happened. Femi types it all out, and Rivet makes a letter of it: what it was, since when, what one does tonight. It is short and correct. Something is missing, says Femi. In his notes the word unfortunately occurred seven times. In the letter it does not occur. Anselm finds that good. Then he looks at Femi, who has not slept. Put one back, he says. Underneath he writes: we are bringing chairs.", "app": "ci-hermes", "service": null, "why": "What went wrong, and when, is in the company’s notes on the Core. Rivet got those of last night, through the chat service that Anselm uses. How sorry one is, it left out.", "agent": "anselm", "approval": "anselm", "xr": null },
+    { "id": "nineteen-chairs", "title": "Rather full, for a Thursday", "when": "17:10 on a hot Thursday in August", "who": ["anika", "kofi", "femi", "marit"], "room": "garden", "at": "projector-van", "happens": "Nineteen folding chairs are drying in the yard, wine red, each with a brass plate: G7½. One for every cinema. For what exactly? asks Kofi. For the next time, says Femi. Then the sun goes, somebody moves furniture in the sky, and they run, two chairs under each arm. In the end they are sitting in the van with the door open, wet through, four people on nineteen chairs, looking out. Rather full, says Marit, for a Thursday.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "heads-down", "title": "The right way up", "when": "10:30 on a Friday in September", "who": ["anselm", "marit"], "room": "projector-bench", "at": "splicing-bench", "happens": "Anselm takes a picture of every machine he visits: belts, plate, the view through the little window. Marit is looking for a lens, and what she finds is an auditorium. Twenty-three people are lying in their seats with their legs over the backs and their heads hanging down, and look happy. The film had been upside down from the beginning, says Anselm. He was going to put it right. They asked him to wait until it was over.", "app": "photoprism", "service": "google-photos", "why": "On Anselm’s telephone the projection rooms lay between beer mats. On the Core they are sorted by place, and one finds what one was not looking for.", "agent": null, "approval": null, "xr": null },
+    { "id": "undecided", "title": "The undecided gentleman", "when": "14:00 on a foggy Tuesday in September", "who": ["odile", "anika"], "room": "lobby", "at": "ticket-window", "happens": "New volunteers are to practise on somebody whom one cannot offend. In front of the ticket window stands a gentleman who is not there, and would like to sit at the edge, but not at the edge. Odile plays the beginner. Is it sad? he asks. Only at the back, says Odile. Anika writes down where he hesitates. In the end he has N4 for Thursday, and a large popcorn. Anika lowers her pencil. That was a test, says Odile.", "app": "ci-spatial-companion-webxr", "service": null, "why": "They wanted a customer who has time and repeats himself. He runs on the Core, stands where the queue stands, and what is said to him here is meant for the pencil.", "agent": null, "approval": null, "xr": { "product": "Avatar", "sees": "A gentleman in a grey hat, life-size and slightly see-through, in front of a brass-barred ticket window, who bends down to the hole for the voice and looks straight through it while he hesitates." } },
+    { "id": "ten-past-ten", "title": "Thursdays at ten past ten", "when": "22:20 on a Thursday in October", "who": ["femi", "odile"], "room": "comms-room", "at": "nineteen-lights", "happens": "Every Thursday at ten past ten one of the nineteen box offices turns red, and after a quarter of an hour it is green again. Femi has suspected the weather, the exchange, and a neighbour’s microwave oven. Odile puts her head in, already in her coat. That is the vacuum cleaner, she says. Somebody needs the socket. Femi turns round slowly. How do you know that? Odile does up a button, the wrong one. One hears things, she says.", "app": "uptime-kuma", "service": "datadog", "why": "Whether a box office answers used to be watched by a rented service that sent a message to a telephone in a drawer. Now nineteen bars hang here, and somebody looks at them.", "agent": null, "approval": null, "xr": null },
+    { "id": "a-little-quieter", "title": "A little quieter, please", "when": "19:10 on a windy Thursday in October", "who": ["marit", "anselm", "femi", "anika", "kofi", "odile"], "room": "cinema", "at": "loft-projector", "happens": "For eight years Anselm and Odile have disagreed about the volume. On their birthdays each chooses the film for the other, and both take trouble over it. Today it is Odile’s. It goes dark, there is the click, and a man in a bowler hat runs out of a burning house, shouting. One hears nothing. The film is from 1924. Anselm leans against the wall and waits. After five minutes Odile turns round. Could it be a little quieter?", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "light-in-it", "title": "There is light in it", "when": "18:30 on a wet Monday in November", "who": ["marit", "anselm"], "room": "cinema", "at": "last-row", "happens": "Eight years ago the roof of the Lantern came in. Tonight Marit sits in its last row and has the rest before her, an old photograph with depth: the whole slope of seats, seen from the screen. She leans to the left, past a pillar. She leans to the right, to see whether G7 is wet. High up at the back is the little window. There is light in it, she says. That was me, says Anselm, behind her.", "app": "ci-photo-time-machine", "service": null, "why": "The photograph was taken for the opening, from the stage. The Core worked out what is near in it and what is far, and one can lean into it, a little way.", "agent": null, "approval": null, "xr": { "product": "Photo Time Machine", "sees": "A small cinema seen from its screen: wine-red seats going back and up, row behind row, two coats in the second, a ceiling with a stain as big as a piano, and high in the back wall one small lit window." } },
+    { "id": "an-emergency", "title": "An emergency", "when": "19:55 on a wet Tuesday in November", "who": ["kofi", "marit", "odile"], "room": "desks", "at": "red-telephone", "happens": "The red telephone rings. There is plenty of time, says Kofi. It is the Regent. The owner has an emergency: it is full. With subtitles. There is a hen party in row C, and even the half chair has gone, to the two from July. Marit puts out her hand for the receiver. Do not hang up, she says. Hold it into the auditorium. Then she stands there in her stockings and listens. It is raining. It is a Tuesday.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "seat-n-four", "title": "N4", "when": "19:00 on the second Thursday in December", "who": ["anselm", "femi", "odile"], "room": "cinema", "at": "last-row", "happens": "For Anselm’s birthday Odile has chosen not a film but a seat: N4. Since 1998 he has watched nothing that he had not started himself. Now he sits there, hands on his knees. Behind him Femi, in cotton gloves that are too big, does what one does at five to eight. Then he puts the list down. It goes dark. One hears the click. Anselm turns round, and once more. After that one sees only the back of his head.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-more-name", "title": "Nineteen, and one more", "when": "16:20 on the twenty-sixth of December", "who": ["marit", "anselm", "femi", "anika", "kofi", "odile"], "room": "garden", "at": "ticket-kiosk", "happens": "It is getting dark over the snow, and above the roofs round the yard stand thin white names with distances: the Regent, the Little Palace, the Harbour Lights. In each of them somebody is now sweeping the steps. Anika turns once on the spot and counts. Twenty, she says. The last one stands close by, above the chemist’s, three hundred metres: Lantern. I forgot to take it out, says Kofi, and reaches for the tablet. Leave it, says Marit.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Compass", "sees": "A snowy yard at dusk, dark gables all round, and above them in a wide circle twenty thin names with distances, the farthest pale, the nearest just over a chemist’s lamp." } },
+    { "id": "all-right-with-you", "title": "Is everything all right with you?", "when": "20:25 on the twenty-sixth of December", "who": ["anselm", "femi", "odile", "anika", "kofi"], "room": "desks", "at": "red-telephone", "happens": "Five past eight. Twenty past. Next door Marit is asleep in front of the film. The red telephone has not rung. It cannot be going that well, says Anselm. Femi looks at the wall under it. There lies its plug, beside that of the vacuum cleaner. For once he suspects the right person. Odile has a crumb on her collar. He plugs it in. It rings at once. We are running, says a voice. Is everything all right with you?", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Anselm, who has just hung up the red telephone", "situation": "He has six words on a slip of paper, and the next person who needs them will be standing in the dark.", "want": "a page with what one hears, what one does first and what one leaves alone", "so that": "somebody else can start the projector while he is out with the van", "app": "ci-hermes", "good": "The draft has numbered steps, none of them invented, it asks for the step that was missing on the slip, and it is not in the handbook until he has put it there." },
+    { "as": "Femi, who would like to know which box office is not answering", "situation": "Nineteen cinemas, one of them turns red on Thursdays, and he already has a suspect.", "want": "to see since when, how often and on which weekday it was", "so that": "he can ask the right person", "app": "uptime-kuma", "good": "Over six weeks the page shows six gaps of a quarter of an hour, all of them on a Thursday after ten, and he can read off the times without a calculator." },
+    { "as": "Femi, who has left a button in that does nothing", "situation": "In two years nobody will know why it is there, he himself least of all.", "want": "to write the reason next to the line and find it again by the name of Mrs Crouch", "so that": "the button stays", "app": "forgejo", "good": "A search for Crouch brings up the change, the date and the sentence, and beside it Anika’s version without the button." },
+    { "as": "Anika, who has to put one word back", "situation": "It is twenty to eight in the evening, she has the sheet in front of her, and somebody is waiting for it with a torch.", "want": "to change one line, keep the size of the letters, and print", "so that": "the sheet hangs in the projection room before the film begins", "app": "penpot", "good": "The old version is still there under yesterday’s date, the new one has seven steps, and at arm’s length in the dark all seven can be read." },
+    { "as": "Kofi, who promises too much between nine and ten", "situation": "He has written it down as an honest man, and it is among four other notes.", "want": "that a promise stands in a field of its own, with the hour at which it was made", "so that": "Marit sees it on Thursday and not in November", "app": "twenty", "good": "A list of all promises that have not been kept yet shows the Regent, the wet Tuesday and 21:40, and it disappears from the list when he ticks it off." },
+    { "as": "Odile, who has the keys to nineteen box offices in a notebook", "situation": "Two of them are called Usher, and nobody knows who else has a copy.", "want": "one place for all of them, with a note of who may open which", "so that": "on the day on which somebody leaves she has one thing to do and not nineteen", "app": "vaultwarden", "good": "When she takes a person out of the group he no longer sees any of the nineteen, and the other five still see theirs." },
+    { "as": "Marit, who says yes or no", "situation": "On Wednesdays Odile reads out what the company rents, and some of it nobody recognises.", "want": "for every line a name, a date and one sentence saying what it is for", "so that": "they decide before it renews and not afterwards", "app": "wallos", "good": "Line twelve shows who wanted it and what for, and a week before the date it stands at the top of the list." },
+    { "as": "Anselm, who is looking for a machine he saw four years ago", "situation": "He remembers the belt and the town, not the date.", "want": "to find a picture by its place, and then the ones next to it", "so that": "he can tell somebody on the telephone where the small door is", "app": "photoprism", "good": "He opens the place, has the pictures of both visits in front of him in the order in which they were taken, and finds the door in the fourth." }
+  ]
+}

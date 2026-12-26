@@ -35,7 +35,7 @@ function hold(f: Front, y: number, x: number, depth: number, brush: Brush, by: '
   const { b, hole, house, h } = f, long = Math.min(depth * 0.72, 0.8), drop = Math.min(0.62, Math.max(0.3, long * 0.85), Math.max(0.3, y - h + 0.55));
   for (const s of [-1, 1]) {
     if (by === 'posts') {
-      const base = house.grade - hole.sill;
+      const [px, , pz] = f.point(s * x, 0, depth - 0.07), base = house.landAt(px, pz) - hole.sill;
       part(b, brush, [s * x - 0.05, base, depth - 0.12], [s * x + 0.05, y, depth - 0.02], { skip: ['T', 'B'], bevel: 0.005, upright: true });
       part(b, f.brush({ finish: 'concrete', color: '#a7a297' }), [s * x - 0.1, base - 0.1, depth - 0.17], [s * x + 0.1, base + 0.06, depth + 0.03], { skip: ['B'], bevel: 0.01 });
       const [p, q] = [f.point(s * x - 0.05, base, depth - 0.12), f.point(s * x + 0.05, y, depth - 0.02)];

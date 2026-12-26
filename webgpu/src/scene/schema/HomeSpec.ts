@@ -19,7 +19,8 @@ const rect = z.object({ x: metres(-200, 200), z: metres(-200, 200), w: metres(0.
 const finish = z.enum([
   'boardConcrete', 'concrete', 'stucco', 'plaster', 'limewash', 'brick', 'fieldstone', 'travertine', 'travertinePaver', 'honedStone', 'stoneFloor', 'slate', 'terrazzo', 'tile', 'squareTile', 'poolTile', 'pavers', 'flagstone', 'gravel', 'mulch',
   'cedar', 'oak', 'whiteOak', 'walnut', 'hardwood', 'decking', 'paintedWood', 'steel', 'blackMetal', 'bronze', 'brass', 'chrome', 'brushedSteel', 'aluminium', 'ceramic', 'gloss', 'linen', 'boucle', 'wool', 'velvet', 'leather', 'cotton', 'canvas',
-]).describe('travertinePaver: large sawn slabs with open joints, for terraces; boardConcrete: cast against boards, with tie holes; tile: small, for bathrooms; poolTile: mosaic; hardwood: floors; cedar: soffits and cladding');
+  'handBrick', 'ashlar', 'flint', 'rammedEarth', 'larch', 'charredWood', 'zinc', 'patina', 'thatch', 'encaustic', 'linoleum', 'cork', 'plywood', 'brickPaver', 'cobble',
+]).describe('handBrick: uneven, pressed by hand; ashlar: sawn limestone blocks; larch: gone silver in the rain; zinc and patina: sheet with standing seams; encaustic: patterned cement tiles, leave them their own color; travertinePaver: large sawn slabs with open joints, for terraces; boardConcrete: cast against boards, with tie holes; tile: small, for bathrooms; poolTile: mosaic; hardwood: floors; cedar: soffits and cladding');
 const surface = z.object({ finish, color: color.optional().describe('its average color as seen; omit for the material\'s own'), tint: color.optional().describe('multiplies the material\'s own color, #ffffff changes nothing') }).strict().meta({ id: 'surface' });
 const side = z.enum(['N', 'S', 'E', 'W']).meta({ id: 'side' });
 const landing = z.tuple([metres(-200, 200), metres(-200, 200), z.number(), z.number()]).meta({ id: 'landing', description: '[x, z, yaw, pitch]' });

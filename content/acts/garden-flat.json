@@ -1,0 +1,319 @@
+{
+ "format": "act/v1",
+ "place": "garden-flat",
+ "title": "What were the ears like?",
+ "cast": {
+  "wilfred": {
+   "name": "Wilfred",
+   "role": {
+    "title": "Police artist, retired, and portraitist of whoever rings the bell",
+    "at": "The hall at home, and on Tuesdays the reading room of the library",
+    "since": "Twenty-nine years for the police, twelve in the hall",
+    "week": "On Mondays he sharpens, with a knife, from hard to soft. On Tuesdays from two until four he teaches at the library: twelve people, one ear. On Wednesdays he makes the tea for the volunteers and draws them as they come in, wet, dizzy or proud. On Thursdays he hangs, and something has to come down for it. On Saturdays in summer he sits on the quay with a folding chair and the egg timer. On Sundays at half past four Petra sits for him. When the bell rings he is at the door before it has stopped.",
+    "tools": [
+     "fourteen jars of pencils",
+     "a knife with a short blade",
+     "white bread, for rubbing out",
+     "an egg timer",
+     "grey board, cut to size",
+     "a lamp on a bent arm"
+    ],
+    "people": "At the library twelve pupils, among them the vicar, who has forgiven him. At the door whoever comes. He has asked the postman to stay in profile.",
+    "hard": "A witness who has only seen the person from behind. Then one has to ask how they walked.",
+    "proud": "A man once gave himself up because of one of his drawings. He brought it with him and asked for a signature."
+   },
+   "about": "Knows every face again, and never knows whose it is.",
+   "body": "m05"
+  },
+  "anwen": {
+   "name": "Anwen",
+   "role": {
+    "title": "Crane driver, retired, and trainer by radio",
+    "at": "The terrace, channel six, a hundred and eighty metres from the hook",
+    "since": "Thirty-one years in the cab, four at the radio",
+    "week": "Every morning at seven and every evening at ten she looks at how number four is standing: into the wind, or across it. On Mondays she rings up the volunteers and asks whether they have practised stopping. On Wednesdays from half past three there is training, until it gets dark or somebody cries. On Thursdays the committee meets: seven people, one crane, biscuits. On Saturdays she oils whatever turns, in the whole flat. In the evenings she plays with Petra, at a board on which one war lasts for six weeks.",
+    "tools": [
+     "binoculars on a bracket",
+     "a radio in a leather case",
+     "an oil can with a long spout",
+     "gloves without fingertips",
+     "a stick with a hook, for the top shelf"
+    ],
+    "people": "A chairman who says we. Three volunteers: Sadie, who is a hairdresser, Percy, who gets dizzy on a chair, and Dermot, who used to be in a bank and counts aloud.",
+    "hard": "To say what the hands do. As soon as she thinks about it she no longer knows.",
+    "proud": "Half a million containers, none of them dropped, and one car."
+   },
+   "about": "Drove crane number four, and now shouts at those who are learning it.",
+   "body": "f13"
+  },
+  "petra": {
+   "name": "Petra",
+   "age": 9,
+   "role": {
+    "title": "Year four pupil and interpreter on channel six",
+    "at": "Quayside primary school until three, afterwards the terrace",
+    "since": "Year four since September, channel six since she was seven",
+    "week": "School every day, with a teacher who bends down in order to understand her. At twenty past three she comes through the garden gate and reports. On Wednesdays she translates until it gets dark. On Mondays she does the tide table for her parents, in three colours. On Sundays at half past four she sits for Wilfred and must not move her ears. At twenty to eight, wherever she is, she goes to the window with the lamp.",
+    "tools": [
+     "the second radio",
+     "a tide table",
+     "a red crayon for stop",
+     "a lamp with a switch on the cord",
+     "a whistle that she is not allowed to use indoors"
+    ],
+    "people": "Her parents Bryony and Matthew on two different tugs, a teacher called Miss Lark, and three grown-ups at the end of a radio who do what she says.",
+    "hard": "When somebody calls on her and thirty people turn round.",
+    "proud": "Percy once said into the radio: thank you, control. He had forgotten who it was."
+   },
+   "about": "Second voice of crane number four.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "all-your-nose",
+   "title": "They all have your nose",
+   "when": "15:30",
+   "room": "Study",
+   "app": "librephotos",
+   "service": "Google Photos",
+   "outcome": "The album has put twenty-seven strangers into one heap, and for once it was right about something.",
+   "things": {
+    "sheets": {
+     "is": "twenty-seven portraits that an album takes for one person",
+     "like": "tablet",
+     "with": "wilfred"
+    }
+   },
+   "start": {
+    "wilfred": {
+     "at": "desk",
+     "sits": true
+    },
+    "anwen": {
+     "at": "windsor-chair",
+     "sits": true
+    }
+   },
+   "steps": [
+    {
+     "who": "wilfred",
+     "says": "It sorts faces into heaps. In this heap are twenty-seven people, and it says that they are one.",
+     "to": "anwen"
+    },
+    {
+     "who": "anwen",
+     "says": "Who are they?"
+    },
+    {
+     "who": "wilfred",
+     "does": "stands up",
+     "says": "A pickpocket. Two forgers. A lady with a hat. The vicar."
+    },
+    {
+     "who": "wilfred",
+     "does": "shows",
+     "what": "sheets",
+     "to": "anwen",
+     "says": "They have nothing in common. Look at the ears."
+    },
+    {
+     "who": "anwen",
+     "says": "I am not looking at the ears."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "anwen",
+     "says": "They all have your nose, Wilfred."
+    },
+    {
+     "who": "wilfred",
+     "says": "That is not possible."
+    },
+    {
+     "who": "anwen",
+     "says": "Twenty-seven of them. Even the lady."
+    },
+    {
+     "ask": "What does he do about the noses?",
+     "answers": [
+      {
+       "answer": "He draws his own, to be sure",
+       "steps": [
+        {
+         "who": "wilfred",
+         "says": "Then somebody has to describe it to me. The way a witness does.",
+         "to": "anwen"
+        },
+        {
+         "who": "anwen",
+         "says": "Long. It bends to the left when you are lying."
+        },
+        {
+         "who": "wilfred",
+         "does": "goes to",
+         "to": "flat-file",
+         "says": "I have drawn half this town. Nobody ever reported me."
+        },
+        {
+         "who": "petra",
+         "says": "What were the ears like?"
+        }
+       ],
+       "outcome": "For the first time in his life he has drawn himself. The album has put him with the vicar."
+      },
+      {
+       "answer": "He lets them keep it",
+       "steps": [
+        {
+         "who": "wilfred",
+         "says": "Did they catch any of them?",
+         "to": "anwen"
+        },
+        {
+         "who": "anwen",
+         "says": "You always said, all of them."
+        },
+        {
+         "who": "wilfred",
+         "does": "hands over",
+         "what": "sheets",
+         "to": "anwen",
+         "says": "Then it cannot be such a bad nose."
+        },
+        {
+         "who": "anwen",
+         "says": "It is a very good nose. It stays in the heap."
+        }
+       ],
+       "outcome": "They keep their nose. Somewhere there is a pickpocket who has always wondered."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-rope-in-noses",
+   "title": "How many noses is a rope?",
+   "when": "20:10",
+   "room": "Living room",
+   "app": "monetr",
+   "service": "YNAB",
+   "outcome": "The budget for crane number four has income in it, and the income has a nose.",
+   "things": {
+    "budget": {
+     "is": "the budget for a crane",
+     "like": "tablet",
+     "with": "anwen"
+    },
+    "coins": {
+     "is": "the tin with what people paid for their noses today",
+     "like": "tin",
+     "with": "wilfred"
+    }
+   },
+   "start": {
+    "anwen": {
+     "at": "sofa",
+     "sits": true
+    },
+    "wilfred": {
+     "behind": "Hall"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "anwen",
+       "says": "Income: noses. Expenses: boiler, window cleaner, rope. Number four needs a new rope."
+      },
+      {
+       "who": "wilfred",
+       "does": "comes in",
+       "to": "anwen"
+      }
+     ]
+    },
+    {
+     "who": "wilfred",
+     "does": "puts down",
+     "what": "coins",
+     "says": "Here is Saturday. Three minutes each, and everybody pays what the nose is worth to them."
+    },
+    {
+     "who": "anwen",
+     "does": "shows",
+     "what": "budget",
+     "to": "wilfred",
+     "says": "I have divided one by the other. A rope is a hundred and ten noses."
+    },
+    {
+     "who": "wilfred",
+     "says": "How many have I done?"
+    },
+    {
+     "who": "anwen",
+     "says": "Sixty-four."
+    },
+    {
+     "who": "wilfred",
+     "says": "This hand has done sixty-four noses, and now you want forty-six more.",
+     "to": "anwen"
+    },
+    {
+     "who": "petra",
+     "says": "Do ears count extra?"
+    },
+    {
+     "ask": "Where do the other noses come from?",
+     "answers": [
+      {
+       "answer": "Ears count extra",
+       "steps": [
+        {
+         "who": "wilfred",
+         "says": "Ears extra. That is only fair. They are more work."
+        },
+        {
+         "who": "anwen",
+         "says": "Then it is thirty-one people. I can shout for thirty-one people.",
+         "to": "wilfred"
+        },
+        {
+         "who": "petra",
+         "says": "Over."
+        }
+       ],
+       "outcome": "On the quay hangs a new sign: noses as before, ears extra. It is going very well."
+      },
+      {
+       "answer": "Anwen comes along and shouts",
+       "steps": [
+        {
+         "who": "anwen",
+         "says": "On Saturday I shall be beside you, and call them in."
+        },
+        {
+         "who": "wilfred",
+         "says": "You will frighten them."
+        },
+        {
+         "who": "anwen",
+         "says": "I set down thirty tons like an egg. I can set down a tourist."
+        },
+        {
+         "who": "wilfred",
+         "does": "nods"
+        }
+       ],
+       "outcome": "On Saturday there is a queue as far as the bollards. Nobody has dared to walk past."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

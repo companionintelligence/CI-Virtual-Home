@@ -10,6 +10,8 @@ import type { HomePlan, Luminaire } from '../src/scene/plan';
 import { BLADE, drawBladesPlain, FINE, MASS, QUAD, type BladeInput, type BladeLevel } from '../src/wasm/blades';
 import { bakeFast } from '../src/wasm/fastBake';
 import { drawBlades, quadsOf } from '../src/wasm/fastBlades';
+import { runWater } from '../src/wasm/fastRivers';
+import { flowPlain, type Grid, type Steps, type Tell } from '../src/wasm/rivers';
 
 const plaster: Surface = { finish: 'plaster' }, downlight = (zone: string, position: Vec3): Luminaire => ({ zone, kind: 'downlight', position, lumens: 800, facing: [0, -1, 0] });
 
@@ -35,6 +37,43 @@ describe.each(['', 'aurora', 'palms'])('home %s', (id) => {
     // It is a picture, not a blank.
     for (const channel of [0, 1]) expect(new Set(fast.atlas.data.filter((_, i) => i % 2 === channel)).size).toBeGreaterThan(100);
   }, 60_000);
+});
+
+describe('water that shapes a land', () => {
+  /** A rough land whose cells grow outward, held at a lake in it if it has one, and else along its edge. */
+  const land = (lake: boolean, kept: Grid[] = []): Tell => (grid, before) => {
+    let s = 7;
+    const random = (): number => (s = s * 1103515245 + 12345 >>> 0) / 4294967296, { n } = grid, place = (i: number): number => Math.sinh((i / (n - 1) - 0.5) * 4) * 900;
+    for (let i = 0; i < n; i++) { grid.at[i] = place(i); grid.wide[i] = (place(Math.min(n - 1, i + 1)) - place(Math.max(0, i - 1))) / 2; grid.cells[i] = before ? i / (n - 1) * (before - 1) : 0; }
+    for (let o = 0; o < n * n; o++) {
+      grid.held[o] = lake && Math.hypot(o % n - n * 0.6, Math.floor(o / n) - n * 0.4) < n / 9 ? 1 : 0; grid.h[o] = grid.held[o] ? 5 : NaN;
+      grid.rises[o] = 40 + random() * 60; grid.steep[o] = 0.4 + random() * 0.5; grid.soft[o] = o % 7 === 0 ? 0 : random();
+    }
+    kept.push({ ...grid, at: grid.at.slice(), held: grid.held.slice(), steep: grid.steep.slice() });
+  };
+  const STEPS: Steps = [[24, 9, 2], [47, 5, 3], [64, 3, 4]];
+
+  it.each([['around a lake', true], ['with nothing to hold it', false]])('runs the same with and without WebAssembly, to the last bit, %s', (_, lake) => {
+    // Here it is the kernel that ran: without it the plain version would have been compared with itself.
+    const start = vi.spyOn(WebAssembly, 'Instance'), fast = runWater(STEPS, 11, land(lake));
+    expect(start).toHaveBeenCalledOnce();
+    start.mockRestore();
+    const plain = flowPlain(STEPS, 11, land(lake));
+    expect(fast).toHaveLength(64 * 64);
+    expect(Buffer.compare(Buffer.from(fast.buffer), Buffer.from(plain.buffer))).toBe(0);
+    expect(fast.every(Number.isFinite)).toBe(true);
+    expect(Math.max(...fast)).toBeGreaterThan(Math.min(...fast) + 50);
+  });
+
+  it('lets every place drain over a slope that its rock can stand', () => {
+    const kept: Grid[] = [], h = runWater([[24, 9, 2], [48, 12, 0]], 11, land(true, kept)), { n, at, held, steep } = kept[1]!;
+    for (let j = 1; j + 1 < n; j++) for (let i = 1; i + 1 < n; i++) {
+      const o = j * n + i, around = [-n - 1, -n, -n + 1, -1, 1, n - 1, n, n + 1].map((d) => o + d);
+      if (held[o]) continue;
+      // No two places are of the same rock: each stands up to a fifth steeper than it was told.
+      expect(around.some((k) => { const fall = (h[o]! - h[k]!) / Math.hypot(at[o % n]! - at[k % n]!, at[Math.floor(o / n)]! - at[Math.floor(k / n)]!); return fall > 0 && fall < steep[o]! * 1.2 + 1e-4; })).toBe(true);
+    }
+  });
 });
 
 describe('lamplight past solids', () => {

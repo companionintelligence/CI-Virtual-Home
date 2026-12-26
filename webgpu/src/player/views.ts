@@ -77,7 +77,7 @@ export function spotsFor(site: Site, { place, hint, focus, whole, inside, aerial
   return spots;
 }
 /** Whether a camera can be at a spot: on the right side of the walls, not in anything and not under water. */
-const free = (site: Site, eye: Vec3, inside: boolean, around: number): boolean => site.air.indoors(eye) === inside && !site.space.blocked(eye[0], eye[2], eye[1], around, LENS) && !site.space.flooded(eye[0], eye[2], eye[1]);
+export const free = (site: Site, eye: Vec3, inside: boolean, around: number): boolean => site.air.indoors(eye) === inside && !site.space.blocked(eye[0], eye[2], eye[1], around, LENS) && !site.space.flooded(eye[0], eye[2], eye[1]);
 
 /** Finds where to stand to see a place well: clear of walls, furniture and leaves, with nothing in between, from its better side. Null when there is no such spot. `last` is where the camera stood before, so two stops at one place do not look the same. */
 export function findView(site: Site, place: StoryPlace, hint: CameraHint, ground: (x: number, z: number) => number, last: Vec3 | null = null, outside: Outside | null = null): StopView | null {
@@ -168,8 +168,10 @@ function hedged(leaves: readonly Growth[], eye: Vec3, focus: Vec3): number {
 /** The home from the street, or from the air: the plan's own overview, seen from the side the story asks for, or from less far round where trees are in the way. */
 function fromStreet(site: Site, hint: CameraHint, growth: readonly Growth[]): StopView {
   const { viewpoint: { eye, target } } = site.plan, { min, max } = site.box, dx = eye[0] - target[0], dz = eye[2] - target[2], run = Math.hypot(dx, dz), heading = Math.atan2(dx, dz), aerial = hint.eye === 'aerial' || hint.from === 'above';
-  const wanted = hint.from === 'left' ? -0.9 : hint.from === 'right' ? 0.35 : hint.from === 'front' ? -Math.sign(dx * dz || 1) * 0.35 : 0, k = aerial ? 1.05 : hint.framing === 'close' ? 0.72 : hint.framing === 'medium' ? 0.86 : 1, tall = growth.filter((g) => g.y + g.ry - g.foot > 2);
-  const from = (turn: number): Vec3 => { const x = target[0] + Math.sin(heading + turn) * run * k, z = target[2] + Math.cos(heading + turn) * run * k; return [x, aerial ? max[1] + run * 0.55 : Math.max(eye[1] * 0.8, site.ground(x, z) + 1.7), z]; };
+  const wanted = hint.from === 'left' ? -0.9 : hint.from === 'right' ? 0.35 : hint.from === 'front' ? -Math.sign(dx * dz || 1) * 0.35 : 0, k = aerial ? 1.05 : hint.framing === 'close' ? 0.72 : hint.framing === 'medium' ? 0.86 : 1, tall = growth.filter((g) => g.y + g.ry - g.foot > 2), { ground: land } = site.plan;
+  // A camera comes down a little for the story; on a slope from its height over the ground there, not over level 0.
+  const under = land?.kind === 'lot' && land.land ? site.ground(eye[0], eye[2]) : 0, low = under + (eye[1] - under) * 0.8;
+  const from = (turn: number): Vec3 => { const x = target[0] + Math.sin(heading + turn) * run * k, z = target[2] + Math.cos(heading + turn) * run * k; return [x, aerial ? max[1] + run * 0.55 : Math.max(low, site.ground(x, z) + 1.7), z]; };
   const hidden = (at: Vec3): number => {
     let behind = 0;
     for (const u of [0.05, 0.28, 0.5, 0.72, 0.95]) for (const v of [0.25, 0.6, 0.9]) { const p: Vec3 = [min[0] + (max[0] - min[0]) * u, min[1] + (max[1] - min[1]) * v, (min[2] + max[2]) / 2], far = Math.hypot(p[0] - at[0], p[1] - at[1], p[2] - at[2]), d: Vec3 = [(p[0] - at[0]) / far, (p[1] - at[1]) / far, (p[2] - at[2]) / far], wall = entry(site.box, at, d); if (tall.some((g) => (crossing(g, at, d) ?? Infinity) < wall)) behind++; }

@@ -13,9 +13,9 @@ export function openCaptures(world: World): void {
   const { g } = world, { house, b } = g, crowns: { x: number; z: number; r: number }[] = [];
   for (const { species, x, z, y, height, spread } of house.plants) {
     const { kind, height: usual, spread: wide } = speciesInfo(species as SpeciesName);
-    if ((kind === 'tree' || kind === 'shrub' || kind === 'hedge') && (y ?? g.grade) + height > g.grade + 1.1) crowns.push({ x, z, r: wide * (spread ?? height / usual) / 2 });
+    if ((kind === 'tree' || kind === 'shrub' || kind === 'hedge') && (y ?? house.landAt(x, z)) + height > house.landAt(x, z) + 1.1) crowns.push({ x, z, r: wide * (spread ?? height / usual) / 2 });
   }
-  const walls = [...house.levels.filter((l) => l.floor < g.grade + 2.5).flatMap((l) => l.spec.footprint.map((r) => ({ ...r, by: 1.4 }))), ...world.built.map((r) => ({ ...r, by: 1 })), ...b.colliders.filter((c) => c.max[1] > g.grade + 1.2 && c.min[1] < g.grade + 2.6).map(({ min, max }) => ({ x: min[0], z: min[2], w: max[0] - min[0], d: max[2] - min[2], by: 0.5 }))];
+  const walls = [...house.levels.flatMap((l) => l.spec.footprint.filter((r) => g.above(l.floor, r) < 2.5).map((r) => ({ ...r, by: 1.4 }))), ...world.built.map((r) => ({ ...r, by: 1 })), ...b.colliders.filter((c) => { const y = house.landAt((c.min[0] + c.max[0]) / 2, (c.min[2] + c.max[2]) / 2); return c.max[1] > y + 1.2 && c.min[1] < y + 2.6; }).map(({ min, max }) => ({ x: min[0], z: min[2], w: max[0] - min[0], d: max[2] - min[2], by: 0.5 }))];
   /** How much of the sky is hidden from a point, roughly: beside a crown as wide as it is far away, 1. */
   const hidden = ([x, z]: Vec2): number => {
     if (walls.some((r) => x > r.x - r.by && x < r.x + r.w + r.by && z > r.z - r.by && z < r.z + r.d + r.by)) return Infinity;

@@ -65,6 +65,7 @@ function lid(p: Piece, shell: Brush, color: string, dark: string): void {
   b.quad(shell, [W / 2 - 0.0004, foot, stop], [0, H - r - foot, 0], [-0.0011, 0, 0], { bake: false }); b.quad(shell, [-W / 2 + 0.0015, foot, stop], [0, H - r - foot, 0], [-0.0011, 0, 0], { bake: false });
   // The hub's status ring, as far as the holes above it let it through.
   const glow = p.paint({ finish: 'plastic', color: MINT }, 'screen'), scale = (W - 2 * r) / LID_TOP.across, dots = b.quality > 0.7 ? 6 : 4;
+  b.mark('core', p.zone, [-W / 2 + r + LID_FAN[0] * scale, H + 0.004, back + LID_FAN[1] * long / LID_TOP.deep], 0.036);
   for (const [u, v] of holes(LID_TOP)) {
     const away = Math.hypot(u - LID_FAN[0], v - LID_FAN[1]);
     if (away < 13.8 || away > 18.2) continue;

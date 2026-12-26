@@ -1,5 +1,6 @@
 import type { HomePlan } from '../../src/scene/plan';
 import type { Grid } from '../../src/light/layout';
+import { fitCorners } from './fit';
 import { DECK, FIRE, HOURS, LAMPS, PARTS, SUN, buildScene, type Scene } from './scene';
 import { baker, NOISES, prepare, WAYS, type Effort, type Pass, type Work } from './passes';
 import type { Hall } from './rays';
@@ -24,6 +25,8 @@ const AGAIN = 255;
  * view would be mixed with its darkness. So it counts as blind if this share of its view, of 255, ends within an arm's length. The dark under low furniture is in view and stays.
  */
 const SHUT = 237;
+/** What the light in such a gap says about the face around it. */
+const HARDLY = 0.08;
 /**
  * Nothing in the open ever sees the back of a closed body. A point of a mesh that lost more of its rays than this lies in one, among whatever else is in there, such as the end
  * of a rail in its post or the foot of a case in the floor. So it also tries places further along its surface, at these distances in metres.
@@ -78,14 +81,19 @@ async function lookFurther({ scene: { at, inward, points }, blind, place }: Work
   await look(FURTHER.length + 1);
 }
 
-/** Marks the points of walls and ceilings that lie in a gap. */
-function findShut({ scene: { texels, facing }, blind, closed }: Work): void {
+/** Marks the points of walls and ceilings that lie in a gap. On a slope also those that soil closes in: the rays that do not end in it right away slip along between it and the wall. The ground inside a garden wall is like them. */
+function findShut({ scene: { texels, facing, lies, ground, built }, blind, closed }: Work): void {
+  if (lies) {
+    const lost = (p: number): boolean => closed[p]! + blind[p]! >= SHUT && blind[p]! > 0;
+    for (const p of texels) if (p >= 0 && facing[p * 3 + 1]! < 0.5 && lost(p)) blind[p] = AGAIN - 1;
+    built.forEach((there, i) => { if (there || lost(ground + i)) blind[ground + i] = AGAIN - 1; });
+  }
   for (const p of texels) if (p >= 0 && facing[p * 3 + 1]! < 0.5 && closed[p]! >= SHUT) blind[p] = AGAIN - 1;
 }
 
 /** Points that see nothing sound take the light of the nearest one that does: on the same chart, along the same mesh, or on the ground. */
 function findNeighbors({ starts, near }: Joined, { scene, blind, stand }: Work): void {
-  const { texels, width, slots, grid, ground } = scene;
+  const { texels, width, slots, grid, ground, at } = scene;
   const spread = (points: Int32Array, w: number, h: number): void => {
     let edge: number[] = [];
     const taken = new Uint8Array(points.length);
@@ -114,9 +122,16 @@ function findNeighbors({ starts, near }: Joined, { scene, blind, stand }: Work):
   let edge: number[] = [];
   for (let p = 0; p < scene.points; p++) if (starts[p + 1]! > starts[p]! && blind[p]! < BLIND) edge.push(p);
   for (let round = 0; edge.length > 0 && round < 12; round++) {
-    const next: number[] = [];
-    for (const p of edge) for (let i = starts[p]!; i < starts[p + 1]!; i++) { const q = near[i]!; if (blind[q]! >= BLIND && blind[q]! < 255) { stand[q] = stand[p]!; blind[q] = 255; next.push(q); } }
-    edge = next;
+    // The nearest one: beneath the rim of a plate on a plate that is another dark one, not one out in the light.
+    const next = new Map<number, number>();
+    for (const p of edge) for (let i = starts[p]!; i < starts[p + 1]!; i++) {
+      const q = near[i]!;
+      if (blind[q]! < BLIND || blind[q] === 255) continue;
+      const far = Math.hypot(at[p * 3]! - at[q * 3]!, at[p * 3 + 1]! - at[q * 3 + 1]!, at[p * 3 + 2]! - at[q * 3 + 2]!);
+      if (far < (next.get(q) ?? Infinity)) { next.set(q, far); stand[q] = stand[p]!; }
+    }
+    for (const q of next.keys()) blind[q] = 255;
+    edge = [...next.keys()];
   }
 }
 
@@ -150,6 +165,7 @@ function finish(joined: Joined, work: Work, seconds: Record<string, number>): Ba
   const light = new Float32Array(width * rows * PARTS), leaning = new Float32Array(width * rows * 8);
   for (let c = 1; c < slots.length / 4; c++) layChart(c);
   smoothMeshes(joined, work);
+  fitMeshes(joined, work, total);
   const read = (points: Int32Array): Float32Array => { const own = new Float32Array(points.length * PARTS); points.forEach((p, i) => { if (p >= 0) for (let k = 0; k < PARTS; k++) own[i * PARTS + k] = total(stand[p]!, k); }); return own; };
   const land = Array.from({ length: grid.columns * grid.rows }, (_, i) => ground + i), grown = nearest(canopy.map((p) => (p >= 0 && blind[p]! < BLIND ? p : -1)), grid.columns, grid.rows);
   return { scene, texels: light, ways: leaning, vertices: vertices.map(read), ground: read(Int32Array.from([...land, ...(grown ?? land)])), grid, seconds: { ...seconds } };
@@ -223,6 +239,16 @@ function smoothMeshes({ starts, near }: Joined, { out, noise, blind }: Work): vo
     }
   });
   for (const p of sound) for (let k = p * PARTS; k < (p + 1) * PARTS; k++) out[k] = next[k]!;
+}
+
+const clamp = (v: number): number => Math.min(1, Math.max(0, v));
+/** Light at the corners of meshes that makes their faces look right. What nobody can see hardly counts, and what is hard to see counts less by degrees: at a sharp limit every second face would fall on its other side. */
+function fitMeshes({ starts, near }: Joined, { scene: { within, facing }, out, direct, blind, closed }: Work, total: (p: number, k: number) => number): void {
+  const count = within.from + within.count, light = new Float32Array(count * PARTS);
+  if (within.count === 0) return;
+  for (let p = 0; p < count; p++) for (let k = 0; k < PARTS; k++) light[p * PARTS + k] = total(p, k);
+  fitCorners(within, { starts: starts.subarray(0, within.from + 1), near }, light, PARTS, (p) => { const seen = clamp((BLIND + 12 - blind[p]!) / 24); return blind[p]! >= AGAIN - 1 ? 0 : seen * (1 - (1 - HARDLY) * clamp((closed[p]! - SHUT + 16) / 24)); }, facing);
+  for (let p = 0; p < within.from; p++) if (blind[p] !== 255) for (let k = 0; k < PARTS; k++) out[p * PARTS + k] = light[p * PARTS + k]! - (k >= LAMPS && k < SUN ? direct[p * PARTS + k]! : 0);
 }
 
 /** Evens out what is left of the noise between neighbors that differ no more than it explains. */

@@ -30,13 +30,13 @@ export function ceilingFan(p: Piece): void {
     for (let i = 0; i <= steps; i++) { const a = i / steps * Math.PI; outline.push([half * Math.cos(a), tip - half * 0.55 + half * 0.55 * Math.sin(a)]); }
   }
   const phase = p.random() * 360 / n;
-  for (let i = 0; i < n; i++) b.place([0, y + 0.004, 0], phase + i * 360 / n, () => {
+  b.turning('fan', [0, y, 0], [0, 1, 0], () => { for (let i = 0; i < n; i++) b.place([0, y + 0.004, 0], phase + i * 360 / n, () => {
     b.place([0, 0, 0], 0, () => {
       slab(b, blade, outline, 0, 0.0075, { bevel: 0.0022, bottom: true });
       if (!three) for (const x of [-0.02, 0.02]) for (const z of [root + 0.018, root + 0.05]) b.lathe(metal, [x, -0.0052, z], [[0, -0.002], [0.0045, -0.0012], [0.005, 0.0004]], 8);
     }, { roll: three ? 10 : 12 });
     if (!three) b.sweep(metal, [[-0.016, 0.0022], [0.016, 0.0022], [0.016, -0.0022], [-0.016, -0.0022]], [[0, -0.018, r * 0.9], [0, -0.012, r + 0.03], [0, -0.0035, root + 0.02], [0, -0.0035, root + 0.075]], { up: [0.2, 1, 0], caps: true });
-  });
+  }); });
   const opal = p.paint({ finish: 'porcelain', color: '#f6efe0' }, 'shade'), low = y - 0.05;
   if (classic(p)) { b.lathe(metal, [0, low, 0], [[0.092, -0.022], [0.099, -0.018], [0.099, -0.006], [0.07, 0.002]], 28); b.lathe(opal, [0, low, 0], [[0, -0.098], [0.04, -0.092], [0.075, -0.07], [0.093, -0.038], [0.0945, -0.02]], 26); ball(b, metal, [0, low - 0.101, 0], 0.0065, 8); }
   else { b.lathe(metal, [0, low, 0], [[r * 0.84, -0.018], [r * 0.9, -0.015], [r * 0.9, 0], [r * 0.7, 0.004]], 28); b.lathe(opal, [0, low, 0], [[0, -0.034], [r * 0.5, -0.032], [r * 0.76, -0.026], [r * 0.85, -0.016]], 26); }

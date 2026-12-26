@@ -71,10 +71,13 @@ export function momentCard(story: Story, beat: Beat, watch: () => void, close: (
     h('div', { class: 'card-actions' }, h('button', { type: 'button', class: 'btn primary', on: { click: watch } }, icon('play'), h('span', null, 'Watch this moment')), h('button', { type: 'button', class: 'btn', on: { click: close } }, h('span', null, 'Close'))));
 }
 
-export interface StartActions { start(sound: boolean): void; startWith(person: Person): void; /** Someone is pointed at, or nobody any more. */ meet(person: Person | null): void; look(): void }
+export interface StartActions { start(sound: boolean): void; startWith(person: Person): void; /** Someone is pointed at, or nobody any more. */ meet(person: Person | null): void; look(): void; /** People act one of the stories out. */ watch?(): void }
+/** The people of a story, each with what they do. */
+const peopleOf = (people: readonly Person[], label: string, actions: StartActions): HTMLElement => h('div', { class: 'people', role: 'group', 'aria-label': label }, ...people.map((p) => h('button', { type: 'button', class: 'person', style: `--person:var(--chart-${p.colour})`, disabled: !p.start, 'data-person': p.id, on: { click: () => actions.startWith(p), pointerenter: () => actions.meet(p), pointerleave: () => actions.meet(null), focus: () => actions.meet(p), blur: () => actions.meet(null) } }, h('b', null, p.name), h('span', null, `${p.age}, ${p.work ?? p.role.toLowerCase()}`))));
 /** What a visitor sees first. `from` is the stop a shared link opens at. */
 export function startCard(story: Story, from: Beat | null, actions: StartActions): HTMLElement {
   const voiced = story.clips !== undefined, stops = story.beats.filter((b) => !b.aside).length, people = story.people ?? [];
+  if (story.life) return lifeStart(story, from, actions);
   const main = from ? 'Play from here' : 'Start the tour';
   return h('article', { class: 'card glass card-start', 'aria-labelledby': 'start-title' },
     h('div', { class: 'card-scroll' },
@@ -82,13 +85,31 @@ export function startCard(story: Story, from: Beat | null, actions: StartActions
       h('h2', { id: 'start-title', class: 'hook', tabindex: -1 }, ...whole(from ? from.title : story.tagline)),
       paragraph(story.label, 'fiction'),
       from ? paragraph(from.body, 'card-text') : null,
-      people.length > 0 && h('div', { class: 'people', role: 'group', 'aria-label': 'Start with one person' }, ...people.map((p) => h('button', { type: 'button', class: 'person', style: `--person:var(--chart-${p.colour})`, disabled: !p.start, 'data-person': p.id, on: { click: () => actions.startWith(p), pointerenter: () => actions.meet(p), pointerleave: () => actions.meet(null), focus: () => actions.meet(p), blur: () => actions.meet(null) } }, h('b', null, p.name), h('span', null, `${p.age}, ${p.work ?? p.role.toLowerCase()}`)))),
+      people.length > 0 && peopleOf(people, 'Start with one person', actions),
       h('details', { class: 'about-story' }, h('summary', null, story.kind === 'family' ? 'About this family' : 'About this office'), h('p', null, story.about), ...story.fine.map((t) => paragraph(t, 'hint')))),
     h('div', { class: 'card-actions' },
       voiced && h('button', { type: 'button', class: 'btn primary', on: { click: () => actions.start(true) } }, icon('sound'), h('span', null, `${main} with sound`)),
       h('button', { type: 'button', class: voiced ? 'btn' : 'btn primary', on: { click: () => actions.start(false) } }, icon('play'), h('span', null, voiced ? 'With captions only' : main)),
+      actions.watch && h('button', { type: 'button', class: 'btn', on: { click: () => actions.watch!() } }, icon('scene'), h('span', null, 'Watch a scene')),
       h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, h('span', null, 'Look around')),
       h('span', { class: 'card-length' }, `${stops} stops`)));
+}
+
+/** The same for a life: who they are, in one sentence, and two ways through their year. */
+function lifeStart(story: Story, from: Beat | null, actions: StartActions): HTMLElement {
+  const people = story.people ?? [], about = story.about.split(/\n\s*\n/);
+  return h('article', { class: 'card glass card-start card-life', 'aria-labelledby': 'start-title' },
+    h('div', { class: 'card-scroll' },
+      h('h2', { id: 'start-title', class: 'hook', tabindex: -1 }, ...whole(from ? from.title : story.title)),
+      paragraph(story.label, 'fiction'),
+      paragraph(from ? from.told?.when : story.tagline, 'card-text'),
+      people.length > 1 && h('h3', { class: 'life-people' }, 'Or the year of one of them'),
+      people.length > 1 && peopleOf(people, 'The year of one person', actions),
+      h('details', { class: 'about-story' }, h('summary', null, 'How they came to be here'), ...about.map((text) => h('p', null, text)), ...story.fine.map((t) => paragraph(t, 'hint')))),
+    h('div', { class: 'card-actions' },
+      h('button', { type: 'button', class: 'btn primary', on: { click: () => actions.start(false) } }, icon('play'), h('span', null, from ? 'Begin here' : 'Walk through the year')),
+      h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, h('span', null, 'Look around')),
+      h('span', { class: 'card-length' }, 'About five minutes')));
 }
 
 export interface EndActions { again(): void; look(): void }

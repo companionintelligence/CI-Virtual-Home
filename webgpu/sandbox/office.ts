@@ -1,6 +1,9 @@
 // A whole office: ?office=<id>, one of the list in src/scene/office. &room=<name or zone> stands in a room, &stop=desk|table|studio|server where a story is told.
+import { bring } from '../src/scene/furniture/things';
 import { OFFICES, planOffice } from '../src/scene/office';
 import { query, stage } from './stage';
+
+await bring('all');
 
 type At = [number, number, number];
 const id = query.get('office') ?? OFFICES[0]!.id, t0 = performance.now(), plan = planOffice(id), planned = Math.round(performance.now() - t0);

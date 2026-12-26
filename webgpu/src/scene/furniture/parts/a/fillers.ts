@@ -1,4 +1,5 @@
 import type { Brush, Vec2, Vec3 } from '../../../geometry/MeshBuilder';
+import { blend, lightnessOf } from '../../../house/surfaces';
 import type { Piece } from '../../kit';
 import { silhouette } from '../c/vessels';
 import type { Opening } from './joinery';
@@ -11,19 +12,35 @@ const between = (random: () => number, a: number, c: number): number => a + (c -
 
 const quiet = ({ random, palette }: Piece): boolean => random() < (palette.style === 'modern' || palette.style === 'scandi' ? 0.74 : 0.64);
 
-/** Books standing in a row from `x0` toward `x1`, spines to +Z. Returns where the row ends. */
-export function books(k: Shop, p: Piece, x0: number, x1: number, y: number, room: number, z1: number, depth: number): number {
-  const { random, palette } = p, paper = k.paint({ finish: 'paper', color: '#e6dfce' }), gilt = k.paint({ finish: 'brass' }), run = Math.floor(random() * 3), tall = Math.min(room - 0.025, between(random, 0.2, 0.27)), own = [palette.accent, palette.fabric2.color ?? palette.accent];
-  let x = x0, color = '', left = 0;
+/**
+ * Books standing in a row from `x0` toward `x1`, spines to +Z. Some were pushed in further than others, some carry a title, and where one was taken out, or where the
+ * row ends in the open, the next one leans. Returns where the row ends.
+ */
+export function books(k: Shop, p: Piece, x0: number, x1: number, y: number, room: number, z1: number, depth: number, /** Nothing stands behind the last one. */ open = true): number {
+  const { random, palette } = p, paper = k.paint({ finish: 'paper', color: '#e6dfce' }), gilt = k.paint({ finish: 'brass' }), run = Math.floor(random() * 3), tall = Math.min(room - 0.025, between(random, 0.2, 0.27)), own = [palette.accent, palette.fabric2.color ?? palette.accent], near = y < 1.75;
+  let x = x0, color = '', left = 0, height = 0, count = 0, still = 3 + Math.floor(random() * 9);
   while (x < x1 - 0.012) {
     // Sets share a quiet binding; a strong one stands alone.
     if (left-- <= 0) { const plain = quiet(p); color = plain ? pick(QUIET, random) : random() < 0.25 ? pick(own, random) : pick(STRONG, random); left = plain ? Math.floor(random() * (run + 2)) : 0; }
-    const t = Math.min(x1 - x, between(random, 0.014, 0.042)), h = tall * between(random, 0.78, 1), d = Math.min(depth, h * between(random, 0.66, 0.8)), back = z1 - d, cover = k.paint({ finish: random() < 0.3 ? 'leather' : 'cotton', color }), front = z1 - random() * 0.012, last = x + t >= x1 - 0.012;
-    k.sheet(cover, 2, 1, (u, v) => [x + t * u, y + h * v, front - 0.0035 * Math.pow(2 * u - 1, 2)]);
-    k.mesh(cover, [[x, y, back], [x, y, front - 0.0035], [x, y + h, front - 0.0035], [x, y + h, back], [x + t, y, front - 0.0035], [x + t, y, back], [x + t, y + h, back], [x + t, y + h, front - 0.0035]], [[0, 0], [d, 0], [d, h], [0, h], [0, 0], [d, 0], [d, h], [0, h]], [0, 0, 0, 0, 1, 1, 1, 1], [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7], [0.55, 0.8, 0.9, 0.6, last ? 1 : 0.7, 0.5, 0.6, last ? 1 : 0.85]);
-    if (y < 1.5) k.b.quad(paper, [x + 0.002, y + h - 0.0012, front - 0.004], [t - 0.004, 0, 0], [0, 0, back - front + 0.006], { bake: false });
-    if (t > 0.022 && random() < 0.5) for (const v of [0.16, 0.8]) k.b.quad(gilt, [x + t * 0.12, y + h * v, front + 0.0006], [t * 0.76, 0, 0], [0, 0.0035, 0], { bake: false });
-    x += t + 0.0008;
+    const t = Math.min(x1 - x, random() < 0.34 ? between(random, 0.009, 0.017) : between(random, 0.016, 0.044)), h = tall * between(random, 0.74, 1), d = Math.min(depth - 0.012, h * between(random, 0.62, 0.8)), front = z1 - random() * 0.01 - (random() < 0.22 ? 0.006 + random() * 0.014 : 0), back = front - d, cover = k.paint({ finish: random() < 0.3 ? 'leather' : random() < 0.4 ? 'paper' : 'cotton', color }), last = x + t >= x1 - 0.012;
+    const tilt = count > 1 && height > 0.1 && (last ? open && random() < 0.62 : count >= still) ? between(random, 7, 17) : 0, slope = tilt * Math.PI / 180, along = Math.min(h, height / Math.cos(slope)) * Math.sin(slope), leans = tilt > 0 && x + along + t < x1 + (last ? 0.04 : -0.06);
+    if (count >= still) still = count + 5 + Math.floor(random() * 14);
+    if (leans) x += along + 0.001;
+    const bind = (x: number, y: number): void => {
+      k.sheet(cover, 2, 1, (u, v) => [x + t * u, y + h * v, front - 0.004 * Math.pow(2 * u - 1, 2)]);
+      k.mesh(cover, [[x, y, back], [x, y, front - 0.004], [x, y + h, front - 0.004], [x, y + h, back], [x + t, y, front - 0.004], [x + t, y, back], [x + t, y + h, back], [x + t, y + h, front - 0.004]], [[0, 0], [d, 0], [d, h], [0, h], [0, 0], [d, 0], [d, h], [0, h]], [0, 0, 0, 0, 1, 1, 1, 1], [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7], [0.55, 0.8, 0.9, 0.6, last || leans ? 1 : 0.7, 0.5, 0.6, last || leans ? 1 : 0.85]);
+      if (y < 1.5) k.b.quad(paper, [x + 0.0018, y + h - 0.0025, front - 0.0055], [t - 0.0036, 0, 0], [0, 0, back - front + 0.008], { bake: false });
+      const mark = random();
+      if (t > 0.022 && mark < 0.34) for (const v of [0.16, 0.8]) k.b.quad(gilt, [x + t * 0.12, y + h * v, front + 0.0006], [t * 0.76, 0, 0], [0, 0.003, 0], { bake: false });
+      else if (near && t > 0.013 && mark < 0.8) {
+        // A title runs down the spine in two or three words, or stands on a label.
+        const bright = lightnessOf(color) > 0.5, ink = k.paint({ finish: 'paper', color: blend(color, bright ? '#3b342d' : '#e9dfc8', 0.62) }), wide = Math.min(0.0062, t * 0.24);
+        if (t > 0.026 && mark > 0.66) { const label = k.paint({ finish: 'paper', color: bright ? '#5a3a30' : '#e6dcc6' }), text = k.paint({ finish: 'paper', color: bright ? '#e9dfc8' : '#4a4038' }); k.b.quad(label, [x + t * 0.1, y + h * 0.66, front + 0.0005], [t * 0.8, 0, 0], [0, h * 0.15, 0], { bake: false }); for (const v of [0.705, 0.755]) k.b.quad(text, [x + t * 0.24, y + h * v, front + 0.0011], [t * (v > 0.73 ? 0.52 : 0.36), 0, 0], [0, 0.0034, 0], { bake: false }); }
+        else for (let from = 0.9, words = 1 + Math.floor(random() * 3); words > 0; words--) { const long = between(random, 0.09, 0.2); k.b.quad(ink, [x + t / 2 - wide / 2, y + h * (from - long), front + 0.0006], [wide, 0, 0], [0, h * long, 0], { bake: false }); from -= long + 0.03; }
+      }
+    };
+    if (leans) k.at([x, y, 0], () => bind(0, 0), { roll: tilt }); else bind(x, y);
+    x += t * (leans ? Math.cos(slope) : 1) + 0.0008; height = leans ? h * Math.cos(slope) : h; count++;
   }
   k.block([x0, y, z1 - depth * 0.7], [x, y + tall * 0.8, z1 - 0.01]);
   return x;
@@ -155,7 +172,8 @@ export function furnishShelf(k: Shop, p: Piece, bay: Opening, wanted: Mood, lean
   if (mood === 'linen') { const n = Math.max(1, Math.round(w / 0.4)), each = w / n; for (let i = 0; i < n; i++) linens(k, p, x0 + each * i + 0.03, x0 + each * (i + 1) - 0.03, y0, z0 + 0.02, z1 - 0.03, Math.max(2, Math.min(6, Math.floor((h - 0.06) / 0.036 * between(random, 0.6, 1))))); return; }
   if (mood === 'books' ? roll < 0.86 : roll < 0.62) {
     const end = books(k, p, x0 + 0.004 + (random() < 0.3 ? random() * w * 0.2 : 0), x0 + w * (mood === 'books' ? between(random, 0.62, 0.97) : between(random, 0.35, 0.7)), y0, h, z1 - 0.025, d - 0.02), space = x1 - end;
-    if (space > 0.2) ornament(k, p, end + space / 2, y0, (z0 + z1) / 2 + 0.02, Math.min(space, h, 0.3)); else if (space > 0.13 && h > 0.2) pot(k, k.paint({ finish: 'ceramic', color: pick(['#d9d2c4', '#8a9a8c', '#c9a27c', '#4b5358'], random) }), [end + space / 2, y0, (z0 + z1) / 2 + 0.02], pick(VASES, random).map(([r, y]): Vec2 => [r * 0.72, Math.min(y, h - 0.05) * 0.86]), 14);
+    if (space > 0.17 && h > 0.16 && random() < 0.36) pile(k, p, end + space / 2, y0, (z0 + z1) / 2 + 0.02, 2 + Math.floor(random() * 3), Math.min(0.17, space * 0.78, d * 0.7));
+    else if (space > 0.2) ornament(k, p, end + space / 2, y0, (z0 + z1) / 2 + 0.02, Math.min(space, h, 0.3)); else if (space > 0.13 && h > 0.2) pot(k, k.paint({ finish: 'ceramic', color: pick(['#d9d2c4', '#8a9a8c', '#c9a27c', '#4b5358'], random) }), [end + space / 2, y0, (z0 + z1) / 2 + 0.02], pick(VASES, random).map(([r, y]): Vec2 => [r * 0.72, Math.min(y, h - 0.05) * 0.86]), 14);
     return;
   }
   const n = w > 0.55 ? 2 : 1;
@@ -175,7 +193,7 @@ export function ornament(k: Shop, p: Piece, x: number, y: number, z: number, roo
 const rim = (k: Shop, brush: Brush, [x, y, z]: Vec3, r: number, n: number): void => k.loft(brush, [r, r - 0.002].map((a) => level(oval(a, a, n), y).map(([u, v, c]): Vec3 => [u + x, v, c + z])), { flat: 0 });
 /** A clear glass standing at `at`, filled to `fill` of its height with water. */
 export function tumbler(k: Shop, [x, y, z]: Vec3, fill: number, r = 0.034, h = 0.1): void {
-  const glass = k.paint({ finish: 'gloss', color: '#e4eeec' }, 'glass'), base = k.paint({ finish: 'gloss', color: '#c9d8d6' }), n = 14;
+  const glass = k.paint({ finish: 'gloss', color: '#e4eeec' }, 'glass'), base = k.paint({ finish: 'gloss', color: '#c9d8d6' }), n = k.b.quality < 0.75 ? 14 : 17;
   k.loft(glass, ([[r * 0.86, 0.004], [r * 0.93, h * 0.5], [r, h]] as const).map(([a, b]) => level(oval(a, a, n), y + b).map(([u, v, c]): Vec3 => [u + x, v, c + z])));
   k.turned(base, [x, y, z], [[r * 0.8, 0], [r * 0.87, 0.003], [r * 0.87, 0.008]], { segments: n, along: false, last: 'hard' }); rim(k, base, [x, y + h, z], r, n);
   if (fill > 0) k.loft(k.paint({ finish: 'gloss', color: '#d5e4e4' }, 'glass'), [level(oval(r * 0.92, r * 0.92, n), y + h * fill), level(oval(r * 0.3, r * 0.3, n), y + h * fill)].map((l) => l.map(([u, v, c]): Vec3 => [u + x, v, c + z])), { flat: 0, last: 'soft' });

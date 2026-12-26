@@ -4,7 +4,7 @@ import type { Rect } from '../../schema/HomeSpec';
 import type { House, HouseLevel } from '../context';
 import { PARTITION, SLAB, WALL_IN } from '../metric';
 import type { Stairs } from '../types';
-import { doorsOf, perimeter } from '../walls';
+import { doorsOf, perMetre, perimeter, underGable } from '../walls';
 
 /** What every flight keeps to: the highest riser, the shallowest going, and the clear height over a tread. */
 export const STAIR = { riser: 0.19, going: 0.25, headroom: 2 } as const;
@@ -64,7 +64,8 @@ export class Storey {
       const wall = rects.find((r) => (e.side === 'N' || e.side === 'S' ? r.x <= e.from + 0.01 && r.x + r.w >= e.to - 0.01 : r.z <= e.from + 0.01 && r.z + r.d >= e.to - 0.01) && [r.x, r.z, r.x + r.w, r.z + r.d].some((v) => Math.abs(v - e.line) < 0.01))?.h ?? knee;
       const strip = (deep: number): Rect => (e.side === 'N' ? { x: e.from, z: e.line, w: e.to - e.from, d: deep } : e.side === 'S' ? { x: e.from, z: e.line - deep, w: e.to - e.from, d: deep } : e.side === 'W' ? { x: e.line, z: e.from, w: deep, d: e.to - e.from } : { x: e.line - deep, z: e.from, w: deep, d: e.to - e.from });
       this.each(strip(WALL_IN), (i) => { this.flags[i]! &= ~INDOORS; });
-      if (wall !== undefined && wall < STAIR.headroom) this.each(strip((STAIR.headroom - wall) * 1.1), (i) => { this.flags[i]! |= LOW; });
+      // Under a gable there is no slope. A design has measured its own stairs against the real slopes.
+      if (wall !== undefined && wall < STAIR.headroom && !house.spec.asDrawn && underGable(house.spec.roofs ?? [], level, e.side, e.line, (e.from + e.to) / 2) === null) this.each(strip((STAIR.headroom - wall) * perMetre(house.spec.roofs ?? [], level)), (i) => { this.flags[i]! |= LOW; });
     }
     for (const p of partitions) {
       const [ax, az] = p.from, [bx, bz] = p.to, len = Math.hypot(bx - ax, bz - az), rot = Math.atan2(bx - ax, bz - az) * 180 / Math.PI;
@@ -81,7 +82,8 @@ export class Storey {
     for (const room of level.rooms) if (Math.abs(room.floor - level.floor) > 0.02) this.each(room.bounds, (i) => { this.flags[i]! |= RAISED; });
     for (const room of level.rooms) for (const item of room.spec.items ?? []) {
       const { at, rot = 0 } = item as { at?: Vec2; rot?: number }, def = PIECES[item.type];
-      if (!at || (def?.mount !== undefined && def.mount !== 'floor') || typeof item.y === 'number') continue;
+      // A lift runs on the stair itself.
+      if (!at || item.type === 'stair-lift' || (def?.mount !== undefined && def.mount !== 'floor') || typeof item.y === 'number') continue;
       const size = (key: string, usual: number): number => { const v = (item as Record<string, unknown>)[key]; return typeof v === 'number' ? v : usual; }, r = size('r', 0), w = size('w', r > 0 ? r * 2 : def?.size[0] ?? 0.5), d = size('d', r > 0 ? r * 2 : def?.size[2] ?? 0.5), top = size('h', def?.size[1] ?? 0.9);
       this.each(boxOf(at, rot, w / 2, -d / 2, d / 2), (i) => { this.tops[i] = Math.max(this.tops[i]!, top); });
     }

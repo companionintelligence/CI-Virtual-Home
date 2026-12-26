@@ -1,10 +1,11 @@
-import type { Brush, MeshBuilder, Surface, Vec2, Vec3 } from '../../geometry/MeshBuilder';
+import type { Brush, MeshBuilder, Surface, Vec2, Vec3, Zone } from '../../geometry/MeshBuilder';
 import { hedgeAlong } from '../../foliage/species';
 import { foliage } from './planting';
 import { hashOf } from '../../furniture/registry';
 import { distanceToOutline, insideOutline } from '../../landscape/outline';
 import { storeyFenced } from '../stairs/guards';
 import { COURSED, blend, lightnessOf, woodFinish } from '../surfaces';
+import { LAID } from './earthworks';
 import { lineOf, outlineOf, type Entry, type Garden, type Item } from './garden';
 import { facing } from './raised';
 import { buildRail } from './rails';
@@ -17,18 +18,58 @@ export const isBlock = (item: Item): boolean => item.type === 'wall-low' && (ite
 export const wallTopOf = (g: Garden, item: Item, base: number): number => { const h = item.h ?? 0.6; return item.y === undefined && h >= 2.45 ? g.house.spec.lift(h) : base + h; };
 
 /** Whether an item keeps people out: a hedge, a fence or a wall above the hip. */
-export const closes = (item: Item): boolean => item.type === 'hedge' ? (item.h ?? 1) > 0.7 : item.type === 'fence' ? (item.h ?? FENCE[item.style ?? 'picket']?.[0] ?? 1) > 0.6 : item.type === 'wall-low' && (item.h ?? 0.6) > 0.75;
+export const closes = (item: Item): boolean => item.type === 'garden-wall' || (item.type as string) === 'railings' || ((item.type as string) === 'field-wall' && (item.h ?? 1) > 0.75) || (item.type === 'hedge' ? (item.h ?? 1) > 0.7 : item.type === 'fence' ? (item.h ?? FENCE[item.style ?? 'picket']?.[0] ?? 1) > 0.6 : item.type === 'wall-low' && (item.h ?? 0.6) > 0.75);
 
 export function buildBarriers(g: Garden): void {
   // A fence drawn on an upper floor is the railing of its stairwell.
-  for (const entry of cornered(g.entries.filter(({ item }) => !storeyFenced(g.house, item) && !inPool(g, item))).flatMap((e) => parted(g, e))) withHouse(g, entry.item, () => buildBarrier(g, entry));
+  for (const entry of cornered(g.entries.filter(({ item }) => !storeyFenced(g.house, item) && !inPool(g, item))).flatMap((e) => parted(g, e))) withHouse(g, entry.item, () => { raiseBarrier(g, entry); });
+}
+/** Builds a barrier on the ground as it lies: stepped, or along the slope. */
+export function raiseBarrier(g: Garden, whole: Entry): void {
+  for (const entry of stepped(g, whole)) if (follows(g, entry)) g.over(() => { buildBarrier(g, entry); }); else buildBarrier(g, entry);
 }
 
-/** A hedge drawn across a drive leaves room for the car. */
+/** What goes down a slope in level pieces, and how much one may lie over the next: brick and boarded fences do, whatever is rendered, laid dry, clipped or railed goes along with the slope. */
+const STEPS: Readonly<Record<string, number>> = { privacy: 2, 'slat-h': 2, glass: 1.8, brick: 2.4, ashlar: 2.4, timber: 2 };
+const stepOf = (item: Item): number | undefined => (item.type === 'fence' ? STEPS[item.style ?? 'picket'] : item.type === 'wall-low' ? STEPS[item.surface as string | undefined ?? 'stucco'] : undefined);
+/** Whether a barrier stands on the open ground of a sloping lot, for most of its way: one place alone, a terrace it crosses in the middle say, tells nothing about the rest. */
+const onLand = (g: Garden, item: Item): boolean => {
+  if (item.y !== undefined || !g.house.land || g.lying) return false;
+  const line = lineOf({ ...item, meander: undefined }), long = line.length > 1 ? lengthOf(line) : 0, n = Math.max(2, Math.min(24, Math.ceil(long)));
+  return long > 0.02 && Array.from({ length: n }, (_, k) => along(line, long * (k + 0.5) / n).at).filter(([x, z]) => Math.abs(g.standAt(x, z) - g.house.landAt(x, z)) < LAID + 0.03).length * 2 > n;
+};
+/** Whether a barrier is built as on level ground and then laid over the slope. */
+const follows = (g: Garden, { item }: Entry): boolean => !isBlock(item) && stepOf(item) === undefined && onLand(g, item);
+/** A barrier that steps, as one level piece for each bay: every one stands on the highest ground under it, and its foot closes the gap below. */
+function stepped(g: Garden, entry: Entry): Entry[] {
+  const { item, i } = entry, bay = stepOf(item);
+  if (bay === undefined || !onLand(g, item)) return [entry];
+  const line = lineOf(item, g.random(i)), out: Entry[] = [];
+  for (let k = 0; k + 1 < line.length; k++) {
+    const p = line[k]!, q = line[k + 1]!, l = gap(p, q), n = Math.max(1, Math.round(l / bay));
+    let from = 0;
+    for (let m = 1; m <= n; m++) {
+      const highest = (a: number, c: number): number => Math.max(...[0, 0.25, 0.5, 0.75, 1].map((t) => g.standAt(...toward(p, q, (a + (c - a) * t) / n))));
+      // Bays at one height stay one piece.
+      if (m < n && Math.abs(highest(from, m) - highest(m, m + 1)) < 0.03) continue;
+      const y = highest(from, m);
+      out.push({ item: { ...item, path: [toward(p, q, from / n), toward(p, q, m / n)].map(([x, z]): [number, number] => [x, z]), from: undefined, to: undefined, smooth: undefined, meander: undefined, y }, i: i + out.length / 64 });
+      from = m;
+    }
+  }
+  return out;
+}
+/** The lowest ground under a line. */
+const lowest = (g: Garden, line: Outline): number => Math.min(...line.flatMap((p, k) => { const q = line[k + 1] ?? p; return [0, 0.5].map((t) => g.groundAt(...toward(p, q, t))); }));
+
+
+/** A hedge drawn across a drive leaves room for the car, and one with `gaps` a way through at each of them. */
 function parted(g: Garden, entry: Entry): Entry[] {
   const { item, i } = entry, path = item.type === 'hedge' && item.path?.map((p): Vec2 => [p[0]!, p[1]!]);
   if (!path || path.length < 2) return [entry];
   const drives = g.entries.filter((e) => e.item.type === 'driveway').map((e) => outlineOf(e.item)), points = resample(path, 0.1), free = points.map((p) => !drives.some((o) => insideOutline(o, p[0], p[1])));
+  const { gaps = [] } = item as { gaps?: { at: number; w: number }[] }, long = lengthOf(path);
+  for (const { at, w } of gaps) { if (at < 0 || at > long) g.problem(`hedge ${i}: the gap at ${at} lies outside its ${long.toFixed(1)} m`); points.forEach((_, k) => { if (Math.abs(long * k / (points.length - 1) - at) < w / 2 - 0.2) free[k] = false; }); }
   if (free.every(Boolean)) return [entry];
   const runs: Vec2[][] = [];
   free.forEach((yes, k) => { if (!yes) return; if (k === 0 || !free[k - 1]) runs.push([]); runs.at(-1)!.push(points[k]!); });
@@ -87,7 +128,7 @@ function gardenWall(g: Garden, entry: Entry, material: string, t: number, cap?: 
   if (!found) return;
   const { line, closed } = found, long = lengthOf(line, closed), middle = along(line, long / 2).at, zone = house.yardAt(middle[0], middle[1]), base = g.standAt(middle[0], middle[1], item.y), top = Math.max(base + 0.05, wallTopOf(g, item, base)), h = top - base;
   // Lifted off the ground it is a beam, and shows its underside.
-  const beam = base - g.groundAt(middle[0], middle[1]) > 0.4 && !g.tops.some((p) => Math.abs(p.y - base) < 0.03), low = beam ? base : base - 0.12, color = item.color, slim = t <= 0.16 || (long < 0.5 && t < 0.5);
+  const beam = base - g.groundAt(middle[0], middle[1]) > 0.4 && !g.tops.some((p) => Math.abs(p.y - base) < 0.03), low = beam ? base : (g.slopes(...middle, base) || (house.land && !g.lying) ? Math.min(base, lowest(g, line)) : base) - 0.12, color = item.color, slim = t <= 0.16 || (long < 0.5 && t < 0.5);
   const surface: Surface = material === 'timber' ? { finish: woodFinish(color ?? '#7a5a40'), color: color ?? '#7a5a40' } : color && slim && lightnessOf(color) < 0.2 ? { finish: 'blackMetal', color } : material === 'concrete' ? { finish: 'concrete', color: color ?? '#a5a4a0' } : facing(material, color);
   if (slim || (long < 0.9 && h > 1.2)) {
     // A post, a lintel, a fin.
@@ -148,6 +189,7 @@ function fence(g: Garden, entry: Entry): void {
   } else {
     const zone = house.yardAt(first[0], first[1]), painted = lightnessOf(color) > 0.62, wood: Surface = painted ? { finish: 'paintedWood', color } : { finish: woodFinish(color), color }, spread = painted ? 0.015 : 0.1, shades = [0, spread, -spread].map((k) => b.batch(zone, { ...wood, color: k >= 0 ? blend(color, '#f0e2c8', k) : blend(color, '#20180f', -k) })), pick = (): Brush => shades[Math.floor(random() * 3)]!;
     ring.slice(1).forEach((q, s) => {
+      footing(g, zone, p0(ring, s), q, heights[s]!, wood);
       const p = ring[s]!, l = gap(p, q), y = heights[s]!, n = Math.max(1, Math.round(l / bay)), last = s === ring.length - 2;
       if (l < 0.05) return;
       b.place([p[0], y, p[1]], Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI, () => {
@@ -158,6 +200,15 @@ function fence(g: Garden, entry: Entry): void {
     });
   }
   if ((heights[0] ?? 0) - g.groundAt(first[0], first[1]) < 0.4) g.take('wall', ribbon(line, 0.16), i);
+}
+
+const p0 = (ring: Outline, s: number): Vec2 => ring[s]!;
+/** A board on edge that closes the gap between a level bay and the ground falling away under it. */
+function footing(g: Garden, zone: Zone, p: Vec2, q: Vec2, y: number, wood: Surface): void {
+  if (!g.house.land || g.lying) return;
+  const low = lowest(g, [p, q]), { b } = g;
+  if (y - low < 0.05 || y - low > 1.6) return;
+  b.place([p[0], y, p[1]], Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI, () => b.box(b.batch(zone, wood), [0, low - y - 0.08, -0.03], [gap(p, q), 0.05, 0.012], { bake: false, occlude: false, skip: ['B'] }));
 }
 
 /** A post of a fence; the one it ends at is stouter. */
@@ -227,9 +278,9 @@ function hedge(g: Garden, entry: Entry): void {
   const { b, house } = g, { item, i } = entry, found = lineFor(g, entry, 0.5);
   if (!found) return;
   const { line, closed } = found, h = item.h ?? 1, w = item.w ?? 0.6, ring = closed ? [...line, line[0]!] : line, middle = along(ring, lengthOf(ring) / 2).at, y = g.standAt(middle[0], middle[1], item.y);
-  for (const [k, stretch] of straightened(ring, closed, w).entries()) house.plants.push(...hedgeAlong(stretch, { height: h, width: w, y, leaf: item.color && foliage(item.color), seed: hashOf(`${house.spec.id}:hedge:${i}`) + k }));
+  for (const [k, stretch] of straightened(ring, closed, w).entries()) house.plants.push(...hedgeAlong(stretch, { height: h, width: w, y, leaf: item.color && foliage(item.color), seed: hashOf(`${house.spec.id}:hedge:${i}`) + k }).map((p) => (g.lying ? { ...p, y: house.landAt(p.x, p.z) } : p)));
   const strip = ribbon(ring, w + 0.16);
-  g.beds.push({ outline: strip, y, tone: undefined });
+  g.beds.push({ outline: strip, y, tone: undefined, lies: g.lying });
   g.take('wall', ribbon(ring, w + 0.05), i);
   ring.slice(1).forEach((q, k) => { const p = ring[k]!, l = gap(p, q); if (l > 0.02) b.place([p[0], y, p[1]], Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI, () => { b.collider([-w * 0.3, 0, -w * 0.42], [l + w * 0.3, h, w * 0.42]); b.occluder([0, 0.1, -w * 0.35], [l, h * 0.9, w * 0.35]); }); });
 }

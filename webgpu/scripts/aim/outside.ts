@@ -22,9 +22,17 @@ export interface Shown { total: number; home: number; hidden: number; empty: num
 const TURNING = 0.3, ASKANCE = 0.86;
 const FRONT: Readonly<Record<string, Vec2>> = { S: [0, 1], N: [0, -1], E: [1, 0], W: [-1, 0] };
 
+/** Metres outside the corners of a home at which the ground there is measured, clear of what was dug for it. */
+const BESIDE = 0.6;
+/** The height that a camera before a home has over the ground at least. */
+const STAND = 3.2;
+const lies = ({ ground }: HomePlan): boolean => ground.kind === 'lot' && ground.land !== undefined;
+
 /** Judges the picture a plan opens with, or one from another place at the same height. */
 function judgeOf(plan: HomePlan): (eye: Vec3) => Shown {
-  const shapes = shapesOf(plan, SETUP), plants = growthOf(plan.plants, createGround(plan.ground)), { target } = plan.viewpoint, inside = plan.rooms.filter((r) => r.indoor).map((r) => r.box), floor = Math.min(...inside.map((b) => b.min[1]));
+  const shapes = shapesOf(plan, SETUP), plants = growthOf(plan.plants, createGround(plan.ground)), { target } = plan.viewpoint, inside = plan.rooms.filter((r) => r.indoor).map((r) => r.box), lowest = Math.min(...inside.map((b) => b.min[1])), ground = createGround(plan.ground);
+  /** Where the foot of the home is seen: on a slope its lowest floor may lie in the ground. */
+  const foot = (x: number, z: number): number => (lies(plan) ? ground(x, z) : lowest);
   const vans = plan.items.filter(({ type }) => VEHICLE.test(type)).map(({ at: [x, y, z], size: [w, h, d], turn }) => ({ x, y, z, w, h, d, s: Math.sin(turn * Math.PI / 180), c: Math.cos(turn * Math.PI / 180) }));
   const own = ([x, y, z]: Vec3): boolean => inside.some(({ min, max }) => x > min[0] - 1.3 && x < max[0] + 1.3 && z > min[2] - 1.3 && z < max[2] + 1.3 && y > min[1] + 0.2 && y < max[1] + 4);
   /** Metres to the home in a direction, had it nothing before it. */
@@ -47,13 +55,13 @@ function judgeOf(plan: HomePlan): (eye: Vec3) => Shown {
       const van = vans.some((o) => { const dx = at[0] - o.x, dz = at[2] - o.z; return at[1] < o.y + o.h + 0.1 && Math.abs(dx * o.c - dz * o.s) < o.w / 2 + 0.1 && Math.abs(dx * o.s + dz * o.c) < o.d / 2 + 0.1; });
       if (leaf < hit && leaf < there) { if (there < Infinity) hidden += part * (tall > TALL ? 1 : 0.15); if (leaf < 7) near += part; }
       else if (hit < FAR && own(at)) home += part;
-      else if (there < Infinity && hit < there - 0.5) hidden += part * (van ? 1.2 : at[1] > floor + 1.6 ? 1 : 0.3);
-      else if (d[1] < 0 && (hit === FAR || at[1] < floor + 0.25)) empty += part;
+      else if (there < Infinity && hit < there - 0.5) hidden += part * (van ? 1.2 : at[1] > foot(at[0], at[2]) + 1.6 ? 1 : 0.3);
+      else if (d[1] < 0 && (hit === FAR || at[1] < foot(at[0], at[2]) + 0.25)) empty += part;
       if (hit < 6 && at[1] > eye[1] - 1) near += part;
     }
     let over = 0;
     for (const { min, max } of inside) for (const x of [min[0], max[0]]) for (const z of [min[2], max[2]]) { const dx = x - eye[0], dz = z - eye[2], deep = -s * dx - c * dz; over = Math.max(over, Math.abs(c * dx - s * dz) / Math.max(0.5, deep) / TAN / ASPECT - WITHIN); }
-    const tall = [...crests, ...inside.flatMap(({ min, max }) => [min[0], max[0]].flatMap((x) => [min[2], max[2]].map((z): Vec3 => [x, floor, z])))].reduce((most, [x, y, z]) => Math.max(most, Math.abs(Math.tan(Math.atan2(y - eye[1], -s * (x - eye[0]) - c * (z - eye[2])) - Math.atan(up))) / TAN), 0);
+    const tall = [...crests, ...inside.flatMap(({ min, max }) => [min[0], max[0]].flatMap((x) => [min[2], max[2]].map((z): Vec3 => [x, Math.max(lowest, foot(x + Math.sign(x - (min[0] + max[0]) / 2) * BESIDE, z + Math.sign(z - (min[2] + max[2]) / 2) * BESIDE)), z])))].reduce((most, [x, y, z]) => Math.max(most, Math.abs(Math.tan(Math.atan2(y - eye[1], -s * (x - eye[0]) - c * (z - eye[2])) - Math.atan(up))) / TAN), 0);
     over = Math.max(over, tall - HIGH, 0);
     const door = doors.some(({ center: [x, y, z], normal: [nx, , nz] }) => { const side = Math.sign((eye[0] - x) * nx + (eye[2] - z) * nz), to: Vec3 = [x + nx * side * 0.35 - eye[0], y + 0.2 - eye[1], z + nz * side * 0.35 - eye[2]], far = Math.hypot(...to), d: Vec3 = [to[0] / far, to[1] / far, to[2] / far]; return !shapes.nearest(...eye, ...d, far - 0.1, 0) && !plants.some((g) => (crossing(g, eye, d) ?? Infinity) < far); });
     return { home, hidden, empty, near, over, door, total: 2.6 * Math.min(home, FILLS) - 1.5 * Math.max(0, home - FILLS) - 4.5 * hidden - 0.9 * Math.max(0, empty - 0.2) - 4 * near - 6 * over + (door ? 0.12 : 0) };
@@ -66,6 +74,8 @@ export function standOutside(spec: HouseSpec): { at: Landing | null; was: Shown;
   const plan = planned(null), { eye, target } = plan.viewpoint, judge = judgeOf(plan), was = judge(eye), dx = eye[0] - target[0], dz = eye[2] - target[2];
   const { lot: { street }, entry } = spec, [nx, nz] = FRONT[street && street !== 'none' ? street : entry.side]!, aside = (turn: number): number => { const x = dx * Math.cos(turn) + dz * Math.sin(turn), z = dz * Math.cos(turn) - dx * Math.sin(turn); return Math.acos((x * nx + z * nz) / Math.hypot(x, z)); };
   const places = TURNS.filter((turn) => turn === 0 || aside(turn) < ASKANCE).flatMap((turn) => CLOSER.map((share): { at: Vec2; cost: number } => ({ at: [target[0] + (dx * Math.cos(turn) + dz * Math.sin(turn)) * share, target[2] + (dz * Math.cos(turn) - dx * Math.sin(turn)) * share], cost: Math.abs(turn) * TURNING }))).slice(1);
-  const best = places.map(({ at, cost }) => ({ at, cost, total: judge([at[0], eye[1], at[1]]).total - cost })).sort((a, b) => b.total - a.total).slice(0, FINAL).map(({ at, cost }) => { const again = planned(at), judged = judgeOf(again)(again.viewpoint.eye); return { at, judged: { ...judged, total: judged.total - cost } }; }).reduce((a, b) => (b.judged.total > a.judged.total ? b : a));
+  // On a slope the camera stands as high over the ground at each place, and no lower than here.
+  const ground = createGround(plan.ground), high = eye[1] - ground(eye[0], eye[2]), onFoot = (spec as { use?: string }).use === 'office', heightAt = ([x, z]: Vec2): number => (!lies(plan) ? eye[1] : onFoot ? ground(x, z) + high : Math.max(eye[1], ground(x, z) + Math.min(high, STAND)));
+  const best = places.map(({ at, cost }) => ({ at, cost, total: judge([at[0], heightAt(at), at[1]]).total - cost })).sort((a, b) => b.total - a.total).slice(0, FINAL).map(({ at, cost }) => { const again = planned(at), judged = judgeOf(again)(again.viewpoint.eye); return { at, judged: { ...judged, total: judged.total - cost } }; }).reduce((a, b) => (b.judged.total > a.judged.total ? b : a));
   return best.judged.total > was.total + 0.06 ? { at: [Math.round(best.at[0] * 100) / 100, Math.round(best.at[1] * 100) / 100, 0, 0], was, is: best.judged } : { at: null, was, is: was };
 }

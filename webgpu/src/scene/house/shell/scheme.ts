@@ -35,7 +35,7 @@ export const SCHEMES: Record<StyleKey, Scheme> = {
   industrial: { ceiling: { default: 'flat' }, trim: plain, tile: { format: 'stack', bond: 'stack' } },
   scandi: { ceiling: { default: 'flat', bed: 'timber' }, trim: plain, tile: { format: 'subway', bond: 'running' } },
 };
-export const schemeOf = (spec: HouseSpec): Scheme => SCHEMES[styleKeyOf(spec)];
+export const schemeOf = (spec: HouseSpec): Scheme => { const own = SCHEMES[styleKeyOf(spec)]; return spec.mouldings === 'plain' ? { ...own, trim: { ...own.trim, crown: 0, rail: false } } : own; };
 
 /** The ceiling a room has: its own, or its style's. */
 export const ceilingOf = (house: House, room: HouseRoom): CeilingKind => room.spec.ceiling?.kind ?? (({ ceiling }) => ceiling[roomKind(room.spec)] ?? ceiling.default)(schemeOf(house.spec as unknown as HouseSpec));

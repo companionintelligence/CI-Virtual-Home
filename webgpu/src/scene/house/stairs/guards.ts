@@ -8,7 +8,7 @@ import { acrossOf, less, railEdges, type RailEdge, type Span } from './edges';
 import { LIP, noseOf, railEnds } from './flights';
 import { planHoles } from './holes';
 import { GUARD, railLook, usualRail, type StairLook } from './looks';
-import { ahead, heading, planStairs, storeyOf, type StairPlan, type Step } from './plan';
+import { ahead, heading, planStairs, riserOf, runOf, storeyOf, type StairPlan, type Step } from './plan';
 import { buildRail, type RailStyle } from './rails';
 
 const flat = (p: Vec3): [number, number] => [p[0], p[2]];
@@ -25,11 +25,16 @@ const drawnOn = (house: House, level: HouseLevel): Drawn[] => [
 ];
 const around = (holes: readonly Rect[], { from, to }: Drawn): boolean => holes.some((r) => beside(r, (from[0] + to[0]) / 2, (from[1] + to[1]) / 2, 0.9));
 
+const shaftAt = (house: House, x: number, z: number): boolean => (house.spec.features ?? []).some((f) => f.type === 'lift' && Math.max(Math.abs(x - f.at[0]), Math.abs(z - f.at[1])) < Math.max(f.w ?? 1.5, f.d ?? 1.6) / 2);
+
 /** The kind of railing a stair shares with the hole it climbs through. */
 export function railOf(house: House, plan: StairPlan): RailStyle {
   const holes = planHoles(house, plan.to), listed = drawnOn(house, plan.to).find((r) => around(holes, r))?.style;
   return listed ?? (plan.style === 'colonial' ? 'colonial' : plan.style === 'closed' && usualRail(house) === 'glass' && plan.spec.stringer === undefined ? 'timber' : usualRail(house));
 }
+
+/** The color a spec gives the railing around a stair's hole, which its handrail takes as well. */
+export const railColorOf = (house: House, plan: StairPlan): string | undefined => { const holes = planHoles(house, plan.to); return drawnOn(house, plan.to).find((r) => around(holes, r))?.color; };
 
 /** Railings and trim round the holes in a storey's floor, and the railings its spec draws elsewhere. */
 export function guardLevel(house: House, level: HouseLevel, looks: ReadonlyMap<StairPlan, StairLook>): void {
@@ -58,7 +63,16 @@ export function guardLevel(house: House, level: HouseLevel, looks: ReadonlyMap<S
     // Nobody falls where a flight arrives, or starts from right behind the edge.
     for (const p of arriving) { const s = step(p.head, 0.2), rest = p.winding ? (1.3 - p.head.w) / 2 : 0.05; if (s) { edge.rails = less(edge.rails, s[0] - rest, s[1] + rest); if (!p.winding) { const [left, right] = noseOf(house, p), c = (s[0] + s[1]) / 2, [sin, cos] = heading(p.head.rot), more = across ? cos > 0 : sin < 0; lipped = less(lipped, c - (more ? right : left), c + (more ? left : right)); } } }
     for (const p of leaving) { const s = p.winding ? null : step(p.foot, 0.55); if (s) edge.rails = less(edge.rails, s[0] - 0.05, s[1] + 0.05); }
+    // A flight that climbs away over the edge closes it: a guard would stand across its steps.
+    for (const f of leaving.flatMap((p) => p.flights)) {
+      const [sin, cos] = heading(f.rot);
+      if (across !== Math.abs(cos) > 0.9) continue;
+      const along = across ? (line - f.at[1]) * Math.sign(cos) : (line - f.at[0]) * Math.sign(sin), c = across ? f.at[0] : f.at[1];
+      if (along > 0 && along < runOf(f) && f.y0 + along / f.going * riserOf(f) - y < GUARD.h + 0.3) edge.rails = less(edge.rails, c - f.w / 2 - 0.05, c + f.w / 2 + 0.05);
+    }
     for (const r of tall) if (r.spec.ceiling?.rail === false && !listed) { const p = at((from + to) / 2, -0.2); if (beside(r.bounds, p[0], p[2], 0.05)) edge.rails = []; }
+    // A lift's shaft closes its own hole, and people step out of it.
+    { const [x, , z] = at((from + to) / 2, -0.2); if (shaftAt(house, x, z)) edge.rails = []; }
     edge.rails = edge.rails.filter(([a, e]) => e - a > 0.16);
     // Over an outside wall of the storey below, that wall's own inner face covers the edge.
     const bare = house.runs.filter((r) => acrossOf(r.side) === across && Math.abs(r.line - line) < 0.02 && arriving.some((p) => p.from === r.level)).reduce<Span[]>((spans, r) => less(spans, r.from, r.to), floor);

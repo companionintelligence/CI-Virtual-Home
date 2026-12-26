@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FINISHES, SPECS, finishIndex, packSwap, type Finish, type FinishSpec } from '../src/rendering/materials/finishes';
+import { FINISHES, SPECS, WHITE, YIELD, finishIndex, kept, packPair, packSwap, packWear, wearOf, type Finish, type FinishSpec } from '../src/rendering/materials/finishes';
 import { cellsFor, type Pair } from '../src/rendering/materials/patterns/noise';
 
 const all = FINISHES.map((name) => [name, SPECS[name]] as const);
@@ -65,6 +65,27 @@ describe('finishes', () => {
       expect([packed & 31, (packed >> 5) & 31, (packed >> 10) & 63, packed >> 16], name).toEqual([across, up, shift < 0 ? 63 : shift * 64, spec.swap ? Math.round((spec.tone ?? 0) * 1000) : 0]);
     }
   });
+
+  it('packs two constants into one number that survives the way to a pixel', () => {
+    const back = (packed: number, share: number): number[] => { const at = Math.fround(packed * (1 + share)); return [Math.floor(at), at - Math.floor(at) - 0.25]; };
+    for (const [name, { sheen = 0, far = 0, drift = 0.04 }] of all) for (const share of [-3e-7, 0, 3e-7]) {
+      const [a, b] = back(packPair(sheen, far), share), [c, d] = back(packWear(name, drift), share), { rain, hands } = wearOf(name);
+      expect(a! / 200, name).toBeCloseTo(sheen, 2); expect(b, name).toBeCloseTo(far, 3);
+      expect((c! & 15) / 15, name).toBeCloseTo(rain, 1); expect((c! >> 4) / 15, name).toBeCloseTo(hands, 1); expect(d, name).toBeCloseTo(drift, 3);
+    }
+  });
+
+  it('keeps a color within what its matter can take on', () => {
+    const vivid = (c: readonly number[]): number => (Math.max(...c) - Math.min(...c)) / Math.max(...c), light = ([r, g, b]: readonly number[]): number => 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    const orange = [0.6, 0.26, 0.09] as const, most = wearOf('concrete').vivid, held = kept(orange, 'concrete');
+    expect(vivid(held)).toBeCloseTo(most + (vivid(orange) - most) * YIELD, 6);
+    expect(light(held)).toBeCloseTo(light(orange), 6);
+    expect(kept(orange, 'paint')).toEqual([expect.closeTo(0.6, 6), expect.closeTo(0.26, 6), expect.closeTo(0.09, 6)]);
+    expect(light(kept([1, 1, 1], 'paint'))).toBeLessThan(WHITE.most); expect(light(kept([1, 1, 1], 'paint'))).toBeGreaterThan(WHITE.from);
+    for (const name of FINISHES) for (const c of kept([0.9, 0.02, 0.02], name)) { expect(c, name).toBeGreaterThanOrEqual(0); expect(c, name).toBeLessThanOrEqual(1); }
+  });
+
+  it('leaves room for every finish in the seven bits a vertex has for it', () => { expect(FINISHES.length).toBeLessThanOrEqual(2 ** 7); });
 
   it('repeats every pattern in whole cells', () => {
     for (const [name, spec] of all) {

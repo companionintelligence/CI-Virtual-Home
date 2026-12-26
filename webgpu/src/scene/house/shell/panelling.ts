@@ -92,7 +92,7 @@ export function panelRooms(house: House, interior: Interior): void {
   }
   for (const s of stretches(of('wainscot').filter((p) => p.y1 > p.y0 + looks.get(p)!.band + 0.02), (p) => p.y0 + looks.get(p)!.band, (p, y) => gaps.in(p, y - 0.05, y))) moulding(b, boards(s), s, CHAIR);
 
-  const top = (p: Panel): number => { const { band } = looks.get(p)!; return band > 0 && p.y0 + band < p.y1 ? p.y0 + band : p.y1 - (p.cell.lidded ? crown : 0); };
+  const top = (p: Panel): number => { const { band } = looks.get(p)!; return band > 0 && p.y0 + band < p.y1 ? p.y0 + band : p.y1 - (p.cell.lidded && !p.cell.room.spec.ceiling?.plain ? crown : 0); };
   for (const s of stretches(of('board-and-batten'), (p) => p.y0, (p, y) => gaps.in(p, y, y + base.h + 0.05))) battens(b, boards(s), s, base.h, top(s.panel) - s.y - 0.088, gaps.of(s.panel));
   for (const s of stretches(of('board-and-batten').filter((p) => p.cell.lidded || looks.get(p)!.band > 0), top, (p, y) => gaps.in(p, y - 0.09, y + 0.02))) moulding(b, boards(s), s, look(s).band > 0 ? LEDGE : TOP);
 

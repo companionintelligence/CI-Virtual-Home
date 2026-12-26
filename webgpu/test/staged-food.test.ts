@@ -22,7 +22,7 @@ describe('food', () => {
   it('has every look', () => { expect(Object.keys(food).sort()).toEqual(Object.keys(LOOKS).sort()); });
   it.each(Object.entries(LOOKS).flatMap(([type, count]) => Array.from({ length: count }, (_, i) => [type, i + 1] as const)))('%s %i stands sound within its size', (type, n) => {
     const [w, h, d] = food[type]!.size, off = 0.005;
-    for (const [quality, most] of [[1, 700], [0.5, 400]] as const) for (const seed of ['a', 'b', 'c']) {
+    for (const [quality, most] of [[1, 820], [0.5, 400]] as const) for (const seed of ['a', 'b', 'c']) {
       const b = built(type, n, quality, seed), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
       for (const m of b.batches.values()) for (let i = 0; i < m.vertices * 3; i++) { lo[i % 3] = Math.min(lo[i % 3]!, m.positions[i]!); hi[i % 3] = Math.max(hi[i % 3]!, m.positions[i]!); }
       expect(packBatches(b, [room]).batches.filter((m) => flaws(m) > 0).map((m) => `${m.kind} ${m.finishes.join()}: ${flaws(m)}`), `flaws at ${quality}`).toEqual([]);

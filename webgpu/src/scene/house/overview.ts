@@ -19,17 +19,17 @@ const middleOf = ({ footprint: f }: House): Vec2 => [f.x + f.w / 2, f.z + f.d / 
 const onFoot = ({ spec }: House): boolean => (spec as { use?: string }).use === 'office';
 /** Metres from the ground to the eyes of someone in the street, and metres before a front, for each one it is wide, from where it fills a wide picture. */
 const EYES = 1.75, FILLS = 0.77;
-const heightOf = (house: House): number => (onFoot(house) ? house.grade + EYES : Math.max(3.2, topOf(house) * 0.72));
-const eyeOf = (house: House, [ox, oz]: Vec2, reach: number): Vec3 => { const [x, z] = middleOf(house); return [x + ox * reach, heightOf(house), z + oz * reach]; };
+const heightOf = (house: House, x: number, z: number): number => (onFoot(house) ? house.landAt(x, z) + EYES : Math.max(3.2 + (house.land ? house.landAt(x, z) : 0), topOf(house) * 0.72));
+const eyeOf = (house: House, [ox, oz]: Vec2, reach: number): Vec3 => { const [x, z] = middleOf(house); const px = x + ox * reach, pz = z + oz * reach; return [px, heightOf(house, px, pz), pz]; };
 
 /** What has to be in the picture: points of the home, and where in the picture each may lie. */
 interface Outline { above: [Vec3, number][]; below: [Vec3, number][] }
 function outlineOf(house: House): Outline {
-  const { footprint: f, grade } = house, [mx, mz] = middleOf(house), roofs = roofsOf(house);
+  const { footprint: f } = house, [mx, mz] = middleOf(house), roofs = roofsOf(house);
   const ridges = roofs.flatMap(({ over: { x0, z0, x1, z1 }, top }) => PLACES.flatMap((a) => PLACES.map((b): Vec3 => { const x = x0 + (x1 - x0) * a, z = z0 + (z1 - z0) * b; return [x, top(x, z), z]; })));
   return {
     above: [...[[mx, topOf(house), mz] as Vec3, ...ridges].map((p): [Vec3, number] => [p, RIDGE]), ...roofs.flatMap(({ placed: { stack } }): [Vec3, number][] => (stack ? [[[stack.x, stack.top, stack.z], STACK]] : []))],
-    below: [f.x, f.x + f.w].flatMap((x) => [f.z, f.z + f.d].map((z): [Vec3, number] => [[x, grade, z], -FOOT])),
+    below: [f.x, f.x + f.w].flatMap((x) => [f.z, f.z + f.d].map((z): [Vec3, number] => [[x, house.landAt(x, z), z], -FOOT])),
   };
 }
 
@@ -48,7 +48,7 @@ export function standoff(house: House, side: Side): number {
 
 /** A three-quarter view of the front from the street, with all of the home in it. */
 export function overview(house: House, side: Side): HomePlan['viewpoint'] {
-  const middle = middleOf(house), top = topOf(house), at = house.sight?.[0], eye: Vec3 = at ? [at[0], heightOf(house), at[1]] : eyeOf(house, OUT[side], standoff(house, side));
+  const middle = middleOf(house), top = topOf(house), at = house.sight?.[0], eye: Vec3 = at ? [at[0], heightOf(house, at[0], at[1]), at[1]] : eyeOf(house, OUT[side], standoff(house, side));
   const run = Math.hypot(middle[0] - eye[0], middle[1] - eye[2]), [least, most] = slopes(outlineOf(house), eye, middle), slope = Math.min(Math.max(Math.atan2(top * 0.42 - eye[1], run), least), Math.max(least, most));
   return { eye, target: [middle[0], eye[1] + Math.tan(slope) * run, middle[1]] };
 }

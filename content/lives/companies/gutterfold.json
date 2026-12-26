@@ -1,0 +1,494 @@
+{
+  "v": 1,
+  "slug": "gutterfold",
+  "place": "agency-printworks",
+  "kind": "company",
+  "logline": "Fourteen people in an old bindery make boxes that tell the truth. Then the man with the biscuits wants a larger one for the same twelve, and his lorry takes the last word from over the door.",
+  "story": "Gutterfold makes boxes: for tea, for plasters, for screws, and above all for the biscuits of the Latchford family, who account for a third of the work. Fourteen people share a bindery that bound its last book in 1994. The floor still runs downhill to the loading door, so that every pencil ends up there sooner or later.\n\nOver the front door it says in iron: a box tells the truth. Freya had it put up in 2009, when she rented the place and knew nobody. On a bracket by the stairs stands the first box she made here. It is beautiful, nobody has ever got it open, and there is a biscuit in it.\n\nIn January Mr Latchford wants the same twelve biscuits in a box that is a third larger. Beside the others on the shelf his looks as though it had been left over. Freya says no. Priya tells her what no costs: four salaries. In March his lorry takes the last word from over the door, by mistake, and Freya does not have it put back. First she wants to know.\n\nThe idea comes from the bookkeeper, who does not notice. Where there is nothing, Bilal draws a line, so that nobody can write anything in. Luca draws one on the larger box, at the height at which the biscuits end. Now somebody has to dare to sell it, and in June it turns out that the truth is thicker than a line.",
+  "object": {
+    "thing": "The first box the studio ever made, as long as a hand, in grey-blue paper without a seam. It cannot be opened, and a small card in front of it says: please do not shake.",
+    "room": "studio-floor",
+    "why": "There has been a biscuit in it since 2009, everybody here will tell you that. Every January Luca, who can open anything, asks whether he may try. Every January Freya says no, and has never given a reason. The card is in her handwriting."
+  },
+  "thread": {
+    "question": "A box tells the truth, it says over the door, and the largest client wants one with a third of air in it. Which of the two has to go?",
+    "beats": [
+      { "month": "January", "what": "Mr Latchford wants the same twelve biscuits in a box a third larger. Freya says no, standing up. Priya puts a slip of paper in front of her: four salaries. Freya asks for time until the summer." },
+      { "month": "March", "what": "The biscuit lorry reverses and takes the last word from over the door. Now it says there, in iron: A box tells the. The truth stands in the entrance beside the umbrellas, and everybody has to walk round it.", "turn": "funny" },
+      { "month": "May", "what": "Luca has drawn a line on the larger box where the biscuits end, and under it stand four words: biscuits up to here. Mr Latchford looks at it for a long time. Five hundred, he says, as a trial." },
+      { "month": "June", "what": "The five hundred come back from their first journey, and on every one of them the line is four millimetres too high. Biscuits settle. On a Saturday fourteen people sit at the cutting table and correct it by hand.", "turn": "wrong" },
+      { "month": "July", "what": "Mr Latchford has the larger box made elsewhere, without a line. The money lasts until October. The cracker people arrive a day too early, and Freya has her mouth full." },
+      { "month": "August", "what": "On the last page of the quarterly it says: text up to here. Below that it is empty. Three hundred and twelve readers send in packets, each with a line in pen." },
+      { "month": "September", "what": "One of the lines was drawn by Mr Latchford’s grandmother. He comes back and signs. Luca fetches the ladder, to put the truth up again, and Freya sends it away. Not yet." },
+      { "month": "December", "what": "Freya takes the first box from its bracket and puts it down in front of Luca. That evening the last word is hanging over the door again, in the snow." }
+    ]
+  },
+  "people": [
+    {
+      "id": "freya",
+      "name": "Freya",
+      "age": 51,
+      "role": "Decides what leaves the building, and says no standing up",
+      "archetype": "creative",
+      "look": {
+        "build": "Narrow and upright, with large hands. On the telephone she is a head taller.",
+        "hair": "Grey since she was thirty, and cut as if along a ruler.",
+        "clothes": "A dark blue work coat with five pockets, and out of one of them hangs a ribbon.",
+        "carries": "A soft pencil behind her ear, and a second one that she is looking for.",
+        "moves": "Clockwise. She walks round things before she touches them: tables, clients, the yard."
+      },
+      "past": "Freya’s father had an ironmonger’s shop. He took screws out of large cartons, put them into small bags and wrote the number on each by hand. Where it said fifty there were fifty-one. That way nobody has to count, he said. She studied, went to the city and drew a box for a perfume, as large as a loaf, with a bottle in it the size of a thumb. It won a prize, and she sent it home. Her father looked inside. Then he looked under the lining. In 2009 she rented the bindery. About the first winter she says only that it was long.",
+      "job": {
+        "title": "Founder and creative director, responsible for no",
+        "at": "Gutterfold, an old bindery in Pardew Cross, standing beside the iron column",
+        "since": "Since 2009, after twelve years of making boxes larger than they had to be",
+        "week": "On Mondays she goes along the wall of proofs and takes down whatever is only good. On Tuesdays clients sit on the pink chairs. On Wednesdays she telephones, in the middle of the studio, so that everybody hears what is being turned down. On Thursdays she stands at the cutting table between Amara and Luca and asks what happens when the box is empty. On Fridays she throws things away until five, and gets the ribbons out of the basket again. She starts at eight and is the last to go, once round the yard.",
+        "tools": ["a soft pencil", "a telephone on an iron column, without a chair", "a wastepaper basket as large as a child", "a drawer for every colour of ribbon"],
+        "people": "Thirteen salaries. Mr Latchford, whom she likes. And Zaid, who writes the words on the packets and always hands in fewer than she has ordered.",
+        "hard": "To say yes, and then to add nothing at all.",
+        "proud": "A box for plasters that one can open with one hand, because the other one is bleeding."
+      },
+      "loves": ["Boxes nobody notices", "String", "The moment before somebody lifts a lid", "Paper bags from the market"],
+      "avoids": ["The word premium", "Shrink wrap", "Sitting down to telephone", "Questions about the first winter"],
+      "habits": ["Walks round the yard once before she agrees to anything", "Winds found ribbon round two fingers", "Presses every lid twice", "Dusts the first box herself"],
+      "worry": "That somebody who is new will take the first box from its bracket and shake it.",
+      "wish": "To make a box that one throws away without having noticed how good it was.",
+      "with": [
+        { "id": "priya", "how": "Priya says what they cannot afford. Freya goes round the yard and comes back with what they are going to do all the same, only smaller." },
+        { "id": "luca", "how": "Every January he asks for the first box. She says no before he has finished, and is remarkably nice to him until Thursday." },
+        { "id": "amara", "how": "She has thrown away a whole week of her paper trees, and kept the ribbon they were tied up with." }
+      ],
+      "says": [
+        "No.",
+        "And when it is empty?",
+        "What is it for, apart from being looked at?",
+        "I am going round the yard."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "amara",
+      "name": "Amara",
+      "age": 36,
+      "role": "Builds kitchens, forests and once a moon out of paper",
+      "archetype": "creative",
+      "look": {
+        "build": "Small and quick, with the forearms of somebody who holds up lamps.",
+        "hair": "Black and very short, so that it throws no shadow.",
+        "clothes": "Black from head to foot, for the same reason, with felt soles. In the turn-ups there is paper snow.",
+        "carries": "A pair of tweezers in her breast pocket, points upwards.",
+        "moves": "On her knees, on her stomach, and backwards with one eye shut."
+      },
+      "past": "In the flat in which Amara grew up there was one good lamp for four children. Whoever had it could turn the other three into giants on the wall. She studied stage design and built a forest for a play that was cancelled. The forest stood in her bedroom for a year, and she slept in it. A friend photographed it for a packet of mushroom soup. People wrote to the soup factory and asked where one could go for a walk there. Since then she has built for the fronts of packets what food would like to be. She does not cook.",
+      "job": {
+        "title": "Art director and builder of paper weather",
+        "at": "The room that can be made dark, and the floor in front of it",
+        "since": "Eight years, and as many paper kitchens",
+        "week": "On Mondays Tamsin gives her a sentence: camomile, evening, not sad. Until Wednesday she cuts, from nine to six, and gets through a box of blades. Then Luca comes and blows on it. Whatever is still standing is lit on Thursday, behind a shut door, with a lamp that is moved by the breadth of a finger. A picture takes a day, and most of that is the shadow. On Fridays she clears up, which means that a forest goes into drawers, sorted by kind of tree. At ten to one, every day, she eats a cheese roll halfway up the stairs.",
+        "tools": ["scalpels", "tweezers, three pairs", "four lamps", "white card, for sending light back", "tissue paper in sixty colours"],
+        "people": "Luca, who blows on things. A printer who rings up because he has no ink for dusk. And Imani, who would like to borrow the moon.",
+        "hard": "Real food. It wilts, it shines in the wrong place, and people keep eating it.",
+        "proud": "A man complained that there was no moon in his packet of camomile tea. He had bought it because of the moon."
+      },
+      "loves": ["Shadows, above all the long ones", "November, towards three", "Tissue paper that has been crumpled before"],
+      "avoids": ["Flash", "Parsley", "White plates", "Being asked what she had for supper"],
+      "habits": ["Moves the lamps in other people’s houses", "Holds up her hand to see what kind of a day it is", "Eats the same roll at ten to one"],
+      "worry": "That a client will one day ask for a real kitchen, with a real tap.",
+      "wish": "A morning on which the sun stays where it is until she has finished.",
+      "with": [
+        { "id": "luca", "how": "He folds what she dreams up and tells her what will stand. About a third. She builds the rest all the same, and lets it lean." },
+        { "id": "imani", "how": "She lends her the moon for every party and gets it back with something on it. The last time it was gravy." }
+      ],
+      "says": [
+        "Further down. Further. There.",
+        "That is not a colour, that is a lamp.",
+        "Who has breathed?",
+        "Nobody eats the front."
+      ],
+      "before": "Eight years of paper kitchens had been kept in a rented album. One morning they were all a little friendlier. Overnight the service had improved them, as a present, every single one: brighter, more even, and without those dark patches. For those dark patches she had lain on her stomach. The forest looked like salad, and the moon like a plate. There was a button with which one could go back, picture by picture, and she pressed it for two evenings. They are in the house now, on the Core, beside the good paper, and as dark as she made them.",
+      "companion": null
+    },
+    {
+      "id": "luca",
+      "name": "Luca",
+      "age": 43,
+      "role": "Makes boxes that close without glue, and listens to all the others",
+      "archetype": "maker",
+      "look": {
+        "build": "Broad and quiet, with a thumb that has been pressed flat.",
+        "hair": "Brown curls with white dust from the board in them.",
+        "clothes": "A grey apron with a row of loops, each of them for one particular knife.",
+        "carries": "Whatever was last put into his hand, folded.",
+        "moves": "Slowly, as far as the last crease. That one goes so fast that one only hears it."
+      },
+      "past": "His mother worked at the parcels counter, and after school Luca sat behind it on an upturned crate, among everything that people send. He learnt to tell from the outside what would arrive. Then he went to a factory for cartons and for twelve years drew boxes for washing machines, until he knew every way in which a corner can give up. Once he posted a china cup, wrapped in nothing but folded cardboard, to the other end of the county and back. He took that cup along when he applied to Freya. He still drinks from it.",
+      "job": {
+        "title": "Paper engineer and opener of other people’s boxes",
+        "at": "The cutting table, lower end",
+        "since": "Twelve years here, and twelve before that with washing machines",
+        "week": "On Mondays and Tuesdays he folds white dummies, without any print, until one of them shuts by itself. On Wednesdays he sits in meetings and folds whatever is lying about. On Thursdays the plotter cuts what he has drawn, and he finds out what he had overlooked: the grain of the board, the fat in a biscuit, people with stiff fingers. On Fridays he opens boxes by other people, from the side that their aunts would take. Eight until five, except when something clicks. Then he stays, to hear it again.",
+        "tools": ["a bone folder, worn to the shape of his thumb", "knives in order of sharpness", "a calliper", "white board, thick and thin", "his ear"],
+        "people": "Amara, who wants a tree to stand on one leg. A lady in Dunmere with bad hands, who tries out every lid. And somebody at the old print works, now closed, who must have turned the grain for him. Since then the folds crack.",
+        "hard": "People who open a box from the wrong side. They are always right.",
+        "proud": "A lid that says it once, with a click, and never has to repeat itself."
+      },
+      "loves": ["The click of a good lid", "Board with a long grain", "Parking tickets", "Things that arrive"],
+      "avoids": ["Glue", "Maps", "Sticky tape, above all the brown kind"],
+      "habits": ["Shakes every box beside his ear", "Folds in meetings", "Runs his thumb along the underside of things", "Opens his own post without tearing anything"],
+      "worry": "That in the larger box one will hear how much is missing.",
+      "wish": "To have the first box in his hands for one minute, with the door shut.",
+      "with": [
+        { "id": "freya", "how": "He asks every January. He has never asked why not. For a no about a box it comes much too fast." },
+        { "id": "amara", "how": "He blows on her forests. Whatever falls over he builds again, in such a way that it only looks as if it were about to." },
+        { "id": "priya", "how": "He gives her his parking tickets. One of them is under the plotter." }
+      ],
+      "says": [
+        "Shake it.",
+        "Which side would your aunt open it from?",
+        "Listen.",
+        "It wants to go the other way."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "tamsin",
+      "name": "Tamsin",
+      "age": 32,
+      "role": "Keeps twenty-three jobs from meeting on one cutting table",
+      "archetype": "organiser",
+      "look": {
+        "build": "Compact, and always half turned towards the door.",
+        "hair": "Red, in a knot with two pencils and a clothes peg in it.",
+        "clothes": "A boiler suit with lists in the chest pockets, the finished ones on the left.",
+        "carries": "A kitchen timer, wound up.",
+        "moves": "In straight lines, with one hand already raised for whoever comes next."
+      },
+      "past": "At nineteen Tamsin was given a whistle and the ramp of the wholesale market: thirty lorries, one ramp, four o’clock in the morning. Strawberries first, then fish, and potatoes can wait. The drivers were twice her size, and she had a crate to stand on. She learnt that everybody is in a hurry, but only strawberries are right. When she saw Gutterfold’s cutting table for the first time three jobs were lying on it on top of one another, and two people were pulling. She reached into her pocket. The whistle has been hanging over her desk ever since. It was needed only that once.",
+      "job": {
+        "title": "Studio producer, and traffic on one table",
+        "at": "The desk beside the cutting table, as far as one can see it",
+        "since": "Seven years",
+        "week": "At ten past nine every morning she says who may lie on the table, and until when. On Mondays she takes in what is new and asks each job what it really is: strawberries, fish or potatoes. From Tuesday to Thursday she moves things by a quarter of an hour, rings up printers, and stands beside people with her timer. On Fridays at four she gives out the next week. Her own desk is not in the plan. Twice a year the fire officer comes and photographs it for his course. She holds the lamp for him.",
+        "tools": ["a board with twenty-three magnets", "a kitchen timer", "masking tape, for borders", "a whistle, for emergencies"],
+        "people": "Thirteen people who only need five minutes. Couriers. And the fire officer, Mr Dunnock, who has asked her never to tidy up.",
+        "hard": "To tell somebody that their emergency is only potatoes.",
+        "proud": "One Friday, four years ago, with nothing on it. She has kept the page from the calendar."
+      },
+      "loves": ["A Friday with nothing on it", "Couriers who come when they said they would", "The sound of a table being cleared"],
+      "avoids": ["The word quickly", "People who put something down just for a moment", "Her own bottom drawer"],
+      "habits": ["Finds everything on her desk by its depth", "Tapes a border round other people’s work", "Sets the timer for other people’s telephone calls"],
+      "worry": "That one day she will tidy up and never find anything again.",
+      "wish": "A second cutting table, or a second Thursday.",
+      "with": [
+        { "id": "imani", "how": "She warns her which box is about to be written about, so that it can at least be finished by then." },
+        { "id": "bilal", "how": "He brings her the list of jobs nobody has billed, with a carrot taped to it. She eats it while she reads." },
+        { "id": "amara", "how": "She gives her a sentence and a date, and does not ask about the date before the shadow is right." }
+      ],
+      "says": [
+        "Not before Thursday.",
+        "Is that strawberries or potatoes?",
+        "Do not move that, it is filed.",
+        "Who is on the table?"
+      ],
+      "before": "The plan for the table used to be in a rented calendar. On the last Sunday in March the clocks went forward, and the calendar wanted to be helpful. It took all twenty-three jobs along by an hour. Twenty-two of them did not mind. The twenty-third had been booked until midnight, and was now in Monday. So on Monday at nine there were two printers in the entrance, and on the table lay a cake made of paper which had thought that it had until the evening. The plan is on the Core now. The clocks are still put forward, but by Tamsin, by hand, and one at a time.",
+      "companion": null
+    },
+    {
+      "id": "imani",
+      "name": "Imani",
+      "age": 28,
+      "role": "Edits a quarterly on paper and answers everybody who is angry",
+      "archetype": "marketer",
+      "look": {
+        "build": "Tall, with her head on one side, like somebody who is just being told something.",
+        "hair": "Dark and thick, tied up with whatever string the post came in.",
+        "clothes": "A yellow cardigan with ink on the right cuff, and shoes for running down iron stairs.",
+        "carries": "A bundle of letters addressed to herself, unopened.",
+        "moves": "Down the stairs, with a letter in the air."
+      },
+      "past": "On a packet of breakfast cereal there was a red dinosaur, and inside was a green one. Imani was seven, and wrote a letter in capitals, with a drawing of both. After five weeks an answer came, two pages, signed by a person, and with it a red dinosaur. She wrote again at once, because now she had two. The correspondence lasted until she was twelve. Later she sold advertisements for a free newspaper and noticed that the only page people really read was the one with their own letters. At Gutterfold she applied with a complaint about one of the boxes.",
+      "job": {
+        "title": "Editor of the quarterly and answerer of angry letters",
+        "at": "The gallery, under the pigeonholes",
+        "since": "Four years",
+        "week": "Mondays are for the post. She reads it aloud to herself, in a friendly voice, to find out what is in it, and sorts it: angry, very angry, with a drawing. From Tuesday to Thursday she answers, by hand, twelve a day, and in between writes her paper: four times a year, sixteen pages, six thousand copies, always about one single box. On Fridays she goes to the supermarket, stands beside a shelf and watches people who cannot get something open. Her own letters she takes home. On Sundays she opens them, all at once.",
+        "tools": ["a fountain pen", "pigeonholes made of cardboard", "a franking machine", "a magnifying glass, for drawings"],
+        "people": "Six thousand readers, of whom some two hundred are furious at any given time. And Zaid, about commas.",
+        "hard": "Letters in which somebody is right and nothing can be done about it.",
+        "proud": "A man had written six furious letters about the lid of a jar. The seventh was an invitation to his wedding."
+      },
+      "loves": ["Letters from people who are angry about packaging", "Underlining, above all double", "Envelopes that are being used for the second time"],
+      "avoids": ["Exclamation marks of her own", "Surveys", "Post with her name on it, until Sunday"],
+      "habits": ["Reads fury aloud in a friendly voice", "Answers the drawing first", "Borrows the moon"],
+      "worry": "That people will stop being angry and simply throw it away.",
+      "wish": "An angry letter about her own paper. So far they have all been kind.",
+      "with": [
+        { "id": "amara", "how": "She borrows the paper moon for every party, and signs for it." },
+        { "id": "tamsin", "how": "Tamsin tells her which box is still only a promise. Imani writes about it all the same, but in the future tense." },
+        { "id": "bilal", "how": "He checks her stamps. She leaves him the ones with animals on them." }
+      ],
+      "says": [
+        "He has underlined it twice.",
+        "Is there a drawing with it?",
+        "Dear Mr Ottway, you are quite right.",
+        "May I have the moon on Saturday?"
+      ],
+      "before": "Readers used to complain on a rented form. It asked how they had liked the box and offered five faces, from glowing to slightly disappointed. Below that there was room for two hundred characters. One day a retired teacher rang up. For three weeks he had been trying to be furious about a carton of milk, and every time the form had thanked him warmly and wished him a nice day. He read her his letter over the telephone, with all the semicolons. It took a quarter of an hour. Since then there has been an address and a pigeonhole. The list of readers is on the Core, and the letters are made of paper.",
+      "companion": null
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "age": 47,
+      "role": "Contracts, leave, keys, and the temper of a plotter called Gerald",
+      "archetype": "tech-family",
+      "look": {
+        "build": "Of middling height and solid, with one hand always lying on some machine.",
+        "hair": "Black with one white strand, for which she blames Gerald.",
+        "clothes": "A corduroy jacket with a screwdriver in the breast pocket, and cat hair up to the knee.",
+        "carries": "A bunch of keys, and tied to every key a ribbon of another colour.",
+        "moves": "Without hurrying, because machines notice that."
+      },
+      "past": "For fifteen years Priya mended photocopiers, in every office in the county. One gets to know a firm, she says, by what is stuck in it: minutes, love letters, once a slice of ham. When she applied to Gutterfold two engineers had already written off the plotter. She sat down beside it for an afternoon and listened. Then she pushed a folded parking ticket under its left foot, because the floor here slopes, and nobody had told it that. It has worked ever since, if it is asked. Freya asked Priya whether she would look after the rest of the building in the same way.",
+      "job": {
+        "title": "Studio manager and next of kin to a plotter",
+        "at": "The comms room with the good paper, and wherever something is stuck",
+        "since": "Ten years",
+        "week": "At eight she unlocks and says good morning to Gerald. On Mondays it is leave, keys, who is ill, and how much of the good paper has gone. On Tuesdays it is contracts, with Bobbin, from the last page to the first. On Wednesdays and Thursdays the plotter runs, and she stays within earshot. On Fridays at half past eleven she adds up a column downstairs, while Bilal adds up the same one upstairs. At three on Fridays she looks at the clock, to this day. At half past five she goes home to a cat.",
+        "tools": ["a screwdriver", "a key cabinet full of ribbons", "a hygrometer", "soft cloths", "a pencil for adding up"],
+        "people": "Thirteen people with grandmothers, dentists and ideas about August. The paper merchant. And Bilal, at half past eleven.",
+        "hard": "To explain to people that the good paper is not for shopping lists.",
+        "proud": "Gerald has been written off three times, each time by a firm that no longer exists."
+      },
+      "loves": ["The plotter, whom she calls Gerald", "Totals that agree", "Instruction books in which somebody has written something"],
+      "avoids": ["Fridays towards three", "Licences", "Talking about the cat"],
+      "habits": ["Lays a hand on machines before she switches them on", "Ties a ribbon to whatever must not get lost", "Reads contracts from the back"],
+      "worry": "That something will run out which nobody knew was rented.",
+      "wish": "That her cat would sit down in a box for once, like other people’s.",
+      "with": [
+        { "id": "bilal", "how": "On Fridays they add up the same column, each alone, and shake hands on the stairs if it agrees." },
+        { "id": "freya", "how": "She tells her what they cannot afford, in one number, on a slip of paper. Then she holds the door to the yard open for her." },
+        { "id": "luca", "how": "Once a year she asks him what is wrong with a box if a cat will not sit in it. He takes the question seriously." }
+      ],
+      "says": [
+        "Give him a moment.",
+        "When does that run out?",
+        "On a Tuesday, please.",
+        "Who has got the good scissors?"
+      ],
+      "before": "On a Friday at three the licence for a typeface ran out. It had been rented, which nobody had known, and ninety files that were waiting for the printer opened in another one, the first that could be found. Oat biscuits with honey, it said, in letters that looked as if they had been cut out of newspapers. The printer rang up. He had known them for years, he said in a low voice, and were they all right? It took until Monday. Now they buy the typefaces they use and keep them in the house, with the files and the proofs. And nothing here runs out on a Friday.",
+      "companion": {
+        "name": "Bobbin",
+        "runtime": "Hermes",
+        "character": "Warm and patient. Bobbin reads contracts as other people read novels, and wants to know how they end. Before bad news it puts something true and pleasant, but only one sentence of it.",
+        "does": "Goes through contracts and leave, drafts the request or the answer, and lays it in front of Priya. Keeps the list of what is bought, what is rented, and until when.",
+        "never": "It signs nothing, orders no paper and does not talk to Gerald. Whatever goes out of the building has been read by Priya first.",
+        "dialogue": [
+          "Priya: What runs out this month?",
+          "Bobbin: Good morning. The paper from Dunmere has come. The insurance for the press runs out, on a Friday.",
+          "Priya: Ask for a Tuesday.",
+          "Bobbin: That is drafted. They would like a reason.",
+          "Priya: Write: experience."
+        ]
+      }
+    },
+    {
+      "id": "bilal",
+      "name": "Bilal",
+      "age": 59,
+      "role": "Keeps the books until noon, and after that those of thirty donkeys",
+      "archetype": "money-keeper",
+      "look": {
+        "build": "Round-shouldered and careful, like a man who is carrying soup.",
+        "hair": "A white wreath, and on Wednesdays some straw in it.",
+        "clothes": "A grey suit, and under the desk a pair of wellingtons for the afternoon.",
+        "carries": "A ruler, a list, and a carrot.",
+        "moves": "Up the stairs one at a time, counting, although there are always twenty-one."
+      },
+      "past": "For twenty-four years Bilal checked other people’s books for a bank, and nobody was ever pleased to see him. He could tell by the biscuits what was wrong: if they were the good ones, he began with the petty cash. Then he was sent to a donkey sanctuary. The receipts were in a feed sack, some of them bitten. He sorted them for three days on a bale of straw, and something warm stood behind him and read along. The books were in order, down to the last bale. He handed in his report, and a month later his notice.",
+      "job": {
+        "title": "Bookkeeper until noon, donkeys after lunch",
+        "at": "The gallery, last desk, with a view of the yard",
+        "since": "Eight years",
+        "week": "Mondays, Wednesdays and Fridays from nine until twelve. On Mondays he enters what has come in and asks about taxis. On Wednesdays he goes through the jobs with a ruler and looks for those that nobody has billed. There are always some, because people here would rather fold than write a bill. On Fridays at half past eleven he adds up the week, by hand, without looking at the screen. At twelve he changes his shoes. In the afternoons he keeps the books of the sanctuary beyond the ring road. That, he says, is the less emotional job.",
+        "tools": ["a ruler", "a green pencil, for doubts", "a ledger without one empty line", "wellingtons"],
+        "people": "Priya, for the total. Tamsin, for the carrots. Thirty donkeys, and a vet whose bills are a matter of opinion.",
+        "hard": "To ask a grown-up colleague who was in that taxi.",
+        "proud": "In eight years there has not been one gap into which somebody could have written something."
+      },
+      "loves": ["Donkeys, by name", "Totals that come out at the first attempt", "Receipts with a legible date"],
+      "avoids": ["Taxis", "The word roughly", "Good biscuits, until he knows what they are for"],
+      "habits": ["Strikes out empty space with a ruler", "Tapes a carrot to bad news", "Signs at once if a donkey needs a blanket", "Counts stairs"],
+      "worry": "That one day he will have to put names to the four salaries.",
+      "wish": "A year without taxis, and a dry winter for the donkeys.",
+      "with": [
+        { "id": "priya", "how": "He adds from the top and she adds from the bottom. If they arrive at the same figure they shake hands." },
+        { "id": "tamsin", "how": "He tapes a carrot to the list of unbilled jobs, because it works with others too." },
+        { "id": "luca", "how": "He asks him for a receipt for every biscuit. Luca brings them up in person, folded." }
+      ],
+      "says": [
+        "Who was in this taxi?",
+        "Where there is nothing, one draws a line.",
+        "Margaret is a donkey.",
+        "It agrees."
+      ],
+      "before": "The rented bookkeeping had learnt to sort things by itself. One Wednesday in spring Bilal found the biscuits that Luca had bought for measuring under hospitality. The scalpels were under cutlery. Amara’s paper moon was under travel. He put it right, and on Friday it was wrong again, because the program had thought about it. For two weeks they corrected each other. Then came a letter from the accountants, who had a question about a journey to the moon. Now the books are on the Core. They hold what he enters, and if he enters nonsense, then at least it is his own.",
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "entrance", "name": "Entrance and coats", "for": ["freya", "amara", "luca", "tamsin", "imani", "priya", "bilal"], "m2": 14, "beside": ["studio-floor", "pitch-room", "toilets"], "light": "From the south, through a glazed door, as far as the umbrellas.", "needs": "Hooks for fourteen coats, a counter for parcels, an umbrella stand, and since March a wall against which a word can lean.", "feel": "People have read what it says over the door, and come in with a question." },
+      { "id": "studio-floor", "name": "Studio floor", "for": ["freya", "amara", "luca", "tamsin", "imani", "priya", "bilal"], "m2": 66, "beside": ["pitch-room", "phone-booth", "print-room", "dark-room", "comms-room", "kitchen", "loading-bay", "gallery", "entrance"], "light": "From the north, through a saw-tooth roof, evenly and all day. And from the street, on to an old press.", "needs": "One cutting table at which fourteen people can stand, and air all round it. A wall for proofs. An iron column with a telephone. A bracket for one box. A floor that may be scratched.", "feel": "Board dust, coffee, and a pencil that has just begun to roll." },
+      { "id": "pitch-room", "name": "Pitch room", "for": ["freya", "luca", "tamsin"], "m2": 16, "beside": ["entrance", "studio-floor"], "light": "From the east, and through glass from the studio.", "needs": "A low table, four low chairs, a screen, a blind, and somewhere to put a plate at short notice.", "feel": "Here everybody speaks a little more slowly than they think." },
+      { "id": "phone-booth", "name": "Booth", "for": ["freya", "amara", "luca", "tamsin", "imani", "priya", "bilal"], "m2": 2, "beside": ["studio-floor"], "light": "A lamp that goes on when one sits down.", "needs": "One seat, one shelf, felt on the walls.", "feel": "Like the inside of a hat." },
+      { "id": "print-room", "name": "Print and paper room", "for": ["luca", "priya", "amara"], "m2": 22, "beside": ["loading-bay", "studio-floor"], "light": "From the north, through a window that is washed every Friday.", "needs": "A plotter with room on all sides, shelves for offcuts, a table for looking at proofs, and a door as wide as a sheet.", "feel": "Warm board, and a noise that stops as soon as one looks." },
+      { "id": "dark-room", "name": "Room that can be made dark", "for": ["amara"], "m2": 19, "beside": ["studio-floor"], "light": "None, if one likes. Otherwise four lamps.", "needs": "Black walls, a floor on which one can lie, hooks in the ceiling for a moon, and drawers for trees.", "feel": "It is always late in the evening here, and something is about to happen." },
+      { "id": "comms-room", "name": "Comms room, with the good paper", "for": ["priya"], "m2": 13, "beside": ["studio-floor"], "light": "No window. The paper prefers it.", "needs": "Shelves up to the ceiling, the Core, a hygrometer, a stool, a lock.", "feel": "Cool, dry and a little solemn." },
+      { "id": "kitchen", "name": "Kitchen", "for": ["freya", "amara", "luca", "tamsin", "imani", "priya", "bilal"], "m2": 20, "beside": ["loading-bay", "studio-floor"], "light": "From the yard, and at noon right across the table.", "needs": "A round table that does not stand level, because nothing here does. A hob for soup. A tin with a padlock.", "feel": "Somebody has been at the samples." },
+      { "id": "loading-bay", "name": "Loading bay", "for": ["freya", "amara", "luca", "tamsin", "imani", "priya", "bilal"], "m2": 11, "beside": ["studio-floor", "print-room", "kitchen"], "light": "A gate to the yard, and light underneath it.", "needs": "The lowest point of the house. Room for a pallet, a trolley with a brake, and a crate for everything that is round.", "feel": "Whatever one has been looking for is here." },
+      { "id": "gallery", "name": "Gallery", "for": ["imani", "bilal"], "m2": 36, "beside": ["studio-floor"], "light": "From the roof, at the height of one’s eyes.", "needs": "A working table, eight desks, pigeonholes, a chest for ribbons, and a railing over which one can hand down a letter.", "feel": "Up here one hears everything and has said nothing." },
+      { "id": "toilets", "name": "Toilets and shower", "for": ["freya", "amara", "luca", "tamsin", "imani", "priya", "bilal"], "m2": 12, "beside": ["entrance"], "light": "A high pane.", "needs": "Two of them, one without a step and with room to turn.", "feel": "The only room in which everything is white, and it is the wrong one." }
+    ],
+    "outside": "Two storeys of plum-brown brick in Bindery Lane, with tall iron windows, a roof like a saw, and one pink door. In the street window stands an old press, and children ask whether it bites. Over the door there are iron letters as long as a forearm. At the back is a yard with a wall, a bench and a gate for lorries, and in the gravel a track has been worn, once round, by one person. They need a way for paper that does not cross the way for clients, a roof that lets in light but no sun, and a bench by a wall that is still warm at one.",
+    "arrival": "One reads the sentence over the door, and since March one waits for the end of it. Inside, the truth is leaning beside the umbrellas. Somebody takes one’s coat. Somebody else takes the packet one is carrying, turns it round and tries to get it open, and that is not meant rudely. The way to the pitch room leads past a table at which nobody looks up, and past a small blue box with a card. The chairs are pink and so low that nobody can storm out of them. One puts down one’s pen, and it begins to roll.",
+    "changed": "Where the binders used to stand there is one long table now, and the marks of their machines are still in the floor. The north lights had been tarred over in the war, and were uncovered. The old glue room was painted black. A gallery was hung in for those who write. The floor has never been levelled. Somebody measured it once: between the front door and the loading door it falls by the height of a cup. For anything round that is enough.",
+    "rituals": [
+      "At ten past nine everybody stands round the table, and Tamsin says who may lie on it.",
+      "On Fridays at half past eleven two people shake hands on the stairs.",
+      "On Fridays at four the crate at the loading door is emptied, and everybody gets their round things back.",
+      "Every January Luca asks, and every January Freya says no."
+    ],
+    "sounds": [
+      "Something small, rolling the whole length of the studio",
+      "A lid that clicks",
+      "The plotter, and a voice that is encouraging it",
+      "Luca, shaking a box"
+    ],
+    "unfinished": [
+      "The sentence over the door",
+      "The question of which white",
+      "A forest in drawers, sorted by kind of tree",
+      "Letters that are waiting for Sunday"
+    ]
+  },
+  "things": [
+    { "id": "first-box", "thing": "A box as long as a hand in grey-blue paper, with no seam and no flap that anybody could find, and in front of it a card: please do not shake.", "room": "studio-floor", "at": "on a bracket at the foot of the stairs, at the height of one’s eyes", "whose": "freya", "why": "The first one the studio made. There has been a biscuit in it since 2009.", "use": "Look for the beginning. Do not shake it. Give up politely." },
+    { "id": "iron-truth", "thing": "The word truth in iron, five letters on a rail as long as a person, with a bent screw at either end.", "room": "entrance", "at": "leaning against the wall beside the umbrellas, since March", "whose": "all", "why": "A lorry took it down. It goes up again when Freya knows.", "use": "Walk round it. Do not hang anything on the T." },
+    { "id": "downhill-crate", "thing": "A shallow apple crate with three pencils, a lens cap, a roll of tape, an orange, and a wheel that belongs to nothing.", "room": "loading-bay", "at": "on the floor just inside the gate, at the lowest point of the building", "whose": "all", "why": "Whatever is round comes here by itself.", "use": "Look here first. Take what is yours. Leave the wheel." },
+    { "id": "gerald", "thing": "A cutting plotter as long as a bed, cream and dented, with a brass name plate and a folded parking ticket under its left foot.", "room": "print-room", "at": "in the middle, so that one can walk round it", "whose": "priya", "why": "Three engineers have written it off.", "use": "Lay your hand on the lid. Wait. Then press." },
+    { "id": "street-press", "thing": "A black platen press from before electricity, with a treadle, a flywheel and a saucer of grease.", "room": "studio-floor", "at": "in the street window, looking out", "whose": "guest", "why": "It prints the studio’s cards and brings in people who only wanted to ask something.", "use": "Tread, lay in, take your fingers away. In that order." },
+    { "id": "cutting-table", "thing": "A table eight metres long under a green mat, scarred all over, and on it borders of masking tape with names and times.", "room": "studio-floor", "at": "down the middle, the whole length", "whose": "all", "why": "There is only one, and everybody needs it.", "use": "Stay inside your tape. Look at the clock. Brush it off." },
+    { "id": "job-board", "thing": "A steel board with twenty-three magnets in three colours: strawberries, fish, potatoes.", "room": "studio-floor", "at": "beside the column, where everybody could reach it", "whose": "tamsin", "why": "So that no two jobs meet.", "use": "Look. Sigh. Ask Tamsin." },
+    { "id": "tamsins-desk", "thing": "A desk under half a metre of paper in layers, January at the bottom, and over it a framed photograph of the same desk.", "room": "studio-floor", "at": "at the upper end of the cutting table", "whose": "tamsin", "why": "The fire officer shows the picture in his course.", "use": "Put your hand in at April. Pull. It holds." },
+    { "id": "no-telephone", "thing": "A black telephone on an iron column in the middle of the room, and no chair anywhere near it.", "room": "studio-floor", "at": "on the column, at the height of Freya’s ear", "whose": "freya", "why": "A no should be heard by the people who have to live with it.", "use": "Stand up straight. Say it. Then say something friendly." },
+    { "id": "yes-seat", "thing": "A folding seat in a booth lined with felt, a small lamp, and on the inside of the door in pencil: yes.", "room": "phone-booth", "at": "at the back, under the lamp", "whose": "all", "why": "A yes may be said sitting down, and nobody has to hear it.", "use": "Sit down. The light goes on. Wipe off the dust first." },
+    { "id": "knife-rack", "thing": "A steel bar with fourteen knives in order of sharpness, the first with a red thread, the last for cake.", "room": "studio-floor", "at": "at Luca’s end of the table", "whose": "luca", "why": "Opinions here go by seniority, and knives do not.", "use": "Begin on the right, until you know what you are doing." },
+    { "id": "eleven-whites", "thing": "Eleven sheets of white paper on a ring, each with a name in pencil: Goose, Tooth, Chalk, Fog, Monday.", "room": "studio-floor", "at": "on a nail under the north light", "whose": "amara", "why": "There is no white. There are eleven.", "use": "Hold two of them side by side. After that you will never be content again." },
+    { "id": "packet-wall", "thing": "Six metres of pinboard with proofs, and since August hundreds of empty packets, each with a line in pen where its contents ended.", "room": "studio-floor", "at": "the whole of the long wall", "whose": "imani", "why": "Readers sent them in. Nobody had asked for them.", "use": "Go along it slowly. The lines get lower." },
+    { "id": "larger-box", "thing": "A white box without any print, a third too large, and across its side a pencil line.", "room": "studio-floor", "at": "on the lower end of the table", "whose": "luca", "why": "Twelve biscuits go into it, and a good deal of air.", "use": "Shake it beside your ear. Then put it down in front of somebody.", "carried": true },
+    { "id": "folded-map", "thing": "A map of the county as Luca folds it, as thick as a loaf, held together by two rubber bands.", "room": "studio-floor", "at": "on the sill behind the press", "whose": "luca", "why": "Everybody has something that they cannot do.", "use": "Do not open it. There is not enough time." },
+    { "id": "ticket-swans", "thing": "A row of swans folded from parking tickets, the largest as big as a thumb.", "room": "pitch-room", "at": "along the window sill", "whose": "luca", "why": "There is one for every meeting that went on too long.", "use": "Count them before you unpack your notes." },
+    { "id": "pink-chairs", "thing": "Four pink armchairs round a glass table, very low and so soft that one gets up only with help.", "room": "pitch-room", "at": "round the table", "whose": "guest", "why": "So far nobody has stormed out of one.", "use": "Sit down carefully. Put down your pen. Watch it go." },
+    { "id": "paper-moon", "thing": "A moon of white paper as wide as outstretched arms, with three hundred craters, a crease from a door and a stain of gravy.", "room": "dark-room", "at": "on a hook in the ceiling", "whose": "amara", "why": "It was made for a camomile tea, and has been to every party since.", "use": "Carry it in front of you, and sideways through doors. Sign for it.", "carried": true },
+    { "id": "paper-kitchen", "thing": "A kitchen made of paper, as high as a table: cooker, kettle, a window with rain of white thread, and on the tap a drop.", "room": "dark-room", "at": "on two trestles, lit from the left", "whose": "amara", "why": "On the packet everybody takes it for their grandmother’s.", "use": "Get down on your stomach. Hold your breath." },
+    { "id": "core", "thing": "The Companion Core, about as big as a box for twelve biscuits, without the air, between two reams of the good paper.", "room": "comms-room", "at": "at the height of a hand, with a finger’s breadth of air on both sides", "whose": "all", "why": "The drawings, the proofs, the books, and the typefaces they have bought.", "use": "Dust it when you dust the paper." },
+    { "id": "offcut-shelves", "thing": "A wall of shelves with offcuts in order of size, from a poster to a postage stamp, and at the very end a tin marked confetti.", "room": "print-room", "at": "opposite the plotter", "whose": "all", "why": "As long as it has four corners it is not rubbish.", "use": "Look for the next size up. Put back what is left." },
+    { "id": "ribbon-chest", "thing": "A chest with twenty-four shallow drawers of ribbon wound round cards, sorted by colour, no piece longer than an arm.", "room": "gallery", "at": "at the top of the stairs", "whose": "freya", "why": "She has thrown away whole forests, and not one of these.", "use": "Pull out a drawer. Do not ask how many there are." },
+    { "id": "letter-rack", "thing": "Pigeonholes of cardboard, labelled angry, very angry, with a drawing, and kind. The last one is almost new.", "room": "gallery", "at": "over Imani’s desk", "whose": "imani", "why": "Somebody has taken the trouble to look for a stamp.", "use": "Take one from the second row. Read it aloud, kindly." },
+    { "id": "sunday-letters", "thing": "A bundle of unopened letters in a rubber band, all of them addressed to Imani.", "room": "gallery", "at": "in the bag on the back of her chair", "whose": "imani", "why": "She knows what people write.", "use": "Put the new one at the bottom. Do not look at the stamp.", "carried": true },
+    { "id": "struck-ledger", "thing": "A long ledger in which every empty half page has been struck through with a ruler, from corner to corner.", "room": "gallery", "at": "on the last desk, open", "whose": "bilal", "why": "Where there is nothing, somebody would otherwise write something in.", "use": "Turn the pages. Admire how little nothing there is." },
+    { "id": "carrot-list", "thing": "A list of jobs that nobody has billed, with a carrot fixed to it with masking tape.", "room": "gallery", "at": "on top of the ledger, until noon", "whose": "bilal", "why": "Bad news goes down better if there is something to chew.", "use": "Read it. Eat it. Do something about it.", "carried": true },
+    { "id": "counted-biscuits", "thing": "A biscuit tin with a padlock, and on the lid a sheet of paper: Thursday, 48. Friday, 37.", "room": "kitchen", "at": "on the top shelf, with the steps in front of it", "whose": "priya", "why": "They are for measuring.", "use": "Write down how many you have taken. Write down how many you have measured." },
+    { "id": "yard-track", "thing": "A track worn into the gravel, once round the yard, as wide as one pair of shoes.", "room": "garden", "at": "along the wall, past the bench, and back to the door", "whose": "freya", "why": "She walks it before she agrees to anything.", "use": "Clockwise, with your hands in your pockets. Do not speak to her until she is back." },
+    { "id": "half-landing", "thing": "The landing halfway up the iron stairs, as large as a tray, worn bright, with a piece of felt on it.", "room": "studio-floor", "at": "on the way up to the gallery", "whose": "amara", "why": "From here the light falls on a cheese roll from the left.", "use": "At ten to one it is taken." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "09:00", "to": "09:20", "who": ["tamsin", "freya", "amara", "luca", "imani", "priya", "bilal"], "room": "studio-floor", "at": "cutting-table", "doing": "Stand round the table and hear who may lie on it, and until when.", "says": "Not before Thursday." },
+      { "from": "09:20", "to": "11:00", "who": ["freya"], "room": "studio-floor", "at": "packet-wall", "doing": "Goes along the wall with a soft pencil and takes down whatever is only good." },
+      { "from": "09:20", "to": "11:00", "who": ["luca"], "room": "studio-floor", "at": "larger-box", "doing": "Shakes one box after another beside his ear and makes a face at the fourth.", "says": "Listen." },
+      { "from": "09:20", "to": "12:45", "who": ["amara"], "room": "dark-room", "at": "paper-kitchen", "doing": "Lies on her stomach, moves a lamp by the breadth of a finger, crawls backwards, and moves it back again.", "says": "Who has breathed?" },
+      { "from": "09:20", "to": "11:00", "who": ["tamsin"], "room": "studio-floor", "at": "tamsins-desk", "doing": "Pulls one sheet out of half a metre of paper. The rest holds." },
+      { "from": "09:20", "to": "12:30", "who": ["imani"], "room": "gallery", "at": "letter-rack", "doing": "Reads fury aloud in a friendly voice and looks for the drawing." },
+      { "from": "09:20", "to": "11:00", "who": ["priya"], "room": "print-room", "at": "gerald", "doing": "Lays her hand on the plotter, waits, and presses the button as if by the way.", "says": "Give him a moment." },
+      { "from": "09:20", "to": "12:00", "who": ["bilal"], "room": "gallery", "at": "struck-ledger", "doing": "Enters, adds up, and rules a line through what is left of the page.", "says": "Who was in this taxi?" },
+      { "from": "11:00", "to": "11:40", "who": ["freya"], "room": "studio-floor", "at": "no-telephone", "doing": "Says no, standing up, with something friendly before it and something friendly after it.", "says": "No." },
+      { "from": "11:00", "to": "12:30", "who": ["tamsin"], "room": "entrance", "at": "iron-truth", "doing": "Takes in a roll of board, signs for it on the T, and sends away a courier who has come for Friday." },
+      { "from": "11:00", "to": "11:40", "who": ["luca"], "room": "studio-floor", "at": "knife-rack", "doing": "Scores a line, folds, opens it again, and throws away a lid that was nearly right." },
+      { "from": "11:00", "to": "12:30", "who": ["priya"], "room": "comms-room", "at": "core", "doing": "Counts reams, goes through the contracts that end this month, and sends off one letter after reading it twice." },
+      { "from": "11:40", "to": "12:30", "who": ["freya", "luca"], "room": "pitch-room", "at": "pink-chairs", "doing": "Sit very low opposite a client. She asks questions, and he folds a parking ticket.", "says": "And when it is empty?" },
+      { "from": "12:00", "to": "17:00", "who": ["bilal"], "room": "away", "at": "the donkey sanctuary", "doing": "Enters hay, strikes through half a feed bill, and is breathed on from behind." },
+      { "from": "12:30", "to": "13:15", "who": ["priya", "freya", "luca", "tamsin", "imani"], "room": "kitchen", "at": "counted-biscuits", "doing": "Eat soup at a round table that does not stand level. One of them has counted and looks from face to face." },
+      { "from": "12:45", "to": "13:15", "who": ["amara"], "room": "studio-floor", "at": "half-landing", "doing": "Eats a cheese roll halfway up the stairs, like yesterday." },
+      { "from": "13:15", "to": "14:00", "who": ["freya"], "room": "garden", "at": "yard-track", "doing": "Walks once round the yard with her hands in her pockets, sits on the bench, and has agreed to something." },
+      { "from": "13:15", "to": "15:30", "who": ["luca", "amara"], "room": "studio-floor", "at": "cutting-table", "doing": "Put up a paper forest inside the tape. He blows, and she counts what is still standing." },
+      { "from": "13:15", "to": "15:30", "who": ["tamsin"], "room": "studio-floor", "at": "job-board", "doing": "Moves one magnet by a quarter of an hour, and after that sixteen others.", "says": "Is that strawberries or potatoes?" },
+      { "from": "13:15", "to": "17:00", "who": ["imani"], "room": "gallery", "at": "sunday-letters", "doing": "Answers twelve people by hand, and puts a letter with her own name on it at the bottom of the bundle." },
+      { "from": "13:15", "to": "15:30", "who": ["priya"], "room": "loading-bay", "at": "downhill-crate", "doing": "Fetches chairs, an orange and the parcel trolley back up from the lowest point of the building, one after another." },
+      { "from": "14:00", "to": "17:00", "who": ["freya"], "room": "studio-floor", "at": "cutting-table", "doing": "Folds finished boxes flat, puts them up again, and asks of each whose thumb it was made for." },
+      { "from": "15:30", "to": "17:00", "who": ["luca"], "room": "print-room", "at": "offcut-shelves", "doing": "Looks for a piece of board the size of a palm and finds it where it belongs." },
+      { "from": "15:30", "to": "17:00", "who": ["amara"], "room": "dark-room", "at": "paper-moon", "doing": "Rubs gravy out of a crater with white bread." },
+      { "from": "15:30", "to": "17:00", "who": ["tamsin"], "room": "phone-booth", "at": "yes-seat", "doing": "Tells a printer yes, all right, Friday, and sits on for a while because the light is still on." },
+      { "from": "15:30", "to": "17:00", "who": ["priya"], "room": "print-room", "at": "gerald", "doing": "Sits beside the plotter while it cuts, and reads to it from a contract." }
+    ],
+    "friday": [
+      { "from": "09:00", "to": "09:20", "who": ["tamsin", "freya", "amara", "luca", "imani", "priya", "bilal"], "room": "studio-floor", "at": "cutting-table", "doing": "Stand round the table and look at a week that is nearly over.", "says": "Who is on the table?" },
+      { "from": "09:20", "to": "11:30", "who": ["bilal"], "room": "gallery", "at": "carrot-list", "doing": "Goes through the jobs with a ruler, finds four that nobody has billed, and tapes a carrot to them." },
+      { "from": "09:20", "to": "11:30", "who": ["priya"], "room": "comms-room", "at": "core", "doing": "Hands out keys, gets one of them back, and ties a new ribbon to it.", "says": "When does that run out?" },
+      { "from": "09:20", "to": "12:30", "who": ["imani"], "room": "away", "at": "a supermarket, third aisle", "doing": "Stands beside a shelf and watches people who cannot get something open." },
+      { "from": "09:20", "to": "12:45", "who": ["amara"], "room": "dark-room", "at": "paper-kitchen", "doing": "Takes a forest apart and puts it into drawers, by kind of tree." },
+      { "from": "09:20", "to": "12:30", "who": ["luca"], "room": "studio-floor", "at": "knife-rack", "doing": "Opens boxes by other people with the wrong hand.", "says": "Which side would your aunt open it from?" },
+      { "from": "09:20", "to": "12:30", "who": ["freya"], "room": "gallery", "at": "ribbon-chest", "doing": "Throws away a week of drafts, and gets three ribbons out of the basket again." },
+      { "from": "09:20", "to": "12:30", "who": ["tamsin"], "room": "studio-floor", "at": "tamsins-desk", "doing": "Holds the lamp while the fire officer photographs her desk.", "says": "Do not move that, it is filed." },
+      { "from": "11:30", "to": "12:00", "who": ["bilal", "priya"], "room": "studio-floor", "at": "half-landing", "doing": "Meet on the stairs with two slips of paper, compare them, and shake hands.", "says": "It agrees." },
+      { "from": "12:00", "to": "12:30", "who": ["priya"], "room": "kitchen", "at": "counted-biscuits", "doing": "Counts thirty-seven biscuits, counts them again, and writes it down." },
+      { "from": "12:00", "to": "17:00", "who": ["bilal"], "room": "away", "at": "the donkey sanctuary", "doing": "Signs for a blanket without having looked at the amount." },
+      { "from": "12:30", "to": "13:15", "who": ["luca", "freya", "tamsin", "imani", "priya"], "room": "garden", "at": "the bench by the warm wall", "doing": "Eat sandwiches in a row and argue about white." },
+      { "from": "12:45", "to": "13:15", "who": ["amara"], "room": "studio-floor", "at": "half-landing", "doing": "Eats a cheese roll and holds it up to the light first." },
+      { "from": "13:15", "to": "14:30", "who": ["tamsin", "luca", "amara"], "room": "studio-floor", "at": "job-board", "doing": "Give out next week. Two of them want the table on Tuesday, and one of them has the tape.", "says": "Not before Thursday." },
+      { "from": "13:15", "to": "14:50", "who": ["priya"], "room": "print-room", "at": "gerald", "doing": "Oils the plotter and tells it what is planned for Monday." },
+      { "from": "13:15", "to": "16:00", "who": ["imani"], "room": "gallery", "at": "letter-rack", "doing": "Writes to a man that he is quite right, and draws him the corner he means.", "says": "Dear Mr Ottway, you are quite right." },
+      { "from": "13:15", "to": "16:00", "who": ["freya"], "room": "studio-floor", "at": "packet-wall", "doing": "Reads lines from left to right and presses a lid twice in passing." },
+      { "from": "14:30", "to": "16:00", "who": ["tamsin", "luca", "amara"], "room": "print-room", "at": "offcut-shelves", "doing": "Put a week of offcuts away by size, and the smallest piece goes from hand to hand until somebody has a use for it." },
+      { "from": "14:50", "to": "16:00", "who": ["priya"], "room": "comms-room", "at": "core", "doing": "Looks at the clock until it is past three, breathes out, and straightens the good paper." },
+      { "from": "16:00", "to": "17:00", "who": ["tamsin", "freya", "amara", "luca", "imani", "priya"], "room": "loading-bay", "at": "downhill-crate", "doing": "Empty the crate and get their round things back. The wheel stays where it is." }
+    ]
+  },
+  "scenes": [
+    { "id": "before-the-verb", "title": "Before he has reached the verb", "when": "09:30 on the first Monday in January", "who": ["freya", "luca"], "room": "studio-floor", "at": "first-box", "happens": "Every January, on the first morning, Luca asks whether he may try the first box. It has been standing on its bracket since 2009, nobody has ever got it open, and there is a biscuit in it. No, says Freya, before he has reached the verb. He nods and goes back to his knives. It is the twelfth January. A little later there is a cup of coffee beside his hand. Freya makes coffee once a year.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "round-the-yard", "title": "Round the yard, in the snow", "when": "10:50 on a snowy Wednesday in January", "who": ["freya", "priya", "bilal"], "room": "studio-floor", "at": "no-telephone", "happens": "Mr Latchford would like the same twelve biscuits in a box that is a third larger. Freya is standing at the column, so that everybody can hear what is being turned down. No, she says. When she has hung up Priya lays a slip of paper in front of her: four salaries. Before Freya agrees to anything she walks once round the yard. From the gallery Bilal looks down at the fresh snow. She has been round three times.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "please-on-a-tuesday", "title": "Please on a Tuesday", "when": "10:00 on the last Tuesday in January", "who": ["priya"], "room": "comms-room", "at": "core", "happens": "Since the Friday on which a rented typeface ran out, nothing here may end on a Friday any more. Bobbin has been through the contracts and has found three. It has written three requests: please on a Tuesday. The insurance for the press. Priya reads it and sends it. The lease of the franking machine. She reads it and sends it. And whose is this? she asks. Yours, writes Bobbin. First aid. It ran out last Friday, at three.", "app": "ci-hermes", "service": null, "why": "There are twenty-seven contracts, and each has its date on a different page. Bobbin reads them on the Core, beside the good paper, and Priya decides what is sent.", "agent": "priya", "approval": "priya", "xr": null },
+    { "id": "looking-for-keys", "title": "Like somebody looking for keys", "when": "15:20 on a Thursday in February", "who": ["luca", "amara", "tamsin", "freya"], "room": "studio-floor", "at": "larger-box", "happens": "Luca has built the larger box, so that it has at least been tried, and put twelve biscuits into it. He shakes it beside his ear. It sounds like somebody looking for their keys. He goes to Amara, who is lying on her stomach, and shakes it. He goes to Tamsin, who is telephoning, and shakes it. When he puts it down in front of Freya the studio has gone quiet. Yes, she says. I heard it the first time.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-client", "title": "One orange, two rolls of tape", "when": "14:10 on the last Tuesday in February", "who": ["tamsin", "freya", "luca"], "room": "pitch-room", "at": "pink-chairs", "happens": "Mr Latchford has brought a suitcase on wheels, full of boxes by the competition. The customers will not notice anything, he says, that is the beauty of it. While he is explaining the suitcase sets off. It rolls out of the door, past the press, gets faster beside the cutting table, and is gone. In the chat there is a channel called Downhill, for finds at the loading door. One orange, writes Tamsin, two rolls of tape, one client.", "app": "mattermost", "service": "slack", "why": "The channel is on the Core and goes back to the first winter. The rented chat had stopped showing the older finds, among them a wedding ring that nobody has asked for to this day.", "agent": null, "approval": null, "xr": null },
+    { "id": "where-would-you-like-it", "title": "Where would you like the truth?", "when": "08:50 on a wet Thursday in March", "who": ["tamsin", "freya"], "room": "entrance", "at": "iron-truth", "happens": "The lorry from the biscuit factory is as high as the gap over the door, plus a hand. When it has finished reversing the driver comes in with five iron letters under his arm. He is very sorry. Where would you like the truth? he asks. Beside the umbrellas, says Freya. Tamsin is already ringing the metalworker. Freya shakes her head. First she wants to know. So over the door it now says, in iron: A box tells the.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-real-one", "title": "The real one is further down", "when": "16:10 on a Thursday in April", "who": ["amara", "imani"], "room": "dark-room", "at": "paper-moon", "happens": "Imani would like to have the paper moon on Saturday. Amara wants to see first what it looked like before the last party, and types moon into the album. The paper moon from the left. The paper moon from below. A plate. The back of Bilal’s head. A long way down comes a small blurred one, over a chimney. That is the real one, says Amara. Imani holds the tablet away from her. It is not very convincing, she says.", "app": "immich", "service": "google-photos", "why": "Immich finds what is in a picture without anybody having written it down. All eight years are on the Core, and in the morning they are as dark as they were in the evening.", "agent": null, "approval": null, "xr": null },
+    { "id": "where-there-is-nothing", "title": "Where there is nothing", "when": "11:50 on the last Wednesday in April", "who": ["bilal", "luca"], "room": "gallery", "at": "struck-ledger", "happens": "Bilal is closing the month. Under the last figure half a page is left over, and he strikes it through, from corner to corner. Luca has come up with a receipt for biscuits. What is that for? he asks. Where there is nothing, one draws a line, says Bilal, otherwise somebody will write something in. Luca runs down the stairs so fast that the receipt arrives after him, and draws a line on the larger box, where the biscuits end.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "which-of-the-eleven", "title": "Which of the eleven?", "when": "10:00 on a bright Friday in May", "who": ["amara", "freya", "luca", "priya"], "room": "studio-floor", "at": "eleven-whites", "happens": "The box with the line is to be white, the most honest one, and there are eleven. Goose is too warm. Tooth is too personal. Chalk is trying too hard. Monday nobody wants to look at. After an hour Freya, Amara and Luca are standing under the north light, offended with one another, and Priya comes to put the samples away. Stop, says Amara. What have you got there? That, says Priya, is the paper they came wrapped in.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "an-eye-beside-it", "title": "One can switch it off", "when": "11:00 on the last Tuesday in May", "who": ["luca", "freya"], "room": "pitch-room", "at": "pink-chairs", "happens": "Luca shows Mr Latchford the new box on the screen. Twelve biscuits, a line, and under it the four words that Zaid has left standing: biscuits up to here. Down the side are the layers, each with a small eye: cardboard, picture, words, truth. May I? asks Mr Latchford. He shuts the eye beside truth, and the line is gone. That, he says, is exactly how I had imagined it. Freya leans over his shoulder and opens it again.", "app": "inkscape", "service": "adobe-illustrator", "why": "In Inkscape every layer has a name and can be moved by itself. The drawing is on the Core and opens in the browser, in the pitch room as well as at the cutting table.", "agent": null, "approval": null, "xr": null },
+    { "id": "how-thick", "title": "How thick is the truth?", "when": "09:40 on a dry Thursday in June", "who": ["luca", "freya", "tamsin"], "room": "studio-floor", "at": "cutting-table", "happens": "Five hundred boxes have been to Oakenholt and back, to see how they bear the journey. Luca opens one, and then ten more. Biscuits settle. In all of them the line is four millimetres too high. That is five hundred lies, says Freya. How thick is the truth, then? asks Tamsin. Luca puts the calliper to the line and opens it by four millimetres. On the Saturday fourteen people make five hundred lines thicker, downwards, by hand.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "to-the-last-figure", "title": "It agrees, to the last figure", "when": "11:30 on a wet Friday in July", "who": ["bilal", "priya"], "room": "studio-floor", "at": "half-landing", "happens": "Mr Latchford has written a kind letter. He is having the larger box made elsewhere, without a line. On Fridays Bilal adds up the column upstairs, and Priya the same one downstairs. The program has known the total since breakfast, but nobody asks it before they have finished. They meet halfway up the stairs with their slips of paper. The money lasts until October, say both of them. Usually they now shake hands. Bilal holds on to the banister.", "app": "akaunting", "service": "xero", "why": "Akaunting has the books on the Core and adds correctly. That is why they do it by hand as well: a total that one has reached oneself one also believes.", "agent": null, "approval": null, "xr": null },
+    { "id": "the-evidence", "title": "The evidence is eaten", "when": "14:10 on a rainy Tuesday in July", "who": ["freya", "tamsin", "imani", "luca"], "room": "pitch-room", "at": "pink-chairs", "happens": "On Tamsin’s board the cracker people are coming on Wednesday. On Tuesday at ten past two they are standing in the entrance, and on the glass table lie thirty-six biscuits by the competition. Somebody lets down the blind. Seven people reach for the plate. When the door opens there is one crumb on it, and Freya has four in her mouth. They had been told that she always says no, say the cracker people. Freya cannot speak. She nods.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "crust-of-brown-paper", "title": "A crust of brown paper", "when": "12:50 on a hot Monday in August", "who": ["amara", "luca"], "room": "studio-floor", "at": "half-landing", "happens": "For eight years Amara has eaten the same cheese roll halfway up the stairs. In August the baker is away. At ten to one she is sitting there all the same, hands in her lap. Luca puts something down beside her: a crust of brown wrapping paper, and in it a slice of yellow tissue. Amara turns it round. Then she fetches the lamp. The cracker people get their picture. At four somebody notices that she has had no lunch.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "cooker-kettle-window", "title": "Cooker, kettle, window", "when": "10:20 on a Thursday in August", "who": ["priya", "imani", "amara", "luca"], "room": "studio-floor", "at": "packet-wall", "happens": "Text up to here, it said on the last page of the quarterly, and below that it was empty. Readers have since sent in three hundred and twelve packets, each with a line in pen. They need a wall. Priya has walked through the studio with her telephone, and now it is standing on the table, small enough for a hatbox, with names in it. On Amara’s paper kitchen it says cooker, kettle, window. Amara offers everybody tea.", "app": "ci-web-xr-scan", "service": null, "why": "In the small model one sees where six metres of wall are free, before anybody begins to carry things about. It was made on the Core, from one walk with the telephone.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "The whole studio as a model that would fit into a hatbox: a long green table, an iron column, shelves like combs, and in a dark corner a kitchen as big as a matchbox. A name hovers beside each thing, even beside what is only paper." } },
+    { "id": "rest-underlined-twice", "title": "And what is the rest, Edwin?", "when": "11:00 on a foggy Thursday in September", "who": ["freya", "imani"], "room": "pitch-room", "at": "pink-chairs", "happens": "Mr Latchford has brought along his larger box, the one from elsewhere. Somebody has drawn a line on it in pen, low down, and written underneath: and what is the rest, Edwin? Rest is underlined twice. Sixty of them came by post, he says. This one came by hand. Imani asks whether he knows who it is from. My grandmother, says Mr Latchford. Freya, who says everything important standing up, looks at the line. Then she sits down, on pink.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-ladder-goes-back", "title": "The ladder goes back", "when": "16:20 on the last Tuesday in September", "who": ["freya", "tamsin", "luca"], "room": "entrance", "at": "iron-truth", "happens": "Clause six: the line may not be moved, printed paler or left out. Mr Latchford has signed on the tablet, sitting, and Freya standing. Tamsin has brought the ladder, and Luca four new screws. The truth has been leaning beside the umbrellas since March, and somebody has hung a hat on the T. Shall we? asks Luca. Freya looks up at the gap. Then she looks across to the bracket by the stairs. Not yet, she says.", "app": "docuseal", "service": "docusign", "why": "One page and two signatures, and nobody had to look for a pen that does not roll away. The signed page is on the Core, together with the drawing it is about.", "agent": null, "approval": null, "xr": null },
+    { "id": "ordered-by-nobody", "title": "Ordered by: nobody", "when": "11:20 on a foggy Wednesday in October", "who": ["bilal", "tamsin", "luca"], "room": "studio-floor", "at": "carrot-list", "happens": "Bilal brings Tamsin the list of what nobody has billed. There is a carrot taped to it. Right at the bottom it says: Cow, a board game, one drawer, four hours. Ordered by: nobody. The game had a lid and a tray, says Luca without looking up, and nowhere to put half a pencil. And who is to pay for that? asks Bilal. Luca takes the carrot, breaks it in two and lays one half in the drawer. It fits.", "app": "kimai", "service": null, "why": "In Kimai everybody writes down what they have worked on, even if it has no name yet. Otherwise the drawer would only have been a slow afternoon.", "agent": null, "approval": null, "xr": null },
+    { "id": "nine-to-five", "title": "Nothing, from nine to five", "when": "10:00 on the second Friday in November", "who": ["tamsin", "luca"], "room": "studio-floor", "at": "tamsins-desk", "happens": "Tamsin has pushed twenty-three jobs about until one Friday was left over. By the evening three people wanted something put there. So she laid a block on it: nothing, from nine to five, please do not move. Today is that Friday. Since nine she has been sitting at her desk. The table is empty, and the timer ticks. At ten Luca puts his head round the column. Is it going well? he asks. I am behind, says Tamsin.", "app": "ci-planning", "service": null, "why": "In Companion Planning a block is a block, whether there is anything in it or not. The plan is one file on the Core, and it is Tamsin who moves things in it.", "agent": null, "approval": null, "xr": null },
+    { "id": "not-my-click", "title": "That is not my click", "when": "15:00 on a Monday in November", "who": ["imani", "luca"], "room": "gallery", "at": "letter-rack", "happens": "Imani has made a film for the new box: Luca’s hands, one lid, no words. One has to hear the click. A van had been going past, so she has taken the click from another recording. Luca watches it with his head on one side. That is not my click, he says. That is the plasters. The board was thicker. Imani plays it three times and hears a click. Then she puts back the right one, with the van.", "app": "opencut", "service": "capcut", "why": "In OpenCut picture and sound lie on tracks of their own, and she cuts in the browser. The recordings stay on her computer until there is something to show.", "agent": null, "approval": null, "xr": null },
+    { "id": "on-its-head", "title": "Why is it standing on its head?", "when": "16:30 on 17 December", "who": ["imani", "luca", "freya"], "room": "gallery", "at": "ribbon-chest", "happens": "For the party Imani has found a picture of the first winter. One can put one’s head into it, past Freya in her coat, into a cold hall with a bucket. In front of her on a crate are a candle, a knife, a saucer and the first box. Luca puts his in. Why is it standing on its head? he asks. Freya lays her hand over the screen. It was a long winter, she says.", "app": "ci-photo-time-machine", "service": null, "why": "The picture had been in a drawer with grey ribbons. On the Core it has become one into which one can lean, and Imani wanted to hang it where people put down their glasses.", "agent": null, "approval": null, "xr": { "product": "Photo Time Machine", "sees": "A hall with iron columns, and somebody’s breath in the air. In front a crate with a candle, a saucer and a small blue box, upside down, and behind them a woman in a coat who has not noticed the camera." } },
+    { "id": "at-the-very-bottom", "title": "At the very bottom", "when": "17:30 on 23 December", "who": ["freya", "luca", "amara", "tamsin", "imani", "priya", "bilal"], "room": "studio-floor", "at": "first-box", "happens": "The paper moon is hanging over the cutting table. Freya takes the first box from its bracket and puts it down in front of Luca. Now, she says. He turns it over. His thumb goes along the underside, and stops. Glue, he says. I cut it open, says Freya, that first winter. I was hungry. Luca takes a pencil and draws the line where the biscuits end. It is at the very bottom. Then he goes and fetches the ladder.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Priya, who looks at the clock on Fridays", "situation": "There are twenty-seven contracts, and one of them once ended at three in the afternoon without anybody having known that it existed.", "want": "one list of everything that runs out, and a drafted request for a better day", "so that": "no printer ever has to ask again whether they are all right", "app": "ci-hermes", "good": "The draft names the contract, the day on which it ends and the day she would like. It remains a draft until she has said yes." },
+    { "as": "Luca, whose line is four millimetres thick", "situation": "After every test journey the height changes, and picture, words and cardboard must not move along with it.", "want": "to keep the line on a layer of its own and to change only that", "so that": "he can correct it on a Thursday evening without borrowing Amara’s picture", "app": "inkscape", "good": "If the layer is switched off the rest looks as it did before. The line can be put at a height in millimetres." },
+    { "as": "Tamsin, who wants one Friday with nothing on it", "situation": "Twenty-three jobs share one table, and an empty field attracts people.", "want": "to put in a block that contains nothing and is treated like all the others", "so that": "she finds out what one does on such a day", "app": "ci-planning", "good": "The block has a title and a length. If other jobs are moved it stays where it is." },
+    { "as": "Imani, who hears a click where Luca hears which one", "situation": "The film is very short, and the sound of a lid is the whole story in it.", "want": "to exchange a sound without touching the picture", "so that": "people hear at the shelf what they will feel at home", "app": "opencut", "good": "Picture and sound are on separate tracks. After the exchange the click still falls on the moment at which the lid shuts." },
+    { "as": "Bilal, who has to find a place for a drawer", "situation": "Four hours were worked that nobody ordered, and at the end of the month they have to stand somewhere.", "want": "hours by job, with a word from whoever worked them", "so that": "he can decide whether it becomes a bill or a present", "app": "kimai", "good": "In the report the drawer has a line of its own, with four hours and a note. The four hours are not hidden in another job." },
+    { "as": "Amara, who wants her shadows back as she left them", "situation": "A printer needs one particular dusk, out of eight years of dark pictures.", "want": "to find a picture by what is in it, and to get out the same file that went in", "so that": "he mixes the right ink", "app": "immich", "good": "The word moon finds the paper moon. The file that is taken out is as large and as dark as the one that was put in." },
+    { "as": "Priya, who is looking for six metres of wall", "situation": "Three hundred and twelve packets are standing in the loading bay, and the wall must not be the one with the good light.", "want": "to see the whole studio from above, small, with the names of the things", "so that": "it is decided before anybody carries anything", "app": "ci-web-xr-scan", "good": "All the walls and the long table are in the model, in the right order. A wrong name does not get in the way." },
+    { "as": "Freya, who has one clause that matters", "situation": "There is a line on a box, and somewhere a buyer who would like it a little paler.", "want": "one page that both have signed, with the drawing it is about", "so that": "nobody has to argue in spring about what was meant in autumn", "app": "docuseal", "good": "Both signatures and the date are on the page, and it can be found again on the Core by its name." }
+  ]
+}

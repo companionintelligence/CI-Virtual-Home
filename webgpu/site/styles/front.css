@@ -28,6 +28,11 @@
   .hero-moments { grid-template-columns: 1fr; } .hero-moments a { min-height: 60px; align-items: center; }
 }
 
+/* Three people, each in their own color. */
+.like { background: var(--vh-porcelain); } .like-three { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(24px, 3.4vw, 56px); }
+.like-three li { position: relative; display: grid; align-content: space-between; gap: 22px; padding-top: 20px; border-top: 3px solid var(--disc); } .like-three q { font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.95rem); line-height: 1.2; font-weight: 300; letter-spacing: -.03em; color: var(--vh-umber); text-wrap: balance; } .like-three q::before { content: '“'; } .like-three q::after { content: '”'; }
+.like-three div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; line-height: 1.4; } .like-three .disc { width: 40px; height: 40px; } .like-three p span { display: block; font-size: .92rem; } .like-three p span + span { font-weight: 600; color: var(--vh-label); } .like-three a { color: var(--vh-ink); text-decoration: none; } .like-three li:hover a { color: var(--vh-action); text-decoration: underline; }
+@media (max-width: 760px) { .like-three { grid-template-columns: minmax(0, 1fr); } }
 .rent { background: linear-gradient(180deg, var(--vh-ground), var(--vh-porcelain) 30%); }
 .rent-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(24px, 3vw, 44px); align-items: start; }
 /* The service is the choice. Its line carries on into the answer. */
@@ -86,11 +91,11 @@
 
 .homes-band { background: linear-gradient(180deg, var(--vh-blush), var(--vh-ground)); }
 .homes-band .find { margin-bottom: 26px; }
-.find-kinds { display: flex; }
+.find-kinds { display: flex; flex-wrap: wrap; row-gap: 6px; }
 .pick { position: relative; cursor: pointer; }
 .pick input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
 .pick span { display: flex; align-items: center; min-height: 50px; padding-inline: 18px; border: 1px solid #76877f; background: #fff; font-size: .9rem; font-weight: 600; }
-.pick + .pick span { border-left: 0; }
+.pick + .pick { margin-left: -1px; }
 .pick:nth-of-type(1) span { border-radius: 3px 0 0 3px; } .pick:last-child span { border-radius: 0 3px 3px 0; }
 .pick input:checked + span { background: #0a6358; border-color: #0a6358; color: #fff; }
 .pick:has(input:focus-visible) { z-index: 1; }

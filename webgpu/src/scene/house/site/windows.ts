@@ -1,7 +1,7 @@
 import type { Brush, MeshBuilder, Vec3 } from '../../geometry/MeshBuilder';
 
 /** What lies behind the window of a house next door. */
-export const BEHIND = { home: 0, office: 1, shop: 2, roof: 3, car: 4 } as const;
+export const BEHIND = { home: 0, office: 1, shop: 2, roof: 3, car: 4, /** Rooms wall to wall with the home's, whose lamps are no brighter than its own. */ near: 5 } as const;
 export interface WindowLook {
   /** Panes side by side, up to 15. For a shop the number of its windows, each of one pane. */ columns: number; /** 1: one sash. 2: two, one over the other. 3: a low light over a tall one. */ rows: 1 | 2 | 3;
   /** It lies flat on a wall without a hole, and its outer `TRIM` metres are the frame around the opening. */ flat?: boolean; behind?: (typeof BEHIND)[keyof typeof BEHIND]; /** 0 to 1: which rooms are lit, their colors, curtains and furniture follow from it. */ seed: number;

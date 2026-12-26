@@ -1,0 +1,433 @@
+{
+  "v": 1,
+  "slug": "lintel-and-sill",
+  "place": "practice-townhouse",
+  "kind": "company",
+  "logline": "A practice of eleven shares a staircase and a model of itself. In March their village school loses a third of its money. Everybody knows what could be left out. Somebody says the architect, and they laugh.",
+  "story": "Lintel & Sill draw schools, sheds and repairs, and take the sheds no less seriously. They bought the house in Tanyard Terrace twenty-two years ago for its staircase. The rest of it they have been repairing ever since, between jobs, which is why there is a punch bowl on the top landing, under the skylight. Every drawing has a number here, and so has the punch bowl.\n\nAt the foot of the stairs stands the same house once again, as high as a bottle, with a figure for everybody who works in it. Whoever goes to a site walks theirs out at the front door. The two who have retired sit on the roof. Gideon, who founded all this, has announced six times that he will soon be joining them. Rhys made the figure for it years ago, and keeps it in a drawer until he means it.\n\nIn January the new school for Little Averby is finished on paper: four classrooms, a bicycle shed, a skylight, and a corridor of thirty-eight metres with a bench at every window. In March the council writes that there will be a third less. What goes? Everybody on the staircase has an opinion. And because the fee is worked out from what the building costs, the better they save, the less they earn. In the drawing office sits Fenna, who has been here since January, is learning gutters, and came last.",
+  "object": {
+    "thing": "A model of their own house at one to fifty, as high as a bottle, with a green door that opens, eleven figures no longer than the top of a thumb, and two more sitting on the roof.",
+    "room": "stair-hall",
+    "why": "It says who is where, better than any calendar. Whoever goes out walks theirs out first. Rhys repaints it when somebody has had a haircut. There is a place in it for those who are in, for those who are out, and for those who have retired. It took them twenty-two years to notice whom there is no place for."
+  },
+  "thread": {
+    "question": "In March the village school loses a third of its budget. What does one leave out: the skylight, the bicycle shed or the architect’s pride?",
+    "beats": [
+      { "month": "January", "what": "On the fifth Fenna starts, and by evening there are eleven figures in the model again. The school for Little Averby is drawn, down to the last coat hook. Its corridor is thirty-eight metres long and has a bench at every window. Gideon thinks that it is the best thing he has ever drawn." },
+      { "month": "March", "what": "On the tenth the council writes: a third less. In the night after that the gale takes thirty slates off their own roof, and the rain comes down through the stairwell on to the model. By morning the two who have retired have been washed off its little roof. Rhys dries them with a brush." },
+      { "month": "April", "what": "The village comes by bus to look at the model. A girl of seven asks whether one will be able to see from indoors that it is raining. Yes, says Gideon, before anybody can ring Oskar. The skylight stays, and the practice gives up half of its fee for it. He has asked nobody.", "turn": "wrong" },
+      { "month": "May", "what": "Eighty-four children are given a plan and a red crayon. One thing may go. When the sheets are laid on top of one another, the red is all in one place, and it is neither the shed nor the skylight. It is the corridor. One may not run there, somebody has written.", "turn": "funny" },
+      { "month": "June", "what": "The corridor goes. The new hall goes as well, because the old schoolhouse is standing there anyway. That is the third. But the fee has gone too, and on the thirtieth Fenna has to leave, because she came last. In, out, on the roof: for her figure the model has no place." },
+      { "month": "September", "what": "In the old schoolhouse Hira finds a window with its handle on the outside. A boy of ten once took it out to see what held it, and put it back from the playground. Then he was asked to leave. It was this school. Gideon had not mentioned it to anybody." },
+      { "month": "November", "what": "Gideon tells Hira at last that he would like her name on the door. Item five, she says. It has been in the minutes since March. This time he says nothing to anybody about stopping, and Oskar begins to worry." },
+      { "month": "December", "what": "What one could leave out was the architect. From January Fenna gets his salary. He puts her figure inside the door and his own on the roof. On the twenty-second the whole school is sitting on their staircase, it snows on the skylight, and up there, on a rope that Reuben is holding, sits Gideon with a broom." }
+    ]
+  },
+  "people": [
+    {
+      "id": "gideon",
+      "name": "Gideon",
+      "age": 64,
+      "role": "Founder, who explains a roof with both hands",
+      "archetype": "educator",
+      "look": {
+        "build": "Broad and short-legged, with eyebrows like eaves.",
+        "hair": "White, standing up on the side on which he leans his head.",
+        "clothes": "A corduroy jacket the colour of brick, its right sleeve shiny from drawing boards, and a knitted tie.",
+        "carries": "A clutch pencil, a folding rule, and in cold weather a roll of tracing paper inside his jacket, against the wind.",
+        "moves": "Explains with both arms, so that on the stairs people keep to the wall."
+      },
+      "past": "At ten Gideon was asked to leave a village school. Its corridor was dark, and one afternoon he took out the window at the end of it with a butter knife, because he wanted to know what held it. Later he studied how things are held. His first client kept hens, and he drew them a house with a skylight, number one. Then he bought a ruin for its staircase, and hired whoever stopped on the landing and looked up. He has built nine schools, and in all of them the corridor is the brightest place. That the tenth is the one he had to leave, he has not mentioned.",
+      "job": {
+        "title": "Principal architect, of schools and of sheds",
+        "at": "Lintel & Sill, 9 Tanyard Terrace, the room whose door no longer shuts",
+        "since": "Twenty-two years",
+        "week": "On Mondays he contradicts the minutes. Until ten he draws, with the window open. Then he goes from board to board and says one sentence at each, as a rule about water. Whoever is new stands in the garden with him, in front of seven gutters, and learns that nothing is finished until one knows where it runs to. In the afternoon he visits people who want a shed, asks what the shed is for, and listens for an hour. In July he usually announces that he is stopping. By September there is a school that he still has to finish.",
+        "tools": ["a clutch pencil", "a folding rule", "tracing paper by the roll", "a watering can", "both hands", "a rubber cut in half, so that there is another"],
+        "people": "Ten people on one staircase. Above him only planning committees, to whom he explains a roof as if they were seven, and whom he likes no less for it.",
+        "hard": "Leaving something out when it has already been drawn and has a bench in it.",
+        "proud": "That in his nine schools nobody who has been sent out has to stand in the dark."
+      },
+      "loves": ["Explaining a roof with his hands", "Sheds, because they have to be good at only one thing", "The sound of a gutter doing its work", "Children who ask back"],
+      "avoids": ["Hidden gutters", "The word cosy", "Leaving parties, above all his own", "Shutting a door"],
+      "habits": ["Announces in July that he is stopping", "Draws on whatever is lying there, menus included", "Asks where the water goes", "Leaves a pencil behind on every floor"],
+      "worry": "That somebody will sit in the dark in something he has drawn.",
+      "wish": "That somebody would begin the sentence to Hira for him.",
+      "with": [
+        { "id": "hira", "how": "Would like her name on the door after his. He has told Oskar, the postman and the whole staircase, and turns red when she comes in." },
+        { "id": "oskar", "how": "Has had his retirement papers drawn up by him six times. Both of them speak of the seventh as though it would be the first." }
+      ],
+      "says": [
+        "And where does the water go?",
+        "What has the gutter done, that one should hide it?",
+        "A shed is a school for bicycles.",
+        "I shall be stopping in July."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "hira",
+      "name": "Hira",
+      "age": 35,
+      "role": "Measures what is crooked, and leaves it so",
+      "archetype": "archivist",
+      "look": {
+        "build": "Narrow and strong, with knees that are never quite clean.",
+        "hair": "Black, in a plait that she puts down her collar before she crawls anywhere.",
+        "clothes": "Dark green overalls with a loop for a torch, and very good woollen socks.",
+        "carries": "A brass plumb bob in a spectacles case.",
+        "moves": "Goes through every door a little sideways, as if it might be lower than it looks."
+      },
+      "past": "As a student Hira was allowed one afternoon in the roof of a barn. On the beams she found the carpenters’ marks, one to sixteen, cut with a chisel, and the seven was there twice. Beside the second somebody had made a small extra notch, so as not to have to start again. She went back for four weekends. After that a large firm gave her eight hundred identical doors to number. Then she had an interview in Tanyard Terrace. She lay down on her back on the landing, to see what held the stairs up. After a while Gideon lay down beside her. Neither of them remembers another question.",
+      "job": {
+        "title": "Architect for old and crooked buildings",
+        "at": "Lintel & Sill, drawing office, and inside other people’s roofs",
+        "since": "Six years",
+        "week": "On Mondays she draws what she found on Thursday. On Tuesdays she hangs her plumb bob in a stairwell and waits until it has stopped swinging. On Wednesdays she lies in a roof with a torch between her teeth and draws every beam before anybody touches it, nail holes included. Then Reuben comes and says which of them will fall down, and she says which must stay, and they drink tea out of two lids until it comes to the same thing. In the evening she goes home to a flat that is two years old, because it is warm, and lies down on the heated floor.",
+        "tools": ["a brass plumb bob", "a folding rule with a broken first inch, which she allows for", "a torch for between the teeth", "chalk", "a soft brush", "a hard pencil"],
+        "people": "Reuben, who wants to know by noon. Vicars, farmers and caretakers, who all say that it has always been like that, and are usually right.",
+        "hard": "Telling somebody that what he loves most about his house dates from 1974.",
+        "proud": "A barn that still leans exactly as much as it did in 1702."
+      },
+      "loves": ["Carpenters’ marks", "Walls that know which way they are going", "A notch that corrects another notch", "Tea from the lid of a flask"],
+      "avoids": ["Anything built after 1890, professionally", "The word restored, said with a smile", "Spirit levels as an argument", "Questions about her bathroom"],
+      "habits": ["Lies down on floors to look at ceilings", "Reads the minutes twice", "Puts a hand on a wall before she says good morning", "Takes her boots off in other people’s roofs"],
+      "worry": "That one day somebody will put something straight, out of kindness.",
+      "wish": "That Gideon says it himself before the year is out.",
+      "with": [
+        { "id": "reuben", "how": "He says what will fall down, she says what must stay. They share a flask with two lids and have never swapped them." },
+        { "id": "gideon", "how": "Has known about the door since March, and is waiting to see how he gets through it." }
+      ],
+      "says": [
+        "It is not crooked. It is leaning.",
+        "Who says that has to go?",
+        "Give me the torch. No, not in my hand.",
+        "1891. I have nothing to say about that."
+      ],
+      "before": "One day in May a client rang up about a wall that Hira had drawn at the end of March. On the rented drive lay the latest drawing, and behind it the older ones, for thirty days. This was day thirty-four. That was how it had been agreed, it said so in the settings, and nobody had ever looked. So she took her folding rule and a hood and measured the wall a second time, in the rain, stone by stone. It was four millimetres shorter than she remembered, and she has never told the client. Now a changed drawing is a new drawing with a number of its own, and all of them lie on the Core.",
+      "companion": null
+    },
+    {
+      "id": "reuben",
+      "name": "Reuben",
+      "age": 42,
+      "role": "Says yes on scaffolds, as soon as he has telephoned",
+      "archetype": "contractor",
+      "look": {
+        "build": "Tall and weatherproof, with hands that have laid bricks.",
+        "hair": "Sandy, and flat on top from helmets.",
+        "clothes": "A waxed jacket with a dog biscuit in every pocket, and rubber boots with the mud of four different villages.",
+        "carries": "A flask with two lids, and a telephone in a freezer bag.",
+        "moves": "Walks along a plank as if it were a pavement, and tests every chair before he sits down on it."
+      },
+      "past": "Reuben laid bricks for six years before he went to evening classes, to find out who draws such things. In his second week at the practice he was standing on a site when a dog looked at him. He nodded to it. Behind the dog stood a foreman, who had just asked something. By lunchtime the chimney was down. It was the right chimney, on the wrong house. He rebuilt it himself, on four Saturdays, brick by brick, and the lady brought him soup and said that it drew better than before. Now he rings Oskar before he agrees to anything, and nods only to dogs.",
+      "job": {
+        "title": "Site architect, four days a week in boots",
+        "at": "Little Averby, two almshouses and a bandstand, and on Fridays the drawing office",
+        "since": "Eight years",
+        "week": "From Monday to Thursday he is on a scaffold by half past nine. There he settles what the drawing forgot: a pipe that wants to go through a beam, a stair that is one step too many. He decides it in the rain, without a second look, draws it on the plank, and rings Oskar. At one he sits in the nearest inn, reads the whole menu, the small print too, and has the soup. In the evening he photographs what he has decided, with a dog in front of it. On Fridays he sits in the drawing office, dry and a little lost.",
+        "tools": ["a flask with two lids", "a thick pencil that writes on wet wood", "dog biscuits", "a folding rule", "a freezer bag for the telephone", "red and white tape"],
+        "people": "Bricklayers, roofers, an electrician who sings. And Trudi, a spaniel who belongs to the roofer and is afraid of drills.",
+        "hard": "The moment between a question and Oskar’s voice on the telephone.",
+        "proud": "A chimney on the wrong house, which draws better than before."
+      },
+      "loves": ["Site dogs", "Rain, if there is a plank to kneel on", "Menus, down to the last line", "The day on which the scaffold comes down"],
+      "avoids": ["Nodding", "Buffets", "Meetings without a wall to look at", "The street with the chimney in it"],
+      "habits": ["Photographs every building with a dog in front", "Taps walls, and other people’s tables", "Enters builders under the names of their dogs", "Dries his socks on the radiator in the archive, until Hira comes"],
+      "worry": "That one day he will nod when it matters, and nobody will be there to ask what he meant.",
+      "wish": "One site in his life with the roof on before the rain.",
+      "with": [
+        { "id": "oskar", "how": "Rings him before he agrees to anything, ever since the affair of the chimney. By now he rings about other things as well." },
+        { "id": "hira", "how": "Pours for her first. She has never been wrong about a beam, only about how long one can stand under it." }
+      ],
+      "says": [
+        "I will just ring Oskar.",
+        "That will fall down. Not today.",
+        "Good morning, Trudi.",
+        "What is the soup?"
+      ],
+      "before": "Reuben kept his site pictures wherever the telephone put them. When it was full it offered to store them smaller, and he pressed yes, on a ladder, with his thumb. A year later there was an argument about a crack, and whether it had been there before the work began. He had a picture of it. He had lain on his stomach for it. When they enlarged it on the big screen, the crack was four grey squares. The offer had said quite clearly what it would do. Now the pictures go on to the Core as they were taken, with every whisker on every dog.",
+      "companion": null
+    },
+    {
+      "id": "delphine",
+      "name": "Delphine",
+      "age": 50,
+      "role": "Knows who is where, and writes down what they said",
+      "archetype": "organiser",
+      "look": {
+        "build": "Small and very upright, as if somebody had drawn her with a ruler.",
+        "hair": "A silver bob, cut every fifth Friday, about which Rhys has to be told.",
+        "clothes": "A navy cardigan with a row of paper clips along the hem.",
+        "carries": "A green folder, and a ring with twenty-eight keys.",
+        "moves": "Goes upstairs without touching the rail. It was painted in 2019, and nobody has told her that it is dry."
+      },
+      "past": "For twelve years Delphine took the minutes of a county drainage committee, and was certain that nobody read them. One evening she wrote, between two motions, that the member for the lower sluice had fallen asleep and snored in agreement. Nothing happened. The next month she described the biscuits. In the fourth year of this a letter came from an architect who read all of it, because of the gutters, and wanted to know how the matter of the biscuits had turned out. He also asked whether she could add up. She started on a Monday, and the first thing he said to her was: And?",
+      "job": {
+        "title": "Practice manager, and keeper of the taximeter",
+        "at": "Lintel & Sill, back office on the first floor, and the cupboard under the stairs",
+        "since": "Seventeen years",
+        "week": "On Mondays she chairs the meeting. Whoever speaks about gutters gets four minutes, by the taximeter. In the evening she writes the minutes, and people read them on trains. On Tuesdays she does the fees, on Wednesdays the insurance, on Thursdays she looks for Reuben. In the timesheets there is a project called gutters, with feeling. She opened it because otherwise the sums would not come right, and it is the third largest in the house. The Core stands in the cupboard under the stairs, between the fuses and the vacuum cleaner. What goes on it is her decision, and she takes it kneeling.",
+        "tools": ["a taximeter, for speeches", "a label printer", "twenty-eight keys on a ring", "a green folder for what is owed to them", "paper clips along her hem", "a kneeling mat"],
+        "people": "Ten people and more opinions than that. An insurer with a nice voice. And Sally Brennan: if she signs for the fourteen halls, the practice will draw the repairs.",
+        "hard": "Working out a month in which everybody was happy.",
+        "proud": "That Oskar has never found a wrong word in her minutes, although he looks."
+      },
+      "loves": ["Minutes that make people laugh", "A sum that comes right at the second attempt", "Knowing where everybody is", "The smell of a freshly printed label"],
+      "avoids": ["Banisters", "Meetings without an end", "The bare nail beside the cupboard", "Rounding up"],
+      "habits": ["Pushes down the flag of the taximeter without looking", "Says what time it is instead of no", "Puts a number on things while people are still unpacking them", "Tells Rhys who has been to the hairdresser"],
+      "worry": "That one day she will have to take a name off the list so that the sum comes right.",
+      "wish": "That somebody hangs up that picture while she is not looking.",
+      "with": [
+        { "id": "rhys", "how": "Tells him who has had a haircut, so that he can repaint the figure. When it was her own, she left him a note." },
+        { "id": "gideon", "how": "Pushes down the flag of the taximeter when he says the word gutter. He speaks faster then, and better." }
+      ],
+      "says": [
+        "You have four minutes.",
+        "That will be in the minutes.",
+        "Everything here has a number. You have one too.",
+        "Somebody ought to hang that up."
+      ],
+      "before": "Delphine’s minutes used to live in a rented notebook. One Monday it had learnt something new: above every page there now stood a short summary, in grey. Above three pages about the quarrel over a downpipe, the tears, the reconciliation and the cake, it said: The team discussed drainage. It was perfectly true. After three weeks she noticed that people were reading only the grey part. On Tuesdays nobody laughed on the stairs any more. So she brought the minutes home. On the Core they have no summary. Whoever wants to know what happened has to read it.",
+      "companion": {
+        "name": "Rafter",
+        "runtime": "Hermes",
+        "character": "Dry and attentive, like a good clerk who has sat through many meetings. It knows what was decided and what was only nodded at, and keeps the two apart. When somebody makes a joke it writes the joke down without remark. It would rather ask one question too many, and asks it once.",
+        "does": "On Monday evenings it turns Delphine’s notes into minutes. It adds up hours by project, keeps a list of the dates on which a permit lapses, and drafts the letters to the council. With each of them it asks to whom it should go.",
+        "never": "It sends nothing until Delphine has said to whom. It signs nothing, shortens no joke, and has no opinion about gutters.",
+        "dialogue": [
+          "Delphine: What did we decide today?",
+          "Rafter: Nothing. There were three decisions about biscuits, and one about Thursday.",
+          "Delphine: And the gutters?",
+          "Rafter: Thirteen minutes, of which four were permitted.",
+          "Delphine: Put that in.",
+          "Rafter: It is in. To all, as usual?"
+        ]
+      }
+    },
+    {
+      "id": "oskar",
+      "name": "Oskar",
+      "age": 58,
+      "role": "Reads what nobody reads, beside the front door",
+      "archetype": "lawyer",
+      "look": {
+        "build": "Long and pale, like a good envelope.",
+        "hair": "Grey, parted as if by order of the court.",
+        "clothes": "A three-piece suit, and under the desk a pair of slippers with a crest.",
+        "carries": "A pencil with a rubber at the end for turning pages, and in his inside pocket a ruler, for reading in other places.",
+        "moves": "Walks as if a judge were asleep in the next room."
+      },
+      "past": "For twenty years Oskar was clerk of a court. In a lawsuit about a hedge, older than some of the lawyers, he noticed on page eighty-eight that instead of boundary it said bounty. For six years two neighbours had been suing each other over a reward. He stood up and said so. It was the finest afternoon of his life. On the way home he was so happy that at a stall outside the station he signed something without reading it. It was a gym. It was for life. He has been there once, to cancel, and was shown very kindly on which page it says that one cannot.",
+      "job": {
+        "title": "Reader of contracts and permits for architects",
+        "at": "Lintel & Sill, reception, because it is quiet there",
+        "since": "Ten years",
+        "week": "He sits at reception, where hardly anybody comes, and reads: contracts, permits, conditions, the backs of delivery notes. He turns the pages with the end of his pencil so as not to leave a crease. A semicolon he underlines in green, for pleasure. When the telephone rings it is Reuben, on a scaffold, who wants to know whether he may. Oskar reads him the paragraph and pauses at the commas, so that Reuben can hear them. On Fridays he files, by date and by temperament. In July he usually draws up Gideon’s retirement papers, and he has kept all six.",
+        "tools": ["a pencil with a rubber end", "a green pencil, for semicolons", "a ruler to read along", "a brass bell that nobody rings", "a magnifying glass for the backs of things", "a red folder with a ribbon"],
+        "people": "Permit offices in four towns, where they know his handwriting and sit up straight. Couriers, whom he asks whether they have read that.",
+        "hard": "Being handed a pen by somebody who says that it is only the usual.",
+        "proud": "One wrong word on page eighty-eight, and that he stood up for it."
+      },
+      "loves": ["Semicolons", "Appendices", "The silence after a full stop", "Paper that has been read to the end"],
+      "avoids": ["The words just sign here", "Stalls outside stations", "Treadmills", "Verbs in advertisements"],
+      "habits": ["Reads the terms of parking machines", "Asks couriers whether they have read that", "Puts a ruler under every line", "Can be heard pausing at commas"],
+      "worry": "That somewhere there is a second thing that he has signed.",
+      "wish": "To draw up one paper that is really used.",
+      "with": [
+        { "id": "gideon", "how": "Has drawn up his retirement papers six times and kept all of them. The first, he says, was the best." },
+        { "id": "reuben", "how": "Is rung up by him before every yes, and by now keeps the menus of three inns beside the paragraphs." }
+      ],
+      "says": [
+        "Has anybody read that?",
+        "Page fifty-three.",
+        "There is a comma there. Listen.",
+        "It is the usual that worries me."
+      ],
+      "before": "Oskar had the agreements signed through a rented service, because clients liked it. One evening he read its terms, all seventy-four pages, to relax. On page twenty-six it said that the practice agreed to be named as a contented customer. He went and looked. There they were, between a dentist and a dairy, and had been contented since March. It was quite in order. It said so. But something had been agreed without his having read it, and that had happened to him only once before. The next agreement was signed at the practice’s own reception, and he had read everything there was to read.",
+      "companion": null
+    },
+    {
+      "id": "rhys",
+      "name": "Rhys",
+      "age": 27,
+      "role": "Makes everybody thumb-high, and never forgets their birthday",
+      "archetype": "host",
+      "look": {
+        "build": "Slight, with narrow wrists and enormous shoes.",
+        "hair": "Copper curls with something green in them, usually a tree.",
+        "clothes": "An apron full of narrow pockets, each for one pair of tweezers.",
+        "carries": "A magnifying glass on a ribbon, and a plaster on one finger.",
+        "moves": "With small things like a surgeon. From a cup upwards his hands give notice."
+      },
+      "past": "Rhys learnt confectionery. He could make a rosebud out of sugar that a bee once sat down on. For a wedding he made four hundred of them, on a cake in five tiers, and carried it up the steps of a castle himself, because he trusted nobody else with it. The roses survived. Nothing else did. While they all stood round it, an elderly guest with large eyebrows picked a bud out of the cream, looked at it over his glasses, and asked whether he could also do trees. At one to fifty, he said. Rhys has never been asked to carry anything since.",
+      "job": {
+        "title": "Model maker, and keeper of birthdays",
+        "at": "Lintel & Sill, model shop, second floor",
+        "since": "Five years",
+        "week": "In the mornings he makes trees: dried yarrow, dipped in glue and green dust, hung on a line by their feet, twenty at a time. On Tuesdays he cuts walls. On Wednesdays he populates: eighty-four children at one to fifty, each in a different coat. On Thursdays Delphine tells him who has had a haircut. Whoever begins here gets a figure on the first day, by five o’clock, and a mug with a number. Birthdays he has in his head, with the cake that belongs to them. He has dropped sixty-three mugs in five years, and every one of them is still on the board.",
+        "tools": ["a dozen pairs of tweezers", "a fine saw", "dried yarrow", "a brush with three hairs", "a washing line for trees", "tissue paper"],
+        "people": "Everybody, once a year, with candles. And the two who have retired, to whom he sends a photograph of the roof at New Year.",
+        "hard": "Anything with a handle, and a last day that is not a retirement.",
+        "proud": "That at one to fifty one can recognise Gideon from behind."
+      },
+      "loves": ["Trees at one to fifty", "First days", "Candles, counted exactly", "The moment when a wall stands by itself"],
+      "avoids": ["Mugs", "Stairs, with anything on a tray", "Saying goodbye on a landing", "Glue that smells of strawberries"],
+      "habits": ["Blows on things before he puts them down", "Repaints other people’s hair", "Drinks his tea on the ground floor, by order", "Notices who has not been sung to"],
+      "worry": "That one day somebody will leave and he will not know where to put them.",
+      "wish": "To bring one cup of tea up to the second floor.",
+      "with": [
+        { "id": "gideon", "how": "Has made a figure of him for the roof, with its legs dangling, and keeps it in a drawer until he means it." },
+        { "id": "delphine", "how": "Learns from her who has been to the hairdresser, and has never been wrong about a fringe." }
+      ],
+      "says": [
+        "Hold still. No, you can breathe.",
+        "That was number sixty-three.",
+        "Would you like to be carrying something?",
+        "I would rather not take the tray."
+      ],
+      "before": null,
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "stair-hall", "name": "Stair hall", "for": ["gideon", "hira", "reuben", "delphine", "oskar", "rhys"], "m2": 36, "beside": ["reception", "under-stairs", "meeting-room", "kitchen", "boot-room", "wc", "drawing-office", "gideon-room", "delphine-office", "model-shop", "archive", "full-size-room"], "light": "From above, through a skylight, three floors down. On wet days it moves.", "needs": "An open staircase with a rail that is dry, landings wide enough to stop on, a round table at the bottom, a nail for one picture, and somewhere to put a punch bowl.", "feel": "Everybody meets here, because there is no other way." },
+      { "id": "reception", "name": "Reception", "for": ["oskar"], "m2": 15, "beside": ["stair-hall", "meeting-room"], "light": "One window to the street, and a reading lamp that is on in summer too.", "needs": "A desk one cannot see over, a shelf for whatever has been read, a second one for whatever has not, a brass bell, and quiet.", "feel": "Like the front row of a court on a day without a case." },
+      { "id": "under-stairs", "name": "Cupboard under the stairs", "for": ["delphine"], "m2": 2, "beside": ["stair-hall"], "light": "A bulb on a string.", "needs": "A shelf cut to the slope, sockets, a mat to kneel on, and a vacuum cleaner that has been there longer.", "feel": "One backs out of it with respect for the seventh stair." },
+      { "id": "meeting-room", "name": "Long table", "for": ["delphine", "gideon", "hira", "reuben", "oskar", "rhys"], "m2": 24, "beside": ["stair-hall", "reception", "kitchen"], "light": "Two tall windows over the walled garden, and between them the only flat wall in the house.", "needs": "A table for eleven and a model, chairs that Reuben has tested, a taximeter, and room for a village in its coats.", "feel": "Things are decided here, or eaten." },
+      { "id": "kitchen", "name": "Kitchen", "for": ["delphine", "rhys", "gideon", "oskar", "hira", "reuben"], "m2": 11, "beside": ["stair-hall", "meeting-room"], "light": "One window, straight on to the front door.", "needs": "A kettle with a number, a board for seventy-four mugs, a floor that forgives, and a brush.", "feel": "Nobody turns round any more when something breaks." },
+      { "id": "boot-room", "name": "Boot room", "for": ["reuben", "hira"], "m2": 6, "beside": ["stair-hall"], "light": "A half door on to the garden, one storey below the street.", "needs": "A stone floor with a drain, a rack with four labels, hooks for helmets and hoods, and a bowl for whichever dog has come.", "feel": "Smells of four villages." },
+      { "id": "drawing-office", "name": "Drawing office", "for": ["hira", "reuben"], "m2": 40, "beside": ["stair-hall", "gideon-room"], "light": "Three tall windows to the street in the south, with blinds that Hira lets down one after another, and in the evening a light table.", "needs": "Six boards, a light table two metres long, one free wall with a barre, and a floor on which one can roll out a church.", "feel": "It was a dancing school, and people still walk rather well in here." },
+      { "id": "gideon-room", "name": "Gideon’s room", "for": ["gideon"], "m2": 14, "beside": ["stair-hall", "drawing-office"], "light": "A window that is open, on principle.", "needs": "One board, one lamp, a deep sill, a chair for whoever has a question, and a door that has given up.", "feel": "One comes in to ask something and leaves with a pencil." },
+      { "id": "delphine-office", "name": "Back office", "for": ["delphine"], "m2": 12, "beside": ["stair-hall"], "light": "From the north, level and impartial, on to the green folder.", "needs": "A desk with a view of the landing, a register, a label printer, a key cabinet, and a clock that is right.", "feel": "One lowers one’s expenses on entering." },
+      { "id": "model-shop", "name": "Model shop", "for": ["rhys"], "m2": 20, "beside": ["stair-hall", "archive"], "light": "Two lamps with magnifying glasses, and the sky.", "needs": "A bench at elbow height, flat drawers, a line for trees, a saw with a hood, and not one step on the way to it.", "feel": "One breathes in, and then waits." },
+      { "id": "archive", "name": "Drawing archive", "for": ["hira", "delphine"], "m2": 17, "beside": ["stair-hall", "model-shop"], "light": "Little, and never on the drawings.", "needs": "Steel chests with flat drawers, a table to open them on, a radiator without socks, and a ladder on a rail.", "feel": "Cool, orderly, and full of buildings lying down." },
+      { "id": "full-size-room", "name": "Room at one to one", "for": ["gideon", "hira", "rhys"], "m2": 52, "beside": ["stair-hall"], "light": "Two dormers to the street and two to the garden.", "needs": "An empty white floor, a bundle of laths, chalk, and nothing else, which has to be defended every month.", "feel": "One can walk through walls here, and finds oneself going round to the door." },
+      { "id": "wc", "name": "Toilets", "for": ["gideon", "hira", "reuben", "delphine", "oskar", "rhys"], "m2": 6, "beside": ["stair-hall"], "light": "A round window with one pane that Hira is fond of.", "needs": "Two basins, two toilets, towels, and a label that says which of the two pipes rattles.", "feel": "Number W 1 and number W 2." }
+    ],
+    "outside": "Between brick neighbours in Tanyard Terrace stands a cream-coloured house of three storeys, with a slate roof like a hat put on straight, and on its ridge a small glass lantern. Two columns carry a small porch over an arched green door, and the brass plate beside it has room for one more line. The gutters run along the front, painted, for everybody to see. Behind the house there is a walled garden with flagstones and a bench. Along its wall hang seven more gutters, which belong to no house at all, and on dry days somebody stands in front of them with a watering can.",
+    "arrival": "Behind the green door a staircase goes up round an empty middle, all the way to a skylight, and most people stop there with their heads back. That is how one gets a job here. Then one notices the same house at the foot of the stairs, as high as a bottle, and in it, at a tiny reception, a tiny man who is reading. To the left sits the large one. He looks up, marks his place with a ruler, and asks whether one has an appointment; and if so, whether one has read it.",
+    "changed": "It had been a tanner’s house, a dancing school, and for twelve winters nothing at all. They repaired the stairs first, then the roof, and then the stairs again. Where people used to dance there are drawing boards now, and over the barre along the wall hang drawings, on clips, like washing. There is no corridor. One room opens on to the stairs, and so does the next. In twenty-two years nobody had noticed that, until a village school came to ask about one, and Rhys said: but we have never had one either.",
+    "rituals": ["Whoever goes to a site first walks their figure out at the little green door.", "On the first day one gets a figure by five o’clock, and a mug with a number.", "Whoever says gutter on a Monday has four minutes, by the taximeter.", "On Fridays Reuben reads out the whole menu before anybody may order.", "A drawing that has been changed gets a new number, even if it was only a comma."],
+    "sounds": ["One drop into a punch bowl, and then nothing for a long time", "A mug, two floors down, and nobody asks", "Seven gutters, one after another, each with its own note", "Reuben’s boots, and behind them a dog that is not on the payroll", "A page being turned at reception"],
+    "unfinished": ["The skylight over the stairs, since 2011", "Which way round the window with the outside handle goes back in", "Who will speak about gutters on Mondays", "The line under Hira’s name on the brass plate", "One gym membership"]
+  },
+  "things": [
+    { "id": "house-model", "thing": "A model of a cream-coloured house at one to fifty, as high as a bottle, its front open on a hinge, with a staircase, a green door that opens, and eleven figures no longer than the top of a thumb.", "room": "stair-hall", "at": "on a round table at the foot of the stairs", "whose": "all", "why": "Rhys’s predecessor built it in the first winter. Two people have retired since then, and are sitting on the ridge with their legs dangling.", "use": "Walk yourself in, and look who else is there." },
+    { "id": "blue-scarf-figure", "thing": "A figure with a blue scarf, no longer than the top of a thumb, one hand a little raised, standing on a doorstep the size of a stamp.", "room": "stair-hall", "at": "in front of the model’s green door, since the thirtieth of June", "whose": "rhys", "why": "It is Fenna. Rhys did not know where to put her, and has told nobody whether she is coming or going.", "use": "Bend down and try to see which way her feet are pointing." },
+    { "id": "hen-house-drawing", "thing": "A framed ink drawing of a hen house with a ladder, a row of nests and a skylight, and in the corner the number one.", "room": "stair-hall", "at": "beside the cupboard, leaning with its face to the wall, and since the thirtieth of June on the nail", "whose": "delphine", "why": "It is the first thing the practice ever drew. The hens had more light than some schools.", "use": "Stand in front of it, and do not straighten it. It is straight." },
+    { "id": "punch-bowl", "thing": "A cut-glass punch bowl with a ladle, a quarter full of clear water, with a printed label on its foot: P 1.", "room": "stair-hall", "at": "on the top landing, exactly under the skylight", "whose": "all", "why": "It was to have been for one weekend, in 2011. The last job always came first.", "use": "Wait for the next drop, and lift your foot in time." },
+    { "id": "companion-core", "thing": "The Companion Core, dark, as big as the sawn-off end of a beam, on a little shelf cut to the slope of the stairs, with a printed label like everything else: C 1.", "room": "under-stairs", "at": "under the seventh stair, between the fuses and the vacuum cleaner", "whose": "delphine", "why": "Hira found the place for it. It was the only corner of the house that was younger than 1890, and that nobody would miss.", "use": "Kneel down, look, and mind your head on the way out." },
+    { "id": "numbered-kettle", "thing": "A red enamel kettle with a brass tag wired to its handle, a number of four figures stamped into it, slightly crooked.", "room": "kitchen", "at": "on the stove, with its handle to the window", "whose": "all", "why": "Every drawing has a number, so why not a kettle? In January it got a new one, and nobody was told the reason.", "use": "Fill it, and read the number without moving your lips." },
+    { "id": "mug-board", "thing": "A long board with seventy-four small numbered hooks, a mug on eleven of them, and on each of the others a slip of paper with a date.", "room": "kitchen", "at": "along the wall over the sink", "whose": "rhys", "why": "Delphine takes nothing off a list merely because it is broken.", "use": "Take the one with your number, and walk slowly." },
+    { "id": "taximeter", "thing": "A black enamelled taximeter with a little flag that says For hire, two windows for figures, and a printed label on its foot: gutters, four minutes.", "room": "meeting-room", "at": "in the middle of the long table", "whose": "delphine", "why": "She introduced it after an evening on which the last bus had gone. It comes out of the taxi that took them all home.", "use": "Push the flag down without looking at him." },
+    { "id": "school-model", "thing": "A school of white card at one to fifty, four classrooms round a hall, a skylight of real glass, eighty-four children in eighty-four coats, and a fine seam running right through the middle.", "room": "model-shop", "at": "on trestles, on a board with two handles", "whose": "rhys", "why": "The seam is where the corridor was. He could have hidden it, and Gideon asked him not to.", "use": "Put one eye to the skylight. Never carry it alone.", "carried": true },
+    { "id": "cut-out-corridor", "thing": "A corridor of white card, as long as an arm, sawn off at both sides, with a bench the size of a match at every window.", "room": "gideon-room", "at": "on the window sill, with pencils lying along it", "whose": "gideon", "why": "It is the best thing he has ever drawn. It holds twenty-nine pencils.", "use": "Look along it from one end, with your cheek on the sill." },
+    { "id": "gideon-board", "thing": "A drawing board on cast-iron legs, its lower edge worn hollow at the right, on the frame a row of pencil stubs, sorted by length.", "room": "gideon-room", "at": "across the window", "whose": "gideon", "why": "He has had it since the hens. Nine schools have lain on it, and an unknown number of sheds.", "use": "Lean your elbow where the hollow is, and see what comes." },
+    { "id": "light-table", "thing": "A glass-topped table lit from below, two metres long, with a stain of red wax crayon in one corner.", "room": "drawing-office", "at": "in the middle of the room", "whose": "all", "why": "In May eighty-four sheets of paper lay on it, one on top of the other. The stain has a number as well.", "use": "Lay two things on top of each other and look where they disagree." },
+    { "id": "dance-barre", "thing": "A dancing school’s barre of pale ash along a whole wall, worn dark at two heights, with drawings hung over it on bulldog clips.", "room": "drawing-office", "at": "on the long wall, opposite the windows", "whose": "hira", "why": "It is from 1884 and stays. Some of the trainees do stretches at it when they think they are alone.", "use": "Hang up what you are not sure about, and walk past it for a week." },
+    { "id": "plumb-bob", "thing": "A brass plumb bob the size of a fig, on a waxed thread, in a spectacles case lined with green velvet.", "room": "drawing-office", "at": "on Hira’s desk, or in her breast pocket", "whose": "hira", "why": "It belonged to a carpenter who, she says, was wrong only once and corrected it with a notch.", "use": "Let it hang, take your hand away, and wait longer than you want to.", "carried": true },
+    { "id": "outside-handle-window", "thing": "A narrow window with four panes in its old frame, grey paint, and a brass handle on the side where the weather is.", "room": "archive", "at": "leaning against the last chest, on a blanket", "whose": "gideon", "why": "It comes from the old schoolhouse in Little Averby. Hira wants it back in the way it was: the wrong way round.", "use": "Stand outside, turn the handle, and be ten." },
+    { "id": "drawing-chests", "thing": "Five green steel chests of flat drawers with brass label holders, numbered from 1 to 6218, and on the last drawer, in pencil: and so on.", "room": "archive", "at": "back to back in two rows", "whose": "hira", "why": "Everything that was ever drawn here lies in them, also what was never built. That is by far the heavier half.", "use": "Pull one out as far as it goes, and hold your breath over it." },
+    { "id": "number-register", "thing": "A tall register bound in grey linen, one line for every number the practice has ever given away, and between two schools: kettle, red.", "room": "delphine-office", "at": "open on a lectern beside the desk", "whose": "delphine", "why": "Under M there are three pages of mugs. Under G somebody has entered Gideon.", "use": "Run your finger down to the day on which you came." },
+    { "id": "gutter-wall", "thing": "Seven gutters of seven shapes, zinc, copper, iron and one of larch, hung one below the other along a brick wall, each spout running into the next, with a watering can on a hook.", "room": "garden", "at": "along the sunny wall, opposite the bench", "whose": "gideon", "why": "It is the only lesson here for which one needs a coat.", "use": "Pour in at the top left, and walk along until you are wet." },
+    { "id": "brass-plate", "thing": "A brass plate, rubbed thin at the corners, with the name of the practice, under it Gideon’s, under that since December Hira’s, and under that room for one line more.", "room": "garden", "at": "on the street side, to the right of the green door", "whose": "all", "why": "For twenty-two years somebody polished an empty line.", "use": "Breathe on it, and rub from the middle outwards." },
+    { "id": "red-folder", "thing": "A red folder with a ribbon, in it six papers, each headed Retirement, each with a different year and one adjective fewer.", "room": "reception", "at": "in the bottom drawer, under the menus", "whose": "oskar", "why": "He has never thrown one away. One does not throw away a draft merely because the man is still here.", "use": "Untie it, and begin with the oldest." },
+    { "id": "brass-semicolon", "thing": "A semicolon cast in brass, as long as a finger, in two parts that get lost separately.", "room": "reception", "at": "on whatever is being read just now", "whose": "oskar", "why": "The staff gave it to him when he had been here for five years. For three weeks he had only the comma.", "use": "Put it on a page to show that there is more to come." },
+    { "id": "gym-card", "thing": "A laminated membership card with the photograph of a much happier man, in a black frame, and beneath it two words cut out of a contract: for life.", "room": "reception", "at": "on the wall behind the desk, at eye level", "whose": "oskar", "why": "He looks at it before he hands anybody a pen.", "use": "Compare the photograph with the original, and say nothing." },
+    { "id": "boot-rack", "thing": "A rack with four pairs of rubber boots, on each pair different mud, grey, red, yellow and black, and over each a label with the name of a village.", "room": "boot-room", "at": "beside the half door", "whose": "reuben", "why": "The mud is taken off only when the site is finished. The red pair has been standing there for three years.", "use": "Guess the village first, and then read the label." },
+    { "id": "two-lid-flask", "thing": "A dented steel flask with two lids, one inside the other, a red dot of paint on the smaller.", "room": "boot-room", "at": "on the shelf over the boots, or in the crook of an arm", "whose": "reuben", "why": "The red dot is Hira’s. They have never discussed it.", "use": "Pour the smaller one first, and hand it to her without looking.", "carried": true },
+    { "id": "dog-bowl", "thing": "A white enamel bowl, and round its rim in Rhys’s handwriting: for whoever comes.", "room": "boot-room", "at": "on the stone floor, beside the drain", "whose": "guest", "why": "The practice has no dog. It has about twenty acquaintances.", "use": "Fill it before you take your own boots off." },
+    { "id": "tree-line", "thing": "A washing line with twenty small trees on it, heads down, in four greens, each held by a peg no longer than a fingernail.", "room": "model-shop", "at": "across the room, at the height of his eyes", "whose": "rhys", "why": "They are yarrow from the edge of the car park. In August he goes out with a basket and gets asked whether it is for tea.", "use": "Duck, and blow on them from below." },
+    { "id": "tissue-drawer", "thing": "A flat drawer lined with tissue paper, in which for five years a small figure with dangling legs has been lying on its back, looking at the ceiling.", "room": "model-shop", "at": "third from the top, without a label", "whose": "rhys", "why": "It is the only drawer in the house that has no number. Delphine knows, and has said nothing.", "use": "Open it a finger’s breadth, once a year, with a small brush." },
+    { "id": "lath-classroom", "thing": "Pale laths laid out on a white floor, the outline of a classroom as large as life, with words in chalk where things will be: door, stove, window, me.", "room": "full-size-room", "at": "from dormer to dormer", "whose": "all", "why": "The word me is where the teacher will stand. The headmistress wrote it herself.", "use": "Go in by the door. Everybody does." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "08:00", "to": "09:00", "who": ["delphine"], "room": "under-stairs", "at": "companion-core", "doing": "Kneels on a mat in front of the cupboard, reads a list, and backs out again without touching her head." },
+      { "from": "08:30", "to": "09:20", "who": ["rhys"], "room": "stair-hall", "at": "house-model", "doing": "Repaints a fringe with three hairs and blows on it.", "says": "Hold still. No, you can breathe." },
+      { "from": "09:00", "to": "09:20", "who": ["reuben"], "room": "stair-hall", "at": "house-model", "doing": "Walks himself out at the little green door with one finger, and goes after himself." },
+      { "from": "09:00", "to": "11:00", "who": ["oskar"], "room": "reception", "at": "brass-semicolon", "doing": "Turns a page with the end of his pencil and underlines something small in green." },
+      { "from": "09:00", "to": "10:00", "who": ["gideon"], "room": "gideon-room", "at": "gideon-board", "doing": "Draws beside the open window, in his jacket, and lays a stub down with the others." },
+      { "from": "09:00", "to": "11:00", "who": ["hira"], "room": "drawing-office", "at": "dance-barre", "doing": "Hangs a church roof over the barre and walks backwards until she meets the window." },
+      { "from": "09:00", "to": "11:00", "who": ["delphine"], "room": "delphine-office", "at": "number-register", "doing": "Writes a number into a tall register and blots it." },
+      { "from": "09:20", "to": "11:00", "who": ["rhys"], "room": "model-shop", "at": "tree-line", "doing": "Dips a sprig in glue and green dust and pegs it up by its feet." },
+      { "from": "09:20", "to": "13:00", "who": ["reuben"], "room": "away", "at": "a scaffold in Little Averby", "doing": "Kneels on a wet plank and draws a stair on it, one step shorter.", "says": "I will just ring Oskar." },
+      { "from": "10:00", "to": "11:00", "who": ["gideon"], "room": "garden", "at": "gutter-wall", "doing": "Pours in water at the top and walks along beside it until it runs over his shoe.", "says": "And where does the water go?" },
+      { "from": "11:00", "to": "11:20", "who": ["delphine", "oskar", "hira", "gideon", "rhys"], "room": "kitchen", "at": "numbered-kettle", "doing": "Pours for everybody and hands Rhys his last, on the ground floor." },
+      { "from": "11:20", "to": "13:00", "who": ["oskar"], "room": "reception", "at": "the desk, beside the telephone", "doing": "Reads a paragraph into the telephone and lifts a finger at the comma.", "says": "There is a comma there. Listen." },
+      { "from": "11:20", "to": "13:00", "who": ["hira"], "room": "archive", "at": "drawing-chests", "doing": "Pulls out a drawer wider than herself and lifts out a barn." },
+      { "from": "11:20", "to": "13:00", "who": ["gideon"], "room": "drawing-office", "at": "light-table", "doing": "Goes from board to board, says one sentence at each, and leaves a pencil behind." },
+      { "from": "11:20", "to": "13:00", "who": ["delphine"], "room": "delphine-office", "at": "the label printer", "doing": "Prints a label and holds it ready while somebody is still unpacking." },
+      { "from": "11:20", "to": "13:00", "who": ["rhys"], "room": "model-shop", "at": "school-model", "doing": "Sets down a child in a yellow coat with tweezers and turns it to face another." },
+      { "from": "13:00", "to": "13:45", "who": ["delphine", "oskar", "hira", "gideon", "rhys"], "room": "meeting-room", "at": "taximeter", "doing": "Pushes a little flag down with her left hand and goes on eating with her right.", "says": "You have four minutes." },
+      { "from": "13:00", "to": "13:45", "who": ["reuben"], "room": "away", "at": "the inn opposite the site", "doing": "Reads a menu to the last line, with his finger, and orders the soup." },
+      { "from": "13:45", "to": "16:00", "who": ["reuben"], "room": "away", "at": "an almshouse with half a roof", "doing": "Taps a beam, listens, and breaks a biscuit in two for a spaniel." },
+      { "from": "13:45", "to": "17:00", "who": ["oskar"], "room": "reception", "at": "the desk that one cannot see over", "doing": "Reads the back of a delivery note aloud to a courier with his helmet on.", "says": "Has anybody read that?" },
+      { "from": "13:45", "to": "15:30", "who": ["hira", "gideon"], "room": "full-size-room", "at": "lath-classroom", "doing": "Lays a wall of laths on the floor, and then goes round the end of it." },
+      { "from": "13:45", "to": "17:00", "who": ["delphine"], "room": "delphine-office", "at": "number-register", "doing": "Adds up a column, breathes in, and adds it up again from below." },
+      { "from": "13:45", "to": "17:00", "who": ["rhys"], "room": "model-shop", "at": "the bench, under the lamp with the magnifying glass", "doing": "Cuts a window the size of a stamp, holds it up to the lamp and looks out." },
+      { "from": "15:30", "to": "17:00", "who": ["gideon"], "room": "away", "at": "a back garden in Quenby Green", "doing": "Asks a lady what the shed is to be for, sits down on a bucket and listens." },
+      { "from": "15:30", "to": "17:00", "who": ["hira"], "room": "drawing-office", "at": "plumb-bob", "doing": "Hangs a brass bob from the barre and waits for it to finish." },
+      { "from": "16:00", "to": "17:00", "who": ["reuben"], "room": "boot-room", "at": "boot-rack", "doing": "Pulls off a boot, reads the mud on it, and puts it under the right village." }
+    ],
+    "friday": [
+      { "from": "09:00", "to": "10:00", "who": ["reuben"], "room": "drawing-office", "at": "light-table", "doing": "Sits at a desk in dry socks and tests the chair a second time." },
+      { "from": "09:00", "to": "11:00", "who": ["oskar"], "room": "reception", "at": "the shelf for whatever has been read", "doing": "Files by date, and where there is none, by temperament." },
+      { "from": "09:00", "to": "10:00", "who": ["hira", "gideon"], "room": "archive", "at": "outside-handle-window", "doing": "Turns a brass handle and looks through four panes at Gideon." },
+      { "from": "09:00", "to": "11:00", "who": ["delphine"], "room": "meeting-room", "at": "taximeter", "doing": "Reads last Monday’s minutes to an empty table and moves a comma." },
+      { "from": "09:00", "to": "11:00", "who": ["rhys"], "room": "kitchen", "at": "mug-board", "doing": "Puts candles on a cake, counts them with a pair of tweezers, and takes one off." },
+      { "from": "10:00", "to": "12:00", "who": ["reuben", "hira"], "room": "drawing-office", "at": "two-lid-flask", "doing": "Pours tea into two lids and points at a beam with his elbow.", "says": "That will fall down. Not today." },
+      { "from": "10:00", "to": "12:00", "who": ["gideon"], "room": "gideon-room", "at": "cut-out-corridor", "doing": "Takes a pencil out of a corridor and draws a shed on the back of a menu." },
+      { "from": "11:00", "to": "12:00", "who": ["delphine", "oskar"], "room": "reception", "at": "brass-semicolon", "doing": "Watches him look for a mistake in her minutes, with her arms folded." },
+      { "from": "11:00", "to": "12:00", "who": ["rhys"], "room": "stair-hall", "at": "blue-scarf-figure", "doing": "Dusts a doorstep the size of a stamp and moves nothing on it." },
+      { "from": "12:00", "to": "13:15", "who": ["reuben", "delphine", "oskar", "hira", "gideon", "rhys"], "room": "meeting-room", "at": "the end of the long table", "doing": "Reads out a menu from the first line to the last, while the others hold their forks.", "says": "What is the soup?" },
+      { "from": "13:15", "to": "14:00", "who": ["rhys", "delphine", "oskar", "hira", "gideon", "reuben"], "room": "stair-hall", "at": "house-model", "doing": "Stands at the bottom with a cake that somebody else is holding, and gives three landings their note." },
+      { "from": "14:00", "to": "17:00", "who": ["oskar"], "room": "reception", "at": "the desk, under the reading lamp", "doing": "Rules a line under the week and reads what is above it." },
+      { "from": "14:00", "to": "15:30", "who": ["gideon"], "room": "garden", "at": "gutter-wall", "doing": "Puts his hands together like a roof over the head of whoever is new." },
+      { "from": "14:00", "to": "15:30", "who": ["hira", "reuben"], "room": "full-size-room", "at": "lath-classroom", "doing": "Lies down on her back in a classroom of laths and looks at the ceiling that it will not have." },
+      { "from": "14:00", "to": "15:30", "who": ["delphine"], "room": "under-stairs", "at": "companion-core", "doing": "Kneels, reads, says yes to one thing and no to two, and shuts the little door." },
+      { "from": "14:00", "to": "17:00", "who": ["rhys"], "room": "model-shop", "at": "tree-line", "doing": "Takes down twenty trees and plants them, one by one, in a car park." },
+      { "from": "15:30", "to": "17:00", "who": ["gideon"], "room": "gideon-room", "at": "gideon-board", "doing": "Sharpens five pencils and takes one of them down to each floor." },
+      { "from": "15:30", "to": "17:00", "who": ["hira"], "room": "archive", "at": "drawing-chests", "doing": "Takes a pair of socks off the radiator with a ruler and lays them outside the door." },
+      { "from": "15:30", "to": "17:00", "who": ["reuben"], "room": "boot-room", "at": "boot-rack", "doing": "Scrapes the mud off a pair whose site is finished, and unscrews the label." },
+      { "from": "15:30", "to": "17:00", "who": ["delphine"], "room": "delphine-office", "at": "number-register", "doing": "Goes through eleven names with a pencil and finds all of them in the house." }
+    ]
+  },
+  "scenes": [
+    { "id": "the-number-of-the-kettle", "title": "The number of the kettle", "when": "15:05 on the fifth of January", "who": ["delphine"], "room": "kitchen", "at": "numbered-kettle", "happens": "On her first day Fenna gets the door code in a note that can be read once. She reads it on the stairs. At the top it has gone, from the screen and from her head. At three she comes back with stamps and stands in the frost. She does not like to ring. Through the kitchen window she sees Delphine with the kettle, and on it a number. The door opens. By morning the kettle has a new one.", "app": "cryptgeon", "service": "privnote", "why": "Delphine had put the code into a note on the Core that disappears once it has been opened. It kept to that. The number itself had been hanging in the kitchen for years.", "agent": null, "approval": null, "xr": null },
+    { "id": "into-the-sleeve", "title": "Into both sleeves", "when": "15:10 on the eleventh of February", "who": ["gideon"], "room": "garden", "at": "gutter-wall", "happens": "It is thawing, and everything drips. Along the garden wall hang seven gutters, no two alike, with a watering can beside them. That is where one learns it. But Gideon needs nothing except his hands. He puts them together over Fenna’s notebook, finger against finger, like a roof. And where does the water go? he asks. It goes down his wrists and into both sleeves. He does not take his hands away until she has drawn it.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "fourteen-lines", "title": "Fourteen lines", "when": "17:30 on the tenth of March", "who": ["hira", "reuben", "oskar", "gideon"], "room": "drawing-office", "at": "dance-barre", "happens": "A third less, writes the council, and would they kindly say which parts might be left out. There is a form for it, with fourteen lines. By half past five the forms are hanging side by side on the barre. Hira leaves out whatever is flat. Reuben leaves out the east gable, because it will leak. Oskar leaves out an adjective. On Gideon’s form there stands the same thing fourteen times, a little smaller every time: bicycle shed.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "see-trudi", "title": "See Trudi", "when": "07:05 on the twelfth of March", "who": ["delphine", "rhys"], "room": "stair-hall", "at": "house-model", "happens": "In the night the gale took thirty slates, and it rained through the stairwell on to the model. The two pensioners have been washed off its roof. Delphine needs a roofer, and Reuben is out looking for his scaffold, without reception. In the shared address book there is nothing under roofer. Under slates it says: see Trudi. Trudi, spaniel, afraid of drills. She rings the number. May I speak to Trudi? she says. She is still asleep, says a man.", "app": "baikal", "service": "google-calendar", "why": "The address book and the calendar are on the Core, and the whole house writes in them. Reuben enters roofers under slates, and people under their dogs.", "agent": null, "approval": null, "xr": null },
+    { "id": "to-all-as-usual", "title": "To all, as usual", "when": "17:50 on the sixteenth of March", "who": ["delphine", "hira"], "room": "delphine-office", "at": "number-register", "happens": "Rafter has written up the Monday meeting. Item three, slates. Item five: Gideon would like Hira’s name on the door after his, and has told everybody but her. Delphine puts in a comma. To all, as usual? asks Rafter. As usual, she says, and reaches for her coat. On the landing she stops. Through the open door she sees Hira reading, one finger on the screen. The finger goes up again. Then Hira asks whether anybody has seen the stapler.", "app": "ci-hermes", "service": null, "why": "Rafter wrote the minutes from Delphine’s notes and asked to whom they should go. The question reached her through the chat service that she has chosen. The answer was hers.", "agent": "delphine", "approval": "delphine", "xr": null },
+    { "id": "whether-it-is-raining", "title": "Whether it is raining", "when": "20:45 on the fourteenth of April", "who": ["gideon", "reuben", "delphine", "rhys"], "room": "meeting-room", "at": "school-model", "happens": "The village has come by bus, and sits round the model in its coats. Everybody may say what could go. The shed, says somebody. The architect, says somebody else, and there is laughter. A girl of seven puts one eye to the little skylight. Will one be able to see from indoors that it is raining? Yes, says Gideon. Reuben is looking for Oskar’s number. Yes, says Gideon, louder. Delphine pushes down the flag of the taximeter.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-thing-may-go", "title": "One thing may go", "when": "10:30 on the fifth of May", "who": ["rhys", "gideon"], "room": "drawing-office", "at": "light-table", "happens": "Eighty-four children were each given a plan and a red crayon. One thing may go. Rhys lays the sheets on top of one another on the light table. The headmistress’s room has a few crosses, the shed two, the skylight none. Through the middle, from end to end, runs a red stripe as thick as a finger. Thirty-eight metres, a bench at every window. Gideon bends down to read what somebody has written beside it. One may not run there.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "nothing-has-to-be-filed", "title": "Nothing has to be filed", "when": "18:20 on the eighth of May", "who": ["rhys", "gideon"], "room": "model-shop", "at": "school-model", "happens": "Rhys asks twice. Then he takes the fine saw and cuts the corridor out of the model, along the left, along the right, and lifts it out with all its benches. Gideon pushes the two halves of the school together. The classrooms look straight into the hall now, and the skylight sits above it. Nothing has to be filed. He would almost have preferred it. May I have that? he asks, and carries his corridor downstairs under his arm.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "lightproof", "title": "Lightproof", "when": "15:40 on the nineteenth of May", "who": ["oskar", "gideon"], "room": "reception", "at": "brass-semicolon", "happens": "On page fifty-three of the council’s contract it says: The roof shall be lightproof. Oskar reads it three times. Rainproof, they will have meant. He looks for the word in the old contracts, and there it is in every one since 2009, copied from school to school. In every one of those schools the skylight was struck out. Gideon comes down, reads it, and sits on the lowest stair. He has drawn each of them narrower than the last.", "app": "paperless", "service": "google-drive", "why": "The old contracts lie on the Core as scans, and one can search all their pages for a word. The word itself was found by a man with a ruler.", "agent": null, "approval": null, "xr": null },
+    { "id": "twenty-five-with-onions", "title": "Twenty-five, with onions", "when": "11:00 on the first Friday in June", "who": ["hira", "reuben", "oskar"], "room": "full-size-room", "at": "lath-classroom", "happens": "Without a corridor, will one class hear the next? On the attic floor two classrooms are laid out in laths, as large as life, and between them stands a figure who is to be the teacher. On the left Hira reads out a sum. On the right, at the same time, Reuben reads out the menu. The figure looks straight ahead and hears them out. Seventeen and eight, it says kindly, is twenty-five, with onions. Oskar writes down: thicker wall.", "app": "ci-spatial-companion-webxr", "service": null, "why": "The figure hears through one microphone, that of a tablet, and answers aloud. It does not know who is speaking, or from which side. It believed them both.", "agent": null, "approval": null, "xr": { "product": "Avatar", "sees": "A figure in a green cardigan, as tall as a grown woman, standing between two outlines of pale laths on a white floor. She looks straight ahead, with the patience of somebody who is being talked to from both sides." } },
+    { "id": "it-can-be-done", "title": "It can be done", "when": "16:20 on the ninth of June", "who": ["hira", "reuben"], "room": "drawing-office", "at": "plumb-bob", "happens": "Hira has walked through the old schoolhouse with her telephone, and now it stands on her desk, with every coat hook. It is very good. She looks for a long time and cannot say what is wrong. Then she hangs her plumb bob beside it. Since 1878 the north wall has been leaning outwards by three fingers. In the model it stands up straight. Reuben comes past with the flask. There you are, he says. It can be done.", "app": "ci-web-xr-scan", "service": null, "why": "The scan had every hook in the right place. That a wall may lean and mean it was more than it expected, and so it was the plumb bob that noticed.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "The inside of an old schoolroom, standing open on a desk: high windows, an iron stove, two rows of hooks with thin labels over them, and a north wall as upright as a guardsman, with a real thread hanging beside it." } },
+    { "id": "skylight-one-no-charge", "title": "Skylight, one, no charge", "when": "18:15 on the twenty-second of June", "who": ["delphine", "gideon"], "room": "gideon-room", "at": "gideon-board", "happens": "Delphine lays the invoice for the spring on Gideon’s drawing board. One school, less a third. Skylight, one: no charge. On top of it she puts a figure with a blue scarf. What is Fenna doing here? he asks. She is leaving at the end of the month. Since when? Delphine looks at her watch, although it has nothing to do with today. Since the fourteenth of April, she says. At about a quarter to nine.", "app": "invoice-ninja", "service": "quickbooks", "why": "Fees and hours are on the Core, project by project. Delphine can say what a present has cost, and since when.", "agent": null, "approval": null, "xr": null },
+    { "id": "whoever-hangs-it-up", "title": "Whoever hangs it up", "when": "16:35 on the thirtieth of June", "who": ["delphine"], "room": "stair-hall", "at": "hen-house-drawing", "happens": "At five Fenna has to hand in her key. At half past four there is hammering on the stairs. The picture has been leaning beside the cupboard since 2016, with its face to the wall. Number one, a hen house with a skylight. Now it is hanging, and straight. Delphine comes out with the list: key, code, mug. For ten years she has told everybody that whoever hangs it up may stay. Fenna holds out the key to her.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "soup-of-the-day", "title": "Soup of the day", "when": "13:05 on the ninth of July", "who": ["oskar"], "room": "reception", "at": "gym-card", "happens": "Reuben rings from the site. It has been raining since the first, the foreman wants the wall half a metre to the left, and he has to know now. Oskar reads him the paragraph. Agreed, says Reuben, and one can hear him nod. Anything else? There is a pause, with rain in it, and a page is turned. There is a soup of the day, says Reuben, but it does not say which. If I ask, am I committed?", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "how-tall-is-trudi", "title": "How tall is Trudi?", "when": "11:20 on the thirteenth of August", "who": ["hira"], "room": "drawing-office", "at": "light-table", "happens": "The steel has to be ordered by noon, and Hira has drawn every beam but one. On that day the torch gave out, and now the ceiling is closed. Among Reuben’s pictures she finds it: the beam, the light, everything except a ruler. Underneath sits the roofer’s spaniel. She rings the roofer and asks how tall Trudi is. By a quarter to twelve the beam is half a spaniel deep, and the steel is ordered.", "app": "immich", "service": "google-photos", "why": "The site pictures go on to the Core as they were taken. Hira had searched for dog, because with Reuben that finds the buildings.", "agent": null, "approval": null, "xr": null },
+    { "id": "with-the-handle-outside", "title": "With the handle outside", "when": "15:30 on the sixteenth of September", "who": ["hira", "gideon"], "room": "archive", "at": "outside-handle-window", "happens": "A window from the old schoolhouse is lying on a blanket. Since 1878, says Hira, or almost. Somebody took it out once and put it back, and nobody in the trade would have done it like that. The handle is on the outside. For fifty-four years one could open it only from the playground. Gideon has come in for a pencil. He looks at the handle for a while. I was standing outside, he says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "and-what-did-one-do-in-it", "title": "And what did one do in it?", "when": "10:00 on the eighth of October", "who": ["delphine", "gideon"], "room": "meeting-room", "at": "taximeter", "happens": "The chairman of the governors remembers something with benches. In January there was something with benches. Every drawing here has kept its number, and so Delphine can lay the two side by side. He puts on his other glasses. Thirty-eight metres. Light from the left. The street has disappeared in the fog, and nobody says anything. That is beautiful, he says at last. And what did one do in it? Walked, says Gideon.", "app": "nextcloud", "service": "dropbox", "why": "In this house a changed drawing is a new file with a new number, and the old one stays in the folder. In October January was still there.", "agent": null, "approval": null, "xr": null },
+    { "id": "item-five", "title": "Item five, sixteenth of March", "when": "16:50 on the tenth of November", "who": ["gideon", "hira"], "room": "archive", "at": "drawing-chests", "happens": "Gideon has been practising since the spring, in the car. Between the drawing chests he meets Hira, with a church roof in her arms. There is a door, he says. On the door there is a plate. Under his name there is room. He takes off his glasses. One could, he says. Item five, says Hira, sixteenth of March. He puts them on again. And you said nothing? I wanted to see how you would get through the door.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-first-was-the-best", "title": "The first was the best", "when": "17:20 on the fourth of December", "who": ["oskar", "gideon"], "room": "reception", "at": "red-folder", "happens": "Six times Oskar has drawn up the papers, and six times the whole staircase knew. This time Gideon has only asked where one signs. Oskar has not written a seventh. He has taken the first, from 2020, changed the date and added a sentence. Gideon signs without reading. Page two, says Oskar, wounded. Gideon turns back. He is entitled to come in on Thursdays and talk about gutters; nobody is obliged to listen.", "app": "docuseal", "service": "docusign", "why": "They signed on the screen at reception, one after the other, and the paper lies on the Core now. It is the only one of the seven with two names under it.", "agent": null, "approval": null, "xr": null },
+    { "id": "in-both-hands", "title": "In both hands", "when": "11:00 on the eighteenth of December", "who": ["rhys"], "room": "stair-hall", "at": "blue-scarf-figure", "happens": "For six months Rhys has been looking after mug 74. He wrapped it in tissue paper and never drank from it. Now Fenna is standing in the hall in her coat, and is starting again in January. He comes down from the second floor with it, stair by stair, in both hands, and on the landings they press themselves against the wall. He gives it to her. She is so pleased that she throws her arms round his neck.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "first-she-goes-in", "title": "First she goes in", "when": "19:10 on the twenty-first of December", "who": ["gideon", "rhys"], "room": "stair-hall", "at": "house-model", "happens": "The house is empty. Since June a figure with a blue scarf has been standing at the little green door, and nobody has asked Rhys which way she is going. Gideon opens the door with his fingernail and puts her inside. Then he holds out his hand. Rhys fetches the drawer. The hair has been repainted every year, it began as grey. Gideon sits himself down on the roof, between the other two, with his face to the skylight.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "any-other-business", "title": "Any other business", "when": "14:20 on the twenty-second of December", "who": ["gideon", "delphine", "hira", "reuben", "oskar", "rhys"], "room": "stair-hall", "at": "house-model", "happens": "The whole school is sitting on the staircase, two to a step. It begins to snow. The skylight turns white, then dark. Now one cannot see whether it is snowing, says a girl. Reuben pays out rope on the top landing, and overhead something scrapes. A broom comes, then a hand, then two eyebrows. She looks at the model, where somebody is sitting on the roof, and up again. Any other business, writes Delphine: Gideon is sitting on the roof.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Delphine, who sends everything to all, as usual", "situation": "The minutes are finished, and one item in them is about somebody who is also on the list of readers.", "want": "to be asked about a reader whose own name is in the text", "so that": "as usual does not turn out to have been a decision", "app": "ci-hermes", "good": "Before anything goes, Rafter shows who will get it, and points out that Hira is in item five and on the list." },
+    { "as": "Hira, who once measured a wall twice", "situation": "Somebody asks about a drawing from January, and it has been changed four times since.", "want": "every state of a drawing under a number of its own", "so that": "she need not go out into the rain again", "app": "nextcloud", "good": "January opens beside October, nobody can lay a new drawing over an old one by mistake, and nothing disappears because it is old." },
+    { "as": "Oskar, who has found one wrong word", "situation": "It is on page fifty-three, and he would like to know whether it is alone.", "want": "to search every old contract for one word", "so that": "he knows whether it was a slip or a habit", "app": "paperless", "good": "It finds the word in scans as well, shows the page and the year, and can be put in order from the oldest to the newest." },
+    { "as": "Reuben, who remembers every dog and no surname", "situation": "He is on a scaffold without reception, and at the practice they are looking for a roofer.", "want": "to enter people the way he knows them", "so that": "somebody else can find them too", "app": "baikal", "good": "One contact can be found by trade, by village and by spaniel, and what he enters on his telephone is there on the others." },
+    { "as": "Hira, who has a wall that is straighter than the wall", "situation": "In the model it stands upright, and her plumb bob says three fingers.", "want": "to write into the model where it is wrong, and by how much", "so that": "nobody builds against a wall that does not exist", "app": "ci-web-xr-scan", "good": "The correction stands beside the measurement, with her name on it, and one can see which parts were measured and which were guessed." },
+    { "as": "Rhys, who would like to know whether one class will hear the next", "situation": "The corridor has gone, and the building is still a bundle of laths.", "want": "a figure that stands where the teacher will stand and answers what it hears", "so that": "they find out on the attic floor and not at Easter", "app": "ci-spatial-companion-webxr", "good": "It answers aloud, it admits when two people were talking at once, and nobody takes it for a measurement." },
+    { "as": "Delphine, who has to know where the afternoons went", "situation": "The hours do not add up, and a good part of them was about water.", "want": "to open a project for what people really do", "so that": "the sum comes right and nobody has to invent anything", "app": "kimai", "good": "Everybody enters their own hours, the project may have a name that makes people laugh, and at the end of the month it is one sheet." },
+    { "as": "Gideon, who for once wants to sign something without announcing it", "situation": "The staircase carries every word, and it is twenty past five.", "want": "to sign at reception, on the screen, and to see which sentence is new", "so that": "he finds out about Thursdays before he has signed and not after", "app": "docuseal", "good": "The added sentence can be seen at once, there are two places for names, and afterwards each of them has a copy, also the one who did not read it." }
+  ]
+}

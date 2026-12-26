@@ -53,13 +53,13 @@ export interface KitOpening {
   /** the frame's colour: window frames, a slider's frames, a transom or fanlight */
   frame?: Colour;
   /** muntins in the glass */
-  grid?: 'none' | '2x2' | 'vertical' | 'prairie';
-  /** a lantern each side (the entry and a garage get them by default; none under defaults 2 unless true) */
-  lantern?: boolean;
+  grid?: 'none' | '2x2' | 'vertical' | 'prairie' | /** Two panes wide and four high, for tall windows; drawn by webgpu/ only. */ '2x4';
+  /** a lantern each side (the entry and a garage get them by default; none under defaults 2 unless true); `gooseneck`: one enamel lamp on an arm over its middle, as over a hatch or a shop window */
+  lantern?: boolean | 'gooseneck';
   /** the head: flat (default), and for the hole itself a half-circle 'arch' or a flat 'segmental' arc (S1); 'pediment' |
    *  'keystone' | 'crown' are S2's facade dressing over a hole that stays rectangular (assets/facade.ts). One field, one
    *  declaration: it lives here (integration of S1 and S2) because the hole is S1's */
-  head?: 'flat' | 'arch' | 'segmental' | 'pediment' | 'keystone' | 'crown';
+  head?: 'flat' | 'arch' | 'segmental' | 'pediment' | 'keystone' | 'crown' | /** A whole circle, `w` across; drawn by webgpu/ only. */ 'round';
   /** which way an open leaf swings: 'out' (default; the entry swings 'in' under defaults 2) */
   swing?: 'in' | 'out';
   /** a name for anchors.doors (S5 opens doors by it; a pair's two leaves are `<id>:L` and `<id>:R`) */

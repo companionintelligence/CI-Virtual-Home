@@ -9,7 +9,7 @@ const clearOfSills = (depth: number): number => (Math.abs(depth - 0.03) < 0.004 
 
 /** What stands around a hole: boards, cut stone, bricks on end or a box that frames it. Boarded walls get boards without being asked. */
 export function buildSurround(f: Front): void {
-  const { fit: { boarded, head, board, hole }, sleek, house, wall } = f, s = hole.opening?.surround, brick = wall.finish === 'brick' || wall.finish === 'paintedBrick';
+  const { fit: { boarded, head, board, hole }, sleek, house, wall } = f, s = hole.opening?.surround, brick = wall.finish === 'brick' || wall.finish === 'handBrick' || wall.finish === 'paintedBrick';
   const kind = s ? s.kind ?? 'casing' : boarded ? 'casing' : head.rise > 0 && brick ? 'brick-soldier' : 'none', thin = sleek && house.palette.cladding === 'timber';
   if (kind === 'casing') boards(f, s?.w ?? (s ? 0.1 : thin ? 0.032 : sleek ? 0.05 : 0.09), clearOfSills(s?.depth ?? (s ? 0.03 : sleek ? 0.026 : 0.028)), s?.color ?? (s ? '#f2efe9' : board.color ?? '#f2efe9'));
   else if (kind === 'stone') stones(f, s?.w ?? 0.16, s?.depth ?? 0.05, s?.color ?? '#cfc8bb');

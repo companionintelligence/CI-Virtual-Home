@@ -1,26 +1,32 @@
 import type { Brush, Vec2, Vec3 } from '../../geometry/MeshBuilder';
+import { SPECS } from '../../../rendering/materials/finishes';
 import { SKY } from '../context';
-import { blend } from '../surfaces';
+import { blend, isSheet } from '../surfaces';
 import { WALL_OUT } from '../metric';
 import type { Side } from '../types';
 import { SIDES, TAILS, edgeOf, top, visible, within, type EdgeKind, type RoofFace, type RoofModel } from './model';
-import { BOARD, LIP, board, extrude, facingZone, joined, lay, metalOf, raised, roofingOf, run, sheet, strip, trimOf, underside, type FreeEdge, type Kit } from './parts';
+import { BOARD, LIP, board, clayOf, extrude, facingZone, joined, lay, metalOf, raised, roofingOf, run, sheet, strip, trimOf, underside, type FreeEdge, type Kit } from './parts';
 import { dormerMouth } from './lining';
-import { at, overlap, side as leftOf, spans, type Edge, type Linear } from './polygon';
+import { loseSlates } from './slates';
+import { dormerWell } from './placed';
+import { buildThatch, thatchRidge } from './thatch';
+import { at, inside, overlap, rectangle, side as leftOf, spans, type Edge, type Linear } from './polygon';
 
 export function buildSlopes(kit: Kit, m: RoofModel): void {
   const { b } = kit, roofing = b.batch(SKY, roofingOf(m));
   if (m.beam) { beam(kit, m); return; }
+  const thatched = m.finish === 'thatch';
+  if (thatched) buildThatch(kit, m);
   for (const f of m.faces) {
-    for (const region of [f.region, ...f.covered]) sheet(b, roofing, region, top(m, f), true, { bake: false });
+    for (const region of [...(thatched || loseSlates(kit, m, f, roofing) ? [] : [f.region]), ...f.covered]) sheet(b, roofing, region, top(m, f), true, { bake: false });
     underside(kit, m, f, m.lift, m.placed.dormers.filter((d) => d.room && d.face === f).map((d) => dormerMouth(m, d)));
     for (const e of f.region.edges) {
       if (e.tag.startsWith('fold ')) fold(kit, m, f, e); else if (e.tag.startsWith('valley')) valley(kit, m, f, e); else if (e.tag === 'wall') againstWall(kit, m, f, e); else if (e.tag === 'under') close(kit, m, f, e); else if (m.ends[e.tag as Side] === 'eave' && !m.outside[e.tag as Side] && !kit.free.some((o) => o.face === f && o.side === e.tag)) valley(kit, m, f, e);
       if (SIDES.includes(e.tag as Side)) for (const { a, b: c } of joined(kit.models, m, f, e)) skirt(kit, m, f, a, c);
     }
-    if (m.finish === 'seam') seams(kit, m, f);
+    if (isSheet(m.finish) && m.finish !== 'corrugated') seams(kit, m, f);
   }
-  for (const e of kit.free) if (e.model === m) edge(kit, e);
+  if (!thatched) for (const e of kit.free) if (e.model === m) edge(kit, e);
 }
 
 /** A sloping beam of laid-up strips. */
@@ -47,7 +53,7 @@ function edge(kit: Kit, e: FreeEdge): void {
   run(b, trim, e.from, e.to, [[-LIP - BOARD, -drop], [-LIP - 0.003, -drop], [-LIP, -drop + 0.003], [-LIP, -cover + LIP * inwardRise], [-LIP - BOARD, -cover + (LIP + BOARD) * inwardRise]], { miter: e.miter, extend, bake: true });
   if (e.kind === 'eave') { if (up > 0) tails(kit, e, up); if (m.finish === 'tile') tileEnds(kit, e); }
 }
-const molded = ({ house }: Kit, m: RoofModel): boolean => ['farmhouse', 'cottage', 'craftsman'].includes(house.palette.style.key) && m.finish !== 'seam' && m.finish !== 'tile';
+const molded = ({ house }: Kit, m: RoofModel): boolean => ['farmhouse', 'cottage', 'craftsman'].includes(house.palette.style.key) && !isSheet(m.finish) && m.finish !== 'tile';
 
 /** Rafters under an eave, from the wall to the board at the edge. */
 function tails(kit: Kit, e: FreeEdge, up: number): void {
@@ -69,18 +75,48 @@ function tails(kit: Kit, e: FreeEdge, up: number): void {
   b.small = false;
 }
 
-/** The open ends of clay tiles over an eave. They are cut along a hip and closed toward a gable. */
+/** Clay tiles as the pattern `roofTile` lays them: metres from one to the next across and up the slope, and where in that a cover has its crest and its edges. */
+const TILE = { across: SPECS.roofTile.size[0] / 5, up: SPECS.roofTile.size[1] / 4, crest: 0.3, half: 0.3, high: 0.05 } as const;
+/** How far tiles run on under the cap of a hip. */
+const UNDER_CAP = 0.08;
+/** How far the lowest rows of tiles go up from an eave, measured level: to where a row of the picture begins. `line` is how far in the eave lies, `y` how high. */
+const rowsFrom = (line: number, y: number, tan: number): number => { const cos = 1 / Math.hypot(1, tan), foot = (line + y * tan) * cos / TILE.up; return (Math.ceil(foot + 1.4) - foot) * TILE.up * cos; };
+/** How high their covers stand over the roofing `up` metres behind that eave; nothing where the rows are only a picture. */
+export function coversAt(line: number, y: number, tan: number, up: number): number { const v = (up + 0.02) / (rowsFrom(line, y, tan) + 0.02); return v < 1 ? (TILE.high + 0.012 * (1 - v)) * (1 - v * 0.94) : 0; }
+/**
+ * The lowest two courses of clay tiles, whose open ends show over an eave. They lie on the lines of the picture on the roof above and sink
+ * into it as they climb, so nobody sees where one ends and the other begins. Their ends follow a hip and stand square at a gable.
+ */
 function tileEnds({ b }: Kit, e: FreeEdge): void {
-  const clay = b.batch(SKY, roofingOf(e.model)), t = e.face.tan, pitch = 0.24, high = 0.055, long = 0.34, out = 0.02, [m0, m1] = e.miter.map((m) => Math.max(0, m)) as [number, number];
-  lay(b, e.from, e.to, (length) => {
-    const count = Math.max(1, Math.round(length / pitch)), wave = (x: number): number => high * Math.pow(Math.max(0, Math.cos(x / length * 2 * Math.PI * count)), 0.7);
-    const along = (u: number, z: number): number => Math.min(length + m1 * z, Math.max(-m0 * z, u * length + ((m0 + m1) * u - m0) * out)), top = (x: number, v: number): Vec3 => [x, wave(x) * (1 - v * 0.55) + 0.004 + v * long * t, out - v * long], low = (x: number, v: number): Vec3 => [x, v * long * t - (1 - v) * 0.012, out - v * long];
-    b.grid(clay, count * 6, 1, (u, v) => top(along(u, out - v * long), v), { shade: () => 1 });
-    b.grid(clay, count * 6, 1, (u, v) => { const x = along(u, out); return [x, wave(x) * v + 0.004 - (1 - v) * 0.016, out]; }, { shade: () => 0.85 });
-    b.polygon(clay, [[0, -0.012, 0], [length, -0.012, 0], [length + m1 * out, -0.012, out], [-m0 * out, -0.012, out]], { bake: false });
-    if (m0 === 0) b.polygon(clay, [low(0, 1), low(0, 0), top(0, 0), top(0, 1)], { bake: false });
-    if (m1 === 0) b.polygon(clay, [low(length, 0), low(length, 1), top(length, 1), top(length, 0)], { bake: false });
-  });
+  const clay = b.batch(SKY, clayOf(e.model)), roofing = b.batch(SKY, roofingOf(e.model)), t = e.face.tan, cos = 1 / Math.hypot(1, t), out = 0.02, [m0, m1] = e.miter.map((m) => Math.max(0, m)) as [number, number], { from, to } = e, flat = Math.hypot(to[0] - from[0], to[2] - from[2]), d: Vec2 = [(to[0] - from[0]) / flat, (to[2] - from[2]) / flat];
+  // Where the pattern stands at the start of the edge, in tiles.
+  const first = (from[0] * d[0] + from[2] * d[1]) / TILE.across, line = from[0] * d[1] - from[2] * d[0], foot = (line + from[1] * t) * cos / TILE.up, full = rowsFrom(line, from[1], t) + out;
+  // A dormer that stands close to the eave cuts them short: under it they end at its front, and beside it they go on.
+  const whole = Math.hypot(to[0] - from[0], to[2] - from[2]), mouths = e.model.placed.dormers.filter((o) => (o.room !== null || o.lived) && o.face === e.face).map((o) => { const r = dormerWell(o), us = [[r.x, r.z], [r.x + r.w, r.z + r.d]].map(([x, z]) => (x! - from[0]) * d[0] + (z! - from[2]) * d[1]), ins = [[r.x, r.z], [r.x + r.w, r.z + r.d]].map(([x, z]) => (x! - from[0]) * d[1] - (z! - from[2]) * d[0]); return { a: Math.min(...us) - 0.04, z: Math.max(...us) + 0.04, deep: Math.min(...ins) }; }).filter((o) => o.deep < full - out && o.deep > 0.05 && o.z > 0 && o.a < whole).sort((p, q) => p.a - q.a);
+  const parts: { a: number; z: number; long: number }[] = [];
+  let done = 0;
+  for (const o of mouths) { if (o.a > done) parts.push({ a: done, z: o.a, long: full }); parts.push({ a: Math.max(done, o.a), z: Math.min(whole, o.z), long: o.deep - 0.03 + out }); done = o.z; }
+  if (done < whole) parts.push({ a: done, z: whole, long: full });
+  lay(b, from, to, () => { for (const { a: start, z: stop, long } of parts) {
+    const length = stop - start, corner = (u: 0 | 1): boolean => (u === 0 ? start < 1e-6 : stop > whole - 1e-6), k0 = corner(0) ? m0 : 0, k1 = corner(1) ? m1 : 0;
+    const columns = Math.max(4, Math.round(length / TILE.across * 8)), tile = (x: number): number => first + x / TILE.across;
+    const roll = (x: number): number => { const at = tile(x), c = (at - Math.floor(at) - TILE.crest) / TILE.half; return Math.sqrt(Math.max(0, 1 - c * c)); };
+    // Behind the edge a row is as long as the face is there, which a hip may cut where this edge does not say so.
+    const reach = [0, 0.5, 1].map((v): readonly [number, number] => {
+      const z = out - v * long, x0 = from[0] - d[1] * z, z0 = from[2] + d[0] * z;
+      if (z >= 0) return [start - k0 * z, stop + k1 * z];
+      const [span] = spans(e.face.region, [x0, z0], [x0 + d[0] * whole, z0 + d[1] * whole]).map(([p, q]) => [Math.max(start, p - UNDER_CAP), Math.min(stop, q + UNDER_CAP)] as const).filter(([p, q]) => q > p).sort((p, q) => q[1] - q[0] - p[1] + p[0]);
+      return span ? [span[0], span[1]] : [start + length / 2, start + length / 2];
+    });
+    const along = (u: number, v: number): number => { const [least, most] = reach[Math.round(v * 2)]!; return Math.min(most, Math.max(least, start + u * length + ((k0 + k1) * u - k0) * out)); };
+    const top = (x: number, v: number): Vec3 => [x, 0.004 + (roll(x) * TILE.high + 0.012 * (1 - v)) * (1 - v * 0.94) + (v * long - out) * t, out - v * long], low = (x: number, v: number): Vec3 => [x, v * long * t - (1 - v) * 0.012 - out * t, out - v * long];
+    const uv = ([x, , z]: Vec3): Vec2 => [(first + x / TILE.across) * TILE.across, foot * TILE.up - z / cos];
+    b.grid(roofing, columns, 2, (u, v) => top(along(u, v), v), { shade: () => 1, uv });
+    b.grid(clay, columns, 1, (u, v) => { const x = along(u, 0); return [x, top(x, 0)[1] * v - (1 - v) * 0.012, out]; }, { shade: () => 0.6 });
+    b.polygon(clay, [[start, -0.012, 0], [stop, -0.012, 0], [stop + k1 * out, -0.012, out], [start - k0 * out, -0.012, out]], { bake: false });
+    // The rolls of two rows seldom meet at a hip, so each is closed there too.
+    for (const u of [0, 1]) { const rim = [0, 0.5, 1].map((v) => top(along(u, v), v)), base = [1, 0].map((v) => low(along(u, v), v)); b.polygon(clay, u === 0 ? [...base, ...rim] : [...base, ...rim].reverse(), { bake: false }); }
+  } });
 }
 
 /** Raised seams of a metal roof, on the lines of its pattern. */
@@ -107,6 +143,10 @@ function fold(kit: Kit, m: RoofModel, f: RoofFace, e: Edge<EdgeKind>): void {
 }
 /** The cap along a ridge or a hip. */
 function ridge(kit: Kit, m: RoofModel, f: RoofFace, e: Edge<EdgeKind>): void {
+  // The sheets of an arch run on over its strips.
+  if (m.roof.arch && f.side !== null) return;
+  // Hips of reed are only rounded.
+  if (m.finish === 'thatch') { if (Math.abs(at(f.under, ...e.a) - at(f.under, ...e.b)) < 0.02) thatchRidge(kit, m, e); return; }
   const g = m.faces[Number(e.tag.slice(5))]!, height = top(m, f), ends = [e.a, e.b].map((p): Vec3 => [p[0], at(height, ...p), p[1]]), [from, to] = (ends[0]![1] <= ends[1]![1] ? ends : [ends[1]!, ends[0]!]) as [Vec3, Vec3], flipped = from !== ends[0];
   const flat = Math.hypot(to[0] - from[0], to[2] - from[2]), h: Vec2 = [-(to[2] - from[2]) / flat, (to[0] - from[0]) / flat], c = flat / Math.hypot(flat, to[1] - from[1]), [right, left] = flipped ? [g, f] : [f, g];
   const { x0, x1, z0, z1 } = m.over, corner = to[1] - from[1] > 0.05 && Math.min(Math.abs(from[0] - x0), Math.abs(from[0] - x1)) < 0.02 && Math.min(Math.abs(from[2] - z0), Math.abs(from[2] - z1)) < 0.02;
@@ -117,23 +157,23 @@ function ridge(kit: Kit, m: RoofModel, f: RoofFace, e: Edge<EdgeKind>): void {
  * it. Over a corner of the roof its lower end is cut in line with the two eaves.
  */
 export function cap({ b }: Kit, m: RoofModel, from: Vec3, to: Vec3, r: number, l: number, corner = false): void {
-  const surface = roofingOf(m), dx = to[0] - from[0], dz = to[2] - from[2], inset = 0.003;
+  const surface = m.finish === 'tile' ? clayOf(m) : roofingOf(m), dx = to[0] - from[0], dz = to[2] - from[2], inset = 0.003;
   const wing = (slope: number, w: number, y: number): Vec2 => { const k = w / Math.hypot(1, slope); return [k, slope * k + y]; };
   lay(b, from, to, (length, rise) => {
     const cut = (x: number, z: number, y: number): number => (corner ? Math.max(x, inset + Math.max(z * dz / dx, -z * dx / dz) * Math.hypot(1, rise) + y * rise) : x);
     // Closes an end down into the roofing, each half on its own. It lies a little way in, or it would share a plane with the edge of the roof.
     const shut = (brush: Brush, section: readonly Vec2[], first: boolean): void => {
       const half = section.length >> 1;
-      for (const part of [section.slice(0, half + 1), section.slice(half)]) { const ring = [...part, [0, -0.012] as Vec2].map(([z, y]): Vec3 => [first ? cut(inset, z, y) : length - inset, y, z]); b.polygon(brush, first ? ring : ring.reverse(), { bake: false }); }
+      for (const part of [section.slice(0, half + 1), section.slice(half)]) { const ring = [...part, [0, corner || rise > 0.05 ? Math.min(-0.012, section[0]![1], section.at(-1)![1]) : -0.012] as Vec2].map(([z, y]): Vec3 => [first ? cut(inset, z, y) : length - inset, y, z]); b.polygon(brush, first ? ring : ring.reverse(), { bake: false }); }
     };
-    if (m.finish === 'seam' || m.finish === 'membrane') {
+    if (isSheet(m.finish) || m.finish === 'membrane') {
       const metal = b.batch(SKY, metalOf(m)), w = 0.13, [rz, ry] = wing(r, w, 0.04), [lz, ly] = wing(l, w, 0.04), section: Vec2[] = [[rz, ry - 0.044], [rz, ry], [0, 0.05], [-lz, ly], [-lz, ly - 0.044]];
       extrude(b, metal, section, (z, y) => cut(inset, z, y), () => length - inset, { open: true });
       shut(metal, section, true); shut(metal, section, false);
       return;
     }
     if (m.finish === 'tile' || m.clay) {
-      const clay = b.batch(SKY, surface), count = Math.max(1, Math.round(length / 0.36)), step = length / count, n = 6;
+      const clay = b.batch(SKY, surface), count = Math.max(1, Math.round(length / 0.36)), step = length / count, n = b.quality < 0.75 ? 6 : 8;
       // Half round, with sides that reach down into the roofing.
       const arc = (u: number, v: number, k = 1): Vec2 => { const radius = (0.105 - 0.018 * v) * k, z = Math.cos(Math.PI * u) * radius; return [z, u === 0 ? r * z - 0.012 : u === 1 ? -l * z - 0.012 : Math.sin(Math.PI * u) * radius - 0.008 - 0.012 * v]; }, section = (v: number): Vec2[] => Array.from({ length: n + 1 }, (_, k) => arc(k / n, v));
       for (let i = 0; i < count; i++) {
@@ -157,6 +197,7 @@ export function cap({ b }: Kit, m: RoofModel, from: Vec3, to: Vec3, r: number, l
 
 /** Sheet metal along a valley. Each roof lays its own half; one that runs on under this one has no edge there, and gets its half from here. */
 function valley({ b, models }: Kit, m: RoofModel, f: RoofFace, e: Edge<EdgeKind>): void {
+  if (m.finish === 'thatch') return;
   const half = (r: RoofModel, g: RoofFace, line: Edge<EdgeKind>): void => { const patch = overlap(strip(line, r.finish === 'tile' ? 0.1 : 0.075), g.whole); if (patch) sheet(b, b.batch(SKY, metalOf(r)), visible(g, patch, [], 0.004), raised(top(r, g), 0.005), true, { bake: false }); };
   half(m, f, e);
   const [, i, k] = e.tag.split(' ').map(Number), o = models.find((r) => r.index === i && r.type !== 'flat'), g = o?.faces[k!];
@@ -174,9 +215,15 @@ function close({ b, house, models }: Kit, m: RoofModel, f: RoofFace, { a, b: c }
   // What rises past the top of such a wall starts behind its face.
   const behind = walls.length > 0 ? 0.003 : 0;
   // Off the walls it ends a little below the boards there, as the one along the eave does.
-  const hangs = (t: number): boolean => m.lift > 0 && !m.carriers.some((v) => within(v.bounds, ...at2(t), WALL_OUT + 0.01)), kind = (t: number): number => (hidden(t) ? 2 : 0) + (hangs(t) ? 1 : 0);
+  // A room under glass that ends at it goes on under it to its wall, and there one looks up behind it. What one sees of it there is part of the room.
+  const under = house.rooms.flatMap((r) => {
+    const { x, z, w, d } = r.bounds, box = rectangle<EdgeKind>(x, z, x + w, z + d, ['', '', '', '']);
+    const patch = r.indoor && r.spec.ceiling?.kind === 'glass' && Math.abs(r.ceiling - at(f.under, ...at2(length / 2))) < 1 && overlap(strip({ a: c, b: a }, 0.05), box) ? overlap(strip({ a, b: c }, 3), box) : null;
+    return patch ? [{ box, patch, zone: r.zone }] : [];
+  }), foot = Math.min(...under.flatMap((o) => o.patch.points.map((p) => at(f.under, ...p)))), below = (t: number): number => under.findIndex((o) => inside(o.box, ...at2(t), 1e-3));
+  const hangs = (t: number): boolean => m.lift > 0 && under.length === 0 && !m.carriers.some((v) => within(v.bounds, ...at2(t), WALL_OUT + 0.01)), kind = (t: number): number => (hidden(t) ? 2 : 0) + (hangs(t) ? 1 : 0) + 4 * (below(t) + 1);
   const steps = Math.max(1, Math.ceil(length / 0.1)), turns: number[] = [];
-  for (let i = 0; (walls.length > 0 || m.lift > 0) && i < steps; i++) {
+  for (let i = 0; (walls.length > 0 || m.lift > 0 || under.length > 0) && i < steps; i++) {
     let [lo, hi] = [(i + 0.01) * length / steps, (i + (i === steps - 1 ? 0.99 : 1.01)) * length / steps];
     const was = kind(lo);
     if (kind(hi) === was) continue;
@@ -196,8 +243,9 @@ function close({ b, house, models }: Kit, m: RoofModel, f: RoofFace, { a, b: c }
     // A small step down to the roofing of the next roof reads as part of it.
     const step = models.some((o) => o !== m && !o.beam && o.type !== 'glass' && within(o.over, x, z) && Math.abs(o.top(x, z) - m.top(x, z)) < 0.06);
     const by = hangs((p + q) / 2) ? m.lift - 0.02 : 0;
-    b.polygon(b.batch(SKY, step ? roofingOf(m) : { finish: 'paintedWood', color: trimOf(house, m) }), [point(q, false, by), point(p, false, by), point(p, true), point(q, true)], { bake: false });
+    b.polygon(b.batch(under[below((p + q) / 2)]?.zone ?? SKY, step ? roofingOf(m) : { finish: 'paintedWood', color: trimOf(house, m) }), [point(q, false, by), point(p, false, by), point(p, true), point(q, true)], { bake: false });
   });
+  for (const o of under) b.polygon(b.batch(o.zone, { finish: 'paintedWood', color: trimOf(house, m) }), [...o.patch.points].map(([x, z]): Vec3 => [x, foot, z]), { bake: false });
 }
 /** Closes the small step where another roof carries this one on a little lower. Its end shows at an eave, so it goes no deeper than the step. */
 function skirt({ b, models }: Kit, m: RoofModel, f: RoofFace, p: Vec2, q: Vec2): void {

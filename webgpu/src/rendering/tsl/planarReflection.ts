@@ -6,7 +6,7 @@ import type { Disposable } from '../../core/ResourceScope';
 import type { PackedBatch, PlanRoom } from '../../scene/plan';
 import type { Lookout } from '../../scene/portals';
 import { DETAIL_LAYER, FLOOR_LAYER } from '../layers';
-import { windowFilm } from '../toneMapping';
+import { windowFilm, withoutFilm } from '../toneMapping';
 import { asShown } from './bpcemNode';
 
 const exposure = toneMappingExposure as unknown as Node<'float'>;
@@ -39,14 +39,21 @@ const SCATTER = [0.05, 0.09] as const;
 /** Square metres from which a looking glass is one. */
 const SMALL = 0.03;
 
-/** 0 while a room probe is captured: the images only fit the viewer's camera. */
-export const mirrorsShown = uniform(1);
-
 const placed = new WeakMap<Scene, Set<PlanarReflection>>(), view = new Matrix4(), size = new Vector2(), clip = new Vector4(), corner = new Vector4();
 
 /** Marks what is drawn for an image. Nothing in there may read it at the same time. */
 const imaged = context({ imaged: true });
 const outside = (room: V3, shown: () => V3): V3 => Fn((builder: NodeBuilder) => ((builder.context as { imaged?: boolean }).imaged ? room : shown()))() as unknown as V3;
+
+/**
+ * Draws without any image in what mirrors: for an image itself, and for the capture of a room, as images only fit the viewer's camera. Both have to draw in this same way: three.js keeps
+ * one shader for a thing in a kind of picture, and two passes that ask for different ones throw away each other's in every frame.
+ */
+export function drawPlain(renderer: Pick<WebGPURenderer, 'contextNode'>, draw: () => void): void {
+  const { contextNode } = renderer;
+  renderer.contextNode = imaged;
+  try { draw(); } finally { renderer.contextNode = contextNode; }
+}
 
 /** Draws the mirror image that this camera is about to need most. */
 export function drawMirrors(renderer: WebGPURenderer, scene: Scene, camera: PerspectiveCamera): void {
@@ -224,13 +231,12 @@ export class PlanarReflection implements Disposable {
 
   /** Whatever stands in the scene gets its shaders for this image. */
   async prepare(renderer: WebGPURenderer, scene: Scene): Promise<void> {
-    const before = renderer.getRenderTarget(), { contextNode } = renderer;
+    const before = renderer.getRenderTarget();
     this.camera.layers.set(0);
     for (const layer of [DETAIL_LAYER, FLOOR_LAYER]) this.camera.layers.enable(layer);
     renderer.setRenderTarget(this.target);
-    renderer.contextNode = imaged;
-    const built = renderer.compileAsync(scene, this.camera);
-    renderer.contextNode = contextNode;
+    let built: Promise<unknown> | undefined;
+    drawPlain(renderer, () => { built = renderer.compileAsync(scene, this.camera); });
     renderer.setRenderTarget(before);
     await built;
   }
@@ -286,7 +292,7 @@ export class PlanarReflection implements Disposable {
   }
 
   /** How much of the image is shown where the pixel is: none off its plane. */
-  private get shows(): F { return step(dot(positionWorld, this.plane.xyz).sub(this.plane.w).abs(), OFF).mul(this.amount).mul(mirrorsShown) as unknown as F; }
+  private get shows(): F { return step(dot(positionWorld, this.plane.xyz).sub(this.plane.w).abs(), OFF).mul(this.amount) as unknown as F; }
 
   /** Finds everything flat in the picture, and what of it is worth the image. */
   private choose(viewer: PerspectiveCamera): { best: Flat | null; seen: Set<Flat> } {
@@ -330,16 +336,14 @@ export class PlanarReflection implements Disposable {
     camera.layers.mask = viewer.layers.mask;
     if (!glass) { camera.layers.disable(DETAIL_LAYER); camera.layers.disable(FLOOR_LAYER); }
 
-    const previous = renderer.getRenderTarget(), { contextNode } = renderer, film = windowFilm.value, hidden: Object3D | null = surface?.visible ? surface : null;
-    // Water lies outside, so the window film is laid over that and not over the image too. A floor mirrors daylight as bright as it comes in.
-    if (!glass) windowFilm.value = 1;
+    const previous = renderer.getRenderTarget(), hidden: Object3D | null = surface?.visible ? surface : null;
+    // Water lies outside, so the window film is laid over that and not over the image too. A floor mirrors daylight as bright as it comes in, and in the color the window has.
+    const restore = glass ? null : withoutFilm(kind === 'water');
     if (hidden) hidden.visible = false;
     renderer.setRenderTarget(target);
-    renderer.contextNode = imaged;
-    try { renderer.render(scene, camera); } finally {
+    try { drawPlain(renderer, () => { renderer.render(scene, camera); }); } finally {
       renderer.setRenderTarget(previous);
-      renderer.contextNode = contextNode;
-      windowFilm.value = film;
+      restore?.();
       if (hidden) hidden.visible = true;
     }
   }

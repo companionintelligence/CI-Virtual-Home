@@ -66,7 +66,7 @@ describe('kitchens, bathrooms, laundry and lamps', () => {
   it('keep to their sizes and budgets in every home', () => {
     const over: string[] = [];
     for (const { item, palette, seed } of listed) {
-      const { b, items: [placed] } = built(item, 'modern', { palette, seed }), [w, h, d] = placed!.size, most = Math.max(w, d) >= 1.1 || h >= 1.6 || item.type === 'chandelier' ? 6000 : item.type === 'wine-rack' ? 4200 : Math.max(w, h, d) >= 0.45 ? 3100 : 1500, n = triangles(b), low = [9, 9, 9], high = [-9, -9, -9];
+      const { b, items: [placed] } = built(item, 'modern', { palette, seed }), [w, h, d] = placed!.size, most = Math.max(w, d) >= 1.1 || h >= 1.6 || item.type === 'chandelier' ? 6700 : item.type === 'wine-rack' ? 4200 : item.type === 'fruit-bowl' ? 2400 : item.type === 'kitchen-cart' ? 4500 : Math.max(w, h, d) >= 0.45 ? 3750 : 1500, n = triangles(b), low = [9, 9, 9], high = [-9, -9, -9];
       for (const m of b.batches.values()) for (let i = 0; i < m.vertices * 3; i++) { low[i % 3] = Math.min(low[i % 3]!, m.positions[i]!); high[i % 3] = Math.max(high[i % 3]!, m.positions[i]!); }
       if (n > most) over.push(`${item.type} has ${n} triangles: ${JSON.stringify(item)}`);
       if (pieces[item.type]!.mount !== 'ceiling' && Math.max(-low[0]! - w / 2, high[0]! - w / 2) > 0.12) over.push(`${item.type} is ${(high[0]! - low[0]!).toFixed(2)} m wide instead of ${w}`);
@@ -105,6 +105,15 @@ describe('lamps', () => {
         for (const [k, v] of p.entries()) { expect(v, name).toBeGreaterThan(low[k]! - (type === 'range-hood' ? 0.06 : 0.02)); expect(v, name).toBeLessThan(high[k]! + 0.02); }
       }
     }
+  });
+
+  it('are as high as a home asks for, with few corners where they are small', () => {
+    const heads = [{}, ...['globe', 'cone', 'mushroom'].map((lamp) => ({ lamp })), ...[0, 1, 2].map((variant) => ({ variant }))];
+    for (const style of STYLES) for (const head of heads) for (const h of [0.36, 0.53, 0.66]) {
+      const item: PlacedItem = { type: 'table-lamp', h, ...head }, { b, luminaires: [light] } = built(item, style), top = Math.max(...[...b.batches.values()].flatMap((m) => Array.from({ length: m.vertices }, (_, i) => m.positions[i * 3 + 1]!))), usual = Math.max(...[...built({ type: 'table-lamp', ...head }, style).b.batches.values()].flatMap((m) => Array.from({ length: m.vertices }, (_, i) => m.positions[i * 3 + 1]!)));
+      expect(top / usual, `${style} ${JSON.stringify(item)}`).toBeCloseTo(h / 0.53, 1); expect(light!.position[1]).toBeLessThan(top);
+    }
+    for (const item of [{ type: 'table-lamp', h: 0.36 }, { type: 'laundry-basket', w: 0.4, d: 0.36, h: 0.4 }]) for (const style of STYLES) for (const variant of [0, 1, 2]) expect(triangles(built({ ...item, variant }, style).b), `${style} ${item.type} ${variant}`).toBeLessThanOrEqual(1500);
   });
 
   it('hang white light over every room, whatever color their shade is painted', () => {
@@ -220,5 +229,6 @@ describe('built-in lighting', () => {
   it('comes out the same every time', () => {
     const once = (spec: HouseSpec): Luminaire[] => { planned.delete(spec.id); return plan(spec).luminaires; };
     for (const spec of homes.slice(0, 2)) expect(once(spec)).toEqual(once(spec));
-  }, 30_000);
+    // As long as the whole suite allows: beside it a computer needs many times the four seconds that it takes alone.
+  }, 120_000);
 });

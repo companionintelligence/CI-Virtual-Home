@@ -1,0 +1,465 @@
+{
+ "format": "act/v1",
+ "place": "startup-loft",
+ "title": "Nineteen small cinemas",
+ "cast": {
+  "marit": {
+   "name": "Marit",
+   "role": {
+    "title": "Founder and chief executive, with a torn ticket in every pocket",
+    "at": "Reelwick, top floor of the maltings, mostly on her feet between the window and the telephone cord",
+    "since": "Eight years, since the winter after the Lantern",
+    "week": "She comes at nine and says little until ten, because before that cinema owners are asleep. Then she rings three of them a day, each of them about once in ten days: how was Tuesday, what is the roof doing, who is at the box office. Wednesdays are for money, with Odile. On Thursdays there is a film for the staff, and by ten past she is asleep. On Fridays she asks one thing only: is everybody ready for eight? From the twentieth of December on she makes no more appointments, and buys oranges for six.",
+    "tools": [
+     "a telephone cord that reaches as far as the window",
+     "a brass ticket punch",
+     "a roll of red tickets",
+     "nineteen numbers in her own handwriting",
+     "a torch with a red glass"
+    ],
+    "people": "Five people here, nineteen owners out there, and through them all those in the county who would rather not stay at home on a Tuesday.",
+    "hard": "Telling an old friend, who has had eight people in on a Saturday, that it is not the program.",
+    "proud": "When she began there were thirteen of them, and each of the thirteen is still open."
+   },
+   "about": "Rings nineteen cinemas awake, and sleeps through every film.",
+   "body": "f01"
+  },
+  "femi": {
+   "name": "Femi",
+   "role": {
+    "title": "The only programmer in the room",
+    "at": "The desk with its back to the arch, so that the red telephone rings into his neck",
+    "since": "Three years",
+    "week": "On Mondays he sits beside Anselm and writes down why something sounds ill. On Tuesday mornings at ten the new version goes out, and then he stands under the red telephone until twenty past. The program itself runs in a rented computer centre, where nineteen box offices can reach it. On Wednesdays he reads what has annoyed them. On Thursdays he builds, on Fridays he repairs nothing at all, and since July that is written on the wall. On Saturdays he goes to one of the nineteen, sits at the back, and does not look at the film.",
+    "tools": [
+     "a keyboard on which the letter E is worn away",
+     "twelve rules in pencil",
+     "ten customers made of paper",
+     "a stopwatch, half of it Anika’s",
+     "a pair of cotton gloves that are too big for him"
+    ],
+    "people": "Anika judges his work, Anselm teaches him, and he answers to a woman of eighty-one who sells the tickets at the Little Palace.",
+    "hard": "Finding out what happens when two people want the same thing in the same second.",
+    "proud": "He changed everything underneath, for five months, and the lady at the Little Palace said that she had not noticed anything."
+   },
+   "about": "Writes a program that must not surprise anybody, and suspects the wrong person.",
+   "body": "m04"
+  },
+  "odile": {
+   "name": "Odile",
+   "role": {
+    "title": "Office and people lead, formerly of the wings",
+    "at": "Behind the old ticket window in the lobby, with a view of the stairs",
+    "since": "Eight years, a week less than Anselm",
+    "week": "On Mondays she makes the plan for the week with white tape on the floor, since nobody reads paper. On Wednesdays she goes through the money with Marit. On Thursdays there is the film: she makes the list of who sits where, puts out the lights and stands at the back. Wages are on the last Friday. She knows who begins, who leaves and who has a key, and every Friday she compares the hooks with the list. In December she makes the rota for the twenty-sixth, laminates it, and nobody may be ill.",
+    "tools": [
+     "a laminated rota",
+     "three felt pens, of which one is allowed",
+     "white tape",
+     "nineteen hooks for keys",
+     "a torch, held low",
+     "a red vacuum cleaner with a short cable"
+    ],
+    "people": "Five people who would otherwise forget to eat. She answers to Marit, and at eight in the evening nobody answers to anybody but her.",
+    "hard": "Telling somebody on a Friday that it will not work out, and then walking with them to the tram.",
+    "proud": "In eight years not one film on a Thursday has begun late. Once it began without Marit."
+   },
+   "about": "Has the keys, the rota, and the last word about popcorn.",
+   "body": "f04"
+  },
+  "anika": {
+   "name": "Anika",
+   "role": {
+    "title": "Designer of everything a box office has to read",
+    "at": "The desk under the roof light, and one evening a month behind a popcorn counter",
+    "since": "Four years",
+    "week": "She draws in the mornings: large, few words, dark ground. After lunch she takes one word away. On Tuesdays she stands beside Femi and says nothing. When Kofi visits a cinema for the first time she comes along and draws while he talks: where the light falls, where the queue bends, what is stuck to the till. One evening a month she works at the box office of one of the nineteen, behind the popcorn, with a torch between her teeth, and uses what she has drawn. On the next morning she takes away another word.",
+    "tools": [
+     "a torch",
+     "a pencil with a soft lead",
+     "ten customers made of paper",
+     "a magnifying glass for perforations",
+     "a stopwatch, half of it Femi’s"
+    ],
+    "people": "She answers to people who have never heard her name and who find in half a second what they are looking for, or do not.",
+    "hard": "Taking something away that somebody was fond of.",
+    "proud": "A ticket on which one finds one’s seat with one’s thumb."
+   },
+   "about": "Takes words away until the rest can be read in the dark.",
+   "body": "f07"
+  }
+ },
+ "scenes": [
+  {
+   "id": "table-chatwoot",
+   "title": "Did we answer the question about the centre aisle?",
+   "when": "11:40",
+   "room": "Meeting Room",
+   "app": "chatwoot",
+   "service": "Intercom or Zendesk",
+   "outcome": "The customer gets one answer, from somebody who has looked at the hall.",
+   "things": {
+    "plan": {
+     "is": "the seating plan of the small hall",
+     "like": "paper",
+     "with": "odile"
+    },
+    "tablet": {
+     "is": "the inbox with the open question",
+     "like": "tablet",
+     "with": "marit"
+    }
+   },
+   "start": {
+    "marit": {
+     "at": "table",
+     "sits": true
+    },
+    "femi": {
+     "at": "table",
+     "sits": true
+    },
+    "odile": {
+     "behind": "front door"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "odile",
+       "does": "comes in",
+       "to": "table"
+      },
+      {
+       "who": "marit",
+       "says": "She asks again whether the centre aisle has steps. She needs to know before she books.",
+       "to": "femi"
+      }
+     ]
+    },
+    {
+     "who": "femi",
+     "says": "I answered that yesterday. No steps.",
+     "to": "marit"
+    },
+    {
+     "who": "odile",
+     "does": "shows",
+     "what": "plan",
+     "says": "There are two. I went and stood on them this morning.",
+     "to": "femi"
+    },
+    {
+     "who": "femi",
+     "says": "The map in our software says it is flat.",
+     "to": "odile"
+    },
+    {
+     "who": "odile",
+     "does": "hands over",
+     "what": "plan",
+     "to": "femi"
+    },
+    {
+     "who": "femi",
+     "does": "reads"
+    },
+    {
+     "who": "femi",
+     "says": "Then the map is wrong, and so was I.",
+     "to": "marit"
+    },
+    {
+     "ask": "What does she get first?",
+     "answers": [
+      {
+       "answer": "An answer, now",
+       "steps": [
+        {
+         "who": "marit",
+         "does": "types"
+        },
+        {
+         "who": "marit",
+         "says": "I am telling her that we were wrong, that there are two steps, and which row has none.",
+         "to": "odile"
+        },
+        {
+         "who": "odile",
+         "says": "Row C, by the side door. I tried that one too.",
+         "to": "marit"
+        },
+        {
+         "who": "femi",
+         "does": "nods",
+         "says": "And I correct the map before anybody else asks.",
+         "to": "marit"
+        }
+       ],
+       "outcome": "She has her answer, and it is from somebody who has stood on both steps."
+      },
+      {
+       "answer": "A map that is right",
+       "outcome": "The map is right, and the question stays open in the inbox until she has her answer.",
+       "steps": [
+        {
+         "who": "femi",
+         "does": "puts down",
+         "what": "plan"
+        },
+        {
+         "who": "femi",
+         "says": "Ten minutes. Then the answer and the map say the same.",
+         "to": "marit"
+        },
+        {
+         "who": "odile",
+         "does": "shakes head",
+         "says": "She has been waiting since yesterday.",
+         "to": "femi"
+        },
+        {
+         "who": "marit",
+         "says": "I leave her question open and at the top, so that none of us can forget it.",
+         "to": "odile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line-twelve",
+   "title": "Line twelve",
+   "when": "14:30",
+   "room": "Meeting Room",
+   "app": "wallos",
+   "service": "Rocket Money",
+   "outcome": "The fax number stays on the list of what they rent, and now everybody knows why.",
+   "things": {
+    "sheets": {
+     "is": "a hundred and fifty-six sheets, with small drawings",
+     "like": "paper",
+     "with": "odile"
+    }
+   },
+   "start": {
+    "marit": {
+     "at": "table",
+     "sits": true
+    },
+    "odile": {
+     "behind": "open office"
+    }
+   },
+   "steps": [
+    {
+     "who": "odile",
+     "does": "comes in",
+     "to": "table",
+     "says": "Line twelve, a fax number. Nobody knows who wanted it. Before I cancel it, I looked inside."
+    },
+    {
+     "who": "marit",
+     "says": "Who sends a fax?"
+    },
+    {
+     "who": "odile",
+     "says": "The Harbour Lights. Every Wednesday. Their programme, by hand, with small drawings."
+    },
+    {
+     "who": "odile",
+     "does": "hands over",
+     "what": "sheets",
+     "to": "marit"
+    },
+    {
+     "who": "marit",
+     "does": "reads"
+    },
+    {
+     "who": "marit",
+     "says": "Hoping this finds you."
+    },
+    {
+     "who": "odile",
+     "says": "That is on every one of them. A hundred and fifty-six Wednesdays."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "marit",
+     "says": "I have rung nineteen cinemas awake this year. I never rang that one. I thought they had closed."
+    },
+    {
+     "ask": "What happens to line twelve?",
+     "answers": [
+      {
+       "answer": "It stays, and they answer",
+       "steps": [
+        {
+         "who": "marit",
+         "says": "It stays. And today we answer."
+        },
+        {
+         "who": "odile",
+         "says": "By fax?"
+        },
+        {
+         "who": "marit",
+         "says": "By hand. With a small drawing. Places, please."
+        },
+        {
+         "who": "odile",
+         "says": "That is my line."
+        }
+       ],
+       "outcome": "On Wednesday a fax came out in a small cinema by the sea. There was a drawing on it, a bad one."
+      },
+      {
+       "answer": "It goes, and Marit goes there",
+       "steps": [
+        {
+         "who": "marit",
+         "says": "Cancel it. I am going there. On Wednesday."
+        },
+        {
+         "who": "odile",
+         "says": "It is four hours by slow train."
+        },
+        {
+         "who": "marit",
+         "says": "She has waited for three years. Tell her that it has found us."
+        },
+        {
+         "who": "odile",
+         "does": "nods"
+        }
+       ],
+       "outcome": "Marit has seen a whole film at the Harbour Lights. She was awake until the interval."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it-does-nothing",
+   "title": "It does nothing",
+   "when": "15:10",
+   "room": "Meeting Room",
+   "app": "forgejo",
+   "service": "GitHub",
+   "outcome": "There is a button that does nothing, and in the code stands a request to leave it there.",
+   "things": {
+    "screen": {
+     "is": "the page for the box office, without one button",
+     "like": "tablet",
+     "with": "anika"
+    }
+   },
+   "start": {
+    "femi": {
+     "at": "table",
+     "sits": true
+    },
+    "anika": {
+     "behind": "open office"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "femi",
+       "says": "You have taken the button away again. I put it back, and you took it away."
+      },
+      {
+       "who": "anika",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "anika",
+     "says": "It has no use. It said done, and everything was done already."
+    },
+    {
+     "who": "femi",
+     "says": "So who misses it?"
+    },
+    {
+     "who": "anika",
+     "says": "Mrs Crouch. Eighty-one. She sells the tickets at the Little Palace. I sat beside her with ten paper customers and a stopwatch."
+    },
+    {
+     "who": "anika",
+     "does": "shows",
+     "what": "screen",
+     "to": "femi",
+     "says": "Without the button she is quicker."
+    },
+    {
+     "who": "femi",
+     "says": "You see?"
+    },
+    {
+     "who": "anika",
+     "says": "But each time she looks for it. And each time she is sorry."
+    },
+    {
+     "ask": "Does the button come back?",
+     "answers": [
+      {
+       "answer": "Yes, and it does nothing",
+       "steps": [
+        {
+         "who": "femi",
+         "says": "I put it back. And in the code I write: does nothing, please leave."
+        },
+        {
+         "who": "anika",
+         "says": "It says done."
+        },
+        {
+         "who": "femi",
+         "says": "Then somebody has to believe it. Not on a Friday, though."
+        },
+        {
+         "who": "anika",
+         "does": "nods"
+        }
+       ],
+       "outcome": "It says done. In the code beside it stands: does nothing, please leave."
+      },
+      {
+       "answer": "No, but the page says thank you",
+       "steps": [
+        {
+         "who": "anika",
+         "says": "No. But at the end the page says thank you."
+        },
+        {
+         "who": "femi",
+         "says": "Which word can go for that?"
+        },
+        {
+         "who": "anika",
+         "says": "Submit."
+        },
+        {
+         "who": "femi",
+         "says": "That word I never liked."
+        }
+       ],
+       "outcome": "The button is gone. After the last ticket it says thank you, and she says it back."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

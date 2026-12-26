@@ -6,6 +6,11 @@ import type { Views } from '../app/Views';
 import { inDialog } from '../navigation/Keys';
 import type { Command, Motion } from '../navigation/NavigationController';
 import { lookingAt, turnTo, viewTan, type Pose } from '../navigation/pose';
+import { captionAt, secondsOf } from '../life/pace';
+import { TellCard } from '../life/TellCard';
+import { planFlight } from '../navigation/flight';
+import { firstView } from '../scene/firstView';
+import type { Weather } from '../scene/SkyAndLightingSystem';
 import type { Growth } from '../scene/foliage/crowns';
 import type { Aabb, Vec3 } from '../scene/geometry/MeshBuilder';
 import { AFTER, SETUP } from '../scene/portals';
@@ -27,6 +32,7 @@ export interface TourOptions {
   story: Story; index: StoryIndex; places: readonly StoryPlace[]; /** The stop the address asks for. */ from: number | null;
   session: HomeSession; views: Views; camera: PerspectiveCamera; hud: StudioHUD; parent: HTMLElement;
   next: Place | null; nextHref: string | null;
+  /** Has people act one of the stories out. */ watch?(): void;
   /** What is told about beside the opened home: a stop, or those of a person, the best first; none any more when it is empty. */ onMoment(stops: readonly number[]): void;
   /** The tour is at another stop, or has ended. */ onStop(beat: string | null): void;
 }
@@ -35,6 +41,8 @@ export interface TourOptions {
 const LONGEST = 8, ASIDE = 0.2;
 /** Milliseconds until the first of the people is shown beside the start card, and how long each of them is. */
 const ROOF = 1500, MEET = 2100;
+/** Metres between a room seen from its door and a thing in it, at least, for the camera to begin there; seconds it stays there, and that it takes to go up to the thing, for each metre and at most as a share of the stop. */
+const STEP_BACK = 1.5, DWELL = 0.7, NEARER = { least: 4, metre: 3, share: 0.55 };
 /** Hours between which the sun is up and a stop may ask for its own light. */
 const DAY = [7.5, 16.4] as const;
 /** Half pictures between what a stop is about and the bar or the sheet below it. */
@@ -67,6 +75,10 @@ export class TourPlayer implements Disposable {
   private bared = false;
   /** The light that was there before a stop asked for its own. */
   private daylight: Daytime | null = null;
+  /** The hour and the sky that were there before a life was told, whose scenes all have their own. */
+  private skyBefore: { time: Daytime; sky: Weather } | null = null;
+  /** The words of a stop of a life. */
+  private telling: TellCard | null = null;
   /** What the Core came in lies about; it goes as soon as nobody sees it go. */
   private unpacking = false;
   private clearing = false;
@@ -108,7 +120,7 @@ export class TourPlayer implements Disposable {
   open(): void {
     const { story, from, hud } = this.options;
     this.hint(startCard(story, from === null ? null : story.beats[from]!, {
-      start: (sound) => void this.start(sound), startWith: (person) => void this.start(false, this.partOf(person)), meet: (person) => this.meet(person), look: () => this.director.close(),
+      start: (sound) => { this.keepTo(null); void this.start(sound); }, startWith: (person) => { this.keepTo(story.life ? person : null); void this.start(false, story.life ? this.director.stops[0] : this.partOf(person)); }, meet: (person) => this.meet(person), look: () => this.director.close(), ...(this.options.watch && { watch: this.options.watch }),
     }), 'ready');
     hud.setTour(null);
   }
@@ -201,6 +213,12 @@ export class TourPlayer implements Disposable {
     });
   }
 
+  /** Where a scene is, whether anybody lives it or not: what it is about, and the room. */
+  whereIs(id: string): { at: Vec3; room: string | null } | null {
+    const beat = this.options.story.beats.find((b) => b.id === id), place = beat && this.placesOf(beat)[0];
+    return place ? { at: aimOf(place).focus, room: place.outdoors ? null : place.zone } : null;
+  }
+
   /** Tells what happens at a place of the opened home, beside it. The tour goes there only when asked to. */
   tell(index: number, place: () => [number, number] | null): void {
     const { view, options: { story, hud, onMoment } } = this, before = document.activeElement;
@@ -227,6 +245,13 @@ export class TourPlayer implements Disposable {
 
   dispose(): void { this.scope.dispose(); }
 
+  /** In a life one can go through the year of one person alone: every scene they are in, and what they say to their companion. With null it is the walk through the whole home. */
+  private keepTo(person: Person | null): void {
+    const { beats, life } = this.options.story;
+    if (!life) return;
+    this.director.follow(person && new Set(beats.flatMap((b, i) => (b.told?.kind === 'object' || b.told?.people?.includes(person.name) ? [i] : []))));
+    this.view.follow(this.director.stops);
+  }
   private partOf(person: Person): number { return Math.max(0, this.options.story.beats.findIndex((b) => b.id === person.start)); }
 
   private async setSound(on: boolean): Promise<void> {
@@ -293,7 +318,7 @@ export class TourPlayer implements Disposable {
 
   /** The whole home, beside the card or above it. */
   private frameHome(seconds?: number): void {
-    const { session: { nav, place }, views } = this.options, { eye, target } = this.framed(this.overview(place!.plan.viewpoint), 'left');
+    const { session: { nav, place }, views } = this.options, { eye, target } = this.framed(this.overview(firstView(place!.plan)), 'left');
     void (seconds === undefined ? views.fly(eye, target, LONGEST) : nav.flyTo(eye, target, seconds));
   }
 
@@ -307,6 +332,7 @@ export class TourPlayer implements Disposable {
     hud.setTour(null);
     this.lightFor(beat);
     this.unpack(beat);
+    this.telling = null;
     this.view.put(this.cardFor(beat), 'on');
     this.view.light(null);
     this.view.wake(false);
@@ -314,9 +340,53 @@ export class TourPlayer implements Disposable {
     this.stop = { view, side, pose: lookingAt(eye, target) };
     this.from = this.options.camera.position.toArray();
     this.narrator.prepare(story.clips?.[beat.id]);
-    const arrived = await views.fly(eye, target, LONGEST);
+    // In a life the hour and the title are up on the way. A room is seen first, and then the thing in it.
+    // An upright screen shows so little to the left and right that the way there is bare wall: it goes straight to the thing, and the words begin once that can be seen.
+    const narrow = this.options.camera.aspect < 1, room = beat.told && !narrow ? this.roomFirst(view, index) : null, near = beat.told !== undefined && !narrow && !room;
+    if (beat.told) this.view.reveal();
+    // Within a room the words go on while the camera does.
+    if (near && this.beside(eye, target)) { this.beginStop(visit, index, beat); void this.goNearer(visit, eye, target, beat, 0); return; }
+    const arrived = await views.fly(room?.eye ?? eye, room?.target ?? target, LONGEST);
     if (visit !== this.visitCount || !this.director.running || (!arrived && nav.mode !== 'guided' && !this.options.session.immersive)) return;
+    this.beginStop(visit, index, beat);
+    if (room) void this.goNearer(visit, eye, target, beat, DWELL);
+  }
+
+  /** Where a stop of a life begins: with the whole room, seen from where one comes in, or a few steps away in the garden. Null for somebody who is in that room already, or has a headset on. */
+  private roomFirst(view: StopView, index: number): { eye: Vec3; target: Vec3 } | null {
+    const { session, story } = this.options, { nav, place } = session, { zone, outdoors } = view.place, { eye, focus } = view, last = story.beats[index - 1] && this.located.get(index - 1);
+    if (session.immersive || calm() || view.whole || view.place.type === 'room') return null;
+    const near = (p: Vec3): number => Math.hypot(nav.view.x - p[0], nav.view.y - p[1], nav.view.z - p[2]);
+    if (last && last.place.zone === zone && near(focus) < 9 && nav.mode === 'guided' && (zone !== null || near(eye) < 5)) return null;
+    const { x, y } = this.view.room('left'), { aspect } = this.options.camera, lens: Framing = { tan: viewTan(aspect, 0.5, 0.42), aspect };
+    let from: Vec3 | null = null;
+    if (outdoors || zone === null) { from = [focus[0] + (eye[0] - focus[0]) * 2.4, eye[1] + 0.5, focus[2] + (eye[2] - focus[2]) * 2.4]; if (!this.outside.open(from, focus)) from = null; } else {
+      const room = place!.plan.rooms.find((r) => r.id === zone), at = room && nav.site!.within(room);
+      if (at) from = [at.x, at.y, at.z];
+    }
+    if (!from || Math.hypot(from[0] - eye[0], from[2] - eye[2]) < STEP_BACK || !planFlight(nav.site!.air, lookingAt(from, focus), lookingAt(eye, focus))) return null;
+    return { eye: from, target: composed({ eye: from, focus }, lens, x, y * 0.6) };
+  }
+  /** Goes up to the thing slowly, while its first words are read. */
+  private async goNearer(visit: number, eye: Vec3, target: Vec3, { told }: Beat, dwell: number): Promise<void> {
+    if (dwell > 0) await new Promise((done) => { window.setTimeout(done, dwell * 1000); });
+    const { nav } = this.options.session, going = (): boolean => visit === this.visitCount && this.director.running && !this.director.state.astray;
+    if (!going() || nav.mode !== 'guided') return;
+    const far = Math.hypot(nav.view.x - eye[0], nav.view.y - eye[1], nav.view.z - eye[2]), seconds = Math.min(told ? secondsOf(told) * NEARER.share : Infinity, Math.max(NEARER.least, far * NEARER.metre));
+    if (await (this.beside(eye, target) ? nav.flyTo(eye, target, far < 0.05 ? 0 : seconds) : this.options.views.fly(eye, target, LONGEST)) && going()) this.place();
+  }
+  /** Whether the camera is in the same room as a place already, with a straight way there. */
+  private beside(eye: Vec3, target: Vec3): boolean {
+    const { nav, immersive, view } = this.options.session, { site } = nav;
+    return !immersive && !calm() && view.mode === 'whole' && nav.mode === 'guided' && !!site && Math.hypot(nav.view.x - eye[0], nav.view.y - eye[1], nav.view.z - eye[2]) < 9
+      && site.roomAt([nav.view.x, nav.view.y, nav.view.z])?.id === site.roomAt(eye)?.id && planFlight(site.air, nav.view, lookingAt(eye, target)) !== null;
+  }
+
+  private beginStop(visit: number, index: number, beat: Beat): void {
+    const { story } = this.options;
     this.place();
+    // Who stops at every stop reads all of it there.
+    if (this.telling && this.director.state.phase === 'paused') this.telling.read(true);
     this.view.reveal();
     this.view.announce(beat);
     this.view.wake(beat.wakes === true);
@@ -327,6 +397,11 @@ export class TourPlayer implements Disposable {
   }
 
   private cardFor(beat: Beat): HTMLElement {
+    if (beat.told) {
+      this.telling = new TellCard(this.options.story, beat, { read: (open) => { this.director.hold('more', open); this.sync(); requestAnimationFrame(() => this.refit()); } });
+      this.telling.show(0);
+      return this.telling.element;
+    }
     return stopCard(this.options.story, beat, {
       links: this.options.index.links, activity: () => void this.openDemo(beat),
       // The tour waits while someone reads on, and the card may have grown.
@@ -342,7 +417,7 @@ export class TourPlayer implements Disposable {
     const { story, session: { nav, home, place } } = this.options, beat = story.beats[index]!, last = this.located.get(index - 1), ground = home!.ground;
     let view: StopView | null = null;
     for (const at of this.placesOf(beat)) if ((view = findView(nav.site!, at, beat.camera, ground, last?.place.box === at.box ? last.eye : null, this.outside))) break;
-    view ??= this.overview(place!.plan.viewpoint);
+    view ??= this.overview(firstView(place!.plan));
     this.located.set(index, view);
     return view;
   }
@@ -351,7 +426,13 @@ export class TourPlayer implements Disposable {
 
   /** Has the sun go where a stop wants it, and back where it was after that. A visitor who has chosen the evening keeps it. */
   private lightFor(beat: Beat | null): void {
-    const { session } = this.options, { daylight } = this, hour = beat?.hour;
+    const { session } = this.options, { daylight } = this, hour = beat?.hour, sky = beat?.told?.sky;
+    if (sky && session.lighting) { this.skyBefore ??= { time: session.time, sky: session.lighting.now }; session.setSky(sky); return; }
+    if (this.skyBefore && !beat?.told) {
+      const { time, sky: before } = this.skyBefore;
+      this.skyBefore = null;
+      if (typeof time === 'number') session.setSky(before); else session.setTime(time, false, true);
+    }
     if (hour && daylight === null && session.hour > DAY[0] && session.hour < DAY[1]) { this.daylight = session.time; session.setTime(hour, false, true); }
     if (hour || daylight === null) return;
     this.daylight = null;
@@ -453,6 +534,7 @@ export class TourPlayer implements Disposable {
     const spoken = this.spoken();
     this.tidy();
     this.director.update(context.delta, spoken);
+    if (this.telling && this.director.state.arrived && this.director.state.phase === 'playing') this.telling.show(captionAt(this.director.beat.told!, this.director.elapsed));
     return this.demo?.demo.update?.(context) ?? false;
   }
   private get clips(): { main: Clip; reply: Clip | undefined } | null {

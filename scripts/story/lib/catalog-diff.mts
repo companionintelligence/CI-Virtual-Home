@@ -7,16 +7,17 @@
 // live: is every app a story can name still in the production store, did a manifest change what the app replaces, and
 // what is new in the store that a writer might want to curate next.
 import type { CatalogFile } from './context.mts';
+import type { StoreManifest } from './marketplace.mts';
 
 export interface LiveApp { id: string; title?: string; name?: string; available?: boolean }
-export interface Manifest { id: string; name?: string; available?: boolean; visibility?: string; replaces?: string[] }
+export type { StoreManifest as Manifest } from './marketplace.mts';
 
 export interface CatalogDiff {
   /** in the catalog, not in the live store listing: a story naming it would send a customer to a missing app */
   removed: string[];
   /** in the catalog, in the live store, but the manifest on main is dev_only or unavailable (the store is ahead of main; re-check) */
   notOnMain: string[];
-  /** in the catalog and the store, no manifest found at all (file-browser and runtipi are known to be like this) */
+  /** in the catalog and the store, no manifest found at all */
   noManifest: string[];
   /** the manifest names the app differently from the catalog */
   renamed: { id: string; catalog: string; manifest: string }[];
@@ -31,7 +32,7 @@ export interface CatalogDiff {
 
 const norm = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
-export function diffCatalog(catalog: CatalogFile, live: LiveApp[], manifests: Map<string, Manifest>): CatalogDiff {
+export function diffCatalog(catalog: CatalogFile, live: LiveApp[], manifests: Map<string, StoreManifest>): CatalogDiff {
   const liveIds = new Set(live.map((a) => a.id));
   const known = new Set<string>([...catalog.apps.map((a) => a.id), ...(catalog.excluded ?? []).map((a) => a.id)]);
   const notInStore = new Set((catalog.notInStore?.apps ?? []).map((a) => a.id));
@@ -57,14 +58,24 @@ export function diffCatalog(catalog: CatalogFile, live: LiveApp[], manifests: Ma
 /** Does the diff mean a story could be wrong today? (new apps and renames are information; the rest is not.) */
 export const diffBlocks = (d: CatalogDiff): boolean => d.removed.length > 0 || d.replacesDropped.length > 0;
 
-/** The catalog with the machine-checkable fields refreshed: `inLiveStore` per app and the snapshot date. Curated fields are untouched. */
+/** The numbers in the head of the catalog, counted from its lists. */
+export function countsOf(c: CatalogFile): Record<string, number> {
+  const kind = (k: string): number => c.apps.filter((a) => a.kind === k).length, here = new Set(c.apps.map((a) => a.id)), persona = c.meta?.readmitted;
+  return {
+    catalog: c.apps.length, firstParty: kind('first-party'), mcp: kind('mcp-server'), excluded: c.excluded?.length ?? 0, notInStore: c.notInStore.apps.length,
+    addedForPersonas: [...(persona?.items ?? []).map((a: { id: string }) => a.id), ...(persona?.addedNew ?? [])].filter((id) => here.has(id)).length,
+  };
+}
+
+/** The catalog with the machine-checkable fields refreshed: `inLiveStore` per app, the counts and the snapshot date. Curated fields are untouched. */
 export function applyDiff<T extends CatalogFile>(catalog: T, live: LiveApp[], date: string): T {
   const liveIds = new Set(live.map((a) => a.id));
   const out: T = JSON.parse(JSON.stringify(catalog));
-  for (const a of out.apps) a.inLiveStore = liveIds.has(a.id);
+  for (const a of [...out.apps, ...(out.excluded ?? [])]) a.inLiveStore = liveIds.has(a.id);
   if (out.meta) {
     out.meta.generated = date;
-    out.meta.recheck = { date, liveStoreApps: liveIds.size, note: 'inLiveStore refreshed by scripts/story/build-catalog-snapshot.mts; curated fields (storySafe, caveats, agent, qa) are unchanged.' };
+    out.meta.counts = countsOf(out);
+    out.meta.recheck = { date, liveStoreApps: liveIds.size, note: 'inLiveStore and the counts were refreshed by a script (pnpm run story:store, or scripts/story/build-catalog-snapshot.mts); it changes no curated field (storySafe, caveats, agent, qa).' };
   }
   return out;
 }

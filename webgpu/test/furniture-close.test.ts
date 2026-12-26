@@ -18,8 +18,8 @@ function built(item: PlacedItem, { palette = palettes[0]!, seed = 'a', quality =
   return b;
 }
 
-/** What stands on the floor but is partly fixed to the wall behind it, and what is all petals, which lie close to each other without touching. */
-const ON_WALL = /sink$|vanity$|^workbench$|^fireplace$/, PETALS = /^flower-(stand|buckets)$/;
+/** What stands on the floor but is partly fixed to the wall behind it, and what is all petals, which lie close to each other without touching, or paint on the steps of another, or hangs from the walls at its two ends. */
+const ON_WALL = /sink$|vanity$|^workbench$|^fireplace$|^tape-line$|^level-shower$|^stone-trough$/, PETALS = /^(flower-(stand|buckets)|step-edges|shower-curtain)$/;
 /**
  * Parts of a piece that touch nothing. Its triangles are set into cells of a centimeter, and those that hang together are followed from the floor, the wall or the ceiling it is fixed to.
  * A body without a bottom counts as standing on the legs that end inside it, and what lies in a basket as lying there.

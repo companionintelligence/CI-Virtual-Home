@@ -8,6 +8,7 @@ import { coverJoints } from './shell/meetings';
 import { Interior } from './shell/interior';
 import { panelRooms } from './shell/panelling';
 import { closeOutside, divideBays, raisePartitions } from './shell/partitions';
+import { buildLookout } from './shell/lookout';
 import { Outside } from './shell/outside';
 import { trimRooms } from './shell/mouldings';
 import { raiseScreens } from './shell/screens';
@@ -20,12 +21,14 @@ export function buildShell(house: House): void {
   outside.build();
   const storeys = house.levels.map((level) => new Interior(house, level)), lit = new Set<HouseRoom>();
   for (const interior of storeys) {
+    const { level } = interior;
     const edging = edgingOf(house, interior);
     for (const { room } of edging.slots) lit.add(room);
     const walls = paintWalls(house, interior);
-    layFloors(house, interior); closeWells(house, interior, storeys);
+    if (level.spec.lookout) buildLookout(house, level, level.spec.lookout); else layFloors(house, interior);
+    closeWells(house, interior, storeys);
     house.b.part = PART.lid;
-    hangCeilings(house, interior, edging); hangEdging(house, interior, edging); hangBeams(house, interior); coverSeams(house, interior);
+    if (!level.spec.lookout) hangCeilings(house, interior, edging); hangEdging(house, interior, edging); hangBeams(house, interior); coverSeams(house, interior);
     house.b.part = PART.wall;
     raisePartitions(house, interior); divideBays(house, interior); raiseScreens(house, interior); hangInside(house, interior); coverJoints(house, interior, walls); trimRooms(house, interior, edging); panelRooms(house, interior); linkRooms(house, interior);
     layGround(house, interior, edging);

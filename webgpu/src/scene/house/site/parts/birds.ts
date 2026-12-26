@@ -1,0 +1,70 @@
+import type { Brush, Vec2, Vec3 } from '../../../geometry/MeshBuilder';
+import type { Birds } from '../../parts';
+import { blend } from '../../surfaces';
+import type { Entry, Garden } from '../garden';
+import { gap, mix, slab } from '../shapes';
+
+type Pose = 'peck' | 'stand' | 'sit' | 'look';
+interface Look { /** Back, breast, tail. */ colors: readonly [string, string, string]; comb: number; tail: number; neck: number; legs: string; beak: string; bill: number; low: number; /** Of the body, against a hen's. */ long?: number }
+const KINDS: Readonly<Record<NonNullable<Birds['kind']>, readonly Look[]>> = {
+  hen: [{ colors: ['#8a4a26', '#a8602f', '#3d2418'], comb: 1, tail: 1, neck: 1, legs: '#c39a45', beak: '#c9a55a', bill: 0, low: 0 }, { colors: ['#e2dbca', '#efeade', '#d9d0bb'], comb: 1.1, tail: 1, neck: 1, legs: '#c9a24a', beak: '#d3b061', bill: 0, low: 0 }, { colors: ['#2b2a2c', '#3a383a', '#1d2a2a'], comb: 1, tail: 1, neck: 1, legs: '#5a5650', beak: '#4b463f', bill: 0, low: 0 }, { colors: ['#9b9184', '#b9b0a2', '#6d655b'], comb: 0.9, tail: 1, neck: 1, legs: '#c39a45', beak: '#c9a55a', bill: 0, low: 0 }],
+  duck: [{ colors: ['#e8e3d5', '#efebe0', '#e2dccb'], comb: 0, tail: 0.25, neck: 1, long: 1.12, legs: '#cf7b2c', beak: '#d08a35', bill: 1, low: 0.4 }, { colors: ['#6d5a45', '#8a7358', '#4b3d30'], comb: 0, tail: 0.25, neck: 1, long: 1.12, legs: '#c0722c', beak: '#8c7a3c', bill: 1, low: 0.4 }],
+  goose: [{ colors: ['#e6e2d8', '#efece4', '#dfdacd'], comb: 0, tail: 0.3, neck: 1.75, legs: '#cf7b2c', beak: '#d5822c', bill: 1, low: 0.3, long: 1.22 }],
+};
+/** A cut through a bird: its middle, the way the spine runs there in degrees, half its height and half its width. */
+type Cut = readonly [x: number, y: number, way: number, tall: number, wide: number];
+const HEN: readonly Cut[] = [[-0.19, 0.268, 28, 0.008, 0.008], [-0.168, 0.247, 24, 0.037, 0.032], [-0.132, 0.222, 12, 0.063, 0.062], [-0.076, 0.197, 3, 0.082, 0.087], [-0.012, 0.185, 0, 0.089, 0.096], [0.048, 0.191, 10, 0.085, 0.09], [0.09, 0.21, 32, 0.071, 0.075]];
+/** A water bird lies longer and flatter, its rump drawn out, its breast full. */
+const SWIMMER: readonly Cut[] = [[-0.225, 0.242, 14, 0.008, 0.012], [-0.19, 0.228, 14, 0.028, 0.04], [-0.14, 0.208, 10, 0.055, 0.07], [-0.076, 0.19, 4, 0.076, 0.09], [-0.006, 0.18, -2, 0.084, 0.096], [0.062, 0.18, 2, 0.08, 0.088], [0.108, 0.197, 34, 0.062, 0.066]];
+/** Neck and head, seen from the last cut of the body. */
+const NECKS: Readonly<Record<Pose, readonly Cut[]>> = {
+  stand: [[0.026, 0.032, 56, 0.053, 0.053], [0.041, 0.071, 74, 0.037, 0.036], [0.05, 0.108, 80, 0.028, 0.027], [0.058, 0.138, 66, 0.0235, 0.022], [0.072, 0.16, 24, 0.0225, 0.0205], [0.089, 0.163, -4, 0.016, 0.0145], [0.1, 0.16, -10, 0.004, 0.004]],
+  look: [[0.02, 0.036, 62, 0.052, 0.052], [0.03, 0.08, 82, 0.035, 0.034], [0.034, 0.124, 86, 0.026, 0.025], [0.041, 0.156, 68, 0.0225, 0.0215], [0.055, 0.178, 24, 0.0225, 0.0205], [0.072, 0.181, -2, 0.016, 0.0145], [0.083, 0.178, -8, 0.004, 0.004]],
+  sit: [[0.018, 0.022, 50, 0.056, 0.058], [0.03, 0.046, 66, 0.042, 0.043], [0.037, 0.068, 74, 0.031, 0.031], [0.044, 0.088, 62, 0.0245, 0.0235], [0.058, 0.107, 20, 0.0225, 0.0205], [0.075, 0.109, -6, 0.016, 0.0145], [0.086, 0.106, -12, 0.004, 0.004]],
+  peck: [[0.034, -0.002, -8, 0.053, 0.053], [0.066, -0.022, -38, 0.037, 0.036], [0.089, -0.053, -56, 0.0275, 0.0265], [0.106, -0.084, -58, 0.023, 0.0215], [0.121, -0.107, -52, 0.0225, 0.0205], [0.131, -0.121, -55, 0.016, 0.0145], [0.137, -0.13, -55, 0.004, 0.004]],
+};
+/** One bird that looks along +X, about 0.4 m long: one soft skin from rump to beak, wings folded on its flanks, a tail like a small tent, and legs with three toes. */
+function bird(g: Garden, zone: string, look: Look, pose: Pose, cock: boolean, random: () => number): void {
+  const { b } = g, of = (color: string, finish: 'terry' | 'cotton' | 'leather' | 'plastic' = 'cotton', shade = true): Brush => b.batch(zone, { finish, color }, 'surface', shade), [back, breast, dark] = look.colors, swims = look.bill > 0, fine = b.quality > 0.7, tone = blend(back, '#2a1a10', random() * 0.12), coat = of(tone, 'terry'), chest = of(breast, 'terry'), hackle = of(cock ? blend('#b9772c', back, 0.2) : blend(breast, back, 0.25), 'terry'), skin = of('#b5281f'), leg = of(look.legs, 'leather'), beak = of(look.beak, 'plastic');
+  const up = (cock ? 0.035 : 0) - look.low * 0.06 - (pose === 'sit' ? 0.092 : 0), lean = pose === 'peck' ? -17 : pose === 'look' ? 7 : 0, turn = (random() - 0.5) * 0.05, trunk = (swims ? SWIMMER : HEN).map(([x, y, way, h, w]): Cut => { const c = Math.cos(lean * Math.PI / 180), s = Math.sin(lean * Math.PI / 180), q = y - 0.19; return [x * c - q * s, 0.19 + up + x * s + q * c, way + lean, h, w]; }), [rx, ry] = trunk.at(-1)!, slim = swims ? 0.84 : 1, reach = pose === 'peck' ? Math.min(look.neck, 1.25) : look.neck, neck = NECKS[pose].map(([x, y, way, h, w], k): Cut => { const past = Math.max(0, k - 3), [tx, ty] = [NECKS[pose][3]![0], NECKS[pose][3]![1]], far = k <= 3 ? 1 : 0; return [rx + (far ? x : tx) * (0.55 + 0.45 * reach) + (far ? 0 : x - tx), ry + (far ? y : ty) * reach + (far ? 0 : y - ty), way, h * (past ? 1 : slim), w * (past ? 1 : slim)]; });
+  const cuts = [...trunk, ...neck], last = cuts.length - 1, soft = (k: number, q: number): number => { const i = Math.min(last - 1, Math.floor(q)), t = q - i, [p0, p1, p2, p3] = [i - 1, i, i + 1, i + 2].map((v) => cuts[Math.max(0, Math.min(last, v))]![k]!) as [number, number, number, number]; return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t); };
+  /** A point of the skin: `q` counts cuts from the rump, `a` runs around from the left side over the back. The belly is broader than the back. */
+  const on = (q: number, a: number, out = 0): Vec3 => { const way = soft(2, q) * Math.PI / 180, h = Math.max(0.003, soft(3, q)) + out, w = Math.max(0.003, soft(4, q)) + out, s = Math.sin(a), c = Math.cos(a) * (s > 0 ? 1 - 0.14 * s * (q < 6 ? 1 : 0) : 1), side = turn * Math.max(0, q - 7) / 6; return [soft(0, q) - Math.sin(way) * s * h, soft(1, q) + Math.cos(way) * s * h, c * w + side]; }, n = b.segments(14, 8), sheet = (brush: Brush, q0: number, q1: number, a0: number, a1: number, columns: number, rows: number): void => { b.grid(brush, columns, rows, (u, v) => on(mix(q0, q1, v), mix(a1, a0, u))); };
+  // Back, breast and neck in their own colors; they meet where feathers would lie over each other.
+  const TOP = 0.02 * Math.PI, rows = fine ? 9 : 6; sheet(coat, 0, 6.2, -0.35, Math.PI + 0.35, n - 4, rows); sheet(chest, 0, 6.2, Math.PI + 0.35, 2 * Math.PI - 0.35, Math.max(5, n >> 1), rows); sheet(hackle, 6.2, last, TOP, TOP + 2 * Math.PI, n, rows);
+  // Wings: a pad that swells from the skin, and long feathers that show under it and end over the rump.
+  for (const s of [1, -1]) {
+    const angle = (a: number): number => (s > 0 ? a : Math.PI - a), put = (q: number, a: number, out: number): Vec3 => on(q, angle(a), out), pad = of(blend(tone, breast, 0.22), 'terry'), edge = (u: number): Vec2 => [1.02 - 0.2 * Math.pow(u, 2), -0.42 + 0.62 * Math.pow(u, 1.6) + 0.35 * Math.pow(1 - u, 4)];
+    b.grid(pad, fine ? 7 : 5, 3, (u, v) => { const t = s > 0 ? 1 - u : u, [hi, lo] = edge(t), q = mix(5.75, 1.75, t), round = Math.sin(Math.min(1, Math.max(0, t) / 0.22) * Math.PI / 2), m = mix((hi + lo) / 2, mix(lo, hi, v), Math.max(0.05, round)); return put(q, m, 0.013 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, v * 0.86 + 0.07))), 0.5) * Math.min(1, t * 6) - 0.002); });
+    for (let k = 0; k < (fine ? 6 : 3); k++) { const t = k / (fine ? 5 : 2), a1 = 0.86 - t * 0.92, end = 0.95 + t * 1.15, l = [put(3.6, a1 + 0.1, 0.0065), put(2.2, a1 + 0.15, 0.0095 - t * 0.003), put(end + 0.35, a1 + 0.17, 0.0085 - t * 0.003), put(end, a1 + 0.06, 0.0065 - t * 0.003), put(end + 0.3, a1 - 0.09, 0.007 - t * 0.003), put(2.2, a1 - 0.12, 0.008 - t * 0.003), put(3.6, a1 - 0.1, 0.005)]; b.polygon(of(blend(blend(tone, dark, 0.45 + 0.3 * (k % 2)), '#f4ead6', 0.05)), s > 0 ? [...l].reverse() : l, { bake: false }); }
+  }
+  const [tx, ty] = on(0.7, Math.PI / 2), quill = of(cock ? '#1d2f2b' : dark);
+  if (cock) for (let k = 0; k < 9; k++) { const a = (k - 4) * 0.12, r = 0.17 + 0.05 * Math.cos(k), line = [0, 0.35, 0.7, 1].map((t): Vec3 => [tx - Math.sin(t * 1.9) * r * 0.8, ty - 0.02 + Math.sin(t * 2.5) * r * 0.95 + (k % 3) * 0.012 * t, a * 0.12 + a * t * 0.35]); b.tube(quill, line, 0.013, { segments: 4, smooth: 1, taper: (t) => 1 - 0.75 * t }); }
+  else for (const s of [1, -1]) for (let k = 0; k < (fine ? 5 : 3); k++) {
+    // Feathers with round ends, the outer ones lower: seen from behind they stand like a tent; a swimmer's lie almost flat.
+    const flat = swims ? 1 : 0, rise = ((swims ? 20 : 66) - k * (swims ? 5 : 11)) * Math.PI / 180 + lean * Math.PI / 180, l = (swims ? 0.085 : 0.128) - k * 0.006, w = 0.017, x0 = tx + 0.03, y0 = ty - 0.028 - k * 0.006, lay = s * (0.004 + k * (flat ? 0.011 : 0.0065)), p = (d: number, e: number): Vec3 => [x0 - Math.cos(rise) * d - Math.sin(rise) * e * (1 - flat * 0.7), y0 + Math.sin(rise) * d - Math.cos(rise) * e * (1 - flat * 0.7), lay * (1 + d * 7) + s * e * (flat ? 0.9 : 0.35)], o = [p(0, -w * 0.5), p(l * 0.6, -w), p(l * 0.9, -w * 0.85), p(l, -w * 0.1), p(l * 0.95, w * 0.7), p(l * 0.6, w), p(0, w * 0.6)], brush = k % 2 ? of(blend(dark, tone, 0.35)) : quill;
+    b.polygon(brush, o, { bake: false }); b.polygon(brush, o.map(([x, y, z]): Vec3 => [x, y, z - s * 0.0008]).reverse(), { bake: false });
+  }
+  // Beak, eyes, comb and wattles sit on the head, which looks where its spine points.
+  const nod = soft(2, last - 1.4) * Math.PI / 180, head: Vec3 = [soft(0, last - 2), soft(1, last - 2), turn * 0.7], r = 0.021, fore = (d: number, u: number, side: number): Vec3 => [head[0] + d * Math.cos(nod) - u * Math.sin(nod), head[1] + d * Math.sin(nod) + u * Math.cos(nod), head[2] + side];
+  if (swims) b.grid(beak, 8, 5, (u, v) => { const a = u * 2 * Math.PI, k = 1 - v, w = v > 0.99 ? 0.001 : 0.0085 + 0.0035 * Math.sin(v * 2.6) - 0.003 * k * v, h = v > 0.99 ? 0.001 : 0.0115 * Math.pow(k, 0.8) + 0.0035; return fore(r * 0.5 + v * 0.045, -0.006 - 0.004 * v + Math.sin(a) * h, -Math.cos(a) * w); }, { closed: true }); else b.along(fore(r * 0.85, -0.003, 0), fore(r + 0.02, -0.009, 0), (l) => b.lathe(beak, [0, 0, 0], [[0.0078, 0], [0.0052, l * 0.6], [0, l]], 7));
+  if (fine) for (const s of [-1, 1]) b.ellipsoid(of('#120d09', 'plastic'), fore(0.008, 0.005, s * 0.0185), [0.0034, 0.0036, 0.0022], { segments: 6 });
+  if (look.comb) { const big = look.comb * (cock ? 1.75 : 1), l: Vec2[] = [[0.024, 0.006], [0.024, 0.02], [0.016, 0.017], [0.011, 0.031], [0.004, 0.022], [-0.004, 0.032], [-0.01, 0.02], [-0.019, 0.023], [-0.022, 0.006]], pts = (z: number): Vec3[] => l.map(([d, u]): Vec3 => fore(d * Math.sqrt(big) - 0.002, r * 0.62 + (u - 0.008) * big, z)); b.polygon(skin, pts(-0.0016).reverse(), { bake: false }); b.polygon(skin, pts(0.0016), { bake: false }); for (const s of [-1, 1]) { b.ellipsoid(skin, fore(0.012, -0.024 * Math.sqrt(big), s * 0.007), [0.006, 0.013 * Math.sqrt(big), 0.0035], { segments: 7 }); b.ellipsoid(skin, fore(0.01, 0, s * 0.0165), [0.011, 0.0095, 0.004], { segments: 7 }); } }
+  if (pose !== 'sit') { const belly = 0.115 + up + (pose === 'peck' ? -0.005 : 0), hock = Math.max(0.055, belly * 0.62); for (const s of [-1, 1]) { const stride = s * (0.012 + random() * 0.02), knee = stride * 0.7 - 0.012, foot: Vec3 = [stride, 0.006, s * 0.042]; b.tube(chest, [[stride * 0.4 + 0.008, belly + 0.05, s * 0.044], [stride * 0.5, belly + 0.005, s * 0.042], [knee, hock, s * 0.04]], 0.031, { segments: 6, smooth: 1, taper: (t) => 1.05 - 0.78 * t }); b.tube(leg, [[knee, hock + 0.006, s * 0.04], foot], 0.0052, { segments: 5 }); for (const a of [-0.55, 0, 0.55, 3.14]) b.tube(leg, [foot, [foot[0] + Math.cos(a) * (a > 3 ? 0.018 : 0.044), 0.003, foot[2] + Math.sin(a) * 0.044]], 0.0037, { segments: 3, taper: (t) => 1.1 - 0.4 * t }); if (swims) { const w: Vec3[] = [foot, [foot[0] + 0.037, 0.0035, foot[2] + 0.022], [foot[0] + 0.043, 0.0035, foot[2]], [foot[0] + 0.037, 0.0035, foot[2] - 0.022]]; b.polygon(leg, w, { bake: false }); } } }
+}
+
+/** Hens, ducks or geese at large in a yard, each on the ground where it stands, no two alike and none in the way of another. */
+export function buildBirds(g: Garden, { item, i }: Entry): void {
+  const { b, house } = g, { at, w = 5, d = 4, n = 6, kind = 'hen', cock = false, rot = 0 } = item as unknown as Birds, looks = KINDS[kind], random = g.random(i, 'birds'), stood: Vec2[] = [], a = rot * Math.PI / 180;
+  if (!looks) { g.problem(`birds ${i}: ${String(kind)} are none, it can be hen, duck or goose`); return; }
+  if (n < 1 || n > 30) { g.problem(`birds ${i}: ${n} are no flock, it can be 1 to 30`); return; }
+  for (let tries = 0; stood.length < n && tries < n * 40; tries++) {
+    const x = (random() - 0.5) * w, z = (random() - 0.5) * d, p: Vec2 = [at[0] + x * Math.cos(a) + z * Math.sin(a), at[1] - x * Math.sin(a) + z * Math.cos(a)];
+    if (stood.some((q) => gap(p, q) < 0.42) || g.hard.some((h) => h.kind !== 'path' && h.i !== i && inside(p, h.outline))) continue;
+    const male = cock && stood.length === 0, turn = random() * 360, pose: Pose = male ? 'look' : random() < 0.5 ? 'peck' : random() < 0.25 ? 'sit' : random() < 0.4 ? 'look' : 'stand', size = (kind === 'goose' ? 1.75 : kind === 'duck' ? 1.05 : male ? 1.18 : 1) * (0.93 + random() * 0.14);
+    stood.push(p); b.place([p[0], g.standAt(p[0], p[1], item.y), p[1]], turn, () => bird(g, house.yardAt(...p), looks[Math.floor(random() * looks.length)]!, pose, male, random), { scale: size });
+  }
+  if (stood.length < n) g.problem(`birds ${i}: there is room for ${stood.length} of ${n}`);
+  if (stood.length) g.take('object', slab(at, 0.1, 0.1), i);
+}
+const inside = ([x, z]: Vec2, o: readonly Vec2[]): boolean => { let is = false; for (let k = 0, q = o.length - 1; k < o.length; q = k++) { const [x1, z1] = o[k]!, [x2, z2] = o[q]!; if ((z1 > z) !== (z2 > z) && x < (x2 - x1) * (z - z1) / (z2 - z1) + x1) is = !is; } return is; };

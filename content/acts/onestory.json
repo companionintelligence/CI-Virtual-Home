@@ -1,0 +1,307 @@
+{
+ "format": "act/v1",
+ "place": "onestory",
+ "title": "A marriage with two whistles",
+ "cast": {
+  "willem": {
+   "name": "Willem",
+   "role": {
+    "title": "Tax inspector, retired, with a form evening on Mondays",
+    "at": "The long table in the big room; until twelve years ago the tax office in Merrow Ford",
+    "since": "Thirty-six years there, twelve years here",
+    "week": "Every morning at half past six he measures the pumpkins and enters them. On Mondays from seven until nine anybody from the street may come with a form, one form each. There are usually four of them, and one has been crying. On Tuesdays and Wednesdays he scans what is in the biscuit tins. On Thursdays he sits behind the goal at training and writes down what goes in and from how far. On Saturdays he drives Greet to her matches and stays in the car with the newspaper. In the second half he gets out.",
+    "tools": [
+     "four pencils, from soft to hard",
+     "a tailor’s tape",
+     "a notebook with squared paper, the twenty-third of its kind",
+     "a date stamp that he was allowed to keep",
+     "a rubber, hidden"
+    ],
+    "people": "He answers to nobody any more, and checks from time to time. The street depends on him from January to March, and so does a widow with a hen house that may be a business.",
+    "hard": "To see at a glance that a form is four weeks too late, and to explain it all the same, line by line, until its owner has seen it too.",
+    "proud": "Three apologies in thirty-six years, each in his own handwriting, one of them to a circus."
+   },
+   "about": "Retired tax inspector, grows pumpkins, explains forms with a pencil.",
+   "body": "m13"
+  },
+  "greet": {
+   "name": "Greet",
+   "role": {
+    "title": "District referee for youth football, licence number 417",
+    "at": "Every pitch between Merrow Ford and the sea, by preference the wet ones",
+    "since": "The spring of 1985",
+    "week": "Two matches on Saturdays, at ten and at half past eleven, and one on Sundays. In July there is the cup match of the Stonebeck Strollers, and nobody has told her about the trench. On three mornings she runs along the flood bank, every third minute backwards, because that is how a referee spends a third of her life. On Thursdays she washes fourteen jerseys, which is not her job. On Fridays she lays out two of everything. The match reports have to be in by Sunday evening. After a gale she goes round the pitches with a spade.",
+    "tools": [
+     "a brass whistle on a bootlace",
+     "two cards",
+     "a watch on each wrist",
+     "a notebook that takes pencil in the rain",
+     "a soup spoon for studs",
+     "a ball pump"
+    ],
+    "people": "Mr Ostler at the association, who answers at once and never says anything. Two dozen children at a time. And their parents, who are the harder half.",
+    "hard": "She hears every word from the touchline, and has to look as though it were wind.",
+    "proud": "By Monday nobody can remember who the referee was."
+   },
+   "about": "Football referee in her last season, and very bad company at cards.",
+   "body": "f13"
+  },
+  "joris": {
+   "name": "Joris",
+   "age": 10,
+   "role": {
+    "title": "Goalkeeper of the under-elevens, and pupil in year five",
+    "at": "The pitch behind the flood bank, and the school in Verrin Park",
+    "since": "He was six, and it was raining",
+    "week": "Until Wednesday morning he lives at the campsite and goes to school by bus. From Wednesday afternoon he lives here and goes on foot, with one stone. Training is on Thursdays at five, the match on Saturdays at ten. In between come fractions, which he can do if they are about penalties. Before anybody swims he inspects the pool. On Sunday evenings his bag stands in the hall, and he looks for something that he has not lost.",
+    "tools": [
+     "gloves, washed with shampoo",
+     "swimming goggles",
+     "chalk",
+     "one stone, the same since March"
+    ],
+    "people": "Jonah, the trainer, who is twenty-three and shouts only nice things. And ten others, who are all in front of him and all rely on him being behind.",
+    "hard": "When one goes in, they all turn round and walk away, and he has to fetch the ball.",
+    "proud": "A save against Linden Reach in the rain, with his face."
+   },
+   "about": "Goalkeeper from Wednesday to Sunday, inspector of the swimming pool.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "a-queen",
+   "title": "That was lying there",
+   "when": "20:15",
+   "room": "Big room",
+   "outcome": "After all these years there is one thing in this marriage that has been proved.",
+   "things": {
+    "queen": {
+     "is": "a queen, face up",
+     "like": "card",
+     "with": "greet"
+    }
+   },
+   "start": {
+    "willem": {
+     "at": "table",
+     "sits": true
+    },
+    "greet": {
+     "at": "windsor-chair",
+     "sits": true
+    }
+   },
+   "steps": [
+    {
+     "who": "willem",
+     "says": "In forty-four years you have never once lost on a Monday."
+    },
+    {
+     "who": "greet",
+     "says": "I have been lucky."
+    },
+    {
+     "who": "greet",
+     "does": "puts down",
+     "what": "queen"
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "who": "willem",
+     "says": "Greet. What is that?"
+    },
+    {
+     "who": "greet",
+     "says": "That was lying there."
+    },
+    {
+     "who": "willem",
+     "does": "picks up",
+     "what": "queen",
+     "says": "A queen. Between your sleeve and my tea."
+    },
+    {
+     "who": "greet",
+     "says": "You inspected taxes for a living. You had every chance."
+    },
+    {
+     "who": "willem",
+     "says": "I had suspicions. I never had a queen."
+    },
+    {
+     "ask": "What does the inspector do with the queen?",
+     "answers": [
+      {
+       "answer": "He gives it back and plays on",
+       "steps": [
+        {
+         "who": "willem",
+         "says": "So it was. It was lying there."
+        },
+        {
+         "who": "willem",
+         "does": "hands over",
+         "what": "queen",
+         "to": "greet"
+        },
+        {
+         "who": "greet",
+         "says": "You are letting that pass?"
+        },
+        {
+         "who": "willem",
+         "says": "I am letting you wonder."
+        }
+       ],
+       "outcome": "He says nothing, and for the first time since 1980 he wins a hand."
+      },
+      {
+       "answer": "He opens a file",
+       "steps": [
+        {
+         "who": "willem",
+         "says": "I will need a statement. And the sleeve.",
+         "to": "greet"
+        },
+        {
+         "who": "greet",
+         "does": "points at",
+         "at": "framed-print",
+         "says": "And who could not see a whole ball in 1988?"
+        },
+        {
+         "who": "willem",
+         "says": "That case is closed."
+        },
+        {
+         "who": "greet",
+         "does": "shakes head",
+         "says": "Then so is this one."
+        }
+       ],
+       "outcome": "There is a file now. It holds one card and a great deal of patience."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "times-nineteen",
+   "title": "Serves seventy-six",
+   "when": "18:10",
+   "room": "Big room",
+   "app": "mealie",
+   "service": "Paprika",
+   "outcome": "The recipe on their own Core has a note under it, and the note is honest.",
+   "things": {
+    "recipe": {
+     "is": "a recipe for pumpkin soup, times nineteen",
+     "like": "tablet",
+     "with": "willem"
+    },
+    "soup": {
+     "is": "a soup pot that has come back very clean",
+     "like": "casserole",
+     "with": "greet"
+    }
+   },
+   "start": {
+    "willem": {
+     "at": "table",
+     "sits": true
+    },
+    "greet": {
+     "behind": "Hall with the boot bench"
+    }
+   },
+   "steps": [
+    {
+     "who": "greet",
+     "does": "comes in",
+     "to": "table",
+     "says": "The pots are all coming back. Very clean. Everybody says how filling it was."
+    },
+    {
+     "who": "greet",
+     "does": "puts down",
+     "what": "soup"
+    },
+    {
+     "who": "willem",
+     "says": "Nineteen doors in the street, so I multiplied by nineteen. There is a button for it. I did it in my head.",
+     "to": "greet"
+    },
+    {
+     "who": "greet",
+     "says": "And the salt?"
+    },
+    {
+     "who": "willem",
+     "does": "shows",
+     "what": "recipe",
+     "to": "greet",
+     "says": "The salt as well. Naturally."
+    },
+    {
+     "who": "greet",
+     "says": "It says a hundred and ninety here, Willem."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "joris",
+     "says": "Mrs Pell asks if we have any water."
+    },
+    {
+     "ask": "What does Willem write under the recipe?",
+     "answers": [
+      {
+       "answer": "Inedible",
+       "steps": [
+        {
+         "who": "willem",
+         "says": "Inedible. One should be exact."
+        },
+        {
+         "who": "greet",
+         "says": "They ate it, though. All nineteen doors."
+        },
+        {
+         "who": "willem",
+         "says": "That is not taste. That is manners."
+        }
+       ],
+       "outcome": "The recipe carries one word more, and it is a fair one."
+      },
+      {
+       "answer": "Serves seventy-six, with water",
+       "steps": [
+        {
+         "who": "willem",
+         "says": "Serves seventy-six. With water."
+        },
+        {
+         "who": "greet",
+         "says": "Show him to the tap, Joris. And take the big jug."
+        },
+        {
+         "who": "willem",
+         "says": "I am only asking: was it hot, at least?"
+        },
+        {
+         "who": "greet",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The recipe stays. In front of the door stand two buckets of water and a ladle."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

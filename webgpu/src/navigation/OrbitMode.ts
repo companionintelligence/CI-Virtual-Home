@@ -5,6 +5,8 @@ import { fitting, type Lens } from './framing';
 import { Glide } from './Glide';
 import type { Mode, Steering } from './modes';
 import { approach, clamp, facing, headingOf, lookingAt, turnTo, type Pose } from './pose';
+import { firstView } from '../scene/firstView';
+import { plotOf } from '../scene/plan';
 import type { Site } from './Site';
 
 /** From where to see the home, in degrees. What is left out stays as it is. */
@@ -14,7 +16,7 @@ export interface Outlook {
   /** The share of the free part of the picture that stays empty on each side. */ margin?: number;
 }
 /** What navigation has to know of a home that is taken apart. */
-export type Opened = Pick<OpenHome, 'mode' | 'shown' | 'top' | 'bounds' | 'rest' | 'rooms' | 'pick' | 'storeyOf'>;
+export type Opened = Pick<OpenHome, 'mode' | 'shown' | 'top' | 'bounds' | 'rest' | 'rooms' | 'pick' | 'storeyOf'> & Partial<Pick<OpenHome, 'before'>>;
 
 interface Direction { yaw: number; pitch: number }
 /** Metres the camera looks past the middle, and how much closer it is than it would have to be, as a logarithm. */
@@ -36,6 +38,8 @@ const MARGIN = 0.03;
 const SMALLEST = -0.35, NEAREST = 2, NEAREST_OPEN = 4.5;
 /** Metres the camera stays away from the walls of a closed and an opened home, and metres past a closed one that one can look. */
 const ROOM = 1.4, ROOM_OPEN = 0.6, PAST = 6;
+/** Places at which the ground before the home is looked at, metres the line of sight stays above it there, and how steeply that may make the camera look down. */
+const RISES = 24, CREST = 0.4, STEEPEST = 2.5;
 /** Radians, metres and shares of the distance that nobody sees. */
 const THERE = 0.012;
 /** Where a plane goes when nothing else is said. */
@@ -77,7 +81,7 @@ export class OrbitMode implements Mode {
 
   /** `lens`: what the camera shows now, or with `rest` once it has come to rest. */
   constructor(private readonly site: Site, private readonly lens: (rest?: boolean) => Lens) {
-    const { eye, target } = site.plan.viewpoint, { yaw, pitch } = lookingAt(eye, target), { min, max } = site.box;
+    const { eye, target } = firstView(site.plan), { yaw, pitch } = lookingAt(eye, target), { min, max } = site.box;
     this.first = { x: target[0], y: target[1], z: target[2], yaw, pitch, distance: Math.hypot(eye[0] - target[0], eye[1] - target[1], eye[2] - target[2]) };
     this.farthest = Math.max(this.first.distance * 1.8, Math.hypot(max[0] - min[0], max[2] - min[2]) * 2.2);
     this.closed = this.box = { min: [min[0] - 0.7, min[1], min[2] - 0.7], max: [max[0] + 0.7, site.air.top, max[2] + 0.7] };
@@ -249,7 +253,19 @@ export class OrbitMode implements Mode {
   private view(rest = false): Pose {
     const { turning: { now: { yaw, pitch } }, reach, site, inside } = this, at = this.at(yaw, pitch, reach.now, this.lens(rest)), d = facing(yaw, pitch), distance = at.distance + Math.max(0, this.overlap(at, yaw, pitch) - inside), x = at.x - d[0] * distance, z = at.z - d[2] * distance;
     this.last = { ...at, distance };
-    return lookingAt([x, Math.max(at.y - d[1] * distance, site.ground(x, z) + 0.8), z], [at.x, at.y, at.z]);
+    return lookingAt([x, Math.max(at.y - d[1] * distance, site.ground(x, z) + 0.8, this.crest(at, x, z)), z], [at.x, at.y, at.z]);
+  }
+
+  /** The height from which one looks over the ground between a place and what the camera looks at. Around an opened home there is only its own lot. */
+  private crest({ x, y, z }: Aim, ex: number, ez: number): number {
+    const { site: { space: { relief }, ground, plan }, apart } = this, run = Math.hypot(ex - x, ez - z), { min, max } = apart ? this.box : this.site.box, lot = apart && plan.ground ? plotOf(plan.ground) : null;
+    let high = -Infinity;
+    if (relief && run > 1) for (let i = 1; i <= RISES; i++) {
+      const s = i / RISES, px = x + (ex - x) * s, pz = z + (ez - z) * s;
+      if ((px > min[0] - ROOM && px < max[0] + ROOM && pz > min[2] - ROOM && pz < max[2] + ROOM) || (lot && (Math.abs(px) > lot.w / 2 || Math.abs(pz) > lot.d / 2))) continue;
+      high = Math.max(high, y + ((apart?.before?.(px, pz) ?? ground(px, pz)) + CREST - y) / s);
+    }
+    return Math.min(high, y + run * STEEPEST);
   }
 
   /** A view in the numbers of the springs. */

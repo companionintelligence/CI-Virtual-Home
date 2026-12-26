@@ -22,13 +22,13 @@ const brown = (color: string): boolean => { const n = parseInt(color.slice(1), 1
 const frameOf = (color: string, metal: boolean): Surface => (lightnessOf(color) > 0.7 ? { finish: metal ? 'gloss' : 'paintedWood', color } : metal && !brown(color) ? { finish: 'blackMetal', color } : { finish: woodFinish(color), color });
 
 /** A squared timber or tube between two points, its edges eased. */
-function bar(b: MeshBuilder, brush: Brush, from: Vec3, to: Vec3, w: number, h: number, { up = [0, 1, 0], ease = 0.005, caps = true }: { up?: Vec3; ease?: number; caps?: boolean } = {}): void {
+export function bar(b: MeshBuilder, brush: Brush, from: Vec3, to: Vec3, w: number, h: number, { up = [0, 1, 0], ease = 0.005, caps = true }: { up?: Vec3; ease?: number; caps?: boolean } = {}): void {
   const x = w / 2, y = h / 2, c = Math.min(ease, x * 0.6, y * 0.6);
   b.sweep(brush, [[-x, c - y], [-x, y - c], [c - x, y], [x - c, y], [x, y - c], [x, c - y], [x - c, -y], [c - x, -y]], [from, to], { up, caps });
 }
-const post = (b: MeshBuilder, brush: Brush, x: number, z: number, y0: number, y1: number, side: number): void => bar(b, brush, [x, y0, z], [x, y1, z], side, side, { up: [0, 0, 1], ease: 0.006 });
+export const post = (b: MeshBuilder, brush: Brush, x: number, z: number, y0: number, y1: number, side: number): void => bar(b, brush, [x, y0, z], [x, y1, z], side, side, { up: [0, 0, 1], ease: 0.006 });
 /** A flat board cut to a shape. `face` runs counter-clockwise, seen from +Z. */
-function cutout(b: MeshBuilder, brush: Brush, face: readonly Vec2[], thick: number): void {
+export function cutout(b: MeshBuilder, brush: Brush, face: readonly Vec2[], thick: number): void {
   const t = thick / 2;
   b.polygon(brush, face.map(([x, y]): Vec3 => [x, y, t]), LOOSE);
   b.polygon(brush, face.map(([x, y]): Vec3 => [x, y, -t]).reverse(), LOOSE);
@@ -66,7 +66,7 @@ export function withHouse(g: Garden, item: Item, build: () => void): void {
     if (run) b.part = markOf(house, run.side, run.line, lengthwise(run.side) === 'x' ? [x, x + w] : [z, z + d], y0, y1);
     else if (roofsOf(house).some((m) => m.type === 'flat' && m.carriers.length > 0 && within(m.over, cx, cz) && Math.abs(y0 - m.top(cx, cz)) < 0.4) && !g.tops.some((t) => Math.abs(t.y - y0) < 0.2 && insideOutline(t.outline, cx, cz))) b.part = PART.lid;
   }
-  build(); b.part = part;
+  try { build(); } finally { b.part = part; }
 }
 
 /** How far to move something so that it stands clear of the house's walls; nothing when it would have to go too far. */
@@ -113,7 +113,7 @@ function planter(g: Garden, { item, i }: Entry): Trough {
 }
 
 /** A box of boards around corner posts, with a flat capping. */
-function boards(b: MeshBuilder, zone: Zone, w: number, d: number, h: number, color: string, random: Random): void {
+export function boards(b: MeshBuilder, zone: Zone, w: number, d: number, h: number, color: string, random: Random): void {
   const tones = [0, 0.09, -0.09].map((k) => b.batch(zone, { finish: woodFinish(color), color: blend(color, k >= 0 ? '#e9d3ae' : '#1d150e', Math.abs(k)) })), any = (): Brush => tones[Math.floor(random() * 3)]!, t = 0.034, top = h - 0.026, n = Math.max(1, Math.round(top / 0.145)), a = w / 2, e = d / 2;
   for (let k = 0; k < n; k++) {
     const y = top * (k + 0.5) / n, tall = top / n - 0.004;

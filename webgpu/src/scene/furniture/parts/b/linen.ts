@@ -73,12 +73,14 @@ export const linen: PieceSet = {
     b.lathe(weave, [0, h - 0.034, 0], [[r + 0.004, 0], [r + 0.013, 0.004], [r + 0.013, 0.022], [r + 0.004, 0.03], [r * 0.6, 0.037], [0, 0.039]], 28); b.tube(p.paint({ finish: 'linen', color: '#8a6a45' }), [[-0.035, h + 0.002, 0], [-0.025, h + 0.028, 0], [0.025, h + 0.028, 0], [0.035, h + 0.002, 0]], 0.006, { segments: 6, smooth: 2 });
   } },
   'laundry-basket': { size: [0.44, 0.56, 0.44], build(p) {
-    const { b, h } = p, k = Math.min(p.w, p.d) / 0.44, color = p.item.color ?? '#c0a377', r = 0.21 * k, top = h - 0.1; basket(p, color, 0.175 * k, r, top, '#e3dac8'); loops(p, '#8a6a45', r - 0.004, top - 0.07);
+    const { b, h } = p, k = Math.min(p.w, p.d) / 0.44, color = p.item.color ?? '#c0a377', r = 0.21 * k, top = h - 0.1;
+    // A small one is drawn with fewer corners.
+    b.roughly(Math.min(1, k), () => { basket(p, color, 0.175 * k, r, top, '#e3dac8'); loops(p, '#8a6a45', r - 0.004, top - 0.07); });
     // A heap of washing: overlapping crumpled cloths that spill a little over the rim.
     for (const [i, tone] of [pale, towelColor({ ...p, item: { type: '' } }), blend(p.palette.accent, pale, 0.45)].entries()) {
       const a = i * 2.2 + 0.4, off = r * 0.32, s = p.random() * 9, cx = Math.cos(a) * off, cz = Math.sin(a) * off, heap = (y: number, q: number): Ring => ({ y, x: r * q, z: r * q * 0.86, cx, cz });
       const rings = [heap(top - 0.1, 0.52), heap(top - 0.03, 0.62), heap(top + 0.03 + i * 0.014, 0.56), heap(top + 0.068 + i * 0.016, 0.36), heap(top + 0.08 + i * 0.017, 0.12), heap(top + 0.082 + i * 0.017, 0.0001)];
-      skin(b, p.paint({ finish: 'cotton', color: tone }), 20, rings.length, (u, j) => { const ring = rings[j]!, n = u * 2 * Math.PI, crumple = 1 + 0.1 * Math.sin(n * 3 + s + j) + 0.07 * Math.sin(n * 5 - s * 2 + j * 1.7); return [cx + Math.cos(n) * ring.x * crumple, ring.y + 0.012 * Math.sin(n * 4 + s * 3 + j) * Math.min(1, ring.x / 0.05), cz - Math.sin(n) * ring.z * crumple]; });
+      skin(b, p.paint({ finish: 'cotton', color: tone }), Math.round(20 * Math.min(1, k)), rings.length, (u, j) => { const ring = rings[j]!, n = u * 2 * Math.PI, crumple = 1 + 0.1 * Math.sin(n * 3 + s + j) + 0.07 * Math.sin(n * 5 - s * 2 + j * 1.7); return [cx + Math.cos(n) * ring.x * crumple, ring.y + 0.012 * Math.sin(n * 4 + s * 3 + j) * Math.min(1, ring.x / 0.05), cz - Math.sin(n) * ring.z * crumple]; });
     }
   } },
   'vanity-set': { size: [0.3, 0.17, 0.16], mount: 'top', build(p) {

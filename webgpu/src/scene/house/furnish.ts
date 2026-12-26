@@ -4,13 +4,14 @@ import { FILMS } from '../furniture/parts/c/films';
 import { clearOfHeads, drapeOf, hang, hangFree } from '../furniture/parts/c/hanging';
 import { placeHero, type HeroPlace } from '../furniture/parts/c/hero';
 import { dress } from '../furniture/parts/c/laying';
-import { Settler, Spot, sizeOf, type Job, type Listed } from '../furniture/parts/c/settle';
+import { meet, Settler, Spot, sizeOf, type Job, type Listed } from '../furniture/parts/c/settle';
 import { layRugs } from '../furniture/parts/c/rugs';
 import { lift, rest, stand, trade, wanted } from '../furniture/parts/c/standing';
+import { wire } from '../furniture/parts/c/wiring';
 import { BASIN, mirrors } from '../furniture/parts/c/usable';
 import { RISES } from '../furniture/parts/o/desks';
 import { PIECES } from '../furniture/registry';
-import { stage } from '../furniture/staging';
+import { onFronts, stage } from '../furniture/staging';
 import { SKETCHES } from '../prints/names';
 import { contains, type House, type HouseRoom } from './context';
 import { propped } from './fixtures';
@@ -35,6 +36,10 @@ const DESKTOP = 0.6;
 export function furnish(house: House): void {
   const s = new Settler(house);
   for (const room of house.rooms) for (const item of (room.spec.items ?? []) as readonly unknown[] as readonly Listed[]) if (item.type === 'curtains') s.drapes.push(drapeOf(s, room, item, sizeOf(item, PIECES[item.type]!)));
+  for (const { spec: { ceiling }, bounds, name, level } of house.rooms) if (ceiling?.kind === 'double') {
+    const above = house.rooms.find((r) => r.level.index === level.index + 1 && (r.spec.items ?? []).some(({ type, at }) => (PIECES[type]?.mount ?? 'floor') === 'floor' && contains(bounds, at[0], at[1], -0.2)));
+    if (above) house.problem(`${name} is two storeys high, so ${above.name} over it has no floor for its furniture; for a smaller opening give the storey above voids`);
+  }
   const hero = placeHero(s), jobs: Job[] = [], outside = new Map<string, HouseRoom>();
   /** Where a thing really is: a palm or a lantern listed with a room but in front of the house is in the garden. A bay's curtains are not. */
   const around = (room: HouseRoom, { type, at, rot = 0 }: Listed, mount: PieceDef['mount']): HouseRoom => {
@@ -96,8 +101,13 @@ export function furnish(house: House): void {
   hang(s, on('wall'));
   for (const { room, item, seed } of on('ceiling')) hangFree(s, room, clearOfHeads(s, room, propped(house, room, item), on('top')), seed);
   for (const j of [...high, ...on('top')].sort((p, q) => wanted(p) - wanted(q))) if (j.def.mount === 'top') rest(s, j, floor); else lift(s, j, floor);
+  onFronts(s, on('front'));
   stage(s);
-  dress(s, new Set(desks.map((j) => j.seed)));
+  const left = new Set(jobs.filter((j) => j.item.laid !== undefined).map((j) => j.seed));
+  // A worktop is laid out over its cupboards only now; it stays as bare as they are.
+  for (const top of s.standing.filter((o) => o.type === 'worktop')) { const under = s.standing.filter((o) => o.room === top.room && /-run$/.test(o.type) && meet(o.box, top.box, -0.03)); if (under.length > 0 && under.every((o) => left.has(o.seed))) left.add(top.seed); }
+  dress(s, left);
+  wire(s);
 }
 
 /** In a narrow passage a lamp hangs on the wall that it would stand before. */

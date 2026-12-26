@@ -11,10 +11,10 @@ const TURN = { S: 0, E: 90, N: 180, W: 270 } as const;
 /** What a roof carries where it is out of sight from the street: the soil pipe and vents of a pitched one, and what a flat one needs, from outlets to the unit that airs a large floor. */
 export function buildVents(kit: Kit): void {
   const { house, models, b } = kit, home = house.spec.lot, street = home.street === 'none' ? house.spec.entry.side : home.street ?? house.spec.entry.side;
-  const sloped = models.filter((m) => !m.beam && !m.roof.planted && ['gable', 'hip', 'shed'].includes(m.type) && m.carriers.length > 0).flatMap((m) => m.faces.map((f) => ({ m, f, size: areaOf(f) * (f.side === street ? 0.2 : 1) }))).filter((p) => p.size > 12).sort((p, q) => q.size - p.size)[0];
+  const sloped = models.filter((m) => m.roof.vents !== false && !m.beam && !m.roof.planted && m.finish !== 'thatch' && ['gable', 'hip', 'shed'].includes(m.type) && m.carriers.length > 0).flatMap((m) => m.faces.map((f) => ({ m, f, size: areaOf(f) * (f.side === street ? 0.2 : 1) }))).filter((p) => p.size > 12).sort((p, q) => q.size - p.size)[0];
   b.small = true;
   if (sloped) onSlope(kit, sloped.m, sloped.f);
-  for (const m of models) { const size = m.type === 'flat' && !m.lidded && !m.roof.planted && m.carriers.length > 0 ? areaOf(m.faces[0]!) : 0; if (size > 12 && !walkedOn(house, m)) onFlat(kit, m, street, size); }
+  for (const m of models) { const size = m.type === 'flat' && !m.lidded && !m.roof.planted && !m.roof.bare && m.carriers.length > 0 ? areaOf(m.faces[0]!) : 0; if (size > 12 && !walkedOn(house, m)) onFlat(kit, m, street, size); }
   b.small = false;
 }
 /** Whether a door opens onto a flat roof. */
@@ -26,6 +26,7 @@ const ring = (r: readonly Vec2[]): number => r.reduce((sum, p, i) => { const q =
 function free(house: House, m: RoofModel, f: RoofFace, x: number, z: number, room: number): boolean {
   const stack = m.placed.stack, near = [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([i, k]): Vec2 => [x + i! * room, z + k! * room]);
   if (stack && Math.abs(stack.x - x) < stack.w / 2 + room + 0.3 && Math.abs(stack.z - z) < stack.d / 2 + room + 0.3) return false;
+  if (m.placed.panels?.some((p) => x > p.x0 - room && x < p.x1 + room && z > p.z0 - room && z < p.z1 + room)) return false;
   if ((house.spec.features ?? []).some((o) => 'rect' in o && o.rect && Math.abs(house.level(o.level).floor - m.plate) < 0.5 && near.some(([px, pz]) => within(boundsOf(o.rect!), px, pz)))) return false;
   return near.every(([px, pz]) => holds(f.region, px, pz)) && Math.abs((roofTopAt(house, x, z) ?? 0) - m.top(x, z)) < 0.05;
 }

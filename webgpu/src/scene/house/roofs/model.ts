@@ -1,7 +1,8 @@
 import type { Vec2 } from '../../geometry/MeshBuilder';
 import type { House, HouseLevel } from '../context';
+import { joins } from '../joined';
 import { WALL_OUT } from '../metric';
-import { lightnessOf } from '../surfaces';
+import { isSheet, lightnessOf } from '../surfaces';
 import type { FootprintRect, Rect, Roof, Side } from '../types';
 import { curbsOf, placeOn, underRoof, type Placed } from './placed';
 import { at, holds, inside, keep, minus, overlap, pieces, rectangle, side, without, type Convex, type Linear, type Region } from './polygon';
@@ -76,7 +77,7 @@ export interface RoofModel {
 const DROP = 0.26, RAKE = 0.3, /** The least a slope reaches past its wall: the board along its edge stands in front of the cladding. */ VERGE = 0.07, BEAM = 0.05, DEFAULTS: Record<RoofModel['type'], number> = { gable: 32, hip: 28, shed: 14, glass: 32, flat: 0 };
 /** Styles that show the ends of their rafters, and how these are cut. */
 export const TAILS: Record<string, 'plumb' | 'scroll'> = { craftsman: 'plumb', cottage: 'plumb', tropical: 'plumb', mediterranean: 'scroll' };
-const COVER: Record<RoofFinish, number> = { shingle: 0.02, seam: 0.014, tile: 0.03, slate: 0.026, shake: 0.034, membrane: 0.012 };
+const COVER: Record<RoofFinish, number> = { shingle: 0.02, seam: 0.014, tile: 0.03, slate: 0.026, shake: 0.034, membrane: 0.012, zinc: 0.014, copper: 0.014, corrugated: 0.03, thatch: 0.3 };
 const tangent = (degrees: number): number => Math.tan(degrees * Math.PI / 180);
 const scaled = (f: Linear, k: number, shift: number): Linear => ({ a: f.a * k, b: f.b * k, c: f.c * k + shift });
 
@@ -104,13 +105,17 @@ export function roofTopAt(house: House, x: number, z: number): number | null {
   return tops.length > 0 ? Math.max(...tops) : null;
 }
 
+/** Whether a storey under the slopes of a roof stands on its wall tops: right on them, or up to a metre over them where its own walls stand in from the eaves. */
+export const standsIn = (m: RoofModel, floor: number, footprint: readonly Rect[]): boolean => Math.abs(floor - m.plate) < 0.3 || (floor > m.plate && floor < m.plate + 1 && m.type !== 'flat' && m.type !== 'glass' && footprint.length > 0 && footprint.every((r) => { const b = boundsOf(r); return SIDES.every((s) => (s === 'N' || s === 'W' ? 1 : -1) * (edgeOf(b, s) - edgeOf(planOf(m), s)) > (m.ends[s] === 'eave' ? 0.25 : -0.05)); }));
+
 /** The storey a roof covers: the attic that stands under its slopes, or else the one whose walls carry it; null for a canopy. */
-export const storeyUnder = (house: House, m: RoofModel): HouseLevel | null => (m.type === 'flat' ? undefined : volumesOf(house).find((v) => v.level.spec.knee !== undefined && v.rect.h === undefined && Math.abs(v.floor - m.plate) < 0.3 && !m.rising.includes(v) && meets(v.bounds, planOf(m), 0.5)))?.level ?? m.carriers[0]?.level ?? null;
+export const storeyUnder = (house: House, m: RoofModel): HouseLevel | null => (m.type === 'flat' ? undefined : volumesOf(house).find((v) => v.level.spec.knee !== undefined && v.rect.h === undefined && standsIn(m, v.floor, v.level.spec.footprint) && !m.rising.includes(v) && meets(v.bounds, planOf(m), 0.5)))?.level ?? m.carriers[0]?.level ?? null;
 
 /** Flat roofs for the tops of storeys that no roof, storey or terrace covers. */
 function bareTops(house: House, models: readonly RoofModel[]): Roof[] {
   const volumes = volumesOf(house), decks = (house.spec.features ?? []).flatMap((f) => ('rect' in f && f.rect && (f.type === 'terrace' || f.type === 'loggia' || f.type === 'balcony') ? [{ y: house.level(f.level).floor, bounds: boundsOf(f.rect) }] : []));
   return volumes.flatMap((v) => {
+    if (v.level.spec.lookout) return [];
     const plain = (r: Bounds): Convex<EdgeKind> => rectangle(r.x0, r.z0, r.x1, r.z1, ['', '', '', '']), near = models.filter((m) => !m.beam && m.carriers.includes(v)), like = near[0] ?? models.find((m) => Math.abs(m.plate - v.top) < 0.6);
     const over = [...volumes.filter((o) => o !== v && o.floor < v.top + 0.3 && o.top > v.top + 0.15).map((o) => plain(grown(o.bounds, 0.01))), ...decks.filter((d) => Math.abs(d.y - v.top) < 0.4).map((d) => plain(d.bounds)), ...models.filter((m) => !m.beam && m.plate < v.top + 0.6).flatMap((m) => {
       // Beyond the wall under a gable there is only the roof's overhang, high above.
@@ -145,7 +150,7 @@ export function planRoofs(house: House, roofs: readonly Roof[]): RoofModel[] {
     if (lid) { m.deck = lid.plate - m.plate; m.cover = 0; m.lidded = true; }
   }
   for (const m of models) m.placed = placeOn(house, m, models);
-  for (const m of models) { const curbs = curbsOf(m); for (const f of m.faces) f.cuts = [...cutsFor(m, f, models, curbs), ...solidsAt(house, f.side === null ? top(m, f) : f.under, -0.02)]; }
+  for (const m of models) { const curbs = curbsOf(m); for (const f of m.faces) f.cuts = [...cutsFor(house, m, f, models, curbs), ...solidsAt(house, f.side === null ? top(m, f) : f.under, -0.02)]; }
   // A scrap of one roof that shows through another one is left to the other, the highest of them.
   for (const m of models) for (const f of m.faces) for (const { outline, holes } of without(f.whole, f.cuts).shapes) {
     if (sizeOf(outline) > SCRAP || holes.length > 0) continue;
@@ -166,8 +171,8 @@ export function planRoofs(house: House, roofs: readonly Roof[]): RoofModel[] {
     const rooms = apart.flatMap((o) => [...open.filter((r) => meets(r, planOf(o), 0.05)), ...attics.filter((v) => v.level === storeyUnder(house, o)).map((v) => grown(v.bounds, WALL_OUT))]).map((r) => rectangle<EdgeKind>(r.x0, r.z0, r.x1, r.z1, ['', '', '', '']));
     for (const f of m.faces) {
       // A room that is open up to the other roof reaches through it.
-      const kept = [...cutsFor(m, f, rest, curbs), ...solidsAt(house, f.side === null ? top(m, f) : f.under, -0.02), ...rooms];
-      f.covered = cutsFor(m, f, apart, []).flatMap((cut, i, all) => { const part = overlap(f.whole, cut), left = part && sound(without(part, [...kept, ...all.slice(0, i)])); return left && left.shapes.length > 0 ? [left] : []; });
+      const kept = [...cutsFor(house, m, f, rest, curbs), ...solidsAt(house, f.side === null ? top(m, f) : f.under, -0.02), ...rooms];
+      f.covered = cutsFor(house, m, f, apart, []).flatMap((cut, i, all) => { const part = overlap(f.whole, cut), left = part && sound(without(part, [...kept, ...all.slice(0, i)])); return left && left.shapes.length > 0 ? [left] : []; });
     }
   }
   return models;
@@ -303,23 +308,26 @@ export const isTerrace = (house: House, m: RoofModel): boolean => m.type === 'fl
 const endOf = ({ over: o }: RoofModel, s: Side): Vec2 => (s === 'N' || s === 'S' ? [(o.x0 + o.x1) / 2, edgeOf(o, s) + (s === 'N' ? 0.1 : -0.1)] : [edgeOf(o, s) + (s === 'W' ? 0.1 : -0.1), (o.z0 + o.z1) / 2]);
 /** A roof that goes on past the edge of the one over it does not stop at that edge but a little way under it: the boards there stand back. */
 const tucked = (m: RoofModel, o: RoofModel, s: Side): Linear => { const edge = inward(s, edgeOf(o.over, s)), past = (r: Bounds): number => -(edge.a + edge.b) * edgeOf(r, s) - edge.c; return { ...edge, c: edge.c - (past(o.walls) < -0.08 && past(m.over) > 0.08 ? 0.045 : 0) }; };
+/** Whether a volume is a part of the storey that carries a roof, with walls of its own height. */
+const partOf = (carriers: readonly Volume[], v: Volume): boolean => v.rect.h !== undefined && carriers.some((c) => c.level === v.level);
 /** Everything that is taken out of a face: walls that rise through it, the curbs of skylights and dormers, and roofs that cover it. */
-export function cutsFor(m: RoofModel, f: RoofFace, others: readonly RoofModel[], curbs: readonly Convex<EdgeKind>[]): Cut[] {
+export function cutsFor(house: House, m: RoofModel, f: RoofFace, others: readonly RoofModel[], curbs: readonly Convex<EdgeKind>[]): Cut[] {
   const cuts: Cut[] = [...curbs], clip = m.roof.clip ?? true, here = top(m, f);
   if (clip) for (const v of m.rising) {
     // No sliver of an eave passes in front of a wall that stands almost at it.
     const g = grown(v.bounds, WALL_OUT), reach = (k: keyof Bounds, sign: 1 | -1): number => { const past = sign * (m.over[k] - g[k]); return m.type !== 'flat' && m.type !== 'glass' && past > 1e-6 && past < 0.12 ? m.over[k] + sign : g[k]; };
     const whole = rectangle<EdgeKind>(reach('x0', -1), reach('z0', -1), reach('x1', 1), reach('z1', 1), ['wall', 'wall', 'wall', 'wall']);
-    // Over knee walls there is only the roof that covers them, and one that runs on into a slope passes over the wall under that.
-    const cut = (v.level.spec.knee !== undefined && v.rect.h === undefined) || SIDES.some((s) => m.ends[s] === 'abut' && within(v.bounds, ...endOf(m, s))) ? keep(whole, { a: -f.under.a, b: -f.under.b, c: v.top - f.under.c }, 'under') : whole;
+    // Over knee walls there is only the roof that covers them, one that runs on into a slope passes over the wall under that, and a slope over a somewhat higher part of its own storey stays whole where it lies over the walls of that.
+    const cut = (v.level.spec.knee !== undefined && v.rect.h === undefined) || partOf(m.carriers, v) || SIDES.some((s) => m.ends[s] === 'abut' && within(v.bounds, ...endOf(m, s))) ? keep(whole, { a: -f.under.a, b: -f.under.b, c: v.top - f.under.c }, 'under') : whole;
     if (cut) cuts.push(cut);
   }
   cuts.push(...broken(m, f, others));
   for (const o of others) {
     if (o === m || o.type === 'glass' || o.beam || m.beam || (m.lidded && o.type === 'flat' && Math.abs(o.plate - m.plate - m.deck) < 1e-6)) continue;
-    const level = Math.abs(o.plate - m.plate) < 0.6, walls = o.roof.clip ?? true ? o.rising.map((v) => { const r = grown(v.bounds, WALL_OUT); return rectangle<EdgeKind>(r.x0, r.z0, r.x1, r.z1, ['under', 'under', 'under', 'under']); }) : [];
+    const level = Math.abs(o.plate - m.plate) < 0.6, walls = (g: RoofFace): Convex<EdgeKind>[] => (o.roof.clip ?? true ? o.rising.flatMap((v) => { const r = grown(v.bounds, WALL_OUT), whole = rectangle<EdgeKind>(r.x0, r.z0, r.x1, r.z1, ['under', 'under', 'under', 'under']); return (partOf(o.carriers, v) ? keep(whole, { a: -g.under.a, b: -g.under.b, c: v.top - g.under.c }, 'under') : whole) ?? []; }) : []);
     for (const [k, g] of o.faces.entries()) {
-      const stops = [...walls, ...broken(o, g, others)], there = top(o, g), above = minus(there, here), heights = g.whole.points.map((p) => at(above, p[0], p[1])), low = Math.min(...heights), high = Math.max(...heights), flush = high - low < 0.012;
+      // A roof of glass is thin and lies low against a thick one, whose eaves are taken away for the room under the glass: it goes on up to their edge.
+      const stops = [...walls(g), ...broken(o, g, others), ...(m.type === 'glass' ? solidsAt(house, g.side === null ? top(o, g) : g.under, -0.02) : [])], there = top(o, g), above = minus(there, here), heights = g.whole.points.map((p) => at(above, p[0], p[1])), low = Math.min(...heights), high = Math.max(...heights), flush = high - low < 0.012;
       // Of two flush roofs one gives way.
       if (flush && (low < -0.02 || (low < 0.02 && o.index > m.index))) continue;
       const tag = `valley ${o.index} ${k}`, whole = { points: g.whole.points, tags: g.whole.tags.map((): EdgeKind => 'under') }, over = flush ? whole : keep(whole, above, tag);
@@ -341,7 +349,7 @@ export function cutsFor(m: RoofModel, f: RoofFace, others: readonly RoofModel[],
       for (const s of SIDES) {
         const beyond = scaled(inward(s, edgeOf(o.walls, s)), -1, 0);
         // The boards along an eave come down to the lower roof; under an open gable's overhang it shows.
-        if (s === g.side) { if (level) push(over, true, beyond, ...SIDES.filter((t) => t !== s && t !== OPPOSITE[s] && (o.ends[t] === 'gable' || o.ends[t] === 'high') && o.outside[t]).map((t) => inward(t, edgeOf(o.walls, t))), scaled(above, -1, 0.45)); continue; }
+        if (s === g.side) { if (level) push(over, true, beyond, ...SIDES.filter((t) => t !== s && t !== OPPOSITE[s] && (o.ends[t] === 'gable' || o.ends[t] === 'high') && o.outside[t]).map((t) => inward(t, edgeOf(o.walls, t))), scaled(above, -1, Math.max(0.45, o.deck + o.cover))); continue; }
         // It goes on as far as the boards over it; right under some that run along with it there is none.
         push(over, true, beyond, tucked(m, o, s), scaled(above, -1, o.deck + o.cover - o.lift + (Math.hypot(above.a, above.b) > 0.05 ? -0.006 : 0.02)));
       }
@@ -383,12 +391,18 @@ function draft(house: House, roof: Roof, index: number, volumes: readonly Volume
   const asked = boundsOf(roof.over), y = roof.y, near = volumes.filter((v) => Math.abs(v.top - y) < 0.25 && meets(v.bounds, asked, 0.05)).sort((p, q) => Math.abs(p.top - y) - Math.abs(q.top - y));
   const carriers = near.filter((v) => Math.abs(v.top - near[0]!.top) < 0.012), plate = carriers.length > 0 ? Math.max(y, carriers[0]!.top) : y, lines = carriers.length > 0 ? held(asked, carriers.map((v) => v.bounds), roof.overhang ?? 0, type !== 'flat') : { ...asked };
   // A storey with knee walls that stands on the same wall tops is this roof's attic.
-  const rising = volumes.filter((v) => !carriers.includes(v) && v.floor < plate + 0.05 && v.top > plate + 0.15 && !(v.level.spec.knee !== undefined && v.rect.h === undefined && v.floor > plate - 0.2));
-  const ends: Partial<Record<Side, End>> = {}, outside: Partial<Record<Side, boolean>> = {}, walled = new Set<Side>(), backed = new Set<Side>(), close = new Set<Side>(), told = roof.ends ?? {};
+  // In a design a shallow piece of its own storey that stands higher holds a window in the gable, under the slopes.
+  const holds = (v: Volume): boolean => house.spec.asDrawn === true && v.rect.h !== undefined && Math.min(v.rect.w, v.rect.d) < 0.5 && carriers.some((c) => c.level === v.level);
   const ridge = roof.ridge ?? 'x', high = roof.high ?? 'N', gables: Side[] = ridge === 'x' ? ['E', 'W'] : ['N', 'S'], eaves: Side[] = ridge === 'x' ? ['N', 'S'] : ['E', 'W'];
+  /** Height of its slopes before anything has been fitted: a part of the storey that is a little higher stands under them, or against them only where they are lower. */
+  const low = type === 'flat' || type === 'glass' ? [] : type === 'shed' ? [OPPOSITE[high]] : type === 'hip' ? SIDES : eaves, foot = (x: number, z: number): number => plate + Math.min(...low.map((s) => at(inward(s, edgeOf(lines, s)), x, z) * tangent(roof.pitches?.[s] ?? roof.pitch ?? DEFAULTS[type])));
+  const passes = (v: Volume, ...points: readonly Vec2[]): boolean => low.length > 0 && partOf(carriers, v) && points.every(([x, z]) => foot(x, z) > v.top);
+  const under = (v: Volume): boolean => { const r = meet(grown(v.bounds, WALL_OUT), lines); return passes(v, [r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]); };
+  const rising = volumes.filter((v) => !carriers.includes(v) && !holds(v) && !under(v) && v.floor < plate + 0.05 && v.top > plate + 0.15 && !(v.level.spec.knee !== undefined && v.rect.h === undefined && v.floor > plate - 0.2));
+  const ends: Partial<Record<Side, End>> = {}, outside: Partial<Record<Side, boolean>> = {}, walled = new Set<Side>(), backed = new Set<Side>(), close = new Set<Side>(), told = roof.ends ?? {};
   const probe = (s: Side, share: number, out: number): Vec2 => (s === 'N' || s === 'S' ? [lines.x0 + (lines.x1 - lines.x0) * share, edgeOf(lines, s) + (s === 'S' ? out : -out)] : [edgeOf(lines, s) + (s === 'E' ? out : -out), lines.z0 + (lines.z1 - lines.z0) * share]);
   for (const s of SIDES) {
-    const hits = [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => { const [x, z] = probe(s, k, 0.05); return rising.find((v) => within(v.bounds, x, z)); });
+    const hits = [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => { const [x, z] = probe(s, k, 0.05); return rising.find((v) => within(v.bounds, x, z) && !passes(v, [x, z])); });
     if (told[s] === 'abut') ends[s] = 'abut';
     // A canopy may reach past the corner of the wall behind it.
     if (hits.every(Boolean) || (carriers.length === 0 && hits.filter(Boolean).length > 2)) backed.add(s);
@@ -404,8 +418,12 @@ function draft(house: House, roof: Roof, index: number, volumes: readonly Volume
     outside[s] = carriers.length > 0 && [0.1, 0.3, 0.5, 0.7, 0.9].filter((k) => { const [x, z] = probe(s, k, 0.05); return !carriers.some((v) => within(v.bounds, x, z, 1e-6)); }).length >= 3 && !walled.has(s);
   }
   const given = fit.pitch ?? roof.pitch ?? DEFAULTS[type], pitch = type === 'gable' && !roof.pitches ? underWindows(house, lines, ridge, plate, given) : given;
-  const slope = (s: Side): number => tangent(roof.pitches?.[s] ?? pitch), overhang = roof.overhang ?? 0;
-  let faces: Side[] = type === 'flat' ? [] : type === 'hip' ? SIDES.filter((s) => !['gable', 'open', 'abut'].includes(told[s] ?? '')) : type === 'shed' ? [OPPOSITE[high]] : [...eaves, ...gables.filter((s) => told[s] === 'hip')];
+  /** The slopes of an arch, eave by eave, from the foot up. */
+  const arc = roof.arch && type === 'gable' ? arched(house, index, roof.arch, (ridge === 'x' ? lines.z1 - lines.z0 : lines.x1 - lines.x0) / 2 + WALL_OUT) : [];
+  const slope = (s: Side): number => arc[0]?.tan ?? tangent(roof.pitches?.[s] ?? pitch), overhang = roof.overhang ?? 0;
+  let faces: Side[] = type === 'flat' ? [] : type === 'hip' ? SIDES.filter((s) => !['gable', 'open', 'abut'].includes(told[s] ?? '')) : type === 'shed' ? [OPPOSITE[high]] : [...eaves, ...gables.filter((s) => told[s] === 'hip'), ...gables.filter((s) => told[s] === 'half-hip')];
+  /** Gables with a slope of their own over their upper part. */
+  const half = type === 'gable' ? gables.filter((s) => told[s] === 'half-hip') : [];
   if (type === 'hip') {
     // Against a taller wall a hip runs up to it instead of falling toward it, unless that would cover a window.
     const free = faces.filter((s) => !backed.has(s)), drop = faces.filter((s) => backed.has(s));
@@ -415,8 +433,12 @@ function draft(house: House, roof: Roof, index: number, volumes: readonly Volume
       if (!covers) faces = free;
     }
   }
-  for (const s of SIDES) ends[s] ??= type === 'flat' ? 'edge' : faces.includes(s) ? 'eave' : told[s] === 'open' ? 'open' : type === 'shed' && s === high ? 'high' : 'gable';
+  for (const s of SIDES) ends[s] ??= type === 'flat' ? 'edge' : faces.includes(s) && !half.includes(s) ? 'eave' : told[s] === 'open' ? 'open' : type === 'shed' && s === high ? 'high' : 'gable';
   for (const s of SIDES) if (fit.reach[s] !== undefined) ends[s] = 'abut';
+  /** Where the next roof falls to the same line from the other side. The two part again right behind it. */
+  const twin = (s: Side): boolean => type === 'gable' && eaves.includes(s) && roofs.some((o) => o !== roof && o.type === 'gable' && (o.ridge ?? 'x') === ridge && Math.abs(o.y - roof.y) < 0.02 && (o.pitch ?? 0) === (roof.pitch ?? 0) && Math.abs(edgeOf(boundsOf(o.over), OPPOSITE[s]) - edgeOf(asked, s)) < 0.02 && gables.every((g) => Math.abs(edgeOf(boundsOf(o.over), g) - edgeOf(asked, g)) < 0.02));
+  // Under a folded roof the floor may step up on that line: then the wall of the lower part ends there, but the roof does not.
+  for (const s of eaves) if (outside[s] && twin(s)) outside[s] = false;
   const kinds = ends as Record<Side, End>, open = outside as Record<Side, boolean>, sweep = new Set(roof.sweep ?? []), shift = (s: Side, by: number): number => edgeOf(lines, s) + (s === 'N' || s === 'W' ? -by : by);
   const make = (of: (s: Side) => number): Bounds => ({ x0: of('W'), z0: of('N'), x1: of('E'), z1: of('S') });
   // Slopes start from the outside face of the walls, so the rafters clear them. Pieces of one roof keep the same line where they meet.
@@ -428,26 +450,31 @@ function draft(house: House, roof: Roof, index: number, volumes: readonly Volume
     if (kinds[s] === 'abut') return [s, bared(s) ? WALL_OUT : 0];
     if (close.has(s)) return [s, carriers.length > 0 ? VERGE : 0];
     // `over` may include the overhang already. Only one carried well past the walls, over a porch, keeps its whole reach.
-    const far = built > overhang + 0.15, wanted = far ? Math.max(0.05, built - (open[s] ? WALL_OUT : 0)) : Math.max(built, overhang);
+    const own = joins(house, s, edgeOf(lines, s)) ? 0 : roof.overhangs?.[s], far = own === undefined && built > overhang + 0.15, wanted = own ?? (far ? Math.max(0.05, built - (open[s] ? WALL_OUT : 0)) : Math.max(built, overhang));
     if (type === 'flat') return [s, far || !open[s] ? wanted : overhang > 0 ? wanted : 0];
-    if (carriers.length > 0 && !open[s]) return [s, kinds[s] === 'eave' ? 0.3 : Math.min(0.2, wanted) + 0.1];
-    return [s, Math.max(carriers.length > 0 ? VERGE : 0, kinds[s] === 'gable' && !far ? Math.min(wanted, RAKE) : wanted)];
+    if (carriers.length > 0 && !open[s]) return [s, kinds[s] === 'eave' ? (twin(s) ? 0.12 : 0.3) : Math.min(0.2, wanted) + 0.1];
+    return [s, Math.max(carriers.length > 0 ? VERGE : 0, kinds[s] === 'gable' && !far ? roof.rake ?? Math.min(wanted, RAKE) : wanted)];
   })) as Record<Side, number>;
-  const hang = fit.hang ?? {}, level = type === 'hip' ? SIDES.filter((s) => kinds[s] === 'eave' && open[s]) : [], even = Math.max(Math.min(...level.map((s) => reach[s])), ...level.map((s) => hang[s] ?? 0));
+  const hang = fit.hang ?? {}, level = type === 'hip' ? SIDES.filter((s) => kinds[s] === 'eave' && open[s] && roof.overhangs?.[s] === undefined) : [], even = Math.max(Math.min(...level.map((s) => reach[s])), ...level.map((s) => hang[s] ?? 0));
   Object.assign(reach, hang, Object.fromEntries(level.map((s) => [s, even])));
   const over = make((s) => { const e = edgeOf(walls, s); return fit.reach[s] ?? e + (s === 'N' || s === 'W' ? -reach[s] : reach[s]); });
   const steepest = Math.max(0, ...faces.map(slope)), lean = Math.sqrt(1 + Math.pow(steepest, 2)), flat = type === 'flat';
   // Where a storey or a terrace opens onto a flat roof, its slab is the floor's own.
   const sunk = flat && ((carriers.length > 0 && house.levels.some((l) => l !== carriers[0]!.level && Math.abs(l.floor - plate) < 0.13)) || (house.spec.features ?? []).some((f) => (f.type === 'terrace' || f.type === 'loggia') && Math.abs(house.level(f.level).floor - plate) < 0.13 && f.rect !== undefined && meets(boundsOf(f.rect), over, 0.3)));
   const color = roofColor(house, roof, finish), clay = finish === 'shingle' && isFired(color);
-  const beam = type === 'shed' && Math.min(roof.over.w, roof.over.d) < 0.4 && carriers.length === 0, cover = beam ? 0 : flat ? 0.012 : type === 'glass' ? 0.012 : Math.min(COVER[clay ? 'slate' : finish] * lean, 0.09), deck = beam ? BEAM : flat ? SLAB_ROOF : type === 'glass' ? 0.07 * lean : Math.min(0.3, 0.15 * lean), bottom = plate - (sunk ? SLAB_ROOF + cover - OVER : 0);
+  const beam = type === 'shed' && Math.min(roof.over.w, roof.over.d) < 0.4 && carriers.length === 0, cover = beam ? 0 : flat ? 0.012 : type === 'glass' ? 0.012 : Math.min(COVER[clay ? 'slate' : finish] * lean, finish === 'thatch' ? 0.6 : 0.09), deck = beam ? BEAM : flat ? SLAB_ROOF : type === 'glass' ? 0.07 * lean : Math.min(0.3, (roof.thick ?? 0.15) * lean), bottom = plate - (sunk ? SLAB_ROOF + cover - OVER : 0);
   // A steep slope is raised off the wall, so that the tops of all eaves lie at one height. Two that meet over a room stay above its ceiling.
   const heel = Object.fromEntries(SIDES.map((s) => [s, !faces.includes(s) || sweep.has(s) ? 0 : open[s] ? Math.max(0, reach[s] * slope(s) - DROP - (type === 'glass' ? 0 : deck + cover - 0.2)) : hang[s] !== undefined ? Math.max(0, (reach[s] - WALL_OUT) * slope(s)) : 0])) as Record<Side, number>;
+  if (half.length > 0) {
+    // The slope of a half hip starts as high over the wall as the gable is left to stand.
+    const [p, q] = eaves as [Side, Side], wide = Math.abs(edgeOf(start, q) - edgeOf(start, p)), peak = (slope(p) * slope(q) * wide + slope(q) * heel[p] + slope(p) * heel[q]) / (slope(p) + slope(q)), share = Math.min(0.8, Math.max(0.15, roof.halfHip ?? 0.4));
+    for (const s of half) heel[s] = peak * (1 - share);
+  }
   const planes: RoofFace[] = flat ? [{ side: null, tan: 0, under: { a: 0, b: 0, c: bottom }, whole: rectangle<EdgeKind>(over.x0, over.z0, over.x1, over.z1, ['N', 'E', 'S', 'W']), cuts: [], region: { shapes: [], edges: [] }, covered: [] }]
-    : faces.map((s) => ({ side: s, tan: slope(s), under: scaled(inward(s, edgeOf(start, s)), slope(s), plate + heel[s]), whole: rectangle<EdgeKind>(over.x0, over.z0, over.x1, over.z1, ['N', 'E', 'S', 'W']), cuts: [], region: { shapes: [], edges: [] }, covered: [] }));
+    : faces.flatMap((s) => (arc.length > 0 ? arc : [{ tan: slope(s), up: 0 }]).map(({ tan, up }) => ({ s, tan, up }))).map(({ s, tan, up }) => ({ side: s, tan, under: scaled(inward(s, edgeOf(start, s)), tan, plate + heel[s] + up), whole: rectangle<EdgeKind>(over.x0, over.z0, over.x1, over.z1, ['N', 'E', 'S', 'W']), cuts: [], region: { shapes: [], edges: [] }, covered: [] }));
   const shaped = planes.flatMap((f, i) => { let whole: Convex<EdgeKind> | null = f.whole; planes.forEach((g, k) => { if (k !== i && whole) whole = keep(whole, minus(g.under, f.under), `fold ${k}`); }); return whole ? [{ ...f, whole }] : []; });
   const model: RoofModel = {
-    index, roof, type, finish, color, clay, plate, carriers, walls, over, ends: kinds, outside: open, heel, ridge, high, deck, cover, beam, lift: TAILS[house.palette.style.key] !== undefined && !flat && type !== 'glass' && !beam && finish !== 'seam' && roof.soffit === undefined ? deck * 0.55 : 0, lidded: false, faces: shaped, rising, placed: { dormers: [], skylights: [], stack: null },
+    index, roof, type, finish, color, clay, plate, carriers, walls, over, ends: kinds, outside: open, heel, ridge, high, deck, cover, beam, lift: TAILS[house.palette.style.key] !== undefined && !flat && type !== 'glass' && !beam && !isSheet(finish) && roof.soffit === undefined ? deck * 0.55 : 0, lidded: false, faces: shaped, rising, placed: { dormers: [], skylights: [], stack: null },
     under: (x, z) => Math.min(...planes.map((f) => at(f.under, x, z))), top: (x, z) => model.under(x, z) + model.deck + model.cover,
     faceAt: (x, z) => shaped.reduce((p, q) => (at(p.under, x, z) <= at(q.under, x, z) ? p : q)),
   };
@@ -456,8 +483,15 @@ function draft(house: House, roof: Roof, index: number, volumes: readonly Volume
   return model;
 }
 
+/** The flat strips that make half of an arch over `half` metres: their slopes, and how high each would start at its foot. */
+function arched(house: House, index: number, rise: number, half: number): { tan: number; up: number }[] {
+  if (rise < half * 0.12 || rise > half * 0.75) { house.problem(`roof ${index}: an arch over ${(2 * half).toFixed(1)} rises ${(half * 0.12).toFixed(1)} to ${(half * 0.75).toFixed(1)}, not ${rise}`); rise = Math.min(half * 0.75, Math.max(half * 0.12, rise)); }
+  const r = (half * half + rise * rise) / (2 * rise), turn = Math.asin(half / r), n = Math.max(4, Math.ceil(turn * 180 / Math.PI / 3.5)), point = (k: number): Vec2 => { const a = turn * (1 - k / n); return [half - r * Math.sin(a), rise - r + r * Math.cos(a)]; };
+  return Array.from({ length: n }, (_, k) => { const [d, y] = point(k), [e, z] = point(k + 1), tan = (z - y) / (e - d); return { tan, up: y - d * tan }; });
+}
+
 /** The orange of fired clay, which no asphalt or wood has. */
 const isFired = (color: string): boolean => { const n = Number.parseInt(color.slice(1), 16); return (n >> 16) - (n & 255) > 90; };
 function roofColor(house: House, roof: Roof, finish: RoofFinish): string {
-  return roof.color ?? (finish === 'slate' ? '#4b5058' : finish === 'shake' ? '#6e5a47' : finish === 'tile' && lightnessOf(house.palette.roof) > 0.5 ? '#ad5a38' : house.palette.roof);
+  return roof.color ?? (finish === 'slate' ? '#4b5058' : finish === 'shake' ? '#6e5a47' : finish === 'zinc' ? '#8d9496' : finish === 'thatch' ? '#8f8066' : finish === 'tile' && lightnessOf(house.palette.roof) > 0.5 ? '#ad5a38' : house.palette.roof);
 }

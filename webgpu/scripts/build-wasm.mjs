@@ -1,5 +1,6 @@
 // Compiles the AssemblyScript kernels in src/wasm, and the one of the light bake, into *.generated.ts, inlined so that they load the same way in a worker, on a page
 // and in tests. With --check it writes nothing and fails when a compiled file no longer matches its source.
+import './help.mjs';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import asc from 'assemblyscript/asc';

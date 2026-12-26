@@ -1,13 +1,17 @@
 import { Box3, BufferAttribute, BufferGeometry, DataTexture, Group, LinearFilter, RedFormat, Sphere, Vector3, type Camera, type Material, type Mesh, type Object3D, type Ray } from 'three/webgpu';
 import { CLOSED_LAYER } from '../rendering/layers';
+import { EarthCut, type Opening } from './earthCut';
+import { FOOT, LARGEST, onGround, thingsIn, type Thing } from './looseThings';
 import { COVER_PLACES, COVER_SPAN, GROUND, OVER_FLOOR, STANDS_OUT, WALL_EDGE, type Slice } from '../rendering/tsl/cutaway';
 import { Sight, ZonedMesh } from '../rendering/ZonedMesh';
 import { trueLight } from '../rendering/toneMapping';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import type { HomeMaterials } from './HomeMaterials';
 import type { Aabb } from './geometry/MeshBuilder';
-import type { BatchRange, HomePlan, PackedBatch, PlanRoom, Storey } from './plan';
-import { FINISH_BITS, OUT, WALL_SIDE, topOf, type Reach } from './walls';
+import { plotOf, type BatchRange, type HomePlan, type PackedBatch, type PlanRoom, type Storey } from './plan';
+import { OutlineField, insideOutline, outlineOf } from './landscape/outline';
+import { createGround } from './terrain';
+import { FINISH_BITS, OUT, WALL_SIDE, liftsOf, storeyAbove, storeyBelow, topOf, type Reach } from './walls';
 import type { Rect } from './schema/HomeSpec';
 
 /** How a home is shown. `dollhouse`: without its roof and the walls before the viewer. `floors`: every storey lifted off the one below. `cut`: sliced by a plane. */
@@ -30,8 +34,8 @@ export const APART = 4, ROOF_APART = 1;
 const AWAY = 7;
 /** Metres of a wall that stay standing before the viewer, and a height above every wall. */
 const STUB = 0.32, FULL = 3.4;
-/** Metres around the parts of a home that still belong to it. */
-const MARGIN = 0.3;
+/** Metres around the parts of a home that still belong to it, and how much farther out what stands on the ground is told apart, so that nothing is cut where that ends. */
+const MARGIN = 0.3, YARD = 1.5;
 /** Metres a terrace may lie above or below the floors of its storey. */
 const STEP = 0.6;
 /** How far what is fixed to the walls of a storey may stand out from them, and how far a floor reaches into its own walls. */
@@ -51,13 +55,17 @@ const FACING = 0.3, STICKY = 0.12;
 /** Metres of a room that must be left for it to count. */
 const LEAST_ROOM = 0.4;
 /** From here on the plane has passed the home. */
-const UNCUT = 1.05;
+const UNCUT = 1.05, /** Where it waits while nothing is cut. */ CLOSED_CUT = 1.1;
 /** Metres of a home that a view of it holds at least, however little a cut leaves. */
 const LEFT = 1.5;
 /** Metres by which a building beside the lot counts as wider than it is when it stands in the way, how far below the ground its top goes, and seconds that the view has to be clear without it before it comes back. */
 const BESIDE = 0.3, BELOW = 0.4, LINGERS = 0.35;
 /** Where along each side of a home the viewer looks for it, into how many parts the picture is divided each way, and the share of them that a building nearer than the home may take before it goes and before it is back. */
 const LOOKS = [0.04, 0.35, 0.65, 0.96], PARTS = [16, 12] as const, TAKES = 0.03, GIVES = 0.012;
+/** Metres between the places at which it is looked whether a thing still has its ground. */
+const THING_STEP = 0.4;
+/** Metres from the edge of ground that a wall holds up to which all masonry is that wall's. */
+const HOLDS = 0.6;
 /** Longest step of a movement, in seconds: a frame that took long must not skip it. */
 const LONGEST = 0.05;
 /** From this share on a fading part counts as there: the last holes would close one by one on a device that draws few frames. */
@@ -87,17 +95,18 @@ interface Region { min: { x: number; z: number }; max: { x: number; z: number };
 
 /** From the ground up: each storey, and the lid over it. A lid takes the heights of the storey above, beside which it lies. */
 export const piecesOf = (storeys: readonly Storey[]): Piece[] => storeys.flatMap((s, i): Piece[] => {
-  const above = storeys[i + 1], low = s.ceiling - SEAM, state = { lift: 0, shown: 1 };
+  const next = storeyAbove(storeys, i), above = storeys[next], under = storeyBelow(storeys, i), low = s.ceiling - SEAM, state = { lift: 0, shown: 1 };
   return [
-    { storey: i, lid: false, slice: { ...state, low: i === 0 ? GROUND : storeys[i - 1]!.ceiling - SEAM, high: low, floor: s.floor, sunk: true, ...(i > 0 && { above: { row: i * 2 - 2, floor: s.floor, within: true } }) } },
-    { storey: i, lid: true, slice: { ...state, low, high: above ? above.ceiling - SEAM : -GROUND, floor: s.ceiling, sunk: false, ...(above && { above: { row: i * 2, floor: above.floor, within: false } }) } },
+    // A half storey that stands on the ground beside the lowest one reaches down as far, but what lies around the home is not its own.
+    { storey: i, lid: false, slice: { ...state, low: i === 0 ? GROUND : under < 0 ? GROUND / 3 : storeys[under]!.ceiling - SEAM, high: low, floor: s.floor, sunk: true, ...(i > 0 && { above: { row: i * 2 - 2, floor: s.floor, within: true } }) } },
+    { storey: i, lid: true, slice: { ...state, low, high: above ? above.ceiling - SEAM : -GROUND, floor: s.ceiling, sunk: false, ...(above && { above: { row: next * 2 - 2, floor: above.floor, within: false } }) } },
   ];
 });
 
 /** The highest storey that the family of a home lives on; over a flat there may be others'. */
 export const homeTop = (storeys: readonly Storey[]): number => Math.max(0, storeys.findLastIndex((s) => !s.empty));
 
-const partOfHome = (side: number): boolean => side !== WALL_SIDE.none && side < WALL_SIDE.building;
+const partOfHome = (side: number): boolean => side !== WALL_SIDE.none && side < WALL_SIDE.ground;
 
 /** The ground a home covers, with its porches and eaves. */
 export function regionOf(plan: HomePlan): Region {
@@ -126,8 +135,13 @@ export class Cover {
   private readonly ceilings: number[];
   /** The roofs over each storey, and those that end over its floor beside it, as areas. */
   private readonly covered: { own: number[]; lower: number[] }[];
+  /** Storeys that stand on each other, from the lowest up; more than one row of them where a home has half storeys side by side. */
+  private readonly stacks: readonly (readonly number[])[];
 
-  constructor({ storeys, walkable }: Pick<HomePlan, 'storeys' | 'walkable'>) {
+  /** `lies`: whether something at a place lies on the ground. */
+  constructor({ storeys, walkable }: Pick<HomePlan, 'storeys' | 'walkable'>, lies: (x: number, y: number, z: number) => boolean = () => false) {
+    const all = storeys.map((_, i) => i);
+    this.stacks = storeys.some((s) => s.beside) ? all.filter((i) => storeyBelow(storeys, i) < 0).map((i) => { const stack = [i]; for (let next = storeyAbove(storeys, i); next >= 0; next = storeyAbove(storeys, next)) stack.push(next); return stack; }) : [all];
     this.floors = storeys.map((s) => s.floor);
     this.ceilings = storeys.map((s) => s.ceiling);
     this.roofs = storeys.map((s) => s.roofs ?? []);
@@ -138,7 +152,9 @@ export class Cover {
       const rooms = this.rooms[i]!;
       // A deck laid on the roof of a lower storey, away from the rooms of this one, comes off with that roof.
       const laid = (r: Rect, y: number): boolean => metresTo(rooms, r.x + r.w / 2, r.z + r.d / 2) > Math.max(r.w, r.d) / 2 + FIXED && this.roofs.slice(0, i).flat().some((o) => { const x = r.x + r.w / 2, z = r.z + r.d / 2, over = y - topOf(o, x, z); return x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1 && over > 0.05 && over < ON_ROOF; });
-      const terraces = walkable.filter(({ rect: r, y, rise }) => !rise && Math.abs(y - floor) < STEP && !holds(rooms, r.x + r.w / 2, r.z + r.d / 2, 0) && !laid(r, y));
+      // Before a storey over another one, paths, garden steps and patios lie on the ground, and that is not its own.
+      const paved = (r: Rect, y: number): boolean => { const x = r.x + r.w / 2, z = r.z + r.d / 2; return i > 0 && !this.rooms.slice(0, i).some((under) => holds(under, x, z, 0)) && lies(x, y, z); };
+      const terraces = walkable.filter(({ rect: r, y, rise, ground }) => !rise && !ground && Math.abs(y - floor) < STEP && !holds(rooms, r.x + r.w / 2, r.z + r.d / 2, 0) && !laid(r, y) && !paved(r, y));
       return [...rooms, ...terraces.flatMap(({ rect: r }) => [r.x, r.z, r.x + r.w, r.z + r.d])];
     });
   }
@@ -152,19 +168,28 @@ export class Cover {
     return over ? Math.min(rooms, Math.max(metresTo(own, x, z), -metresTo(lower, x, z))) : rooms;
   }
 
-  /** The same for the shader, from the second storey up, once for what is under its floor and once for what is over it; null for a home of one storey. */
-  map({ min, max }: Pick<Region, 'min' | 'max'>): DataTexture | null {
-    const n = COVER_PLACES, rows = (this.floors.length - 1) * 2, data = new Uint8Array(n * n * rows);
-    if (rows === 0) return null;
+  /**
+   * The same for the shader, from the second storey up, once for what is under its floor and once for what is over it; null for a home of one storey. `more`: squares left free
+   * after those.
+   */
+  map({ min, max }: Pick<Region, 'min' | 'max'>, more = 0): DataTexture | null {
+    const n = COVER_PLACES, rows = (this.floors.length - 1) * 2, data = new Uint8Array(n * n * (rows + more));
+    if (rows + more === 0) return null;
     for (let row = 0; row < rows; row++) for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) {
       const away = this.away((row >> 1) + 1, min.x + (max.x - min.x) * (i + 0.5) / n, min.z + (max.z - min.z) * (k + 0.5) / n, row % 2 === 1);
       data[(row * n + k) * n + i] = Math.round(255 * Math.min(1, Math.max(0, 0.5 - away / COVER_SPAN / 2)));
     }
-    const map = new DataTexture(data, n, n * rows, RedFormat);
+    const map = new DataTexture(data, n, n * (rows + more), RedFormat);
     map.minFilter = map.magFilter = LinearFilter;
     map.needsUpdate = true;
     return map;
   }
+
+  /** The storeys that something at a place can be part of, from the lowest up. */
+  stack(x: number, z: number): readonly number[] { const { stacks, rooms } = this; return stacks.length === 1 ? stacks[0]! : stacks.reduce((best, s) => (metresTo(rooms[s[0]!]!, x, z) < metresTo(rooms[best[0]!]!, x, z) ? s : best)); }
+
+  /** Whether any storey has a room or a terrace at a place. */
+  any(x: number, z: number): boolean { return this.areas.some((own) => holds(own, x, z, 0)); }
 
   /** Whether a storey reaches to a place, or to `slack` metres from it. */
   over(storey: number, x: number, z: number, slack = 0): boolean { return holds(this.areas[storey]!, x, z, slack); }
@@ -208,7 +233,7 @@ export interface Share { indices: PackedBatch['indices']; ranges: BatchRange[] }
  * Puts every face of a roof into one piece as a whole, the one that has most of it, or a slope would tear where a storey stands beside it. The triangles of a face share their
  * corners. Level faces that look down are ceilings, which part where a storey stands on them.
  */
-function wholeFaces({ positions: p, normals: n, indices }: Pick<PackedBatch, 'positions' | 'normals' | 'indices'>, into: Uint16Array): void {
+function wholeFaces({ positions: p, normals: n, indices }: Pick<PackedBatch, 'positions' | 'normals' | 'indices'>, into: Uint32Array): void {
   const up = new Int32Array(p.length / 3).fill(-1), top = (v: number): number => { while (up[v]! >= 0) v = up[v]!; return v; }, faces = new Map<number, Map<number, number>>();
   const roof = (t: number): boolean => { const i = indices[t * 3]! * 4; return n[i + 3]! >> FINISH_BITS === WALL_SIDE.lid && n[i + 1]! > -32000; };
   for (let t = 0; t < into.length; t++) if (roof(t)) for (const k of [1, 2]) { const a = top(indices[t * 3]!), b = top(indices[t * 3 + k]!); if (a !== b) up[b] = a; }
@@ -221,27 +246,32 @@ function wholeFaces({ positions: p, normals: n, indices }: Pick<PackedBatch, 'po
   for (let t = 0; t < into.length; t++) if (roof(t)) { const sizes = faces.get(top(indices[t * 3]!))!; if (sizes.size > 1) into[t] = [...sizes].reduce((most, one) => (one[1] > most[1] ? one : most))[0]; }
 }
 
-/** Sorts the triangles of a batch into the pieces of a home; null for a piece that has none. Walls run on through several pieces, which each draw their own height of them; a roof or a ceiling goes to one as a whole. */
-export function sortInto({ positions: p, normals: n, indices, ranges }: PackedBatch, pieces: readonly Piece[], cover: Cover, { min, max }: Region): (Share | null)[] {
-  const count = indices.length / 3, into = new Uint16Array(count), sums = pieces.map(() => 0), last = pieces.length / 2 - 1;
+/**
+ * Sorts the triangles of a batch into the pieces of a home; null for a piece that has none. Walls run on through several pieces, which each draw their own height of them; a roof or a
+ * ceiling goes to one as a whole. `aground`: 1 for each triangle of what stands on the ground beside the home. That comes last, after all the pieces.
+ */
+export function sortInto({ kind, positions: p, normals: n, indices, ranges }: PackedBatch, pieces: readonly Piece[], cover: Cover, { min, max }: Region, aground?: Uint8Array): (Share | null)[] {
+  const count = indices.length / 3, into = new Uint32Array(count), sums = Array.from({ length: pieces.length + (aground ? 1 : 0) }, () => 0);
   for (let t = 0; t < count; t++) {
     const i = indices[t * 3]!, a = i * 3, b = indices[t * 3 + 1]! * 3, c = indices[t * 3 + 2]! * 3, side = n[i * 4 + 3]! >> FINISH_BITS;
     // What is hidden inside walls would show where they are cut.
     if (side === WALL_SIDE.within) continue;
-    if (side >= WALL_SIDE.building) { into[t] = 1; continue; }
+    if (side >= WALL_SIDE.ground) { into[t] = 1; continue; }
+    if (aground?.[t]) { into[t] = 1 << pieces.length; continue; }
     const xa = p[a]!, xb = p[b]!, xc = p[c]!, ya = p[a + 1]!, yb = p[b + 1]!, yc = p[c + 1]!, za = p[a + 2]!, zb = p[b + 2]!, zc = p[c + 2]!;
     const x0 = Math.min(xa, xb, xc), x1 = Math.max(xa, xb, xc), z0 = Math.min(za, zb, zc), z1 = Math.max(za, zb, zc), x = (xa + xb + xc) / 3, z = (za + zb + zc) / 3;
     // Around the home the lowest storey holds everything, whatever its height.
     let bits = x0 < min.x || x1 > max.x || z0 < min.z || z1 > max.z ? 1 : 0;
+    const stack = cover.stack(x, z), last = stack.length - 1;
     if (side === WALL_SIDE.lid) {
-      const under = cover.under(x, (ya + yb + yc) / 3, z, n[i * 4 + 1]! < -32000), above = under + 1;
-      const covered = above <= last && cover.over(above, x, z, BESIDE_WALL) && cover.over(above, x + (xa - x) * 0.6, z + (za - z) * 0.6, BESIDE_WALL) && cover.over(above, x + (xb - x) * 0.6, z + (zb - z) * 0.6, BESIDE_WALL) && cover.over(above, x + (xc - x) * 0.6, z + (zc - z) * 0.6, BESIDE_WALL);
+      const under = cover.under(x, (ya + yb + yc) / 3, z, n[i * 4 + 1]! < -32000), above = stack[stack.indexOf(under) + 1] ?? -1;
+      const covered = above >= 0 && cover.over(above, x, z, BESIDE_WALL) && cover.over(above, x + (xa - x) * 0.6, z + (za - z) * 0.6, BESIDE_WALL) && cover.over(above, x + (xb - x) * 0.6, z + (zb - z) * 0.6, BESIDE_WALL) && cover.over(above, x + (xc - x) * 0.6, z + (zc - z) * 0.6, BESIDE_WALL);
       bits = 1 << (covered ? above * 2 : under * 2 + 1);
     } else if (x1 >= min.x && x0 <= max.x && z1 >= min.z && z0 <= max.z) {
       const low = Math.min(ya, yb, yc), high = Math.max(ya, yb, yc), level = high - low < 0.02;
-      if (low < pieces[0]!.slice.high) bits |= 1;
+      if (low < pieces[stack[0]! * 2]!.slice.high) bits |= 1 << stack[0]! * 2;
       for (let k = 1; k <= last + 1; k++) {
-        const { slice } = pieces[k * 2 - 1]!;
+        const below = stack[k - 1]! * 2 + 1, own = stack[k]!, { slice } = pieces[below]!;
         if (high <= slice.low || low >= slice.high) continue;
         if (k <= last && side !== WALL_SIDE.none) {
           // The shader parts a wall that runs on past the storey over it.
@@ -251,16 +281,16 @@ export function sortInto({ positions: p, normals: n, indices, ranges }: PackedBa
             let near = Infinity, far = -Infinity;
             for (let e = 0; e < 3; e++) {
               const [px, pz, qx, qz] = e === 0 ? [xa, za, xb, zb] : e === 1 ? [xb, zb, xc, zc] : [xc, zc, xa, za], steps = Math.max(1, Math.ceil(Math.max(Math.abs(qx - px), Math.abs(qz - pz)) / EVERY));
-              for (let s = 0; s < steps; s++) { const away = cover.away(k, px + (qx - px) * s / steps - ox * back, pz + (qz - pz) * s / steps - oz * back, back > 0); near = Math.min(near, away); far = Math.max(far, away); }
+              for (let s = 0; s < steps; s++) { const away = cover.away(own, px + (qx - px) * s / steps - ox * back, pz + (qz - pz) * s / steps - oz * back, back > 0); near = Math.min(near, away); far = Math.max(far, away); }
             }
-            if (near < WALL_EDGE + BLUR) bits |= 1 << k * 2;
-            if (far > WALL_EDGE - BLUR) bits |= 1 << k * 2 - 1;
+            if (near < WALL_EDGE + BLUR) bits |= 1 << own * 2;
+            if (far > WALL_EDGE - BLUR) bits |= 1 << below;
           }
           continue;
         }
-        // The top of what stands lower may run up to a storey without being part of it.
-        const stands = k <= last && (level ? cover.over(k, x, z, BESIDE_WALL * 2) : cover.over(k, x, z, FIXED) || cover.over(k, xa, za, FIXED) || cover.over(k, xb, zb, FIXED) || cover.over(k, xc, zc, FIXED));
-        bits |= 1 << (stands ? k * 2 : k * 2 - 1);
+        // The top of what stands lower may run up to a storey without being part of it. Snow on the ground never is, or torn pieces of it hang before the walls where the earth is cut away.
+        const stands = k <= last && (kind === 'snow' ? low > pieces[own * 2]!.slice.floor - 0.05 && cover.over(own, x, z, BESIDE_WALL * 2) : level ? cover.over(own, x, z, BESIDE_WALL * 2) : cover.over(own, x, z, FIXED) || cover.over(own, xa, za, FIXED) || cover.over(own, xb, zb, FIXED) || cover.over(own, xc, zc, FIXED));
+        bits |= 1 << (stands ? own * 2 : below);
       }
     }
     into[t] = bits;
@@ -303,7 +333,10 @@ export class OpenHome implements Disposable {
   readonly group = new Group();
   private readonly scope = new ResourceScope();
   private readonly parts: Part[];
+  /** What stands and lies on the ground close beside a home in a hill. The home's own pieces would cut it off at the height of their floors. */
+  private readonly yard: Part | null;
   private readonly region: Region;
+  private readonly lifts: readonly number[];
   private readonly cover: Cover;
   private readonly middle = new Vector3();
   /** Heights of the walls to the south, east, north and west. */
@@ -316,43 +349,71 @@ export class OpenHome implements Disposable {
   private readonly glow = new Spring(0);
   private readonly focus = new Spring(0, 0, 9, 0.95);
   /** Where the plane is, as a share of the home's length; past 1 it cuts nothing. */
-  private readonly cut = new Spring(1.1, 1.1, 9, 0.95);
+  private readonly cut = new Spring(CLOSED_CUT, CLOSED_CUT, 9, 0.95);
   private axis: HomeCut['axis'] = 'x';
   private flip = false;
   private view: HomeView = { mode: 'whole' };
+  /** The hill before the rooms, where the home stands in one, and whether its cut changed with the last update. */
+  readonly earth: EarthCut | null;
+  dug = false;
+  private readonly covers: DataTexture | null;
+  /** What stands on the ground near the home, and which of it is gone with the earth: a car is there or not, never half of one. */
+  private readonly things: readonly Thing[];
+  private readonly lost = new Set<Thing>();
+  /** The index buffers of what stands around the home and close beside it, one a batch for each, as they are drawn and as they were. */
+  private readonly standing: ({ drawn: BufferAttribute; all: PackedBatch['indices'] } | null)[] = [];
 
   constructor(private readonly plan: HomePlan, private readonly closed: readonly { mesh: Mesh; batch: PackedBatch }[], private readonly materials: HomeMaterials, private readonly carried: readonly { object: Object3D; at: Vector3 }[] = []) {
     this.group.name = 'open';
     this.group.visible = false;
     this.region = regionOf(plan);
-    this.cover = new Cover(plan);
+    this.lifts = liftsOf(plan.storeys);
+    const { ground } = plan, land = ground.kind === 'lot' && ground.land ? createGround(ground) : null;
+    // The land has a hole under garden steps, which lie on it all the same.
+    const holes = ground.kind === 'lot' ? ground.cuts.filter(({ bank, water }) => bank === 0 && !water) : [];
+    this.cover = new Cover(plan, land ? (x, y, z) => y - land(x, z) < FOOT || holes.some(({ outline }) => insideOutline(outline, x, z)) : undefined);
+    // Only a lot that is not level can hide a storey.
+    this.earth = ground.kind === 'lot' && land ? EarthCut.of(plan.storeys, plotOf(ground), land, ground.cuts) : null;
     this.buildings = (plan.neighbours ?? []).map((box) => ({ box, down: new Spring(0, 0, 6.5, 0.95), clear: Infinity }));
-    this.parts = piecesOf(plan.storeys).map((piece) => ({ ...piece, lift: new Spring(0), shown: new Spring(1, 1, 8, 0.95), sight: new Sight([]), meshes: [] }));
-    const shares = closed.map(({ batch }) => sortInto(batch, this.parts, this.cover, this.region));
-    this.parts.forEach((part, i) => {
+    const part = (piece: Piece): Part => ({ ...piece, lift: new Spring(0), shown: new Spring(1, 1, 8, 0.95), sight: new Sight([]), meshes: [] });
+    this.parts = piecesOf(plan.storeys).map(part);
+    this.yard = this.earth ? part({ storey: 0, lid: false, slice: { low: GROUND, high: -GROUND, floor: 0, lift: 0, shown: 1, sunk: false } }) : null;
+    const { min, max } = this.region, aground = this.earth && land ? onGround(closed.map(({ batch }) => batch), (x, z) => x > min.x - YARD && x < max.x + YARD && z > min.z - YARD && z < max.z + YARD && !this.cover.any(x, z), land) : [], shares = closed.map(({ batch }, j) => sortInto(batch, this.parts, this.cover, this.region, aground[j]));
+    // A wall that holds the ground is no thing: gone as a whole it would leave the turf standing upright. It ends where the earth behind it does.
+    const { earth, cover } = this, held = ground.kind === 'lot' ? (ground.land?.pads ?? []).filter((p) => p.wall).map(({ rect, poly }) => new OutlineField(poly ?? outlineOf(rect!), HOLDS)) : [];
+    const around = (yard: boolean): (Share | null)[] => shares.map((share) => share[yard ? this.parts.length : 0] ?? null);
+    this.things = earth ? thingsIn([...around(false), ...around(true)].map((own, j) => { const { batch } = closed[j % closed.length]!; return own ? { kind: batch.kind, positions: batch.positions, normals: batch.normals, indices: own.indices } : null; }), (x, z) => x > earth.x0 - LARGEST && x < earth.x1 + LARGEST && z > earth.z0 - LARGEST && z < earth.z1 + LARGEST && !cover.over(0, x, z, BESIDE_WALL) && !held.some((o) => Math.abs(o.at(x, z)) < HOLDS), land ?? undefined) : [];
+    this.pieces.forEach((part, i) => {
       part.sight = new Sight(shares.flatMap((share) => share[i]?.ranges ?? []));
-      closed.forEach(({ mesh, batch }, j) => { const own = shares[j]![i]; if (own) part.meshes.push(this.draw(mesh, batch, own, part)); });
+      closed.forEach(({ mesh, batch }, j) => { const own = shares[j]![i]; if (own) part.meshes.push(this.draw(mesh, batch, own, part)); if (earth && (i === 0 || part === this.yard)) this.standing.push(own ? { drawn: part.meshes.at(-1)!.geometry.index!, all: own.indices } : null); });
     });
-    const { min, max } = this.region, { cutaway } = materials;
+    const { cutaway } = materials;
     this.middle.set((min.x + max.x) / 2, (plan.storeys[0]!.floor + plan.storeys.at(-1)!.ceiling) / 2, (min.z + max.z) / 2);
     cutaway.region.value.set(min.x, min.z, max.x, max.z);
-    const covers = this.cover.map(this.region);
+    const covers = this.covers = this.cover.map(this.region, this.earth ? 1 : 0);
     if (covers) {
       cutaway.covers.value = covers;
       // A map that stays bound would be sent to the graphics card again by the next home.
-      this.scope.defer(() => { if (cutaway.covers.value === covers) cutaway.covers.value = cutaway.noCover; covers.dispose(); });
+      this.scope.defer(() => { if (cutaway.covers.value === covers) cutaway.covers.value = cutaway.noCover; cutaway.dug.value.set(0, 0, 0, 0); covers.dispose(); });
     }
     this.place();
   }
 
+  /** The pieces of the home, and what stands on the ground beside it. */
+  private get pieces(): readonly Part[] { return this.yard ? [...this.parts, this.yard] : this.parts; }
   get opened(): boolean { return this.group.visible; }
   get mode(): HomeViewMode { return this.view.mode; }
   /** Which buildings around the lot are out of the way, by their place in the plan: no sunlight falls on them any more, but on the ground they stood on. */
   get cleared(): number[] { return this.buildings.flatMap(({ down }, i) => (down.value > 0.5 ? [i] : [])); }
+  /** How far it is open, for the hill around it. */
+  get opening(): Opening {
+    const { axis, flip, cut: { value: cut } } = this, [low, high] = this.span(axis), through = Math.min(1, Math.max(0, (CLOSED_CUT - cut) / (CLOSED_CUT - 1))), sunk = (i: number): number => Math.min(1, Math.max(0, (FULL - this.walls[i]!.value) / (FULL - STUB)));
+    return { sides: [Math.max(through, sunk(0)), Math.max(through, sunk(1)), Math.max(through, sunk(2)), Math.max(through, sunk(3))], top: this.top, plane: through > 0 ? { axis, flip, at: flip ? high - (high - low) * cut : low + (high - low) * cut } : null };
+  }
   /** Without all that lies beyond the lot, see `Home.alone`. */
-  set alone(on: boolean) { for (const { sight } of this.parts) sight.alone = on; }
+  set alone(on: boolean) { for (const { sight } of this.pieces) sight.alone = on; }
   /** With what lies about while the Core is being set up, see `Home.unpack`. */
-  set unpacking(on: boolean) { for (const { sight } of this.parts) sight.unpacking = on; }
+  set unpacking(on: boolean) { for (const { sight } of this.pieces) sight.unpacking = on; }
   /** What was asked for last. */
   get shown(): Readonly<HomeView> { return this.view; }
   /** The highest storey on show. */
@@ -363,13 +424,13 @@ export class OpenHome implements Disposable {
 
   /** Sends the home toward a view, or with `atOnce` straight there. `eye`: where the viewer is; the ceilings below somebody inside stay where they belong and don't sweep through the room. */
   show(view: HomeView, atOnce = false, eye: Readonly<Vector3> | null = null): void {
-    const { parts, plan, region: { min, max } } = this, last = plan.storeys.length - 1, room = view.room ? plan.rooms.findIndex((r) => r.id === view.room) : -1;
+    const { parts, plan, lifts, region: { min, max } } = this, last = plan.storeys.length - 1, room = view.room ? plan.rooms.findIndex((r) => r.id === view.room) : -1;
     const inside = eye && eye.x > min.x && eye.x < max.x && eye.z > min.z && eye.z < max.z ? eye.y : -Infinity;
     this.view = view;
     if (view.mode !== 'whole') this.swap(true);
     for (const { storey, lid, lift, shown } of parts) {
       const gone = view.mode === 'dollhouse' && (lid || storey > this.top), under = lid && view.mode !== 'floors' && plan.storeys[storey]!.ceiling < inside;
-      lift.target = view.mode === 'floors' ? (lid ? storey + 1 : storey) * APART + (lid && storey === last ? ROOF_APART : 0) : gone && !under ? AWAY + Math.max(0, storey - this.top) * 1.5 : 0;
+      lift.target = view.mode === 'floors' ? (lid ? lifts[storey]! + 1 : lifts[storey]!) * APART + (lid && (storey === last || storeyAbove(plan.storeys, storey) < 0) ? ROOF_APART : 0) : gone && !under ? AWAY + Math.max(0, storey - this.top) * 1.5 : 0;
       shown.target = gone ? 0 : 1;
       if (under && shown.value < 0.5) lift.settle();
     }
@@ -377,9 +438,9 @@ export class OpenHome implements Disposable {
     this.partitions.target = FULL;
     if (view.mode === 'cut') {
       const { axis, at, flip = false } = view.cut ?? { axis: 'x', at: 0.5 };
-      if (axis !== this.axis || flip !== this.flip) { this.axis = axis; this.flip = flip; this.cut.value = 1.1; }
+      if (axis !== this.axis || flip !== this.flip) { this.axis = axis; this.flip = flip; this.cut.value = CLOSED_CUT; }
       this.cut.target = flip ? 1 - at : at;
-    } else this.cut.target = 1.1;
+    } else this.cut.target = CLOSED_CUT;
     if (room >= 0) this.materials.cutaway.room.value = room;
     this.focus.target = room >= 0 && view.mode !== 'whole' ? 1 : 0;
     if (atOnce) {
@@ -406,6 +467,7 @@ export class OpenHome implements Disposable {
     cutaway.focus.value = Math.min(1, Math.max(0, this.focus.value));
     cutaway.cutting.value = this.cut.value > UNCUT ? 0 : 1;
     this.slice();
+    this.dug = this.dig();
     // Closed again: the home's own meshes cost less.
     if (!moving && this.view.mode === 'whole') this.swap(false);
     return moving;
@@ -520,7 +582,7 @@ export class OpenHome implements Disposable {
       const share = Math.min(1, Math.max(0, down.value)), depth = share < 1e-3 ? 0 : share * (box.max[1] - box.min[1] + BELOW);
       this.materials.cutaway.sunk[i] = down.value > 0.5 ? -depth : depth;
     });
-    for (const { slice, lift, shown, sight, meshes } of this.parts) {
+    for (const { slice, lift, shown, sight, meshes } of this.pieces) {
       slice.lift = Math.abs(lift.value) < 1e-4 ? 0 : lift.value;
       slice.shown = shown.value > SOLID ? 1 : Math.max(0, shown.value);
       sight.lift = slice.lift;
@@ -537,7 +599,7 @@ export class OpenHome implements Disposable {
   partAt({ x, y, z }: { x: number; y: number; z: number }): Readonly<Piece> {
     const { region: { min, max }, parts, cover, plan: { storeys } } = this;
     if (x < min.x || x > max.x || z < min.z || z > max.z) return parts[0]!;
-    const storey = Math.max(0, storeys.findLastIndex((_, i) => i > 0 && y > storeys[i - 1]!.ceiling - SEAM && cover.over(i, x, z, FIXED))), roof = cover.roofAt(x, y, z, ON_ROOF);
+    const storey = Math.max(0, storeys.findLastIndex((_, i) => i > 0 && y > (storeys[storeyBelow(storeys, i)]?.ceiling ?? GROUND) - SEAM && cover.over(i, x, z, FIXED))), roof = cover.roofAt(x, y, z, ON_ROOF);
     // What stands low on a lower roof before the wall of a storey, as in a planter, goes with that roof.
     if (roof >= 0 && roof < storey && !cover.over(storey, x, z, BESIDE_WALL) && cover.roofAt(x, y - LOW, z, 0) < 0) return parts[roof * 2 + 1]!;
     return parts[roof >= storey ? roof * 2 + 1 : storey * 2]!;
@@ -553,6 +615,47 @@ export class OpenHome implements Disposable {
     plane.value.set(this.axis === 'x' ? sign : 0, this.axis === 'y' ? sign : 0, this.axis === 'z' ? sign : 0, at * sign);
   }
 
+  /** Takes away the things that have no ground any more, by drawing their triangles as nothing, and puts back those that have it again. */
+  private lose(opening: Opening): void {
+    const { earth, things, lost, standing } = this, touched = new Set<number>();
+    if (!earth) return;
+    for (const thing of things) {
+      const { x0, z0, x1, z1, triangles } = thing, n = Math.ceil((x1 - x0) / THING_STEP) + 1, m = Math.ceil((z1 - z0) / THING_STEP) + 1;
+      let gone = false;
+      for (let i = 0; i < n * m && !gone; i++) gone = earth.gone(x0 + (x1 - x0) * (i % n) / Math.max(1, n - 1), z0 + (z1 - z0) * Math.floor(i / n) / Math.max(1, m - 1), opening);
+      if (gone === lost.has(thing)) continue;
+      if (gone) lost.add(thing); else lost.delete(thing);
+      for (const [batch, own] of triangles) { const { drawn, all } = standing[batch]!; for (const i of own) for (let k = 0; k < 3; k++) drawn.array[i + k] = all[gone ? i : i + k]!; touched.add(batch); }
+    }
+    for (const batch of touched) standing[batch]!.drawn.needsUpdate = true;
+  }
+
+  /** The height of the ground between a viewer and the open rooms, once the home has come to rest: the sides he looks into are cut free. Null where the land lies as it always does. */
+  before(x: number, z: number): number | null {
+    const { earth, opening: { top, plane } } = this;
+    return earth && this.view.mode !== 'whole' ? earth.at(x, z, { sides: [1, 1, 1, 1], top, plane: this.view.mode === 'cut' ? plane : null }) : null;
+  }
+
+  /** Whether a plant at a place has lost its ground to the cut. Another number of cuts than before means that this may have changed. */
+  uprooted(x: number, z: number): boolean { return this.earth !== null && this.opened && this.earth.gone(x, z, this.opening, 0.15); }
+  get cuts(): number { return this.earth?.revision ?? 0; }
+
+  /** Cuts the hill as far as the home is open, and tells the shader what stands on earth that is gone: paths, fences and steps go with it. */
+  private dig(): boolean {
+    const { earth, covers, opening, materials: { cutaway } } = this;
+    if (!earth || !covers) return false;
+    if (!earth.dig(opening)) return false;
+    const n = COVER_PLACES, data = covers.image.data as Uint8Array, start = data.length - n * n, { x0, z0, x1, z1 } = earth;
+    for (let k = 0, i = start; k < n; k++) for (let j = 0; j < n; j++, i++) {
+      const x = x0 + (x1 - x0) * (j + 0.5) / n, z = z0 + (z1 - z0) * (k + 0.5) / n;
+      data[i] = earth.gone(x, z, opening) && !this.cover.over(0, x, z, BESIDE_WALL) ? 255 : 0;
+    }
+    covers.needsUpdate = true;
+    this.lose(opening);
+    cutaway.dug.value.set(x0, z0, 1 / (x1 - x0), 1 / (z1 - z0));
+    return true;
+  }
+
   /** Shows the slices in place of the closed home, or the other way round. */
   private swap(open: boolean): void {
     if (this.group.visible === open) return;
@@ -566,10 +669,11 @@ export class OpenHome implements Disposable {
 
   private draw(source: Mesh, batch: PackedBatch, { indices, ranges }: Share, { slice, sight }: Part): Mesh {
     let { geometry } = source;
-    if (indices !== batch.indices) {
+    const changes = this.things.length > 0 && (slice === this.parts[0]!.slice || slice === this.yard?.slice);
+    if (indices !== batch.indices || changes) {
       geometry = this.scope.own(new BufferGeometry());
       for (const [name, attribute] of Object.entries(source.geometry.attributes)) geometry.setAttribute(name, attribute);
-      geometry.setIndex(new BufferAttribute(indices, 1));
+      geometry.setIndex(new BufferAttribute(changes ? indices.slice() : indices, 1));
       const box = geometry.boundingBox = new Box3();
       for (const { bounds: { min, max } } of ranges) { box.expandByPoint(new Vector3(...min)); box.expandByPoint(new Vector3(...max)); }
       geometry.boundingSphere = box.getBoundingSphere(new Sphere());

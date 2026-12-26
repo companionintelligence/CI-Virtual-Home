@@ -35,8 +35,12 @@ function spirals(count: number): number[] {
   }).flat();
 }
 
+/** Bytes that compiled code can reach, less some for the home itself, and those that a point takes besides its rays. */
+const REACH = 4.0e9, POINT = 560;
+/** Rays that so many points can keep at most: a home among a whole block of others has too many points for all of them. */
+const roomFor = (points: number): number => Math.max(SHARES, Math.floor((REACH / Math.max(1, points) - POINT) / 4 / SHARES) * SHARES);
 export function prepare(scene: Scene, effort: Effort, threads: number): Work {
-  const [kept, last] = [effort.kept, effort.last].map((rays) => Math.ceil(rays / SHARES) * SHARES) as [number, number], n = scene.points, { open, sky, unseen, suns, albedo, glow, grid } = scene, skies = skiesAt(HOURS), one = open * PARTS, light = n * PARTS * 4;
+  const n = scene.points, [kept, last] = [Math.min(effort.kept, roomFor(n)), effort.last].map((rays) => Math.ceil(rays / SHARES) * SHARES) as [number, number], { open, sky, unseen, suns, albedo, glow, grid } = scene, skies = skiesAt(HOURS), one = open * PARTS, light = n * PARTS * 4;
   // Light a point gives back, in the order of the parts, then what it gives off.
   const skin = new Float32Array(n * PARTS);
   for (let p = 0, o = 0; p < n; p++, o += PARTS) {

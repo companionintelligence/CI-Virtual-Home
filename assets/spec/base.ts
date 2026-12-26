@@ -25,6 +25,8 @@ export interface BaseLot {
   ground?: 'lawn' | 'desert' | 'forest' | 'urban' | 'waterfront';
 }
 
+/** plain taps, door knobs and levers: cheap chrome, old brass gone dull, white china, or painted over */
+export type Fittings = 'chrome' | 'old-brass' | 'china' | 'painted';
 export interface BasePalette {
   wall?: Colour;
   trim?: Colour;
@@ -33,6 +35,8 @@ export interface BasePalette {
   /** inside of the exterior walls and the partitions; default: `wall` lifted toward off-white when it is dark */
   interior?: Colour;
   material?: 'stucco' | 'siding' | 'brick' | 'stone' | 'timber' | 'corrugated' | 'glass';
+  /** taps and door knobs, in place of what the style has */
+  fittings?: Fittings;
 }
 
 export interface BaseOpening {

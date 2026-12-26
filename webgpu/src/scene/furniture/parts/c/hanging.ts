@@ -132,6 +132,8 @@ export function hang(s: Settler, jobs: readonly Job[]): void {
   };
   for (const j of [...jobs].sort((p, q) => first(q) - first(p))) {
     const { room, item, size: [w, h] } = j, spot = meant(j), low = lower(j, spot), wall = s.backing(room, spot, w, low, low + h);
+    // Where a designer has fitted something in, before a window or on a chimney breast, it stays.
+    if (item.kept === true) { s.put(room, item, spot, low, j.seed, undefined, true); continue; }
     if (item.type === 'curtains') {
       const back = rodWall(s, room, spot, w, low, h), pair = drawn(j, spot, back, low), wide = pair.item.w ?? w;
       drapes.push(pair.spot.moved(0, 0.1 - back).box(wide + 0.08, 0.2, pair.low, low + h));

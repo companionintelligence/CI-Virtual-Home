@@ -6,6 +6,10 @@ import type { CastingFamily, Story } from '../../../assets/story/types.ts';
 import { apartmentIds, unitOf, unitSpec } from '../../../scripts/apartment-unit.mts';
 import { readPlan, roomLabel } from '../../../scripts/story/lib/plan-map.mts';
 import type { Plan } from '../../../scripts/story/lib/plan-map.mts';
+import { aboutOf } from './acts.ts';
+import { castIn, designs, houseFile } from './designs.ts';
+import { livedIn } from './lived.ts';
+import { fits, lifeAt } from './lives.ts';
 import { ROOT, exists, readJson } from './repo.ts';
 import { oneSpace, shortStyle } from './words.ts';
 
@@ -58,7 +62,6 @@ const ROLE: Record<string, string> = {
   baby: 'Baby', grandparent: 'Grandparent', housemate: 'Housemate', visitor: 'Visitor',
 };
 const archetypes = readJson<{ archetypes: Record<string, { label: string }> }>('content/story/personas.json').archetypes;
-const sentenceCase = (text: string): string => text.replace(/^(\S+)(.*)$/, (_, first: string, rest: string) => first + rest.toLowerCase());
 
 /** Every room of the family's own that can be walked into, in the words the page has for it. Two on one storey that share a name are numbered. */
 function placesOf(id: string, spec: Spec, cast: Cast, labels: Record<string, string>, plan: Plan | null, apartments: ReadonlySet<string>): Room[] {
@@ -79,6 +82,7 @@ function load(): Home[] {
   const casting = readJson<{ families: Cast[] }>('content/story/casting.json').families;
   const rows = casting.filter(c => exists(`content/families/${c.slug}.json`))
     .map(cast => ({ cast, file: readJson<Story>(`content/families/${cast.slug}.json`) }))
+    .map(({ cast, file }) => ({ cast: castIn(file.house, cast), file }))
     .filter(({ file }) => houses.has(file.house));
   const lead = new Map<string, number>(showcase.map((s, i) => [s.id, i]));
   rows.sort((a, b) => (lead.get(a.file.house) ?? 99) - (lead.get(b.file.house) ?? 99));
@@ -86,8 +90,8 @@ function load(): Home[] {
   for (const { file } of rows) names.set(file.family.surname, (names.get(file.family.surname) ?? 0) + 1);
 
   return rows.map(({ cast, file }) => {
-    const house = houses.get(file.house)!;
-    const spec = readJson<Spec>(`content/houses/${house.id}.json`);
+    const house = { ...houses.get(file.house)!, ...designs[file.house] };
+    const spec = readJson<Spec>(houseFile(house.id));
     const roomLabels: Record<string, string> = {};
     for (const m of cast.members ?? []) if (m.room && m.roomLabel) roomLabels[m.room] ??= m.roomLabel;
     const plan = readPlan(unitSpec(spec, apartments), roomLabels), places = placesOf(house.id, spec, cast, roomLabels, plan, apartments);
@@ -97,32 +101,36 @@ function load(): Home[] {
     const story = shown && uncloud[shown.id];
     const people = file.members.map((m): Person => {
       const c = cast.members?.find(x => x.id === m.id || x.name === m.name);
+      const detail = aboutOf(house.id, m.id);
       const archetype = m.archetype ?? c?.archetype ?? '';
       return {
         id: m.id, name: m.name, age: m.age, colour: m.colour, archetype,
         role: (archetype && archetypes[archetype]?.label) || ROLE[m.role] || m.role,
-        work: m.work ? oneSpace(m.work) : '', bio: m.profile?.bio ? oneSpace(m.profile.bio) : '',
-        room: c?.roomLabel ?? sentenceCase(oneSpace(c?.room ?? '')), roomKey: c?.room ?? '',
+        work: m.work ? oneSpace(m.work) : '', bio: [m.profile?.bio && oneSpace(m.profile.bio), detail].filter(Boolean).join(' '),
+        room: c?.roomLabel ?? roomLabel(c?.room ?? ''), roomKey: c?.room ?? '',
         place: placed(c?.room, c?.level),
         agent: m.companion && { runtime: m.companion.runtime, job: oneSpace(m.companion.job), limits: oneSpace(m.companion.limits) },
       };
     });
-    const family: Family = {
+    const told: Family = {
       slug: file.slug, surname: file.family.surname, title, file, people, roomLabels,
       label: names.get(file.family.surname)! > 1 ? `${title} of ${file.family.address.place}` : title,
       tagline: oneSpace(file.family.tagline), story: oneSpace(file.family.story),
       address: `${file.family.address.line}, ${file.family.address.place}`,
       coreRoom: cast.coreSpot?.room ?? '', coreLevel: cast.coreSpot?.level ?? '', corePlace: placed(cast.coreSpot?.room, cast.coreSpot?.level), narrated: exists(`content/families/${file.slug}.voice.json`),
     };
-    const apartment = apartments.has(house.id);
+    const apartment = apartments.has(house.id), life = lifeAt(house.id), family = life ? livedIn(told, life) : told;
+    // The list of moments is made with the pictures (pnpm site:houses). It counts where the walk tells this life; where it still tells the old story, no room is known for a scene.
+    if (life && indoors[house.id]) { const made = indoors[house.id].moments; indoors[house.id] = { ...indoors[house.id], moments: Object.fromEntries(life.scenes.flatMap(s => (fits(life) && made[s.id] ? [[s.id, made[s.id]]] : []))) }; }
     return {
-      id: house.id, name: displayName(house), apartment, style: oneSpace(house.style ?? ''), short: shortStyle(house.style),
+      id: house.id, name: designs[house.id]?.name ?? displayName(house), apartment, style: oneSpace(house.style ?? ''), short: shortStyle(house.style),
       // As many as the 3D home parts into. The house list counts every level, a landing two steps up and a sunken garage too.
       storeys: apartment && plan ? plan.levels.length : indoors[house.id]?.storeys.length ?? house.storeys ?? 1,
       areaSqm: house.areaSqm ?? 0, rooms: plan ? plan.levels.reduce((n, l) => n + l.rooms.length, 0) : 0,
       plan, places, family,
       feature: shown && story && {
-        beat: shown.beat, hook: shown.hook, description: shown.description, film: `portal/uncloud/${shown.id}.mp4`,
+        // The film shows the old story; the walk opens at the scene that has the same app, or at the first one with an app.
+        beat: life ? (life.scenes.find(s => s.app === story.slug) ?? life.scenes.find(s => s.app) ?? life.scenes[0]).id : shown.beat, hook: shown.hook, description: shown.description, film: `portal/uncloud/${shown.id}.mp4`,
         person: story.person, app: story.app, appId: story.slug, alternative: story.alternative,
         question: story.question, action: story.action, payoff: story.payoff,
       },

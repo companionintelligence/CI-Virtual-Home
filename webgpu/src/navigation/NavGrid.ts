@@ -5,7 +5,7 @@ import type { WalkSpace } from './WalkSpace';
 
 type Rect = Walkable['rect'];
 
-const CELL = 0.2;
+export const CELL = 0.2;
 /** Pockets smaller than this, such as the middle of a kitchen island, are not places to go, in square metres. */
 const POCKET = 1.5;
 /** Corners no larger than this may be shut off by furniture: a place this many metres further away that one can leave on foot is better. */
@@ -13,12 +13,15 @@ const CORNER = 6, DETOUR = 1.2;
 /** Gaps between furniture hold fewer places than this. */
 const GAP = 10;
 /** Steps up to this height are taken in passing; for one metre of height above it people would rather walk this many metres more, as to the foot of a stair. */
-const EASY = 0.3, CLIMB = 8;
+export const EASY = 0.3, CLIMB = 8;
 
 function around(rects: readonly Rect[]): Rect {
   const x = Math.min(...rects.map((r) => r.x), Infinity), z = Math.min(...rects.map((r) => r.z), Infinity);
   return rects.length === 0 ? { x: 0, z: 0, w: 0, d: 0 } : { x, z, w: Math.max(...rects.map((r) => r.x + r.w)) - x, d: Math.max(...rects.map((r) => r.z + r.d)) - z };
 }
+
+/** The places of a net as flat arrays, for whoever goes over all of them: x, y and z of each, its cell, and the first place of each cell, row after row from the north-west corner. */
+export interface Net { places: Float32Array; cellOf: Uint32Array; first: Uint32Array; roomy: Uint8Array; wide: number; deep: number; x0: number; z0: number }
 
 /** Every place in a home where a visitor can stand, about 0.2 m apart on each storey, and how they connect on foot. */
 export class NavGrid {
@@ -27,7 +30,7 @@ export class NavGrid {
   private cellOf = new Uint32Array(0);
   /** First place of each cell; the last entry is the total. */
   private readonly first: Uint32Array;
-  /** 1 where nothing solid is near, so neighbors need no further check. */
+  /** 1 where nothing solid is near, so neighbors at the same height need no further check; 2 where that is open ground, at any height. */
   private roomy = new Uint8Array(0);
   /** Which connected area each place belongs to, and how many places that has. */
   private area = new Int32Array(0);
@@ -46,6 +49,9 @@ export class NavGrid {
   }
 
   get count(): number { return this.places.length / 3; }
+  get net(): Net { const { places, cellOf, first, roomy, wide, deep, x0, z0 } = this; return { places, cellOf, first, roomy, wide, deep, x0, z0 }; }
+  /** Visits every place that can be walked to straight from this one. */
+  beside(i: number, visit: (place: number, diagonal: boolean) => void): void { this.around(i, (n, diagonal) => { if (this.linked(i, n)) visit(n, diagonal); }); }
 
   /** Finds the places and joins them, in pieces of less than a millisecond or so. */
   *build(): Generator<void, void> {
@@ -55,7 +61,7 @@ export class NavGrid {
         first[cell] = cellOf.length;
         const x = this.x0 + (i + 0.5) * CELL, z = this.z0 + (j + 0.5) * CELL;
         for (const y of space.floorsAt(x, z)) {
-          if (!space.blocked(x, z, y)) { places.push(x, y, z); cellOf.push(cell); roomy.push(space.blocked(x, z, y, RADIUS + 0.2) ? 0 : 1); continue; }
+          if (!space.blocked(x, z, y)) { places.push(x, y, z); cellOf.push(cell); roomy.push(space.blocked(x, z, y, RADIUS + 0.2) ? 0 : space.open(x, z, y) ? 2 : 1); continue; }
           // A narrow doorway can fall between two cell centers; the free spot is then a little to the side.
           const [px, pz] = space.beside(x, z, y), floor = space.floorAt(px, pz, y);
           if (floor === null || Math.abs(px - x) > CELL / 2 || Math.abs(pz - z) > CELL / 2 || space.blocked(px, pz, floor)) continue;
@@ -133,7 +139,8 @@ export class NavGrid {
     return this.straighten(this.straighten([from, ...chain.map((i) => this.place(i)), ...(exact ? [to] : [])]));
   }
 
-  private closest([x, y, z]: Vec3, reach: number, accept?: (place: number) => boolean): number {
+  /** The number of the place that `nearest` finds, or -1. */
+  closest([x, y, z]: Vec3, reach: number, accept?: (place: number) => boolean): number {
     let best = -1, least = Infinity;
     const { places: p, area, shut, first, wide, deep } = this, from = (v: number): number => Math.max(0, Math.floor((v - reach) / CELL)), to = (v: number, end: number): number => Math.min(end, Math.floor((v + reach) / CELL) + 1);
     const i0 = from(x - this.x0), i1 = to(x - this.x0, wide), j1 = to(z - this.z0, deep);
@@ -155,7 +162,14 @@ export class NavGrid {
   }
 
   private linked(a: number, b: number): boolean {
-    return (this.roomy[a] === 1 && this.roomy[b] === 1 && Math.abs(this.places[a * 3 + 1]! - this.places[b * 3 + 1]!) < 0.05) || this.space.clear(this.place(a), this.place(b));
+    const near = this.roomy[a]! > 0 && this.roomy[b]! > 0 && (this.roomy[a]! + this.roomy[b]! === 4 || Math.abs(this.places[a * 3 + 1]! - this.places[b * 3 + 1]!) < 0.05);
+    return (near && !(this.space.relief && this.corner(a, b))) || this.space.clear(this.place(a), this.place(b));
+  }
+
+  /** Whether the way between two places leads across the corner of something nobody can stand on, such as the end of a bank. */
+  private corner(a: number, b: number): boolean {
+    const { cellOf, first, wide } = this, p = cellOf[a]!, q = cellOf[b]!, i = p % wide, k = q % wide, bare = (cell: number): boolean => first[cell] === first[cell + 1];
+    return i !== k && p - i !== q - k && (bare(p - i + k) || bare(q - k + i));
   }
 
   /** A* over the places, a little wary of squeezing past things. `left` is at most what remains to the goal, in metres. */
@@ -173,7 +187,7 @@ export class NavGrid {
       }
       this.around(i, (n) => {
         if (done[n] === 1) return;
-        const next = cost[i]! + Math.hypot(p[n * 3]! - p[i * 3]!, p[n * 3 + 2]! - p[i * 3 + 2]!) * (this.roomy[n] === 1 ? 1 : 2) + Math.max(0, Math.abs(p[n * 3 + 1]! - p[i * 3 + 1]!) - EASY) * CLIMB;
+        const next = cost[i]! + Math.hypot(p[n * 3]! - p[i * 3]!, p[n * 3 + 2]! - p[i * 3 + 2]!) * (this.roomy[n]! > 0 ? 1 : 2) + Math.max(0, Math.abs(p[n * 3 + 1]! - p[i * 3 + 1]!) - EASY) * CLIMB;
         if (next >= cost[n]! - 1e-6 || !this.linked(i, n)) return;
         cost[n] = next; came[n] = i;
         heap.push(n, next + left(n));

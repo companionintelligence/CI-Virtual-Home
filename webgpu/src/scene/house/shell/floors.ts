@@ -1,5 +1,5 @@
 import type { Rect } from '../../schema/HomeSpec';
-import { contains, type House, type HouseRoom } from '../context';
+import { contains, standsOn, type House, type HouseRoom } from '../context';
 import { SLAB, WALL_IN, WALL_OUT } from '../metric';
 import { roofsOf } from '../roofs/model';
 import { ceilingWells } from '../roofs/placed';
@@ -80,8 +80,9 @@ export function layGround(house: House, interior: Interior, { slots }: Edging): 
     const a = wallPoint(h.run, h.at - h.w / 2, 0, 0), z = wallPoint(h.run, h.at + h.w / 2, 0, WALL_OUT + 0.05);
     walkable.push({ rect: { x: Math.min(a[0], z[0]), z: Math.min(a[2], z[2]), w: Math.abs(z[0] - a[0]), d: Math.abs(z[2] - a[2]) }, y: h.sill });
   }
-  // Ceilings with no storey over them.
-  const light = ceilingWells(roofsOf(house), level), over = house.levels.filter((o) => o !== level && Math.abs(o.floor - level.top) < 0.4).flatMap((o) => o.spec.footprint), all = [...footprint, ...over, ...light, ...level.rooms.map((r) => r.bounds)];
+  if (level.spec.lookout) return;
+  // Ceilings with no storey over them, or one that stands on the roof.
+  const light = ceilingWells(roofsOf(house), level), over = house.levels.filter((o) => standsOn(o, level)).flatMap((o) => (o.spec.aloft ? wellsOf(house, o) : o.spec.footprint)), all = [...footprint, ...over, ...light, ...level.rooms.map((r) => r.bounds)];
   // Where one room has no ceiling, those beside it end at the walls between them.
   const uneven = level.rooms.some((r) => r.indoor && /vault|glass|double/.test(r.spec.ceiling?.kind ?? '')), ux = cuts([...edges(all, 'x', [-WALL_IN, 0, WALL_IN]), ...(uneven ? interior.xs : [])]), uz = cuts([...edges(all, 'z', [-WALL_IN, 0, WALL_IN]), ...(uneven ? interior.zs : [])]);
   const lid = (x: number, z: number): number => { const v = volumeAt(level, x, z), room = house.airAt(level.id, x, z), kind = room?.spec.ceiling?.kind; return !v || level.spec.knee !== undefined || kind === 'vault' || kind === 'glass' || (kind === 'double' && room!.level === level) || [...over, ...light].some((r) => contains(r, x, z)) ? -1 : Math.min(level.ceiling, wallTop(level, v)); };

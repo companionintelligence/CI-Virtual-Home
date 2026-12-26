@@ -1,3 +1,4 @@
+import { liftsOf } from './walls';
 import { facing, photoTan } from '../navigation/pose';
 import type { Site } from '../navigation/Site';
 import { LENS } from '../navigation/WalkSpace';
@@ -69,7 +70,7 @@ export interface Solids {
 }
 
 const SKY = 0, LAND = 1, HOME = 2, ROOM = 3, YARD = 4, PLANT = 5;
-const CLEAR = new Set(['glass', 'frosted']), TWO_SIDED = new Set(['thin', 'shade', 'flame']);
+const CLEAR = new Set(['glass', 'frosted', 'mist']), TWO_SIDED = new Set(['thin', 'shade', 'flame']);
 const EYE = 1.55;
 const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
 const smooth = (a: number, b: number, x: number): number => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -105,6 +106,9 @@ const HOURS = [8, 9, 10, 11.5, 13, 14.5, 15.5, 16.3, 16.8].map((hour) => ({ hour
 
 /** What is seen all around one place, on a grid of headings and slopes. A picture taken from there is a window onto it. */
 interface Panorama { eye: Vec3; yaw: number; turn: number; columns: number; low: number; step: number; rows: number; far: Float32Array; what: Uint8Array; glass: Uint8Array; item: Int16Array; plane: Int32Array; side: Uint8Array; paved: Uint8Array }
+
+/** Whether a point lies within an outline. */
+const holds = (outline: readonly Readonly<Vec2>[], x: number, z: number): boolean => outline.reduce((odd, [ax, az], i) => { const [bx, bz] = outline[(i + 1) % outline.length]!; return (az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax ? !odd : odd; }, false);
 
 interface Placed { item: PlanItem; index: number; c: number; s: number; size: number }
 
@@ -152,7 +156,7 @@ export class Photographer {
   inspect(shot: Shot, aspect: number): { faults: string[]; why: Record<string, number> } {
     if (shot.pitch) return this.inspectAloft(shot, aspect);
     const { eye } = shot, room = this.roomAt(eye), faults: string[] = [], { space, air } = this.site;
-    const floor = space.floorBelow(eye[0], eye[2], eye[1]) ?? this.site.ground(eye[0], eye[2]), high = eye[1] - floor;
+    const floor = Math.max(space.floorBelow(eye[0], eye[2], eye[1]) ?? this.site.ground(eye[0], eye[2]), this.lake(eye[0], eye[2])), high = eye[1] - floor;
     if (high < 1.2 || high > (room ? 1.75 : 2.6)) faults.push(`eyes ${high.toFixed(2)} m above the floor`);
     if (space.blocked(eye[0], eye[2], eye[1], 0.18, LENS)) faults.push('something touches the lens');
     if (!room && !air.indoors(eye) && overgrown(this.plants, eye)) faults.push('stands in a plant');
@@ -180,7 +184,7 @@ export class Photographer {
   }
 
   /** Metres the roof rises when the floors part. */
-  get raised(): number { return this.plan.storeys.length * APART + ROOF_APART; }
+  get raised(): number { return liftsOf(this.plan.storeys).at(-1)! * APART + ROOF_APART; }
 
   /** Where the home is in a picture: its left, top, right and lower end as shares of width and height. `raised`: by how much its roof is lifted. */
   frameOf(shot: Shot, aspect: number, raised = 0): [number, number, number, number] {
@@ -205,7 +209,7 @@ export class Photographer {
     return {
       top: around([...(eaves.length > 0 ? eaves : this.roofs).map(at), ...base]).over, foot, wall: base[nearest]![1] - at([x, highest.ceiling, z])[1],
       storeys: boxes.map((points) => { const { over, under } = around(points.map(at)); return [...over, ...under.slice(1, -1).reverse()]; }),
-      lifts: [...boxes.map((points, i) => lifted(points, i * APART)), lifted(ridge.length > 0 ? ridge : this.roofs, this.raised)],
+      lifts: [...boxes.map((points, i) => lifted(points, liftsOf(this.plan.storeys)[i]! * APART)), lifted(ridge.length > 0 ? ridge : this.roofs, this.raised)],
     };
   }
 
@@ -395,7 +399,8 @@ export class Photographer {
         if (tall.some((g) => { const t = crossing(g, eye, d); return t !== null && t < hit.t - 1; })) hidden++;
       } else if (this.solids.finish(hit.triangle) === 'asphalt') road++;
       else if (this.wet(hit.at[0], hit.at[2])) water++;
-      else if (x > left && x < right && y > top && y < bottom && hit.at[1] > this.site.box.min[1] + 2.5) hidden++;
+      // Not the land itself: beside a home with a cellar that lies high over its lowest floor.
+      else if (x > left && x < right && y > top && y < bottom && hit.at[1] > Math.max(this.site.box.min[1], this.site.ground(hit.at[0], hit.at[2])) + 2.5) hidden++;
     }
     home /= n; road /= n; water /= n; hidden /= n * Math.max(0.05, home);
     const turn = Math.abs(((shot.yaw + 45) % 90) - 45), score = 2 - hidden * 5 - Math.max(0, road - 0.08) * 2 + Math.min(1, water / 0.08) * 0.35 + band(18, 30, 45, 60, turn) * 0.2 + band(28, 34, 38, 44, shot.pitch!) * 0.2;
@@ -451,7 +456,8 @@ export class Photographer {
     for (let c = 0; c < columns; c++) {
       const heading = yaw + (all ? c : c - (columns >> 1)) * turn, d = facing(heading);
       for (let r = 0; r < rows; r++) {
-        const m = low + r * step, l = Math.hypot(1, m), i = c * rows + r, hit = this.first(eye, [d[0] / l, m / l, d[2] / l]);
+        const m = low + r * step, l = Math.hypot(1, m), i = c * rows + r, ray: Vec3 = [d[0] / l, m / l, d[2] / l], hit = this.first(eye, ray), slope = this.site.space.relief?.meets(eye, ray, Math.min(300, hit?.t ?? Infinity)) ?? Infinity;
+        if (slope < (hit?.t ?? Infinity)) { p.far[i] = slope; p.what[i] = LAND; if (this.wet(eye[0] + ray[0] * slope, eye[2] + ray[2] * slope)) p.paved[i] = 2; continue; }
         if (!hit) {
           const down = m < -0.01 ? (eye[1] - this.site.ground(eye[0] + d[0] * 12, eye[2] + d[2] * 12)) / -m : Infinity;
           p.far[i] = down < 300 ? down * l : 1000; p.what[i] = down < 300 ? LAND : SKY;
@@ -559,8 +565,11 @@ export class Photographer {
     return x > min[0] - 1.6 && x < max[0] + 1.6 && z > min[2] - 1.6 && z < max[2] + 1.6 && y > min[1] - 0.6;
   }
 
-  private wet(x: number, z: number): boolean {
-    return this.plan.waters.some(({ outline }) => outline.reduce((odd, [ax, az], i) => { const [bx, bz] = outline[(i + 1) % outline.length]!; return (az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax ? !odd : odd; }, false));
+  private wet(x: number, z: number): boolean { return this.plan.waters.some(({ outline }) => holds(outline, x, z)); }
+  /** The surface of open water beside the home, where one looks from a boat; elsewhere under everything. */
+  private lake(x: number, z: number): number {
+    const { ground } = this.plan;
+    return Math.max(-Infinity, ...(ground.kind === 'lot' ? ground.cuts : []).flatMap(({ water, outline }) => (water && holds(outline, x, z) ? [water.level] : [])));
   }
 
   /** Inside a neighbor's house, a wall or a parked car: most of what is around shows its back. */

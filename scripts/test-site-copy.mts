@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { siteCopy, readable, headingProblems, headCopy, DISCLOSURES } from './story/lib/site-copy.mts';
+import { siteCopy, storyWords, readable, headingProblems, headCopy, DISCLOSURES } from './story/lib/site-copy.mts';
 import { copyReport } from './story/check-copy.mts';
 import { sourceStrings, copiesOf } from './story/lib/ts-strings.mts';
 import { EXTRA_BANS, withExtraBans } from './story/lib/extra-bans.mts';
@@ -271,4 +271,20 @@ test('a pass 1 "replaces" chip meets the banned-phrase rules as a warning, a v3 
   assert.ok(r.warn.some((f) => f.rule === 'cap-parity' && f.at === 'garden-plants.chip1'), 'the parity rule now reads the chip');
   old.beats.find((x) => x.id === 'living-photos')!.service = 'google-photos';
   assert.ok(validateStory(old, fx).errors.some((f) => f.rule === 'cap-parity' && f.at === 'garden-plants.chip1'), 'in a v3 family it is an error');
+});
+
+test('the words of a life are read by the rules on claims, not by those on advertising', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-copy-lives-')), told = ['Alfie sees everything that is red, and simply takes it.', 'Two people in ten minutes before school.', 'Pip sees everything in this house.', 'It orders nothing by itself.', 'It orders the bread by itself.', 'The new book costs $5.'];
+  fs.mkdirSync(path.join(root, 'content', 'lives'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'content', 'lives', 'one.json'), JSON.stringify({ people: [{ companion: { name: 'Pip' } }], told }));
+  const inStory = storyWords(root), page = `The kitchen ${told.join(' ')} The Core simply works.`, may = (rule: string, words: string, from = 0): boolean => inStory(rule, page, page.indexOf(words, from), words.length);
+  assert.ok(may('buzz-simple-claims', 'simply'));
+  assert.ok(!may('buzz-simple-claims', 'simply', page.indexOf('The Core')), 'the same word in our own copy still counts');
+  assert.ok(may('num-minutes', 'in ten minutes'));
+  assert.ok(may('cap-omniscient', 'sees everything'), 'said of a person');
+  assert.ok(!may('cap-omniscient', 'sees everything', page.indexOf('Pip')), 'said of a companion');
+  assert.ok(may('cap-autonomy', 'orders nothing by itself'));
+  assert.ok(!may('cap-autonomy', 'orders the bread by itself'));
+  assert.ok(!may('num-dollar', '$5'), 'a price is a price');
+  fs.rmSync(root, { recursive: true });
 });

@@ -7,7 +7,8 @@ import type { Ctx } from '../context.ts';
 import { appMedia, appName } from '../data/apps.ts';
 import { questionsIn } from '../data/directory.ts';
 import type { Family, Home, Person } from '../data/homes.ts';
-import { appsIn } from '../data/moments.ts';
+import { lifeAt } from '../data/lives.ts';
+import { appsIn, highlights, momentsOf } from '../data/moments.ts';
 import type { Moment, Swap } from '../data/moments.ts';
 import { besides, categoriesOf, familyPairs, kinds, mayCompare, searchWords } from '../data/pairs.ts';
 import { inRoom, list, number, plural } from '../data/words.ts';
@@ -26,13 +27,21 @@ export const pairLine = (ctx: Ctx, id: string, name: string, service?: string): 
 
 /** The question a home's card asks, and where in the tour it is answered. */
 export function invitation(h: Home): { hook: string; line: string; app?: { id: string; name: string; service?: string }; beat?: string } {
+  // In a home that shows its life somebody speaks, and it opens at a scene of theirs in which an app does what was rented before.
+  const life = lifeAt(h.id);
+  if (life) {
+    const m = highlights(h.family, 1)[0] ?? momentsOf(h.family)[0], speaker = life.people.find(p => p.id === m.person?.id && p.says.length) ?? life.people[0];
+    return { hook: `${speaker.name}: “${speaker.says[0]}”`, line: m.body, beat: m.id, ...(m.appId && { app: { id: m.appId, name: appName(m.appId), ...(m.against[0] && { service: m.against[0] }) } }) };
+  }
   if (h.feature) return { hook: h.feature.hook, line: h.feature.description, beat: h.feature.beat, app: { id: h.feature.appId, name: h.feature.app, service: besides(h.feature.appId, [h.feature.alternative]) } };
   const q = questionsIn(h.id)[0];
   return q ? { hook: q.hook, line: useFor(q), beat: q.beat, app: { id: q.id, name: q.name, service: besides(q.id, q.alternatives) } } : { hook: h.family.tagline, line: '' };
 }
+/** An app told beside a stop needs its name in the address; the stop of a film and the scene of a life have their own. */
+export const appIn = (h: Home, app?: string): string | undefined => (h.feature || lifeAt(h.id) ? undefined : app);
 const into = (ctx: Ctx, h: Home): string => {
   const i = invitation(h);
-  return tour(ctx, { home: h.id, family: h.family.slug, beat: i.beat, app: h.feature ? undefined : i.app?.id });
+  return tour(ctx, { home: h.id, family: h.family.slug, beat: i.beat, app: appIn(h, i.app?.id) });
 };
 
 /** A home in the gallery. The name is the link and covers the card; the way into the 3D tour and the family sit above it. */
@@ -55,10 +64,10 @@ export const swapRow = (ctx: Ctx, service: string, app: { id: string; name: stri
     ? html`<label class="swap-rent"><input class="needs-js" type="radio" name="rent" value="${answer}" autocomplete="off"><span>${service}</span></label>` : html`<span class="swap-rent">${service}</span>`}
   ${where && html`<span class="swap-where">${where}</span>`}
 </li>`;
-export const ledger = (rows: Part, o: { short?: boolean } = {}): Html => html`<div class="ledger${o.short ? ' ledger-short' : ''}">
+export const ledger = (rows: Part, o: { short?: boolean } = {}): Html => html`<div class="ledger-box"><div class="ledger${o.short ? ' ledger-short' : ''}">
   <p class="ledger-head" aria-hidden="true"><span>Rented</span><span>On the Core now</span>${!o.short && html`<span>See it in a home</span>`}</p>
   <ul>${rows}</ul>
-</div>`;
+</div></div>`;
 /** What one family did without, by the pairs any page may show. */
 export const familyLedger = (ctx: Ctx, h: Home, count = 8): Html => ledger(familyPairs(h.family).slice(0, count).map(p => {
   const beat = p.beats[h.family.slug];

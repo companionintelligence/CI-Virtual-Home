@@ -1,4 +1,5 @@
 // Walks around and through homes and prints what the views cost and what fills the GPU's memory: node scripts/measure.mjs [home | default]... [--tier=2] [--webgl] [--size=1920x1080] [--memory]
+import './help.mjs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';

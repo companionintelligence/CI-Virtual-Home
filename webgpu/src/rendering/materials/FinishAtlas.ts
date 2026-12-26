@@ -4,7 +4,8 @@ import {
 } from 'three/webgpu';
 import { Fn, Loop, bitAnd, float, floor, int, ivec2, outputStruct, screenCoordinate, struct, texture, uniform, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
 import type { Disposable } from '../../core/ResourceScope';
-import { FINISHES, finishIndex, packSwap, through, type FamilyName, type Finish } from './finishes';
+import { placed } from '../tsl/placed';
+import { FINISHES, finishIndex, packPair, packSwap, packWear, through, wearOf, type FamilyName, type Finish } from './finishes';
 import { PATTERNS } from './patterns';
 import { FAMILY_NAMES, createPainter, type PatternPainter } from './patterns/families';
 import { rand, type F, type V2, type V3, type V4 } from './patterns/noise';
@@ -33,7 +34,7 @@ interface SizeClass { texels: number; target: RenderTarget; layers: (Finish | nu
  * table:  0 = repeats per metre along u and v, layer + 1 (negative in the small class), range of the slopes
  *         1 = depth in metres where parallax shows or 0, metalness, units that may swap places (`packSwap`), how many times finer the relief repeats up close; below 0 how far runs of roofing differ in tone
  *         2 = 1 / average color of the face, whether a paint hides the metal
- *         3 = sheen, roughness gained from afar, slow drift of tone, share of light a thin sheet lets through
+ *         3 = sheen and roughness gained from afar (`packPair`), slow drift of tone with what rain and hands leave (`packWear`), share of light a thin sheet lets through, how vivid it may be painted
  */
 export class FinishAtlas implements Disposable {
   readonly table: DataTexture;
@@ -55,12 +56,16 @@ export class FinishAtlas implements Disposable {
     const make = (name: string, size: number): SizeClass => {
       const target = createLayers(size, 2, anisotropy), [color, relief] = target.textures as [Texture, Texture];
       color.name = `finish.${name}.color`; relief.name = `finish.${name}.relief`;
-      return { texels: size, target, layers: [null, null], color: texture(color), relief: texture(relief) };
+      return { texels: size, target, layers: [null, null], color: placed(color), relief: placed(relief) };
     };
     this.classes = [make('large', texels), make('small', texels / 2)];
     FINISHES.forEach((name) => { this.describe(name); });
     this.warm();
   }
+
+  /** Layer of the small class that holds what the weather leaves. It is baked by whoever first asks, and stays. */
+  get weather(): number { return this.weathers ??= this.hold('weather').layer; }
+  private weathers: number | null = null;
 
   /** Texture memory in bytes, mips included. */
   get bytes(): number { return this.classes.reduce((sum, { texels, layers }) => sum + texels * texels * layers.length * 8 * 4 / 3, 0); }
@@ -80,7 +85,10 @@ export class FinishAtlas implements Disposable {
   /** Bakes what is missing. Finishes neither listed nor held stay until their place is needed, so going back to the last home costs nothing. */
   use(names: Iterable<Finish>): void {
     this.wanted = new Set(names);
-    this.bake(this.wanted);
+    // Shaders ask for the weather in the middle of a frame. If the array had to grow then, that frame would lose the textures it is drawn with.
+    if (this.weathers === null) this.held.set('weather', (this.held.get('weather') ?? 0) + 1);
+    this.bake([...this.wanted, 'weather']);
+    this.weathers ??= this.slots.get('weather')!.layer;
   }
 
   dispose(): void {
@@ -97,7 +105,7 @@ export class FinishAtlas implements Disposable {
       1 / spec.size[0], 1 / spec.size[1], slot ? (slot.size === 0 ? slot.layer + 1 : -slot.layer - 1) : 1, spec.steep ?? 1,
       spec.relief ? spec.depth : 0, spec.metalness ?? 0, packSwap(spec), spec.fine ?? 0,
       ...spec.color.map((c) => 1 / c), spec.coated ? 1 : 0,
-      spec.sheen ?? 0, spec.far ?? 0, spec.drift ?? 0.04, through(name),
+      packPair(spec.sheen ?? 0, spec.far ?? 0), packWear(name, spec.drift ?? 0.04), through(name), wearOf(name).vivid,
     ], finishIndex(name) * ROW * 4);
     this.table.needsUpdate = true;
   }

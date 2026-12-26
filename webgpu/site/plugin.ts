@@ -2,13 +2,14 @@ import { createReadStream, existsSync, readFileSync, readdirSync, statSync } fro
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { extname, join, relative, resolve } from 'node:path';
 import { runnerImport, type Plugin } from 'vite';
+import { codeOf } from '../scripts/shares/plugin.ts';
 
 /** site/render.ts. It is loaded, not imported: it runs in Node with the repository's own .mts modules, which this configuration does not compile. */
 interface Renderer {
   routes: readonly string[];
   renderPage(route: string, asset: (source: string, root: string) => string): string | null;
   shortLinks: ReadonlyMap<string, string>;
-  posters(): unknown;
+  posters(): Record<string, object>;
   playerHead(title: string, description: string): string;
   CAMPAIGN: string;
   files(): Record<string, string>;
@@ -21,7 +22,7 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.woff2': 'font/woff2',
 };
 /** The addresses this plugin answers in development: the pages, the short links and the files beside them. test/plugin.test.ts holds the two lists to render.ts. */
-const PAGE = /^\/(?:|index\.html|apps|workplace|404|room-creator|(?:homes|family)(?:\/[\w-]+)?|s\/[\w-]+)\/?$/;
+const PAGE = /^\/(?:|index\.html|apps|workplace|people|county(?:-year)?|user-stories|404|room-creator|(?:homes|family)(?:\/[\w-]+)?|company\/[\w-]+|s\/[\w-]+)\/?$/;
 const BESIDE = new Set(['robots.txt', 'sitemap.xml', '_headers', '_redirects', 'app-links.tsv', 'story/directory.json', 'site.webmanifest']);
 export const answers = (path: string): boolean => PAGE.test(path) || BESIDE.has(path.slice(1));
 
@@ -73,8 +74,8 @@ export function site(): Plugin {
         // While a page of the site is being edited the player still opens, without its poster. A build stops.
         const render = await current().catch((error: unknown) => { if (!developing) throw error; return null; });
         if (!render) return guarded(html);
-        const { posters, playerHead, CAMPAIGN } = render, title = /<title>([^<]*)</.exec(html)?.[1] ?? '', words = /(<meta name="description" content="([^"]*)">)/.exec(html);
-        return guarded(html.replace('portal/campaign.js', CAMPAIGN).replace('<!-- places -->', () => JSON.stringify(posters()).replace(/</g, '\\u003c')).replace(words?.[1] ?? '</title>', found => `${found}\n${playerHead(title, words?.[2] ?? '')}`));
+        const { playerHead, CAMPAIGN } = render, places = Object.fromEntries(Object.entries(render.posters()).map(([id, poster]) => { const code = codeOf(id); return [id, code.length > 0 ? { ...poster, code } : poster]; })), title = /<title>([^<]*)</.exec(html)?.[1] ?? '', words = /(<meta name="description" content="([^"]*)">)/.exec(html);
+        return guarded(html.replace('portal/campaign.js', CAMPAIGN).replace('<!-- places -->', () => JSON.stringify(places).replace(/</g, '\\u003c')).replace(words?.[1] ?? '</title>', found => `${found}\n${playerHead(title, words?.[2] ?? '')}`));
       },
     },
 

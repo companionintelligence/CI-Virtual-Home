@@ -34,3 +34,10 @@ export function arrange(labels: readonly Label[], free: Box, taken: readonly Box
   }
   return forms;
 }
+
+/** Says each name once, where it matters most; the other places with that name keep a dot. The one `ahead` is said whether it has room or not. */
+export function once(named: readonly { id: string; name: string; rank: number }[], forms: ReadonlyMap<string, Form>, ahead: string | null = null): Map<string, Form> {
+  const out = new Map(forms), said = new Set(named.filter((n) => n.id === ahead).map((n) => n.name));
+  for (const { id, name } of [...named].sort((a, b) => b.rank - a.rank)) if (id !== ahead && forms.get(id) === 'words') { if (said.has(name)) out.set(id, 'dot'); said.add(name); }
+  return out;
+}

@@ -14,13 +14,14 @@ import { loadImpostorAtlas, type ImpostorAtlas } from '../scene/FoliageImpostorS
 import { HomeGenerator, type Home } from '../scene/HomeGenerator';
 import type { HomeView } from '../scene/OpenHome';
 import type { ModelSet } from '../scene/models/load';
+import { firstView } from '../scene/firstView';
 import type { PlanRoom } from '../scene/plan';
 import type { Planned } from '../scene/planPlace';
-import { SkyAndLightingSystem, type LightingPreset } from '../scene/SkyAndLightingSystem';
+import { SkyAndLightingSystem, type LightingPreset, type Weather } from '../scene/SkyAndLightingSystem';
 import { DETAIL_LAYER } from '../rendering/layers';
 import { h } from '../ui/dom';
 import { Fade } from '../xr/Fade';
-import { IdlePolicy } from './idle';
+import { IdlePolicy, mayRest } from './idle';
 import { ShadeMeter } from './ShadeMeter';
 import { WHOLE } from './Views';
 
@@ -56,6 +57,8 @@ export class HomeSession implements Disposable {
   readonly nav: NavigationController;
   /** Runs before each frame is drawn: for what moves a scene, such as a story's stop. Returns whether it changed the picture. */
   readonly animators = new Set<(context: FrameContext) => boolean>();
+  /** What moves on its own and is worth a gentler rate, as leaves are: asked before each frame whether it does right now. */
+  readonly living = new Set<() => boolean>();
   /** The headset, which moves the visitor before anything else of a frame happens. */
   vehicle: { update(delta: number, frame: XRFrame | null): void } | null = null;
   /** Stops the picture stays darker than a camera would have it, for a story that turns the lights down. */
@@ -110,6 +113,10 @@ export class HomeSession implements Disposable {
     this.nav = this.scope.own(new NavigationController({ camera: engine.camera, element, overlay: sticks, veil: this.fade }));
     engine.scene.fogNode = this.fog.node;
     this.scope.defer(() => { engine.scene.fogNode = null; });
+    // A tap that moves nothing wakes a phone as well.
+    const touched = (): void => { this.stirred = performance.now(); };
+    element.addEventListener('pointerdown', touched, { passive: true });
+    this.scope.defer(() => { element.removeEventListener('pointerdown', touched); });
     this.scope.defer(this.nav.onMove((motion: Motion) => { this.changed = this.moved = true; if (motion === 'cut') this.cut = true; }));
     this.scope.defer(engine.onFeatures(() => { this.redraw(); this.rebuild(); }));
     this.scope.defer(engine.quality.subscribe(() => this.redraw()));
@@ -212,6 +219,13 @@ export class HomeSession implements Disposable {
     }
     this.lit(chosen);
   }
+  /** An hour with a sky of its own, as a scene of the year has it. The sun goes there where that can be seen. */
+  setSky(sky: Weather): void {
+    this.daytime = sky.hour;
+    const { lighting } = this;
+    if (lighting && this.busy === 0 && !this.immersive && !calm()) lighting.travelTo(sky); else lighting?.apply(sky);
+    this.lit(false);
+  }
   private lit(chosen: boolean): void { this.changed = true; for (const listener of [...this.lightListeners]) listener(chosen); }
 
   setToneMapping(name: ToneMappingName): void { this.engine.setToneMapping(name); this.wake(); }
@@ -293,6 +307,7 @@ export class HomeSession implements Disposable {
 
   dispose(): void {
     this.animators.clear();
+    this.living.clear();
     this.lightListeners.clear();
     this.buildListeners.clear();
     this.viewListeners.clear();
@@ -342,11 +357,14 @@ export class HomeSession implements Disposable {
     do {
       key = built(this.features);
       await this.build(this.features, progress);
+      // The shaders of the picture are built while the rooms are captured, which need their own and hardly any time of the processor.
+      const shaders = this.rehearse();
+      shaders.catch(() => {});
       await this.entire(() => this.home!.probes.prepare(this.engine.scene));
       await this.bake((share) => progress(0.35 + share * 0.6));
+      await shaders;
       if (key !== built(this.features)) continue;
       this.passes();
-      await this.rehearse();
       await this.settle();
     } while (key !== built(this.features));
     progress(1);
@@ -365,7 +383,7 @@ export class HomeSession implements Disposable {
       this.pipeline = null;
       this.rig?.scope.dispose();
       const scope = new ResourceScope();
-      const lighting = scope.own(new SkyAndLightingSystem(engine.renderer, engine.scene, this.fog, this.exposure, { shadowMapSize: features.shadowMapSize, skySize: features.roomProbeSize > 128 ? 256 : 128, clouds: features.clouds }, typeof this.daytime === 'string' ? this.daytime : 'bright-midday'));
+      const lighting = scope.own(new SkyAndLightingSystem(engine.renderer, engine.scene, this.fog, this.exposure, { shadowMapSize: features.shadowMapSize, skySize: features.roomProbeSize > 128 ? 256 : 128, clouds: features.clouds, sunEdges: features.sunEdges }, typeof this.daytime === 'string' ? this.daytime : 'bright-midday'));
       const generator = scope.own(new HomeGenerator(engine.renderer, engine.scene, lighting, this.atlas));
       // Twice: what the first round takes of polished things still shows the rooms at the hour before.
       scope.defer(lighting.onSettled(() => this.home?.probes.invalidate(2)));
@@ -442,10 +460,12 @@ export class HomeSession implements Disposable {
   private async rehearse(): Promise<void> {
     const { engine: { renderer }, nav } = this, home = this.home!;
     if (this.embed || renderer.xr.isPresenting) return;
+    const shaders: Promise<void>[] = [];
     for (const view of [this.opened.mode === 'whole' ? APART : WHOLE, this.opened]) {
       home.open(view, true, nav.viewer);
-      await this.entire(() => this.pipeline!.prepare());
+      shaders.push(this.entire(() => this.pipeline!.prepare()));
     }
+    await Promise.all(shaders);
   }
 
   /** Draws unseen until every material is ready and the picture has come to rest. */
@@ -493,6 +513,7 @@ export class HomeSession implements Disposable {
     rig.lighting.update(delta);
     if (traveling) this.lit(false);
     const open = home.opened;
+    home.asleep = mayRest(this.engine.signals, this.quiet) && !this.engine.renderer.xr.isPresenting;
     home.update(elapsed, nav.viewer, this.engine.renderer.xr.isPresenting ? null : this.engine.camera.getWorldDirection(this.toward));
     // Its walls also make way when only the camera moves.
     const stirs = open !== null && (home.opened !== open || open.update(0, nav.viewer));
@@ -555,16 +576,18 @@ export class HomeSession implements Disposable {
   /** Whether leaves, water, clouds or a fire can be seen, which move although nobody does anything. */
   private alive(): boolean {
     const { nav } = this, plan = this.planned?.plan;
+    if (this.home?.asleep && this.home.resting) return false;
     if (!plan || nav.indoorness < 1) return true;
+    for (const moves of this.living) if (moves()) return true;
     const { camera } = this.engine, { view, matrix, at } = this.sight;
     view.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     const near = ([x, y, z]: readonly [number, number, number], reach: number): boolean => { at.set(x, y, z); return at.distanceToSquared(nav.viewer) < reach * reach && view.planes.every((plane) => plane.distanceToPoint(at) > -1.4); };
-    return plan.glazing.some((pane) => near(pane.center, 16)) || plan.openings.some((o) => near(o.center, 10) && o.rooms.some((id) => plan.rooms.find((r) => r.id === id)?.indoor === false)) || plan.luminaires.some((lamp) => lamp.kind === 'fire' && near(lamp.position, 12));
+    return plan.glazing.some((pane) => near(pane.center, 16)) || plan.openings.some((o) => near(o.center, 10) && o.rooms.some((id) => plan.rooms.find((r) => r.id === id)?.indoor === false)) || plan.luminaires.some((lamp) => lamp.kind === 'fire' && near(lamp.position, 12)) || this.home!.airMoving || this.home!.spots.some(({ at: spot, reach }) => near(spot, reach));
   }
 
   /** The slow swing of an embedded picture around the home's best view. Returns whether it moves. */
   private drift(elapsed: number): boolean {
-    const { camera } = this.engine, view = this.planned?.plan.viewpoint, still = calm();
+    const { camera } = this.engine, view = this.planned && firstView(this.planned.plan), still = calm();
     if (!view) return false;
     const [x, y, z] = view.eye, [tx, ty, tz] = view.target, turn = still ? 0 : Math.sin(elapsed / 60 * 2 * Math.PI) * 0.2, c = Math.cos(turn), s = Math.sin(turn), dx = x - tx, dz = z - tz;
     camera.position.set(tx + dx * c + dz * s, y, tz - dx * s + dz * c);

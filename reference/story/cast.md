@@ -221,3 +221,9 @@ The spec keeps the builders' own room names. These are Sims-era or gendered and 
 - `corner-penthouse` (voss, older-kids, business): A penthouse with an Office, a Library Nook and a 33 m2 Living Room: a lawyer at the standing desk, a shop owner at the writing desk, a gamer in the big room and a learner with a bedroom of her own.
 - `garden-flat` (penhallow, grandparents): A level ground-floor flat with a terrace: the Study holds the Core and the retired solicitor, the Kitchen and the Garden Terrace belong to the cook, and a nine-year-old has the Grandchild's Bedroom with a desk.
 - `walkup-duplex` (rademaker, older-kids): A two-storey flat up its own stair with a 28 m2 Kitchen and Dining room and a Study Landing desk: a teacher at the long table, a developer at the landing desk, a gamer in the Living Room and a learner in Bedroom Two.
+
+## Designed homes
+
+Homes of the WebGPU program (`webgpu/src/scene/homes`) without a file in `content/houses`. The old engine and its counts leave them out; the lives and the new site know them.
+
+- `coastal-hillside`: The Sneath family (`sneath`), 1 Lookout Lane, Kettle Head. Corin 58 collector with Thrift (OpenClaw, v-deep-m); Tilda 54 housemate; Ansel 49 translator; Halima 40 host with Turnstone (Hermes, v-clear-f). The Core is in the Study. One bedroom, a study with a door that shuts, and a glass wall in front of which one person can be alone: a house that three grown siblings can only have in turns. The bedroom is for whoever has the house. Halima sleeps in the storey below, which the size counts and today's drawing does not show yet; until it does, she is found in the great room.

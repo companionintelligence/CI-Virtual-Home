@@ -1,3 +1,4 @@
+import type { LandMesh } from './landscape/lotMesh';
 import type { CoastPlan, Way } from './coast/shape';
 import { PART, WHEN, type Aabb, type Batch, type BatchKind, type Finish, type MeshBuilder, type Vec2, type Vec3, type When, type Zone } from './geometry/MeshBuilder';
 import { chartFlats } from './geometry/flats';
@@ -5,6 +6,8 @@ import { bakeOcclusion, OCCLUSION_DEFAULTS, type OcclusionAtlas } from './geomet
 import { finishIndex } from '../rendering/materials/finishes';
 import { inAtlas, placePrints, type PlacedPrint } from './prints/places';
 import { AFTER, LOOSE, LOT, SETUP } from './portals';
+import type { LandSpec } from './landscape/land';
+import { settle, type Living } from './living/marks';
 import type { PlacedModel } from './models/placing';
 import type { Rect, Side } from './schema/HomeSpec';
 import { FINISH_BITS, WALL_SIDE, storeyAt, topOf, wallSide, type Storey } from './walls';
@@ -38,7 +41,7 @@ export interface Luminaire { zone: Zone; kind: LuminaireKind; position: Vec3; lu
 
 /** A place with its own reflections: a room, or a stretch of garden. */
 export interface PlanRoom {
-  id: Zone; name: string; indoor: boolean; /** In an apartment building: a neighbor's flat or a shop, or a stair that all use. Not set for what the home itself has. */ whose?: 'others' | 'shared'; /** Index of its storey, from the lowest. */ level: number; box: Aabb; /** Where its cubemap is captured: eye height, clear of furniture. */ capture: Vec3;
+  id: Zone; name: string; indoor: boolean; /** What a home designed here calls the use of the room, such as `bed-kid`; the names of its rooms are those of the people who live there. */ program?: string; /** In an apartment building: a neighbor's flat or a shop, or a stair that all use. Not set for what the home itself has. */ whose?: 'others' | 'shared'; /** Index of its storey, from the lowest. */ level: number; box: Aabb; /** Where its cubemap is captured: eye height, clear of furniture. */ capture: Vec3;
 }
 /** The leaf of an inner door: from its hinge to its edge, over the floor. */
 export interface Leaf { from: Vec2; to: Vec2; y: number; high: number }
@@ -46,7 +49,7 @@ export interface PlanOpening { rooms: readonly [Zone, Zone]; center: Vec3; /** H
 export interface Glazing { center: Vec3; width: number; height: number; /** Unit normal pointing outdoors. */ outward: Vec3; zone: Zone }
 
 /** Level floor at `y`, or with `rise` a stair or ramp climbing evenly from `y` at the low end of the axis to `y1` at its high end. */
-export interface Walkable { rect: Rect; y: number; rise?: { axis: 'x' | 'z'; y1: number } }
+export interface Walkable { rect: Rect; y: number; rise?: { axis: 'x' | 'z'; y1: number }; /** The open ground there, as it lies: its height is that of `ground` of the plan, and `y` that of a level lot. */ ground?: true }
 
 export type WaterKind = 'pool' | 'pond' | 'fountain' | 'lake' | 'river' | 'canal' | 'sea';
 export interface WaterPlan {
@@ -55,7 +58,7 @@ export interface WaterPlan {
 }
 
 /** A single tree, shrub or flower. Without a `y` it stands on the ground. */
-export interface Plant { species: string; x: number; z: number; y?: number | undefined; height: number; /** Crown width against the species' usual one. */ spread?: number; turn: number; /** Brightness of its leaves around 1. */ tone: number; leaf?: string; bloom?: string }
+export interface Plant { species: string; x: number; z: number; y?: number | undefined; height: number; /** Crown width against the species' usual one. */ spread?: number; turn: number; /** Brightness of its leaves around 1. */ tone: number; leaf?: string; bloom?: string; /** Leaves that something holds up: a wire, a stem, clipped crowns. */ held?: true }
 /** Blades over an area. `density` is a share of a full lawn. */
 export interface GrassPatch { outline: Vec2[]; holes: Vec2[][]; /** The ground's own height when left out. */ y?: number | undefined; height: number; density: number; kind: 'lawn' | 'meadow' | 'ornamental' | 'reed' }
 
@@ -69,11 +72,13 @@ export interface Anchor { id: string; zone: Zone; at: Vec3; facing: Vec3 }
 /** Where somebody stands who has come into a room: x and z, the way to look and up or down, in radians. */
 export type Landing = readonly [x: number, z: number, yaw: number, pitch: number];
 /** Everything about a home that does not need a GPU. `G` describes the land around it. */
+/** A ball that follows a track again and again; `zone` is the index of its room, or that of the open sky. */
+export interface Roll { zone: number; track: { at: Vec3; /** Seconds from the start. */ t: number }[]; r: number; color: string }
 export interface HomePlan {
   id: string; name: string; seed: number;
   batches: PackedBatch[]; atlas: OcclusionAtlas; prints: PlacedPrint[];
   /** From the lowest up. */ storeys: Storey[];
-  rooms: PlanRoom[]; openings: PlanOpening[]; /** The leaves of inner doors, as they stand open. */ leaves?: Leaf[]; luminaires: Luminaire[]; glazing: Glazing[];
+  rooms: PlanRoom[]; /** The air of bay windows, which belongs to the room behind them. */ nooks?: { outline: Vec2[]; bottom: number; top: number }[]; openings: PlanOpening[]; /** The leaves of inner doors, as they stand open. */ leaves?: Leaf[]; luminaires: Luminaire[]; glazing: Glazing[];
   /** Solid boxes: for walking into, and for blocking sight and sunlight. */
   colliders: Aabb[]; occluders: Aabb[]; /** What hides a room and yet lets light in: windows with their blinds let down. */ screens?: Aabb[]; walkable: Walkable[];
   waters: WaterPlan[]; plants: Plant[]; grass: GrassPatch[]; ground: GroundPlan;
@@ -82,12 +87,20 @@ export interface HomePlan {
   neighbours?: Aabb[];
   /** Where to stand in the rooms, for a window that lies and for one that stands, found by scripts/aim-rooms.mjs in what is really built. */
   landings?: Readonly<Record<string, readonly [lying: Landing, standing: Landing]>>;
+  /** Balls that roll through the home, see `Rolling`. */
+  rolls?: Roll[];
+  /** What moves in it when nobody acts. */
+  living?: Living;
   /** Places kept free for models that the home's file brought along. */
   models?: PlacedModel[];
+  /** The land around it as a mesh, where it was laid out ahead of the drawing: at which detail, see `lotMesh`. */
+  laid?: { detail: number; mesh: LandMesh };
   /** What the sun's shadow map has to cover. */
   bounds: Aabb;
   /** Where the exterior overview starts. */
   viewpoint: { eye: Vec3; target: Vec3 };
+  /** From where the home shows itself best, where that is not from the street: a closed home is seen from there. Whoever comes to its door still comes from the street. */
+  shown?: { eye: Vec3; target: Vec3 };
   /** More places worth a picture, by name. */
   views?: { id: string; name: string; eye: Vec3; target: Vec3 }[];
 }
@@ -96,7 +109,7 @@ export interface HomePlan {
  * Ground dug down to `y` inside an outline. A positive `bank` slopes up outside it and a negative one down inside it, over that many
  * metres; 0 cuts straight down and leaves a hole for something built. `water` stands open in the cut: a lake, a river, the sea.
  */
-export interface GroundCut { outline: Vec2[]; y: number; bank: number; water?: { level: number; edge: 'bank' | 'wall' | 'beach' } }
+export interface GroundCut { outline: Vec2[]; y: number; bank: number; /** How much its bed rises with every metre toward the east and the south, from `y` in the middle of the lot: the bed of a street that climbs. */ fall?: Vec2; water?: { level: number; edge: 'bank' | 'wall' | 'beach' } }
 
 /** The land, as data both threads can turn into the same height function. */
 export type GroundPlan = HillsidePlan | LotPlan;
@@ -108,8 +121,12 @@ export interface HillsidePlan {
 export interface LotPlan {
   kind: 'lot'; seed: number; w: number; d: number; cover: 'lawn' | 'meadow' | 'desert' | 'forest' | 'urban' | 'gravel';
   context: 'suburb' | 'city' | 'forest' | 'desert' | 'waterfront' | 'rural' | 'hillside';
-  street: Side | null; /** Height of the level lot. */ grade: number; cuts: GroundCut[];
+  street: Side | null; /** Height of the level lot. */ grade: number; cuts: GroundCut[]; /** How it lies where it is not level. */ land?: LandSpec; /** Snow or frost on everything outdoors. */ winter?: WinterPlan;
+  /** What floats on its open water and stands high over it, each with half its size. */ afloat?: { at: Vec2; r: number }[];
 }
+
+/** Metres of snow, how hard the frost is, 0 to 1, and a map of the lot with four numbers a place: the share of the snow that lies there, how far it is trodden, the height of what the sky sees, and how much of the morning it lies in the shade. */
+export interface WinterPlan { snow: number; frost: number; map: { x: number; z: number; step: number; w: number; h: number; data: Float32Array<ArrayBuffer> } }
 
 /** The land that belongs to a home. */
 export const plotOf = (ground: GroundPlan): Rect => (ground.kind === 'lot' ? { x: -ground.w / 2, z: -ground.d / 2, w: ground.w, d: ground.d } : ground.plot);
@@ -120,7 +137,7 @@ export const PLAN_LIMITS = { /** Zones a plan may have; open sky is the last ind
 const SHIMMERING = new Set<Finish>(['cedar', 'stucco']);
 
 /** Bakes contact shading and packs a builder's batches, joined across zones: one per storey and kind. `rooms` gives each zone its index. */
-export function packBatches(b: MeshBuilder, rooms: readonly PlanRoom[], { texelsPerMetre = OCCLUSION_DEFAULTS.texelsPerMetre, poolZones = [], luminaires = [], storeys = [], lot = null }: { texelsPerMetre?: number | undefined; poolZones?: readonly Zone[]; luminaires?: readonly Luminaire[]; storeys?: readonly Storey[]; /** What belongs to the home of the open land, see `plotOf`. */ lot?: Rect | null } = {}): Pick<HomePlan, 'batches' | 'atlas' | 'prints'> {
+export function packBatches(b: MeshBuilder, rooms: readonly PlanRoom[], { texelsPerMetre = OCCLUSION_DEFAULTS.texelsPerMetre, poolZones = [], luminaires = [], storeys = [], lot = null }: { texelsPerMetre?: number | undefined; poolZones?: readonly Zone[]; luminaires?: readonly Luminaire[]; storeys?: readonly Storey[]; /** What belongs to the home of the open land, see `plotOf`. */ lot?: Rect | null } = {}): Pick<HomePlan, 'batches' | 'atlas' | 'prints' | 'rolls' | 'living'> {
   if (rooms.length > PLAN_LIMITS.zones) throw new Error(`A home can have at most ${PLAN_LIMITS.zones} zones; this one has ${rooms.length}`);
   chartFlats(b, rooms, lot);
   const atlas = bakeOcclusion(b.charts, b.occluders, { ...OCCLUSION_DEFAULTS, texelsPerMetre }, luminaires), index = new Map(rooms.map((r, i) => [r.id, i])), groups = new Map<string, { level: number; shimmer: boolean; parts: { batch: Batch; zone: number }[] }>();
@@ -131,7 +148,8 @@ export function packBatches(b: MeshBuilder, rooms: readonly PlanRoom[], { texels
     if (group) group.parts.push({ batch, zone }); else groups.set(key, { level, shimmer, parts: [{ batch, zone }] });
   }
   const prints = placePrints(b.prints, printSizes(b));
-  return { atlas, prints, batches: [...groups.values()].map(({ parts, ...group }) => packGroup({ ...group, parts: parts.sort((p, q) => p.zone - q.zone || p.batch.when - q.batch.when) }, atlas, prints, storeys, rooms, lot, b.screens)) };
+  const sorted = [...groups.values()].map((group) => ({ ...group, parts: group.parts.sort((p, q) => p.zone - q.zone || p.batch.when - q.batch.when) })), placed = new Map(sorted.flatMap(({ parts }, batch) => { let first = 0; return parts.map(({ batch: m }) => { const at = { batch, first }; first += m.vertices; return [m, at] as const; }); }));
+  return { atlas, prints, ...(b.rolls.length > 0 && { rolls: b.rolls.map((r) => ({ ...r, zone: index.get(r.zone) ?? PLAN_LIMITS.zones })) }), living: settle(b, placed), batches: sorted.map((group) => packGroup(group, atlas, prints, storeys, rooms, lot, b.screens)) };
 }
 
 /** Metres across each whole picture, the way it is longest and where it is largest. */
@@ -154,7 +172,7 @@ function wallsOf(m: Batch, storeys: readonly Storey[], outdoors: boolean): Uint8
   let first = 0;
   while (first < vertices && n[first * 4 + 3] === 0) first++;
   if (first === vertices || storeys.length === 0) return null;
-  const marked = (mark: number): number => (mark === PART.loose ? WALL_SIDE.none : mark >= PART.building ? mark : mark === PART.within ? WALL_SIDE.within : mark === PART.lid ? WALL_SIDE.lid : mark - PART.lid);
+  const marked = (mark: number): number => (mark === PART.loose ? WALL_SIDE.none : mark >= PART.building ? mark : mark === PART.within ? WALL_SIDE.within : mark === PART.lid ? WALL_SIDE.lid : mark === PART.ground ? WALL_SIDE.ground : mark - PART.lid);
   let wall = first;
   while (wall < vertices && n[wall * 4 + 3] !== PART.wall) wall++;
   if (wall === vertices) return Uint8Array.from({ length: vertices }, (_, i) => marked(n[i * 4 + 3]!));
@@ -281,4 +299,5 @@ interface Bounds { min: [number, number, number]; max: [number, number, number] 
 const nothing = (): Bounds => ({ min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] });
 
 /** The buffers a worker can hand over instead of copying. */
-export const transferables = (plan: HomePlan): ArrayBuffer[] => [...plan.batches.flatMap((b) => [b.positions, b.normals, b.uvs, b.tints, b.occlusion, b.indices].map((a) => a.buffer)), plan.atlas.data.buffer, plan.atlas.slots.buffer];
+export const transferables = (plan: HomePlan): ArrayBuffer[] => [...plan.batches.flatMap((b) => [b.positions, b.normals, b.uvs, b.tints, b.occlusion, b.indices].map((a) => a.buffer)), plan.atlas.data.buffer, plan.atlas.slots.buffer, ...(plan.laid ? buffersOf(plan.laid.mesh) : [])];
+const buffersOf = ({ positions, normals, dug, wood, park, far, lot, beyond, water }: LandMesh): ArrayBuffer[] => [positions, normals, dug, wood, lot, beyond, ...(park ? [park] : []), ...(far ? [far.lie, far.true, far.shape, far.high] : []), ...(water ? [water.positions, water.depth, water.indices] : [])].map((a) => a.buffer as ArrayBuffer);

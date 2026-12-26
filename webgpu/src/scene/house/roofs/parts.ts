@@ -138,11 +138,15 @@ export function trimOf({ palette }: House, m: RoofModel): string {
   if (m.type === 'glass') return '#1b1f24';
   return m.type !== 'flat' && lightnessOf(palette.trim) < 0.5 && lightnessOf(palette.wall) > 0.55 && spread(palette.trim) > 14 ? blend(palette.wall, '#ffffff', 0.62) : palette.trim;
 }
+/** Whether a color is that of bare boards. */
+export function isWood(color: string): boolean { const n = Number.parseInt(color.slice(1), 16), light = lightnessOf(color); return (n >> 16) - (n & 255) > 34 && light > 0.1 && light < 0.72; }
 /** Undersides: stained boards when the spec gives a wood color, painted ones otherwise. */
 export function soffitOf(house: House, m: RoofModel): Surface {
-  const color = m.roof.soffit ?? blend(trimOf(house, m), '#ffffff', 0.2), n = Number.parseInt(color.slice(1), 16), light = lightnessOf(color), wood = m.roof.soffit !== undefined && (n >> 16) - (n & 255) > 34 && light > 0.1 && light < 0.72;
+  const color = m.roof.soffit ?? blend(trimOf(house, m), '#ffffff', 0.2), wood = m.roof.soffit !== undefined && isWood(color);
   return wood ? { finish: 'cedar', color } : m.type === 'flat' ? { finish: 'paint', color } : { finish: 'shiplap', color };
 }
+/** Single tiles of a clay roof, without the picture of whole rows. */
+export const clayOf = (m: RoofModel): Surface => ({ finish: 'clay', color: m.color });
 export const roofingOf = (m: RoofModel): Surface => roofSurface(m.clay ? 'slate' : m.finish, m.color);
 
 /** A strip along an edge, on the side that is kept, from `from` to `w` in from it. */
@@ -154,10 +158,13 @@ export function underside({ b, house, free }: Kit, m: RoofModel, face: RoofFace,
   const f = { ...face, cuts: face.cuts.filter((c) => !c.shallow) };
   const box = (r: Bounds): Convex<EdgeKind> => rectangle(r.x0, r.z0, r.x1, r.z1, ['', '', '', '']), inner = overlap(f.whole, box(m.walls)), carried = m.carriers.map((v) => box(grown(v.bounds, WALL_OUT)));
   // They end at the boards along its open edges.
-  const border = f.side !== null ? LIP + BOARD / 2 : parapetOf(m) > 0 ? 0 : RIM, lips = border > 0 ? free.filter((e) => e.face === face).map((e) => strip({ a: [e.to[0], e.to[2]], b: [e.from[0], e.from[2]] }, border, -0.01)) : [];
+  const halved = SIDES.some((s) => m.roof.ends?.[s] === 'half-hip'), border = m.finish === 'thatch' ? 0.136 : f.side !== null ? LIP + BOARD / 2 : parapetOf(m) > 0 ? 0 : RIM, lips = border > 0 ? free.filter((e) => e.face === face || (halved && e.model === m)).map((e) => strip({ a: [e.to[0], e.to[2]], b: [e.from[0], e.from[2]] }, border, -0.01)) : [];
   const back = raised(f.under, 0.02), eaves = raised(f.under, up), rooms = [...solidsAt(house, back), ...mouths], below = [...solidsAt(house, eaves), ...lips], plain = b.batch(SKY, { finish: 'paint', color: '#6f675c' }), boards = soffitOf(house, m);
+  // Under a wide overhang one sees that glass in a gable stands back from the face of the wall: the boards go on to it.
+  const { x0, z0, x1, z1 } = m.walls, bands = m.carriers.length === 0 || m.roof.rake === undefined ? [] : (m.roof.gableGlass ?? []).filter((s) => m.outside[s] && (m.ends[s] === 'gable' || m.ends[s] === 'high')).map((s) => box({ x0: s === 'E' ? x1 - 0.13 : x0, z0: s === 'S' ? z1 - 0.13 : z0, x1: s === 'W' ? x0 + 0.13 : x1, z1: s === 'N' ? z0 + 0.13 : z1 }));
+  bands.forEach((c, i) => { const part = overlap(f.whole, c); if (part) sheet(b, b.batch(house.yardAt((c.points[0]![0] + c.points[2]![0]) / 2, (c.points[0]![1] + c.points[2]![1]) / 2), boards), visible(f, part, [...below, ...bands.slice(0, i)], SPECK), eaves, false); });
   // Small pieces between them count too: through a gap in the boards one would see the sky.
-  carried.forEach((c, i) => { const part = inner && overlap(inner, c); if (part) sheet(b, plain, visible(f, part, [...rooms, ...carried.slice(0, i)], SPECK), back, false, { bake: false }); });
+  carried.forEach((c, i) => { const part = inner && overlap(inner, c); if (part) sheet(b, plain, visible(f, part, [...rooms, ...bands, ...carried.slice(0, i)], SPECK), back, false, { bake: false }); });
   for (const patch of [...around4(f.whole, m.walls), ...(inner ? [inner] : [])]) {
     const n = patch.points.length, cx = patch.points.reduce((sum, p) => sum + p[0], 0) / n, cz = patch.points.reduce((sum, p) => sum + p[1], 0) / n;
     const seen = visible(f, patch, patch === inner ? [...below, ...carried] : below, SPECK), middle = (ring: readonly Vec2[], c: 0 | 1): number => ring.reduce((sum, p) => sum + p[c], 0) / ring.length;
@@ -182,8 +189,10 @@ function shadeUnder(b: MeshBuilder, m: RoofModel, f: RoofFace, loft: boolean): v
     }
   }
 }
+/** Sheet lead, as it lies in valleys and round large dormers. */
+export const LEAD: Surface = { finish: 'aluminium', color: '#777d80' };
 /** Folded metal in the color of the roof: flashings, valleys, drips. */
-export const metalOf = (m: RoofModel): Surface => (m.finish === 'seam' ? { finish: 'aluminium', color: blend(m.color, '#1c1e20', 0.12) } : { finish: 'paint', color: blend(m.color, '#3d4144', m.finish === 'slate' ? 0.7 : 0.45) });
+export const metalOf = (m: RoofModel): Surface => (m.finish === 'copper' ? { finish: 'patina' } : m.finish === 'zinc' ? { finish: 'aluminium', color: blend(m.color, '#5c6468', 0.3) } : m.finish === 'seam' || m.finish === 'corrugated' ? { finish: 'aluminium', color: blend(m.color, '#1c1e20', 0.12) } : { finish: 'paint', color: blend(m.color, '#3d4144', m.finish === 'slate' ? 0.7 : 0.45) });
 
 /** Cladding of the wall under a side of a roof. */
 export function wallUnder({ house, outside }: Kit, m: RoofModel, side: Side): Surface {

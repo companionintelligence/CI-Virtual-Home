@@ -2,6 +2,7 @@ import { InterpolationSamplingMode, InterpolationSamplingType, MeshPhysicalNodeM
 import { Fn, If, attribute, cameraPosition, cameraViewMatrix, cross, dot, exp, float, floor, fract, hash, int, max, min, mix, normalWorldGeometry, normalize, positionWorld, reflect, select, sin, smoothstep, struct, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
 import { nits } from '../../core/photometry';
 import { BEHIND, LIT_TOGETHER, SHOP, TRIM } from '../../scene/house/site/windows';
+import { dusk as nightfall } from '../../scene/living/weather';
 import { openShade } from '../toneMapping';
 
 type F = Node<'float'>; type I = Node<'int'>; type Yes = Node<'bool'>; type V2 = Node<'vec2'>; type V3 = Node<'vec3'>; type V4 = Node<'vec4'>;
@@ -27,7 +28,7 @@ const flat = <T>(node: Node<T>): Node<T> => varying(node).setInterpolation(Inter
  * behind them. Everything is worked out from where one stands and from a number of each window's own, so no two are alike and none needs a texture.
  * By night `lamps` lights some of the rooms, each in its own color.
  */
-export function windowMaterial(lamps: F): MeshPhysicalNodeMaterial {
+export function windowMaterial(lamps: F, living = false): MeshPhysicalNodeMaterial {
   const material = new MeshPhysicalNodeMaterial({ ior: INDEX, metalness: 0 });
   const code = int(uv().x.div(2).floor()) as unknown as I & { bitAnd(n: number): I; shiftRight(n: number): I & { bitAnd(n: number): I } }, measure = int(uv().y.div(2).floor()) as unknown as typeof code;
   const wide = float(measure.bitAnd(1023)).div(100), high = float(measure.shiftRight(10).bitAnd(1023)).div(100), seed = code.bitAnd(1023) as unknown as I & { mul(n: number): I & { add(n: number): I } };
@@ -63,7 +64,7 @@ export function windowMaterial(lamps: F): MeshPhysicalNodeMaterial {
     const shade = mix(float(1), mix(sill, mix(float(0.92), float(0.6), side.div(wood.max(1e-3))), reveal), opening).toVar();
 
     // Lamps of a room: whether they burn, how bright and in what color.
-    const burns = select(isCar, float(-1), select(isShop, float(0.9), select(isOffice, float(0.62), float(0.54)))), lit = smoothstep(burns, burns.sub(0.02), more.x).mul(select(isShop, more.y.mul(0.4).add(0.6), more.y.mul(more.y).mul(0.75).add(0.25))).max(select(isOffice, more.w.mul(0.05).add(0.025), float(0))).mul(lamps).toVar();
+    const burns = select(isCar, float(-1), select(isShop, float(0.9), select(isOffice, float(0.62), float(0.54)))), lit = smoothstep(burns, burns.sub(0.02), more.x).mul(select(isShop, more.y.mul(0.4).add(0.6), more.y.mul(more.y).mul(0.75).add(0.25))).max(select(isOffice, more.w.mul(0.05).add(0.025), float(0))).mul(select(kind.w.equal(BEHIND.near), float(0.35), float(1))).mul(lamps).mul(living ? nightfall(dice.w as unknown as F, more.w as unknown as F, select(isShop, float(1), float(0)) as unknown as F) : 1).toVar();
     const homely = mix(vec3(1, 0.52, 0.22), vec3(1, 0.76, 0.5), more.z), tone = select(isOffice, mix(vec3(1, 0.8, 0.58), vec3(0.93, 0.97, 1), more.z), select(isShop, mix(vec3(1, 0.66, 0.36), vec3(1, 0.84, 0.64), more.z), select(more.w.greaterThan(0.94), vec3(0.3, 0.52, 1), homely))).toVar() as unknown as V3;
     const day = openShade.x.div(Math.PI).toVar();
 

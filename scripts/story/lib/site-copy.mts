@@ -79,10 +79,10 @@ export type Surface = 'gallery' | 'home' | 'family' | 'notfound' | 'player' | 'o
 /**
  * `enforced`: printed today on every page of the surface, so a page without it is an error. `pending`: claims.json owes it and nothing prints it yet.
  * `when` limits a row to pages that need it: `logos` (the page shows an app or service logo), `voice` (the family's tour has narration),
- * `family` (a home page that links a family).
+ * `family` (a home page that links a family), `replaces` (the page says that an app replaces something; "alternative to" is covered by names-logos-owners).
  * Moving a row from pending to enforced is the whole of "the page now prints it" (every row is enforced today).
  */
-export interface Owed { id: string; surface: Surface; level: 'enforced' | 'pending'; when?: 'logos' | 'voice' | 'family' }
+export interface Owed { id: string; surface: Surface; level: 'enforced' | 'pending'; when?: 'logos' | 'voice' | 'family' | 'replaces' }
 export const DISCLOSURES: Owed[] = [
   { id: 'fictional-family', surface: 'gallery', level: 'enforced' },
   { id: 'fictional-family', surface: 'home', level: 'enforced', when: 'family' },
@@ -90,7 +90,7 @@ export const DISCLOSURES: Owed[] = [
   { id: 'fictional-family', surface: 'player', level: 'enforced' },
   { id: 'scripted-scenes', surface: 'family', level: 'enforced' },
   { id: 'stylised-art', surface: 'family', level: 'enforced' },
-  { id: 'names-owners', surface: 'family', level: 'enforced' },
+  { id: 'names-owners', surface: 'family', level: 'enforced', when: 'replaces' },
   { id: 'synthetic-voice', surface: 'family', level: 'enforced', when: 'voice' },
   { id: 'not-frontier', surface: 'player', level: 'enforced' },
   { id: 'launch-not-offer', surface: 'gallery', level: 'enforced' },
@@ -129,6 +129,47 @@ export interface Ban { id: string; severity: 'error' | 'review' | 'warn'; re: Re
 export interface SiteCopyOptions { dir: string; root: string; strict?: boolean; /** the sources of the player's strings, relative to root (default: viewer.ts and assets/story/**) */ sources?: string[] }
 export interface SiteCopyResult { errors: string[]; warnings: string[]; pending: string[]; counts: { pages: number; tours: number; strings: number; sourceStrings: number } }
 
+// ---- the stories of the lives (content/lives, and the scenes acted out of them in content/acts)
+// Their words are not advertising: a person in them may say "simply", lose a photograph, carry a weight and need ten minutes. The rules about claims
+// hold for them as everywhere: no named service is blamed, no price, no "beta", no ability that the software does not have.
+/** Rules about how an advertisement sounds: they do not read a story. */
+const TONE = /^(?:buzz-.*|campaign-terms|num-(?:minutes|unmeasured-hw|silent|field-units)|sec-fear|fake-(?:photo|render))$/;
+/** Rules about what software can do or is good for: in a story they hold where the sentence speaks of a companion or the Core, and not where a person "sees everything" or is "on the road". */
+const ABILITY = /^(?:cap-(?:omniscient|remote-access)|sec-(?:medical|compliance|safety-people)|num-(?:savings|time-saved))$/;
+/** "It orders nothing by itself" says what a companion does not do. */
+const DENIES = /\b(?:nothing|nobody|never|no one|none)\b/i;
+/** Characters beside a finding that have to be the story's as well. */
+const BESIDE = 20;
+
+/** Reads the stories below a folder and says of a finding on a page whether it stands in one of them and may stay. */
+export function storyWords(root: string): (rule: string, text: string, at: number, length: number) => boolean {
+  // (who speaks stands before the line, and on a page beside it)
+  const all: string[] = [], companions = new Set<string>();
+  const walk = (v: unknown): void => {
+    if (typeof v === 'string') { if (/\s/.test(v)) all.push(norm(v).replace(/^([A-Z][^\s:]{1,20}): /, '$1:\n')); } else if (v && typeof v === 'object') {
+      const { companion } = v as { companion?: { name?: unknown } | null };
+      if (typeof companion?.name === 'string') companions.add(companion.name);
+      Object.values(v).forEach(walk);
+    }
+  };
+  for (const folder of ['content/lives', 'content/acts']) for (const f of walkFiles(path.join(root, folder))) if (f.endsWith('.json')) walk(JSON.parse(fs.readFileSync(path.join(root, folder, f), 'utf8')));
+  const told = `\n${all.join('\n')}\n`, software = new RegExp(`\\b(?:Core|[Cc]ompanions?|agents?|software${[...companions].map((n) => `|${n}`).join('')})\\b`);
+  return (rule, text, at, length) => {
+    if (!TONE.test(rule) && !ABILITY.test(rule) && rule !== 'cap-autonomy') return false;
+    const words = text.slice(at, at + length);
+    let place = told.indexOf(words);
+    // What stands beside it has to be the story's as well, as far as its paragraph goes.
+    for (; place >= 0; place = told.indexOf(words, place + 1)) {
+      const end = place + length, before = told.slice(Math.max(told.lastIndexOf('\n', place) + 1, place - BESIDE), place), after = told.slice(end, Math.min(told.indexOf('\n', end), end + BESIDE));
+      if (text.startsWith(before, at - before.length) && text.startsWith(after, at + length)) break;
+    }
+    if (place < 0) return false;
+    if (TONE.test(rule)) return true;
+    const from = Math.max(told.lastIndexOf('\n', place), told.lastIndexOf('. ', place)) + 1, ends = [told.indexOf('\n', place + length), told.indexOf('. ', place + length)].filter((n) => n >= 0), sentence = told.slice(from, Math.min(...ends));
+    return rule === 'cap-autonomy' ? DENIES.test(sentence) : !software.test(sentence);
+  };
+}
+
 const globRe = (g: string): RegExp => new RegExp(`^${g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*')}$`);
 
 export function siteCopy(opts: SiteCopyOptions): SiteCopyResult {
@@ -136,11 +177,12 @@ export function siteCopy(opts: SiteCopyOptions): SiteCopyResult {
   const readJson = (f: string): any => JSON.parse(fs.readFileSync(f, 'utf8'));
   const claims = readJson(path.join(root, 'content', 'story', 'claims.json'));
   const bans: Ban[] = [
-    ...(claims.bannedPhrases as { id: string; pattern: string; flags?: string; severity: Ban['severity'] }[]).map((b) => ({ id: b.id, severity: b.severity, re: new RegExp(b.pattern, b.flags ?? 'i') })),
-    ...EXTRA_BANS.filter((e) => !claims.bannedPhrases.some((b: { id: string }) => b.id === e.id)).map((e) => ({ id: e.id, severity: e.severity, re: new RegExp(e.pattern, e.flags) })),
+    ...(claims.bannedPhrases as { id: string; pattern: string; flags?: string; severity: Ban['severity'] }[]).map((b) => ({ id: b.id, severity: b.severity, re: new RegExp(b.pattern, `${(b.flags ?? 'i').replace('g', '')}g`) })),
+    ...EXTRA_BANS.filter((e) => !claims.bannedPhrases.some((b: { id: string }) => b.id === e.id)).map((e) => ({ id: e.id, severity: e.severity, re: new RegExp(e.pattern, `${e.flags.replace('g', '')}g`) })),
   ];
   const disc = (id: string): string => { const d = (claims.disclosures as { id: string; text: string }[]).find((x) => x.id === id); if (!d) throw new Error(`claims.json has no disclosure ${id}`); return d.text; };
   const res: SiteCopyResult = { errors: [], warnings: [], pending: [], counts: { pages: 0, tours: 0, strings: 0, sourceStrings: 0 } };
+  const inStory = storyWords(root);
   const reviewed = SITE_REVIEWED.map((r) => ({ ...r, re: globRe(r.page) }));
 
   // a home's display name is the portal's own words: the two internal-id rules do not read it
@@ -161,7 +203,9 @@ export function siteCopy(opts: SiteCopyOptions): SiteCopyResult {
     const noNames = withoutNames(text);
     for (const b of bans) {
       if (o.only ? !o.only.includes(b.id) : b.id === ORDINARY) continue;
-      const m = b.re.exec(NAME_RULES.has(b.id) ? noNames : text);
+      // (the service called Harvest does not harvest anything)
+      const read = NAME_RULES.has(b.id) ? noNames : b.id === 'incumbent-attack' ? text.replace(/(alternative to )Harvest\b/g, '$1it') : text;
+      const m = [...read.matchAll(b.re)].find((f) => !inStory(b.id, read, f.index, f[0].length));
       if (!m) continue;
       const msg = `${where}: "${m[0]}" breaks the copy rule ${b.id}`;
       const sev = o.legacyChip && b.severity !== 'warn' ? 'warn' : b.severity;
@@ -176,6 +220,7 @@ export function siteCopy(opts: SiteCopyOptions): SiteCopyResult {
   const proper = new Set<string>();
   const addProper = (s: string): void => { for (const w of s.split(/[\s,-]+/)) if (w) proper.add(w.replace(/[.,]/g, '')); };
   homeNames.forEach(addProper);
+  const appNames = new Set((readJson(path.join(root, 'content', 'story', 'catalog-apps.json')).apps as { name: string }[]).map((x) => x.name));
   const cards = manifest && fs.existsSync(path.join(dir, manifest.families)) ? readJson(path.join(dir, manifest.families)) : { families: [] };
   for (const f of cards.families) addProper(`${f.surname} ${f.address} ${f.members.map((m: any) => `${m.name} ${m.companion || ''}`).join(' ')} ${f.apps.map((a: any) => a.name).join(' ')}`);
 
@@ -183,11 +228,12 @@ export function siteCopy(opts: SiteCopyOptions): SiteCopyResult {
   const surfaceOf = (p: string): Surface | null => p === 'index.html' ? 'gallery' : p === '404.html' ? 'notfound' : p === 'office.html' ? 'office' : p.startsWith('homes/') ? 'home' : p.startsWith('family/') ? 'family' : p.startsWith('company/') ? 'company' : null;
   const pageFiles = ['index.html', '404.html', 'office.html', ...walkFiles(dir, 'homes').filter((f) => f.endsWith('.html')), ...walkFiles(dir, 'family').filter((f) => f.endsWith('.html')), ...walkFiles(dir, 'company').filter((f) => f.endsWith('.html'))].filter((f) => fs.existsSync(path.join(dir, f)));
   const missing = new Map<string, string[]>();          // "<id> on <surface>" -> pages without it
-  const owe = (s: Surface, p: string, text: string, ctx: { logos: boolean; voice: boolean; family: boolean }): void => {
+  const owe = (s: Surface, p: string, text: string, ctx: { logos: boolean; voice: boolean; family: boolean; replaces?: boolean }): void => {
     for (const o of DISCLOSURES.filter((d) => d.surface === s)) {
       if (o.when === 'logos' && !ctx.logos) continue;
       if (o.when === 'voice' && !ctx.voice) continue;
       if (o.when === 'family' && !ctx.family) continue;
+      if (o.when === 'replaces' && !ctx.replaces) continue;
       const need = norm(disc(o.id));
       if (text.includes(need)) continue;
       const key = `${o.level}|${o.id} on ${s}`;
@@ -208,13 +254,14 @@ export function siteCopy(opts: SiteCopyOptions): SiteCopyResult {
     [...html.matchAll(/\salt="([^"]*)"/g)].forEach((m) => check(`${p} (alt)`, decode(m[1]), { only: [ORDINARY] }));
     headCopy(html).forEach((t) => check(`${p} (title or JSON-LD)`, t));
     // the sentence case of headings: the front page, the family pages and the 404 (a home's page names its home, which is a proper name)
-    if (surface !== 'home') for (const x of headingProblems(r.headings, proper)) res.errors.push(`${p}: ${x}`);
+    if (surface !== 'home') for (const x of headingProblems(r.headings.filter((x) => !appNames.has(x)), proper)) res.errors.push(`${p}: ${x}`);
     if (surface === 'family' && !/<footer/.test(html)) res.errors.push(`${p}: no footer`);
     const slug = path.basename(p, '.html');
     owe(surface, p, norm(r.text), {
       logos: /<img[^>]+src="[^"]*portal\/apps\//.test(html),
       voice: Object.keys(manifest?.byFamily?.[slug]?.audio || {}).length > 0,
       family: /class="family-block"|meet-family|family\//.test(html) && surface === 'home' && /Fictional family\. Real software\./.test(r.text),
+      replaces: /\b[Rr]eplaces (?=[A-Z])/.test(r.text),
     });
     if (surface === 'family' || surface === 'gallery') if (!r.text.includes(FICTIONAL_LINE)) res.errors.push(`${p}: the line is missing: "${FICTIONAL_LINE}"`);
     if (surface === 'office' || surface === 'company') if (!r.text.includes(FICTIONAL_COMPANY_LINE)) res.errors.push(`${p}: the line is missing: "${FICTIONAL_COMPANY_LINE}"`);

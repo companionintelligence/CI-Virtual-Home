@@ -54,10 +54,11 @@ describe.each(OFFICES.map((o) => [o.id, o] as const))('%s', (id, { name }) => {
     expect(plan.rooms.length).toBeLessThanOrEqual(63);
   });
   it('has rooms of 3.0 to 3.6 m, doors of 2.4 m, and a room for its Core without a window', () => {
+    // One designed with the kit is built to its real heights: a workshop may be higher, a store lower.
+    const drawn = (spec as HouseSpec).asDrawn === true, [low, high, door] = drawn ? [2.3, 5.5, 2] : [2.99, 3.61, 2.4];
     for (const l of fitToMetric(spec as HouseSpec).levels) {
-      expect(l.clear).toBeGreaterThan(2.99); expect(l.clear).toBeLessThan(3.61);
-      for (const o of l.openings ?? []) if (o.type === 'door') expect(o.h).toBe(2.4);
-      for (const w of l.partitions ?? []) for (const d of w.doors ?? []) expect(d.h).toBe(2.4);
+      expect(l.clear).toBeGreaterThan(low); expect(l.clear).toBeLessThan(high);
+      for (const h of [...(l.openings ?? []).filter((o) => o.type === 'door').map((o) => o.h!), ...(l.partitions ?? []).flatMap((w) => (w.doors ?? []).map((d) => d.h!))]) if (drawn) expect(h).toBeGreaterThanOrEqual(door); else expect(h).toBe(door);
     }
     const core = plan.anchors.find((a) => a.id === 'core')!;
     expect(plan.glazing.filter((g) => g.zone === core.zone)).toEqual([]);
@@ -70,8 +71,9 @@ describe.each(OFFICES.map((o) => [o.id, o] as const))('%s', (id, { name }) => {
     expect(core.facing[0] * server.facing[0] + core.facing[2] * server.facing[2]).toBeGreaterThan(0.99);
   });
   it('marks where its stories stop, inside the building and with floor to look from', () => {
-    expect(plan.anchors.map((a) => a.id).sort()).toEqual(['core', 'desk', 'server', 'studio', 'table']);
-    for (const a of plan.anchors) {
+    const stops = plan.anchors.filter((a) => !((spec as HouseSpec).places ?? []).some((p) => p.id === a.id));
+    expect(stops.map((a) => a.id).sort()).toEqual(['core', 'desk', 'server', 'studio', 'table']);
+    for (const a of stops) {
       const room = plan.rooms.find((r) => r.id === a.zone)!, { min, max } = room.box;
       expect(room.indoor).toBe(true);
       for (const k of [0, 1, 2]) { expect(a.at[k]).toBeGreaterThan(min[k]!); expect(a.at[k]).toBeLessThan(max[k]!); }
@@ -83,9 +85,10 @@ describe.each(OFFICES.map((o) => [o.id, o] as const))('%s', (id, { name }) => {
     const left = [...plan.items], strayed = (spec as HouseSpec).levels.flatMap((l) => (l.rooms ?? []).flatMap((r) => (r.items ?? []).flatMap((raw) => {
       const { type, at: [x, z], rot = 0 } = raw as unknown as { type: string; at: [number, number]; rot?: number }, near = left.filter((q) => q.type === type && q.level === l.id).map((q) => ({ q, far: Math.hypot(q.at[0] - x, q.at[2] - z) })).sort((p, q) => p.far - q.far)[0];
       if (near && near.far < 0.4) left.splice(left.indexOf(near.q), 1);
+      // A chair may stand as somebody left it, drawn out and turned a little.
       // What stands on a table gives way to what a story brings along.
       const spared = Object.values(plan.staged ?? {}).flat().some(({ zone, on }) => on && zone.startsWith(`${l.id}.`) && x > on.min[0] && x < on.max[0] && z > on.min[2] && z < on.max[2]);
-      return spared || (near && near.far < 0.4 && Math.cos((near.q.turn - rot) * Math.PI / 180) > 0.99) ? [] : [`${r.name}: ${type}`];
+      return spared || (near && near.far < 0.4 && Math.cos((near.q.turn - rot) * Math.PI / 180) > (/chair$|stool$/.test(type) ? 0.7 : 0.99)) ? [] : [`${r.name}: ${type}`];
     })));
     expect(strayed).toEqual([]);
   });

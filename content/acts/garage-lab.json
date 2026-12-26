@@ -1,0 +1,464 @@
+{
+ "format": "act/v1",
+ "place": "garage-lab",
+ "title": "One drop of water",
+ "cast": {
+  "haldis": {
+   "name": "Haldis",
+   "role": {
+    "title": "Electrical engineer and founder of a battery workshop",
+    "at": "Pannierwell, 5 Cooper’s Row, once a coachbuilder’s garage",
+    "since": "Four years, with the first battery in the second",
+    "week": "At eight she reads in the back room what the suppliers have changed overnight. After that she sits at the welder, one foot on the pedal, and joins cell to cell, a hundred and four times for each battery, counting under her breath. On Tuesdays she draws. On Thursdays she signs whatever Lior puts before her, once as a number and once as a reason. Letters from the insurers she leaves until Friday and then opens at arm’s length. Beside four hundred volts her pulse goes down. If anybody says that it should be all right, she puts down her pliers and asks: for whom?",
+    "tools": [
+     "a spot welder with a pedal",
+     "insulated pliers with yellow grips",
+     "a voltage tester",
+     "a library date stamp",
+     "a pencil behind the left ear",
+     "a rubber mat to stand on"
+    ],
+    "people": "Nobody above her except the bank. Mr Treadgold, seventy-nine, who owns the garage and drops in to see what they have done to it. Four people whose wages she carries about with her in her head.",
+    "hard": "The half-minute after Quentin has said no, when everybody looks at her.",
+    "proud": "That rule number one is older than the man it is about."
+   },
+   "about": "Draws the circuits, signs the orders and throws with her left.",
+   "body": "f13"
+  },
+  "quentin": {
+   "name": "Quentin",
+   "role": {
+    "title": "Head of breaking things, and of the telephone",
+    "at": "Pannierwell, test room, and the cash booth of a ghost train",
+    "since": "Three years, and one rule",
+    "week": "Until noon he is cruel. He freezes batteries in a chest that used to hold ices, bathes them in salt water and runs them over cobbles until something rattles. After lunch he sits in the booth and is kind. Whoever rings gets him, and is called by name. On the worst day of the week he loads a sandbag in a hat on to the test bike and crosses the valley, there and back. What he finds he describes to Teodor, with his mouth. At nine the next morning he turns the sign over the bench, or leaves it. Nobody tries to talk him out of it, except in June.",
+    "tools": [
+     "a freezer chest with pictures of ices on the lid",
+     "a zinc bath of salt water",
+     "a drum with cobbles",
+     "a sandbag in a hat",
+     "a torch",
+     "a list of names with remarks"
+    ],
+    "people": "Two hundred and twelve customers, by name. Takumi Voss, who sells cargo bikes with their batteries: thirteen of the two hundred and twelve went over his counter.",
+    "hard": "Saying no to a thing that he has watched being made.",
+    "proud": "Nobody who rang him up has ever been told that it was a known problem."
+   },
+   "about": "Breaks everything himself, so that nobody else has to.",
+   "body": "m13"
+  },
+  "saoirse": {
+   "name": "Saoirse",
+   "role": {
+    "title": "Designer and first caster of battery cases",
+    "at": "Pannierwell, casting room, behind the second door",
+    "since": "Three years",
+    "week": "On Mondays she draws. On Tuesdays she makes a wooden mould, sands it, strokes it with the back of her hand and sands it again. On Wednesdays she casts, with a mask, and nobody may shut a door. She has never liked plastic, and treats it like a difficult aunt: correctly, and with great patience. On Thursdays she takes the thing out of the mould, asks each screw what it is for, and removes one. At three in the afternoon Haldis throws the result down the steps. Saoirse turns her back and listens, because what one hears is more honest than what one sees.",
+    "tools": [
+     "a spokeshave from the boatyard",
+     "wooden moulds, waxed",
+     "a mask and a pair of scales for resin",
+     "a steel rule",
+     "a feeler gauge",
+     "a tin of screws that have been taken out"
+    ],
+    "people": "Lior, who has to buy what she has drawn. Mr Treadgold, who built coaches and looks at her joints without a word, which is praise.",
+    "hard": "The gap between the sixth step and the seventh.",
+    "proud": "The case had twenty screws once. The tin with the others stands on her sill."
+   },
+   "about": "Designs the cases, casts the first one, and takes a screw out.",
+   "body": "f07"
+  },
+  "teodor": {
+   "name": "Teodor",
+   "role": {
+    "title": "Programmer of the inside of a battery",
+    "at": "Pannierwell, the desk with the music stand",
+    "since": "Three years and a bit",
+    "week": "The battery has eight thousand lines, and they decide when to charge, when to stop and when to say so. He reads one page of them aloud every morning. If he gets bored, it is good. On Mondays he puts in what was tried out the week before, never on a Friday. Anybody who finds a clever line may ring the bell, and then he owes them a cake. When Quentin imitates a fault, he shuts his eyes and knows roughly where it sits. On Wednesdays he leaves at half past five and sings the second bass, whole pages of it, without leaving anything out.",
+    "tools": [
+     "a music stand with a laptop on it",
+     "a cable with a clip, for listening in on a battery",
+     "headphones",
+     "a tuning fork",
+     "a printed list of all error messages, in whole sentences"
+    ],
+    "people": "Quentin, who breaks what he has written and then describes it to him. A choir of twenty-two, who think that he is a talkative person.",
+    "hard": "Leaving a thing plain, on the evening when he has just thought of something beautiful.",
+    "proud": "A trainee read all eight thousand lines last summer and yawned twice."
+   },
+   "about": "Writes what the battery thinks, as boringly as possible.",
+   "body": "m01"
+  },
+  "gantry": {
+   "name": "Gantry",
+   "light": "haldis"
+  }
+ },
+ "scenes": [
+  {
+   "id": "size-of-a-lentil",
+   "title": "The size of a lentil",
+   "when": "10:40",
+   "room": "Workshop bay",
+   "outcome": "The sign over the bench says no, and nobody is testing one thing at a time any more.",
+   "things": {
+    "battery": {
+     "is": "a battery with its lid off",
+     "like": "device",
+     "with": "quentin"
+    }
+   },
+   "start": {
+    "haldis": {
+     "at": "table",
+     "doing": "waits"
+    },
+    "quentin": {
+     "behind": "Test room"
+    }
+   },
+   "steps": [
+    {
+     "who": "quentin",
+     "does": "comes in",
+     "to": "table",
+     "says": "I took off six screws, and lifted the lid as one does in somebody else’s kitchen."
+    },
+    {
+     "who": "haldis",
+     "says": "And?"
+    },
+    {
+     "who": "quentin",
+     "does": "shows",
+     "what": "battery",
+     "to": "haldis",
+     "says": "In that corner. The size of a lentil."
+    },
+    {
+     "wait": 1.5
+    },
+    {
+     "who": "haldis",
+     "says": "That is water."
+    },
+    {
+     "who": "quentin",
+     "says": "First it froze for five weeks. Then it got wet. I have always tested the one, and I have always tested the other."
+    },
+    {
+     "who": "haldis",
+     "says": "How many of them are on the road?"
+    },
+    {
+     "who": "quentin",
+     "says": "Two hundred and twelve."
+    },
+    {
+     "ask": "What happens in the next ten minutes?",
+     "answers": [
+      {
+       "answer": "They ring everybody up",
+       "steps": [
+        {
+         "who": "haldis",
+         "says": "Turn the sign round. Then we ring them. All of them."
+        },
+        {
+         "who": "quentin",
+         "says": "And what do I say?"
+        },
+        {
+         "who": "haldis",
+         "says": "What you have just said to me. The lentil as well."
+        },
+        {
+         "who": "quentin",
+         "does": "nods"
+        }
+       ],
+       "outcome": "By the evening ninety have been rung up. Most of them asked how he was."
+      },
+      {
+       "answer": "They put one more in the freezer",
+       "steps": [
+        {
+         "who": "quentin",
+         "says": "Give me one night. Frost, and then the bucket. Then we know."
+        },
+        {
+         "who": "haldis",
+         "says": "Good enough for whom?"
+        },
+        {
+         "who": "quentin",
+         "says": "For the ones who are cycling tonight."
+        },
+        {
+         "who": "haldis",
+         "says": "Then ring those first. After that you may have your bucket."
+        }
+       ],
+       "outcome": "One battery is in the freezer beside the peas. The other telephone has been ringing since noon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "as-a-precaution",
+   "title": "As a precaution",
+   "when": "08:30",
+   "room": "Desk room",
+   "app": "ci-openclaw",
+   "outcome": "The letter has five words fewer than the draft, and one sentence that no machine would have dared to write.",
+   "things": {
+    "draft": {
+     "is": "a drafted letter to two hundred and twelve customers",
+     "like": "paper",
+     "with": "quentin"
+    }
+   },
+   "start": {
+    "haldis": {
+     "at": "table",
+     "sits": true
+    },
+    "gantry": {
+     "at": "haldis"
+    },
+    "quentin": {
+     "behind": "Telephone booth"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "gantry",
+       "says": "I have drafted the letter. It begins: Dear customer, as a precaution we would like to ask you."
+      },
+      {
+       "who": "quentin",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "quentin",
+     "says": "I have read it. With a pencil."
+    },
+    {
+     "who": "haldis",
+     "says": "How much is left?"
+    },
+    {
+     "who": "quentin",
+     "does": "hands over",
+     "what": "draft",
+     "to": "haldis"
+    },
+    {
+     "who": "haldis",
+     "does": "reads"
+    },
+    {
+     "who": "haldis",
+     "says": "You have crossed out customer. And as a precaution. And would like to."
+    },
+    {
+     "who": "quentin",
+     "says": "What is left is: Dear, we ask you."
+    },
+    {
+     "who": "gantry",
+     "says": "That is shorter. I am not sure that it is a sentence."
+    },
+    {
+     "who": "quentin",
+     "says": "It is a beginning."
+    },
+    {
+     "ask": "What sentence does Haldis put in?",
+     "answers": [
+      {
+       "answer": "We have made a mistake",
+       "steps": [
+        {
+         "who": "haldis",
+         "says": "Put in: we have made a mistake."
+        },
+        {
+         "who": "gantry",
+         "says": "It is in. It goes out when you say so, not before."
+        },
+        {
+         "who": "quentin",
+         "says": "Now it is a sentence."
+        },
+        {
+         "who": "haldis",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The letter says: we have made a mistake. She has signed it with her whole name."
+      },
+      {
+       "answer": "None, he rings them instead",
+       "steps": [
+        {
+         "who": "haldis",
+         "says": "No sentence. You ring them."
+        },
+        {
+         "who": "quentin",
+         "says": "All of them?"
+        },
+        {
+         "who": "haldis",
+         "says": "You ask what they can see from where they are standing. No letter can do that."
+        },
+        {
+         "who": "gantry",
+         "says": "Then I put the numbers in order. By who cycles earliest."
+        }
+       ],
+       "outcome": "The letter is in a drawer. The telephone has been in use for three days, and so has the kettle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-millimetres",
+   "title": "Two millimetres",
+   "when": "11:15",
+   "room": "Casting room",
+   "app": "drawio",
+   "service": "Microsoft Visio",
+   "outcome": "The groove is two millimetres wider, two screws are gone, and one person has said thank you.",
+   "things": {
+    "drawing": {
+     "is": "a case cut open, with a blue line through it",
+     "like": "tablet",
+     "with": "saoirse"
+    }
+   },
+   "start": {
+    "saoirse": {
+     "at": "drawer-bench",
+     "doing": "reads"
+    },
+    "teodor": {
+     "behind": "Bike bay"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "saoirse",
+       "says": "Water comes in at the lid. So I let it go along the groove, and out at the bottom."
+      },
+      {
+       "who": "teodor",
+       "does": "comes in",
+       "to": "saoirse"
+      }
+     ]
+    },
+    {
+     "who": "teodor",
+     "says": "It could be that the."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "saoirse",
+     "says": "That the what?"
+    },
+    {
+     "who": "saoirse",
+     "does": "shows",
+     "what": "drawing",
+     "to": "teodor",
+     "says": "No ring any more, and two screws fewer. Look at the number beside it."
+    },
+    {
+     "who": "teodor",
+     "says": "It used to say fourteen. Now it says sixteen."
+    },
+    {
+     "who": "saoirse",
+     "says": "Yes."
+    },
+    {
+     "who": "teodor",
+     "says": "You have made me two millimetres more room."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "saoirse",
+     "says": "I am waiting for the but."
+    },
+    {
+     "ask": "What does Teodor say?",
+     "answers": [
+      {
+       "answer": "Thank you",
+       "steps": [
+        {
+         "who": "teodor",
+         "says": "Thank you, Saoirse. That is exactly what I needed."
+        },
+        {
+         "wait": 1.2
+        },
+        {
+         "who": "saoirse",
+         "says": "And?"
+        },
+        {
+         "who": "teodor",
+         "says": "Nothing."
+        },
+        {
+         "who": "saoirse",
+         "does": "nods"
+        }
+       ],
+       "outcome": "He said thank you, and nothing after it. She has written down the date."
+      },
+      {
+       "answer": "What does that screw do?",
+       "steps": [
+        {
+         "who": "teodor",
+         "says": "And what does that screw do?"
+        },
+        {
+         "who": "saoirse",
+         "says": "That is my sentence."
+        },
+        {
+         "who": "teodor",
+         "says": "I know. I have been waiting for three years to say it."
+        },
+        {
+         "who": "saoirse",
+         "says": "Nothing. It does nothing. Give me the pencil."
+        }
+       ],
+       "outcome": "One screw more has gone. It lies on the table, and nobody can say what it was for."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

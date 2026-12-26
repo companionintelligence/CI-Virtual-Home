@@ -3,14 +3,14 @@ import type { Piece } from '../../kit';
 import { BEHIND, glaze, glazeSheet } from '../../../house/site/windows';
 import { LOOSE, TAU, add, bar, clamp, limb, mirror, spread } from './shapes';
 
-type Line = readonly (readonly [z: number, value: number])[];
+export type Line = readonly (readonly [z: number, value: number])[];
 /** A smooth line through its points that never overshoots them; z falls from nose to tail. */
-function through(line: Line): (z: number) => number {
+export function through(line: Line): (z: number) => number {
   const n = line.length, slope = line.slice(1).map(([z, v], i) => (v - line[i]![1]) / (z - line[i]![0])), m = line.map((_, i) => { const a = slope[i - 1], c = slope[i]; return a === undefined ? c! : c === undefined ? a : a * c <= 0 ? 0 : 2 * a * c / (a + c); });
   return (z) => { if (z >= line[0]![0]) return line[0]![1]; if (z <= line[n - 1]![0]) return line[n - 1]![1]; const i = line.findIndex(([q]) => q <= z) - 1, [z0, v0] = line[i]!, [z1, v1] = line[i + 1]!, h = z1 - z0, t = (z - z0) / h; return v0 * (1 + 2 * t) * Math.pow(1 - t, 2) + m[i]! * h * t * Math.pow(1 - t, 2) + v1 * t * t * (3 - 2 * t) + m[i + 1]! * h * t * t * (t - 1); };
 }
 
-interface Style {
+export interface Style {
   length: number; width: number; axles: readonly [front: number, rear: number]; tyre: number; ground: number;
   /** Middle of the bonnet, windscreen, roof and tail, seen from the side. */ top: Line; belt: Line; /** Half the width at the belt. */ plan: Line; /** Half the width where glass meets roof. */ rail: Line;
   /** Where the windscreen starts and ends, then the rear window. */ screen: readonly [number, number]; back: readonly [number, number]; /** Side windows, from front to back, with the pillars between them. */ sides: readonly (readonly [number, number])[];
@@ -55,7 +55,7 @@ const STYLES: readonly Style[] = [
 const NEAR = [0, 1, 1.94, 2.06, 2.55, 3, 3.22, 4.5, 5.82, 6.25, 6.62, 6.78, 7.4, 8] as const, FAR = [0, 1.6, 3.22, 5.82, 6.25, 8] as const;
 type Row = Vec3[];
 /** The outline of a body: `at` cuts it across at `z`, the points of the cut running from the right sill over the roof to the left one. */
-function shape(style: Style, places: readonly number[]): { readonly places: readonly number[]; readonly arch: number; sill(z: number, out: boolean): number; at(z: number, out?: boolean): Row } {
+export function shape(style: Style, places: readonly number[]): { readonly places: readonly number[]; readonly arch: number; sill(z: number, out: boolean): number; at(z: number, out?: boolean): Row } {
   const { axles, tyre, ground, length } = style, half = length / 2, top = through(style.top), belt = through(style.belt), plan = through(style.plan), rail = through(style.rail), arch = tyre + 0.058, all = [...places, ...places.slice(0, -1).reverse().map((t) => 16 - t)];
   const foot = (z: number): number => { const end = clamp((Math.abs(z) - half + 0.3) / 0.3); return ground + 0.06 * end * end; };
   const sill = (z: number, out: boolean): number => { for (const a of axles) { const d = Math.abs(z - a); if (d < arch - 1e-6 || (d < arch + 1e-6 && !out)) return tyre + Math.sqrt(Math.max(0, arch * arch - d * d)); } return foot(z); };
@@ -166,7 +166,26 @@ function roadWheel(p: Piece, at: Vec3, side: 1 | -1, r: number, spokes: number, 
 const LETTERS: readonly (readonly number[])[] = [[0, 3, 7], [6, 7], [0, 2, 3, 7]], FIGURES: readonly (readonly number[])[] = [[0, 2, 3, 4, 6], [0, 3, 6, 8], [1, 3, 8], [0, 1, 3, 5, 6], [0, 3, 5, 6, 7], [0, 8], [0, 1, 3, 6, 8]];
 
 /** A parked car, nose toward +Z. `variant` picks a hatchback, an estate or a small van; none is any maker's. */
-export const car = (p: Piece): void => parked(p, Math.abs(Math.round(p.item.variant ?? Math.floor(p.random() * 3))) % 3);
+export const car = (p: Piece): void => { const kind = Math.abs(Math.round(p.item.variant ?? Math.floor(p.random() * 3))) % 3; parked(p, kind); if (p.item.rack === true || typeof p.item.rack === 'string') roofRack(p, kind); };
+
+/** A rack over the roof: two bars on feet, a basket of tube, and what rides in it: `empty`, `cases` (two old suitcases and a rolled blanket under a cord) or `boat` (a canoe upside down). */
+function roofRack(p: Piece, kind: number): void {
+  const { b } = p, load = p.item.rack === true ? 'empty' : p.item.rack; if (!['empty', 'cases', 'boat'].includes(load as string)) throw new Error(`car: rack is ${JSON.stringify(load)}, but can only be empty, cases, boat`);
+  const style = STYLES[kind]!, top = through(style.top), rail = through(style.rail), z0 = kind === 0 ? -0.95 : -1.45, z1 = style.screen[1] - 0.22, y = Math.max(top(z0), top(z1), top((z0 + z1) / 2)) + 0.085, wide = rail((z0 + z1) / 2) - 0.02, iron = p.paint({ finish: 'blackMetal', color: '#2b2d2f' }), alloy = p.paint({ finish: 'aluminium', color: '#a9adae' });
+  for (const z of [z0 + 0.2, (z0 + z1) / 2, z1 - 0.2]) { b.tube(alloy, [[-wide, y, z], [wide, y, z]], 0.0125, { segments: 8 }); for (const s of [-1, 1]) b.box(iron, [s * (wide - 0.03) - 0.022, top(z) - 0.05, z - 0.03], [s * (wide - 0.03) + 0.022, y + 0.012, z + 0.03], { ...LOOSE, bevel: 0.007 }); }
+  for (const lift of [0.018, 0.12]) b.tube(alloy, [[-wide, y + lift, z0], [wide, y + lift, z0], [wide, y + lift, z1], [-wide, y + lift, z1]], 0.0095, { segments: 7, closed: true });
+  for (const s of [-1, 1]) for (const t of [0, 0.25, 0.5, 0.75, 1]) b.cylinder(alloy, [s * wide, y + 0.018, z0 + (z1 - z0) * t], [s * wide, y + 0.12, z0 + (z1 - z0) * t], 0.006, { segments: 6, caps: false }); for (let z = z0 + 0.13; z < z1 - 0.05; z += 0.13) b.cylinder(alloy, [-wide, y + 0.018, z], [wide, y + 0.018, z], 0.005, { segments: 5, caps: false });
+  if (load === 'cases') {
+    const deck = y + 0.026, brown = p.paint({ finish: 'leather', color: '#7a4c2c' }), green = p.paint({ finish: 'canvas', color: '#4e5b45' }), brass = p.paint({ finish: 'brass' }), wool = p.paint({ finish: 'wool', color: '#7d2f2a' }), strap = p.paint({ finish: 'leather', color: '#3d2618' }), mid = (z0 + z1) / 2;
+    for (const [paint, x0, x1, za, zb, h] of [[brown, -wide + 0.05, 0.12, mid - 0.02, z1 - 0.06, 0.21], [green, -wide + 0.08, wide - 0.1, z0 + 0.06, mid - 0.06, 0.24]] as const) { b.box(paint, [x0, deck, za], [x1, deck + h, zb], { bevel: 0.022 }); b.box(strap, [x0 - 0.002, deck + h * 0.62, za - 0.002], [x1 + 0.002, deck + h * 0.62 + 0.006, zb + 0.002], LOOSE); for (const t of [0.25, 0.75]) { const x = x0 + (x1 - x0) * t; b.box(strap, [x - 0.014, deck, za - 0.004], [x + 0.014, deck + h + 0.004, zb + 0.004], { ...LOOSE, bevel: 0.003 }); b.box(brass, [x - 0.018, deck + h * 0.55, zb + 0.003], [x + 0.018, deck + h * 0.72, zb + 0.008], { ...LOOSE, bevel: 0.002 }); } }
+    b.place([wide - 0.14, deck + 0.105, z1 - 0.38], 0, () => { b.cylinder(wool, [0, 0, -0.3], [0, 0, 0.3], 0.105, { segments: b.segments(16, 10), bevel: 0.02 }); for (const z of [-0.16, 0.16]) b.tube(strap, Array.from({ length: 13 }, (_, k): Vec3 => [Math.cos(k / 13 * TAU) * 0.107, Math.sin(k / 13 * TAU) * 0.107, z]), 0.006, { segments: 4, closed: true }); });
+  } else if (load === 'boat') {
+    const deck = y + 0.03, half = 1.85, mid = Math.max((z0 + z1) / 2, half - 2.15), skin = p.paint({ finish: 'gloss', color: '#5b3521' }), n = b.segments(26, 14), hull = (u: number, v: number): Vec3 => { const t = u * 2 - 1, w = 0.4 * Math.pow(Math.max(0.0005, 1 - t * t), 0.62), a = v * Math.PI; return [Math.cos(a) * w, deck + 0.05 * t * t * t * t * -1 + Math.sin(a) * (0.29 - 0.05 * (1 - t * t)) * Math.pow(Math.max(0.02, 1 - Math.pow(Math.abs(t), 6)), 0.5), mid - t * half]; };
+    b.grid(skin, n, 10, hull); b.grid(p.paint({ finish: 'pine', color: '#b98f5a' }), n, 8, (u, v) => { const q = hull(u, 1 - v); return [q[0] * 0.97, q[1] - 0.012, q[2]]; }); for (const v of [0, 1]) b.tube(p.paint({ finish: 'oak', color: '#8a6238' }), Array.from({ length: n + 1 }, (_, k) => hull(k / n, v)), 0.013, { segments: 5 });
+    for (const z of [z0 + 0.2, z1 - 0.2]) b.tube(p.paint({ finish: 'canvas', color: '#b9b4a3' }), [[-wide, y, z], [-0.34, deck + 0.2, z], [0, deck + 0.262, z], [0.34, deck + 0.2, z], [wide, y, z]], 0.007, { segments: 5, smooth: 2 });
+  }
+}
+
 
 /** A plain panel van with a ladder on its roof, no lettering. It points to +Z. */
 export function workVan(p: Piece): void {

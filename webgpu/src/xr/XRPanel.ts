@@ -23,7 +23,7 @@ const DEGREE = Math.PI / 180;
 /** Round corners, in degrees. */
 const CORNER = 1.1;
 /** How far below eye level the strip hangs, in degrees: at the lower edge of the view, and in front of a table. The panel hangs at ease before the eyes, but always above it. */
-const AT_HAND = -27, LOW = -48, AT_EASE = -4, APART = 1.2;
+const AT_HAND = -27, LOW = -48, BESIDE = { pitch: -33, turn: -27 * DEGREE }, AT_EASE = -4, APART = 1.2;
 
 /** A drawing that hangs in the room, as many degrees wide as it was laid out, however near it has to be. */
 class Plate implements Disposable {
@@ -41,6 +41,8 @@ class Plate implements Disposable {
   private distance = 1;
   private yaw = 0;
   private readonly from = new Vector3();
+  /** How far to the left of the wearer's front it hangs, in radians. */
+  private turn = 0;
   private hung = false;
   private moving = false;
 
@@ -101,7 +103,7 @@ class Plate implements Disposable {
   }
 
   /** Takes it down, to be hung in front of the wearer again. */
-  unhang(pitch: number): void { this.hung = false; this.pitch = pitch; }
+  unhang(pitch: number, turn = 0): void { this.hung = false; this.pitch = pitch; this.turn = turn; }
 
   /** Its upper edge, in degrees above eye level. */
   get top(): number { return this.pitch + (this.sheet?.height ?? 0) / 2; }
@@ -112,7 +114,8 @@ class Plate implements Disposable {
   }
 
   /** Lets it hang still while the wearer looks around, and brings it back in front once they have turned or walked away from it. */
-  follow(delta: number, head: Vector3, heading: number, reach: Reach): void {
+  follow(delta: number, head: Vector3, front: number, reach: Reach): void {
+    const heading = front + this.turn;
     if (!this.hung) { this.hung = true; this.moving = false; this.from.copy(head); this.yaw = heading; this.distance = reach(heading, this.pitch * DEGREE); this.settle(); return; }
     const away = Math.abs(turnTo(this.yaw, heading)) / DEGREE, off = Math.hypot(head.x - this.from.x, head.z - this.from.z), rise = Math.abs(head.y - this.from.y);
     if (away > this.slack || off > 0.45 || rise > 0.3) this.moving = true;
@@ -159,6 +162,7 @@ export class XRPanel implements Disposable {
   private readonly colors: PanelColors;
   private content: PanelBoard = { title: '', rows: [] };
   private opened = false;
+  private low = false;
   private key = '';
 
   constructor(parent: Object3D, colors: Partial<PanelColors> = {}, font = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif') {
@@ -173,7 +177,8 @@ export class XRPanel implements Disposable {
   get shown(): PanelBoard { return this.content; }
 
   /** Makes room for a model on a table in front of the wearer. */
-  duck(low: boolean): void { this.dock.unhang(low ? LOW : AT_HAND); }
+  duck(low: boolean): void { this.low = low; this.hang(); }
+  private hang(): void { if (this.content.aside && !this.low) this.dock.unhang(BESIDE.pitch, BESIDE.turn); else this.dock.unhang(this.low ? LOW : AT_HAND); }
 
   toggle(open = !this.opened): void { this.opened = open; if (open) this.board.unhang(AT_EASE); }
 
@@ -181,7 +186,9 @@ export class XRPanel implements Disposable {
   offer(content: PanelBoard, target: number): void {
     const key = JSON.stringify([content, this.opened, target]);
     if (key === this.key) return;
+    const moved = !!content.aside !== !!this.content.aside;
     this.key = key; this.content = content;
+    if (moved) this.hang();
     const { dock, board, colors } = this;
     dock.draw(layoutDock([{ id: MENU, label: this.opened ? 'Close' : 'Menu' }, ...(content.dock ?? [])], content.caption, target, dock.measure), colors);
     if (this.opened) board.draw(layoutPanel(content, target, board.measure), colors);

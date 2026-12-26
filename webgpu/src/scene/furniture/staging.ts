@@ -6,7 +6,7 @@ import { insideOutline } from '../landscape/outline';
 import { hang } from './parts/c/hanging';
 import { laden, lay, topOf } from './parts/c/laying';
 import { consensus } from './parts/c/probe';
-import { Settler, Spot, meet, sizeOf, type Listed, type Standing } from './parts/c/settle';
+import { Settler, Spot, meet, sizeOf, type Job, type Listed, type Standing } from './parts/c/settle';
 import { PIECES, hashOf } from './registry';
 
 /** Where a stop is told: at a piece, at a part of the garden, or at a spot on the floor. */
@@ -21,7 +21,7 @@ const ID = /^(\*?[\w-]+)(?:@(-?[\d.]+),(-?[\d.]+),(\d+))?$/;
 const MOVED = 1;
 /** Heights over the floor: of tops that people look down on, of the shelves that they see into, of a seat, of a table that is part of a set, and of a seat without a back. */
 const LOW = 0.3, HIGH = 1.3, SHELVES = [1.2, 0.95, 1.4, 0.7, 0.45], SEAT = 0.46, TABLE = 0.74, BACKLESS = 0.65;
-const SEATS = /sofa|sectional|loveseat|settee|chair|stool|chaise|daybed|bed$|crib|ottoman|pouf|(?<!work|drawer-)bench|lounger|hammock|window-seat/, BEDS = /bed$|crib|lounger|chaise/;
+const SEATS = /sofa|sectional|loveseat|settee|chair|stool|chaise|daybed|bed$|bed-open$|crib|ottoman|pouf|(?<!work|drawer-)bench|lounger|hammock|window-seat/, BEDS = /(?<!sofa-|wall-)bed$|bed-open$|crib|lounger|chaise/;
 /** Tables that come with their seats or a parasol. */
 const SETS = /umbrella-table|picnic-table|patio-set|bistro-set|dining-set/;
 /** What only fills a top, and gives way to what a story is about. */
@@ -96,7 +96,13 @@ function placeOf(s: Settler, id: string): Place | null {
   const { house } = s, [, type = '', x, z, index] = ID.exec(id) ?? [];
   if (type === 'front-door') return frontDoor(house);
   if (type === 'core') { const core = s.standing.find((o) => o.type === CORE); return core ? { room: core.room, spot: core.spot, host: core } : null; }
-  if (x === undefined) return null;
+  if (x === undefined) {
+    // A place that the design of the home names.
+    const own = house.spec.places?.find((p) => p.id === type), room = own && house.rooms.find((r) => r.level.id === own.level && r.name === own.room);
+    if (!own || !room) return null;
+    const on = under(s.standing.filter((o) => o.room.level === room.level), own.at as Vec2);
+    return { room, spot: on?.spot ?? new Spot(own.at as Vec2, own.turn), host: on ?? null };
+  }
   const at: Vec2 = [Number(x), Number(z)], level = house.levels.find((l) => l.index === Number(index)) ?? house.levels[0]!, far = (o: Standing): number => Math.hypot(o.spot.at[0] - at[0], o.spot.at[1] - at[1]), kin = s.standing.filter((o) => o.type === type && far(o) < MOVED).sort((p, q) => far(p) - far(q));
   // What stands in the open is always listed with the lowest storey.
   const own = kin.find((o) => o.room.level === level) ?? kin[0] ?? under(s.standing.filter((o) => o.room.level === level), at);
@@ -116,18 +122,20 @@ function frontDoor(house: House): Place | null {
   return { room: { ...room, floor: hole.sill }, spot: new Spot([x, z], FACING[hole.run.side]), host: null, door: hole.w / 2 };
 }
 /** The open air around a point, as a room. */
-function garden(house: House, [x, z]: Vec2, floor = house.grade): HouseRoom {
+function garden(house: House, [x, z]: Vec2, floor = house.landAt(x, z)): HouseRoom {
   const base = house.levels.flatMap((l) => l.rooms).sort((p, q) => Math.abs(p.floor - floor) - Math.abs(q.floor - floor))[0]!;
   return { ...base, zone: house.yardAt(x, z), indoor: false, floor, bounds: { x: x - 2, z: z - 2, w: 4, d: 4 } };
 }
 
+/** How high a part of the garden lies at a point: over the lot, or where the land has heights of its own, at the one written down. */
+const heightOf = ({ land, grade, landAt }: House, { y }: SiteItem, at: Vec2): number => (land ? y ?? landAt(...at) : grade + (y ?? 0));
 /** The part of a garden that lies at a point: how high, and its outline unless one walks on it. */
 function partOf(house: House, type: string, at: Vec2): { y: number; rims?: readonly (readonly Vec2[])[] } | null {
-  if (type.startsWith('*')) return { y: house.grade, rims: [0.35, 0.8, 1.3, 1.9].map((r) => circle(at, r)) };
+  if (type.startsWith('*')) return { y: house.landAt(...at), rims: [0.35, 0.8, 1.3, 1.9].map((r) => circle(at, r)) };
   const away = (o: readonly Vec2[]): number => (inside(o, at) ? 0 : Math.min(...o.map(([x, z]) => Math.hypot(x - at[0], z - at[1])))), parts = (house.spec.site ?? []).filter((i) => i.type === type).flatMap((item) => { const o = outlineOf(item); return o ? [{ item, o, far: away(o) }] : []; }).sort((p, q) => p.far - q.far), found = parts[0];
   // A pool may stand on a wall of its own, with its rim high over the lawn.
   const water = found && house.waters.find((w) => inside(w.outline, found.o.reduce(([a, c], [x, z]): Vec2 => [a + x / found.o.length, c + z / found.o.length], [0, 0])));
-  return found && found.far < 3 ? { y: Math.max(house.grade + (found.item.y ?? 0), water ? water.surface + 0.06 : -Infinity), ...(!FLAT.test(type) && { rims: [found.o] }) } : null;
+  return found && found.far < 3 ? { y: Math.max(heightOf(house, found.item, at), water ? water.surface + 0.06 : -Infinity), ...(!FLAT.test(type) && { rims: [found.o] }) } : null;
 }
 const circle = ([x, z]: Vec2, r: number): Vec2[] => Array.from({ length: 12 }, (_, i): Vec2 => [x + Math.cos(i * Math.PI / 6) * r, z + Math.sin(i * Math.PI / 6) * r]);
 /** The corners of a part of the garden, or null for a line. */
@@ -270,10 +278,11 @@ function onSeat(s: Settler, host: Standing, { item, size: [w, h, d], seed }: Thi
   for (const [slope, front] of over ? [[0.012, true] as const] : [[0.03, false], [Infinity, false], [Infinity, true]] as const) for (const { at, ahead } of tries) {
     if (ahead && !front) continue;
     const level = s.sink(room, at, w * 0.9, d * 0.9, room.floor + SEAT, slope);
-    if (level === null || level - room.floor < 0.2) continue;
-    // `sink` gives what a soft thing goes down to; these lie on top of it.
+    // Neither under the seat nor up on its back.
+    if (level === null || level - room.floor < 0.2 || (!over && !bed && level - room.floor > SEAT + 0.17)) continue;
+    // `sink` gives what a soft thing goes down to; these lie on top of it, and a cushion gives way under them by a finger's breadth.
     const y = level + 0.011;
-    if (!s.struck(room, at, w, d, y + 0.02, y + Math.max(h, 0.05), true)) return s.put(room, item, at, y, seed);
+    if (!s.struck(room, at, w, d, y + 0.032, y + Math.max(h, 0.05), true)) return s.put(room, item, at, y, seed);
   }
   return null;
 }
@@ -292,7 +301,7 @@ function beside(s: Settler, place: Place, thing: Thing, last: Standing | null): 
   const down = (at: Spot, base: number): Standing | null => s.put(room, item, at, s.rest(room, at, s.footOf(room, item, seed), h, base, { up: 0.07, down: 0.05, roam: 0 })?.y ?? base, seed);
   if (door !== undefined) {
     // On the step beside the door, whatever way people take there, and not behind what grows before it.
-    const { plants, grade } = s.house, behind = (at: Spot, y: number): boolean => plants.some((p) => { const [u, v] = at.from([p.x, p.z]); return v > 0 && v < 1.6 && Math.abs(u) < 0.5 && (p.y ?? grade) + p.height > y + 0.15; });
+    const { plants, landAt } = s.house, behind = (at: Spot, y: number): boolean => plants.some((p) => { const [u, v] = at.from([p.x, p.z]); return v > 0 && v < 1.6 && Math.abs(u) < 0.5 && (p.y ?? landAt(p.x, p.z)) + p.height > y + 0.15; });
     for (const open of [true, false]) for (const [u, v] of [[door + w / 2 + 0.02, d / 2 + 0.02], [-door - w / 2 - 0.02, d / 2 + 0.02], [door - w / 2, d / 2 + 0.16], [w / 2 - door, d / 2 + 0.16], [0, d / 2 + 0.3], [0, d / 2 + 0.7]] as const) {
       const at = spot.moved(u, v), y = s.floorUnder(room, at, w, d, room.floor);
       if (y !== null && Math.abs(y - room.floor) < 0.35 && !(open && behind(at, y)) && !s.struck(room, at, w, d, y + 0.02, y + h, true)) return s.put(room, item, at, y, seed);
@@ -341,9 +350,9 @@ function along(s: Settler, room: HouseRoom, rim: readonly Vec2[], about: Vec2, w
 /** Metres that a part of the garden may lie over or under something for the two to be in each other's way: what grows below a deck is not. */
 const SAME_GROUND = 0.6;
 /** Tells whether something in the garden, set down at a height, would stand in water, in a bed or in a plant. */
-function growing({ spec, grade, waters, plants }: House, about: Vec2, base: number): (box: Aabb) => boolean {
-  const beds = (spec.site ?? []).filter((i) => !FLAT.test(i.type) && !PIECE.test(i.type) && Math.abs(grade + (i.y ?? 0) - base) < SAME_GROUND).flatMap((i) => { const o = outlineOf(i); return o ? [o] : []; }), pools = waters.filter(({ surface }) => Math.abs(surface - base) < SAME_GROUND).map((w) => w.outline as readonly Vec2[]);
-  const parts = [...beds, ...pools].filter((o) => o.some(([x, z]) => Math.hypot(x - about[0], z - about[1]) < 30)), near = plants.filter(({ x, y = grade, z, height }) => height > 0.2 && y - base < SAME_GROUND && y + height > base + 0.1 && Math.hypot(x - about[0], z - about[1]) < 8);
+function growing(house: House, about: Vec2, base: number): (box: Aabb) => boolean {
+  const { spec, waters, plants, landAt } = house, beds = (spec.site ?? []).filter((i) => !FLAT.test(i.type) && !PIECE.test(i.type) && Math.abs(heightOf(house, i, about) - base) < SAME_GROUND).flatMap((i) => { const o = outlineOf(i); return o ? [o] : []; }), pools = waters.filter(({ surface }) => Math.abs(surface - base) < SAME_GROUND).map((w) => w.outline as readonly Vec2[]);
+  const parts = [...beds, ...pools].filter((o) => o.some(([x, z]) => Math.hypot(x - about[0], z - about[1]) < 30)), near = plants.filter(({ x, z, y = landAt(x, z), height }) => height > 0.2 && y - base < SAME_GROUND && y + height > base + 0.1 && Math.hypot(x - about[0], z - about[1]) < 8);
   return ({ min, max }) => {
     const corners: Vec2[] = [[min[0], min[2]], [max[0], min[2]], [max[0], max[2]], [min[0], max[2]], [(min[0] + max[0]) / 2, (min[2] + max[2]) / 2]];
     return parts.some((o) => corners.some((c) => inside(o, c)) || o.some((c) => covers({ min, max }, c))) || near.some((p) => covers({ min, max }, [p.x, p.z], Math.min(0.5, p.height > 2 ? 0.25 : p.height * 0.3)));
@@ -360,6 +369,14 @@ function onWall(s: Settler, { room, spot, host }: Place, { type, item, size, see
 /** Metres that a handle is wide, at least. */
 const HANDLE = 0.02;
 /** On the face of a fridge or a cupboard, where it is flat. */
+/** Hangs what a design lists for the front of something, as a rota on a fridge: on the face of the nearest piece that it was put before, where no handle is in its way. */
+export function onFronts(s: Settler, jobs: readonly Job[]): void {
+  for (const { room, item: { y, ...item }, size, seed } of jobs) {
+    const far = (o: Standing): number => Math.hypot(o.spot.at[0] - item.at[0], o.spot.at[1] - item.at[1]), host = s.standing.filter((o) => o.room === room && o.size[1] > (y ?? 1) && far(o) < o.size[2] / 2 + 0.3).sort((p, q) => far(p) - far(q))[0];
+    if (host) onFront(s, host, { type: item.type, item, size, seed });
+  }
+}
+
 function onFront(s: Settler, host: Standing, { item, size: [w, h, d], seed }: Thing): Standing | null {
   // Looked at closely enough to find a handle, with a finger's width beside the thing.
   const { room, spot, size: [hw, hh, hd] } = host, out = 0.3, wide = w + 2 * HANDLE, n = Math.ceil(wide / HANDLE);

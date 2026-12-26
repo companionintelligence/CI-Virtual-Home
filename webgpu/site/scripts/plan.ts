@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { anchorsFor } from '../../src/player/places';
-import type { RoleTable } from '../../src/player/places';
+import type { RoleTable, StoryPlace } from '../../src/player/places';
 import type { AnchorRef } from '../../src/player/story';
 import { planPlace } from '../../src/scene/planPlace';
 import { extent, littleFaces, littlePlan } from '../../src/ui/littleHouse';
@@ -44,6 +44,21 @@ function drawing(faces: readonly Face[], [x0, y0, x1, y1]: Frame): string {
   flush();
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size.join(' ')}" width="${size[0]}" height="${size[1]}"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round">${out}</g></svg>`;
 }
+
+/** The places of a home that its stories may name. */
+export function placesIn(id: string): StoryPlace[] {
+  const answer = planPlace({ kind: 'house', source: read(`homes/${id}.json`), options: { quality: 0.4, texelsPerMetre: 2 } });
+  if (!answer.ok) throw new Error(`${id}: ${answer.message} ${answer.problems.join(' ')}`);
+  return answer.places;
+}
+/** The same for an office. */
+export function officePlaces(id: string): StoryPlace[] {
+  const answer = planPlace({ kind: 'office', source: id, options: {} });
+  if (!answer.ok) throw new Error(`${id}: ${answer.message}`);
+  return answer.places;
+}
+/** Whether a home has a place for what a stop is told at. */
+export const hasAnchor = (places: readonly StoryPlace[], roles: RoleTable, anchor: AnchorRef): boolean => anchorsFor(places, roles, anchor).length > 0;
 
 export function planned(id: string, family: string): Planned {
   const answer = planPlace({ kind: 'house', source: read(`homes/${id}.json`), options: {} });

@@ -1,13 +1,18 @@
-import type { Aabb, MeshBuilder, Surface, Vec3, Zone } from '../geometry/MeshBuilder';
+import type { Aabb, MeshBuilder, Surface, Vec2, Zone } from '../geometry/MeshBuilder';
 import type { RoomPalette } from '../furniture/kit';
 import type { PlacedModel } from '../models/placing';
+import { landHeight, type LandSpec } from '../landscape/land';
+import { earthworks } from './site/earthworks';
 import { seeded } from '../noise';
 import type { Anchor, Glazing, GrassPatch, Leaf, LotPlan, Luminaire, PlanItem, PlanOpening, PlanRoom, Plant, Staged, Walkable, WaterPlan } from '../plan';
 import type { Rect, Side } from '../schema/HomeSpec';
 import { PARTITION, WALL_OUT, type FittedLevel, type FittedSpec } from './metric';
-import { housePalette, roomPalette, type HousePalette } from './surfaces';
+import { claddingSurface, housePalette, roomPalette, type HousePalette } from './surfaces';
 import type { Room } from './types';
-import { perimeter, runAt, volumeAt, wallPoint, wallTop, type WallHole, type WallRun } from './walls';
+import { aroundCorner, cornerTrouble } from './shell/cornerWindows';
+import { BOARDED } from './shell/outside';
+import { roundTrouble } from './shell/rounds';
+import { perimeter, runAt, underGable, volumeAt, wallPoint, wallTop, type WallHole, type WallRun } from './walls';
 
 export interface HouseLevel {
   id: string; /** From the lowest storey. */ index: number; spec: FittedLevel;
@@ -37,6 +42,12 @@ export interface House {
   readonly footprint: Rect;
   /** Height of the lot around the house. Floors are drawn from 0 up, so a home whose floor is at 0 gets a lot a step lower. */
   readonly grade: number;
+  /** How the lot lies where it is not level: as its file says, with the ground that is made level or graded for what stands in the garden. */
+  readonly land: LandSpec | undefined;
+  /** Height of the ground at a point, before anything is dug into it: `grade` on a level lot. */
+  landAt(x: number, z: number): number;
+  /** The lowest and the highest ground along the edge of a rectangle, `out` metres outside it. */
+  landAround(r: Rect, out?: number): { low: number; high: number };
   /** Every storey's outside walls, and the holes in them. */
   readonly runs: readonly WallRun[]; readonly holes: readonly WallHole[];
   /** Seeded by the house and a name, so one builder's changes never re-roll another's. */
@@ -58,8 +69,13 @@ export interface House {
   readonly zones: PlanRoom[]; readonly openings: PlanOpening[]; readonly leaves: Leaf[]; readonly luminaires: Luminaire[]; readonly glazing: Glazing[]; readonly walkable: Walkable[];
   readonly waters: WaterPlan[]; readonly plants: Plant[]; readonly grass: GrassPatch[]; readonly items: PlanItem[]; readonly anchors: Anchor[]; readonly staged: Record<string, Staged[]>; readonly neighbours: Aabb[]; readonly models: PlacedModel[]; readonly cuts: LotPlan['cuts'];
   readonly problems: string[];
+  /** Outlines of the ground one walks on: paths, steps and the places before doors. */
+  readonly trodden: (readonly Vec2[])[];
   /** Where the camera that opens the home stands and what it looks at, on the ground; set with the land around it. */
   sight?: readonly [readonly [number, number], readonly [number, number]];
+  /** How high open water lies at a point outside, or null on land; set with the garden. */
+  lakeAt?: (x: number, z: number) => number | null;
+  /** What floats on it and stands high over it. */ afloat?: NonNullable<LotPlan['afloat']>;
 }
 
 /** Finds the room on the far side of each hole in a wall that two storeys of a split level share, and makes one hole of two drawn from either side. */
@@ -67,6 +83,8 @@ function shareWalls(levels: readonly HouseLevel[], holes: WallHole[], airAt: Hou
   for (const h of holes) {
     const [x, , z] = wallPoint(h.run, h.at, 0, 0.3), other = levels.find((l) => l !== h.run.level && l.floor < h.head - 0.3 && l.top > h.sill + 0.3 && l.spec.footprint.some((r) => contains(r, x, z)));
     if (!other) continue;
+    const third = levels.find((l) => l !== h.run.level && l !== other && l.floor < h.head - 0.3 && l.top > h.sill + 0.3 && l.spec.footprint.some((r) => contains(r, x, z)));
+    if (third) h.also = third;
     h.beyond = airAt(other.id, x, z);
     if (h.beyond) h.yard = h.beyond.zone;
     h.head = Math.min(h.head, other.ceiling - 0.06);
@@ -156,7 +174,9 @@ export function createHouse(spec: FittedSpec, b: MeshBuilder): House {
   const palette = housePalette(spec), problems: string[] = [];
   const levels = spec.levels.map((l): HouseLevel => {
     const level: HouseLevel = { id: l.id, index: ordered.indexOf(l), spec: l, floor: l.y, ceiling: l.y + l.clear, top: l.y + l.height, rooms: [] };
-    level.rooms = (l.rooms ?? []).map((room, i): HouseRoom => ({
+    // A storey that lists no rooms is one room, as a lantern of glass is.
+    const { x0, z0, x1, z1 } = l.footprint.reduce((a, r) => ({ x0: Math.min(a.x0, r.x), z0: Math.min(a.z0, r.z), x1: Math.max(a.x1, r.x + r.w), z1: Math.max(a.z1, r.z + r.d) }), { x0: Infinity, z0: Infinity, x1: -Infinity, z1: -Infinity });
+    level.rooms = (l.rooms?.length ? l.rooms : [{ name: l.name ?? l.id, bounds: { x: x0, z: z0, w: x1 - x0, d: z1 - z0 } }]).map((room, i): HouseRoom => ({
       zone: `${l.id}.${i}`, name: room.name, spec: room, level, bounds: room.bounds, floor: l.y + (room.floorOffset ?? 0), ceiling: level.ceiling, palette: roomPalette(spec, palette, room), indoor: isIndoor(spec, l, room.bounds),
     }));
     return level;
@@ -190,12 +210,18 @@ export function createHouse(spec: FittedSpec, b: MeshBuilder): House {
     const drawn = new Map(l.rooms.map((r) => [r, lit(l, upToWalls(r))])), boxes = aroundAir(l, drawn, airAt), over = levels.find((o) => o.index === l.index + 1);
     return l.rooms.map((r): PlanRoom => {
       const { x, z, w, d } = boxes.get(r)!, middle = drawn.get(r)!, top = r.spec.ceiling?.kind === 'double' && over ? over.ceiling : r.ceiling;
-      return { id: r.zone, name: r.name, indoor: r.indoor, ...(whoseIs(r.spec) && { whose: whoseIs(r.spec)! }), level: l.index, box: { min: [x, r.floor, z], max: [x + w, top, z + d] }, capture: [middle.x + middle.w / 2, r.floor + 1.55, middle.z + middle.d / 2] };
+      return { id: r.zone, name: r.name, indoor: r.indoor, ...(spec.asDrawn && r.spec.program !== undefined && { program: r.spec.program }), ...(whoseIs(r.spec) && { whose: whoseIs(r.spec)! }), level: l.index, box: { min: [x, r.floor, z], max: [x + w, top, z + d] }, capture: [middle.x + middle.w / 2, r.floor + 1.55, middle.z + middle.d / 2] };
     });
   });
+  const grade = Math.min(...levels.map((l) => l.floor)) < 0.15 ? -0.15 : 0, { lot } = spec, lying = { w: lot.w, d: lot.d, street: lot.street === 'none' ? null : lot.street ?? spec.entry.side, grade };
+  // What the garden needs level or graded is part of the land from here on, for everyone who asks for its height.
+  const land = lot.land = earthworks(spec), lies = landHeight({ ...lying, land });
+  const lowest = land ? Math.min(...[-0.5, 0, 0.5].flatMap((u) => [-0.5, 0, 0.5].map((v) => lies(u * lot.w, v * lot.d)))) : 0;
   for (const side of ['S', 'N', 'E', 'W'] as const) {
-    const cx = footprint.x + footprint.w / 2, cz = footprint.z + footprint.d / 2, reach = 5, at: Vec3 = [side === 'E' ? footprint.x + footprint.w + reach : side === 'W' ? footprint.x - reach : cx, 1.7, side === 'S' ? footprint.z + footprint.d + reach : side === 'N' ? footprint.z - reach : cz];
-    zones.push({ id: YARD[side], name: { N: 'North garden', S: 'South garden', E: 'East garden', W: 'West garden' }[side], indoor: false, level: 0, box: { min: [side === 'E' ? footprint.x + footprint.w : -90, -2, side === 'S' ? footprint.z + footprint.d : -90], max: [side === 'W' ? footprint.x : 90, 60, side === 'N' ? footprint.z : 90] }, capture: at });
+    const cx = footprint.x + footprint.w / 2, cz = footprint.z + footprint.d / 2, reach = 5, at: [number, number, number] = [side === 'E' ? footprint.x + footprint.w + reach : side === 'W' ? footprint.x - reach : cx, 1.7, side === 'S' ? footprint.z + footprint.d + reach : side === 'N' ? footprint.z - reach : cz];
+    // On a slope the garden reaches down to its lowest corner, and its air is measured over the ground there.
+    if (land) at[1] += lies(at[0], at[2]);
+    zones.push({ id: YARD[side], name: { N: 'North garden', S: 'South garden', E: 'East garden', W: 'West garden' }[side], indoor: false, level: 0, box: { min: [side === 'E' ? footprint.x + footprint.w : -90, land ? lowest - 2 : -2, side === 'S' ? footprint.z + footprint.d : -90], max: [side === 'W' ? footprint.x : 90, 60, side === 'N' ? footprint.z : 90] }, capture: at });
   }
   const runs = levels.flatMap((l) => perimeter(l.spec.footprint).map((e): WallRun => ({ level: l, ...e }))), holes: WallHole[] = [];
   for (const l of levels) {
@@ -207,32 +233,52 @@ export function createHouse(spec: FittedSpec, b: MeshBuilder): House {
       return { run, at: middle, w: to - from, room: across ? airAt(l.id, middle, run.line + inward) : airAt(l.id, run.line + inward, middle), yard: across ? yardAt(middle, run.line - inward * 3) : yardAt(run.line - inward * 3, middle) };
     };
     for (const o of l.spec.openings ?? []) {
+      if (o.around) { holes.push(...aroundCorner(runs, l, o, (x, z) => airAt(l.id, x, z), yardAt, (message) => { problems.push(`walls: ${message}`); })); continue; }
       const hole = cut(o.side, o.at, o.w, o.edgeZ, o.type), sill = o.sill ?? (o.type === 'window' ? 0.9 : 0);
       if (hole) holes.push({ kind: o.type, ...hole, sill: l.floor + sill, head: l.floor + sill + (o.h ?? 2.4) + (o.transom ?? 0), opening: o, entry: false, beyond: null });
     }
     for (const f of spec.features ?? []) if (f.type === 'bay' && f.level === l.id) {
-      const hole = cut(f.side, f.at, f.w, undefined, 'bay');
+      const hole = cut(f.side, f.at, f.w, f.line, 'bay');
       if (hole) holes.push({ kind: 'bay', ...hole, sill: l.floor, head: Math.min(l.ceiling, l.floor + (f.h ?? l.spec.clear)), bay: f, entry: false, beyond: null });
     }
   }
   // Heads stay below the ceilings behind them; a window hung higher comes down as a whole.
   for (const h of holes) {
-    const { level: l } = h.run, kind = h.room?.spec.ceiling?.kind, [x, , z] = wallPoint(h.run, h.at, 0, -0.3), limit = kind === 'vault' || kind === 'glass' || kind === 'double' ? Infinity : Math.min(l.ceiling, wallTop(l, volumeAt(l, x, z))) - (h.kind === 'bay' ? 0 : 0.05), by = h.head - limit;
+    const { level: l } = h.run, [left, right] = [-1, 1].map((k) => underGable(spec.roofs ?? [], l, h.run.side, h.run.line, h.at + k * h.w / 2, h.opening?.head === 'round')), gable = left != null && right != null ? l.floor + Math.min(left, right) : -Infinity, kind = h.room?.spec.ceiling?.kind, [x, , z] = wallPoint(h.run, h.at, 0, -0.3), limit = kind === 'vault' || kind === 'glass' || kind === 'double' ? Infinity : Math.min(l.ceiling, Math.max(gable, wallTop(l, volumeAt(l, x, z)))) - (h.kind === 'bay' ? 0 : 0.05), by = h.head - limit;
     if (by > 0) { h.head = limit; h.sill = Math.max(l.floor, h.sill - by); }
+    if (h.turns) { const [x, , z] = wallPoint(h.run, h.at, 0, -0.3), trouble = cornerTrouble(h, BOARDED.has(claddingSurface(volumeAt(l, x, z)?.material ?? l.spec.material ?? palette.cladding).finish)); if (trouble) problems.push(`walls: ${trouble}`); }
+    if (h.opening?.head !== 'round') { if (h.opening?.grid === 'rose') problems.push(`walls: the ${h.kind} at ${h.at} on ${h.run.side} has a rose for its grid, which only a round one takes`); continue; }
+    // Over a vault nothing but the gable holds it down.
+    if (h.head > Math.max(gable, wallTop(l, volumeAt(l, x, z)))) h.head = Math.max(gable, wallTop(l, volumeAt(l, x, z)));
+    const trouble = roundTrouble(h);
+    if (trouble) problems.push(`walls: ${trouble}`);
   }
   besidePartitions(holes);
   shareWalls(levels, holes, airAt);
   const { entry } = spec, front = holes.filter((o) => o.kind !== 'window' && o.kind !== 'garage' && o.run.level.id === entry.level && o.run.side === entry.side).sort((p, q) => Math.abs(p.at - entry.at) - Math.abs(q.at - entry.at))[0];
   if (front) front.entry = true;
   return {
-    b, spec, palette, grade: Math.min(...levels.map((l) => l.floor)) < 0.15 ? -0.15 : 0, runs, holes, levels, rooms: levels.flatMap((l) => l.rooms), footprint, level, roomAt, airAt, yardAt, random: (name) => seeded(hashOf(`${spec.id}:${name}`)),
+    b, spec, palette, grade, land, landAt: (x, z) => lies(x, z),
+    landAround: ({ x, z, w, d }, out = 0) => {
+      if (!land) return { low: grade, high: grade };
+      const x0 = x - out, z0 = z - out, x1 = x + w + out, z1 = z + d + out, n = Math.max(1, Math.ceil((x1 - x0) / 0.5)), m = Math.max(1, Math.ceil((z1 - z0) / 0.5)), ys: number[] = [];
+      for (let i = 0; i <= n; i++) ys.push(lies(x0 + (x1 - x0) * i / n, z0), lies(x0 + (x1 - x0) * i / n, z1));
+      for (let j = 1; j < m; j++) ys.push(lies(x0, z0 + (z1 - z0) * j / m), lies(x1, z0 + (z1 - z0) * j / m));
+      return { low: Math.min(...ys), high: Math.max(...ys) };
+    }, runs, holes, levels, rooms: levels.flatMap((l) => l.rooms), footprint, level, roomAt, airAt, yardAt, random: (name) => seeded(hashOf(`${spec.id}:${name}`)),
     zoneAt: (id, x, z) => {
       const l = level(id), beside = [l, ...levels.filter((o) => o !== l && Math.min(o.ceiling, l.ceiling) - Math.max(o.floor, l.floor) > 1)].find((o) => covers(o, x, z, WALL_OUT));
       return (roomAt(id, x, z) ?? (beside ? airAt(beside.id, x, z) : null))?.zone ?? yardAt(x, z);
     },
     covers: (id, x, z) => covers(level(id), x, z),
-    problem: (message) => { problems.push(message); }, zones, openings: [], leaves: [], luminaires: [], glazing: [], walkable: [], waters: [], plants: [], grass: [], items: [], anchors: [], staged: {}, neighbours: [], models: [], cuts: [], problems,
+    problem: (message) => { if (!problems.includes(message)) problems.push(message); }, zones, openings: [], leaves: [], luminaires: [], glazing: [], walkable: [], waters: [], plants: [], grass: [], items: [], anchors: [], staged: {}, neighbours: [], models: [], cuts: [], trodden: [], problems,
   };
 }
 
+/** Whether a storey stands on another one: right on its walls, or aloft on its roof. */
+export const standsOn = (o: HouseLevel, level: HouseLevel): boolean => o !== level && (Math.abs(o.floor - level.top) < 0.4 || (o.spec.aloft === true && o.floor > level.top && o.floor < level.top + 3));
+
 export const white: Surface = { finish: 'paint', color: '#f4f2ec' };
+
+/** Whether the site has `stilts` under a storey: nothing closes the space below it then. */
+export const carried = (spec: Pick<FittedSpec, 'site'>, level: string): boolean => (spec.site ?? []).some((i) => { const part = i as unknown as { type: string; level?: string }; return part.type === 'stilts' && (part.level ?? level) === level; });

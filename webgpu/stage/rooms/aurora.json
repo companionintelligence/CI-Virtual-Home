@@ -17,5 +17,12 @@
     {"type":"bird-of-paradise","at":[5.35,-3.05],"color":"#c4643f"},
     {"type":"snake-plant","at":[4.6,1.2],"color":"#efe6d2"},
     {"type":"pendant-lamp","at":[6.9,-0.5],"y":2.9,"drop":0.7,"color":"#e0a13c"}
+  ],
+  "l3/Winter Garden": [
+    {"type":"storage-bench","at":[2.32,1.28],"rot":180,"w":2.1,"color":"#bb865c"},
+    {"type":"fiddle-leaf","at":[1,1.08]},
+    {"type":"snake-plant","at":[3.76,1.16]},
+    {"type":"runner-rug","at":[2.32,-0.22],"rot":90,"w":2.55,"d":0.82,"color":"#9c5944"},
+    {"type":"pendant-lamp","at":[2.35,0.95],"drop":0.68,"color":"#c18a56"}
   ]
 }

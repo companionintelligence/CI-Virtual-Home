@@ -20,6 +20,8 @@ export class SkyUniforms {
   readonly groundLuminance = uniform(new Color());
   /** Light scattered into the Earth's shadow after sunset, which single scattering leaves black. */
   readonly twilight = uniform(new Color());
+  /** After sunset, one over the luminance that the glow over the horizon nears and never passes, in scene units; 0 by day. See `glareOf` in SkyAndLightingSystem.ts. */
+  readonly glare = uniform(0);
   /** Luminance of the sun's disc after the atmosphere, in scene units, capped to stay inside half floats. */
   readonly sunLuminance = uniform(new Color());
   /** Stars and moon: 0 by day and under cloud, 1 in a dark clear night. */
@@ -69,7 +71,7 @@ const clearSky = Fn(([direction, sun, haze, many]: [V3, V3, F, V3]) => {
 export const atmosphereNode = (direction: V3, sky: SkyUniforms): V3 => Fn(() => {
   const dir = normalize(direction).toVar(), up = vec3(dir.x, max(dir.y, 0.0), dir.z).normalize();
   const direct = clearSky(up as unknown as V3, sky.sunDirection as unknown as V3, sky.haze as unknown as F, sky.multiScatter as unknown as V3);
-  const clear = vec3(direct).mul(direct).add(sky.twilight.rgb.mul(sky.twilight.rgb)).sqrt();
+  const open = vec3(direct).mul(direct).add(sky.twilight.rgb.mul(sky.twilight.rgb)).sqrt().toVar(), clear = open.div(open.dot(vec3(0.2126, 0.7152, 0.0722)).mul(sky.glare).add(1));
   // CIE standard overcast sky: the horizon is a third as bright as the zenith.
   const deck = sky.overcastLuminance.mul(max(dir.y, 0).mul(2).add(1).div(3));
   // Brighter toward the horizon, where the line of sight crosses more air.

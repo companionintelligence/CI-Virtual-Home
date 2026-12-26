@@ -84,6 +84,8 @@
 .toy-keys label + label > span { border-left: 0; } .toy-keys label:first-of-type > span { border-radius: 3px 0 0 3px; } .toy-keys label:last-of-type > span { border-radius: 0 3px 3px 0; }
 .toy-keys input:checked + span { background: #0a6358; border-color: #0a6358; color: #fff; }
 .toy-keys input:focus-visible + span { position: relative; z-index: 1; outline: 3px solid var(--vh-focus); outline-offset: 3px; }
+/* Large letters on a narrow page: the three words keep to the width. */
+@container (max-width: 17rem) { .toy-keys label > span { flex-direction: column; gap: 2px; padding-block: 6px; font-size: min(.9rem, 4.3cqw); } }
 @media (hover: hover) { .toy-keys input:not(:checked):hover + span { background: var(--vh-mint-white); } }
 /* Under a small picture the keys are a row of their own, and the names that would not fit on it are left out: components/toy.ts chose them for one of 590 px. */
 @container (max-width: 589px) {

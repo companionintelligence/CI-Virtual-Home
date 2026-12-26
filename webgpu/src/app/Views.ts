@@ -4,6 +4,7 @@ import { lookingAt, turnTo, type Pose } from '../navigation/pose';
 import { levelOf, sectionOf } from '../navigation/section';
 import type { Vec3 } from '../scene/geometry/MeshBuilder';
 import type { HomeCut, HomeView, HomeViewMode } from '../scene/OpenHome';
+import { firstView } from '../scene/firstView';
 import type { HomePlan, PlanRoom } from '../scene/plan';
 import type { HomeSession } from './HomeSession';
 import { faces, frontOf, lowest, openedFor, openTo, outlookOn, wholeAt } from './outlook';
@@ -115,7 +116,7 @@ export class Views implements Disposable {
     this.covered = on;
     if (!place || this.open || nav.mode !== 'orbit') return;
     // Whoever has turned the home keeps their side of it.
-    const { eye, target } = place.plan.viewpoint;
+    const { eye, target } = firstView(place.plan);
     void nav.frame(Math.abs(turnTo(lookingAt(eye, target).yaw, nav.view.yaw)) > 0.02 ? { margin: BARE } : this.standing);
   }
   /** How a closed home is seen. */

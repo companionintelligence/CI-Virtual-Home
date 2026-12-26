@@ -37,6 +37,18 @@ interface Hold {
   ladder: readonly HomeViewMode[]; start: number; steps: number;
 }
 
+/** The lowest ground around the home on a lot that is not level, or the water there: the model stands on the table with it. */
+function lowest({ rooms, space, plan: { ground } }: Site): number {
+  const { relief } = space;
+  if (!relief || ground?.kind !== 'lot') return Infinity;
+  let low = Infinity;
+  for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24; j++) {
+    const x = (i / 24 - 0.5) * ground.w, z = (j / 24 - 0.5) * ground.d;
+    if (!rooms.some(({ min, max }) => x > min[0] - 0.5 && x < max[0] + 0.5 && z > min[2] - 0.5 && z < max[2] + 0.5)) low = Math.min(low, space.water(x, z) ?? relief.at(x, z));
+  }
+  return low;
+}
+
 /** The home as a model in the real room: it can be taken along, turned, made larger or smaller, and opened by lifting its roof. */
 export class Tabletop {
   /** The middle of the home, at ground level, and where in the room that is. */
@@ -57,7 +69,7 @@ export class Tabletop {
   private held: Hold | null = null;
 
   constructor(private readonly rig: Rig, private readonly site: Site, private readonly lid: Lid | null = null, private readonly calm = false) {
-    const { min, max } = site.box, x = (min[0] + max[0]) / 2, z = (min[2] + max[2]) / 2, ground = Math.min(min[1], site.ground(x, z));
+    const { min, max } = site.box, x = (min[0] + max[0]) / 2, z = (min[2] + max[2]) / 2, ground = Math.min(min[1], site.ground(x, z), lowest(site));
     this.middle = [x, ground, z];
     this.box = new Box3(new Vector3(min[0], ground, min[2]), new Vector3(max[0], site.air.top, max[2]));
     this.size = Math.max(max[0] - min[0], max[2] - min[2], 4);

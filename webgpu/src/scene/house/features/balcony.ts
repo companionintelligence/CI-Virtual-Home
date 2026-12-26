@@ -7,11 +7,15 @@ import { roofsOf } from '../roofs/model';
 import { acrossOf, less, railEdges, type RailEdge, type Span } from '../stairs/edges';
 import { framing, railLook } from '../stairs/looks';
 import { markOf } from '../shell/outside';
+import { without } from '../shell/regions';
 import { blend } from '../surfaces';
 import type { BalconyFeature } from '../types';
 import { FACING, OUTWARD } from '../walls';
-import { buildPlatform, clearOf, deckOf, wallsAt, type Deck, type Edge } from './platform';
+import { buildPlatform, clearOf, deckOf, under, wallsAt, type Deck, type Edge } from './platform';
 import { buildPost } from './posts';
+
+/** From where to where a way through a rail goes. */
+export const wayOf = ({ at, w = 1.1 }: NonNullable<BalconyFeature['gates']>[number]): Span => [at - w / 2, at + w / 2];
 
 interface Wall { side: Side; line: number; from: number; to: number }
 /** The wall one stands out of: the outermost of those along it, or the one that a floor given by its corners lies along the farthest. */
@@ -46,17 +50,24 @@ export function buildBalconies(house: House): void {
 function buildBalcony(house: House, f: BalconyFeature): void {
   const level = house.level(f.level), area = areaOf(house, level, f), { rects, edges } = area ? clearOf(house, [area], level.floor) : { rects: [], edges: [] };
   if (rects.length === 0) { house.problem(`${f.type}: no room for it on ${f.level}`); return; }
-  const roof = roofUnder(house, rects, level.floor), laid = roof !== null, y = laid ? Math.max(level.floor, roof + 0.012) : level.floor, deck = deckOf(house, f.floorColor, false), low = !laid && y - house.grade < 1.2, upright = rects[0]!.w > rects[0]!.d;
+  const roof = roofUnder(house, rects, level.floor), laid = roof !== null, y = laid ? Math.max(level.floor, roof + 0.012) : level.floor, deck = deckOf(house, f.floorColor, false);
+  // On a slope a storey may stand under it that the hill beside hides: it lies on that one, however near the ground is.
+  const carried = !laid && house.land !== undefined && rects.every((r) => house.levels.some((l) => l.floor < level.floor - 1.5 && l.spec.footprint.some((o) => r.x + r.w / 2 > o.x && r.x + r.w / 2 < o.x + o.w && r.z + r.d / 2 > o.z && r.z + r.d / 2 < o.z + o.d)));
+  const low = !laid && !carried && y - (house.land ? Math.max(...rects.map((r) => house.landAround(r).high)) : house.grade) < 1.2, upright = rects[0]!.w > rects[0]!.d;
   // One that hangs on a wall goes with it.
   const wall = laid || low ? null : wallOf(house, level, f);
   if (wall) house.b.part = markOf(house, wall.side, wall.line, [wall.from, wall.to], level.floor, level.floor + 1);
-  const thick = buildPlatform(house, rects, edges, y, deck, { base: laid ? roof : house.grade, hangs: !low, upright, laid });
-  if (!laid && !low) carry(house, f, rects, edges, y - thick, deck);
+  // A light in the roof it lies on stays open: its curb stands up in the terrace, and nobody walks over the glass.
+  const lights = laid ? roofsOf(house).flatMap((m) => m.placed.skylights).map((s): Rect => ({ x: s.x - s.w / 2 - 0.08, z: s.z - s.d / 2 - 0.08, w: s.w + 0.16, d: s.d + 0.16 })).filter((l) => rects.some((r) => l.x < r.x + r.w && r.x < l.x + l.w && l.z < r.z + r.d && r.z < l.z + l.d)) : [], floors = lights.length > 0 ? rects.flatMap((r) => without(r, lights)) : rects;
+  for (const l of lights) house.b.collider([l.x, y, l.z], [l.x + l.w, y + 0.4, l.z + l.d]);
+  const thick = buildPlatform(house, floors, edges, y, deck, { base: laid ? roof : under(house, rects), hangs: !low, upright, laid });
+  if (!laid && !low && !carried) carry(house, f, rects, edges, y - thick, deck);
   const posts = f.type === 'loggia' && f.posts ? colonnade(house, f, edges, y) : [], style = f.rail ?? 'glass';
   if (style === 'none') return;
   const look = railLook(house, style, f.railColor, 1.02), inset = style === 'parapet' ? 0.082 : 0.07;
   railEdges(house.b, edges.map((e): RailEdge => {
     let rails: Span[] = [[e.from, e.to]];
+    for (const gate of f.gates ?? []) if (gate.side === e.side) rails = less(rails, ...wayOf(gate));
     for (const p of posts) if (Math.abs((acrossOf(e.side) ? p.z : p.x) - e.line) < 0.3) rails = less(rails, (acrossOf(e.side) ? p.x : p.z) - 0.1, (acrossOf(e.side) ? p.x : p.z) + 0.1);
     return { ...e, rails: rails.filter(([a, b]) => b - a > 0.14) };
   }), look, y, (x, z) => house.yardAt(x, z), { out: -inset, posts, outdoors: true });
@@ -89,13 +100,13 @@ function carry(house: House, f: BalconyFeature, rects: readonly Rect[], edges: r
     if (!walls.some((w) => mx > w.x && mx < w.x + w.w && mz > w.z && mz < w.z + w.d)) continue;
     const zone = house.yardAt(...(across ? [mx, e.line] as const : [e.line, mz] as const)), len = e.to - e.from, busy = house.holes.filter((h) => h.run.side === e.side && Math.abs(h.run.line - back) < 0.6 && h.head > y - 0.9 && h.sill < y).map((h): Span => [h.at - h.w / 2 - 0.1, h.at + h.w / 2 + 0.1]);
     if (wood && deep > 1.75) {
-      const n = Math.max(1, Math.round((len - 0.4) / 2.8)), surface = deck.base, ground = house.grade;
+      const n = Math.max(1, Math.round((len - 0.4) / 2.8)), surface = deck.base;
       const doors = house.holes.filter((h) => h.run.side === e.side && h.kind !== 'window' && h.sill < y - 1.5).map((h): Span => [h.at - h.w / 2 - 0.15, h.at + h.w / 2 + 0.15]);
       for (let i = 0; i <= n; i++) {
         let t = e.from + 0.2 + (len - 0.4) * i / n;
         const door = doors.find(([p, q]) => t > p && t < q);
         if (door && i > 0 && i < n) t = t - door[0] < door[1] - t ? door[0] : door[1];
-        const at = e.line - sign * 0.2, p: Vec3 = across ? [t, ground, at] : [at, ground, t];
+        const at = e.line - sign * 0.2, ground = house.landAt(...(across ? [t, at] as const : [at, t] as const)), p: Vec3 = across ? [t, ground, at] : [at, ground, t];
         b.place(p, FACING[e.side], () => {
           b.box(b.batch(zone, { finish: 'concrete' }), [-0.15, -0.1, -0.15], [0.15, 0.1, 0.15], { bevel: 0.01, skip: ['B'] });
           b.place([0, 0.1, 0], 0, () => buildPost(b, zone, y - 0.2 - ground - 0.1, { style: 'square', size: 0.15, surface, plain: true }));

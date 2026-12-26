@@ -4,7 +4,8 @@ import { distanceToOutline, insideOutline } from '../../landscape/outline';
 import { contains } from '../context';
 import { lengthwise, OUTWARD, wallPoint } from '../walls';
 import { blend, lightnessOf, woodFinish } from '../surfaces';
-import { isRaised, lineOf, outlineOf, THRESHOLD, type Entry, type Foot, type Garden } from './garden';
+import { driveLine, steepest } from './earthworks';
+import { isRaised, lineOf, outlineOf, OPEN_BELOW, THRESHOLD, type Entry, type Foot, type Garden } from './garden';
 import { along, area, bands, besideLine, box, centroid, clamp, coverWithRects, difference, gap, halfPlane, lengthOf, lineDistance, mix, offsetLine, offsetLoop, outlineOfTrack, overlap, partsWhere, resample, ribbon, scatter, sizable, smoothLine, touching, toward, trackOf, union, wound, type Outline, type Region, type Track } from './shapes';
 import { simplified } from './soil';
 import { withHouse } from './structures';
@@ -12,12 +13,15 @@ import { withHouse } from './structures';
 /** What a paved area is laid with, by the name a spec uses. */
 export function pavingOf(kind: string, color: string | undefined, plain: boolean): Surface {
   switch (kind) {
+    case 'soil': return { finish: 'soil', color: color ?? '#4b3b2a' };
     case 'gravel': return { finish: 'gravel', color: color ?? '#a89c88' };
     case 'brick': return { finish: 'brickPaver', color: color ?? '#96604c' };
     case 'terracotta': return { finish: 'terracotta', color: color ?? '#b06a45' };
     case 'decking': case 'timber': return { finish: 'decking', color: color ?? '#8a6a4a' };
     case 'stone': case 'flagstone': return { finish: plain ? 'stoneFloor' : 'flagstone', color: color ?? '#aaa394' };
     case 'pavers': return { finish: 'pavers', color: color ?? '#a8a096' };
+    case 'asphalt': return { finish: 'asphalt', color };
+    case 'setts': return { finish: 'cobble', color: color ?? '#8d8880' };
     case 'slate': return { finish: 'slate', color };
     case 'lawn': return { finish: 'lawn', color: color ?? LAWN_COLOR };
     case 'meadow': case 'sand': return { finish: kind, color };
@@ -53,8 +57,11 @@ export function paveRegion(g: Garden, zone: Zone, region: Region, y: number, kin
   b.polygon(lay, wound(region.outline).reverse().map(([x, z]): Vec3 => [x, y, z]), { bake: bake && size < 160, holes: region.holes.filter((h) => h.length > 2).map((h) => wound(h).reverse().map(([x, z]): Vec3 => [x, y, z])) });
   if (!rim) return;
   const tone = surface.color ?? '#a8a296';
-  if (kind === 'gravel') course(b, b.batch(zone, gravelEdge(tone, modern), 'surface', false), region.outline, y, modern ? 0.07 : 0.11, { proud: modern ? 0.012 : 0.018, chamfer: 0.012, edged });
+  // Dug earth ends in a low ridge.
+  if (kind === 'soil') course(b, lay, region.outline, y, 0.16, { proud: 0.022, chamfer: 0.02, edged });
+  else if (kind === 'gravel') course(b, b.batch(zone, gravelEdge(tone, modern), 'surface', false), region.outline, y, modern ? 0.07 : 0.11, { proud: modern ? 0.012 : 0.018, chamfer: 0.012, edged });
   else if (kind === 'brick') course(b, b.batch(zone, { finish: 'brickPaver', color: blend(tone, '#2a1c16', 0.16) }, 'surface', false), region.outline, y, 0.21, { edged });
+  else if (kind === 'asphalt' || kind === 'setts') course(b, b.batch(zone, { finish: 'cobble', color: kind === 'setts' ? blend(tone, '#4e4a44', 0.3) : '#8d8880' }, 'surface', false), region.outline, y, 0.12, { proud: 0.01, chamfer: 0.012, edged });
   else if (kind === 'stone' || kind === 'flagstone' || kind === 'terracotta') course(b, b.batch(zone, { finish: kind === 'terracotta' ? 'terracotta' : 'stoneFloor', color: blend(tone, lightnessOf(tone) > 0.5 ? '#8a847a' : '#c4beb2', 0.18) }, 'surface', false), region.outline, y, 0.24, { edged });
   else if (kind === 'decking') course(b, b.batch(zone, { finish: woodFinish(tone), color: tone }, 'surface', false), region.outline, y, 0.14, { proud: 0.004, down: 0.12, edged });
   else if (kind !== 'lawn' && kind !== 'meadow' && kind !== 'sand') course(b, b.batch(zone, { finish: 'concrete', color: tone }, 'surface', false), region.outline, y, 0.05, { proud: 0.001, chamfer: 0.012, edged });
@@ -63,10 +70,11 @@ export function paveRegion(g: Garden, zone: Zone, region: Region, y: number, kin
 const gravelEdge = (tone: string, modern: boolean): Surface => (modern ? { finish: 'concrete', color: blend(tone, '#a7a196', 0.55) } : { finish: 'cobble', color: blend(tone, '#77736b', 0.6) });
 export const plainStyle = (g: Garden): boolean => ['modern', 'industrial', 'scandi', 'mid-century'].includes(g.house.palette.style.key);
 
-export const stand = (g: Garden, region: Region, y: number, step = 0.5): void => { for (const rect of coverWithRects(region, step)) if (rect.w > 0.05 && rect.d > 0.05) g.house.walkable.push({ rect, y }); };
+/** Lets visitors walk on a level area. What lies over sloping ground needs nothing: one walks on the ground there. */
+export const stand = (g: Garden, region: Region, y: number, step = 0.5): void => { if (!g.lying) for (const rect of coverWithRects(region, step)) if (rect.w > 0.05 && rect.d > 0.05) g.house.walkable.push({ rect, y }); };
 
 /** Flagged walks of one color at one height, laid as one where they meet. */
-interface Flags { ids: number[]; outlines: Outline[]; y: number; color: string; zone: Zone; random: () => number; size: number }
+interface Flags { /** They follow the ground. */ lies: boolean; ids: number[]; outlines: Outline[]; y: number; color: string; zone: Zone; random: () => number; size: number }
 interface Laid { raw: Outline; /** As the spec has it, up to the sidewalk: what is planted beside it goes by this. */ drawn: Outline; /** As it is walked. */ line: Outline; /** As it is laid. */ laid: Outline; closed: boolean }
 /** What the walks of a garden share. */
 interface Walks { /** Where the sidewalk begins. */ front: number; lines: Map<number, Laid>; flags: Flags[]; /** What a path ends against: paving, decks, steps and the house. */ solids: Outline[]; /** Whether another area of the same paving goes on at a point, so that no edging runs across it. */ goesOn(i: number, kind: string, p: Vec2): boolean }
@@ -177,7 +185,7 @@ function blunted(outline: Outline, but?: (p: Vec2) => boolean): Outline {
 /** Paths, patios, driveways and turf, in the order the spec lists them; each lies a hair over those before it. */
 export function buildPaving(g: Garden, water: readonly { outline: Outline; rim: number }[]): void {
   const front = g.house.spec.lot.street === 'none' ? Infinity : g.lot.z + g.lot.d, areas: { i: number; kind: string; outline: Outline }[] = [], laidWith = ({ item }: Entry): string => (item.type === 'turf' ? 'lawn' : typeof item.surface === 'string' ? item.surface : 'concrete');
-  const built = g.hard.filter((h) => (h.kind === 'house' && h.i !== THRESHOLD) || h.kind === 'terrace' || h.kind === 'deck').map((h) => h.outline);
+  const built = g.hard.filter((h) => (h.kind === 'house' && h.i !== THRESHOLD && h.i !== OPEN_BELOW) || h.kind === 'terrace' || h.kind === 'deck').map((h) => h.outline);
   for (const entry of g.entries) {
     const { item, i } = entry, kind = laidWith(entry);
     if (item.type !== 'patio' && item.type !== 'driveway' && item.type !== 'turf') continue;
@@ -185,36 +193,63 @@ export function buildPaving(g: Garden, water: readonly { outline: Outline; rim: 
     const outline = outlineOf(item).map(([x, z]): Vec2 => [x, item.type === 'driveway' && Math.abs(z - front) < 1.25 ? front : z]);
     areas.push({ i, kind, outline: isRaised(g, item) ? outline : kind === 'gravel' ? blunted(outline) : closedUp(outline, [...built, ...areas.map((a) => a.outline)]) });
   }
-  const raised = new Set(g.entries.filter(({ item }) => isRaised(g, item)).map(({ i }) => i)), loose = ['lawn', 'meadow', 'sand', 'gravel'], solids = [...built, ...areas.filter((a) => !raised.has(a.i) && !loose.includes(a.kind)).map((a) => a.outline), ...g.feet.map(({ at, up, w, deep }): Outline => [[-1, 0], [1, 0], [1, deep], [-1, deep]].map(([s, d]): Vec2 => [at[0] - up[1] * s! * w / 2 + up[0] * d!, at[1] + up[0] * s! * w / 2 + up[1] * d!]))];
-  const lines = new Map<number, Laid>(), drawn = g.entries.filter(({ item }) => item.type === 'path').map((entry) => ({ entry, laid: pathLine(g, entry), width: entry.item.w ?? 1 })), walked = drawn.filter(({ entry: { item }, laid, width }) => item.y === undefined && width >= 0.45 && !laid.closed && laid.line.length > 1 && lengthOf(laid.line) > 0.06).map((w) => ({ ...w, line: w.laid.line, outline: outlineOfTrack(trackOf(w.laid.line, w.width)) }));
+  const raised = new Set(g.entries.filter(({ item }) => isRaised(g, item)).map(({ i }) => i)), loose = ['lawn', 'meadow', 'sand', 'soil', 'gravel'], solids = [...built, ...areas.filter((a) => !raised.has(a.i) && !loose.includes(a.kind)).map((a) => a.outline), ...g.feet.map(({ at, up, w, deep }): Outline => [[-1, 0], [1, 0], [1, deep], [-1, deep]].map(([s, d]): Vec2 => [at[0] - up[1] * s! * w / 2 + up[0] * d!, at[1] + up[0] * s! * w / 2 + up[1] * d!]))];
+  // A path that turns into stairs on its way is laid in pieces, each up to the next of them.
+  const entries = g.entries.flatMap((entry): Entry[] => { const pieces = g.broken.get(entry.i); return pieces ? pieces.map((line, k) => ({ item: { ...entry.item, path: line.map(([x, z]): [number, number] => [x, z]), smooth: undefined, meander: undefined, from: undefined, to: undefined }, i: entry.i + k / 64 })) : [entry]; });
+  const lines = new Map<number, Laid>(), drawn = entries.filter(({ item }) => item.type === 'path').map((entry) => ({ entry, laid: pathLine(g, entry), width: entry.item.w ?? 1 })), walked = drawn.filter(({ entry: { item }, laid, width }) => item.y === undefined && width >= 0.45 && !laid.closed && laid.line.length > 1 && lengthOf(laid.line) > 0.06).map((w) => ({ ...w, line: w.laid.line, outline: outlineOfTrack(trackOf(w.laid.line, w.width)) }));
   for (const { entry, laid, width } of drawn) {
     const own = walked.find((w) => w.entry === entry), on = own ? ledOn(g, laid.line, width, front, solids, walked.filter((w) => w !== own)) : laid.line, turns = own && [laid.line[0], laid.line[laid.line.length - 1]].some((p) => p && p[1] < front && front - p[1] < SHORT && walked.some((w) => w !== own && distanceToOutline(w.outline, p[0], p[1]) < 0.25)), reach = (l: Outline): { line: Outline; laid: Outline } => (own && !turns && width >= 0.5 && front !== Infinity ? toStreet(l, width, front) : { line: l, laid: l }), whole = reach(on);
     lines.set(entry.i, { ...laid, drawn: reach(laid.line).line, ...whole });
     if (own && laidWith(entry) !== 'stepping') areas.push({ i: entry.i, kind: laidWith(entry), outline: outlineOfTrack(trackOf(whole.laid, width, front)) });
   }
   const walks: Walks = { front, lines, flags: [], solids, goesOn: (i, kind, [x, z]) => areas.some((a) => a.i !== i && a.kind === kind && insideOutline(a.outline, x, z)) };
-  for (const entry of g.entries) {
+  for (const entry of entries) {
     const { item, i } = entry, outline = areas.find((a) => a.i === i)?.outline, kind = laidWith(entry);
-    if (item.type === 'path') withHouse(g, item, () => buildPath(g, entry, walks));
+    if (item.type === 'path') { const line = lines.get(i)!.line, middle = line.length > 1 ? along(line, lengthOf(line) / 2).at : null, lay = (): void => withHouse(g, item, () => buildPath(g, entry, walks)); if (item.y === undefined && middle && g.slopes(...middle, g.standAt(...middle))) g.over(lay); else lay(); }
     if ((item.type !== 'patio' && item.type !== 'driveway' && item.type !== 'turf') || !outline || isRaised(g, item)) continue;
-    const drive = item.type === 'driveway', [cx, cz] = centroid(outline), base = g.standAt(cx, cz, item.y);
-    const y = lift(g, outline, base + (item.type === 'turf' ? 0.022 : drive ? 0.04 : 0.05)), zone = g.zoneOf(outline), surface = item.type === 'turf' ? { finish: 'lawn' as const, color: item.color ?? '#4f7a3a' } : pavingOf(kind, item.color ?? (drive ? '#a2a19d' : undefined), plainStyle(g));
-    for (const region of difference(outline, water.filter((w) => w.rim < y + 0.4 && w.rim > y - 0.6).map((w) => w.outline))) {
-      if (!sizable(region)) continue;
-      paveRegion(g, zone, region, y, kind, surface, { edged: (p) => !walks.goesOn(i, kind, p) });
-      stand(g, region, y);
+    const drive = item.type === 'driveway', [cx, cz] = centroid(outline), real = g.standAt(cx, cz, item.y), lies = item.type !== 'patio' && g.slopes(cx, cz, g.standAt(cx, cz)), base = lies ? 0 : real;
+    const y = lift(g, outline, base + (item.type === 'turf' ? 0.022 : drive ? 0.04 : 0.05)), zone = g.zoneOf(outline), surface = item.type === 'turf' ? { finish: 'lawn' as const, color: item.color ?? '#4f7a3a' } : pavingOf(kind, item.color ?? (drive && kind !== 'asphalt' && kind !== 'setts' ? '#a2a19d' : undefined), plainStyle(g));
+    for (const laid of drive && kind === 'strips' ? stripsOf(g, item) : [outline]) {
+      for (const region of difference(laid, water.filter((w) => w.rim < y - base + real + 0.4 && w.rim > y - base + real - 0.6).map((w) => w.outline))) {
+        if (!sizable(region)) continue;
+        const lay = (): void => { paveRegion(g, zone, region, y, kind, surface, { edged: (p) => !walks.goesOn(i, kind, p) }); stand(g, region, y); };
+        if (lies) g.over(lay); else lay();
+      }
+      g.paved.push({ outline: laid, y, lies });
+      if (real - g.groundAt(cx, cz) < 0.5) g.take('paving', laid, i);
     }
-    g.paved.push({ outline, y });
-    if (base - g.groundAt(cx, cz) < 0.5) g.take('paving', outline, i);
+    if (drive && lies) drained(g, item);
   }
-  for (const flags of walks.flags) crazyPaving(g, flags, walks);
+  for (const flags of walks.flags) { if (flags.lies) g.over(() => crazyPaving(g, flags, walks)); else crazyPaving(g, flags, walks); }
   garageAprons(g);
+}
+
+/** Two strips for the wheels of each car, with grass between them: the lightest a drive can lie on a lawn. */
+function stripsOf(g: Garden, item: Entry['item']): Outline[] {
+  const { street = null } = g.house.spec.lot, { from, to, w } = driveLine(item, street === 'none' ? null : street ?? g.house.spec.entry.side), cars = Math.max(1, Math.floor(w / 2.5)), long = gap(from, to), across: Vec2 = [(from[1] - to[1]) / long, (to[0] - from[0]) / long];
+  return Array.from({ length: cars * 2 }, (_, k) => { const s = w * ((Math.floor(k / 2) + 0.5) / cars - 0.5) + (k % 2 ? 0.74 : -0.74), at = (p: Vec2): Vec2 => [p[0] + across[0] * s, p[1] + across[1] * s]; return ribbon([at(from), at(to)], 0.62); });
+}
+
+/** A drive that falls toward the house or the street has a channel with a grate across its lower end, and tells when a car would scrape. */
+function drained(g: Garden, item: Entry['item']): void {
+  const { house, b } = g, { street, entry } = { street: house.spec.lot.street, entry: house.spec.entry }, { from, to, w } = driveLine(item, street === 'none' ? null : street ?? entry.side), long = gap(from, to), n = Math.max(2, Math.ceil(long)), line = Array.from({ length: n + 1 }, (_, k): [number, number, number] => { const [x, z] = toward(from, to, k / n); return [x, z, house.landAt(x, z)]; }), steep = steepest(line);
+  if (steep > 1 / 5.4) g.problem(`the drive climbs 1 in ${(1 / steep).toFixed(1)}: no car likes more than 1 in 6`);
+  const [low, high] = line[0]![2] < line[n]![2] ? [from, to] : [to, from], end = low === from ? line[0]! : line[n]!;
+  if (Math.abs(line[0]![2] - line[n]![2]) < 0.3 || house.landAt(...toward(low, high, Math.min(1, 1.5 / long))) - end[2] < -0.02) return;
+  const [x, z] = toward(low, high, 0.35 / long), zone = house.yardAt(x, z), iron = b.batch(zone, { finish: 'blackMetal', color: '#3a3b3c' }, 'surface', false), dark = b.batch(zone, { finish: 'rubber', color: '#191a1b' }, 'surface', false), half = w / 2 - 0.08, bars = Math.round(half * 2 / 0.09);
+  b.place([x, house.landAt(x, z) + 0.043, z], Math.atan2(high[0] - low[0], high[1] - low[1]) * 180 / Math.PI, () => {
+    b.quad(dark, [-half, 0.001, 0.07], [2 * half, 0, 0], [0, 0, -0.14], { bake: false });
+    for (const s of [-1, 1]) b.box(iron, [-half, 0, s * 0.075 - 0.01], [half, 0.008, s * 0.075 + 0.01], { bake: false, occlude: false, skip: ['B'] });
+    for (let k = 0; k <= bars; k++) { const u = -half + 2 * half * k / bars; b.quad(iron, [u - 0.022, 0.006, 0.066], [0.03, 0, 0], [0, 0, -0.132], { bake: false }); }
+  });
 }
 
 /** The height that puts paving over whatever paving it overlaps. */
 function lift(g: Garden, outline: Outline, y: number, but: readonly Outline[] = []): number {
   let top = y;
-  for (const p of g.paved) if (p.y >= top - 0.004 && p.y < y + 0.12 && !but.includes(p.outline) && touching(p.outline, outline)) top = p.y + 0.006;
+  // Heights over the ground compare with each other, and so do heights in the world.
+  const lies = y < 0.4 && g.house.land !== undefined && (g.lying || Math.abs(y - g.house.landAt(...centroid(outline))) > 0.3);
+  for (const p of g.paved) if ((p.lies ?? false) === lies && p.y >= top - 0.004 && p.y < y + 0.12 && !but.includes(p.outline) && touching(p.outline, outline)) top = p.y + 0.006;
   return top;
 }
 
@@ -251,7 +286,9 @@ function buildPath(g: Garden, entry: Entry, walks: Walks): void {
   const ground = g.standAt(middle[0], middle[1], item.y);
   if (long < 0.06) { groundLight(b, zone, middle, ground, width); return; }
   const kind = typeof item.surface === 'string' ? item.surface : 'concrete';
-  for (const name of [String(i), item.id]) if (name) g.paths.set(name, { line: drawn, width, i });
+  // Pieces of one path go by its name with the line that all of it has.
+  const number = Math.floor(i), whole = g.broken.has(number) ? lineOf(g.entries.find((e) => e.i === number)!.item, g.random(number, ':line')) : drawn;
+  for (const name of [String(number), item.id]) if (name) g.paths.set(name, { line: whole, width, i });
   // Painted lines, inlaid bands and rings lie flush in whatever is under them.
   if (width < 0.45 && kind !== 'gravel') {
     const top = lift(g, ribbon(line, width), ground + 0.004), brush = b.batch(zone, width < 0.12 ? { finish: 'paint', color } : { finish: 'concrete', color }, 'surface', false);
@@ -262,24 +299,24 @@ function buildPath(g: Garden, entry: Entry, walks: Walks): void {
   g.take('path', outline, i);
   if (kind === 'stepping') { steppingStones(g, line, width, ground, surface, zone, random, over); return; }
   if (kind === 'flagstone' && !closed) {
-    const near = walks.flags.filter((f) => f.color === color && Math.abs(f.y - ground - 0.034) < 0.06 && f.outlines.some((o) => touching(o, outline))), y = Math.max(lift(g, outline, ground + 0.034, near.flatMap((f) => f.outlines)), ...near.map((f) => f.y));
-    // Where a wide walk comes to steps aslant, a landing as wide as they are lies before them.
-    const landings = width < 1.2 ? [] : feet.filter((f) => { const [p, q] = within(f, laid[0]!, f.w / 2 + 0.2, -0.05) ? [laid[0]!, laid[1]!] : [laid[laid.length - 1]!, laid[laid.length - 2]!], l = gap(p, q) || 1; return ((p[0] - q[0]) * f.up[0] + (p[1] - q[1]) * f.up[1]) / l < 0.85; }).map((f): Outline => [[-1, -1.2], [1, -1.2], [1, 0], [-1, 0]].map(([s, d]): Vec2 => [f.at[0] + f.up[0] * d! - f.up[1] * s! * (f.w / 2 + 0.12), f.at[1] + f.up[1] * d! + f.up[0] * s! * (f.w / 2 + 0.12)]));
-    for (const o of landings) { g.take('path', o, i); g.paved.push({ outline: o, y }); }
-    walks.flags = [...walks.flags.filter((f) => !near.includes(f)), { ids: [...near.flatMap((f) => f.ids), i], outlines: [...near.flatMap((f) => f.outlines), outline, ...landings], y, color, zone: near[0]?.zone ?? zone, random: near[0]?.random ?? random, size: Math.max(...near.map((f) => f.size), Math.min(0.62, 0.36 + width * 0.09)) }];
-    g.paved.push({ outline, y });
+    const near = walks.flags.filter((f) => f.lies === g.lying && f.color === color && Math.abs(f.y - ground - 0.034) < 0.06 && f.outlines.some((o) => touching(o, outline))), y = Math.max(lift(g, outline, ground + 0.034, near.flatMap((f) => f.outlines)), ...near.map((f) => f.y));
+    // Where a wide walk comes to steps aslant, a landing as wide as they are lies before them: at the end of the steps where it arrives, not at the other one, which lies higher or lower.
+    const landings = width < 1.2 ? [] : feet.filter((f) => { const [p, q] = within(f, laid[0]!, f.w / 2 + 0.2, -0.05) ? [laid[0]!, laid[1]!] : [laid[laid.length - 1]!, laid[laid.length - 2]!], l = gap(p, q) || 1; return at(f, p)[1] < f.deep / 2 && ((p[0] - q[0]) * f.up[0] + (p[1] - q[1]) * f.up[1]) / l < 0.85; }).map((f): Outline => [[-1, -1.2], [1, -1.2], [1, 0], [-1, 0]].map(([s, d]): Vec2 => [f.at[0] + f.up[0] * d! - f.up[1] * s! * (f.w / 2 + 0.12), f.at[1] + f.up[1] * d! + f.up[0] * s! * (f.w / 2 + 0.12)]));
+    for (const o of landings) { g.take('path', o, i); g.paved.push({ outline: o, y, lies: g.lying }); }
+    walks.flags = [...walks.flags.filter((f) => !near.includes(f)), { lies: g.lying, ids: [...near.flatMap((f) => f.ids), i], outlines: [...near.flatMap((f) => f.outlines), outline, ...landings], y, color, zone: near[0]?.zone ?? zone, random: near[0]?.random ?? random, size: Math.max(...near.map((f) => f.size), Math.min(0.62, 0.36 + width * 0.09)) }];
+    g.paved.push({ outline, y, lies: g.lying });
     stand(g, { outline, holes: [] }, y);
     return;
   }
   const y = lift(g, outline, ground + (kind === 'gravel' ? 0.024 : 0.034));
-  g.paved.push({ outline, y });
+  g.paved.push({ outline, y, lies: g.lying });
   if (closed) {
     const inner = offsetLoop(line, -width / 2), region: Region = { outline, holes: area(inner) > 0.02 && width / 2 < Math.sqrt(area(wound(line)) / Math.PI) ? [inner] : [] };
     paveRegion(g, zone, region, y, kind, surface);
     stand(g, region, y);
     return;
   }
-  if (kind === 'decking') boardwalk(g, line, width, y, color, zone, random);
+  if (kind === 'decking') boardwalk(g, line, width, y, color, zone, random, item.woods as readonly string[] | undefined);
   else if (kind === 'concrete') slabs(g, track, ground, y, surface, zone, width);
   else {
     const laying = b.batch(zone, surface, 'surface', false);
@@ -364,12 +401,15 @@ function steppingStones(g: Garden, line: Outline, width: number, ground: number,
   }
 }
 
-/** Boards across a walk, on two bearers. */
-function boardwalk(g: Garden, line: Outline, width: number, y: number, color: string, zone: Zone, random: () => number): void {
-  const { b } = g, long = lengthOf(line), n = Math.max(2, Math.round(long / 0.148)), pitch = long / n, tones = [0, 0.08, -0.09].map((k) => b.batch(zone, { finish: woodFinish(color), color: k >= 0 ? blend(color, '#d8c7a8', k) : blend(color, '#1f1812', -k) }, 'surface', false)), top = y + 0.012;
-  for (let k = 0; k < n; k++) {
-    const { at, dir } = along(line, (k + 0.5) * pitch), loose = 0.012 * (random() - 0.5);
-    b.place([at[0], top, at[1]], Math.atan2(dir[0], dir[1]) * 180 / Math.PI, () => b.box(tones[Math.floor(random() * 3)]!, [-width / 2 + loose, -0.028, -pitch / 2 + 0.003], [width / 2 + loose, 0, pitch / 2 - 0.003], { bevel: 0.004, bake: false, occlude: false, skip: ['B'] }));
+/** Boards across two bearers. With several `woods` each board is an offcut: another wood than the one before, a width of its own, and ends that do not line up. */
+function boardwalk(g: Garden, line: Outline, width: number, y: number, color: string, zone: Zone, random: () => number, woods: readonly string[] = []): void {
+  const { b } = g, long = lengthOf(line), n = Math.max(2, Math.round(long / 0.148)), top = y + 0.012, offcuts = woods.length > 1, shares = Array.from({ length: n }, () => (offcuts ? 0.72 + random() * 0.56 : 1)), unit = long / shares.reduce((sum, share) => sum + share, 0);
+  const tones = offcuts ? woods.map((wood) => b.batch(zone, { finish: woodFinish(wood), color: wood }, 'surface', false)) : [0, 0.08, -0.09].map((k) => b.batch(zone, { finish: woodFinish(color), color: k >= 0 ? blend(color, '#d8c7a8', k) : blend(color, '#1f1812', -k) }, 'surface', false));
+  let from = 0, last = -1;
+  for (const share of shares) {
+    const pitch = share * unit, { at, dir } = along(line, from + pitch / 2), loose = (offcuts ? 0.09 : 0.012) * (random() - 0.5), drawn = Math.floor(random() * tones.length), tone = offcuts && drawn === last ? (drawn + 1) % tones.length : drawn;
+    b.place([at[0], top, at[1]], Math.atan2(dir[0], dir[1]) * 180 / Math.PI, () => b.box(tones[tone]!, [-width / 2 + loose, -0.028, -pitch / 2 + 0.003], [width / 2 + loose, 0, pitch / 2 - 0.003], { bevel: 0.004, bake: false, occlude: false, skip: ['B'] }));
+    from += pitch; last = tone;
   }
   const dark = b.batch(zone, { finish: woodFinish(color), color: blend(color, '#1a1410', 0.4) }, 'surface', false);
   for (const side of [-1, 1]) b.sweep(dark, [[-0.03, -0.1], [-0.03, 0], [0.03, 0], [0.03, -0.1]], offsetLine(line, side * (width / 2 - 0.09)).map(([x, z]): Vec3 => [x, top - 0.029, z]));

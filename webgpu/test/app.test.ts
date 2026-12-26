@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { App as Page } from '../src/app/App';
-import { PlanError } from '../src/scene/HomePlanner';
+import { PartError, PlanError } from '../src/scene/HomePlanner';
 import { openPage, Piece } from './support/page';
 
 /** What the parts that draw, plan and tell are asked for here, and what they answer. */
@@ -124,6 +124,19 @@ describe('a home whose file does not come', () => {
   });
 });
 
+describe('a part of the page that does not come', () => {
+  it('is said on the card, and the page opens anew when it is tried again: a browser does not ask twice for a part of a page', async () => {
+    const { card, cover } = await visit('tour?home=aurora');
+    world.planning[0]!.fail(new PartError(new TypeError('Failed to fetch dynamically imported module')));
+    await settled();
+    expect({ card: card(), text: cover.querySelector('p')?.textContent, again: cover.querySelectorAll('button').map((b) => b.textContent), reloaded: reload.mock.calls.length })
+      .toEqual({ card: 'failed: This home could not be opened', text: 'A part of this page could not be loaded. Check the connection and try again.', again: ['Try again'], reloaded: 0 });
+    cover.querySelector('button')!.click();
+    expect(reload).toHaveBeenCalledOnce();
+    expect(where()).toBe('tour?home=aurora');
+  });
+});
+
 describe('a story that does not come', () => {
   it('is said, and stays in the address for the next time', async () => {
     world.story = null;
@@ -156,6 +169,14 @@ describe('a home that somebody made', () => {
     world.planning[0]!.plan({ models: [{ url: 'chair 50%.glb' }] });
     await settled();
     expect({ card: card(), words: cover.textContent.includes('URI malformed') }).toEqual({ card: 'failed: This home cannot be built', words: true });
+  });
+  it('says why one of ours cannot be built, on the card and to whoever repairs it', async () => {
+    const told = vi.spyOn(console, 'error').mockImplementation(() => {}), { card, cover } = await visit('tour?home=aurora');
+    world.planning[0]!.fail(new PlanError('It cannot be built as it is described.', ['core: the Companion Core could not be set up anywhere in this home']));
+    await settled();
+    expect(card()).toBe('failed: This home could not be opened');
+    for (const words of [cover.textContent, told.mock.calls.flat().map(String).join(' ')]) expect(words).toContain('the Companion Core could not be set up anywhere in this home');
+    told.mockRestore();
   });
   it('leaves the home on show standing when its file has mistakes', async () => {
     const { ui, card, app } = await visit('tour?home=aurora');

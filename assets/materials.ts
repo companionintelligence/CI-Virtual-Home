@@ -112,7 +112,7 @@ const ROOF_KIND = {
 };
 const ROOF_COLOR = { 'asphalt-shingle': 0x2f2e2c, 'standing-seam': 0x3a3d40, 'clay-tile': 0xa8634a, membrane: 0x6f7378 };
 // roof finishes (S2's roofs[].finish) → roofing sets
-Object.assign(ROOF_KIND, { seam: 'standing-seam', slate: 'asphalt-shingle', shake: 'asphalt-shingle' });
+Object.assign(ROOF_KIND, { seam: 'standing-seam', slate: 'asphalt-shingle', shake: 'asphalt-shingle', zinc: 'standing-seam', copper: 'standing-seam', thatch: 'asphalt-shingle' });
 // room finishes (kit.finish, plan S1) → texture set + options. Floors: the oaks, herringbone, tile (square, hex,
 // checker), terracotta, stone pavers, concrete, carpet, marble, terrazzo. Walls: paint, painted brick, wallpaper
 // (stripe, dot, grid, botanical), wainscot, board and batten, and the exposed claddings.

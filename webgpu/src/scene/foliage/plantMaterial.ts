@@ -1,11 +1,13 @@
 import { CustomBlending, DoubleSide, MeshStandardNodeMaterial, OneFactor, OneMinusSrcAlphaFactor, PhysicalLightingModel, type LightsNode, type Node, type NodeBuilder, type Texture, type TextureNode, type WebGPURenderer, ZeroFactor } from 'three/webgpu';
 import {
   Fn, If, attribute, cameraPosition, cameraViewMatrix, context, diffuseColor, float, int, interleavedGradientNoise, ivec2, max, mix, normalView, positionPrevious, positionView, positionViewDirection, positionWorld, renderGroup, screenCoordinate, select, sin, smoothstep, specularColor, specularColorBlended, specularF90, texture, textureLoad, time, uint, uniform,
-  varyingProperty, vec2, vec3, vec4, vertexIndex, cos,
+  varyingProperty, vec2, vec3, vec4, vertexIndex,
 } from 'three/tsl';
 import type { Cutaway } from '../../rendering/tsl/cutaway';
 import type { SkyUniforms } from '../../rendering/tsl/skyNode';
+import type { WinterState } from '../../rendering/tsl/winterNode';
 import type { TierFeatures } from '../../core/features';
+import { breeze } from '../living/weather';
 import { BLOOMING, DETAIL_LAYERS, FIRST_PICTURE, PICTURES } from './detail';
 import { BANK, CARD, CLUSTER_VERTICES, LEAFY_U, LEAFY_V, SHEENS, SPACE, SPACE_MIN, SWAY_MAX, TEXELS_WIDE } from './meshlets';
 
@@ -18,12 +20,6 @@ export const PLANT_TEXELS = 3, PLANTS_WIDE = 512;
 export const packColor = (c: readonly [number, number, number]): number => { const b = (v: number): number => Math.min(255, Math.max(0, Math.round(Math.sqrt(v) * 255))); return b(c[0]) + b(c[1]) * 256 + b(c[2]) * 65536; };
 export const unpackColor = (v: F): V3 => { const c = vec3(v.mod(256), v.div(256).floor().mod(256), v.div(65536).floor()).div(255); return c.mul(c) as unknown as V3; };
 
-/** The wind, the same for every plant and blade of a home: slow gusts that travel, and a flutter that does not. `amount` is how far the point may move, in metres. */
-const breeze = (at: V3, amount: F, t: F): V3 => {
-  const front = at.x.mul(0.21).add(at.z.mul(0.15)).sub(t.mul(0.9)), gust = sin(front).mul(sin(front.mul(0.37).add(1.3)).mul(0.35).add(0.65)).mul(0.42).add(0.5);
-  const flutter = vec3(sin(t.mul(2.2).add(at.x.mul(1.9)).add(at.y.mul(1.1))), sin(t.mul(2.9).add(at.z.mul(2.3)).add(at.x)).mul(0.4), cos(t.mul(1.8).add(at.z.mul(1.7)).add(at.y.mul(0.9))));
-  return vec3(0.82, -0.1, 0.57).mul(gust).add(flutter.mul(gust.mul(0.5).add(0.12))).mul(amount) as unknown as V3;
-};
 let drawn = 0;
 /** When plants were last drawn. A page at rest leaves out frames that three counts, so three's own step would tell less motion than there was. After a longer pause there is no picture left to go on from. */
 const earlier = uniform(0).setGroup(renderGroup).onFrameUpdate(({ time: now }) => { const last = Math.max(drawn, now - 0.1); drawn = now; return last; }) as unknown as F;
@@ -66,14 +62,15 @@ export const amongLeaves = ({ groundLuminance }: SkyUniforms): V3 => vec3(0.24, 
 
 /** Leaves pass on part of the sun that strikes their far side, shadows included. */
 class LeafLight extends GrowthLight {
-  constructor(private readonly passed: V3, private readonly around: V3 | null, adapted: number) { super(adapted); }
+  constructor(private readonly passed: V3, private readonly around: V3 | null, adapted: number, private readonly hills: LeafMaterial['hills']) { super(adapted); }
 
   override indirect(builder: NodeBuilder): void {
-    if (this.around) (builder.context as unknown as { reflectedLight: { directDiffuse: V3 & { addAssign(v: unknown): void } } }).reflectedLight.directDiffuse.addAssign(diffuseColor.rgb.mul(this.around));
+    if (this.around) (builder.context as unknown as { reflectedLight: { directDiffuse: V3 & { addAssign(v: unknown): void } } }).reflectedLight.directDiffuse.addAssign(diffuseColor.rgb.mul(this.hills ? this.around.mul(this.hills.sky) : this.around));
     super.indirect(builder);
   }
 
-  override direct(input: LightInput, builder: NodeBuilder): void {
+  override direct(light: LightInput, builder: NodeBuilder): void {
+    const input = this.hills ? { ...light, lightColor: (light as unknown as { lightColor: V3 }).lightColor.mul(this.hills.sun) } as unknown as LightInput : light;
     const { lightDirection, lightColor, reflectedLight } = input as unknown as { lightDirection: V3; lightColor: V3; reflectedLight: { directDiffuse: V3 & { addAssign(v: unknown): void } } };
     reflectedLight.directDiffuse.addAssign(this.passed.mul(lightColor).mul(normalView.dot(lightDirection).negate().add(0.12).max(0)).div(Math.PI));
     super.direct(input, builder);
@@ -86,6 +83,8 @@ export class LeafMaterial extends MeshStandardNodeMaterial {
   grown = false;
   /** Light among the leaves, see `amongLeaves`. */
   around: V3 | null = null;
+  /** The shares of the sun and of the sky that the hills around leave it. */
+  hills: { sun: F; sky: F } | null = null;
   /** Whether it is left out of the pass that finds the ambient occlusion of tier 1, which then only knows what is behind it. */
   unknown = false;
   /** How much of the sky its gloss finds to mirror. */
@@ -95,7 +94,7 @@ export class LeafMaterial extends MeshStandardNodeMaterial {
     if (this.unknown) (builder.context as { ao?: F }).ao = float(1) as unknown as F;
     return super.setupAmbientOcclusion(builder);
   }
-  override setupLightingModel(): PhysicalLightingModel { return new LeafLight(this.passed, this.around, this.grown ? ADAPTED : 0); }
+  override setupLightingModel(): PhysicalLightingModel { return new LeafLight(this.passed, this.around, this.grown ? ADAPTED : 0, this.hills); }
   /** The normals of a crown follow its surface, so with the sun behind it some turn away from the viewer: there is no gloss to see on that side, and little at the rim. */
   override setupSpecular(): void {
     super.setupSpecular();
@@ -111,7 +110,7 @@ export const preparesOcclusion = (renderer: WebGPURenderer, { screenSpace }: Tie
 export interface PlantSource {
   /** Packed vertices, `TEXELS_WIDE` across. */ vertices: Texture; /** `PLANT_TEXELS` per plant. */ plants: Texture; detail: Texture; sky: SkyUniforms; lights: LightsNode;
   /** Light on the relief of veins, bark and clipped leaves. Without it, twigs still have some. */ fine: boolean; /** The picture has several samples a pixel, which smooth the outline of leaves on cards. */ smooth: boolean;
-  /** Cuts the home open, with what stands on it. */ cut?: Cut | undefined;
+  /** Cuts the home open, with what stands on it. */ cut?: Cut | undefined; /** Snow and frost on it. */ winter?: WinterState | null | undefined;
 }
 /** Says which side of the home a plane has cut off. */
 export type Cut = Pick<Cutaway, 'region' | 'plane' | 'cutting'>;
@@ -121,9 +120,11 @@ export type PlantPass = 'solid' | 'masked' | 'shade';
 export const FADED = 255, GOING = 256, COARSE = 512, THIN = 1024, HUNG = 2048;
 /** Kinds of surface from this one on are pictures, near and far versions in turn. */
 const PICTURE_KIND = 8;
+/** Kinds above this one are twigs in winter, thin strokes that a small picture would lose. */
+const LEAFLESS = PICTURE_KIND + PICTURES.indexOf('bare') * 2 - 0.5;
 
 /** Draws clusters of the shared pool: every instance is one cluster of one plant, given by the attribute `pick`. */
-export function plantMaterial({ vertices, plants, detail, sky, lights, fine, smooth: soft, cut }: PlantSource, pass: PlantPass): MeshStandardNodeMaterial {
+export function plantMaterial({ vertices, plants, detail, sky, lights, fine, smooth: soft, cut, winter }: PlantSource, pass: PlantPass): MeshStandardNodeMaterial {
   const material = new LeafMaterial({ side: DoubleSide, metalness: 0 }), masked = pass !== 'solid', paint = varyingProperty('vec4', 'vPaint') as unknown as V4, facing = varyingProperty('vec4', 'vFacing') as unknown as V4, spot = varyingProperty('vec4', 'vSpot') as unknown as V4, fade = varyingProperty('vec2', 'vFade') as unknown as V2;
   material.name = `plants.${pass}`;
   material.grown = true; material.unknown = soft; material.around = amongLeaves(sky);
@@ -165,13 +166,14 @@ export function plantMaterial({ vertices, plants, detail, sky, lights, fine, smo
   // A twig seen from the edge of its card would show its leaves as streaks; there it gives way to the ones that face the viewer, half a leaf at a time, as each leans its own way.
   const ahead = smoothstep(0.28, 0.32, positionView.dFdx().cross(positionView.dFdy()).normalize().dot(positionView.normalize()).abs().add(seen.y.add(seen.z).sub(1).mul(0.16)));
   // Where a leaf is smaller than two texels a picture averages it with air, which thins it out; it gets back what it lost.
-  const smaller = max(at.dFdx().length(), at.dFdy().length()).mul(256).max(1).log2().toVar(), open = select(card, coverOf(seen.a.mul(smaller.sub(2.5).max(0).mul(0.2).add(1)) as unknown as F).mul(pass === 'shade' ? float(1) : select(kind.lessThan(PICTURE_KIND + PICTURES.indexOf('head') * 2), ahead, float(1))), float(1));
+  const smaller = max(at.dFdx().length(), at.dFdy().length()).mul(256).max(1).log2().toVar(), open = select(card, coverOf(seen.a.mul(smaller.sub(2.5).max(0).mul(0.2).add(1)).mul(winter ? select(kind.greaterThan(LEAFLESS), smaller.mul(0.75).add(1), float(1)) : 1) as unknown as F).mul(pass === 'shade' ? float(1) : select(kind.lessThan(PICTURE_KIND + PICTURES.indexOf('head') * 2), ahead, float(1))), float(1));
   if (pass === 'shade') { material.maskNode = open.greaterThan(0.5) as unknown as typeof material.maskNode; return material; }
   const picture = kind.sub(PICTURE_KIND).mul(0.5).floor(), floral = [...BLOOMING].map((name) => picture.equal(float(PICTURES.indexOf(name)))).reduce((any, one) => any.or(one), kind.equal(float(1)));
   // Where several leaves share a pixel the picture has only their mean, and a crown would fall into flat patches: the contrast that is left counts for more there.
   const leafed = card.and(floral.not()), bolder = select(leafed, smaller.min(4).mul(0.36).add(1), float(1)).toVar(), tone = select(kind.equal(float(1)), seen.a.mul(2), select(card, seen.r.mul(2).sub(1).mul(bolder).add(1).max(0.42), seen.r.mul(2)));
   const albedo = within(paint).rgb.mul(tone).toVar();
   material.colorNode = albedo;
+  let snowed: F | null = null;
   const plain = facing.xyz.normalize();
   material.normalNode = fine ? Fn(() => {
     // The tangent frame comes from the picture itself: how place and pattern change from one pixel to the next.
@@ -181,11 +183,18 @@ export function plantMaterial({ vertices, plants, detail, sky, lights, fine, smo
     return n.sub(t.mul(slope.x).add(b.mul(slope.y)).mul(scale)).normalize();
   // The leaves of a twig lie every way, so any frame will do for them.
   })() as unknown as V3 : plain.add(select(card, vec3(seen.yz.mul(2).sub(1).mul(bolder).mul(1.4), 0), vec3(0))).normalize() as unknown as V3;
+  if (winter) {
+    // Wood carries it along its upper side, a twig where its shoots are lit from above, and leaves in winter hold a good deal of it.
+    const share = winter.onLeaves((material.normalNode as unknown as V3).dot(cameraViewMatrix.mul(vec4(0, 1, 0, 0)).xyz).add(select(card, tone.sub(1).mul(0.35).add(select(kind.greaterThan(LEAFLESS), float(0), float(0.26))), float(0))) as unknown as F).toVar() as unknown as F;
+    material.colorNode = winter.blanched(albedo as unknown as V3, share);
+    // Nothing shines through wood.
+    snowed = share.oneMinus().mul(select(kind.greaterThan(LEAFLESS), float(0), float(1))) as unknown as F;
+  }
   // Gloss that no longer resolves would sparkle, so it broadens with distance, and the small curved leaves on a card have a satin one.
   material.roughnessNode = mix(float(0.88), select(card, float(0.54), float(0.32)), spot.w.clamp(0, 1)).add(distance.mul(0.012)).min(0.9);
   // Leaves far inside a crown still see some of the sky between the others.
   material.aoNode = select(solid.and(leafy.not()), within(paint).a, within(paint).a.pow(0.75)).mul(select(solid.and(kind.notEqual(float(6))), seen.a.mul(2).min(1), float(1)));
-  material.passed = albedo.mul(select(floral, vec3(1), vec3(1.25, 1.35, 0.45))).mul(within(facing).w.mul(1.25)) as unknown as V3;
+  material.passed = albedo.mul(select(floral, vec3(1), vec3(1.25, 1.35, 0.45))).mul(within(facing).w.mul(1.25)).mul(snowed ?? 1) as unknown as V3;
   // Looked up a little toward the light: the shadow map holds larger leaves than the ones drawn, and each would shade itself.
   // On an opened home, where the plant really stands.
   material.receivedShadowPositionNode = positionWorld.add(sky.lightDirection.mul(select(solid.and(leafy.not()), float(0.02), float(0.1)))).sub(vec3(0, fade.y, 0));

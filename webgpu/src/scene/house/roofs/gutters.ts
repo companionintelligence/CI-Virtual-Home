@@ -1,3 +1,4 @@
+import { buttressPlots } from '../features/parts/buttress';
 import type { MeshBuilder, Surface, Vec2, Vec3 } from '../../geometry/MeshBuilder';
 import { contains, type House } from '../context';
 import { frontsOf } from '../facade/front';
@@ -28,12 +29,13 @@ function sections(b: MeshBuilder, shape: Shape): { outside: readonly Vec2[]; wal
   return { outside, wall: [...outside, ...(shape === 'half' ? [[front + 0.009, -0.002], [front + 0.009, 0.007], [front - t, 0.007]] as Vec2[] : [[front - 0.014, 0], [front - 0.014, -0.009]] as Vec2[]), ...inner], middle: shape === 'half' ? R + 0.004 : 0.055, deep: -low };
 }
 
-const wears = (m: RoofModel): boolean => !m.beam && m.type !== 'glass' && m.type !== 'flat' && (m.roof.gutters ?? m.finish !== 'tile');
+const wears = (m: RoofModel): boolean => !m.beam && m.type !== 'glass' && m.type !== 'flat' && (m.roof.gutters ?? m.finish !== 'tile') && m.finish !== 'thatch';
 
 /** Gutters along the low edges of sloping roofs, and the pipes that lead down from them. */
 export function buildGutters(kit: Kit): void {
   const { b, house } = kit, shape = SHAPES[house.palette.style.key] ?? 'ogee', section = sections(b, shape), taken: Vec3[] = [];
-  const eaves = kit.free.filter((e) => e.kind === 'eave' && wears(e.model) && Math.hypot(e.to[0] - e.from[0], e.to[2] - e.from[2]) > 0.4), entry = house.holes.find((h) => h.entry), door: Vec2 = entry ? (entry.run.side === 'N' || entry.run.side === 'S' ? [entry.at, entry.run.line] : [entry.run.line, entry.at]) : [0, 0];
+  // The little water that falls on a half hip drips off its edge.
+  const eaves = kit.free.filter((e) => e.kind === 'eave' && e.model.ends[e.side] !== 'gable' && wears(e.model) && Math.hypot(e.to[0] - e.from[0], e.to[2] - e.from[2]) > 0.4), entry = house.holes.find((h) => h.entry), door: Vec2 = entry ? (entry.run.side === 'N' || entry.run.side === 'S' ? [entry.at, entry.run.line] : [entry.run.line, entry.at]) : [0, 0];
   for (const e of eaves) {
     const { model: m } = e, metal = b.batch(facingZone(house, e.side, (e.from[0] + e.to[0]) / 2, (e.from[2] + e.to[2]) / 2), metalOfGutter(house, m)), rim = -m.cover * Math.cos(Math.atan(e.face.tan)) - 0.012, move = ([z, y]: Vec2): Vec2 => [z - LIP, y + rim], ends: readonly [boolean, boolean] = [e.miter[0] === 0, e.miter[1] === 0];
     run(b, metal, e.from, e.to, section.wall.map(move), { miter: e.miter, caps: [false, false] });
@@ -60,6 +62,7 @@ function furnished(house: House): Rect[] {
   return [
     ...porchesOf(house).map((p) => strip(p.side, p.line, p.from, p.to, p.depth)),
     ...baysOf(house).map(({ spec: s }) => strip(s.side, lines(s.level, s.side, s.at - s.w / 2, s.at + s.w / 2)[0] ?? 0, s.at - s.w / 2, s.at + s.w / 2, s.depth + WALL_OUT)),
+    ...buttressPlots(house),
     ...(house.spec.features ?? []).flatMap((f): Rect[] => {
       if (f.type !== 'balcony' && f.type !== 'terrace' && f.type !== 'loggia') return [];
       if (f.rect) return [f.rect];
@@ -78,7 +81,7 @@ function drain(kit: Kit, e: FreeEdge, shape: Shape, middle: number, deep: number
   const foot = (at0: number): { y: number; ground: boolean } | null => {
     const [x, , z] = onSide(side, wall, at0, 0, 0.08);
     if (busy.some((r) => contains(r, x, z)) || taken.some((t) => Math.hypot(t[0] - x, t[2] - z) < APART)) return null;
-    let y = house.grade, ground = true;
+    let y = house.landAt(x, z), ground = true;
     for (const o of models) if (o !== m) for (const f of o.faces) { const h = at(top(o, f), x, z); if (h < eave - 0.4 && h > y && holds(f.region, x, z)) { y = h; ground = false; } }
     for (const w of house.walkable) if (!w.rise && w.y > y + 0.01 && w.y < eave - 1 && contains(w.rect, x, z)) { y = w.y; ground = false; }
     if (eave - y < 1.2) return null;

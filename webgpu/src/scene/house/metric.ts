@@ -6,6 +6,8 @@ export const SLAB = 0.22;
 /** An exterior wall runs from just inside its footprint line, where furniture was placed against it, to this far outside. Partitions stand centered on their line, and run on flush where such a wall continues them. */
 export const WALL_IN = 0.07, WALL_OUT = 0.22, PARTITION = 0.07;
 const CLEAR_MIN = METRIC.ceilingMin, CLEAR_MAX = METRIC.ceilingMax, DOOR = METRIC.doorHeight, NEAR = 0.35;
+/** Height of a door in a home that is built as drawn. */
+const DRAWN_DOOR = 2.1;
 
 /** A storey after fitting: `height` reaches the next floor's top or the eaves, `clear` the ceiling. */
 export interface FittedLevel extends Level { clear: number }
@@ -19,6 +21,7 @@ const overlap = (a: readonly Span[], b: readonly Span[]): boolean => a.some((p) 
  * rooms of 3.0-3.6 m. Plans keep their shape; storeys, window heads, roofs, decks and outdoor stairs rise together.
  */
 export function fitToMetric(source: HouseSpec): FittedSpec {
+  if (source.asDrawn) return asDrawn(source);
   const spec = structuredClone(source), levels = [...spec.levels].sort((a, b) => a.y - b.y);
   // Attics keep their knee walls, and storeys nobody walks through their height.
   const lowRoom = (l: Level): boolean => l.knee !== undefined || (l.height < 2 && !(l.rooms ?? []).some((r) => (r.items ?? []).length > 0));
@@ -59,8 +62,26 @@ export function fitToMetric(source: HouseSpec): FittedSpec {
   return { ...spec, levels: fitted, lift };
 }
 
+/** A home designed to its real heights: nothing is stretched. Storeys keep their floors, and doors are as high as they say, 2.1 m otherwise. */
+function asDrawn(source: HouseSpec): FittedSpec {
+  const spec = structuredClone(source);
+  const levels = spec.levels.map((l): FittedLevel => {
+    const next = spec.levels.filter((o) => !o.aloft && o.y >= l.y + l.height - NEAR && overlap(l.footprint, o.footprint)).sort((a, b) => a.y - b.y)[0], height = next ? Math.max(l.height, next.y - l.y) : l.height, clear = next ? height - SLAB : height, limit = clear - 0.06;
+    // A room open to the roof has windows in its gable as high as its vault goes.
+    const air = (o: Opening): number => (l.knee === undefined || next ? 0 : Math.max(0, ...(l.rooms ?? []).filter((r) => { const [from, to] = o.side === 'N' || o.side === 'S' ? [r.bounds.x, r.bounds.x + r.bounds.w] : [r.bounds.z, r.bounds.z + r.bounds.d]; return r.ceiling?.kind === 'vault' && o.at > from && o.at < to; }).map((r) => r.ceiling!.rise ?? 1.1)));
+    const openings = (l.openings ?? []).map((o): Opening => (o.head === 'round' ? { ...o, h: o.w } : o.type === 'door' ? { ...o, h: Math.min(limit, o.h ?? DRAWN_DOOR) } : { ...o, h: Math.max(0.3, Math.min(limit + air(o) - (o.sill ?? (o.type === 'window' ? 0.9 : 0)), o.h ?? (o.type === 'window' ? 1.3 : DRAWN_DOOR))) }));
+    // Under a loft whose floor lies over the wall tops, the walls end where they are told to and the roof begins there.
+    const footprint = next?.knee !== undefined && next.y - l.y - l.height > 0.3 ? l.footprint.map((r) => ({ ...r, h: r.h ?? l.height })) : l.footprint;
+    return { ...l, footprint, height, clear, openings, partitions: (l.partitions ?? []).map((p) => ({ ...p, ...(p.doors ? { doors: p.doors.map((d) => ({ ...d, h: Math.min(limit, d.h ?? DRAWN_DOOR) })) } : {}) })) };
+  });
+  return { ...spec, levels, lift: (y) => y };
+}
+
 function fitOpening(o: Opening, rise: (h: number) => number, clear: number): Opening {
+  // Large sheets of glass are ordered by the measures of the hole; what is behind them decides how high they may go.
+  if (o.panes !== undefined && o.type !== 'door') return o;
   const limit = clear - 0.06;
+  if (o.head === 'round') return { ...o, sill: rise(o.sill ?? 0.9), h: o.w };
   if (o.type === 'door') return { ...o, h: Math.min(DOOR, limit) };
   const sill = o.sill ?? (o.type === 'window' ? 0.9 : 0), head = Math.min(limit, rise(sill + (o.h ?? (o.type === 'window' ? 1.3 : 2.2))));
   if (o.type !== 'window') return { ...o, h: Math.min(limit, Math.max(DOOR, head)) };

@@ -124,7 +124,7 @@ export class Builder {
     if (p.roof === 'gable') this.gable(cover, trim, side, w, d, h, p.pitch, [true, true], p.gable ? { gap: [p.gable.x - p.gable.w / 2 - EAVES, p.gable.x + p.gable.w / 2 + EAVES] } : {}); else if (p.roof === 'hip') this.hip(cover, trim, w, d, h, p.pitch); else { this.flat(p, cover, trim); if (p.kind !== 'house') this.roofGear(p, wall, cover, trim); }
     if (p.kind === 'house') this.house(p, wall, trim, cover, fine); else this.town(p, wall, side, trim, fine);
     if (p.kind === 'house' && fine > 1) this.trimmings(p, trim, cover);
-    if (p.chimney && !this.stack(p)) { const x = (this.random() < 0.5 ? -1 : 1) * (w / 2 - 0.9), z = -d * 0.12, top = h + (d / 2) * Math.tan(p.pitch) + 0.7, brick = this.surface({ finish: 'brick', color: p.wall.finish === 'brick' ? p.wall.color : '#8d5b48' }); this.box(brick, [x - 0.42, h - 0.4, z - 0.3], [x + 0.42, top, z + 0.3], ['B']); this.box(this.stone, [x - 0.48, top, z - 0.36], [x + 0.48, top + 0.09, z + 0.36], []); this.box(this.surface({ finish: 'clay', color: '#9a5a40' }), [x - 0.12, top + 0.09, z - 0.12], [x + 0.12, top + 0.42, z + 0.12], ['B']); }
+    if (p.chimney && !this.stack(p)) { const x = (this.random() < 0.5 ? -1 : 1) * (w / 2 - 0.9), z = -d * 0.12, top = h + (d / 2) * Math.tan(p.pitch) + 0.7, brick = this.surface({ finish: 'brick', color: p.wall.finish === 'brick' ? p.wall.color : '#8d5b48' }); this.box(brick, [x - 0.42, h - 0.4, z - 0.3], [x + 0.42, top, z + 0.3], ['B']); this.box(this.stone, [x - 0.48, top, z - 0.36], [x + 0.48, top + 0.09, z + 0.36], []); this.box(this.surface({ finish: 'clay', color: '#9a5a40' }), [x - 0.12, top + 0.09, z - 0.12], [x + 0.12, top + 0.42, z + 0.12], ['B']); if (p.kind === 'house') this.b.mark('smoke', SKY, [x, top + 0.42, z], 0.2); }
   }
 
   /** Whether the chimney of a house stands before the wall toward the lot, and where along that wall. */
@@ -191,6 +191,7 @@ export class Builder {
       for (const s of [-1, 1]) { const q: Vec3[] = [[c + s * w0, knee, 0.62], [c + s * w0, knee, 0], [c + s * w1, knee + 0.5, 0], [c + s * w1, knee + 0.5, 0.56]]; b.polygon(brick, s > 0 ? q : [...q].reverse(), { bake: false }); }
       const cheek: Vec3[] = [[c - w0, knee, 0.62], [c + w0, knee, 0.62], [c + w1, knee + 0.5, 0.56], [c - w1, knee + 0.5, 0.56]]; b.polygon(brick, cheek, { bake: false });
       this.box(this.stone, [c - w1 - 0.07, up, -0.47], [c + w1 + 0.07, up + 0.1, 0.63], []); for (const s of [-1, 1]) b.cylinder(clay, [c + s * 0.22, up + 0.1, 0.08], [c + s * 0.22, up + 0.46, 0.08], 0.13, { top: 0.1, segments: 8 });
+      b.mark('smoke', SKY, [c - 0.22, up + 0.46, 0.08], 0.2);
     }
     // Cooling on its slab, the meter with its pipe, a tap.
     const a = at(-0.52); this.box(this.stone, [a - 0.5, 0, 0.12], [a + 0.5, 0.09, 0.62], ['B']); this.box(grey, [a - 0.44, 0.09, 0.18], [a + 0.44, 0.86, 0.54], ['B']); b.quad(this.dark, [a - 0.36, 0.16, 0.545], [0.6, 0, 0], [0, 0.62, 0], { bake: false });

@@ -1,7 +1,8 @@
 import { InterpolationSamplingMode, InterpolationSamplingType, type Node, type TextureNode } from 'three/webgpu';
-import { Fn, If, cross, dFdx, dFdy, exp2, float, floor, fract, int, ivec2, log2, max, mix, negateOnBackSide, normalViewGeometry, normalize, positionView, sin, struct, textureLoad, uv as surfaceUv, varying, vec2, vec3, vec4 } from 'three/tsl';
+import { Fn, If, cross, dFdx, dFdy, exp2, float, floor, fract, int, ivec2, log2, max, mix, min, negateOnBackSide, normalViewGeometry, normalWorldGeometry, normalize, positionView, sin, struct, textureLoad, uv as surfaceUv, varying, vec2, vec3, vec4 } from 'three/tsl';
 import { parallaxShift } from '../tsl/parallaxUvNode';
 import type { FinishAtlas } from './FinishAtlas';
+import { WHITE, YIELD } from './finishes';
 import { ramp, rand, type F, type V2, type V3, type V4 } from './patterns/noise';
 
 export type { V4 };
@@ -13,6 +14,8 @@ export interface FinishInputs {
   uv?: V2;
   /** The `paint` vertex attribute (see packTint in MeshBuilder), read in the vertex stage. The finish keeps its own color when left out. */
   paint?: V4;
+  /** Where the weather gets at it: 1 out of doors, and metres above the ground, read in the vertex stage. Without this everything is as new. */
+  weather?: { outdoors: F; above: F };
 }
 
 export interface FinishNodes {
@@ -26,7 +29,7 @@ export interface FinishNodes {
   through: F;
 }
 
-export interface FinishQuality { /** 0 leaves the relief flat. */ parallaxSteps: number; parallaxFadeEnd: number }
+export interface FinishQuality { /** 0 leaves the relief flat. */ parallaxSteps: number; parallaxFadeEnd: number; /** Reads of what the weather leaves: 1, or 2 with the traces of hands and finer runs. */ wear?: 1 | 2 }
 
 const Surface = struct({ color: 'vec3', roughness: 'float', normal: 'vec3' }, 'FinishSurface');
 
@@ -41,21 +44,35 @@ const OTHERS = [[0.37, 3], [0.71, 5]] as const;
 const BLACK = 0.032;
 const floored = (color: V3): V3 => color.mul(color).add(BLACK * BLACK).sqrt() as unknown as V3;
 
+/** The color a finish takes on when it is given one; `kept` in finishes.ts is the same for the planner. */
+const kept = (color: V3, vivid: F): V3 => {
+  const light = color.dot(vec3(0.2126, 0.7152, 0.0722)), high = max(color.r, color.g, color.b), low = min(color.r, color.g, color.b), own = high.sub(low).div(high.max(1e-4)), least = own.sub(vivid).mul(YIELD).add(vivid);
+  const k = own.greaterThan(vivid).select(least.mul(light).div(high.sub(low).sub(least.mul(high.sub(light))).max(1e-5)), 1), over = light.sub(WHITE.from).max(0), room = WHITE.most - WHITE.from, dim = over.greaterThan(0).select(over.div(over.add(room)).mul(room).add(WHITE.from).div(light.max(1e-4)), 1);
+  return mix(vec3(light), color, k).mul(dim) as unknown as V3;
+};
+
+/** Metres that one read of the weather spans, and the finer one, against the tile of 2.4. */
+const SPREAD = [2.7, 0.61] as const;
+/** What splashes up from the ground, and what grows where a wall stays damp: linear albedos. */
+const SOILED = [0.17, 0.145, 0.11] as const, GREEN = [0.12, 0.135, 0.07] as const, MOSS = [0.1, 0.115, 0.05] as const;
+
 /**
  * Any finish, chosen per vertex: two texture reads, a third within arm's reach of plain matter, and the height samples of parallax on relief within its reach.
  * The table is read in the vertex stage. Some phones pass on no more than 15 values from there, so this takes four: constants ride along with the coordinates and
  * the paint. Gradients are taken once up front, since the reads happen inside branches.
  */
-export function finishSurface(atlas: FinishAtlas, quality: FinishQuality, { finish, uv, paint }: FinishInputs): FinishNodes {
+export function finishSurface(atlas: FinishAtlas, quality: FinishQuality, { finish, uv, paint, weather }: FinishInputs): FinishNodes {
   const place = int(finish as Node<'int'>), row = (column: number): V4 => textureLoad(atlas.table, ivec2(int(column), place)) as unknown as V4;
   const absolute = paint?.w.mul(255).greaterThan(63.5), [large, small] = atlas.classes, own = row(1), mean = row(2), more = row(3);
   const metalness = absolute ? own.y.mul(absolute.select(mean.w.oneMinus(), 1)) : own.y;
   const where = flat(row(0)), body = flat(vec4(own.x, metalness, own.zw) as unknown as V4);
-  /** Coordinates in metres, sheen, roughness gained from afar. */
-  const spot = (uv ? vec4(uv, flat(more.xy as unknown as V2)) : varying(vec4(surfaceUv(), more.xy))) as unknown as V4;
-  // An absolute color stands for the finish's average, so a wall painted #c9bfae averages to #c9bfae whatever it is made of. The slow drift of tone is the fourth.
-  const tint = varying(vec4(paint && absolute ? paint.rgb.mul(paint.rgb).mul(4).mul(absolute.select(mean.rgb, vec3(1))) : vec3(1), more.z)) as unknown as V4;
+  const above = weather?.above ?? float(0);
+  /** Coordinates in metres, sheen with the roughness gained from afar, metres above the ground. */
+  const spot = (uv ? vec4(uv, flat(vec2(more.x, above))) : varying(vec4(surfaceUv(), more.x, above))) as unknown as V4;
+  // An absolute color stands for the finish's average, so a wall painted #c9bfae averages to #c9bfae whatever it is made of. The slow drift of tone is the fourth, with what rain and hands leave.
+  const tint = varying(vec4(paint && absolute ? absolute.select(kept(paint.rgb.mul(paint.rgb).mul(4) as unknown as V3, more.w as unknown as F).mul(mean.rgb), paint.rgb.mul(paint.rgb).mul(4)) : vec3(1), more.y)) as unknown as V4;
   const result = Fn(() => {
+    const sheen = floor(spot.z).div(200), far = fract(spot.z).sub(0.25), leaves = int(tint.w).toVar(), wander = fract(tint.w).sub(0.25);
     const coord = spot.xy.mul(where.xy).toVar(), dx = dFdx(coord).toVar(), dy = dFdy(coord).toVar(), blur = max(dx.dot(dx), dy.dot(dy)).sqrt().toVar();
     // The gradient of any function on the surface follows from its screen derivatives (Mikkelsen 2010), which needs no tangents.
     const px = dFdx(positionView).toVar(), py = dFdy(positionView).toVar(), facing = normalize(negateOnBackSide(normalViewGeometry)).toVar();
@@ -110,14 +127,43 @@ export function finishSurface(atlas: FinishAtlas, quality: FinishQuality, { fini
     slope.mulAssign(where.w.div(where.xy));
     const rise = across.mul(slope.dot(dx)).add(along.mul(slope.dot(dy))).div(area.abs().max(1e-12)).mul(area.sign());
     // Over metres the whole surface drifts a little.
-    const { x, y } = spot, drift = sin(x.mul(0.9).add(sin(y.mul(0.7).add(0.3)).mul(1.7))).mul(sin(y.mul(1.3).add(sin(x.mul(0.53).add(1.1)).mul(1.9)))).mul(tint.w).toVar();
+    const { x, y } = spot, drift = sin(x.mul(0.9).add(sin(y.mul(0.7).add(0.3)).mul(1.7))).mul(sin(y.mul(1.3).add(sin(x.mul(0.53).add(1.1)).mul(1.9)))).mul(wander).toVar();
     const normal = normalize(facing.sub(rise)).toVar();
     // Fibers that stand up catch light at grazing angles, and swallow it seen from above.
-    const rim = positionView.normalize().dot(facing).abs().oneMinus().toVar(), nap = rim.mul(rim).mul(1.6).sub(0.4).mul(spot.z).add(1);
+    const rim = positionView.normalize().dot(facing).abs().oneMinus().toVar(), nap = rim.mul(rim).mul(1.6).sub(0.4).mul(sheen).add(1);
     const shade = vec3(tone.mul(1.25), tone, tone.mul(0.7)).add(1).mul(drift.add(1)).mul(finer).mul(nap);
+    const color = face.rgb.mul(mix(vec3(1), tint.rgb, face.a)).mul(shade).toVar(), rough = relief.z.add(drift.mul(0.4)).add(far.mul(ramp(0.04, 0.4, blur as unknown as F))).toVar();
+    if (weather) {
+      const layer = int(atlas.weather), read = (scale: number): V4 => { const k = 1 / (2.4 * scale); return small.relief.sample(spot.xy.mul(k)).depth(layer).grad(dx.div(where.xy).mul(k), dy.div(where.xy).mul(k)) as unknown as V4; };
+      const rain = float(leaves.bitAnd(int(15))).div(15).toVar();
+      If(weather.outdoors.greaterThan(0.5).and(rain.greaterThan(0)), () => {
+        // Patches a stride across and the runs of water between them; what hangs or stands upright shows its runs, what lies flat only patches.
+        const wide = read(SPREAD[0]).toVar(), up = normalWorldGeometry.y.toVar(), upright = up.abs().oneMinus().toVar(), patch = wide.z.sub(0.5).toVar(), run = ramp(0.52, 0.9, wide.w as unknown as F).mul(upright).toVar();
+        if ((quality.wear ?? 1) > 1) { const near = read(SPREAD[1]).toVar(); patch.addAssign(near.z.sub(0.5).mul(0.45)); run.addAssign(ramp(0.6, 0.95, near.w as unknown as F).mul(upright).mul(0.3)); }
+        color.mulAssign(patch.mul(0.2).sub(run.mul(0.075)).mul(rain).add(1));
+        rough.addAssign(patch.mul(0.2).mul(rain));
+        // Rain throws soil up a wall, less with every hand's breadth, and where it stays damp something green gets hold.
+        const splash = spot.w.max(0).div(patch.mul(0.36).add(0.17).max(0.05)).negate().exp().mul(upright).mul(rain).toVar();
+        color.assign(mix(color, vec3(...SOILED), splash.mul(0.4)));
+        const damp = normalWorldGeometry.z.negate().max(0).mul(0.6).add(0.25).mul(ramp(0.02, 0.3, patch as unknown as F)).mul(splash.sqrt().mul(upright).add(up.max(0).mul(0.35))).mul(rain);
+        color.assign(mix(color, vec3(...GREEN), damp.mul(0.3)));
+        rough.assign(mix(rough, 0.92, splash.mul(0.5)));
+        // A slope that never sees the sun keeps its moss: in cushions on the north side of a roof or a boulder, thickest where the patches are damp.
+        const mossy = up.max(0).mul(upright).mul(4).min(1).mul(ramp(0.1, 0.62, normalWorldGeometry.z.negate() as unknown as F)).mul(ramp(-0.06, 0.26, patch.add(tone.mul(0.6)) as unknown as F)).mul(ramp(0.85, 1, rain as unknown as F)).toVar();
+        color.assign(mix(color, vec3(...MOSS), mossy.mul(0.5)));
+        rough.assign(mix(rough, 0.95, mossy.mul(0.6)));
+      });
+      if ((quality.wear ?? 1) > 1) If(weather.outdoors.lessThan(0.5).and(leaves.greaterThan(15)), () => {
+        // Hands and cloths leave a film that only what shines gives away.
+        const film = read(SPREAD[1]).toVar(), hands = float(leaves.shiftRight(int(4))).div(15);
+        rough.addAssign(ramp(0.45, 0.85, film.z as unknown as F).mul(0.12).add(ramp(0.55, 0.9, film.w as unknown as F).mul(0.05)).mul(hands));
+      });
+    }
+    // Relief that turns faster than a pixel broadens the highlight instead of sparkling during a walk. It is measured against the normal of the mesh, so that a smooth curve stays glossy.
+    const micro = normal.sub(facing).toVar(), nx = dFdx(micro).toVar(), ny = dFdy(micro).toVar(), variance = nx.dot(nx).add(ny.dot(ny)).mul(0.24).min(0.012), alpha = rough.clamp(0.045, 1).pow(2).toVar();
     return Surface({
-      color: floored(face.rgb.mul(mix(vec3(1), tint.rgb, face.a)).mul(shade) as unknown as V3), roughness: relief.z.add(drift.mul(0.4)).add(spot.w.mul(ramp(0.04, 0.4, blur as unknown as F))).clamp(0.045, 1), normal,
+      color: floored(color as unknown as V3), roughness: alpha.mul(alpha).add(variance).min(1).sqrt().sqrt(), normal,
     } as never);
   })() as unknown as { get(name: string): Node };
-  return { color: result.get('color') as V3, roughness: result.get('roughness') as F, metalness: body.y as unknown as F, normal: result.get('normal') as V3, through: flat(more.w) as unknown as F };
+  return { color: result.get('color') as V3, roughness: result.get('roughness') as F, metalness: body.y as unknown as F, normal: result.get('normal') as V3, through: flat(more.z) as unknown as F };
 }

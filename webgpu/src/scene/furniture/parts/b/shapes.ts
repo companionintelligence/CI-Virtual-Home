@@ -99,10 +99,11 @@ export function folded(b: MeshBuilder, brush: Brush, center: Vec3, [w, h, d]: Ve
   const each = h / layers, section: Vec2[] = [];
   for (let i = 0; i < layers; i++) for (const a of [-60, 0, 60]) section.push([each * (i + 0.5 + 0.5 * Math.sin(a * Math.PI / 180)), d / 2 - each * 0.5 + each * 0.5 * Math.cos(a * Math.PI / 180)]);
   section.push([h, d * 0.3], [h * 1.02, 0], [h, -d * 0.35], [h * 0.8, -d / 2 + 0.004], [h * 0.4, -d / 2], [0, -d / 2 + 0.006], [0, 0]);
-  const count = section.length, ends = [0, 0, 0.012, 0.05, 0.5, 0.95, 0.988, 1, 1], shrink = [0, 0.72, 0.95, 1, 1, 1, 0.95, 0.72, 0];
+  const count = section.length, ends = [0, 0, 0.012, 0.05, 0.28, 0.5, 0.74, 0.95, 0.988, 1, 1], shrink = [0, 0.72, 0.95, 1, 1, 1, 1, 1, 0.95, 0.72, 0], phase = (center[0] * 97 + center[1] * 211 + center[2] * 61 + turn) % (2 * Math.PI);
   b.place(center, turn, () => skin(b, brush, count / b.quality, ends.length, (u, j) => {
-    const [y, z] = section[(count - Math.round(u * count)) % count]!, edge = shrink[j]!;
-    return [(ends[j]! - 0.5) * w, h / 2 + (y - h / 2) * edge, z * Math.min(1, 0.93 * edge + 0.07 * Math.sign(edge))];
+    // No edge of folded cloth runs straight, and its corners lie flatter than its middle.
+    const [y, z] = section[(count - Math.round(u * count)) % count]!, edge = shrink[j]!, x = ends[j]! * 2 - 1, across = z * Math.min(1, 0.93 * edge + 0.07 * Math.sign(edge)), wave = (Math.sin(x * 2.6 + phase) + 0.5 * Math.sin(x * 5.3 - phase)) * Math.min(0.0045, d * 0.02);
+    return [x * w / 2 + across / d * wave, (h / 2 + (y - h / 2) * edge) * (1 - 0.13 * Math.pow(Math.abs(x), 4) - 0.05 * Math.sin(phase + across * 14)), across + wave * (0.8 + 0.4 * across / d)];
   }));
 }
 

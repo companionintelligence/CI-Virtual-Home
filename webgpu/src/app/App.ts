@@ -1,11 +1,13 @@
 import { Engine } from '../core/Engine';
 import type { TierStore } from '../core/QualityManager';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
+import { Hours } from '../life/Hours';
+import { Things } from '../life/Things';
 import { TourPlayer } from '../player/TourPlayer';
 import { loadStories, loadStory, placeAfter, placeOf, stopFor, type Place, type Story, type StoryIndex } from '../player/story';
 import { needsOf } from '../scene/FoliageImpostorSystem';
 import { Nursery } from '../scene/foliage/nursery';
-import { HomePlanner, PlanCanceled, PlanError } from '../scene/HomePlanner';
+import { HomePlanner, PartError, PlanCanceled, PlanError } from '../scene/HomePlanner';
 import type { Unpacked } from '../light/mixer';
 import type { ModelSet } from '../scene/models/load';
 import type { HomePlan, PlanRoom } from '../scene/plan';
@@ -14,13 +16,15 @@ import type { PlanRequest, Planned } from '../scene/planPlace';
 import { Marks } from '../ui/Marks';
 import { PRESETS, StudioHUD, type HudWay } from '../ui/StudioHUD';
 import { h } from '../ui/dom';
-import { ownRooms, storeys, type What } from '../ui/words';
+import { floorIn, ownRooms, storeys, type What } from '../ui/words';
 import type { PanelContent } from '../xr/panelLayout';
 import { addressOf, linkTo, readAddress, type Address, type Here } from './address';
+import { Company } from './Company';
 import { Cover, readPosters, type Way } from './Cover';
 import { fetchSpec, FileDrop, plainly, readSpec } from './files';
 import { Headset } from './Headset';
 import { calm, HomeSession } from './HomeSession';
+import { Theatre } from './Theatre';
 import { Views, WHOLE } from './Views';
 import { isSlow, lightOf, receive, sendForLight, type Connection } from './light';
 
@@ -54,8 +58,13 @@ export class App implements Disposable {
   private readonly planner: HomePlanner;
   private readonly nursery: Nursery;
   private marks: Marks | null = null;
+  private company: Company | null = null;
+  private theatre: Theatre | null = null;
   private showing: Showing = { kind: 'coastal' };
   private stories: StoryIndex | null = null;
+  /** What a home adds that shows the life of its household. */
+  private things: Things | null = null;
+  private hours: Hours | null = null;
   private next: Place | null = null;
   private turn = 0;
   /** A home is on its way. The address names it already, with the story it was opened for. */
@@ -74,11 +83,11 @@ export class App implements Disposable {
 
   /** Resolves once the first home is on screen. Rejects when this device cannot draw one; the page then says so itself. */
   static async open(stage: Stage): Promise<App> {
-    const address = readAddress(location.search), planner = new HomePlanner(), nursery = new Nursery(), cover = new Cover(stage.cover, readPosters());
+    const address = readAddress(location.search), posters = readPosters(), planner = new HomePlanner((place) => posters[place]?.code ?? []), nursery = new Nursery(), cover = new Cover(stage.cover, posters);
     document.documentElement.classList.toggle('embed', address.embed);
     const id = address.office ?? address.home, what = cover.whatOf(id, address.office ? 'office' : 'home');
     cover.show(id ?? (address.family ? null : 'coastal-hillside'), id || address.family || address.spec ? null : COASTAL, what);
-    planner.warm();
+    planner.warm(id ?? (address.family || address.spec ? null : 'coastal-hillside'));
     nursery.warm();
     // The stories do not hold up a home, and a home does not need them.
     const stories = loadStories().catch(() => null);
@@ -120,14 +129,16 @@ export class App implements Disposable {
     engine.start();
     if (readAddress(location.search).embed) { this.watchView(); return; }
     const marks = this.marks = this.scope.own(new Marks({
-      parent: stage.ui, session, views: this.views, camera: engine.camera, picture: stage.canvas, cover: '.hud-title, .hud-ways, .hud-dock, .toy, .toy-open, .panel, .tour-card[data-shown=true]',
+      parent: stage.ui, session, views: this.views, camera: engine.camera, picture: stage.canvas, cover: '.hud-title, .hud-ways, .hud-dock, .toy, .toy-open, .panel, .tour-card[data-shown=true], .company-card > *',
       tell: (moment, place) => this.tour?.tell(moment.index, place), aside: () => this.tour?.untell(), left: () => this.hud?.focusRooms(),
     }));
     const hud = this.hud = this.scope.own(new StudioHUD({
-      parent: stage.ui, engine, session, views: this.views, tone: 'agx', goToRoom: (room) => void this.views.enter(room), share: () => void this.share(), openFiles: (list) => void files.open(list), tour: () => this.tell(),
+      parent: stage.ui, engine, session, views: this.views, tone: 'agx', goToRoom: (room) => void this.views.enter(room), share: () => void this.share(), openFiles: (list) => void files.open(list), tour: () => this.tell(), scene: () => void this.theatre?.start(),
     }));
     cover.over(hud);
     const files = this.scope.own(new FileDrop(stage.ui, (text, others) => void this.build(text, null, others), (message) => { if (this.lost) return; if (cover.failed) cover.fail('This file cannot be opened', message, HOME_WAYS); else if (cover.up) this.explain('This file cannot be opened', message); else hud.say(message); }));
+    const theatre = this.theatre = this.scope.own(new Theatre({ session, views: this.views, camera: engine.camera, hud, parent: stage.ui, tour: () => this.tour, frugal: this.frugal, changed: () => { this.company?.offstage(theatre.busy); this.write(); hud.fitted(); } }, readAddress(location.search).people));
+    this.company = this.scope.own(new Company({ session, views: this.views, camera: engine.camera, hud, parent: stage.ui, picture: stage.canvas, tour: () => this.tour, fitted: () => marks.refit(), onDemo: () => this.write(), bodies: () => theatre.standing(), sculptor: async (being) => (await import('../people/Sculptor')).sculptor(() => theatre.company(), () => theatre.bodies)(being) }, readAddress(location.search).people));
     this.headset = this.scope.own(new Headset({
       engine, session, hud, panel: () => this.panel(), press: (id) => this.press(id), changed: (on) => { marks.refit(); if (on) this.tour?.again(); },
       restart: () => { const url = new URL(addressOf(this.here(), location.href)); url.searchParams.set('renderer', 'webgl'); location.assign(url.href); },
@@ -219,8 +230,10 @@ export class App implements Disposable {
       tell('tour:failed');
       const id = 'id' in showing ? showing.id : null, what = whatOf(showing), ways = waysFor(cover, id, what);
       if (!(error instanceof MissingHome || (error instanceof PlanError && error.missing))) {
-        console.error(error);
-        cover.fail(`This ${what} could not be opened`, error instanceof Error ? error.message : String(error), ways, { retry: () => void this.load(showing, place, address) });
+        // What is wrong with its file is named here as well as for a file of a visitor: otherwise nobody learns why, a Core without a place for example.
+        const problems = error instanceof PlanError ? error.problems.map(plainly) : [];
+        console.error(error, ...problems);
+        cover.fail(`This ${what} could not be opened`, error instanceof Error ? error.message : String(error), ways, { problems, retry: () => { if (error instanceof PartError) location.reload(); else void this.load(showing, place, address); } });
       } else if (place) cover.fail(`This ${what} is not open in 3D`, 'What happens in it can be read on its own page.', ways);
       else cover.fail(`There is no ${what} at this address`, `It may have moved. Every ${what} is listed on the ${what === 'office' ? 'offices' : 'front'} page.`, ways);
     }
@@ -230,10 +243,10 @@ export class App implements Disposable {
   private async raise(showing: Showing, place: Place | undefined, address: Address | null, turn: number): Promise<void> {
     const { cover, session } = this, id = 'id' in showing ? showing.id : null, own = showing.kind === 'own', what = whatOf(showing), name = own ? showing.name : showing.kind === 'coastal' ? COASTAL : place?.name ?? cover.nameOf(id!);
     // A file is checked before anything on show is taken away for it.
-    if (!own) { this.leave(); cover.show(id ?? 'coastal-hillside', name, what); cover.progress('Drawing the plan', 0.08); }
+    if (!own) { this.planner.warm(id ?? 'coastal-hillside'); this.leave(); cover.show(id ?? 'coastal-hillside', name, what); cover.progress('Drawing the plan', 0.08); }
     const story = place && !readAddress(location.search).embed ? loadStory(place.story).catch(() => null) : Promise.resolve(null);
     const light = own ? null : this.sendForLight(id ?? 'coastal-hillside');
-    const planned = await this.planner.plan(await this.request(showing), (sown) => { this.nursery.order(needsOf(sown, session.features)); });
+    const planned = await this.planner.plan({ ...await this.request(showing), land: session.features.terrainDetail / 176 }, (sown) => { this.nursery.order(needsOf(sown, session.features)); });
     if (turn !== this.turn) return;
     if (own) { this.leave(); cover.show(null, name, what); }
     this.showing = showing;
@@ -273,6 +286,8 @@ export class App implements Disposable {
     await lifted;
     if (turn === this.turn && own) this.review([...planned.problems.map(plainly), ...models?.problems ?? []], models?.note ?? null);
     if (turn === this.turn && !apart && !calm()) this.tour?.present(room !== null);
+    if (turn === this.turn && (showing.kind === 'home' || showing.kind === 'office')) this.company?.arrive(id, showing.kind, told?.label ?? '', address?.demo ?? null);
+    if (turn === this.turn) void this.theatre?.arrive(id, address?.scene ?? (address?.roleplay ? 'first' : null));
     // Whatever else an old link says leaves the address, so nobody passes it on.
     if (turn === this.turn && address) this.write();
   }
@@ -300,7 +315,7 @@ export class App implements Disposable {
   /** The tour waits, no panel is open and nothing has moved for a moment. */
   private get calm(): boolean {
     const { session, tour, hud } = this;
-    return !document.hidden && !session.immersive && session.quiet > 2 && !tour?.busy && !hud?.panels.active;
+    return !document.hidden && !session.immersive && session.quiet > 2 && !tour?.busy && !this.company?.busy && !this.theatre?.busy && !hud?.panels.active;
   }
 
   /** Sets the controls to a home that has just been built, and opens its story. */
@@ -318,17 +333,22 @@ export class App implements Disposable {
     hud.setHome(plan);
     if (story && stories) {
       const from = address ? stopFor(story, address) : null;
-      this.tour = new TourPlayer({ story, index: stories, places, from, session, views: this.views, camera: this.engine.camera, hud, parent: this.stage.ui, next, nextHref, onStop: (beat) => { this.beat = beat; this.write(); }, onMoment: (stops) => this.marks?.hold(stops) });
+      this.tour = new TourPlayer({ watch: () => void this.theatre?.start(), story, index: stories, places, from, session, views: this.views, camera: this.engine.camera, hud, parent: this.stage.ui, next, nextHref, onStop: (beat) => { this.beat = beat; this.write(); }, onMoment: (stops) => this.marks?.hold(stops) });
       if (address && (address.family || address.office || from !== null)) this.tour.open(); else hud.setTour('Take the tour');
     } else {
       hud.setTour(null);
       if (this.missed) hud.say('The tour could not be loaded. Look around, or reload the page to try again.');
     }
+    if (story?.life) {
+      const { tour, engine: { camera }, stage: { ui: parent }, views } = this;
+      this.things = new Things({ story, places, session, views, camera, hud, parent, stray: () => tour?.stray(true), tell: (index) => void tour?.start(false, index) });
+      this.hours = new Hours({ story, places, session, camera, parent, shown: () => this.marks?.refit() });
+    }
     const moments = this.tour?.moments ?? [];
     this.marks?.setHome(plan, moments, (story?.people ?? []).filter((p) => moments.some((m) => m.person === p.id)));
   }
 
-  private leave(): void { this.sent?.abort(); this.views.leave(); this.tour?.dispose(); this.tour = null; this.beat = this.began = null; this.hud?.panels.close(); }
+  private leave(): void { this.sent?.abort(); this.company?.leave(); this.theatre?.leave(); this.views.leave(); this.things?.dispose(); this.hours?.dispose(); this.things = this.hours = null; this.tour?.dispose(); this.tour = null; this.beat = this.began = null; this.hud?.panels.close(); }
 
   /** The dock's tour button. */
   private tell(): void {
@@ -350,22 +370,28 @@ export class App implements Disposable {
   // ---- in a headset ----
 
   private panel(): PanelContent {
-    const { tour, session, next } = this, told = tour?.panel, plan = session.place?.plan, here = this.room(), level = plan?.rooms.find((r) => r.id === here)?.level;
+    const { tour, session, next } = this, told = tour?.panel, things = this.things?.panel, plan = session.place?.plan, here = this.room(), level = plan?.rooms.find((r) => r.id === here)?.level;
     const floors = plan ? storeys(plan.rooms, ownRooms(plan), plan.storeys) : [], floor = floors.find((f) => f.rooms.some((r) => plan!.rooms.find((p) => p.id === r.id)?.level === level)) ?? floors[0];
-    return {
+    const content: PanelContent = {
       title: this.name,
       rows: [
         { title: 'Light', items: PRESETS.map(({ id, name }) => ({ id: `light:${id}`, label: name, active: session.time === id })) },
-        ...(floor ? [{ title: `Rooms, ${floor.name.toLowerCase()}`, items: floor.rooms.slice(0, 9).map((r) => ({ id: `room:${r.id}`, label: r.name, active: r.id === here })) }] : []),
+        ...(floor ? [{ title: `Rooms, ${floorIn(floor.name)}`, items: floor.rooms.slice(0, 9).map((r) => ({ id: `room:${r.id}`, label: r.name, active: r.id === here })) }] : []),
         ...(floors.length > 1 ? [{ title: 'Storeys', items: floors.map((f) => ({ id: `room:${f.rooms[0]!.id}`, label: f.name, active: f === floor })) }] : []),
+        ...(things?.items.length ? [{ title: 'Things here', items: things.items }] : []),
         ...(next ? [{ items: [{ id: 'home:next', label: `Next: ${next.name}` }] }] : []),
       ],
-      ...(told?.caption ? { caption: told.caption } : {}), ...(told ? { dock: told.items } : {}),
+      ...(things?.caption ?? told?.caption ? { caption: things?.caption ?? told!.caption! } : {}), ...(told ? { dock: told.items } : {}),
     };
+    const more = this.company?.extend(content) ?? content;
+    return this.theatre?.extend(more) ?? more;
   }
   private press(id: string): void {
     const [kind, what = ''] = [id.slice(0, id.indexOf(':')), id.slice(id.indexOf(':') + 1)], preset = PRESETS.find((p) => p.id === what);
-    if (kind === 'tour') this.tour?.press(id);
+    if (kind === 'scene') this.theatre?.press(id);
+    else if (kind === 'tour') this.tour?.press(id);
+    else if (kind === 'companion' || kind === 'company' || kind === 'app' || kind === 'try') this.company?.press(id);
+    else if (kind === 'thing') this.things?.press(what);
     else if (kind === 'light' && preset) this.session.setTime(preset.id);
     else if (kind === 'room') void this.views.enter(what);
     else if (kind === 'home' && this.next) { history.pushState(null, '', this.wayTo(this.next)); void this.follow(readAddress(location.search)); }
@@ -385,7 +411,7 @@ export class App implements Disposable {
     const { showing, stories, tour, marks, missed } = this, { time, view } = this.session, place = this.id && stories ? placeOf(stories, this.id) : undefined, beat = this.beat ?? tour?.offered ?? null;
     return {
       home: showing.kind === 'home' ? showing.id : null, office: showing.kind === 'office' ? showing.id : null, family: place?.kind === 'family' && tour ? place.story : missed?.family ?? null, beat: beat ?? missed?.beat ?? null, member: missed?.member ?? null, app: missed?.app ?? null,
-      time: this.chosen ? time : null, view: tour?.baring || this.views.gathering ? WHOLE : view, room: beat === null ? marks?.leading ?? this.began : null, spec: showing.kind === 'own' ? showing.from : null,
+      time: this.chosen ? time : null, view: tour?.baring || this.views.gathering ? WHOLE : view, room: beat === null ? marks?.leading ?? this.began : null, spec: showing.kind === 'own' ? showing.from : null, demo: this.company?.trying ?? null, people: this.company?.welcome ?? true,
     };
   }
   /** Keeps the address bar at what is on show, so a reload or a copied address comes back to it. Without a picture nothing is, and what was is what "Try again" opens. */

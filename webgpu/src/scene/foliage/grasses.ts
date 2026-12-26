@@ -9,7 +9,7 @@ const GOLDEN = 2.399963, UP: Vec3 = [0, 1, 0];
 const BLADE: Look = { shape: 'strap', role: LEAF, lean: 0.45, gloss: 0.35, through: 0.62, sway: [0, 0.08], root: 0.35, base: [0.52, 0.52, 0.42], mass: true };
 
 /** A fountain of blades from one root. `straw` is the share that has dried, `parched` its color. */
-function tuft(s: Sprout, n: number, { height, reach, width, bend, sway = 0.08, straw = 0.12, heart = 0.06, parched = [1.75, 1.3, 1.25] }: { height: number; reach: number; width: number; bend: number; sway?: number; straw?: number; heart?: number; parched?: Rgb }): void {
+export function tuft(s: Sprout, n: number, { height, reach, width, bend, sway = 0.08, straw = 0.12, heart = 0.06, parched = [1.75, 1.3, 1.25] }: { height: number; reach: number; width: number; bend: number; sway?: number; straw?: number; heart?: number; parched?: Rgb }): void {
   const count = s.many(n), wide = width * s.rich ** -0.7;
   for (let i = 0; i < count; i++) {
     const k = (i + 0.5) / count, a = i * GOLDEN, o: Vec3 = [Math.cos(a), 0, Math.sin(a)], lean = 0.1 + reach * k ** 0.8 * s.span(0.7, 1.2), l = height * s.span(0.72, 1.1) * (1 - 0.18 * k), dry = s.random() < straw, side = s.span(-0.5, 0.5);
@@ -17,7 +17,7 @@ function tuft(s: Sprout, n: number, { height, reach, width, bend, sway = 0.08, s
   }
 }
 /** A seed head: fine hairs around the end of a stalk. */
-function plume(s: Sprout, root: Vec3, tip: Vec3, { long, hair, hairs, spread, sway }: { long: number; hair: number; hairs: number; spread: number; sway: number }): void {
+export function plume(s: Sprout, root: Vec3, tip: Vec3, { long, hair, hairs, spread, sway }: { long: number; hair: number; hairs: number; spread: number; sway: number }): void {
   const d = subtract(tip, root), mid = add(root, [d[0] * 0.28, d[1] * 0.58, d[2] * 0.28]), dir = unit(subtract(tip, mid)), droop = unit([d[0], 0, d[2]]), n = s.many(hairs), size = s.rich ** -0.5, tone = s.span(0.88, 1.12);
   s.limb([root, mid, tip], [0.0034, 0.0028, 0.0016], [0.33, 0.29, 0.14], { sides: 3, sway, stalk: true });
   for (let i = 0; i < n; i++) { const t = i / n, a = i * GOLDEN, side = unit(cross(dir, [1, 0, 0.3])), over = cross(side, dir), o = add(scale(side, Math.cos(a)), scale(over, Math.sin(a))), p = add(add(tip, scale(dir, long * (t - 0.55))), scale(droop, long * 0.28 * t * t)); s.blade(add(p, [0, -long * 0.12 * t * t, 0]), unit(add(scale(o, spread), dir)), unit(add(o, scale(dir, -spread))), hair * (1.05 - 0.5 * Math.abs(t - 0.4)), hair * 0.13 * size, { shape: 'spine', role: BLOOM, bend: 0.4, lean: 0.35, gloss: 0.1, through: 0.8, sway: [sway, sway + 0.01], root: 0.8, mass: true }, tinted(WHITE, tone * s.span(0.86, 1.12)), 1, unit(add(o, [0, 0.5, 0]))); }
@@ -53,13 +53,13 @@ export function reed(s: Sprout): void {
 }
 
 /** How far from the middle of its square metre a climber reaches in a direction: tongues and bays of several sizes, up to a hand's breadth deep, so that the squares do not show in a wall of them. */
-function outlineOf(s: Sprout): (a: number) => number {
+export function outlineOf(s: Sprout): (a: number) => number {
   const p = s.span(0, 6.28), q = s.span(0, 6.28);
   return (a) => (0.448 + 0.04 * Math.sin(a * 3 + p) + 0.036 * Math.sin(a * 5 + q) + 0.026 * Math.sin(a * 11 + p * 2)) / (Math.abs(Math.cos(a)) ** 3.6 + Math.abs(Math.sin(a)) ** 3.6) ** (1 / 3.6);
 }
-type Leaf = (p: Vec3, dir: Vec3, up: Vec3, lit: number, tone: number, size: number) => void;
+export type Leaf = (p: Vec3, dir: Vec3, up: Vec3, lit: number, tone: number, size: number) => void;
 /** Leaves shingled over a meter of wall that faces +z, tips hanging. The cover is as deep at its rim as in its middle, so that neighbors grow into one another. It ends `inset` meters before the outline; `shoots` run out past it. */
-function covering(s: Sprout, n: number, depth: number, edge: (a: number) => number, draw: Leaf, { inset = 0, shoots = 0 }: { inset?: number; shoots?: number } = {}): void {
+export function covering(s: Sprout, n: number, depth: number, edge: (a: number) => number, draw: Leaf, { inset = 0, shoots = 0 }: { inset?: number; shoots?: number } = {}): void {
   const count = s.many(n), dir = (): Vec3 => unit([s.span(-0.75, 0.75), -1, s.span(0.1, 0.6)]), up = (): Vec3 => unit([s.span(-0.35, 0.35), s.span(0.15, 0.6), 1]);
   for (let i = 0; i < count; i++) {
     const x = (i * 0.7548776662 % 1 - 0.5) * 1.06, y = (i * 0.569840291 % 1 - 0.5) * 1.06, in0 = edge(Math.atan2(y, x)) - Math.hypot(x, y) - inset;
@@ -77,16 +77,16 @@ function covering(s: Sprout, n: number, depth: number, edge: (a: number) => numb
   }
 }
 /** The same cover from farther off: twigs that hang down the wall, one over the other. */
-function hung(s: Sprout, n: number, depth: number, edge: (a: number) => number, { picture, leaf, gloss = 0.35, deep, fresh }: Pick<Twigs, 'picture' | 'leaf' | 'gloss' | 'deep' | 'fresh'>): void {
+export function hung(s: Sprout, n: number, depth: number, edge: (a: number) => number, { picture, leaf, gloss = 0.35, deep, fresh }: Pick<Twigs, 'picture' | 'leaf' | 'gloss' | 'deep' | 'fresh'>): void {
   const look = cardOf({ picture, gloss }, 0.012), size = leaf / leafShare(picture);
   s.far(() => covering(s, n, depth, edge, (p, dir, up, lit, tone, k) => spray(s, [p[0], p[1] + size * 0.5, p[2]], dir, up, size * k * 1.05, look[lit > 0.7 ? 0 : 1], tinted(blend(deep, fresh, lit * s.span(0.6, 1)), tone), lit * 0.9, unit([p[0] * 0.08, 0.45, 1])), { inset: size * 0.24 }));
 }
-function vines(s: Sprout, n: number, color: Rgb): void {
+export function vines(s: Sprout, n: number, color: Rgb): void {
   for (let i = 0; i < n; i++) { const x0 = ((i + 0.5) / n - 0.5) * 0.9, bow = s.span(-0.14, 0.14), at = (t: number): Vec3 => [x0 + bow * Math.sin(t * Math.PI) + Math.sin(t * 11 + i) * 0.025, 0.12 + t * 0.76, 0.016]; s.limb([0, 0.25, 0.5, 0.75, 1].map(at), [0.009, 0.0085, 0.008, 0.0078, 0.006], color, { sides: 4 }); }
 }
-const LOBE: Look = { shape: 'kite', bend: 0.3, fold: 0.22, lean: 0.25, gloss: 0.2, through: 0.34, sway: [0.002, 0.008], root: 0.86, mass: true };
+export const LOBE: Look = { shape: 'kite', bend: 0.3, fold: 0.22, lean: 0.25, gloss: 0.2, through: 0.34, sway: [0.002, 0.008], root: 0.86, mass: true };
 /** A leaf of three or five lobes that meet at the stalk. */
-function lobed(s: Sprout, p: Vec3, dir: Vec3, up: Vec3, size: number, lobes: 3 | 5, look: Look, tint: Rgb, lit: number, canopy: Vec3): void {
+export function lobed(s: Sprout, p: Vec3, dir: Vec3, up: Vec3, size: number, lobes: 3 | 5, look: Look, tint: Rgb, lit: number, canopy: Vec3): void {
   const side = unit(cross(dir, up)), at = add(p, scale(dir, -size * 0.12));
   for (const [a, k] of lobes === 5 ? [[0, 1], [0.78, 0.84], [-0.78, 0.84], [1.65, 0.56], [-1.65, 0.56]] as const : [[0, 1], [0.95, 0.74], [-0.95, 0.74]] as const) s.blade(at, add(scale(dir, Math.cos(a)), scale(side, Math.sin(a))), up, size * k, size * 0.56 * k ** 0.5, look, tinted(tint, 1 - Math.abs(a) * 0.04), lit, canopy);
 }
@@ -116,7 +116,7 @@ export function vineRow(s: Sprout): void {
   }
 }
 /** Spots for its flowers all over a climber, none past its outline. */
-function sites(edge: (a: number) => number, n: number, inset: number, low = -0.5): Vec2[] {
+export function sites(edge: (a: number) => number, n: number, inset: number, low = -0.5): Vec2[] {
   return Array.from({ length: n }, (_, i): Vec2 => [(i * 0.7548776662 % 1 - 0.5) * 1.04, low + (i * 0.569840291 % 1) * (0.5 - low)]).filter(([x, y]) => Math.hypot(x, y) < edge(Math.atan2(y, x)) - inset).map(([x, y]): Vec2 => [x, y + 0.5]);
 }
 export function climbingRose(s: Sprout): void {

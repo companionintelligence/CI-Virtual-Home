@@ -207,7 +207,7 @@ function fountain(p: Piece): void {
   b.lathe(cast, [0, 0.06, 0], [[0.2 * k, 0], [0.2 * k, 0.05], [0.13 * k, 0.1], [0.085 * k, 0.2], [0.075 * k, 0.32], [0.1 * k, y(0.52)], [0.07 * k, y(0.6)], [0.075 * k, y(0.89) - 0.06 - 0.15 * k]], 20, 60); bowl(0.89, r1, 0.075 * k);
   b.lathe(cast, [0, y(0.89) - 0.06 * k, 0], [[0.06 * k, 0], [0.07 * k, 0.06], [0.045 * k, 0.12], [0.05 * k, y(0.4) - 0.11 * k]], 16, 60); bowl(1.29, r2, 0.05 * k);
   // The jet, then a curtain in tongues over each rim, clear at its top and white where it breaks.
-  const crest = y(1.29) + 0.22 * high; b.tube(white, [[0, y(1.29), 0], [0, crest - 0.05, 0], [0, crest, 0]], 0.012, { segments: 6, taper: (t) => 1 - 0.35 * t });
+  const crest = y(1.29) + 0.22 * high; b.turning('still', [0, y(1.29), 0], [0, 1, 0], () => b.tube(white, [[0, y(1.29), 0], [0, crest - 0.05, 0], [0, crest, 0]], 0.012, { segments: 6, taper: (t) => 1 - 0.35 * t }));
   const curtain = (from: number, top: number, out: number, low: number, tongues: number, turn: number): void => {
     for (let i = 0; i < tongues; i++) {
       const a = turn + (i + between(p, -0.12, 0.12)) / tongues * TAU, half = Math.PI / tongues * between(p, 0.42, 0.78), at = (u: number, v: number): Vec3 => around(a + (u - 0.5) * 2 * half * (1 - 0.3 * v), from + (out - from) * v + 0.004 * Math.sin(u * 17 + i), top - (top - low) * v * v);
@@ -215,10 +215,11 @@ function fountain(p: Piece): void {
       // The sheet tears into threads on its way, each from a height of its own, and they thin out toward the bottom.
       for (const u of [0.06, 0.35, 0.65, 0.94]) { const from = between(p, 0.3, 0.72), to = Math.min(1, from + between(p, 0.2, 0.5)), lean = between(p, -0.05, 0.05); b.tube(white, [from, (from + to) / 2, to].map((v) => at(u + lean * v, v)), between(p, 0.0018, 0.0034), { segments: 4, caps: false, taper: (t) => 0.2 + 3.2 * t * (1 - t) }); }
       // Foam where it lands: a few small patches, none of them round about the same point.
-      for (let j = 0; j < 3; j++) { const r = between(p, 0.013, 0.032) * k; b.lathe(white, around(a + between(p, -0.7, 0.7) * half, out + between(p, -0.035, 0.03), low + 0.001 + 0.0005 * j), [[r, 0], [r * 0.6, 0.005], [0, 0.003]], 7, 70); }
+      b.turning('still', around(a, out, low), [0, 1, 0], () => { for (let j = 0; j < 3; j++) { const r = between(p, 0.013, 0.032) * k; b.lathe(white, around(a + between(p, -0.7, 0.7) * half, out + between(p, -0.035, 0.03), low + 0.001 + 0.0005 * j), [[r, 0], [r * 0.6, 0.005], [0, 0.003]], 7, 70); } });
     }
   };
   curtain(0.02, crest, r2 * 0.6, y(1.29) + 0.004, 4, 0.5); curtain(r2, y(1.29) + 0.01, r2 + 0.05, y(0.89) + 0.004, 6, 0); curtain(r1, y(0.89) + 0.01, Math.min(r1 + 0.07, r - rim - 0.03), 0.292, 8, 0.3);
+  b.mark('jet', p.zone, [0, y(1.29) + 0.004, 0], 0.02 * k, crest - y(1.29)); b.mark('spray', p.zone, [0, y(1.29) + 0.004, 0], r2 * 0.6, crest - y(1.29)); b.mark('spray', p.zone, [0, y(0.89) + 0.004, 0], r2 + 0.05, y(0.4)); b.mark('spray', p.zone, [0, 0.292, 0], Math.min(r1 + 0.07, r - rim - 0.03), y(0.89) - 0.292);
 }
 
 const box = (x: number, z: number, w: number, d: number, h: number): { min: Vec3; max: Vec3 } => ({ min: [x - w / 2, 0, z - d / 2], max: [x + w / 2, h, z + d / 2] });

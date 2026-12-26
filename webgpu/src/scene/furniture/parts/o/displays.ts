@@ -188,7 +188,15 @@ function enamelLamp(p: Piece): void {
   b.lathe(skin, [0, y, 0], [...wall.map(([q, h]): [number, number] => [q * k, h * k]), [0.034 * k, 0.222 * k]], 34, 60); b.lathe(inside, [0, y, 0], [[0, 0.15 * k], ...[...wall.slice(0, 6)].reverse().map(([q, h]): [number, number] => [(q - 0.0025) * k, h * k])], 30, 60);
   b.lathe(p.paint({ finish: 'gloss', color: '#f4f0e6' }), [0, y, 0], [[0.2075 * k, 0.004 * k], [0.2085 * k, 0], [0.212 * k, 0], [0.213 * k, 0.004 * k], [0.21 * k, 0.007 * k]], 34);
   b.lathe(black, [0, y, 0], [[0.036 * k, 0.22 * k], [0.03 * k, 0.236 * k], [0.03 * k, 0.262 * k], [0.012 * k, 0.274 * k], [0.005, 0.29 * k]], 16); b.ellipsoid(p.paint({ finish: 'gloss', color: '#fff0d6' }, 'lens'), [0, y + 0.085 * k, 0], [0.034, 0.042, 0.034], { segments: 14 }); b.cylinder(p.paint(BRASS), [0, y + 0.115 * k, 0], [0, y + 0.15 * k, 0], 0.02, { segments: 10 });
-  b.tube(black, [[0, y + 0.28 * k, 0], [0, ceiling - 0.02, 0]], 0.0052, { segments: 5, caps: false }); b.lathe(black, [0, ceiling, 0], [[0.008, -0.034], [0.04, -0.028], [0.052, -0.016], [0.052, 0]], 20); p.lamp([0, y + 0.02 * k, 0], 750, 'dome');
+  if (item.pulley === true) {
+    // It comes down to the paper: its cord runs over a wheel under the ceiling to a weight of china, which is as heavy as the lamp.
+    const wheel = 0.034, up = ceiling - 0.13, low = up - Math.max(0.12, (up - y) * 0.36), far = 2 * wheel, china = p.paint({ finish: 'porcelain', color: '#ece8dd' }), iron = p.paint({ finish: 'gloss', color: '#2b2c2d' });
+    b.tube(black, [[0, y + 0.28 * k, 0], ...Array.from({ length: 9 }, (_, i): [number, number, number] => [wheel * (1 - Math.cos(i / 8 * Math.PI)), up + wheel * Math.sin(i / 8 * Math.PI), 0]), [far, low, 0]], 0.0045, { segments: 5, caps: false });
+    for (const s of [-1, 1]) { b.cylinder(iron, [wheel, up, s * 0.006], [wheel, up, s * 0.01], wheel + 0.005, { segments: 18, bevel: 0.001 }); b.box(iron, [wheel - 0.008, up - 0.012, s < 0 ? -0.0145 : 0.0115], [wheel + 0.008, ceiling - 0.012, s < 0 ? -0.0115 : 0.0145], { occlude: false, bake: false }); }
+    b.cylinder(iron, [wheel, up, -0.0065], [wheel, up, 0.0065], wheel - 0.003, { segments: 16, caps: false }); b.cylinder(p.paint(BRASS), [wheel, up, -0.018], [wheel, up, 0.018], 0.006, { segments: 8 }); b.lathe(iron, [wheel, ceiling, 0], [[0, -0.016], [0.034, -0.015], [0.044, -0.01], [0.044, 0]], 18);
+    b.lathe(china, [far, low - 0.135, 0], [[0, 0], [0.018, 0.002], [0.033, 0.018], [0.038, 0.044], [0.031, 0.078], [0.016, 0.106], [0.012, 0.126], [0.005, 0.136]], 18, 60);
+  } else { b.tube(black, [[0, y + 0.28 * k, 0], [0, ceiling - 0.02, 0]], 0.0052, { segments: 5, caps: false }); b.lathe(black, [0, ceiling, 0], [[0.008, -0.034], [0.04, -0.028], [0.052, -0.016], [0.052, 0]], 20); }
+  p.lamp([0, y + 0.02 * k, 0], 750, 'dome');
 }
 /** Round spiral duct along `w`, `drop` meters under the ceiling, with hangers and two grilles. */
 function duct(p: Piece): void {

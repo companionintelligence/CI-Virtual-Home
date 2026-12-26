@@ -13,7 +13,7 @@
 // mulberry32(fnv1a(`${spec.id}:${room.no}:compose`)) (`:${room.seed}` appended when the room has one). `lock: true`
 // turns the composer off again for a room whose composition was baked into its items (scripts/compose-house.mts
 // --write) and hand-tuned since.
-import type { Side, Colour, Vec2 } from './base.js';
+import type { Side, Colour, Fittings, Vec2 } from './base.js';
 
 /** What a room is for — THE room-type field (plan Completeness C2). S1's fixtures map it to a fixture kind
  *  (assets/room-programs.ts programKind), S5's interest table keys on it, the composer furnishes by it. */
@@ -95,7 +95,7 @@ export interface ComposeRoom {
   style?: StyleKey;
   /** the room's own colours: fabric (upholstery, linen), wood (tables, frames), accent (cushions, art, rugs).
    *  Bedrooms get a seeded one from their style when they have none, distinct from the house's other bedrooms. */
-  palette?: { fabric?: Colour; wood?: Colour; accent?: Colour };
+  palette?: { fabric?: Colour; wood?: Colour; accent?: Colour; /** taps and knobs of this room, when they are not those of the home */ fittings?: Fittings };
   /** re-rolls the composition (any string or number): the same program, another arrangement */
   seed?: string | number;
   /** a kitchen's (or kitchen-dining's) fitted plan; default: from the room's shape */

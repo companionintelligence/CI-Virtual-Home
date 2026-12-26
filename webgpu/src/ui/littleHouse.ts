@@ -1,6 +1,7 @@
 import { sunAt } from '../scene/atmosphere';
+import { firstView } from '../scene/firstView';
 import type { HomePlan } from '../scene/plan';
-import type { Reach } from '../scene/walls';
+import { liftsOf, storeyAbove, type Reach } from '../scene/walls';
 import { livedIn } from './words';
 
 /** A stretch of ground. */
@@ -12,7 +13,7 @@ export type SideIndex = 0 | 1 | 2 | 3;
 export interface LittleWall { side: SideIndex; at: number; from: number; to: number; panes: [number, number, number, number][] }
 export interface LittleRoof extends Span { low: number; high: number; /** Which way its ridge runs, or the side it falls to. */ shape: 'flat' | 'x' | 'z' | 'hip' | 'south' | 'east' | 'north' | 'west' }
 export interface LittleRoom extends Span { id: string; name: string; /** A neighbor's. */ other?: true }
-export interface LittleStorey { /** Of neighbours, so there is nothing to see in it. */ empty: boolean; floor: number; ceiling: number; area: Span[]; walls: LittleWall[]; /** Walls between rooms; `along` the axis they run on. */ partitions: { along: 'x' | 'z'; at: number; from: number; to: number }[]; rooms: LittleRoom[]; /** What no storey stands on, and the roofs over it. */ decks: Span[]; roofs: LittleRoof[] }
+export interface LittleStorey { /** Of neighbours, so there is nothing to see in it. */ empty: boolean; /** The storey that stands on it, -1 where there is none, and how many storeys it is lifted where they are taken apart. */ next: number; lifted: number; floor: number; ceiling: number; area: Span[]; walls: LittleWall[]; /** Walls between rooms; `along` the axis they run on. */ partitions: { along: 'x' | 'z'; at: number; from: number; to: number }[]; rooms: LittleRoom[]; /** What no storey stands on, and the roofs over it. */ decks: Span[]; roofs: LittleRoof[] }
 /** A home as a drawing of a few centimetres needs it: plain data of a few kilobytes, worked out once from its plan. */
 export interface LittlePlan {
   storeys: LittleStorey[]; /** The highest storey its family lives on. */ home: number; lot: Span; ground: number; top: number;
@@ -80,9 +81,9 @@ const spanOf = ({ x, z, w, d }: { x: number; z: number; w: number; d: number }):
 
 /** Reads from a plan what the little house shows of it. */
 export function littlePlan(plan: HomePlan): LittlePlan {
-  const areas = plan.storeys.map((s) => outline(s.outline.map(spanOf))), roofed = plan.storeys.some((s) => s.roofs), lived = livedIn(plan);
+  const areas = plan.storeys.map((s) => outline(s.outline.map(spanOf))), roofed = plan.storeys.some((s) => s.roofs), lifts = liftsOf(plan.storeys), lived = livedIn(plan);
   const storeys = plan.storeys.map((s, k): LittleStorey => {
-    const { area, edges } = areas[k]!, above = areas[k + 1]?.area ?? [], within = (y: number): boolean => y > s.floor - 0.3 && y < s.ceiling + 0.3, own = plan.rooms.filter((r) => r.indoor && s.levels.includes(r.level));
+    const { area, edges } = areas[k]!, above = areas[storeyAbove(plan.storeys, k)]?.area ?? [], within = (y: number): boolean => y > s.floor - 0.3 && y < s.ceiling + 0.3, own = plan.rooms.filter((r) => r.indoor && s.levels.includes(r.level));
     const walls = edges.map((e): LittleWall => {
       const x = e.side === SOUTH || e.side === NORTH, out: Pair = [[0, 1], [1, 0], [0, -1], [-1, 0]][e.side] as Pair;
       return { ...e, panes: plan.glazing.flatMap(({ center: [gx, gy, gz], width, height, outward }): LittleWall['panes'] => {
@@ -100,10 +101,10 @@ export function littlePlan(plan: HomePlan): LittlePlan {
         return without(joined(spans), [...outer, ...doors]).map(([from, to]) => ({ along, at: round(at), from: round(from), to: round(to) }));
       });
     });
-    return { empty: s.empty === true, floor: round(s.floor), ceiling: round(s.ceiling), area, walls, partitions, rooms: own.map(({ id, name, box: { min, max } }) => ({ id, name, ...(!lived.has(id) && { other: true as const }), x0: round(min[0]), z0: round(min[2]), x1: round(max[0]), z1: round(max[2]) })), decks: outline(area, above).area, // A flat roof may run on under the storey that stands on it.
+    return { empty: s.empty === true, next: storeyAbove(plan.storeys, k), lifted: lifts[k]!, floor: round(s.floor), ceiling: round(s.ceiling), area, walls, partitions, rooms: own.map(({ id, name, box: { min, max } }) => ({ id, name, ...(!lived.has(id) && { other: true as const }), x0: round(min[0]), z0: round(min[2]), x1: round(max[0]), z1: round(max[2]) })), decks: outline(area, above).area, // A flat roof may run on under the storey that stands on it.
       roofs: roofed ? (s.roofs ?? []).map(shapeOf).flatMap((r) => (r.shape === 'flat' ? outline([r], above).area.map((part) => ({ ...r, ...part })) : [r])) : outline(area, above).area.map((r): LittleRoof => ({ x0: r.x0 - 0.6, z0: r.z0 - 0.6, x1: r.x1 + 0.6, z1: r.z1 + 0.6, low: round(s.ceiling), high: round(s.ceiling + 0.4), shape: 'flat' })) };
   });
-  const all = storeys.flatMap((s) => [...s.area, ...s.roofs]), { eye, target } = plan.viewpoint, floor = storeys[0]!.floor;
+  const all = storeys.flatMap((s) => [...s.area, ...s.roofs]), { eye, target } = firstView(plan), floor = storeys[0]!.floor;
   const lot: Span = { x0: Math.min(...all.map((r) => r.x0)) - YARD, z0: Math.min(...all.map((r) => r.z0)) - YARD, x1: Math.max(...all.map((r) => r.x1)) + YARD, z1: Math.max(...all.map((r) => r.z1)) + YARD };
   // Never straight at a wall, where it would look flat.
   const seen = Math.atan2(eye[0] - target[0], eye[2] - target[2]), square = Math.round(seen / (Math.PI / 2)) * Math.PI / 2, front = Math.abs(seen - square) > ASLANT ? seen : square + (seen < square ? -ASLANT : ASLANT), ground = plan.ground.kind === 'lot' ? Math.min(plan.ground.grade, floor) : floor - 0.15;
@@ -173,7 +174,7 @@ const RANK: Record<Kind, number> = { slab: 0, room: 1, partition: 2, wall: 3, de
 function itemsOf(house: LittlePlan): Item[] {
   const out: Item[] = house.storeys.flatMap((s, storey): Item[] => {
     // Walls end where the floor over them begins, or neither could be drawn first.
-    const flat = (r: Span): Span => ({ x0: r.x0, z0: r.z0, x1: r.x1, z1: r.z1 }), high = Math.min(s.ceiling, (house.storeys[storey + 1]?.floor ?? Infinity) - SLAB);
+    const flat = (r: Span): Span => ({ x0: r.x0, z0: r.z0, x1: r.x1, z1: r.z1 }), high = Math.min(s.ceiling, (house.storeys[s.next]?.floor ?? Infinity) - SLAB);
     return [
       ...s.area.map((r, of): Item => ({ kind: 'slab', storey, lid: false, ...flat(r), y0: s.floor - SLAB, y1: s.floor, of })),
       ...s.rooms.map((r, of): Item => ({ kind: 'room', storey, lid: false, ...flat(r), y0: s.floor, y1: s.floor + 0.01, of })),
@@ -318,7 +319,7 @@ export function littleFaces(house: LittlePlan, pose: LittlePose = {}): Face[] {
   }
 
   /** Whether one can see into a storey at all. */
-  const open = storeys.map((_, i) => { const lid = part(i, true); return cut !== null || lid.shown < 0.99 || lid.lift - part(i, false).lift > 0.02 || [0, 1, 2, 3].some((k) => heightOf(k) < WHOLE) || (storeys[i + 1] !== undefined && (part(i + 1, false).lift - part(i, false).lift > 0.02 || part(i + 1, false).shown < 0.99)); });
+  const open = storeys.map((own, i) => { const lid = part(i, true); return cut !== null || lid.shown < 0.99 || lid.lift - part(i, false).lift > 0.02 || [0, 1, 2, 3].some((k) => heightOf(k) < WHOLE) || (storeys[own.next] !== undefined && (part(own.next, false).lift - part(i, false).lift > 0.02 || part(own.next, false).shown < 0.99)); });
   const back = orderOf(house, s, c), trees: Item[] = [];
   for (const item of back) {
     const { kind, storey, lid, of } = item, piece = part(storey, lid), own = storeys[storey]!;
@@ -336,7 +337,21 @@ export function littleFaces(house: LittlePlan, pose: LittlePose = {}): Face[] {
     else roof(own.roofs[of]!, own);
   }
   if (cut) section();
-  trees.forEach(tree);
+  // A foreground crown can cover an entire room when the lid is lifted.
+  // Fade just the trees over a room's centre, below the picking threshold.
+  if (trees.length) {
+    const centres = storeys.flatMap(({ rooms, floor }, i) => {
+      const { lift, shown } = part(i, false);
+      if (!open[i] || shown <= 0.3) return [];
+      return rooms.filter(r => !r.other).map(r => placeOf(house, azimuth, [(r.x0 + r.x1) / 2, floor + lift, (r.z0 + r.z1) / 2]));
+    });
+    for (const item of trees) {
+      const first = faces.length;
+      tree(item);
+      const crown = faces.slice(first);
+      if (centres.some(([x, y]) => faceAt(crown, x, y))) for (const face of crown) face.shown = 0.15;
+    }
+  }
   return faces;
 
   function wall(w: LittleWall, item: Item, own: LittleStorey): void {

@@ -3,8 +3,9 @@ import type { House } from '../context';
 import { METRIC } from '../../../core/units';
 import { blend, lightnessOf, woodFinish } from '../surfaces';
 import type { WallHole } from '../walls';
+import { fitted } from '../../furniture/fittings';
 import { DEEP, casing, inFrame, lineHole, sillInside, sillOutside, traditional, type Fit } from './holes';
-import { TRIMS, groove, headOf, hinges, knob, leaf, lever, lock, part, pull, rim, slopes, loopUnder, type Box2, type Field, type Grid, type LeafLook, type TrimStyle } from './joinery';
+import { TRIMS, groove, headOf, hinges, knob, leaf, lever, lock, padding, part, pull, rim, worn, slopes, loopUnder, type Box2, type Field, type Grid, type LeafLook, type TrimStyle } from './joinery';
 import type { Outside } from './outside';
 import { GLASS, division, frameHole, sash } from './windows';
 
@@ -44,15 +45,22 @@ export function solidLook(kind: TrimStyle['doors'], w: number, h: number, wood: 
 /** A leaf that is mostly glass. */
 export const glazedLook = (w: number, h: number, wood: Surface, grid: Grid, sleek: boolean): LeafLook => { const s = Math.min(sleek ? 0.075 : 0.1, w * 0.17); return { wood, fields: [{ box: [s, sleek ? 0.12 : 0.24, w - s, h - s], glass: { grid } }] }; };
 
+/** A plain leaf with one round light, `d` across and its middle at `y`. */
+export const roundLook = (w: number, wood: Surface, { d = 0.3, y = 1.52 }: { d?: number; y?: number }): LeafLook => ({ wood, fields: [{ box: [(w - d) / 2, y - d / 2, (w + d) / 2, y + d / 2], glass: { grid: 'none' }, round: true }] });
+
+/** What a leaf is opened by: the range of the home, or what its style has. */
+export const handleOf = ({ palette }: House, style: TrimStyle): 'lever' | 'knob' => (palette.fittings ? fitted(palette.fittings).handle : style.handle);
+
 /** Brushes for the two faces of a leaf and what is mounted on them. */
 export interface LeafPaint { front: Zone; back: Zone; pane: Zone }
 /** Hangs a leaf with its hinge at the origin and its lock at +X, front to +Z. `grip` says what its front is opened by. */
 export function hang({ b, palette }: House, { front, back, pane }: LeafPaint, w: number, h: number, look: LeafLook, grip: { front: 'lever' | 'knob' | 'bar' | 'none'; back: 'lever' | 'knob' | 'none'; locked: boolean; /** Depth of the hinges' pins, in front of the leaf's middle or behind it. */ pin: number }): void {
-  const at = w - Math.min(0.062, w * 0.1), y = 1.02, t = 0.022, metal = (zone: Zone): Brush => b.batch(zone, palette.metal);
+  const at = w - Math.min(0.062, w * 0.1), y = 1.02, t = look.padded ? 0.048 : 0.022, metal = (zone: Zone): Brush => b.batch(zone, palette.metal);
   leaf(b, b.batch(front, look.wood), b.batch(back, look.wood), b.batch(pane, GLASS, 'glass', false), b.batch(pane, GLASS, 'frosted', false), w, h, look);
+  if (look.padded) for (const [zone, x, turn] of [[front, 0, 0], [back, w, 180]] as const) b.place([x, 0, 0], turn, () => { padding(b, b.batch(zone, { finish: 'wool', color: look.padded! }), b.batch(zone, { finish: 'brass' }), w, h, 0.022); const u = turn ? w - at : at; part(b, b.batch(zone, { finish: 'brass' }), [u - 0.045, y - 0.13, 0.03], [u + 0.045, y + 0.13, t], { skip: ['N'], bevel: 0.002 }); });
   const fit = (kind: 'lever' | 'knob' | 'bar' | 'none', zone: Zone, way: 1 | -1): void => {
     if (kind === 'none') return;
-    if (kind === 'bar') pull(b, metal(zone), 0.62, Math.min(1.9, h - 0.3)); else if (kind === 'knob') knob(b, metal(zone)); else b.place([0, y, 0], 0, () => lever(b, metal(zone), way));
+    if (kind === 'bar') pull(b, metal(zone), 0.62, Math.min(1.9, h - 0.3)); else if (kind === 'knob') { if (palette.fittings) worn(b, b.batch(zone, fitted(palette.fittings).rose), b.batch(zone, fitted(palette.fittings).knob)); else knob(b, metal(zone)); } else b.place([0, y, 0], 0, () => lever(b, metal(zone), way));
   };
   b.place([at, 0, t], 0, () => { if (grip.front === 'knob') b.place([0, y, 0], 0, () => fit('knob', front, -1)); else fit(grip.front, front, -1); if (grip.locked) b.place([0, 1.18, 0], 0, () => lock(b, metal(front))); });
   b.place([at, 0, -t], 180, () => { if (grip.back === 'knob') b.place([0, y, 0], 0, () => fit('knob', back, 1)); else fit(grip.back, back, 1); if (grip.locked) b.place([0, 1.18, 0], 0, () => lock(b, metal(back))); });
@@ -68,7 +76,7 @@ export function hangDoor(fit: Fit, outside: Outside): void {
   const f = 0.045, x0 = -w / 2 + f, x1 = w / 2 - f, transom = opening?.transom ?? 0, high = transom > 0.12 ? h - transom : head.rise > 0 ? head.at(w / 2) : h, over = high < h - 0.05, top = over ? high - 0.03 : h - f, grid = opening?.grid ?? 'none';
   const pair = kind === 'double' || kind === 'french', glassy = kind === 'french' || kind === 'glazed', count = pair ? 2 : 1, gap = 0.003, y0 = 0.024, wide = (x1 - x0) / count - gap * (pair ? 1.5 : 2), tall = top - y0 - gap;
   const own = opening?.color ?? house.spec.palette.door ?? (!traditional(house) && lightnessOf(house.palette.trim) < 0.35 ? house.palette.trim : house.palette.style.wood[0]!), wood = glassy && opening?.color === undefined ? frame : doorSurface(own);
-  const out = opening?.swing === 'out', z = mid + (out ? DEEP - 0.025 : 0.025 - DEEP), roll = house.random(`door:${hole.run.level.id}:${hole.run.side}:${hole.at}`)(), look = glassy ? glazedLook(wide, tall, wood, grid, sleek) : solidLook(style.doors, wide, tall, wood, true, roll);
+  const out = opening?.swing === 'out', z = mid + (out ? DEEP - 0.025 : 0.025 - DEEP), roll = house.random(`door:${hole.run.level.id}:${hole.run.side}:${hole.at}`)(), round = kind === 'single' && opening?.porthole, look = glassy ? glazedLook(wide, tall, wood, grid, sleek) : round ? roundLook(wide, wood, round === true ? {} : round) : solidLook(style.doors, wide, tall, wood, true, roll);
   inFrame(fit, () => {
     frameHole(fit, f, { open: true });
     if (over) {
@@ -83,12 +91,12 @@ export function hangDoor(fit: Fit, outside: Outside): void {
     // A stop all around closes the gap beside the leaf.
     const stop = loopUnder(b, headOf(w, top, 0), x0, x1, 0);
     if (out) rim(b, b.batch(zone, frame), stop, 0.013, mid - DEEP + 0.004, z - 0.0235, 'back', { open: true }); else rim(b, b.batch(yard, frame), stop, 0.013, z + 0.0235, mid + DEEP - 0.004, 'front', { open: true });
-    const bar = entry && sleek && !glassy, grip = { front: bar ? 'bar' as const : style.handle, back: style.handle, locked: entry || !pair, pin: out ? 0.026 : -0.026 };
+    const bar = entry && sleek && !glassy && !round, grip = { front: bar ? 'bar' as const : handleOf(house, style), back: handleOf(house, style), locked: entry || !pair, pin: out ? 0.026 : -0.026 };
     for (let i = 0; i < count; i++) {
       const last = i === 1;
       // The second leaf of a pair is bolted, and only the first has a handle inside.
       if (!last) b.place([x0 + gap, y0, z], 0, () => hang(house, { front: yard, back: zone, pane: beyond ? zone : yard }, wide, tall, look, grip));
-      else b.place([x1 - gap, y0, z], 180, () => hang(house, { front: zone, back: yard, pane: beyond ? zone : yard }, wide, tall, look, { front: 'none', back: bar ? 'none' : style.handle, locked: false, pin: out ? -0.026 : 0.026 }));
+      else b.place([x1 - gap, y0, z], 180, () => hang(house, { front: zone, back: yard, pane: beyond ? zone : yard }, wide, tall, look, { front: 'none', back: bar ? 'none' : handleOf(house, style), locked: false, pin: out ? -0.026 : 0.026 }));
     }
     if (pair) part(b, b.batch(out ? zone : yard, wood), [-0.022, y0, out ? z - 0.031 : z + 0.022], [0.022, y0 + tall, out ? z - 0.022 : z + 0.031], { skip: [out ? 'S' : 'N'], bevel: 0.002, upright: true });
     if (bar && pair) b.place([0.06, 0, z + 0.022], 0, () => pull(b, b.batch(yard, house.palette.metal), 0.64, Math.min(1.92, tall - 0.28)));

@@ -3,11 +3,11 @@ import { PlaneNoise, seeded } from '../noise';
 /** Fine structure too small for geometry: leaf veins, each kind of bark, the dense small leaves of a clipped plant, and what smooth bark and skin have. */
 export const DETAIL_LAYERS = { leaf: 0, fissured: 1, banded: 2, ringed: 3, plain: 4, foliage: 5 } as const;
 /**
- * Pictures of twigs with their leaves, of a round head of small flowers, of a single one, of a tuft of grass, of a piece of a palm frond and of a leaf shaped like a fan, cut out of the air by their alpha. A tree's
+ * Pictures of twigs with their leaves, of a round head of small flowers, of a single one, of a tuft of grass, of a piece of a palm frond, of a leaf shaped like a fan and of a twig in winter, cut out of the air by their alpha. A tree's
  * crown is made of cards that show one, so its leaves keep their real size and outline at any distance; the second version of each has more and smaller leaves, for the larger cards of the
  * coarser levels. The tuft belongs to the lawn.
  */
-export const PICTURES = ['lobed', 'heart', 'palmate', 'oval', 'blossom', 'strand', 'sprig', 'garland', 'spire', 'plume', 'brush', 'head', 'flower', 'tuft', 'frond', 'fan'] as const;
+export const PICTURES = ['lobed', 'heart', 'palmate', 'oval', 'blossom', 'strand', 'sprig', 'garland', 'spire', 'plume', 'brush', 'head', 'flower', 'tuft', 'frond', 'fan', 'bare'] as const;
 export type Picture = (typeof PICTURES)[number];
 /** Those that have the color of the plant's blooms. */
 export const BLOOMING: ReadonlySet<Picture> = new Set(['blossom', 'garland', 'spire', 'head', 'flower']);
@@ -167,6 +167,8 @@ const DRAWN: Record<Exclude<Picture, 'tuft'>, { edge: Edge; share: number }> = {
   frond: { edge: even(0.019, (u) => 0.0175 * Math.min(1, 0.4 + 5 * u) * (1 - u ** 2.4) ** 0.8), share: 0.5 },
   // Segments that have grown together up to their middle.
   fan: { edge: even(0.056, (u) => (u < 0.5 ? 0.108 * u : 0.054 * (1 - ((u - 0.5) / 0.5) ** 1.4) ** 0.95)), share: 0.62 },
+  // Its buds.
+  bare: { edge: even(0.2, (u) => 0.19 * Math.sin(Math.PI * Math.min(1, 0.1 + u * 0.9) ** 0.8)), share: 0.022 },
   sprig: { edge: even(0.13, (u) => 0.118 * Math.sin(Math.PI * u ** 0.9) ** 0.85), share: 0.155 },
   oval: { edge: OVAL, share: 0.14 }, blossom: { edge: OVAL, share: 0.13 }, strand: { edge: even(0.11, (u) => 0.1 * Math.sin(Math.PI * u ** 0.8)), share: 0.2 },
   // Round lobes reach back on both sides of the stalk, and the tip is drawn out.
@@ -324,6 +326,20 @@ export function pictureTexels(name: Picture, far: boolean): Uint8Array {
     // Narrow leaflets on both sides of a rib point ahead, each on its own, with air between them.
     for (let i = 0, pairs = far ? 18 : 20; i < pairs; i++) for (const side of i % 2 ? [1, -1] : [-1, 1]) lay(DRAWN.frond.edge, 0.5, RIB * (i + 0.5 + side * 0.14) / pairs, side * span(0.84, 1.04), DRAWN.frond.share * span(0.9, 1.06), span(0.7, 1.26), true);
     lay({ half: 0.02, stalk: 0, veins: 0, inside: (u, v) => 0.011 * (1 - 0.35 * u) - Math.abs(v) }, 0.5, 0, 0, RIB + 0.03, 1.12, 'round');
+  } else if (name === 'bare') {
+    // A twig in winter: it forks and forks again, each shoot thinner than the last and bent a little at every bud.
+    const grow = (x: number, y: number, a: number, long: number, thick: number, order: number): void => {
+      const joints = Math.max(2, Math.round(long * 11));
+      for (let i = 0, turn = a, px = x, py = y; i < joints; i++) {
+        const step = long / joints, wide = thick * (1 - 0.62 * i / joints), side = i % 2 ? 1 : -1, light = span(0.74, 1.24) * (order === 0 ? 0.92 : 1.02);
+        lay({ half: wide / step, stalk: 0, veins: 0, inside: (_, v) => wide / step - Math.abs(v) }, px, py, turn, step * 1.04, light, 'round');
+        px += Math.sin(turn) * step; py += Math.cos(turn) * step;
+        if (order < (far ? 3 : 2) && i > 0 && i < joints - 1) grow(px, py, turn + side * span(0.5, 0.95), (long - step * i) * span(0.42, 0.68), wide * 0.68, order + 1);
+        else if (order > 0) lay(DRAWN.bare.edge, px, py, turn + side * 0.6, DRAWN.bare.share * span(0.8, 1.2), light * 0.8, 'round');
+        turn += side * span(0.02, 0.2) - (turn - a) * 0.35;
+      }
+    };
+    grow(0.5, 0.004, span(-0.06, 0.06), 0.93, far ? 0.0072 : 0.0078, 0);
   } else if (name === 'fan') {
     // Folded segments radiate from the end of a stalk, those behind it first; from their middle on they are split.
     const rays = far ? 21 : 23;

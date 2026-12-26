@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { MeshBuilder, PART, type Vec3 } from '../src/scene/geometry/MeshBuilder';
-import { createHouse, type House } from '../src/scene/house/context';
+import { contains, createHouse, type House } from '../src/scene/house/context';
 import { buildFacade } from '../src/scene/house/facade';
 import { digits } from '../src/scene/house/facade/entry';
 import { frontsOf, type Front } from '../src/scene/house/facade/front';
@@ -11,7 +11,7 @@ import { planHouse, type HousePlan } from '../src/scene/house/planHouse';
 import { buildRoofs } from '../src/scene/house/roofs';
 import { boundsOf, grown, roofsOf, storeyUnder, volumesOf, within, type RoofModel } from '../src/scene/house/roofs/model';
 import { onSide, outwardOf, roofingOf } from '../src/scene/house/roofs/parts';
-import { underRoof } from '../src/scene/house/roofs/placed';
+import { roomIn, underRoof } from '../src/scene/house/roofs/placed';
 import { holds, inside } from '../src/scene/house/roofs/polygon';
 import { leafOf } from '../src/scene/house/shell/doors';
 import { Outside } from '../src/scene/house/shell/outside';
@@ -19,7 +19,8 @@ import type { HouseSpec } from '../src/scene/house/types';
 import { wallPoint } from '../src/scene/house/walls';
 import { packBatches, type HomePlan, type PackedBatch } from '../src/scene/plan';
 import { FINISH_BITS, WALL_SIDE } from '../src/scene/walls';
-import { FINISHES, type Finish } from '../src/rendering/materials/finishes';
+import { FINISHES, SPECS, type Finish } from '../src/rendering/materials/finishes';
+import { folded } from './fixtures/parts/folded';
 import { flaws } from './support/flaws';
 import { faultsOf, Solid, type Hit } from './support/inspect';
 
@@ -64,7 +65,7 @@ function missing(h: Home, f: Front): string[] {
   const { half, h: tall, fit: { hole, walk } } = f, o = hole.opening, out: string[] = [], { surround, canopy, head } = o ?? {}, mid = Math.max(f.foot, 0) + (tall - Math.max(f.foot, 0)) * 0.55, where = `${hole.run.level.id} ${hole.run.side} ${hole.at.toFixed(2)}`;
   // Beside another opening or a corner there may be no wall for it.
   const both = (from: number, to: number, least: number): boolean => ([-1, 1] as const).every((s) => f.room[s < 0 ? 'left' : 'right'] < 0.03 || some(from, to, (x) => proud(h, f, s * (half + x), mid) >= least, 0.01));
-  if (surround && surround.kind !== 'none' && surround.kind !== 'brick-soldier' && !both(0.006, 0.12, surround.kind === 'box-reveal' ? 0.05 : 0.012)) out.push(surround.kind ?? 'casing');
+  if (surround && head !== 'round' && surround.kind !== 'none' && surround.kind !== 'brick-soldier' && !both(0.006, 0.12, surround.kind === 'box-reveal' ? 0.05 : 0.012)) out.push(surround.kind ?? 'casing');
   if (surround?.kind === 'brick-soldier' && !(proud(h, f, 0.03, tall + 0.05) >= 0.005)) out.push('soldiers');
   if (surround?.sill && !walk && !(below(h, f, 0, 0.12, surround.sill * 0.7) < 0.2)) out.push('sill');
   if (o?.shutters && !both(0.03, 0.8, 0.03)) out.push('shutters');
@@ -175,20 +176,25 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
   });
   it('leaves the walls of an attic and the downpipes standing when the roof comes off', () => {
     const { house, own, whole } = home(spec), side = (solid: Solid, h: Hit): number => packed(solid, h.triangle) >> FINISH_BITS, bad: string[] = [];
+    /** Whether a place is at the side of a dormer, which goes with its roof. */
+    const cheek = (x: number, z: number): boolean => roofsOf(house).some((m) => m.placed.dormers.some(({ side: s, u, w, line }) => { const [along, deep] = s === 'N' || s === 'S' ? [x, z] : [z, x]; return Math.abs(Math.abs(along - u) - w / 2) < 0.15 && Math.abs(deep - line) < 1.2; }));
     for (const { bounds: r, floor, name, level } of house.rooms) {
       const { knee } = level.spec, roof = roofsOf(house).find((m) => storeyUnder(house, m) === level);
       if (knee === undefined) continue;
       // Past the furniture, at the knee walls, and higher up at the gables.
       const ends: Vec3[] = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
       for (const [y, ways] of [[knee * 0.6, ends], [knee + 0.35, ends.filter((d) => (d[0] !== 0) === (roof?.ridge === 'x'))]] as const) for (const d of ways) {
-        // A lamp in the middle of the room goes with its ceiling.
-        const hit = seen(whole, [r.x + r.w / 2, floor + y, r.z + r.d / 2], d).find((h) => h.t > (d[0] !== 0 ? r.w : r.d) / 2 - 0.6 && whole.kind(h.triangle) !== 'glass' && side(whole, h) !== WALL_SIDE.none);
-        if (hit && side(whole, hit) === WALL_SIDE.lid) bad.push(`${name} at ${y.toFixed(2)} toward ${d.join(' ')}, ${hit.t.toFixed(2)} away`);
+        const half = (d[0] !== 0 ? r.w : r.d) / 2, from: Vec3 = [r.x + r.w / 2, floor + y, r.z + r.d / 2], along = (t: number): Vec3 => from.map((v, i) => v + d[i]! * t) as unknown as Vec3, past = along(half + 0.3);
+        // There is no room over a flat ceiling or a slope, and what stands over the lower ceiling of the next room goes with that.
+        if (!roomIn(house, from) || !roomIn(house, along(half - 0.1)) || (house.rooms.some((o) => o.indoor && o.level === level && contains(o.bounds, past[0], past[2])) && !roomIn(house, past))) continue;
+        // A lamp in the room goes with its ceiling, and past its walls other rooms begin.
+        const hit = seen(whole, from, d, half + 0.6).find((h) => h.t > half - 0.4 && whole.kind(h.triangle) !== 'glass' && side(whole, h) !== WALL_SIDE.none);
+        if (hit && side(whole, hit) === WALL_SIDE.lid && !cheek(from[0] + d[0] * hit.t, from[2] + d[2] * hit.t)) bad.push(`${name} at ${y.toFixed(2)} toward ${d.join(' ')}, ${hit.t.toFixed(2)} away`);
       }
     }
     for (const run of house.runs) for (let u = run.from; u < run.to; u += 0.03) {
       const [ox, oz] = outwardOf(run.side), hit = seen(own, onSide(run.side, run.line, u, run.level.floor + 1.2, WALL_OUT + 0.4), [-ox, 0, -oz], 0.39)[0];
-      if (hit && hit.t > 0.27 && finishOf(own, hit) === 'aluminium' && side(own, hit) === WALL_SIDE.lid) bad.push(`pipe at ${at(...onSide(run.side, run.line, u, run.level.floor + 1.2))}`);
+      if (hit && hit.t > 0.27 && finishOf(own, hit) === 'aluminium' && side(own, hit) === WALL_SIDE.lid && !cheek(...(([x, , z]) => [x, z] as const)(onSide(run.side, run.line, u, 0, WALL_OUT + 0.4 - hit.t)))) bad.push(`pipe at ${at(...onSide(run.side, run.line, u, run.level.floor + 1.2))}`);
     }
     expect(bad.slice(0, 8)).toEqual([]);
   });
@@ -200,4 +206,33 @@ it('writes house numbers in sound strokes', () => {
   const { batches } = packBatches(b, [], { texelsPerMetre: 2 }), solid = new Solid({ batches } as unknown as HomePlan);
   expect(batches.map(flaws)).toEqual(batches.map(() => 0));
   for (let n = 0; n < 10; n++) expect(some(-0.06, 0.06, (x) => some(-0.06, 0.18, (y) => seen(solid, [n + x, y, 1], [0, 0, -1]).length > 0, 0.01), 0.01), `${n}`).toBe(true);
+});
+
+describe('matter by name', () => {
+  const small = specs.find((s) => s.id === 'gardennook')!, finishesOf = (spec: HouseSpec): Set<Finish> => { const { plan } = home(spec), out = new Set<Finish>(); for (const { finishes } of plan.batches) for (const f of finishes) out.add(f); return out; };
+  it.each([
+    ['hand-brick', 'zinc', 'handBrick', 'zinc'], ['ashlar', 'slate', 'ashlar', 'roofSlate'], ['flint', 'thatch', 'flint', 'thatch'], ['larch', 'copper', 'larch', 'patina'], ['charred', 'seam', 'charredWood', 'seamMetal'],
+    ['rammed-earth', 'membrane', 'rammedEarth', 'membrane'], ['zinc', 'zinc', 'zinc', 'zinc'], ['board-concrete', 'tile', 'boardConcrete', 'roofTile'],
+  ] as const)('builds walls of %s under a roof of %s', (material, finish, wall, roof) => {
+    const spec = structuredClone(small);
+    spec.facade = [];
+    for (const level of spec.levels) { for (const volume of level.footprint) { volume.material = material; volume.color = '#a8705a'; } }
+    for (const r of spec.roofs ?? []) r.finish = finish;
+    const found = finishesOf(spec);
+    expect(found).toContain(wall); expect(found).toContain(roof);
+  });
+  it('counts the tiles of the picture as the tiles over an eave do', () => { expect((SPECS.roofTile.look as { count: readonly number[] }).count).toEqual([5, 4]); });
+});
+
+describe('a folded roof', () => {
+  it('keeps its valleys where the floor under it steps up', () => {
+    const spec = structuredClone((folded as unknown as { spec?: HouseSpec }).spec ?? folded as unknown as HouseSpec), [low] = spec.levels, high = structuredClone(low!), line = -1.6, up = 0.68;
+    low!.footprint = [{ x: -8, z: -4, w: 6.4, d: 8 }]; low!.rooms = []; low!.openings = low!.openings!.filter((o) => o.at < line);
+    Object.assign(high, { id: 'l2', name: 'Upper half', y: low!.y + up, height: low!.height - up, split: true, footprint: [{ x: line, z: -4, w: 9.6, d: 8 }], rooms: [], openings: [] });
+    spec.levels = [low!, high];
+    const edges = roofsOf(createHouse(fitToMetric(spec), new MeshBuilder())).map((m) => [m.over.x0, m.over.x1] as const);
+    expect(edges).toHaveLength(5);
+    // Each fold ends in its own gutter and never runs on under the next one.
+    for (let i = 1; i < 5; i++) { const gutter = -8 + i * 3.2; expect(edges[i - 1]![1] - gutter, `fold ${i}`).toBeLessThan(0.2); expect(gutter - edges[i]![0], `fold ${i + 1}`).toBeLessThan(0.2); }
+  });
 });

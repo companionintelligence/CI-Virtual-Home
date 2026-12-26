@@ -1,0 +1,337 @@
+{
+ "format": "act/v1",
+ "place": "walkup-duplex",
+ "title": "Four histories at one table",
+ "cast": {
+  "fernanda": {
+   "name": "Fernanda",
+   "role": {
+    "title": "Teacher of reading and writing for grown-ups",
+    "at": "The waiting room of the old bus station in Ironbridge Row",
+    "since": "Six years, after thirteen at a big school",
+    "week": "Mondays to Thursdays from half past six until nine. Mondays are names and addresses, Tuesdays forms, Wednesdays whatever somebody has in his pocket, Thursdays the newspaper. In the mornings she makes the sheets at the long table, one word to a line. On Fridays she goes along to offices with people who would rather not go alone, and holds her tongue there, which is the hardest part of her week. On Sundays she wipes twelve pairs of glasses.",
+    "tools": [
+     "sheets in large type",
+     "twelve pairs of reading glasses",
+     "a timetable from the year of the last bus",
+     "a flask",
+     "a tray of sand, for people who press too hard"
+    ],
+    "people": "Twenty-three pupils between eighteen and seventy-eight. And a woman at the county who would like to know in per cent what it means when somebody writes his own name.",
+    "hard": "When somebody stays away it is never because of the reading.",
+    "proud": "Mr Abasi with the sports page, aloud, so that the whole bus station knows who won."
+   },
+   "about": "Teaches grown-ups to read, finishes other people’s sentences.",
+   "body": "f07"
+  },
+  "chike": {
+   "name": "Chike",
+   "role": {
+    "title": "Call handler on the county emergency line",
+    "at": "The control room, a hall without windows, second row, desk seven",
+    "since": "Eighteen years",
+    "week": "Four on and four off: two days from seven to seven, then two nights, then four days of which he sleeps through the first. The first question is always where. Then come the others, always in the same order, however loud it is. On quiet nights it is old people who would like to know what time it is, and he tells them. After a night he gets off the bus two stops early and walks. On free days he cooks things that take six hours. He knows every bad corner in the county and has never seen most of them.",
+    "tools": [
+     "a headset with tape round its band",
+     "two screens and a map",
+     "a list of questions that he no longer needs",
+     "a flask",
+     "one good pen"
+    ],
+    "people": "Oona Brandt, the shift leader, who can tell from his back how a call is going. And whoever is ringing at this moment.",
+    "hard": "He hears how it begins, and almost never how it ends.",
+    "proud": "That afterwards people do not remember his voice, only that they knew what to do."
+   },
+   "about": "Answers the emergency number, cooks slowly, looks for a glove.",
+   "body": "m04"
+  },
+  "ayaan": {
+   "name": "Ayaan",
+   "age": 13,
+   "role": {
+    "title": "Publisher of a household comic, one copy, and pupil in year eight",
+    "at": "The far end of the long table, beyond the red line",
+    "since": "Issue one, when he was seven",
+    "week": "School until half past three. From four o’clock he sits where the elbows stop, and draws what the others did yesterday. On Wednesdays it is German, with a machine and a textbook, and he believes the textbook. About every third Friday an issue is ready. It is read at supper and goes round the table from right to left. On the rota he has the bins and the spoons. On Fridays at half past four he has a standing appointment for his hair.",
+    "tools": [
+     "two pencils, one hard and one very soft",
+     "a sketchbook with a rubber band",
+     "a stapler that sticks",
+     "a lamp that clips on to a hood"
+    ],
+    "people": "Three readers at home, and Mrs Oyelaran on the ground floor, who pays in shortbread and reads it twice.",
+    "hard": "He sees more than he draws, and then he has to decide what to do with the rest.",
+    "proud": "Issue seventy, in which nobody says a word."
+   },
+   "about": "Draws the comic of the household, everybody from behind.",
+   "child": true
+  },
+  "dmitri": {
+   "name": "Dmitri",
+   "age": 16,
+   "role": {
+    "title": "Barber by appointment, on Fridays, and pupil in year eleven",
+    "at": "A swivel chair on the open gallery; in winter the end of the hall",
+    "since": "He was fourteen. Before that it was only relatives",
+    "week": "School from Monday to Friday, with examinations in June. On Fridays from four until eight there are eight appointments, half an hour each: neighbours, two of Fernanda’s pupils, a night porter, and at half past four Ayaan. On the first Saturday of the month he takes the bus and his scissors to Hagop Hovsepian. On Mondays he sharpens. Letters from the council he reads in half a minute, and for that he needs a week.",
+    "tools": [
+     "two pairs of scissors",
+     "clippers with a cable that is just long enough",
+     "a swivel chair from a bank",
+     "a hand mirror",
+     "a soft brush",
+     "a notebook with what everybody said last time"
+    ],
+    "people": "Eight customers a week, who tell him things that they do not tell at home. And Mr Lindgren, the barber by the bridge, who has twice looked at his necklines through the window and said nothing.",
+    "hard": "Customers who ask where he is from, and then wait.",
+    "proud": "A straight neckline. Only another barber would notice."
+   },
+   "about": "Cuts hair on the gallery on Fridays, has a sister.",
+   "child": true
+  },
+  "cassia": {
+   "name": "Landmark",
+   "light": "chike"
+  }
+ },
+ "scenes": [
+  {
+   "id": "two-suppers",
+   "title": "Two suppers",
+   "when": "19:00",
+   "room": "Kitchen & Dining",
+   "outcome": "There were two pots on the table, and both of them came back empty.",
+   "things": {
+    "pot": {
+     "is": "a pot of macaroni with breadcrumbs, butter and sugar",
+     "like": "casserole",
+     "with": "chike"
+    }
+   },
+   "start": {
+    "fernanda": {
+     "at": "table",
+     "sits": true
+    },
+    "chike": {
+     "at": "stove",
+     "doing": "stirs"
+    }
+   },
+   "steps": [
+    {
+     "who": "fernanda",
+     "says": "She will be here in ten minutes. His sister. He was six when he last saw her. What did you cook?"
+    },
+    {
+     "who": "chike",
+     "says": "Macaroni. Breadcrumbs, butter, sugar. He told me once that he used to like it."
+    },
+    {
+     "who": "chike",
+     "does": "picks up",
+     "what": "pot"
+    },
+    {
+     "who": "fernanda",
+     "says": "Chike. She has just rung me from the corner. She is bringing a pot as well."
+    },
+    {
+     "who": "chike",
+     "says": "What is in it?"
+    },
+    {
+     "who": "fernanda",
+     "says": "It is only macaroni, she said. I could not do anything else at sixteen."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "chike",
+     "says": "Two pots."
+    },
+    {
+     "who": "dmitri",
+     "says": "Is she here?"
+    },
+    {
+     "who": "fernanda",
+     "says": "Not yet. Take your time. We have the whole evening."
+    },
+    {
+     "ask": "Which pot goes on the table?",
+     "answers": [
+      {
+       "answer": "Hers first",
+       "steps": [
+        {
+         "who": "chike",
+         "says": "Hers. Mine can stay warm."
+        },
+        {
+         "who": "fernanda",
+         "says": "You have been at that since four."
+        },
+        {
+         "who": "chike",
+         "says": "She has been at it for ten years."
+        },
+        {
+         "who": "fernanda",
+         "does": "nods"
+        }
+       ],
+       "outcome": "They ate hers first, and then his. Hers had a little more salt."
+      },
+      {
+       "answer": "Both, side by side",
+       "steps": [
+        {
+         "who": "fernanda",
+         "says": "Both. Side by side. Then he does not have to choose."
+        },
+        {
+         "who": "chike",
+         "does": "puts down",
+         "what": "pot"
+        },
+        {
+         "who": "fernanda",
+         "says": "He has had to choose enough."
+        },
+        {
+         "who": "chike",
+         "says": "I will get another spoon."
+        }
+       ],
+       "outcome": "Two pots stood side by side. He ate from both, and did not say which was which."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colour-of-the-car",
+   "title": "The colour of the car",
+   "when": "20:30",
+   "room": "Living Room",
+   "app": "ci-openclaw",
+   "outcome": "The permit is for a car that somebody has to find first.",
+   "things": {
+    "form": {
+     "is": "a form for a parking permit, with one empty line",
+     "like": "tablet",
+     "with": "fernanda"
+    }
+   },
+   "start": {
+    "fernanda": {
+     "at": "desk-chair",
+     "sits": true
+    },
+    "chike": {
+     "behind": "kitchen & dining"
+    },
+    "cassia": {
+     "at": "fernanda"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "fernanda",
+       "says": "The council wants to know the colour of the car. The rest is filled in. Blue."
+      },
+      {
+       "who": "chike",
+       "does": "comes in",
+       "to": "fernanda"
+      }
+     ]
+    },
+    {
+     "who": "chike",
+     "says": "Grey."
+    },
+    {
+     "who": "ayaan",
+     "says": "From behind it is green."
+    },
+    {
+     "who": "cassia",
+     "says": "I have left the line empty. I was not sure whom to believe."
+    },
+    {
+     "who": "chike",
+     "says": "Then we go down and look at it."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "fernanda",
+     "says": "I was down there an hour ago. There is no car, Chike. There is a dry rectangle, and a dandelion."
+    },
+    {
+     "who": "chike",
+     "says": "I went to the parents’ evening in it."
+    },
+    {
+     "who": "fernanda",
+     "says": "And how did you come home?"
+    },
+    {
+     "ask": "How did Chike come home?",
+     "answers": [
+      {
+       "answer": "On the bus. In March",
+       "steps": [
+        {
+         "who": "chike",
+         "says": "On the bus."
+        },
+        {
+         "who": "fernanda",
+         "says": "That was in March."
+        },
+        {
+         "who": "chike",
+         "says": "It was a very good parents’ evening. I was thinking about it all the way."
+        },
+        {
+         "who": "fernanda",
+         "says": "Where are you? That is what you ask people for a living."
+        }
+       ],
+       "outcome": "The car is behind the school. It is grey, and blue, and from behind it is green."
+      },
+      {
+       "answer": "He would rather not say",
+       "steps": [
+        {
+         "who": "chike",
+         "says": "Is there a line for remarks?"
+        },
+        {
+         "who": "cassia",
+         "says": "There is. I can put in: colour at present unknown."
+        },
+        {
+         "who": "fernanda",
+         "says": "They will send somebody."
+        },
+        {
+         "who": "chike",
+         "says": "Good. Then he can help us look."
+        }
+       ],
+       "outcome": "The line for the colour says: at present unknown. The council has asked for a photograph."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

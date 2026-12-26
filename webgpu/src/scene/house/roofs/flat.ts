@@ -6,6 +6,7 @@ import type { Side } from '../types';
 import { wallPoint, type WallHole } from '../walls';
 import { face } from './ends';
 import { SIDES, around4, edgeOf, isTerrace, top, volumesOf, within, type Bounds, type Cut, type EdgeKind, type RoofFace, type RoofModel } from './model';
+import { wayOf } from '../features/balcony';
 import { PARAPET, RIM, facingZone, metalOf, onSide, parapetOf, roofingOf, run, sheet, soffitOf, stopEnds, trimOf, underside, wallUnder, type FreeEdge, type Kit } from './parts';
 import { buildPlanted } from './planted';
 import { at, overlap, rectangle, spans, type Edge, type Linear } from './polygon';
@@ -23,7 +24,7 @@ export function buildFlat(kit: Kit, m: RoofModel): void {
   underside(kit, m, f);
   for (const c of f.cuts) if (c.shallow) dipped(kit, m, f, c, c.shallow);
   if (!m.lidded && soffitOf(kit.house, m).finish === 'paint') joints(kit, m, f);
-  for (const e of kit.free) if (e.model === m) rim(kit, e);
+  for (const e of kit.free) if (e.model === m) for (const [part, low] of gated(kit.house, e)) rim(kit, part, low);
   if (isTerrace(kit.house, m) && kit.house.holes.some((h) => leadsOut(kit.house, h, m))) terrace(kit, m, f);
   b.part = part;
 }
@@ -50,9 +51,21 @@ function terrace({ house, free }: Kit, m: RoofModel, f: RoofFace): void {
   for (const { points } of left) { const r = ends(points); if (r.x1 - r.x0 > 0.3 && r.z1 - r.z0 > 0.3) house.walkable.push({ rect: { x: r.x0, z: r.z0, w: r.x1 - r.x0, d: r.z1 - r.z0 }, y: m.top(r.x0, r.z0) }); }
 }
 
+/** An edge in parts where a terrace on this roof has ways out through it: there it has no parapet. */
+function gated(house: House, e: FreeEdge): (readonly [FreeEdge, boolean])[] {
+  const i = e.side === 'N' || e.side === 'S' ? 0 : 2, [p, q] = [e.from[i], e.to[i]], low = Math.min(p, q), high = Math.max(p, q);
+  const ways = parapetOf(e.model) <= 0 ? [] : (house.spec.features ?? []).flatMap((f) => (f.type === 'terrace' && 'gates' in f && Math.abs(house.level(f.level).floor - e.from[1]) < 0.4 ? (f.gates ?? []).filter((g) => g.side === e.side).map(wayOf) : [])).filter(([a, z]) => a < high - 0.05 && z > low + 0.05);
+  if (ways.length === 0) return [[e, false]];
+  const stops = [low, ...ways.flat().filter((v) => v > low + 0.02 && v < high - 0.02).sort((a, z) => a - z), high], point = (v: number): Vec3 => { const t = (v - p) / (q - p); return [e.from[0] + (e.to[0] - e.from[0]) * t, e.from[1], e.from[2] + (e.to[2] - e.from[2]) * t]; };
+  return stops.slice(1).map((end, k) => {
+    const start = stops[k]!, [a, z] = q > p ? [start, end] : [end, start], first = a === p, last = z === q;
+    return [{ ...e, from: point(a), to: point(z), miter: [first ? e.miter[0] : 0, last ? e.miter[1] : 0], into: [first ? e.into[0] : null, last ? e.into[1] : null], rake: [first && e.rake[0], last && e.rake[1]] }, ways.some(([u, v]) => (start + end) / 2 > u && (start + end) / 2 < v)] as const;
+  });
+}
+
 /** The edge of a flat roof: a parapet with its coping, or the edge of the slab in two steps under folded metal. */
-function rim(kit: Kit, edge: FreeEdge): void {
-  const { b, house } = kit, { model: m, side, from: [x0, y0, z0], to: [x1, y1, z1] } = edge, high = parapetOf(m), long = Math.hypot(x1 - x0, z1 - z0), on: Vec2 = [(x1 - x0) / long, (z1 - z0) / long];
+function rim(kit: Kit, edge: FreeEdge, low = false): void {
+  const { b, house } = kit, { model: m, side, from: [x0, y0, z0], to: [x1, y1, z1] } = edge, high = low ? 0 : parapetOf(m), long = Math.hypot(x1 - x0, z1 - z0), on: Vec2 = [(x1 - x0) / long, (z1 - z0) / long];
   // A parapet goes on into a slope until that has risen over it.
   const [before, after] = edge.into.map((f) => (f ? (high + COPING + 0.02) / f.tan : 0)) as [number, number], e: FreeEdge = { ...edge, from: [x0 - on[0] * before, y0, z0 - on[1] * before], to: [x1 + on[0] * after, y1, z1 + on[1] * after] };
   const zone = facingZone(house, side, (x0 + x1) / 2, (z0 + z1) / 2), color = trimOf(house, m), trim = b.batch(zone, { finish: 'paint', color }), metal = b.batch(zone, { finish: 'aluminium', color });

@@ -326,7 +326,7 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 ### hub-firstparty-text
 
-- **Copy** First-party apps on the Hub include Companion Memory, Hermes for messaging, OpenClaw for browser automation and Photo Time Machine.
+- **Copy** First-party apps on the Hub include Companion Memory, Hermes for messaging and OpenClaw for browser automation.
 - [disclosures](interface/disclosures.md)
 - `content/story/claims.json`
 

@@ -849,11 +849,11 @@
     },
     {
       "id": "hub-firstparty",
-      "text": "First-party apps on the Hub include Companion Memory, Hermes for messaging, OpenClaw for browser automation and Photo Time Machine.",
+      "text": "First-party apps on the Hub include Companion Memory, Hermes for messaging and OpenClaw for browser automation.",
       "source": "CAMPAIGN.md 8; COPY.md plate 07",
       "tag": "V",
       "status": "ok",
-      "note": "Import Tools is retired. Attribute Hermes (Nous Research) and OpenClaw (OpenClaw Foundation) in credits."
+      "note": "Import Tools is retired. Photo Time Machine is on the sheet too and comes back into this sentence when the store offers it again (content/story/store-now.json). Attribute Hermes (Nous Research) and OpenClaw (OpenClaw Foundation) in credits."
     },
     {
       "id": "hub-third-party-text-only",

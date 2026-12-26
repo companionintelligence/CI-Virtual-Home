@@ -1,31 +1,40 @@
+import { METRIC } from '../../../core/units';
 import { PART, type Brush, type MeshBuilder, type Surface, type Vec2, type Vec3 } from '../../geometry/MeshBuilder';
 import type { HouseLevel, HouseRoom } from '../context';
 import { PARTITION, WALL_IN, WALL_OUT } from '../metric';
-import { lengthwise } from '../walls';
+import { intoGable, lengthwise, volumeAt, wallTop } from '../walls';
 import type { Side } from '../types';
-import { lookOf } from '../shell/inside';
+import { boardSurface, lookOf } from '../shell/inside';
 import { Interior, type Backing, type Cell } from '../shell/interior';
 import { blocks } from '../shell/regions';
 import { blend, wallSurface, woodFinish } from '../surfaces';
-import { OPPOSITE, SIDES, edgeOf, planOf, top, volumesOf, within, type Bounds, type EdgeKind, type RoofModel } from './model';
-import { facingZone, raised, sheet, type Kit } from './parts';
-import { capOf, loftOf, underRoof, wellOf, type Dormer, type Skylight } from './placed';
+import { OPPOSITE, SIDES, edgeOf, planOf, standsIn, top, volumesOf, within, type Bounds, type EdgeKind, type RoofModel } from './model';
+import { facingZone, isWood, raised, sheet, type Kit } from './parts';
+import { capOf, loftOf, tallPanes, underRoof, wellOf, type Dormer, type Skylight } from './placed';
 import { at, inside, keep, minus, overlap, rectangle, without, type Convex, type Linear } from './polygon';
+
+/** The least height of a slope over the feet of whoever walks there, and how near they come to what they can slip past. */
+const OVERHEAD = METRIC.eyeHeight + 0.07, BESIDE = 0.15;
 
 /** From the top of the roofing down to the boards under the rafters. */
 export const dropOf = (m: RoofModel): number => (m.type === 'glass' ? m.deck + m.cover : m.deck + m.cover + (m.type === 'flat' ? 0.1 : 0.09 * Math.hypot(1, m.faces[0]?.tan ?? 0)));
 
 const bare = (r: Bounds): Convex<EdgeKind> => rectangle(r.x0, r.z0, r.x1, r.z1, ['', '', '', '']);
 
+/** Whether a room lies in a roof over another storey that has its walls in the same roof. */
+const upstairs = (levels: readonly HouseLevel[], m: RoofModel, { bounds: r, floor, level }: HouseRoom): boolean => levels.some((l) => l.spec.knee !== undefined && l.index < level.index && standsIn(m, l.floor, l.spec.footprint)) && within(planOf(m), r.x + r.w / 2, r.z + r.d / 2) && m.under(r.x + r.w / 2, r.z + r.d / 2) > floor + 1;
+
 /** The ceiling that roofs make over a room: the highest of them at every point, cut off flat at a height. */
 class Vault {
   constructor(readonly models: readonly RoofModel[], readonly cap: number, private readonly bareHeight: number) {}
 
-  static over(models: readonly RoofModel[], room: HouseRoom): Vault {
+  static over(models: readonly RoofModel[], room: HouseRoom, levels: readonly HouseLevel[]): Vault {
     const r = room.bounds, attic = room.level.spec.knee !== undefined;
+    /** A roof on its own walls, higher than its floor, leaves those of the wings beside it below. */
+    const crowned = attic && models.some((m) => !m.beam && m.type !== 'flat' && m.plate > room.floor + 0.3 && within(planOf(m), r.x + r.w / 2, r.z + r.d / 2));
     return new Vault(models.filter((m) => !m.beam && m.over.x0 < r.x + r.w && m.over.x1 > r.x && m.over.z0 < r.z + r.d && m.over.z1 > r.z
-      // The roof a storey with knee walls stands in rests on the floor of that storey.
-      && (m.plate > room.floor + 0.3 || (attic && m.type !== 'flat' && m.plate > room.floor - 0.3 && !m.rising.some((v) => v.level === room.level)))), capOf(room), room.ceiling);
+      // The roof a storey with knee walls stands in rests on the floor of that storey, or lower down where two of them lie in one roof.
+      && (m.plate > room.floor + 0.3 || (attic && !crowned && m.type !== 'flat' && (m.plate > room.floor - 0.3 || standsIn(m, room.level.floor, room.level.spec.footprint) || upstairs(levels, m, room)) && !m.rising.some((v) => v.level === room.level)))), capOf(room), room.ceiling);
   }
 
   height(x: number, z: number): number {
@@ -49,7 +58,9 @@ class Vault {
     const { models, cap } = this, axis = Math.abs(point(1)[0] - point(0)[0]) > 0.5 ? 0 : 1, stops = new Set([u0, u1]), add = (u: number): void => { if (u > u0 + 1e-3 && u < u1 - 1e-3) stops.add(u); };
     const lines = models.flatMap((m) => m.faces.map((f): [number, number] => { const t = raised(top(m, f), -dropOf(m)), a = at(t, ...point(0)), z = at(t, ...point(1)); return [z - a, a]; }));
     if (Number.isFinite(cap)) lines.push([0, cap]);
-    for (const [i, [k, c]] of lines.entries()) for (const [l, d] of lines.slice(i + 1)) if (Math.abs(k - l) > 1e-6) add((d - c) / (k - l));
+    // The many strips of an arch also meet high over it, where nothing breaks.
+    const bent = models.some((m) => m.roof.arch), breaks = (u: number, y: number): boolean => !bent || Math.abs(this.height(...point(u)) - y) < 1e-3;
+    for (const [i, [k, c]] of lines.entries()) for (const [l, d] of lines.slice(i + 1)) if (Math.abs(k - l) > 1e-6 && breaks((d - c) / (k - l), k * (d - c) / (k - l) + c)) add((d - c) / (k - l));
     for (const m of models) for (const r of [planOf(m), m.over]) for (const u of axis === 0 ? [r.x0, r.x1] : [r.z0, r.z1]) add(u);
     const us = [...stops].sort((p, q) => p - q), all = us.slice(1).flatMap((z, i): Vec2[] => { const a = us[i]!, e = Math.min(1e-5, (z - a) / 4); return [[a, this.height(...point(a + e))], [z, this.height(...point(z - e))]]; });
     const apart = all.filter((p, i) => { const q = all[i - 1]; return !q || Math.abs(q[0] - p[0]) > 1e-5 || Math.abs(q[1] - p[1]) > 1e-3; });
@@ -104,7 +115,11 @@ function upright(b: MeshBuilder, brush: Brush, facing: Side, line: number, outli
   b.polygon(brush, facing === 'N' || facing === 'E' ? points.reverse() : points);
 }
 
-interface Run { facing: Side; at: number; base: number; /** Where the room's own walls end; over a doorway that is above its base. */ top: number; surface: Surface; glazed: RoofModel | null; spans: [number, number][] }
+/** A line that nowhere runs higher than a height. */
+function lowered(line: readonly Vec2[], high: number): Vec2[] {
+  return line.flatMap((p, i): Vec2[] => { const q = line[i - 1], own: Vec2 = [p[0], Math.min(p[1], high)]; return q && (q[1] > high) !== (p[1] > high) && Math.abs(p[0] - q[0]) > 1e-6 ? [[q[0] + (p[0] - q[0]) * (high - q[1]) / (p[1] - q[1]), high], own] : [own]; });
+}
+interface Run { facing: Side; at: number; base: number; /** Where the room's own walls end; over a doorway that is above its base. */ top: number; surface: Surface; /** Boards or tiles up to a height, where the wall begins at the floor. */ band?: { y: number; surface: Surface } | undefined; glazed: RoofModel | null; spans: [number, number][] }
 
 class Lining {
   private readonly interior: Interior;
@@ -117,7 +132,7 @@ class Lining {
     const { interior, level } = this, { xs, zs } = interior;
     for (const room of level.rooms) {
       if (!room.indoor || !underRoof(room)) continue;
-      const vault = Vault.over(this.kit.models, room);
+      const vault = Vault.over(this.kit.models, room, this.kit.house.levels);
       if (vault.models.length === 0) { if (interior.xs.length > 1) this.kit.house.problem(`${room.name} has no roof over it`); continue; }
       const own = (x: number, z: number): boolean => { const c = interior.cellAt(x, z); return this.open(c) && c?.room === room; };
       if (room.spec.ceiling?.kind !== 'glass') { for (const r of blocks(xs, zs, own)) this.ceiling(room, vault, bare({ x0: r.u0, z0: r.v0, x1: r.u1, z1: r.v1 })); this.steps(room, vault, own); this.beams(room, vault); }
@@ -129,17 +144,39 @@ class Lining {
     }
   }
 
-  private paint(room: HouseRoom): Surface { return { finish: 'paint', color: room.spec.ceiling?.color ?? this.kit.house.palette.ceiling }; }
+  /** Boards where the room's file gives the color of wood, paint otherwise. */
+  private paint(room: HouseRoom): Surface {
+    const { kind, color: tone, between } = room.spec.ceiling ?? {}, color = (kind === 'beams' ? between : tone) ?? this.kit.house.palette.ceiling;
+    return { finish: isWood(color) ? 'cedar' : between ? 'shiplap' : 'paint', color };
+  }
 
   private ceiling(room: HouseRoom, vault: Vault, block: Convex<EdgeKind>): void {
     const { b } = this.kit, { cap } = vault, boards = b.batch(room.zone, this.paint(room));
     for (const { model: m, patch, height, cuts } of vault.pieces(block)) {
       const holes = [...m.placed.dormers.filter((d) => d.room).map((d) => dormerMouth(m, d)), ...m.placed.skylights.filter((s) => s.room && !s.through).map(mouthOf), ...cuts];
       const slope = keep(patch, { a: -height.a, b: -height.b, c: cap - height.c }, 'curb'), flat = keep(patch, { a: height.a, b: height.b, c: height.c - cap - 1e-5 }, 'curb');
-      if (slope) sheet(b, boards, without(slope, holes), height, false);
+      if (slope) { sheet(b, boards, without(slope, holes), height, false); this.stop(room, m, slope, holes, height); }
       if (flat) sheet(b, boards, without(flat, holes), { a: 0, b: 0, c: cap }, false);
     }
     for (const m of vault.models) for (const s of m.placed.skylights) if (s.room === room && !s.through && inside(block, s.x, s.z, 0)) lightWell(this.kit, m, s, raised(top(m, s.face), -dropOf(m)), room, cap);
+  }
+
+  /** Where a slope comes down to the heads of those who walk there it is in their way, or their eyes would end up among its rafters. */
+  private stop(room: HouseRoom, m: RoofModel, slope: Convex<EdgeKind>, holes: readonly Convex<EdgeKind>[], height: Linear): void {
+    const { b } = this.kit, tan = Math.hypot(height.a, height.b), k = Math.abs(height.a) > Math.abs(height.b) ? 0 : 1, drop = dropOf(m), low = keep(slope, { a: -height.a, b: -height.b, c: room.floor + OVERHEAD - BESIDE * tan - height.c }, 'curb');
+    if (!low) return;
+    // Steps of boxes that keep inside the thickness of the roof.
+    for (const { outline } of without(low, holes).shapes) {
+      const us = outline.map((p) => p[k]), from = Math.min(...us), to = Math.max(...us), n = Math.max(1, Math.ceil((to - from) * tan / (drop * 0.6)));
+      for (let i = 0; i < n; i++) {
+        const u0 = from + (to - from) * i / n, u1 = from + (to - from) * (i + 1) / n, u = (u0 + u1) / 2;
+        const vs = outline.flatMap((p, j) => { const q = outline[(j + 1) % outline.length]!; return (p[k] > u) !== (q[k] > u) ? [p[1 - k]! + (q[1 - k]! - p[1 - k]!) * (u - p[k]) / (q[k] - p[k])] : []; }).sort((p, q) => p - q);
+        for (let j = 0; j + 1 < vs.length; j += 2) {
+          const lo: Vec2 = k ? [vs[j]!, u0] : [u0, vs[j]!], hi: Vec2 = k ? [vs[j + 1]!, u1] : [u1, vs[j + 1]!], ends = [at(height, ...lo), at(height, ...hi)];
+          b.collider([lo[0], Math.max(...ends), lo[1]], [hi[0], Math.min(...ends) + drop, hi[1]]);
+        }
+      }
+    }
   }
 
   /** Upright pieces where the ceiling steps from one roof to the next. */
@@ -156,7 +193,10 @@ class Lining {
           if (z - a < 1e-3) return;
           const e = (z - a) * 1e-3, d0 = high(a + e, -1) - high(a + e, 1), d1 = high(z - e, -1) - high(z - e, 1), turn = d0 * d1 < 0 ? a + (z - a) * d0 / (d0 - d1) : null;
           for (const [p, q] of turn === null ? [[a, z]] : [[a, turn], [turn, z]] as const) {
-            const s = high((p! + q!) / 2, -1) > high((p! + q!) / 2, 1) ? -1 : 1, t = (q! - p!) * 1e-3, ring: Vec2[] = [[p!, high(p! + t, -s as 1 | -1)], [q!, high(q! - t, -s as 1 | -1)], [q!, high(q! - t, s)], [p!, high(p! + t, s)]];
+            const s = high((p! + q!) / 2, -1) > high((p! + q!) / 2, 1) ? -1 : 1, t = (q! - p!) * 1e-3, side: Side = axis === 'x' ? (s < 0 ? 'E' : 'W') : s < 0 ? 'S' : 'N';
+            // One looks out over the lower roof through the higher one's glass.
+            if (vault.models.some((m) => m.roof.gableGlass?.includes(side) && (m.ends[side] === 'high' || m.ends[side] === 'gable') && Math.abs(edgeOf(planOf(m), side) - c) < 0.02 && within(m.over, ...point((p! + q!) / 2, c + s * 0.05)))) continue;
+            const ring: Vec2[] = [[p!, high(p! + t, -s as 1 | -1)], [q!, high(q! - t, -s as 1 | -1)], [q!, high(q! - t, s)], [p!, high(p! + t, s)]];
             upright(b, brush, axis === 'x' ? (s < 0 ? 'W' : 'E') : s < 0 ? 'N' : 'S', c, ring);
           }
         });
@@ -164,12 +204,23 @@ class Lining {
     }
   }
 
-  /** A ridge beam and rafters under the slopes, where the style shows its timber. */
+  /** A ridge beam and rafters under the slopes, where the style shows its timber or the room asks for beams. */
   private beams(room: HouseRoom, vault: Vault): void {
     const { b, house } = this.kit, style = house.palette.style, m = vault.models.find((o) => o.type === 'gable' && within(o.walls, room.bounds.x + room.bounds.w / 2, room.bounds.z + room.bounds.d / 2));
-    if (!m || room.level.spec.knee !== undefined || !['craftsman', 'cottage', 'farmhouse', 'tropical', 'mediterranean', 'scandi'].includes(style.key)) return;
-    const r = room.bounds, alongX = m.ridge === 'x', lo = alongX ? r.x : r.z, hi = alongX ? r.x + r.w : r.z + r.d, side0 = alongX ? r.z : r.x, side1 = alongX ? r.z + r.d : r.x + r.w, wood = style.wood[0]!, brush = b.batch(room.zone, { finish: woodFinish(wood), color: wood });
-    const count = Math.max(1, Math.round((hi - lo) / 1.5));
+    const asked = room.spec.ceiling?.kind === 'beams';
+    if (!m || (!asked && (room.level.spec.knee !== undefined || !['craftsman', 'cottage', 'farmhouse', 'tropical', 'mediterranean', 'scandi'].includes(style.key)))) return;
+    const r = room.bounds, alongX = m.ridge === 'x', lo = alongX ? r.x : r.z, hi = alongX ? r.x + r.w : r.z + r.d, side0 = alongX ? r.z : r.x, side1 = alongX ? r.z + r.d : r.x + r.w, wood = (asked ? room.spec.ceiling?.color : undefined) ?? style.wood[0]!, brush = b.batch(room.zone, { finish: woodFinish(wood), color: wood });
+    const count = Math.max(1, Math.round((hi - lo) / (asked ? 0.95 : 1.5))), { interior } = this;
+    /** Sides that stand open to the next room: a beam carries the feet of the rafters there. */
+    const free = [side0, side1].map((v, k) => {
+      const [x, z] = alongX ? [(lo + hi) / 2, v + (k ? 0.12 : -0.12)] : [v + (k ? 0.12 : -0.12), (lo + hi) / 2];
+      return house.spec.asDrawn === true && interior.cellAt(x, z) !== null && !interior.screens.some((s) => s.solid && s.axis === (alongX ? 'x' : 'z') && Math.abs(s.line - v) < 0.2 && s.from < (lo + hi) / 2 && s.to > (lo + hi) / 2);
+    });
+    [side0, side1].forEach((v, k) => {
+      if (!free[k]) return;
+      const at = v + (k ? -0.09 : 0.09), y = vault.height(...(alongX ? [(lo + hi) / 2, at] : [at, (lo + hi) / 2]) as Vec2), foot = Math.min(room.ceiling, y) - 0.14;
+      if (Number.isFinite(y)) b.box(brush, alongX ? [lo + WALL_IN - 0.02, foot, at - 0.08] : [at - 0.08, foot, lo + WALL_IN - 0.02], alongX ? [hi - WALL_IN + 0.02, y + 0.06, at + 0.08] : [at + 0.08, y + 0.06, hi - WALL_IN + 0.02], { occlude: false, bevel: 0.006 });
+    });
     for (let i = 0; i < count; i++) {
       const u = lo + (hi - lo) * (i + 0.5) / count, line = vault.profile(side0 + WALL_IN, side1 - WALL_IN, (v) => (alongX ? [u, v] : [v, u])), runs: Vec2[][] = [];
       // One beam from step to step of the ceiling.
@@ -178,7 +229,7 @@ class Lining {
         const end = run.at(-1)!, path = run.filter((p, k) => k === 0 || p === end || (p[0] - run[k - 1]![0] > 0.1 && end[0] - p[0] > 0.1));
         if (end[0] - path[0]![0] < 0.1) continue;
         // Its ends go on into the walls, which hide where they are cut square.
-        const on = (p: Vec2, q: Vec2): Vec2 => { const rise = (p[1] - q[1]) / Math.abs(p[0] - q[0]), far = Math.min(0.12, 0.13 * Math.abs(rise)); return [p[0] + Math.sign(p[0] - q[0]) * far, p[1] + rise * far]; };
+        const on = (p: Vec2, q: Vec2): Vec2 => { if (free[p[0] > q[0] ? 1 : 0]) return p; const rise = (p[1] - q[1]) / Math.abs(p[0] - q[0]), far = Math.min(0.12, 0.13 * Math.abs(rise)); return [p[0] + Math.sign(p[0] - q[0]) * far, p[1] + rise * far]; };
         b.sweep(brush, [[-0.045, 0.01], [0.045, 0.01], [0.045, -0.13], [-0.045, -0.13]], [on(path[0]!, path[1]!), ...path.slice(1, -1), on(end, path.at(-2)!)].map(([v, y]): Vec3 => (alongX ? [u, y, v] : [v, y, u])), { occlude: false });
       }
     }
@@ -191,45 +242,107 @@ class Lining {
       const cell = interior.at(i, j);
       if (!cell || !this.open(cell) || cell.room !== room) continue;
       for (const [facing, a, c] of [['W', i + 1, j], ['E', i - 1, j], ['N', i, j + 1], ['S', i, j - 1]] as const) {
-        const other = interior.at(a, c);
-        if (this.open(other)) continue;
-        const across = facing === 'E' || facing === 'W', line = facing === 'W' ? xs[i + 1]! : facing === 'E' ? xs[i]! : facing === 'N' ? zs[j + 1]! : zs[j]!, span: [number, number] = across ? [zs[j]!, zs[j + 1]!] : [xs[i]!, xs[i + 1]!], middle = (span[0] + span[1]) / 2, step = facing === 'W' || facing === 'N' ? 0.01 : -0.01;
+        const other = interior.at(a, c), across = facing === 'E' || facing === 'W', line = facing === 'W' ? xs[i + 1]! : facing === 'E' ? xs[i]! : facing === 'N' ? zs[j + 1]! : zs[j]!, span: [number, number] = across ? [zs[j]!, zs[j + 1]!] : [xs[i]!, xs[i + 1]!];
+        if (this.open(other)) { if (other!.room !== room) { this.over(room, vault, facing, line, span); this.between(room, vault, cell, other!, facing, line, span); } continue; }
+        const middle = (span[0] + span[1]) / 2, step = facing === 'W' || facing === 'N' ? 0.01 : -0.01;
         const [bx, bz] = across ? [line + step, middle] : [middle, line + step], screen = interior.screens.find((s) => s.solid && Math.abs((s.axis === 'x' ? bz : bx) - s.line) <= PARTITION + 1e-6 && (s.axis === 'x' ? bx : bz) >= s.from - 1e-6 && (s.axis === 'x' ? bx : bz) <= s.to + 1e-6 && interior.inside(bx, bz));
-        const behind: Backing = other === null && !screen ? { kind: 'outer' } : screen ? { kind: 'screen', screen } : { kind: 'drop' }, base = other ? other.y1 : screen && knee !== undefined ? cell.y0 : knee !== undefined ? level.floor + knee : cell.y1;
-        const look = lookOf(house, { cell, facing, at: line, behind }), plain = look.kind === 'wainscot' || look.kind === 'board-and-batten' || look.kind === 'wallpaper', surface = plain ? { finish: 'paint', color: look.color } as Surface : wallSurface(look.kind, look.color);
-        const glazed = behind.kind === 'outer' ? vault.models.find((m) => glazedAt(m, facing, bx, bz)) ?? null : null, top = Math.max(base, cell.y1), key = `${facing}${line}|${base}|${top}|${surface.finish}${surface.color}|${glazed?.index}`, run = runs.get(key), last = run?.spans[run.spans.length - 1];
-        if (!run) runs.set(key, { facing, at: line, base, top, surface, glazed, spans: [span] }); else if (Math.abs(last![1] - span[0]) < 1e-4) last![1] = span[1]; else run.spans.push(span);
+        const behind: Backing = other === null && !screen ? { kind: 'outer' } : screen ? { kind: 'screen', screen } : { kind: 'drop' }, base = other ? other.y1 : screen && knee !== undefined ? cell.y0 : knee !== undefined ? (behind.kind === 'outer' && house.spec.asDrawn ? Math.max(level.floor + knee, wallTop(level, volumeAt(level, bx, bz))) : level.floor + knee) : cell.y1;
+        const look = lookOf(house, { cell, facing, at: line, behind }), plain = look.kind === 'wainscot' || look.kind === 'board-and-batten' || look.kind === 'wallpaper' || look.band > 0, surface = plain ? { finish: 'paint', color: look.color } as Surface : wallSurface(look.kind, look.color);
+        const band = look.band > 0 && base < cell.y0 + look.band - 0.01 ? { y: cell.y0 + look.band, surface: look.kind === 'tile' ? wallSurface(look.kind, look.lower) : boardSurface(look.lower) } : undefined;
+        const glazed = behind.kind === 'outer' ? vault.models.find((m) => glazedAt(m, facing, bx, bz)) ?? null : null, top = Math.max(base, cell.y1), key = `${facing}${line}|${base}|${top}|${surface.finish}${surface.color}|${band?.y}|${glazed?.index}`, run = runs.get(key), last = run?.spans[run.spans.length - 1];
+        if (!run) runs.set(key, { facing, at: line, base, top, surface, band, glazed, spans: [span] }); else if (Math.abs(last![1] - span[0]) < 1e-4) last![1] = span[1]; else run.spans.push(span);
       }
     }
     for (const run of runs.values()) for (const [u0, u1] of run.spans) {
       let left: [number, number][] = [[u0, u1]];
-      if (room.spec.ceiling?.kind === 'glass') for (const v of this.taller(room, run)) {
+      // Under a vault only in homes drawn at their real heights: the older ones keep the look they have.
+      if (room.spec.ceiling?.kind === 'glass' || (room.spec.ceiling?.kind === 'vault' && house.spec.asDrawn)) for (const v of this.taller(room, vault, run)) {
         const across = lengthwise(run.facing) === 'z', from = (across ? v.bounds.z0 : v.bounds.x0) - WALL_OUT, to = (across ? v.bounds.z1 : v.bounds.x1) + WALL_OUT;
-        for (const [p, q] of left) if (Math.min(q, to) - Math.max(p, from) > 0.01) this.houseWall(room, vault, run, v, Math.max(p, from), Math.min(q, to));
+        for (const [p, q] of left) if (Math.min(q, to) - Math.max(p, from) > 0.01) this.houseWall(room, vault, run, v, Math.max(p, from), Math.min(q, to), [from > p + 0.01, to < q - 0.01]);
         left = left.flatMap(([p, q]): [number, number][] => [[p, Math.min(q, from)], [Math.max(p, to), q]]).filter(([p, q]) => q - p > 0.01);
       }
-      for (const [p, q] of left) if (run.glazed) this.reveal(room, vault, run, run.glazed, p, q); else this.wall(room, vault, run, p, q);
+      for (const [p, q] of left) if (run.glazed) this.reveal(room, vault, run, run.glazed, p, q); else this.pierced(room, vault, run, p, q);
     }
   }
 
-  /** Outside walls of taller storeys that stand proud of a room's own wall under a glass roof. */
-  private taller(room: HouseRoom, { facing, at: line, base }: Run) { const sign = facing === 'S' || facing === 'E' ? 1 : -1; return volumesOf(this.kit.house).filter((v) => { const out = sign * (edgeOf(v.bounds, facing) - line) + WALL_OUT; return v.level.index > room.level.index && v.top > base + 0.1 && out > 0.005 && out < 0.6; }); }
-  /** Such a wall, seen from under the glass, and the ledge below it. */
-  private houseWall(room: HouseRoom, vault: Vault, run: Run, v: ReturnType<typeof volumesOf>[number], u0: number, u1: number): void {
-    const { b, outside } = this.kit, { facing, top: base } = run, sign = facing === 'S' || facing === 'E' ? 1 : -1, edge = edgeOf(v.bounds, facing), line = edge + sign * (WALL_OUT + 0.004), across = lengthwise(facing) === 'z', surface = outside.cladding({ level: v.level, volume: v.rect }, facing, edge, (u0 + u1) / 2, v.floor + 0.5);
-    upright(b, b.batch(room.zone, run.surface), facing, run.at, [[u0, run.base], [u1, run.base], [u1, base], [u0, base]]);
+  /** Where two rooms under roofs of their own open into each other, the outside wall of the taller one over the opening. */
+  private over(room: HouseRoom, vault: Vault, facing: Side, line: number, [u0, u1]: [number, number]): void {
+    const { house } = this.kit;
+    if (!house.spec.asDrawn || room.spec.ceiling?.kind !== 'vault') return;
+    const { x, z, w, d } = room.bounds, base = wallTop(this.level, volumeAt(this.level, x + w / 2, z + d / 2)), run: Run = { facing, at: line, base, top: base, surface: this.paint(room), glazed: null, spans: [] };
+    for (const v of this.taller(room, vault, run)) {
+      const across = lengthwise(facing) === 'z', from = Math.max(u0, (across ? v.bounds.z0 : v.bounds.x0) - WALL_OUT), to = Math.min(u1, (across ? v.bounds.z1 : v.bounds.x1) + WALL_OUT);
+      if (to - from > 0.01) this.houseWall(room, vault, run, v, from, to);
+    }
+  }
+
+  /** Where a room opens into one with a lower ceiling under the same storey's roof, the wall from that ceiling up to its own. */
+  private between(room: HouseRoom, vault: Vault, cell: Cell, other: Cell, facing: Side, line: number, [u0, u1]: [number, number]): void {
+    const { b, house, models } = this.kit;
+    if (room.spec.ceiling?.kind === 'glass' || other.room.spec.ceiling?.kind === 'glass') return;
+    const next = Vault.over(models, other.room, house.levels), across = lengthwise(facing) === 'z', into = facing === 'W' || facing === 'N' ? -1e-4 : 1e-4, mine = (u: number): Vec2 => (across ? [line + into, u] : [u, line + into]), its = (u: number): Vec2 => (across ? [line - into, u] : [u, line - into]);
+    // What the walls of the storey itself close already.
+    const built = cell.y1 > other.y1 + 1e-3 ? cell.y1 : -Infinity, high = (u: number): number => vault.height(...mine(u)), low = (u: number): number => Math.max(built, next.height(...its(u)));
+    const look = lookOf(house, { cell, facing, at: line, behind: { kind: 'drop' } }), brush = b.batch(room.zone, look.kind === 'wainscot' || look.kind === 'board-and-batten' || look.kind === 'wallpaper' ? { finish: 'paint', color: look.color } : wallSurface(look.kind, look.color));
+    const us = [...new Set([...vault.profile(u0, u1, mine), ...next.profile(u0, u1, its)].map((p) => p[0]))].sort((p, q) => p - q);
+    us.slice(1).forEach((z, k) => {
+      const a = us[k]!, e = (z - a) * 1e-3, d0 = high(a + e) - low(a + e), d1 = high(z - e) - low(z - e), turn = d0 * d1 < 0 ? a + (z - a) * d0 / (d0 - d1) : null, p = turn !== null && d0 < 0 ? turn : a, q = turn !== null && d1 < 0 ? turn : z;
+      if (q - p > 1e-3 && Math.max(d0, d1) > 0.004) upright(b, brush, facing, line, [[p, low(p + e)], [q, low(q - e)], [q, high(q - e)], [p, high(p + e)]]);
+    });
+  }
+
+  /** Outside walls of taller storeys, and of a taller part of the same one, that stand proud of a room's own wall under its roof. A shallow piece of it is the wall around a window in the gable, and a part that ends under the roof leaves the wall over it to the room. */
+  private taller(room: HouseRoom, vault: Vault, { facing, at: line, base }: Run) {
+    const { x, z, w, d } = room.bounds, sign = facing === 'S' || facing === 'E' ? 1 : -1, across = lengthwise(facing) === 'z', lo = across ? z : x, hi = across ? z + d : x + w;
+    const reaches = (v: ReturnType<typeof volumesOf>[number]): boolean => { const [p, q] = across ? [v.bounds.z0, v.bounds.z1] : [v.bounds.x0, v.bounds.x1], u = (Math.max(p, lo) + Math.min(q, hi)) / 2, at = line + sign * 1e-4; return v.top > (across ? vault.height(at, u) : vault.height(u, at)) - 0.1; };
+    return volumesOf(this.kit.house).filter((v) => { const out = sign * (edgeOf(v.bounds, facing) - line) + WALL_OUT; return (v.level.index > room.level.index || (v.level === room.level && room.spec.ceiling?.kind === 'vault' && Math.min(v.rect.w, v.rect.d) >= 0.5 && !within(v.bounds, x + w / 2, z + d / 2) && reaches(v))) && v.top > base + 0.1 && out > 0.005 && out < 0.6; });
+  }
+  /** Such a wall, as it is outside where it is seen from under glass and painted like the room under a vault, and the ledge below it. */
+  private houseWall(room: HouseRoom, vault: Vault, run: Run, v: ReturnType<typeof volumesOf>[number], u0: number, u1: number, ends: readonly [boolean, boolean] = [false, false]): void {
+    const vaulted = room.spec.ceiling?.kind === 'vault', { x, z, w, d } = room.bounds, own = volumeAt(this.level, x + w / 2, z + d / 2);
+    // The room's own wall may end lower than its storey, and the taller one shows from there on.
+    const { b, outside } = this.kit, { facing } = run, base = vaulted ? Math.min(run.top, wallTop(this.level, own)) : run.top, sign = facing === 'S' || facing === 'E' ? 1 : -1, edge = edgeOf(v.bounds, facing), line = edge + sign * (WALL_OUT + 0.004), across = lengthwise(facing) === 'z', surface = vaulted ? run.surface : outside.cladding({ level: v.level, volume: v.rect }, facing, edge, (u0 + u1) / 2, v.floor + 0.5);
+    if (base > run.base) upright(b, b.batch(room.zone, run.surface), facing, run.at, [[u0, run.base], [u1, run.base], [u1, base], [u0, base]]);
     this.wall(room, vault, { ...run, base, at: line, surface }, u0, u1);
     const lo = Math.min(run.at, line), size = Math.abs(line - run.at);
     b.quad(b.batch(room.zone, surface), across ? [lo, base, u0] : [u0, base, lo], across ? [size, 0, 0] : [u1 - u0, 0, 0], across ? [0, 0, u1 - u0] : [0, 0, size]);
+    // Its corners, where the room goes on beside it.
+    ends.forEach((open, i) => {
+      if (!open) return;
+      const u = i ? u1 : u0, high = (v: number): number => Math.max(base, across ? vault.height(v, u) : vault.height(u, v));
+      upright(b, b.batch(room.zone, surface), across ? (i ? 'S' : 'N') : i ? 'E' : 'W', u, [[lo, base], [lo + size, base], [lo + size, high(lo + size - 1e-4)], [lo, high(lo + 1e-4)]]);
+    });
   }
 
-  private wall(room: HouseRoom, vault: Vault, { facing, at: line, base, surface }: Run, u0: number, u1: number): void {
-    const { b } = this.kit, across = lengthwise(facing) === 'z', inwards = facing === 'W' || facing === 'N' ? -1e-4 : 1e-4, upper = vault.profile(u0, u1, (u) => (across ? [line + inwards, u] : [u, line + inwards])), glass = room.spec.ceiling?.kind === 'glass';
+  /** A wall under a gable, round the windows that reach up into it. */
+  private pierced(room: HouseRoom, vault: Vault, run: Run, u0: number, u1: number): void {
+    const side = OPPOSITE[run.facing], { house } = this.kit, holes = house.holes.filter((h) => h.run.level === this.level && h.run.side === side && Math.abs(h.run.line - run.at) < 0.4 && intoGable(house.spec.roofs ?? [], h) && h.at > u0 && h.at < u1).sort((p, q) => p.at - q.at);
+    let from = u0;
+    for (const h of holes) {
+      const [a, z] = [h.at - h.w / 2, h.at + h.w / 2], points = (lo: number, hi: number): Vec2[] => [[a, lo], [z, lo], [z, hi], [a, hi]];
+      this.wall(room, vault, run, from, a);
+      const lap = Math.min(h.sill, run.band?.y ?? run.base);
+      if (lap > run.base + 0.001) upright(this.kit.b, this.kit.b.batch(room.zone, run.band!.surface), run.facing, run.at, points(run.base, lap));
+      if (h.sill > lap + 0.001) upright(this.kit.b, this.kit.b.batch(room.zone, run.surface), run.facing, run.at, points(lap, h.sill));
+      this.wall(room, vault, { ...run, base: h.head }, a, z);
+      from = z;
+    }
+    this.wall(room, vault, run, from, u1);
+  }
+
+  private wall(room: HouseRoom, vault: Vault, run: Run, u0: number, u1: number, high = Infinity): void {
+    const { facing, at: line, base, surface, band } = run;
+    // Its boards or tiles first, then what is painted over them.
+    if (band && band.y > base + 0.001) { this.wall(room, vault, { ...run, band: undefined, surface: band.surface }, u0, u1, band.y); this.wall(room, vault, { ...run, band: undefined, base: band.y }, u0, u1); return; }
+    const { b } = this.kit, across = lengthwise(facing) === 'z', inwards = facing === 'W' || facing === 'N' ? -1e-4 : 1e-4, upper = lowered(vault.profile(u0, u1, (u) => (across ? [line + inwards, u] : [u, line + inwards])), high), glass = room.spec.ceiling?.kind === 'glass';
     // Clipped to what stands over the base.
     const above: Vec2[] = [];
     upper.forEach((p, i) => { const q = upper[i - 1]; if (q && (q[1] > base) !== (p[1] > base)) above.push([q[0] + (p[0] - q[0]) * (base - q[1]) / (p[1] - q[1]), base]); if (p[1] > base) above.push([p[0], glass ? p[1] : p[1] + 0.004]); });
     if (above.length < 2 || Math.max(...above.map((p) => p[1])) - base < 0.006) return;
-    upright(b, b.batch(room.zone, surface), facing, line, [[above[0]![0], base], [above[above.length - 1]![0], base], ...above.reverse()]);
+    const outline: Vec2[] = [[above[0]![0], base], [above[above.length - 1]![0], base], ...above.reverse()], brush = b.batch(room.zone, surface), tall = tallPanes(this.kit.house, OPPOSITE[facing], line, base).filter((h) => h.at + h.w / 2 > u0 && h.at - h.w / 2 < u1);
+    if (tall.length === 0) { upright(b, brush, facing, line, outline); return; }
+    // A sheet of glass that is taller than the storey leaves what is beside and over it.
+    for (const { outline: left } of without({ points: outline, tags: outline.map(() => '') }, tall.map((h) => rectangle(h.at - h.w / 2, h.sill, h.at + h.w / 2, h.head, ['', '', '', '']))).shapes) upright(b, brush, facing, line, left);
   }
 
   /** The strip of ceiling between a room and a gable end of glass, over the thickness of the wall. */
