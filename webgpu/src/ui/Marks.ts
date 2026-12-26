@@ -141,7 +141,8 @@ export class Marks implements Disposable {
   private follow(anew = false): void {
     const { open, root } = this, was = root.hasAttribute('data-on');
     root.toggleAttribute('data-on', open !== null);
-    if (!open) { if (was && root.contains(document.activeElement)) this.options.left(); return; }
+    // After a press by hand the keys stay with the page: Space goes on with the tour.
+    if (!open) { if (was && root.contains(document.activeElement) && document.activeElement!.matches(':focus-visible')) this.options.left(); return; }
     this.place(open);
     const wait = EVERY - (performance.now() - this.sorted);
     if (anew || !was || wait <= 0) this.sort(open);
