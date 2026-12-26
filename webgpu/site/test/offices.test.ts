@@ -55,6 +55,14 @@ describe('the offices', () => {
     for (const to of shared) expect(links(pages.get('workplace')!), to).toContain(`.${to}`);
     for (const o of offices) expect(posters()[o.id].name).toBe(o.name);
   });
+  test('lets a visitor without a script reach the store from every row, and warns of outside providers', () => {
+    const page = pages.get('workplace')!, rows = page.split('<li>').slice(1).filter(r => r.includes('data-story='));
+    expect(rows.length).toBe(shared.length);
+    for (const row of rows) expect(row).toMatch(new RegExp(`href="https://hub\\.ci\\.computer/store/${/data-story="([^"]+)"/.exec(row)![1]}"`));
+    expect(page).toContain('Some apps use external providers.');
+    // What an office stopped renting is read after its desks, as it is shown.
+    for (const office of page.split('<article class="workroom"').slice(1)) if (office.includes('workroom-rent')) expect(office.indexOf('workroom-rent')).toBeGreaterThan(office.lastIndexOf('data-story='));
+  });
 });
 
 describe('as a draft', () => {

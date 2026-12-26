@@ -122,8 +122,8 @@ h3 { font-size: 1.12rem; line-height: 1.28; font-weight: 600; letter-spacing: -.
 .bar-item { display: flex; align-items: center; min-height: 48px; padding-inline: 16px; font-weight: 600; color: var(--vh-ink); text-decoration: none; border-radius: 3px; }
 .bar-item + .bar-item { border-top: 1px solid var(--vh-line); }
 @media (hover: hover) { .bar-link:hover::after { transform: none; } .bar-item:hover { background: var(--vh-mint-white); } .bar-site:hover { text-decoration: underline; } }
-@media (max-width: 1080px) { .long { display: none; } .short { display: inline; } .bar-link { padding-inline: 10px; } }
-@media (max-width: 860px) {
+@media (max-width: 1180px) { .long { display: none; } .short { display: inline; } .bar-link { padding-inline: 10px; } }
+@media (max-width: 930px) {
   .bar-nav, .bar-site { display: none; } .bar-more { display: block; } .bar-get { margin-left: auto; }
   .bar-in { gap: 8px; min-height: 60px; } .bar-brand img { height: 32px; } .bar .btn { padding-inline: 13px; font-size: .8rem; }
   html { scroll-padding-top: 76px; }

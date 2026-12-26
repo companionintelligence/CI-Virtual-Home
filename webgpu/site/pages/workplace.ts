@@ -2,7 +2,7 @@
 import { html, raw } from '../html.ts';
 import { at, tour } from '../context.ts';
 import type { Ctx } from '../context.ts';
-import { appMedia } from '../data/apps.ts';
+import { appMedia, listing } from '../data/apps.ts';
 import { appStories, offices, questionsIn, stationNames, storiesIn } from '../data/directory.ts';
 import type { AppStory, Office, Station } from '../data/directory.ts';
 import { COMPANY, links } from '../data/links.ts';
@@ -23,7 +23,7 @@ import type { Html } from '../html.ts';
 const stations = Object.keys(stationNames) as Station[];
 function row(ctx: Ctx, s: AppStory): Html {
   const beside = against({ ...s, alternatives: s.alternatives.filter(a => mayCompare(s.id, a)) });
-  return html`<li>${badge(ctx, s.id, s.name)}<div><a href="${deskAt(ctx, s)}" data-campaign data-story="${s.id}"${!OFFICES_PUBLIC && html` data-use="${s.action}"`}>${s.hook}</a><p><b>${s.name}</b>${beside && `. ${beside}`}</p></div></li>`;
+  return html`<li>${badge(ctx, s.id, s.name)}<div><a href="${deskAt(ctx, s)}" data-campaign data-story="${s.id}"${!OFFICES_PUBLIC && html` data-use="${s.action}"`}>${s.hook}</a><p><b>${s.name}</b>${beside && `. ${beside}`}</p><p class="row-store"><a href="${listing(s.id)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${s.name} in the Companion Hub store">View in Hub store</a></p></div></li>`;
 }
 
 /** Four services this office did without, and the apps that do the job. */
@@ -44,11 +44,11 @@ function room(ctx: Ctx, o: Office, first: boolean): Html {
   <div class="workroom-pic">${officePicture(ctx, o, '(max-width: 900px) 100vw, 60vw', first)}
     <p class="actions">${button(tour(ctx, { office: o.id }), 'Open in 3D', { icon: 'cube', label: `Open ${o.name} in 3D` })}</p></div>
   <div class="workroom-text"><h2 class="title" id="${o.id}-name">${o.name}</h2><p>${o.look}.</p></div>
-  ${rent(ctx, o)}
   <div class="desks" data-desk="${at0}">${stations.map((s) => {
     const own = here.filter(x => x.beat === s);
     return html`<section class="desk" data-station="${s}" aria-labelledby="${o.id}-${s}"><h3 id="${o.id}-${s}">${icon(s)}${stationNames[s]}</h3>${own.length ? html`<ul>${own.map(x => row(ctx, x))}</ul>` : html`<p class="small">No story at this one yet.</p>`}</section>`;
   })}</div>
+  ${rent(ctx, o)}
 </article>`;
 }
 
@@ -72,7 +72,7 @@ export function workplacePage(ctx: Ctx): Page {
   <div class="work-bar needs-js" data-work><div class="desk-tabs" role="group" aria-label="Workstations">${stations.map(s => html`<button type="button" data-station-button="${s}" aria-pressed="false">${icon(s)}${stationNames[s]}</button>`)}</div>
     <p><button type="button" class="text-button" data-share>Copy scene link</button><a class="text-button" href="${at(ctx, 'apps?scope=work')}" data-all data-campaign>All stories</a></p></div>
   <div class="workrooms" data-rooms>${offices.map((o, i) => room(ctx, o, i === 0))}</div>
-  <p class="small">Fictional company. Real software. Scripted example.</p>
+  <p class="small">Fictional company. Real software. Scripted example. Some apps use external providers. Review the listing and your settings before you use real data.</p>
 </div></section>
 ${coreBand(ctx, { title: 'One small computer runs the office', picture: 'charcoal' })}
 ${section({ id: 'apps', eyebrow: 'The apps', title: 'Tools a team can keep', cls: 'apps-band', aside: html`<p class="actions">${button(at(ctx, 'apps?scope=work'), 'Every work story', { look: 'link' })}</p>` }, html`<div class="shots shots-3 rail">${shotsOf(ctx, shown, 3)}</div>`)}

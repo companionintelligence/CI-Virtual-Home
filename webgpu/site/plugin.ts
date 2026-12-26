@@ -143,6 +143,7 @@ export function site(): Plugin {
         const file = join(out, path.includes('..') ? '/' : path);
         if (path !== '/' && path.endsWith('.html')) return move(res, path.replace(/(index)?\.html$/, '') + url.search);
         if (extname(path) && existsSync(file) && statSync(file).isFile()) return sendFile(req, res, file);
+        if (path !== '/' && path.endsWith('/') && existsSync(`${file.replace(/\/$/, '')}.html`)) return move(res, path.slice(0, -1) + url.search);
         const page = path === '/' ? join(out, 'index.html') : `${file.replace(/\/$/, '')}.html`;
         if (existsSync(page)) return send(res, 200, TYPES['.html'], readFileSync(page, 'utf8'));
         const missing = join(out, '404.html');

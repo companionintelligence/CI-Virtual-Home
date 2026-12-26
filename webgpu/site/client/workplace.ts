@@ -1,4 +1,4 @@
-// One office and one desk at a time, with the chosen story told in its place in the list. ?space=<office>&app=<app> says which, as it always has.
+// One office and one desk at a time, with the chosen story told in its place in the list. ?space=<office>&app=<app> says which, or ?space=<office>&desk=<desk> with no story open.
 import { listing } from '../../../assets/story/app-stories.ts';
 import type { AppStory, Directory } from '../../../assets/story/app-stories.ts';
 import { useFor } from '../text.ts';
@@ -12,11 +12,13 @@ if (rooms && bar) {
   const title = document.title;
   let told: { row: Element; story: HTMLElement } | undefined, data: Directory | undefined;
 
-  const forget = (): void => { told?.story.remove(); told?.row.removeAttribute('aria-current'); told = undefined; };
-  function show(space: string, desk?: string, app?: string): void {
+  /** Says to a screen reader whether the story of a row is open. */
+  const opened = (row: Element, open: boolean): void => one('a[data-story]', row)!.setAttribute('aria-expanded', String(open));
+  const forget = (): void => { if (told) { told.story.remove(); told.row.removeAttribute('aria-current'); opened(told.row, false); } told = undefined; };
+  function show(space: string, desk?: string, app?: string, pressed = false): void {
     const room = offices.find(o => o.dataset.space === space) ?? offices[0];
     const chosen = app ? link(room, app) : null;
-    const station = chosen?.closest<HTMLElement>('.desk')?.dataset.station ?? desk ?? one('.desks', room)!.dataset.desk;
+    const station = chosen?.closest<HTMLElement>('.desk')?.dataset.station ?? tabs.find(t => t.dataset.stationButton === desk && one(`.desk[data-station="${desk}"] li`, room))?.dataset.stationButton ?? one('.desks', room)!.dataset.desk;
     for (const o of offices) o.toggleAttribute('data-open', o === room);
     for (const d of all('.desk', room)) d.toggleAttribute('data-open', d.dataset.station === station);
     for (const t of tabs) {
@@ -30,27 +32,29 @@ if (rooms && bar) {
     document.title = chosen ? `${chosen.closest('li')!.querySelector('b')!.textContent} · ${name} · Companion` : title;
     const door = one<HTMLAnchorElement>('.workroom-pic .btn', room)!;
     door.href = `./tour?${new URLSearchParams({ office: room.dataset.space!, ...(app && chosen && { app }) })}`;
-    if (chosen) void tellIt(chosen);
+    if (chosen) void tellIt(chosen, pressed);
   }
-  async function tellIt(chosen: HTMLAnchorElement): Promise<void> {
+  async function tellIt(chosen: HTMLAnchorElement, pressed: boolean): Promise<void> {
     const row = chosen.closest('li')!, story = make('div', { class: 'desk-story' });
     row.setAttribute('aria-current', 'true');
+    opened(row, true);
     told = { row, story };
     data ??= await directory().catch(() => undefined);
     const s: AppStory | undefined = data?.stories.find(x => x.id === chosen.dataset.story);
     if (told?.row !== row) return;
-    if (!s || !data) { story.append(make('p', { class: 'small' }, 'This story could not load. The Companion Hub store has the app’s listing.')); row.append(story); return; }
+    if (!s || !data) { story.append(make('p', { class: 'small' }, 'This story could not load. The Companion Hub store has the app’s listing.'), make('p', { class: 'actions' }, away(listing(chosen.dataset.story!), 'View the listing', `Open ${one('b', row)!.textContent} in the Companion Hub store`, 'btn btn-secondary btn-small'))); row.append(story); return; }
     story.append(...tell(s, data.checked, true));
     row.append(story);
+    if (pressed && story.getBoundingClientRect().top > Math.min(innerHeight, row.closest('.desks')!.getBoundingClientRect().bottom) - 100) row.scrollIntoView({ block: 'nearest' });
   }
   const go = (space: string, desk?: string, app?: string): void => {
     const url = new URL(location.href);
     url.searchParams.set('space', space);
-    if (app) url.searchParams.set('app', app); else url.searchParams.delete('app');
-    history.pushState(null, '', url);
-    show(space, desk, app);
+    for (const [key, value] of [['app', app], ['desk', app ? undefined : desk]] as const) if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+    if (url.href !== location.href) history.pushState(null, '', url);
+    show(space, desk, app, true);
   };
-  const read = (): void => { const q = new URLSearchParams(location.search); show(q.get('space') ?? '', undefined, q.get('app') ?? undefined); };
+  const read = (): void => { const q = new URLSearchParams(location.search); show(q.get('space') ?? '', q.get('desk') ?? undefined, q.get('app') ?? undefined); };
   const here = (): string => offices.find(o => o.hasAttribute('data-open'))!.dataset.space!;
 
   /** A row keeps its place on the screen when a story above it closes. */
@@ -62,6 +66,7 @@ if (rooms && bar) {
   }
 
   rooms.setAttribute('data-one', '');
+  for (const row of all('.desk li', rooms)) opened(row, false);
   for (const d of doors) d.addEventListener('click', (e) => { if (plainClick(e)) { e.preventDefault(); go(d.dataset.go!); } });
   for (const t of tabs) t.onclick = () => go(here(), t.dataset.stationButton);
   rooms.addEventListener('click', (e) => {
@@ -73,8 +78,8 @@ if (rooms && bar) {
   });
   const share = one<HTMLButtonElement>('[data-share]', bar)!;
   share.onclick = async () => {
-    const app = new URLSearchParams(location.search).get('app');
-    const address = app ? new URL(`./s/${encodeURIComponent(app)}`, location.href).href : new URL(`./workplace?space=${here()}`, location.href).href;
+    const app = told && one('a[data-story]', told.row)?.dataset.story, desk = tabs.find(t => t.getAttribute('aria-pressed') === 'true')!.dataset.stationButton;
+    const address = new URL(app ? `./s/${encodeURIComponent(app)}` : `./workplace?space=${here()}&desk=${desk}`, location.href).href;
     try { await navigator.clipboard.writeText(address); share.textContent = 'Copied'; setTimeout(() => { share.textContent = 'Copy scene link'; }, 2500); } catch { prompt('Copy the scene link', address); }
   };
   /** The app a shared link named, before anything else on the page: its name, what it does, its place in the store. */

@@ -54,7 +54,7 @@ A link to a page shows a JPEG of 1200 by 630: the home's or the family's from `p
 
 They are public, as they were on the site before. The owner decided so on 25 December 2026. `OFFICES_PUBLIC` in `data/status.ts` is `true`, and with it the offices have their link in the header and footer, a band on the front page, their stories in the list of apps, and `/workplace` in the sitemap.
 
-- `/workplace?space=<office>&app=<app>` opens an office at one of its apps. `/s/<app>` leads there from the films, so the row of that app is brought to the top of the screen with its story open. It stays in its place when a story above it closes.
+- `/workplace?space=<office>&app=<app>` opens an office at one of its apps, and `&desk=<desk>` at a desk with no story open. `/s/<app>` leads there for every app whose story is set in an office, so the row of that app is brought to the top of the screen with its story open. It stays in its place when a story above it closes.
 - An office belongs to a company, not to a family. The labels a page owes (`fine`: `fictional-family`, `fictional-company` or both) say whom it shows. Its gold bar, the captions under its screenshots and the heading in its footer follow from them (`shows()` in `components/layout.ts`).
 - The front page, the list of apps and the 404 page show both, so every sentence on them has to fit a home and an office.
 

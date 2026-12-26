@@ -10,6 +10,8 @@
 .hero-more { gap: 0 18px; margin-bottom: -4px; } .hero-more .btn { font-size: .9rem; }
 .first-stage { align-self: center; }
 .first-stage > .orbit { width: 116%; max-width: none; left: 50%; top: 46%; translate: -50% -50%; opacity: .6; }
+/* Where the picture comes under the buttons, no dot wanders behind their words. */
+@media (max-width: 900px) { .missing .orbit :is(.orbit-turn, .orbit-back) { display: none; } }
 .facts { display: flex; flex-wrap: wrap; gap: 6px 0; font-size: .9rem; color: var(--vh-ink); font-weight: 600; }
 .facts li + li { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--vh-brass); }
 @media (max-width: 640px) { .place { padding-top: 24px; } .first-head { gap: 16px; } .place .display::after { margin-top: 18px; } .hero-more { display: none; } .hero-view { aspect-ratio: 5 / 4; } .place .toy-view { aspect-ratio: 5 / 4; } .hero-frame::before { inset: -8px 8px 60px -8px; } }

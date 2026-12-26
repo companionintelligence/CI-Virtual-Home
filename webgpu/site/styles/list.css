@@ -108,7 +108,8 @@ html:not(.js) .story-card { content-visibility: auto; contain-intrinsic-size: au
 /* With the script: one office, and one desk of it, at a time. */
 .workrooms[data-one] .workroom:not([data-open]) { display: none; }
 .workrooms[data-one] .workroom { grid-template: 'pic text' auto 'pic desks' auto 'rent desks' 1fr / minmax(0, 7fr) minmax(0, 5fr); row-gap: 22px; }
-.workrooms[data-one] .desks { grid-template-columns: 1fr; max-height: 640px; overflow-y: auto; margin-left: -16px; padding: 0 10px 24px 16px; mask-image: linear-gradient(#000 calc(100% - 32px), transparent); scrollbar-width: thin; scrollbar-color: var(--vh-brass) transparent; }
+.workrooms[data-one] .desks { grid-template-columns: 1fr; max-height: 640px; overflow-y: auto; margin-left: -16px; padding: 0 10px 24px 16px; mask-image: linear-gradient(#000 calc(100% - 32px), transparent); scrollbar-width: thin; scrollbar-color: var(--vh-brass) transparent; scroll-padding-top: 56px; }
+.workrooms[data-one] .row-store { display: none; } .row-store { position: relative; z-index: 1; } .row-store a { display: inline-flex; align-items: center; min-height: 44px; }
 .workrooms[data-one] .desk:not([data-open]) { display: none; }
 .workrooms[data-one] .desk h3 { position: sticky; top: 0; z-index: 2; background: #f9f5f3; }
 /* The script keeps the chosen row in its place. A browser that holds on to what is under it, a later row or the next part of the page, would push it away when its story comes. */
