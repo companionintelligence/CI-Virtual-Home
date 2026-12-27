@@ -116,6 +116,7 @@ export class XRManager implements Disposable {
       // From here the visit decides when it gets light.
       dark = false;
       this.visit = new Visit({ renderer, scene, camera, session, mode, fade, colors, start, knowsFloor, site: navigation.site,
+        pick: (origin, direction) => navigation.pick(origin, direction),
         opened: () => navigation.opened, open: hooks.open ? (view, atOnce) => hooks.open!(view, atOnce) : null,
         panel: () => hooks.panel?.() ?? { title: '', rows: [] }, press: (id) => hooks.press?.(id), relieve: (step) => hooks.relieve?.(step), exit: () => void this.exit() });
       fade.setImmersive(true);

@@ -22,7 +22,7 @@ export { COURT, OUTSIDE } from './homes/build/kit';
 export { findWalls } from './homes/build/walls';
 
 /** `quality` is 1 on a desktop; phones and headsets get fewer facets on round things. */
-export function planHome(spec: HomeSpec, texelsPerMetre: number = OCCLUSION_DEFAULTS.texelsPerMetre, quality = 1): HomePlan {
+export function planHome(spec: HomeSpec, texelsPerMetre: number = OCCLUSION_DEFAULTS.texelsPerMetre, quality = 1, extend?: (h: Build, ground: HillsidePlan, bounds: Aabb) => void): HomePlan {
   const b = new MeshBuilder(quality), ceiling = spec.ceilingHeight, court = courtOf(spec), ground = landOf(spec), pool = spec.pool, reach = pool ? poolReach(pool.rect, pool.infinityEdge) : null;
   const outdoorZone = (x: number, z: number): Zone => (court.some((r) => inside(r, x, z, 0.3)) || (reach !== null && inside(reach, x, z, 0.3)) ? COURT : OUTSIDE);
   const h: Build = {
@@ -65,6 +65,7 @@ export function planHome(spec: HomeSpec, texelsPerMetre: number = OCCLUSION_DEFA
     min: [Math.min(...covered.map((r) => r.x)), Math.min(-1.2, ...spec.beds.map((o) => o.y - o.drop)), Math.min(...covered.map((r) => r.z))],
     max: [Math.max(...covered.map(right)), Math.max(...spec.roofs.map((r) => ceiling + 0.02 + r.raise + r.thickness)), Math.max(...covered.map(bottom))],
   };
+  extend?.(h, ground, bounds);
   const storeys = [{ name: 'Ground floor', levels: [0], names: ['Ground floor'], floor: 0, ceiling, outline: spec.rooms.map((r) => r.rect) }];
   return {
     id: spec.id, name: spec.name, seed: spec.seed, ...packBatches(b, rooms, { texelsPerMetre, poolZones: water ? [water.zone] : [], luminaires: h.luminaires, storeys, lot: ground.plot }), storeys, rooms, openings: h.openings, luminaires: h.luminaires, glazing: h.glazing,

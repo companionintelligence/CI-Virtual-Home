@@ -21,6 +21,8 @@ const PATCH = 74, FAR = 1360;
 export const LOW = -0.35;
 
 class Sheet {
+  constructor(private readonly reclaimed?: HillsidePlan['reclaimed']) {}
+
   readonly positions: number[] = []; readonly normals: number[] = []; readonly tangents: number[] = []; readonly uvs: number[] = []; readonly kinds: number[] = []; readonly indices: number[] = [];
   get count(): number { return this.positions.length / 3; }
 
@@ -32,6 +34,18 @@ class Sheet {
   /** Gives the vertices from `first` on smooth normals from their triangles from `start` on. */
   shade(first: number, start: number): void {
     const { positions: p, indices } = this, n = this.count - first, sum = new Float64Array(n * 3);
+    // Sink the whole face before computing normals. Coarse triangles can cross a path with all three corners outside it.
+    if (this.reclaimed) for (let t = start; t < indices.length; t += 3) {
+      const a = indices[t]! * 3, b = indices[t + 1]! * 3, c = indices[t + 2]! * 3;
+      const left = Math.min(p[a]!, p[b]!, p[c]!), right = Math.max(p[a]!, p[b]!, p[c]!);
+      const front = Math.min(p[a + 2]!, p[b + 2]!, p[c + 2]!), back = Math.max(p[a + 2]!, p[b + 2]!, p[c + 2]!);
+      for (const { rect: { x, z, w, d }, y } of this.reclaimed) {
+        if (left > x + w || right < x || front > z + d || back < z) continue;
+        p[a + 1] = Math.min(y, p[a + 1]!);
+        p[b + 1] = Math.min(y, p[b + 1]!);
+        p[c + 1] = Math.min(y, p[c + 1]!);
+      }
+    }
     for (let t = start; t < indices.length; t += 3) {
       const a = indices[t]! * 3, b = indices[t + 1]! * 3, c = indices[t + 2]! * 3, ux = p[b]! - p[a]!, uy = p[b + 1]! - p[a + 1]!, uz = p[b + 2]! - p[a + 2]!, vx = p[c]! - p[a]!, vy = p[c + 1]! - p[a + 1]!, vz = p[c + 2]! - p[a + 2]!;
       const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -70,7 +84,7 @@ function along(coast: Coast, quality: number, to: number, share = 1): number[] {
 
 /** `quality` is 1 on a desktop and about 0.5 on phones and headsets. */
 export function coastMesh(plan: HillsidePlan, quality: number): CoastMesh {
-  const coast = coastOf(plan), s = new Sheet(), noise = new PlaneNoise(plan.seed + 5), { ground, inland } = coast, grown = 0.074 / quality ** 0.75;
+  const coast = coastOf(plan), s = new Sheet(plan.reclaimed), noise = new PlaneNoise(plan.seed + 5), { ground, inland } = coast, grown = 0.074 / quality ** 0.75;
   /** Metres the strip along the cliffs reaches inland, over which the coarser hill sinks under it. */
   const hem = (x: number): number => Math.max(14, Math.hypot(x, coast.rim(x)) * grown * 2.3), cut: number[] = [];
   const hill = (x: number, z: number, sunk = 0): number => {
@@ -140,7 +154,7 @@ const FINE = 0.6;
 
 /** The land that a home stands on, by itself, up to straight edges. */
 export function plotMesh(plan: HillsidePlan): PlotMesh {
-  const { x, z, w, d } = plan.plot, { ground } = coastOf(plan), s = new Sheet(), columns = Math.ceil(w / FINE), rows = Math.ceil(d / FINE);
+  const { x, z, w, d } = plan.plot, { ground } = coastOf(plan), s = new Sheet(plan.reclaimed), columns = Math.ceil(w / FINE), rows = Math.ceil(d / FINE);
   for (let j = 0; j <= rows; j++) for (let i = 0; i <= columns; i++) { const px = i === columns ? x + w : x + w * i / columns, pz = j === rows ? z + d : z + d * j / rows; s.put(px, ground(px, pz), pz, px, -pz); }
   s.weave(0, columns + 1, rows + 1);
   s.shade(0, 0);

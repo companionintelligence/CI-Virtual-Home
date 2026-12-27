@@ -1,3 +1,5 @@
+import { district } from '../harbour/layout';
+import type { Harbour } from '../harbour/Harbour';
 import { Engine } from '../core/Engine';
 import type { TierStore } from '../core/QualityManager';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
@@ -48,6 +50,7 @@ const tell = (message: string): void => { if (window.parent !== window) window.p
 
 /** The page: reads its address, builds what it asks for, and keeps the home, the controls and the story in step. */
 export class App implements Disposable {
+  private harbour?: Harbour;
   readonly engine: Engine;
   readonly session: HomeSession;
   hud: StudioHUD | null = null;
@@ -175,11 +178,11 @@ export class App implements Disposable {
     this.scope.defer(() => window.clearInterval(where));
   }
 
-  get name(): string { const { showing } = this; return showing.kind === 'own' ? showing.name : showing.kind === 'coastal' ? COASTAL : this.cover.nameOf(showing.id) ?? this.stories?.places.find((p) => p.id === showing.id)?.name ?? COASTAL; }
+  get name(): string { const { showing } = this; return showing.kind === 'own' ? showing.name : showing.kind === 'coastal' ? (this.harbour ? 'Lantern Quay' : COASTAL) : this.cover.nameOf(showing.id) ?? this.stories?.places.find((p) => p.id === showing.id)?.name ?? COASTAL; }
   /** The home or office on show, when it is one of the site's. */
   get id(): string | null { return this.showing.kind === 'home' || this.showing.kind === 'office' ? this.showing.id : null; }
 
-  dispose(): void { this.turn++; this.sent?.abort(); this.scope.dispose(); }
+  dispose(): void { this.harbour?.dispose(); this.turn++; this.sent?.abort(); this.scope.dispose(); }
 
   /** Shows what an address asks for. */
   async follow(address: Address): Promise<void> {
@@ -241,11 +244,12 @@ export class App implements Disposable {
 
   /** The work of it, up to the home on screen. It stops without a word when something else is asked for on the way. */
   private async raise(showing: Showing, place: Place | undefined, address: Address | null, turn: number): Promise<void> {
-    const { cover, session } = this, id = 'id' in showing ? showing.id : null, own = showing.kind === 'own', what = whatOf(showing), name = own ? showing.name : showing.kind === 'coastal' ? COASTAL : place?.name ?? cover.nameOf(id!);
+    const quay = showing.kind === 'coastal' && !address?.embed ? district() : undefined;
+    const { cover, session } = this, id = 'id' in showing ? showing.id : null, own = showing.kind === 'own', what = whatOf(showing), name = own ? showing.name : quay ? 'Lantern Quay' : showing.kind === 'coastal' ? COASTAL : place?.name ?? cover.nameOf(id!);
     // A file is checked before anything on show is taken away for it.
     if (!own) { this.planner.warm(id ?? 'coastal-hillside'); this.leave(); cover.show(id ?? 'coastal-hillside', name, what); cover.progress('Drawing the plan', 0.08); }
     const story = place && !readAddress(location.search).embed ? loadStory(place.story).catch(() => null) : Promise.resolve(null);
-    const light = own ? null : this.sendForLight(id ?? 'coastal-hillside');
+    const light = own || quay ? null : this.sendForLight(id ?? 'coastal-hillside');
     const planned = await this.planner.plan({ ...await this.request(showing), land: session.features.terrainDetail / 176 }, (sown) => { this.nursery.order(needsOf(sown, session.features)); });
     if (turn !== this.turn) return;
     if (own) { this.leave(); cover.show(null, name, what); }
@@ -253,14 +257,14 @@ export class App implements Disposable {
     if (address && address.time !== null) { this.chosen = true; session.setTime(address.time, false); } else if (!this.chosen && !own) session.setTime(id ? 'bright-midday' : 'golden-hour', false);
     cover.progress('Building the rooms', 0.24);
     await painted();
-    if (showing.kind === 'coastal' && innerHeight > innerWidth) planned.plan.viewpoint = COASTAL_UPRIGHT;
+    if (!quay && showing.kind === 'coastal' && innerHeight > innerWidth) planned.plan.viewpoint = COASTAL_UPRIGHT;
     const { plan } = planned;
     this.nursery.order(needsOf(plan, session.features));
     const [{ now, later }, models] = await Promise.all([light ? receive(light, (file) => this.planner.unpack(file, plan), this.frugal) : { now: null, later: null }, this.furnish(showing, plan), this.nursery.ready()]);
     if (turn !== this.turn) { models?.dispose(); return; }
     if (!later) this.sent?.abort();
     const room = session.immersive ? null : roomOf(plan, address), view = viewInto(plan, address?.view ?? WHOLE, room), within = room !== null && view.mode === 'whole';
-    const fresh = first(), apart = fresh && !!address && !leadsOn(address) && view.mode === 'whole' && !within && !address.embed && !session.immersive && !calm();
+    const fresh = first(), apart = !quay && fresh && !!address && !leadsOn(address) && view.mode === 'whole' && !within && !address.embed && !session.immersive && !calm();
     await session.show(planned, { light: lightOf(now, plan), models, view: apart ? { mode: 'floors' } : view, progress: (share) => { if (turn === this.turn) cover.progress(share < 0.36 ? 'Building the rooms' : 'Lighting the rooms', 0.24 + share * 0.76); } });
     const told = await story;
     if (turn !== this.turn) return;
@@ -272,6 +276,12 @@ export class App implements Disposable {
     const inside = within && await session.begin(room);
     if (turn !== this.turn) return;
     this.began = inside ? room!.id : null;
+    if (quay && address?.people !== false) {
+      const { Harbour } = await import('../harbour/Harbour');
+      if (turn !== this.turn) return;
+      this.harbour = new Harbour(session, this.engine, quay);
+      if (!within && view.mode === 'whole' && !session.immersive) this.harbour.arrive();
+    }
     if (calm()) this.tour?.present();
     if (session.view.mode !== 'whole') this.views.arrive(apart ? ASIDE : 0);
     await painted();
@@ -348,7 +358,7 @@ export class App implements Disposable {
     this.marks?.setHome(plan, moments, (story?.people ?? []).filter((p) => moments.some((m) => m.person === p.id)));
   }
 
-  private leave(): void { this.sent?.abort(); this.company?.leave(); this.theatre?.leave(); this.views.leave(); this.things?.dispose(); this.hours?.dispose(); this.things = this.hours = null; this.tour?.dispose(); this.tour = null; this.beat = this.began = null; this.hud?.panels.close(); }
+  private leave(): void { this.harbour?.dispose(); this.harbour = undefined; this.sent?.abort(); this.company?.leave(); this.theatre?.leave(); this.views.leave(); this.things?.dispose(); this.hours?.dispose(); this.things = this.hours = null; this.tour?.dispose(); this.tour = null; this.beat = this.began = null; this.hud?.panels.close(); }
 
   /** The dock's tour button. */
   private tell(): void {
@@ -357,7 +367,7 @@ export class App implements Disposable {
   }
 
   private async request(showing: Showing): Promise<PlanRequest> {
-    if (showing.kind === 'coastal') return { kind: 'coastal', options: {} };
+    if (showing.kind === 'coastal') return { kind: 'coastal', source: readAddress(location.search).embed ? undefined : district(), options: {} };
     if (showing.kind === 'own') return { kind: 'custom', source: showing.source, options: {} };
     if (showing.kind === 'office') return { kind: 'office', source: showing.id, options: {} };
     const answer = await fetch(`homes/${showing.id}.json`);
@@ -384,9 +394,10 @@ export class App implements Disposable {
       ...(things?.caption ?? told?.caption ? { caption: things?.caption ?? told!.caption! } : {}), ...(told ? { dock: told.items } : {}),
     };
     const more = this.company?.extend(content) ?? content;
-    return this.theatre?.extend(more) ?? more;
+    return this.harbour?.extend(more) ?? this.theatre?.extend(more) ?? more;
   }
   private press(id: string): void {
+    if (this.harbour?.press(id)) return;
     const [kind, what = ''] = [id.slice(0, id.indexOf(':')), id.slice(id.indexOf(':') + 1)], preset = PRESETS.find((p) => p.id === what);
     if (kind === 'scene') this.theatre?.press(id);
     else if (kind === 'tour') this.tour?.press(id);

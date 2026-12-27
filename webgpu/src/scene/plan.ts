@@ -114,6 +114,8 @@ export interface GroundCut { outline: Vec2[]; y: number; bank: number; /** How m
 /** The land, as data both threads can turn into the same height function. */
 export type GroundPlan = HillsidePlan | LotPlan;
 export interface HillsidePlan {
+  /** Maximum elevations for coastal faces and beach rocks beneath reclaimed land. */
+  reclaimed?: { rect: Rect; y: number }[];
   kind: 'hillside'; seed: number; slope: number; seaLevel: number; hills: number; /** Where the level ground ends and the hill falls away to the south, from west to east. */ brow: Vec2[]; /** Kept level under the home. */ level: Rect[]; /** And under its terraces, beds and gravel, which one stands on at `y`. */ paved: { rect: Rect; y: number }[];
   /** Ground at `y`, easing into the hill over `soft` metres. */ pads: { rect: Rect; y: number; soft: number }[]; /** Ground is held under `y` here. */ dug: { rect: Rect; y: number }[]; /** Drives and paths, which nothing grows on. */ ways: Way[]; coast: CoastPlan;
   /** What of the hill comes along when the home is a model in someone's room. */ plot: Rect;

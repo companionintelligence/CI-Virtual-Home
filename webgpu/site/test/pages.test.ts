@@ -156,7 +156,7 @@ describe('the head of a page', () => {
 
 describe('links', () => {
   /** What the 3D player and the pages read from an address. */
-  const TOUR = new Set(['home', 'office', 'family', 'beat', 'scene', 'member', 'app', 'entry', 'tod', 'embed', 'view', 'storey', 'room']);
+  const TOUR = new Set(['harbour', 'home', 'office', 'family', 'beat', 'scene', 'member', 'app', 'entry', 'tod', 'embed', 'view', 'storey', 'room']);
   const problem = (href: string, route: string): string | null => {
     const url = new URL(href, SITE + (route === '404' ? '' : route));
     if (url.protocol === 'mailto:') return null;
@@ -165,6 +165,7 @@ describe('links', () => {
     const at = decodeURIComponent(url.pathname.slice(1)), q = url.searchParams, hash = decodeURIComponent(url.hash.slice(1));
     if (at === 'tour') {
       for (const key of q.keys()) if (!TOUR.has(key)) return `the player does not read ${key}`;
+      if (q.has('harbour')) return /^harbour=(city|village)$/.test(q.toString()) ? null : 'no such harbour entrance';
       if (q.has('scene') && !actOf(q.get('office') ?? q.get('home') ?? '').scenes.some(t => t.id === q.get('scene'))) return 'no such scene';
       if (q.has('office')) return offices.some(o => o.id === q.get('office')) ? null : 'no such office';
       const home = homes.find(h => h.id === q.get('home'));
@@ -199,6 +200,12 @@ describe('links', () => {
     ...['srcset', 'imagesrcset'].flatMap(key => t.at[key]?.split(', ').map(s => s.split(' ')[0]) ?? []),
   ]);
 
+  test('the harbour opens from the front page and only accepts its own districts', () => {
+    expect(tags.get('')!.some(t => t.at.href === './tour?harbour=village')).toBe(true);
+    expect(problem('./tour?harbour=city','')).toBeNull();
+    expect(problem('./tour?harbour=lost','')).toBeTruthy();
+    expect(problem('./tour?harbour=village&office=unknown','')).toBeTruthy();
+  });
   test.each([...pages.keys()])('/%s leads nowhere wrong', (route) => {
     const wrong = [...new Set(addresses(route))].map(a => [a, problem(a, route)]).filter(([, why]) => why);
     expect(wrong).toEqual([]);

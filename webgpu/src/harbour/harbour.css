@@ -1,0 +1,252 @@
+.quay {
+  --paper: #f9f3e4;
+  --muted: #d3dbd4;
+  --sun: #ffda91;
+  position: fixed;
+  z-index: 8;
+  right: max(env(safe-area-inset-right), 18px);
+  top: max(calc(env(safe-area-inset-top) + 74px), 12vh);
+  width: min(324px, calc(100vw - 36px));
+  max-height: calc(100dvh - 180px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  box-shadow:
+    0 8px 32px #0b1f2947,
+    0 2px 5px #05171a36;
+  border: 1px solid #fff3;
+  border-radius: 16px;
+  background: linear-gradient(125deg, #112e32f5, #11212bed);
+  color: var(--paper);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  text-align: left;
+  color-scheme: dark;
+  touch-action: pan-y;
+  pointer-events: auto;
+  user-select: text;
+}
+.quay [hidden],
+.quay[hidden],
+body:has(dialog[open]) .quay {
+  display: none;
+}
+.quay :is(button, input) {
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  display: block;
+  font: inherit;
+  color: inherit;
+  min-height: 41px;
+  padding: 8px 11px;
+  background: #ecffff0d;
+  cursor: pointer;
+  text-align: left;
+  letter-spacing: normal;
+  touch-action: manipulation;
+}
+.quay button:hover {
+  background: #ffffff20;
+}
+.quay button:focus-visible,
+.quay input:focus {
+  outline: 2px solid var(--sun);
+  outline-offset: -2px;
+}
+.quay .quay-head {
+  position: sticky;
+  top: 0;
+  background: #132d31;
+  display: flex;
+  width: 100%;
+  gap: 14px;
+  align-items: center;
+  font-weight: 660;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 0;
+}
+.quay-head i {
+  font: 18px/1 system-ui;
+  margin-top: 5px;
+}
+.quay-time {
+  margin-left: auto;
+  color: var(--sun);
+  font:
+    500 13px ui-monospace,
+    monospace;
+}
+.quay.compact {
+  width: auto;
+}
+.quay.compact i {
+  transform: rotate(180deg);
+  margin-top: -4px;
+}
+.quay section {
+  padding: 0 15px 15px;
+}
+.quay nav {
+  display: flex;
+  border-block: 1px solid #ffffff29;
+}
+.quay nav button {
+  flex: 1;
+  text-align: center;
+  padding: 7px 0;
+  min-height: 40px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  border-radius: 0;
+}
+.quay nav button[aria-pressed='true'] {
+  color: var(--sun);
+  box-shadow: inset 0 -2px var(--sun);
+}
+.quay h2 {
+  font:
+    normal 23px/1.1 Georgia,
+    serif;
+  color: var(--paper);
+  margin: 16px 0 7px;
+}
+.quay p,
+.quay-output,
+.quay article {
+  color: var(--muted);
+  white-space: pre-line;
+  margin: 8px 0 13px;
+  overflow-wrap: anywhere;
+}
+.quay p::first-letter {
+  text-transform: uppercase;
+}
+.quay-output:not(:empty) {
+  padding-left: 11px;
+  border-left: 2px solid var(--sun);
+  color: var(--paper);
+}
+.quay-output:empty {
+  display: none;
+}
+.quay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.quay-actions button {
+  flex: auto;
+  font-size: 13px;
+  text-align: center;
+}
+.quay-actions button:only-child,
+.quay-actions > button[data-act='start'],
+.quay-actions > button[data-act^='choose:'],
+.quay-actions > button[data-act^='select:'] {
+  width: 100%;
+}
+.quay-actions > button[data-act='start'],
+.quay-actions > button[data-act='restart'],
+.quay-actions > button[data-act^='go:']:first-child:nth-last-child(2),
+.quay form button {
+  background: var(--sun);
+  color: #14272b;
+  font-weight: 650;
+}
+.quay form {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+.quay input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  cursor: text;
+  color: white;
+  background: #0002;
+}
+.quay article {
+  font-size: 13px;
+  width: 100%;
+  border-top: 1px solid #fff3;
+  padding-top: 9px;
+  margin: 0;
+}
+.quay article button {
+  display: inline-block;
+  margin: 6px 4px 0 0;
+}
+.quay article button:first-child {
+  display: block;
+}
+.quay .quay-head:hover {
+  background: #193f43;
+}
+.quay progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 4px 0 12px;
+  accent-color: var(--sun);
+}
+.quay .quay-actions > button[data-act^='choose:'] {
+  border-color: #ffda91ad;
+  color: var(--sun);
+  font-weight: 600;
+}
+.quay button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+body:has([data-photo]) .quay {
+  display: none;
+}
+@media (min-width: 768px) and (min-height: 521px) {
+  .quay {
+    left: max(18px, env(safe-area-inset-left));
+    right: auto;
+    top: 86px;
+    max-height: calc(100dvh - 176px);
+    width: min(324px, 26vw);
+  }
+}
+@media (max-width: 767px), (max-height: 520px) {
+  .quay {
+    right: max(env(safe-area-inset-right), 11px);
+    top: calc(env(safe-area-inset-top) + 65px);
+    max-height: calc(100dvh - 155px);
+    width: min(300px, calc(100vw - 22px));
+  }
+  .quay .quay-head {
+    padding-block: 10px;
+  }
+  .quay form {
+    position: sticky;
+    bottom: 0;
+    background: #11282c;
+    padding: 5px 0;
+  }
+  .quay.rehearsing p {
+    font-size: 13px;
+    margin-block: 6px;
+  }
+  .quay.rehearsing h2 {
+    display: none;
+  }
+  .quay h2 {
+    font-size: 20px;
+  }
+  .quay button {
+    min-height: 44px;
+  }
+}
+@media (max-height: 460px) {
+  .quay {
+    top: 12px;
+    max-height: calc(100dvh - 96px);
+  }
+}

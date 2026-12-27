@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { shares } from './scripts/shares/plugin.ts';
 import { site } from './site/plugin';
+import { harbourChat } from './harbourChat.ts';
 
 /**
  * three builds shaders for 8 ms and then waits for the next frame, so more than half of the time goes by unused. A home is built behind a cover, whose bar needs no more than a step now and then.
@@ -21,7 +22,7 @@ const longerSlices = (): Plugin => ({
 export default defineConfig({
   base: './',
   // The pages around the player: written by site/ from the repository's own data.
-  plugins: [longerSlices(), site()],
+  plugins: [harbourChat(), longerSlices(), site()],
   // Addons import 'three', which is a second, WebGL-only build of the library; everything here uses the WebGPU one.
   resolve: { alias: [
     { find: /^three$/, replacement: 'three/webgpu' },
