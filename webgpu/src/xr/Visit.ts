@@ -1,6 +1,6 @@
 import { Vector3, type Color, type Node, type PerspectiveCamera, type Scene, type Texture, type Vector4, type WebGPURenderer } from 'three/webgpu';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
-import type { Opened, Place, Vehicle } from '../navigation/NavigationController';
+import type { Opened, PickListener, Place, Vehicle } from '../navigation/NavigationController';
 import { clamp, facing, type Pose } from '../navigation/pose';
 import { sectionOf } from '../navigation/section';
 import type { Site } from '../navigation/Site';
@@ -28,6 +28,7 @@ export interface VisitOptions {
   /** The home while it is taken apart, and a way to show it another way, where there is one. */ opened(): Opened | null; open: ((view: HomeView, atOnce: boolean) => void) | null;
   panel(): PanelContent;
   press(id: string): void;
+  pick?: PickListener;
   relieve(step: number): void;
   exit(): void;
 }
@@ -85,7 +86,15 @@ export class Visit implements Vehicle, Disposable {
     scene.add(rig.group, rig.tools, fade.mesh);
     this.scope.defer(() => { rig.release(); fade.mesh.removeFromParent(); parent?.add(camera); if (!this.lit) void fade.in(0); });
     this.pointers = this.scope.own(new Pointers(session, () => this.space));
-    this.locomotion = this.scope.own(new LocomotionController({ rig, fade, scene, calm, passthrough: mode === 'ar', pulse: (p, strength, ms) => this.pointers.pulse(p, strength, ms) }));
+    this.locomotion = this.scope.own(new LocomotionController({
+      rig, fade, scene, calm, passthrough: mode === 'ar', pulse: (p, strength, ms) => this.pointers.pulse(p, strength, ms),
+      pick: (origin, direction) => {
+        if (!options.pick?.(origin, direction)) return false;
+        this.panel.toggle(true);
+        this.asked = Infinity;
+        return true;
+      },
+    }));
     this.locomotion.site = this.site;
     this.panel = this.scope.own(new XRPanel(rig.tools, options.colors));
     this.scope.defer(() => { for (const seen of this.seen.values()) release(seen); });

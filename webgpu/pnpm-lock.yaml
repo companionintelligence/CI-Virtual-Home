@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@opencompanion/harbour':
+        specifier: link:./vendor/opencompanion-harbour
+        version: link:vendor/opencompanion-harbour
       three:
         specifier: 0.188.0
         version: 0.188.0

@@ -1,10 +1,11 @@
 import { Vector3, type Object3D } from 'three/webgpu';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { FloorMarker } from '../navigation/FloorMarker';
+import type { PickListener } from '../navigation/NavigationController';
 import { approach, clamp } from '../navigation/pose';
 import type { Site } from '../navigation/Site';
 import type { Vec3 } from '../scene/geometry/MeshBuilder';
-import { aim, SnapTurn, type Aim } from './aim';
+import { aim, blind, SnapTurn, type Aim } from './aim';
 import type { Fade } from './Fade';
 import type { Pointer } from './Pointers';
 import type { Rig } from './Rig';
@@ -22,6 +23,7 @@ export interface LocomotionOptions {
   /** The real room is in sight, which keeps its own floor and shows its own walls. */ passthrough: boolean;
   calm: boolean;
   pulse(pointer: Pointer, strength: number, ms: number): void;
+  pick?: PickListener;
 }
 
 /** The ground of a bank that is too steep to be led to, under someone who walks up it on their own legs. Down one they stay as high as they were, as at the edge of a floor. */
@@ -76,7 +78,12 @@ export class LocomotionController implements Disposable {
     const { aiming } = this;
     if (!aiming || aiming.stick || aiming.pointer !== pointer) return;
     // Fingers touch by accident; a look with a pinch is meant.
-    if (pointer.kind === 'hand' && now - aiming.since < 0.12) this.stop(); else this.commit(this.aim(pointer));
+    if (pointer.kind === 'hand' && now - aiming.since < 0.12) { this.stop(); return; }
+    const ray = this.ray(pointer), { rig: { head }, pick, fade } = this.options;
+    if (pick && !fade.busy && !blind(this.site!, [head.x, head.y, head.z], ray.origin) && pick(ray.origin, ray.direction)) {
+      this.stop();
+      this.options.pulse(pointer, 0.25, 20);
+    } else this.commit(this.aim(pointer, ray));
   }
 
   cancel(pointer: Pointer): void { if (this.aiming?.pointer === pointer) this.stop(); }
@@ -105,9 +112,14 @@ export class LocomotionController implements Disposable {
     if (!aiming && !this.move && !taken && this.site && !this.spent.has(pointer) && stick.y > PUSH && Math.abs(stick.x) < ASIDE) this.aiming = { pointer, stick: true, since: now, aim: this.aim(pointer) };
   }
 
-  private aim(pointer: Pointer): Aim {
+  private ray(pointer: Pointer): { origin: Vec3; direction: Vec3 } {
     const { rig } = this.options, { x, y, z } = rig.toWorld(pointer.origin.clone()), d = rig.directionToWorld(pointer.direction.clone());
-    return aim(this.site!, [rig.head.x, rig.head.y, rig.head.z], [x, y, z], [d.x, d.y, d.z], pointer.kind === 'controller');
+    return { origin: [x, y, z], direction: [d.x, d.y, d.z] };
+  }
+
+  private aim(pointer: Pointer, { origin, direction } = this.ray(pointer)): Aim {
+    const { head } = this.options.rig;
+    return aim(this.site!, [head.x, head.y, head.z], origin, direction, pointer.kind === 'controller');
   }
 
   private show(now: Aim): void {

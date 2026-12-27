@@ -60,7 +60,7 @@ function hero(ctx: Ctx): Html {
     <ul class="hero-moments" aria-label="Moments in this home">${moments.map(m => html`<li style="--who:var(--${m.person!.colour})"><a href="${lookOn(ctx, HERO, m)}" data-campaign data-points="${m.person!.id}">${disc(m.person!)}<span><span class="hero-who"><b>${m.person!.name}</b>${roomOf(m) && html`<span class="vh">, </span><span>${roomOf(m)}</span>`}</span><span class="vh">. </span><strong>${m.title}</strong><small>${m.apps[0].label}, alternative to ${either(m.against)}</small></span></a></li>`)}</ul>
   </div>
   <div class="first-rest"><p class="lede">${count} Step inside one, and see what its apps do on a Companion Core.</p>
-    <p class="hero-more">${button(links.download, 'Download Companion Hub', { look: 'link' })}${button('#homes', 'See all the homes', { look: 'link', campaign: false })}</p></div>
+    <p class="hero-more">${button(ctx.root + 'tour?harbour=village', 'Explore Lantern Quay', { look: 'link' })}${button(links.download, 'Download Companion Hub', { look: 'link' })}${button('#homes', 'See all the homes', { look: 'link', campaign: false })}</p></div>
 </div></section>`;
 }
 

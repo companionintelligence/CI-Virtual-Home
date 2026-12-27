@@ -11,6 +11,7 @@ import { FramePacer } from '../src/xr/FramePacer';
 import { LocomotionController } from '../src/xr/LocomotionController';
 import { buttonAt, layoutDock, layoutPanel, TARGET, TEXT, wrap, type Measure } from '../src/xr/panelLayout';
 import { Pointers, type Pointer } from '../src/xr/Pointers';
+import { QuayPanel } from '../src/xr/quayPanel';
 import { headingOfGaze, Rig } from '../src/xr/Rig';
 import { Tabletop } from '../src/xr/Tabletop';
 import { XRManager, type XRHooks } from '../src/xr/XRManager';
@@ -26,6 +27,39 @@ function seen(at: Vector3, look: Quaternion, eyes = 0.064): XRFrame {
 }
 const space = {} as XRReferenceSpace, cameras = (): ArrayCamera => new ArrayCamera([new PerspectiveCamera(), new PerspectiveCamera()]);
 function worn(at = new Vector3(0.3, 1.62, -0.4), look = gaze(0.5), knowsFloor = true): Rig { const rig = new Rig(new PerspectiveCamera(), knowsFloor); rig.read(seen(at, look), space, cameras()); return rig; }
+
+describe('Lantern Quay in the headset', () => {
+  const base = { title: 'The house', rows: [{ items: [{ id: 'room:1', label: 'Kitchen' }] }] };
+  const choices = ['Talk', 'Ask about the boat', 'Meet', 'Help', 'Decline', 'Upstairs', 'Hint'].map((label) => ({ label, id: 'choice:' + label }));
+  it('reaches every action, ignores stale presses and keeps the home controls available', () => {
+    const panel = new QuayPanel(), run = vi.fn(), show = () => panel.content(base, 'Dock', choices);
+    for (let i = 0; i < 3; i++) {
+      const page = show();
+      expect(page.title).toContain(`${i + 1}/3`);
+      for (const item of page.rows[0]!.items) expect(panel.press(item.id, run)).toBe(true);
+      panel.press('quay:next', run);
+    }
+    panel.press('quay:act:choice:Help', run);
+    expect(run.mock.calls.flat()).toEqual(choices.map(({ id }) => id));
+    panel.press('quay:home', run);
+    expect(show().rows.at(-1)).toEqual(base.rows[0]);
+    expect(panel.press('room:1', run)).toBe(false);
+    panel.press('quay:story', run);
+    expect(show().title).toContain('3/3');
+    expect(panel.content(base, 'Dock', choices.slice(0, 2)).rows[0]!.items[0]!.label).toBe('Talk');
+  });
+  it('keeps a long reply readable across menu refreshes, starting a new one at the beginning', () => {
+    const panel = new QuayPanel(), reply = 'The quay was busy when the first ferry came. '.repeat(6) + 'Then it went quiet.';
+    const read = () => panel.content(base, 'Dock', choices, reply);
+    const heard = [read().caption];
+    for (let i = 0; i < 8 && read().dock?.[0]?.label === 'Read on'; i++) {
+      panel.press(read().dock![0]!.id, vi.fn());
+      heard.push(read().caption);
+    }
+    expect(heard.join(' ')).toBe(reply);
+    expect(panel.content(base, 'Dock', choices, 'Come and see.').caption).toBe('Come and see.');
+  });
+});
 
 describe('pointing at a place', () => {
   it('leads to the floor, from a controller in a curve and from a pinch straight on', () => {
@@ -158,16 +192,31 @@ describe('the model on the table', () => {
 
 describe('moving in a headset', () => {
   const source = { gamepad: null } as unknown as XRInputSource;
-  function stay(): { rig: Rig; events: string[]; locomotion: LocomotionController; pointer: Pointer; settle(): Promise<void> } {
+  function stay(pick?: (origin: Vec3, direction: Vec3) => boolean): { rig: Rig; events: string[]; locomotion: LocomotionController; pointer: Pointer; settle(): Promise<void> } {
     const rig = worn(), events: string[] = [], scene = new Group();
     rig.place([4, 0, 4], 0);
     const place = rig.place.bind(rig), fade = { busy: false, shade: 0, out: async () => { fade.busy = true; await Promise.resolve(); events.push('black'); }, in: async () => { events.push('light'); fade.busy = false; } };
     rig.place = (feet, heading): void => { events.push('move'); place(feet, heading); };
-    const locomotion = new LocomotionController({ rig, fade: fade as unknown as Fade, scene, passthrough: false, calm: false, pulse: () => { /* no motor */ } });
+    const locomotion = new LocomotionController({ rig, fade: fade as unknown as Fade, scene, passthrough: false, calm: false, pulse: () => { /* no motor */ }, pick });
     locomotion.site = site;
     return { rig, events, locomotion, pointer: { kind: 'controller', origin: new Vector3(0.4, 1.3, -0.5), direction: gazeDirection(0.5, -0.6), source, tracked: true, pressed: false, stick: { x: 0, y: 0 } }, settle: async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); } };
   }
   const gazeDirection = (yaw: number, pitch: number): Vector3 => new Vector3(0, 0, -1).applyQuaternion(gaze(yaw, pitch));
+
+  it('selects a resident on release in world coordinates and only teleports on a miss', async () => {
+    const pick = vi.fn(() => true), { rig, events, locomotion, pointer, settle } = stay(pick);
+    const hand: Pointer = { ...pointer, kind: 'hand' };
+    locomotion.press(hand, 0); locomotion.release(hand, 0.04);
+    expect(pick).not.toHaveBeenCalled();
+    locomotion.press(pointer, 0.1); locomotion.release(pointer, 0.3); await settle();
+    expect(pick).toHaveBeenCalledWith(rig.toWorld(pointer.origin.clone()).toArray(), rig.directionToWorld(pointer.direction.clone()).toArray());
+    expect(locomotion.pointer).toBeNull();
+    expect(events).toEqual([]);
+    pick.mockReturnValue(false);
+    locomotion.press(pointer, 0.4); locomotion.release(pointer, 0.6); await settle();
+    expect(events).toEqual(['black', 'move', 'light']);
+    locomotion.dispose();
+  });
 
   it('changes the place only while it is black, by stick, trigger and turn', async () => {
     const { rig, events, locomotion, pointer, settle } = stay(), update = (now: number): void => locomotion.update(0.016, now, [pointer], () => false);
