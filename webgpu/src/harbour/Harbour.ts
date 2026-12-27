@@ -71,6 +71,7 @@ export class Harbour {
   private voices = false;
   private readonly hosted = supportsHostedCast(location.origin);
   private server = false;
+  private answered = false;
   private sending?: AbortController;
   private editing?: string;
   private wasNear = false;
@@ -201,6 +202,7 @@ export class Harbour {
     this.editing = undefined;
     this.field.value = '';
     this.confirmingReset = false;
+    this.answered = false;
     this.tab = tab;
     this.output.textContent = '';
     this.previousLine = '';
@@ -219,6 +221,7 @@ export class Harbour {
     }
   }
   private say(id: Resident, text: string, source = '') {
+    this.answered = !!source;
     this.actors.speak(id, text);
     this.previousLine = profiles[id].name + ' · ' + text;
     this.output.textContent = this.previousLine + (source ? '  ·  ' + source : '');
@@ -469,6 +472,8 @@ export class Harbour {
         this.sending?.abort();
         this.sending = undefined;
         this.server = !this.server;
+        this.answered = false;
+        this.previousLine = '';
         this.output.textContent = '';
         break;
       case 'news':
@@ -508,7 +513,9 @@ export class Harbour {
       base,
       this.title,
       [...this.actions, ...['Story', 'People', 'Places'].map((tab) => action('tab:' + tab, tab))],
-      this.hosted && this.tab === 'Talk' && !this.server ? this.line : this.previousLine || this.line
+      this.tab !== 'Talk' ? this.previousLine || this.line
+        : this.hosted && !this.server && !this.answered ? this.line
+        : this.output.textContent || this.line
     );
   }
   press(id: string) {
