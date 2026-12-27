@@ -22,6 +22,8 @@ export interface GestureHandlers {
   tapTwice(): void;
   /** The mouse while the page holds it. */
   look(dx: number, dy: number): void;
+  /** A primary click aimed down the middle of a locked view. */
+  aim?(): void;
   /** Whether a finger that goes down here, in shares of the picture, is for the stick. */
   grips(x: number, y: number): boolean;
   /** That finger moves, or is gone. */
@@ -78,7 +80,7 @@ export class Gestures implements Disposable {
   dispose(): void { this.scope.dispose(); this.presses.clear(); }
 
   private down(e: PointerEvent): void {
-    if (this.locked) return;
+    if (this.locked) { if (e.button === 0) this.handlers.aim?.(); return; }
     const touch = e.pointerType === 'touch', box = this.element.getBoundingClientRect(), all = [...this.presses.values()], others = all.filter((p) => !p.grip);
     if (touch) this.touched = true;
     const grip = touch && others.length === all.length && this.handlers.grips((e.clientX - box.left) / (box.width || 1), (e.clientY - box.top) / (box.height || 1));

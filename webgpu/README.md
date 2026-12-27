@@ -21,6 +21,7 @@ Then open <http://localhost:5199> for the site, or go straight to a home:
 
 | Address | Shows |
 | --- | --- |
+| `tour?harbour=village` or `tour?harbour=city` | [Lantern Quay](docs/HARBOUR.md), the coastal house with the OpenCompanion cast. See `test/harbour.play.test.ts` |
 | `tour?home=aurora` | A home. Also `office=garage-lab`, or neither for the coastal home |
 | `&view=dollhouse`, `floors` or `cut` | It without its roof, with its floors apart, or cut open |
 | `&tod=17.9` | Another hour |

@@ -17,6 +17,7 @@ import { Site, type NavigablePlan } from './Site';
 import { Thumbstick } from './Thumbstick';
 import { Tilt } from './Tilt';
 import { EYE } from './visitor';
+import { entry } from './WalkSpace';
 
 export type { Finder, Insets } from './CameraLens';
 export type { Command } from './Gamepads';
@@ -34,6 +35,8 @@ export interface NavigableHome { readonly plan: NavigablePlan; readonly group: O
 export interface Veil { out(): Promise<void>; in(): Promise<void> }
 /** The room under the pointer, or null when it has left the rooms; and the one that was tapped, or null for a tap beside them. */
 export type RoomListener = (room: PlanRoom | null, how: 'over' | 'tap' | null) => void;
+/** Return true when this ray has a target and should not send the visitor walking. */
+export type PickListener = (origin: Vec3, direction: Vec3) => boolean;
 /** What moves the visitor in place of the camera: a headset. */
 export interface Vehicle {
   /** World position of the eyes. */ readonly eye: Vector3;
@@ -97,6 +100,7 @@ export class NavigationController implements Disposable {
   private readonly moveListeners = new Set<(motion: Motion) => void>();
   private readonly commandListeners = new Set<(command: Command) => boolean | void>();
   private readonly roomListeners = new Set<RoomListener>();
+  private readonly pickListeners = new Set<PickListener>();
   private readonly focusListeners = new Set<(x: number, y: number) => void>();
   private readonly lens: CameraLens;
   private readonly raycaster = new Raycaster();
@@ -149,6 +153,7 @@ export class NavigationController implements Disposable {
       zoom: (factor, x, y) => { const at = this.point(x, y); this.seize(); this.active?.zoom(factor, at.x, at.y); },
       hover: (at) => { this.pointer = at && this.point(at.x, at.y); },
       tap: (x, y, touch) => this.tap(x, y, touch),
+      aim: () => { if (this.current === 'walk' && !this.vehicle && !this.journey && this.pickAt(0, 0)) this.gestures.unlock(); },
       tapTwice: () => this.command('back'),
       grips: (x) => this.stick.shown && x < GRIP,
       grip: (grip) => this.stick.follow(grip),
@@ -280,6 +285,26 @@ export class NavigationController implements Disposable {
   /** Called when the mouse, or in a headset a hand, comes over another room of the opened home or leaves them, and when a room is tapped or clicked, or on the screen a place beside them. */
   onRoom(listener: RoomListener): () => void { this.roomListeners.add(listener); return () => { this.roomListeners.delete(listener); }; }
 
+  /** Taps, clicks and headset rays share the same world coordinates. */
+  onPick(listener: PickListener): () => void { this.pickListeners.add(listener); return () => { this.pickListeners.delete(listener); }; }
+
+  pick(origin: Vec3, direction: Vec3): boolean {
+    for (const listener of this.pickListeners) if (listener(origin, direction)) return true;
+    return false;
+  }
+
+  /** Nearest visible person on the ray. Give distant figures a little more room for a fingertip. */
+  pickResident(origin: Vec3, direction: Vec3, people: readonly { id: string; feet: Vec3 }[]): string | null {
+    if (!this.here || !people.length) return null;
+    let nearest = this.here.space.raycast(origin, direction, 40)?.distance ?? 40, found: string | null = null;
+    for (const { id, feet: [x, y, z] } of people) {
+      const r = Math.min(0.48, 0.28 + Math.hypot(x - origin[0], z - origin[2]) * 0.012);
+      const distance = entry({ min: [x - r, y, z - r], max: [x + r, y + 1.85, z + r] }, origin, direction);
+      if (distance < nearest) { nearest = distance; found = id; }
+    }
+    return found;
+  }
+
   /**
    * Takes the visitor to the best place in a room: into an opened home through where it is open, otherwise through its doors, and behind the veil where that
    * would take long. `inside` is called once the camera has come below the ceiling, as it leaves for the doors, or in the dark: the time to close the home.
@@ -303,6 +328,18 @@ export class NavigationController implements Disposable {
 
   /** On the way to where `walkTo` sent them. */
   get walking(): boolean { return this.current === 'walk' && this.modes?.walk.walking === true; }
+
+  /** Go straight to a named stop on foot. In a headset the move happens in a blink, including when leaving the tabletop. */
+  async visit(feet: Vec3, look: Vec3): Promise<boolean> {
+    if (!feet.every(Number.isFinite) || !look.every(Number.isFinite)) return false;
+    const at = this.here?.space.landing(feet, 0.8);
+    if (!at) return false;
+    const view = lookingAt([at[0], at[1] + EYE, at[2]], look);
+    if (this.vehicle) return this.vehicle.goTo(view, () => { /* step inside */ });
+    this.stand({ feet: at, yaw: view.yaw, pitch: view.pitch });
+    return true;
+  }
+
   /** Keeps a visitor's eyes on something that moves, standing or walking, until they look or steer elsewhere. */
   regard(what: (() => Vec3 | null) | null): void { if (this.modes) this.modes.walk.watch = this.current === 'walk' ? what : null; }
 
@@ -385,6 +422,7 @@ export class NavigationController implements Disposable {
     this.moveListeners.clear();
     this.commandListeners.clear();
     this.roomListeners.clear();
+    this.pickListeners.clear();
     this.focusListeners.clear();
     this.scope.dispose();
   }
@@ -575,9 +613,17 @@ export class NavigationController implements Disposable {
       for (const listener of [...this.focusListeners]) listener(x, y);
     }
     else if (this.current === 'walk') {
+      if (this.pickAt(px, py)) return;
       if (touch || !this.locksPointer) this.walkToward(px, py);
       else void this.gestures.lock().then((locked) => { if (!locked) this.walkToward(px, py); });
     }
+  }
+
+  private pickAt(x: number, y: number): boolean {
+    if (!this.pickListeners.size) return false;
+    this.raycaster.setFromCamera(new Vector2(x, y), this.camera);
+    const { origin, direction } = this.raycaster.ray;
+    return this.pick(numbers(origin), numbers(direction));
   }
 
   /** Walks to the floor behind a point of the picture, or up to the thing that is there. */

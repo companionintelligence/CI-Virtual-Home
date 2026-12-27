@@ -22,6 +22,7 @@
     "build:samples": "node --no-warnings --experimental-strip-types scripts/build-samples.ts"
   },
   "dependencies": {
+    "@opencompanion/harbour": "link:./vendor/opencompanion-harbour",
     "three": "0.188.0",
     "zod": "^4.6.7"
   },

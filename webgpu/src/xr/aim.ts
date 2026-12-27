@@ -42,7 +42,7 @@ export function aim(site: Site, head: Vec3, origin: Vec3, direction: Vec3, throw
 }
 
 /** Whether something is between the eyes and the hand. */
-function blind({ space }: Site, head: Vec3, hand: Vec3): boolean {
+export function blind({ space }: Site, head: Vec3, hand: Vec3): boolean {
   const d: Vec3 = [hand[0] - head[0], hand[1] - head[1], hand[2] - head[2]], run = Math.hypot(...d);
   return run > 0.05 && space.raycast(head, [d[0] / run, d[1] / run, d[2] / run], run) !== null;
 }

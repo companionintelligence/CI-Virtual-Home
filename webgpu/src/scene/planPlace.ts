@@ -1,3 +1,4 @@
+import { waterfront } from '../harbour/waterfront';
 import { skylineOf } from '../app/skyline';
 import { namedPlaces } from '../player/places';
 import { planHome } from './homePlan';
@@ -15,7 +16,7 @@ export { openLight, type Job, type PlanAnswer, type Planned, type PlanRequest } 
 
 function plan({ kind, source, options, land }: PlanRequest, sown?: (sown: Sown) => void): Planned {
   if (kind === 'coastal' || (kind === 'custom' && !isHouse(source))) {
-    const own = planHome(parseHomeSpec(kind === 'coastal' ? coastalHillside : source), options.texelsPerMetre);
+    const own = kind === 'coastal' && (source === 'city' || source === 'village') ? waterfront(source, options.texelsPerMetre) : planHome(parseHomeSpec(kind === 'coastal' ? coastalHillside : source), options.texelsPerMetre);
     return { plan: own, places: namedPlaces(own), skyline: skylineOf(own), problems: [] };
   }
   if (kind === 'office') {
