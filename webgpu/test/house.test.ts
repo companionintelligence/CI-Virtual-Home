@@ -37,7 +37,7 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
       expect(fitted.levels.map((l) => [l.id, l.y])).toEqual(spec.levels.map((l) => [l.id, l.y]));
       // A storey reaches up to the floor over it.
       for (const l of fitted.levels) expect(l.height).toBeGreaterThanOrEqual(spec.levels.find((o) => o.id === l.id)!.height);
-      for (const l of fitted.levels) for (const o of l.openings ?? []) if (l.knee === undefined) { expect(l.clear).toBeGreaterThan(2.19); expect((o.sill ?? 0) + (o.h ?? 0)).toBeLessThanOrEqual(l.height + 0.01); }
+      for (const l of fitted.levels) for (const o of l.openings ?? []) if (l.knee === undefined) { expect(l.clear).toBeGreaterThan(2.19); /* A round window may reach up into the gable over a vault. */ if (o.head !== 'round') expect((o.sill ?? 0) + (o.h ?? 0)).toBeLessThanOrEqual(l.height + 0.01); }
       return;
     }
     for (const l of fitted.levels) {

@@ -31,6 +31,8 @@ const CASES: Case[] = [
   ['stile', { type: 'stile', at: [-9, -6] }, {}, 1500], ...(['iron', 'steel', 'timber', 'stone'] as const).map((kind): Case => [`three ${kind} bollards`, { type: 'bollards', path: [[-12, -6], [-9, -6]], kind, chain: kind === 'stone' }, {}, 8000]),
   ['railings, 8 m', { type: 'railings', path: [[-14, -6], [-6, -6]], gates: [{ at: 4, ajar: 30 }] }, {}, 6000],
   ...(['hen', 'duck', 'goose'] as const).map((kind): Case => [`six of ${kind}`, { type: 'birds', at: [-9, -6], kind, cock: true }, {}, 8500]),
+  ['glasshouse taller than its wall', { type: 'glasshouse', at: [-9, -6], w: 8, d: 4.6, h: 4.6, eave: 1.85, inside: 'empty', steam: 0.7, back: { h: 3.5, from: -4, to: 2 } }, {}, 16000],
+  ['tomatoes in a box', { type: 'crop-rows', at: [-9, -6], w: 3, crops: ['tomatoes'], box: 0.26 }, {}, 3000],
   ['rows of vegetables', { type: 'crop-rows', at: [-9, -6], w: 4, rot: 20, crops: ['beans', 'tomatoes', 'leeks', 'lettuce', 'dahlias', 'herbs', 'hollyhocks'] }, {}, 5000],
   ...(['apple', 'pear', 'fig'] as const).map((tree): Case => [`${tree} on wires`, { type: 'espalier', from: [-13, -6], to: [-7, -6], tree, old: 1, wires: true, ...(tree === 'fig' ? { shape: 'fan' as const } : {}) }, {}, 16000]),
   // Every stone of a dry wall is a stone on both faces: about 1,100 triangles for a metre, fewer for a metre of a long wall.

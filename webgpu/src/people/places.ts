@@ -11,13 +11,13 @@ export type Use = 'sit' | 'window' | 'counter' | 'sink' | 'stove' | 'desk' | 'ta
 export interface Place extends Spot { use: Use; /** A chair drawn up to a table: nobody gets between the two on foot, so whoever sits here goes out as a figure beside it and comes up seated. */ tucked?: boolean }
 
 /** Things to sit on, by what they are called, and those among them that are soft. Beds are nobody's business. */
-const SEATS = /sofa|sectional|loveseat|chair|bench|stool|glider|daybed|pouf|ottoman|low-seat|patio-set|outdoor-sofa|picnic-table|chaise/, NO_SEAT = /weight-bench|workbench|potting|drawer-bench|storage-bench-tall|bed-bench|changing|cushion-set|armoire/, SOFT = /sofa|sectional|loveseat|armchair|lounge|club|barrel|slipper|glider|daybed|pouf|ottoman|chaise|cushioned|upholstered/;
+const SEATS = /sofa|sectional|loveseat|chair|driver-seat|bench|stool|glider|daybed|pouf|ottoman|low-seat|patio-set|outdoor-sofa|picnic-table|chaise/, NO_SEAT = /weight-bench|workbench|potting|drawer-bench|storage-bench-tall|bed-bench|changing|cushion-set|armoire/, SOFT = /sofa|sectional|loveseat|armchair|lounge|club|barrel|slipper|glider|daybed|pouf|ottoman|chaise|cushioned|upholstered/;
 const COUNTERS = /^(counter-run|sink-run|range|kitchen-island|breakfast-bar|corner-run|work-bench|workbench|drawer-bench|potting-bench|kitchen-cart|reception-desk|cash-desk|display-table)$/, DESKS = /^(standing-desk|desk-set|writing-desk|office-desk|core-desk)$/, SHELVES = /^(bookshelf|low-bookshelf|ladder-shelf|cube-storage|open-shelving|record-player)$/;
 const PLANTS = /palm|plant|monstera|fiddle|fern|lily|bird-of-paradise|calathea|ivy|cactus|trough-planter|herb-pots|orchid|jade|flower-pots|olive-tree/, CORE = /^(companion-core|core-kit)$/;
 /** What one stands at with something in hand. Low ones are for whoever sits beside them. */
 const TABLES = /-table$|^(patio-set|picnic-table|table-papers|credenza|media-credenza|sideboard|buffet|console-table|lowboy-dresser|kitchen-table)$/, NO_TABLE = /coffee-table|side-table|bedside|nesting|end-table|^display-table$|table-saw|ping-pong|pool-table/;
 /** What is drawn up to tables and desks. */
-const CHAIR = /^(dining|task|windsor|shell|conference|side|spindle|bentwood|ladder|wishbone|cane|metal|folding|school|desk|office)[a-z-]*chair$|bar-stool|counter-stool|work-stool/;
+const CHAIR = /^(dining|task|windsor|shell|conference|side|spindle|bentwood|ladder|wishbone|cane|metal|folding|school|desk|office)[a-z-]*chair$|bar-stool|counter-stool|work-stool|driver-seat/;
 /** Rooms where nobody follows anyone. */
 const PRIVATE = /bath|ensuite|en-suite|powder|toilet|\bwc\b|shower|restroom|closet|dressing|kid|child|nursery/i;
 /** Height of a seat, and metres of it that a body needs from its back to its front and from side to side. */

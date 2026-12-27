@@ -54,7 +54,7 @@
    "id": "dear-sir",
    "title": "It has come to our attention",
    "when": "17:40",
-   "room": "Library",
+   "room": "Great room",
    "app": "paperless",
    "service": "Google Drive",
    "outcome": "The letter is on file twice, once as sent and once as received.",
@@ -67,11 +67,11 @@
    },
    "start": {
     "thandi": {
-     "at": "club-chair",
+     "at": "wingback-armchair",
      "sits": true
     },
     "sipho": {
-     "behind": "front door"
+     "behind": "Larder"
     }
    },
    "steps": [
@@ -94,6 +94,11 @@
      "does": "hands over",
      "what": "letter",
      "to": "thandi"
+    },
+    {
+     "who": "sipho",
+     "does": "sits down",
+     "at": "wingback-armchair"
     },
     {
      "who": "thandi",
@@ -170,7 +175,7 @@
    "id": "four-centimetres",
    "title": "The left wall is longer",
    "when": "19:20",
-   "room": "Living & Dining",
+   "room": "Potting room",
    "app": "drawio",
    "service": "Microsoft Visio",
    "outcome": "The drawing is finished, and it is as crooked as the building.",
@@ -179,15 +184,19 @@
      "is": "a drawing of the greenhouse that will not close",
      "like": "tablet",
      "with": "sipho"
+    },
+    "pot": {
+     "is": "an orchid that is getting a bigger pot",
+     "like": "pot",
+     "with": "thandi"
     }
    },
    "start": {
     "thandi": {
-     "at": "sofa",
-     "sits": true
+     "at": "potting-bench"
     },
     "sipho": {
-     "behind": "library"
+     "behind": "Dairy"
     }
    },
    "steps": [
@@ -199,7 +208,9 @@
     },
     {
      "who": "thandi",
-     "says": "Yes."
+     "does": "looks at",
+     "at": "bark-sack",
+     "says": "Yes. Do sit down."
     },
     {
      "who": "sipho",
@@ -269,6 +280,110 @@
         }
        ],
        "outcome": "On paper it is straight. On Saturday they take out a wall."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-condition",
+   "title": "One condition",
+   "when": "16:00",
+   "room": "Office",
+   "outcome": "She goes down holding on and comes back up holding on. It is the best report he ever had.",
+   "things": {
+    "permit": {
+     "is": "the permit for the greenhouse, with a stamp and one condition",
+     "like": "letter",
+     "with": "thandi"
+    }
+   },
+   "start": {
+    "thandi": {
+     "at": "task-chair",
+     "sits": true
+    },
+    "sipho": {
+     "at": "boot-brush"
+    }
+   },
+   "steps": [
+    {
+     "who": "sipho",
+     "says": "It is up. Number four, the ash. Now go down the steps and come back, please. Holding on.",
+     "to": "thandi"
+    },
+    {
+     "who": "thandi",
+     "says": "I have gone down those steps for twelve years without holding on."
+    },
+    {
+     "who": "sipho",
+     "says": "That is what they all say. I have a form for it."
+    },
+    {
+     "who": "thandi",
+     "does": "reads",
+     "says": "One condition, it says here. Three steps, one handrail. You have put up two."
+    },
+    {
+     "who": "sipho",
+     "does": "goes to",
+     "to": "thandi",
+     "says": "One for going down. One for coming up with a tray."
+    },
+    {
+     "who": "thandi",
+     "does": "hands over",
+     "what": "permit",
+     "to": "sipho",
+     "says": "And who signs that it has been done? The owner, or the inspector?"
+    },
+    {
+     "who": "sipho",
+     "says": "I am both. That is the difficulty."
+    },
+    {
+     "ask": "What happens before anybody signs?",
+     "answers": [
+      {
+       "answer": "She tries the rail",
+       "steps": [
+        {
+         "who": "thandi",
+         "says": "Then first I hold on. Down, and up again."
+        },
+        {
+         "who": "sipho",
+         "says": "And? How is it?"
+        },
+        {
+         "who": "thandi",
+         "says": "It is a very good handrail."
+        },
+        {
+         "who": "sipho",
+         "does": "nods"
+        }
+       ]
+      },
+      {
+       "answer": "He goes and gets a stranger",
+       "steps": [
+        {
+         "who": "sipho",
+         "says": "Nobody inspects his own stairs. I will ask Frith."
+        },
+        {
+         "who": "thandi",
+         "says": "He will find something."
+        },
+        {
+         "who": "sipho",
+         "says": "I hope so. It is a long drive for nothing."
+        }
+       ],
+       "outcome": "Frith comes on Thursday, holds on, finds nothing, and stays for soup."
       }
      ]
     }

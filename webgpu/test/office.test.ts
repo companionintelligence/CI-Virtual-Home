@@ -54,14 +54,15 @@ describe.each(OFFICES.map((o) => [o.id, o] as const))('%s', (id, { name }) => {
     expect(plan.rooms.length).toBeLessThanOrEqual(63);
   });
   it('has rooms of 3.0 to 3.6 m, doors of 2.4 m, and a room for its Core without a window', () => {
-    // One designed with the kit is built to its real heights: a workshop may be higher, a store lower.
+    // One designed with the kit is built to its real heights: a workshop may be higher, a store lower, and a door of less than 0.7 m is that of a cupboard, which may be under a stair.
     const drawn = (spec as HouseSpec).asDrawn === true, [low, high, door] = drawn ? [2.3, 5.5, 2] : [2.99, 3.61, 2.4];
     for (const l of fitToMetric(spec as HouseSpec).levels) {
       expect(l.clear).toBeGreaterThan(low); expect(l.clear).toBeLessThan(high);
-      for (const h of [...(l.openings ?? []).filter((o) => o.type === 'door').map((o) => o.h!), ...(l.partitions ?? []).flatMap((w) => (w.doors ?? []).map((d) => d.h!))]) if (drawn) expect(h).toBeGreaterThanOrEqual(door); else expect(h).toBe(door);
+      for (const h of [...(l.openings ?? []).filter((o) => o.type === 'door').map((o) => o.h!), ...(l.partitions ?? []).flatMap((w) => (w.doors ?? []).filter((d) => !drawn || d.w === undefined || d.w >= 0.7).map((d) => d.h!))]) if (drawn) expect(h).toBeGreaterThanOrEqual(door); else expect(h).toBe(door);
     }
     const core = plan.anchors.find((a) => a.id === 'core')!;
-    expect(plan.glazing.filter((g) => g.zone === core.zone)).toEqual([]);
+    // Under a stair, the window over the landing above it is not its own.
+    expect(plan.glazing.filter((g) => g.zone === core.zone && (!drawn || g.center[1] - g.height / 2 < core.at[1]! + 1))).toEqual([]);
   });
   it('has one Companion Core, where its story ends', () => {
     const cores = plan.items.filter((i) => i.type === 'companion-core'), core = plan.anchors.find((a) => a.id === 'core')!, server = plan.anchors.find((a) => a.id === 'server')!;

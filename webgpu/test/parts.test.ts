@@ -384,6 +384,16 @@ it('sets a hen without a tail on the ridge, green on the side that looks west', 
   const green = plan.batches.filter((m) => m.finishes.includes('copper')); expect(green.length).toBeGreaterThan(0); expect(green.reduce((n, m) => n + flaws(m), 0)).toBe(0);
 });
 
+describe('a bus shelter', () => {
+  it('has a lamp under its roof where it is asked for', () => {
+    const lit = (lamp: boolean) => { const copy = structuredClone(stop), shelter = (copy.site as unknown as { type: string; at: [number, number]; lamp?: boolean }[]).find((i) => i.type === 'bus-shelter')!, [x, z] = shelter.at; shelter.lamp = lamp; return planHouse(copy).luminaires.filter((l) => Math.hypot(l.position[0] - x, l.position[2] - z) < 1); };
+    expect(lit(false)).toEqual([]);
+    const [lamp, ...more] = lit(true);
+    expect(more).toEqual([]); expect(lamp!.facing).toEqual([0, -1, 0]);
+    expect(lamp!.position[1]).toBeGreaterThan(1.9); expect(lamp!.position[1]).toBeLessThan(2.4);
+  });
+});
+
 describe('told wrong', () => {
   const problems = (spec: HouseSpec, change: (copy: HouseSpec) => void): string => { const copy = structuredClone(spec); change(copy); return planHouse(copy).problems.join('; '); };
   it('says what does not fit', () => {

@@ -43,7 +43,7 @@ export type WallLook = Pick<Partition, 'style' | 'height' | 'color' | 'cap'>;
 
 /** A rectangle of a storey with walls of its own height or look. */
 export interface Part { box: Corners; h?: number; material?: CladdingKind; color?: string }
-export interface StoreyLook extends Partial<Pick<Level, 'floor' | 'interior' | 'wallColor' | 'trimColor' | 'plinth' | 'split' | 'stands'>> {
+export interface StoreyLook extends Partial<Pick<Level, 'floor' | 'interior' | 'wallColor' | 'trimColor' | 'plinth' | 'split' | 'stands' | 'aloft'>> {
   /** What the outside walls are clad with. */ material?: CladdingKind;
   name: string; /** Its outside walls, one or more rectangles; a low wing or a tower may have a wall height `h` of its own, and a cladding. */ outline: readonly (Corners | Part)[];
   /** The storey under it: this one stands on its ceiling. */ over?: Storey; /** Height of its floor, where it stands on none. */ y?: number;
@@ -353,7 +353,7 @@ export class Home {
   /** The lot with level ground under every part of the lowest storeys that no pad of the design lies under: the walls stand on it, and the doors open onto it. Pads of the garden come last. */
   private dug(lot: HomeLook['lot']): HomeLook['lot'] {
     if (!lot.land) return lot;
-    const pads = lot.land.pads ?? [], low = this.storeys.filter((s) => !s.look.over && s.look.stands !== 'posts' && s.look.stands !== 'piles' && !carried({ site: this.site }, s.id)), bare = low.flatMap((s) => s.boxes.map((b) => ({ b, y: mm(s.y - GROUND) }))).filter(({ b }) => !pads.some((p) => inPad(p, (b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)));
+    const pads = lot.land.pads ?? [], low = this.storeys.filter((s) => !s.look.over && !s.look.aloft && s.look.stands !== 'posts' && s.look.stands !== 'piles' && !carried({ site: this.site }, s.id)), bare = low.flatMap((s) => s.boxes.map((b) => ({ b, y: mm(s.y - GROUND) }))).filter(({ b }) => !pads.some((p) => inPad(p, (b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)));
     return { ...lot, land: { ...lot.land, pads: [...bare.map(({ b, y }): Pad => ({ rect: rectOf({ x0: b.x0 - ROUND, z0: b.z0 - ROUND, x1: b.x1 + ROUND, z1: b.z1 + ROUND }), y, graded: true })), ...pads, ...this.pads] } };
   }
 

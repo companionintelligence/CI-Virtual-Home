@@ -40,7 +40,7 @@ export const railColorOf = (house: House, plan: StairPlan): string | undefined =
 export function guardLevel(house: House, level: HouseLevel, looks: ReadonlyMap<StairPlan, StairLook>): void {
   const { b } = house, holes = planHoles(house, level), plans = planStairs(house), storey = storeyOf(house, level), arriving = plans.filter((p) => p.to === level), leaving = plans.filter((p) => p.from === level), y = level.floor, drawn = drawnOn(house, level);
   const tall = house.rooms.filter((r) => r.spec.ceiling?.kind === 'double' && r.level.index === level.index - 1), look = arriving[0] ? looks.get(arriving[0])! : undefined;
-  const listed = drawn.find((r) => around(holes, r)), style = listed?.style ?? look?.rail.style ?? usualRail(house), rail = railLook(house, style, listed?.color, GUARD.h), wood = look?.tread ?? { finish: 'oak', color: '#b18a5e' } as const;
+  const listed = drawn.find((r) => around(holes, r)), style = listed?.style ?? look?.rail.style ?? usualRail(house), usual = railLook(house, style, listed?.color, GUARD.h), rail = !listed && look && arriving[0]!.spec.handrail ? { ...usual, hand: look.rail.hand } : usual, wood = look?.tread ?? { finish: 'oak', color: '#b18a5e' } as const;
   const plain = style === 'glass' || style === 'metal' || style === 'slats', paint = { finish: 'paintedWood', color: plain ? house.palette.ceiling : '#f1eee7' } as const, under = Math.max(...house.levels.filter((l) => l.ceiling < y).map((l) => l.ceiling), y - 0.6), deep = y - under > SLAB - 0.01 && y - under < 0.6 ? y - under : SLAB;
   const below = house.levels.filter((l) => l.ceiling < y).sort((p, q) => q.ceiling - p.ceiling)[0];
   const edges = (holes.length > 0 ? perimeter(holes) : []).map((e): RailEdge => ({ ...e, rails: [] }));

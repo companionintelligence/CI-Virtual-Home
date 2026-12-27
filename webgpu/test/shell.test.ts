@@ -174,9 +174,9 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
     for (const h of house.holes) {
       const before = trianglesOf(house.b);
       fillHole(house, outside, h);
-      // By the leaf or sash, and as much again for a frame and its casings. An arch or a porthole in a door takes more, and a round window with its nineteen panes and its ring of stones the most.
+      // By the leaf or sash, and as much again for a frame and its casings. An arch or a porthole in a door takes more, and a round window with its nineteen panes and its ring of stones the most. A round pane in a leaf has a ring on either side.
       const n = trianglesOf(house.b) - before, leaf = leafOf(h), parts = h.kind === 'door' ? (leaf === 'double' || leaf === 'french' ? 2 : 1) : Math.max(1, Math.round(h.w / 1.25)), arched = h.opening?.head === 'arch' || h.opening?.head === 'segmental' || !!h.opening?.porthole, round = h.opening?.head === 'round';
-      if (n > 420 * (1 + parts) * (round ? 3.4 : arched ? 1.6 : 1)) heavy.push(`${nameOf(h)}, ${h.w.toFixed(1)} m wide: ${n} triangles`);
+      if (n > 420 * (1 + parts) * (round ? 3.4 : arched ? 1.6 : 1) + (h.opening?.porthole ? 450 : 0)) heavy.push(`${nameOf(h)}, ${h.w.toFixed(1)} m wide: ${n} triangles`);
     }
     expect(heavy).toEqual([]);
   });
@@ -229,7 +229,7 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
 });
 
 it.each([
-  ['vanilla', 'l2', 2.4, -1.5, 'Landing'], ['familyhouse-nora', 'l1', 0.6, -1.2, 'Foyer'], ['riverbend', 'l2', 1.5, 0.2, 'East Hall'], ['walkup-duplex', 'l3', 2.4, -1, 'Upper Hall'], ['seraphine', 'l2', -5.8, 2, 'Photo Archive'],
+  ['familyhouse-nora', 'l1', 0.6, -1.2, 'Foyer'], ['riverbend', 'l2', 1.5, 0.2, 'East Hall'], ['walkup-duplex', 'l3', 2.4, -1, 'Upper Hall'], ['seraphine', 'l2', -5.8, 2, 'Photo Archive'],
 ] as const)('%s: air that no room of %s is drawn in goes to the room it opens to', (id, level, x, z, room) => {
   const { house } = shellOf(specs.find((s) => s.id === id)!);
   expect(house.roomAt(level, x, z)).toBeNull();
@@ -239,7 +239,7 @@ it.each([
 const beamed = (house: House): HouseLevel[] => house.levels.filter((l) => l.rooms.some((r) => r.indoor && ceilingOf(house, r) === 'beams'));
 const timbered = specs.filter((s) => beamed(createHouse(fitToMetric(s), new MeshBuilder())).length > 0);
 
-it('has beams where a home or its style asks for them', () => { expect(timbered.map((s) => s.id).sort()).toEqual(['asymmetry', 'garden-flat', 'gardennook', 'mediterranean', 'newcrest', 'onestory']); });
+it('has beams where a home or its style asks for them', () => { expect(timbered.map((s) => s.id).sort()).toEqual(['asymmetry', 'garden-flat', 'gardennook', 'mediterranean', 'newcrest', 'onestory', 'vanilla']); });
 
 /** Under a roof the beams of a room are rafters. Where they cross a line along the ridge, `aside` metres from the middle of the room, as somebody sees them who looks up. */
 function rafters(spec: HouseSpec, { bounds: { x, z, w, d }, floor }: HouseRoom, asides: (half: number) => number[]): { along: 0 | 2; from: number; to: number; lines: number[][] } {
@@ -306,9 +306,9 @@ it('meets a place of work in the street, before its front', { timeout: 120_000 }
   for (const { id } of OFFICES) {
     const made = planPlace({ kind: 'office', source: id, options: { texelsPerMetre: 2 } });
     if (!made.ok) throw new Error(made.message);
-    // Where a workshop stands on a slope the street lies lower than its floor.
+    // Where a workshop stands on a slope the street lies lower than its floor, and where a row climbs with the street, farther up it lies higher.
     const { eye } = made.plan.viewpoint!, { ground } = made.plan, high = eye[1] - (ground.kind === 'lot' ? lotHeight(ground)(eye[0], eye[2]) : 0);
-    expect(high, id).toBeGreaterThan(1.4); expect(eye[1], id).toBeLessThan(2);
+    expect(high, id).toBeGreaterThan(1.4); expect(Math.min(high, eye[1]), id).toBeLessThan(2);
     expect(made.plan.rooms.some(({ indoor, box: { min, max } }) => indoor && eye.every((v, i) => v > min[i]! && v < max[i]!)), id).toBe(false);
   }
 });

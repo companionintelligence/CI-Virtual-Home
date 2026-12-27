@@ -328,8 +328,10 @@ export class HomeSession implements Disposable {
     if (!this.planned || this.busy > 0) return;
     this.busy++;
     this.work = (async () => {
-      await this.fade.out();
-      try { await this.construct(() => {}); } finally { this.stands(); void this.fade.in(); }
+      // On a screen the last picture stays until the home is there again. In a headset it would move with the head, so there is only the fade.
+      const show = this.immersive ? null : this.hold();
+      if (!show) await this.fade.out();
+      try { await this.construct(() => {}); } finally { this.stands(); if (show) show(0.5); else void this.fade.in(); }
     })();
   }
 

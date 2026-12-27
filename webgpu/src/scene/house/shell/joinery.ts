@@ -43,6 +43,8 @@ export const part = (b: MeshBuilder, brush: Brush, min: Vec3, max: Vec3, { skip 
 export type Box2 = readonly [x0: number, y0: number, x1: number, y1: number];
 const at = (z: number) => ([x0, y0, x1, y1]: Box2): Vec3[] => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
 const shrink = ([x0, y0, x1, y1]: Box2, by: number): Box2 => [x0 + by, y0 + by, x1 - by, y1 - by];
+/** The circle in a square, seen from +Z. */
+const circleIn = (b: MeshBuilder, [x0, y0, x1, y1]: Box2, z: number): Vec3[] => { const n = b.segments(28, 14), r = (x1 - x0) / 2; return Array.from({ length: n }, (_, i): Vec3 => { const a = i / n * 2 * Math.PI; return [(x0 + x1) / 2 + r * Math.cos(a), (y0 + y1) / 2 + r * Math.sin(a), z]; }); };
 /** Four slopes between a rectangle at one depth and a smaller one at another, seen from +Z. */
 export function slopes(b: MeshBuilder, brush: Brush, box: Box2, z0: number, inset: number, z1: number): void {
   const o = at(z0)(box), i = at(z1)(shrink(box, inset));
@@ -85,7 +87,6 @@ export function padding(b: MeshBuilder, felt: Brush, brass: Brush, w: number, h:
 }
 
 /** The largest circle in a box, at depth `z`. */
-const circleIn = ([x0, y0, x1, y1]: Box2, z: number): Vec3[] => Array.from({ length: 28 }, (_, i): Vec3 => { const a = i / 28 * Math.PI * 2, r = (x1 - x0) / 2; return [(x0 + x1) / 2 + r * Math.cos(a), (y0 + y1) / 2 + r * Math.sin(a), z]; });
 /** The brass ring of a round light on one face of a leaf at depth `t`: a flange with eight nuts, and its inner side back to the glass. */
 function porthole(b: MeshBuilder, [x0, y0, x1, y1]: Box2, t: number, zone: Zone): void {
   const r = (x1 - x0) / 2, brass = b.batch(zone, { finish: 'brass', color: '#a98a4e' });
@@ -100,7 +101,7 @@ export function leaf(b: MeshBuilder, front: Brush, back: Brush, glass: Brush, fr
   const t = thick / 2, grain = { upright: true };
   const side = (brush: Brush, mirrored: boolean): void => {
     const own = mirrored ? fields.map((f): Field => ({ ...f, box: [w - f.box[2], f.box[1], w - f.box[0], f.box[3]] })) : fields;
-    b.polygon(brush, at(t)([0, 0, w, h]), { ...grain, holes: own.map((f) => (f.round ? circleIn(f.box, t) : at(t)(f.box))) });
+    b.polygon(brush, at(t)([0, 0, w, h]), { ...grain, holes: own.map((f) => (f.round ? circleIn(b, f.box, t) : at(t)(f.box))) });
     for (const { box, glass: pane, raised, boards, round } of own) {
       if (round) { porthole(b, box, t, brush.batch.zone); continue; }
       if (pane) {
@@ -119,12 +120,16 @@ export function leaf(b: MeshBuilder, front: Brush, back: Brush, glass: Brush, fr
       } else b.polygon(brush, at(deep)(inner), { ...grain, bake: false });
       if (boards) { const n = Math.max(2, Math.round((inner[2] - inner[0]) / 0.11)); for (let i = 1; i < n; i++) groove(b, brush, inner[0] + (inner[2] - inner[0]) * i / n, inner[1], inner[3], deep, true); }
     }
-    if (lines) for (let v = lines.every; v < (lines.upright ? w : h) - lines.every * 0.4; v += lines.every) groove(b, brush, v, 0, lines.upright ? h : w, t, lines.upright);
+    // A joint stops at a round pane.
+    if (lines) for (let v = lines.every; v < (lines.upright ? w : h) - lines.every * 0.4; v += lines.every) {
+      const eye = lines.upright ? own.find((f) => f.round && v > f.box[0] - 0.02 && v < f.box[2] + 0.02) : undefined;
+      if (eye) { groove(b, brush, v, 0, eye.box[1], t, true); groove(b, brush, v, eye.box[3], h, t, true); } else groove(b, brush, v, 0, lines.upright ? h : w, t, lines.upright);
+    }
   };
   side(front, false);
   b.place([w, 0, 0], 180, () => side(back, true));
   for (const [o, u, v] of [[[0, 0, -t], [0, 0, 2 * t], [0, h, 0]], [[w, 0, t], [0, 0, -2 * t], [0, h, 0]], [[0, h, t], [w, 0, 0], [0, 0, -2 * t]], [[0, 0, -t], [w, 0, 0], [0, 0, 2 * t]]] as const) b.quad(front, o, u, v, { bake: false });
-  for (const { box: [x0, y0, x1, y1], glass: pane, round } of fields) if (pane && round) b.polygon(glass, circleIn([x0, y0, x1, y1], 0), { bake: false }); else if (pane) b.quad(pane.frosted ? frosted : glass, [x0, y0, 0], [x1 - x0, 0, 0], [0, y1 - y0, 0], { bake: false });
+  for (const { box: [x0, y0, x1, y1], glass: pane, round } of fields) if (pane && round) b.polygon(glass, circleIn(b, [x0, y0, x1, y1], 0), { bake: false }); else if (pane) b.quad(pane.frosted ? frosted : glass, [x0, y0, 0], [x1 - x0, 0, 0], [0, y1 - y0, 0], { bake: false });
 }
 /** A joint between boards: a dark line two and a half millimetres wide on a face at depth `z`. */
 export function groove(b: MeshBuilder, brush: Brush, from: number, start: number, end: number, z: number, upright: boolean): void {

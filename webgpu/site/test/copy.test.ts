@@ -138,8 +138,8 @@ describe('comparisons', () => {
       expect(h.service && h.name, JSON.stringify(h)).toBeTruthy();
       expect(mayCompare(h.app, h.service), h.name).toBe(false);
       for (const route of read.filter(r => r !== 'apps')) {
-        // "Navidrome, alternative to Spotify", with or without another service between them
-        expect(new RegExp(`${h.name}\\W{0,4} ?(?:alternative to|replaces) [^.]{0,40}\\b${h.service}\\b`, 'i').test(words.get(route)!), `${route}: ${h.name} beside ${h.service}`).toBe(false);
+        // "Navidrome, alternative to Spotify", with or without another service between them; in its own spelling, because a ring is not Ring
+        expect(new RegExp(`${h.name}\\W{0,4} ?(?:alternative to|replaces) [^.]{0,40}\\b${h.service}\\b`).test(words.get(route)!), `${route}: ${h.name} beside ${h.service}`).toBe(false);
       }
     }
     expect(mayCompare('immich', 'Google Photos')).toBe(true);

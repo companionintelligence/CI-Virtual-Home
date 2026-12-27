@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { bring } from '../src/scene/furniture/things';
+import vanilla from '../src/scene/homes/vanilla';
 import { planHouse } from '../src/scene/house/planHouse';
 import type { HouseSpec } from '../src/scene/house/types';
 
@@ -30,4 +32,15 @@ describe.each(HOMES)('%s', (id) => {
     expect(again.items).toEqual(plan.items);
     expect(again.batches.map((b) => b.positions.length)).toEqual(plan.batches.map((b) => b.positions.length));
   });
+});
+
+it('screws no switch and no socket to the leaf of a door', async () => {
+  await bring(vanilla.spec);
+  const { batches, openings } = planHouse(vanilla.spec, { texelsPerMetre: 2 }), ways = openings.filter((o) => o.halfWidth > 0.36 && o.halfWidth < 0.56 && o.center[1] < 1.3), on: string[] = []; expect(ways.length).toBeGreaterThan(8);
+  // The upper edge of a plate over the ground floor, right behind a way through a wall.
+  for (const { positions: p } of batches) for (let i = 0; i < p.length; i += 3) if ([0.378, 1.138].some((y) => Math.abs(p[i + 1]! - y) < 2e-4)) for (const { center: [x, , z], normal: [nx, , nz], halfWidth } of ways) {
+    const across = (p[i]! - x) * nx + (p[i + 2]! - z) * nz, along = (p[i]! - x) * nz - (p[i + 2]! - z) * nx;
+    if (Math.abs(across) < 0.3 && Math.abs(along) < halfWidth - 0.03 && p[i + 1]! < 1.2) on.push(`${x.toFixed(1)},${z.toFixed(1)}`);
+  }
+  expect([...new Set(on)]).toEqual([]);
 });

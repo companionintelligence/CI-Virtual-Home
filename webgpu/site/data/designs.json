@@ -31,6 +31,33 @@
    "level": "l1"
   }
  },
+ "cutestarter": {
+  "name": "Cute Starter Cottage",
+  "style": "The slate-blue cottage with the arched door between two dormers, and a bus stop in front of it full of tomatoes",
+  "areaSqm": 111,
+  "storeys": 2,
+  "people": [
+   {
+    "id": "ngozi",
+    "room": "Bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "emeka",
+    "room": "Bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "chidi",
+    "room": "Cabin",
+    "level": "l2"
+   }
+  ],
+  "core": {
+   "room": "Front room",
+   "level": "l1"
+  }
+ },
  "epiphany": {
   "name": "Epiphany",
   "style": "A brick parish hall with a round hole where its clock had been, and the sun walks through it across a white wall",
@@ -299,6 +326,50 @@
   "core": {
    "room": "Bedroom under the roof",
    "level": "l2"
+  }
+ },
+ "sunnyhome": {
+  "name": "Sunny Home",
+  "style": "The yard of a removal firm: a low brick stable and a tall black van shed with glass where its doors were, and a small office wedged between",
+  "areaSqm": 314,
+  "storeys": 2,
+  "people": [
+   {
+    "id": "ruth",
+    "room": "Bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "noam",
+    "room": "Bedroom",
+    "level": "l2"
+   }
+  ],
+  "core": {
+   "room": "Tack room office",
+   "level": "l1"
+  }
+ },
+ "vanilla": {
+  "name": "Vanilla House",
+  "style": "A long cow house the color of vanilla with a house of glass along its whole south side, green and steaming in the frost",
+  "areaSqm": 196,
+  "storeys": 2,
+  "people": [
+   {
+    "id": "thandi",
+    "room": "Bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "sipho",
+    "room": "Bedroom",
+    "level": "l2"
+   }
+  ],
+  "core": {
+   "room": "Office",
+   "level": "l1"
   }
  }
 }

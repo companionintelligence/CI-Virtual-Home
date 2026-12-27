@@ -26,7 +26,7 @@ export const traditional = (house: House): boolean => TRADITIONAL.test(house.spe
 
 export function fitOf(house: House, hole: WallHole): Fit {
   const { b, palette } = house, { opening, w, sill, head: top, run, beyond, kind } = hole, h = top - sill, transom = opening?.transom ?? 0, zone = hole.room?.zone ?? hole.yard, style = trimOf(house);
-  const rise = opening?.head === 'arch' ? Math.min(w / 2, kind === 'window' ? h * 0.4 : transom > 0.2 ? transom : h - 2) : opening?.head === 'segmental' ? Math.min(0.26, Math.max(0.06, w * 0.13)) : 0;
+  const rise = opening?.head === 'arch' ? Math.min(w / 2, kind === 'window' ? h * 0.4 : transom > 0.2 ? transom : h - (opening.roundTop ? 1.85 : 2)) : opening?.head === 'segmental' ? Math.min(0.26, Math.max(0.06, w * 0.13)) : 0;
   const [x, , z] = wallPoint(run, hole.at, 0, -0.3), volume = volumeAt(run.level, x, z), cladding = volume?.material ?? run.level.spec.material ?? palette.cladding, boarded = BOARDED.has(claddingSurface(cladding).finish) || TIMBER.has(cladding);
   const trim = run.level.spec.trimColor ?? palette.trim, frame = opening?.frame ?? (traditional(house) && lightnessOf(trim) > 0.6 ? trim : '#23262a');
   return {

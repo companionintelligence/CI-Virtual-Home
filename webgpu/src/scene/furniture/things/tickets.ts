@@ -102,4 +102,24 @@ function pinMap(p: Piece): void {
   spots.forEach(([x, y], i) => { const kind = i < mark[0] ? 0 : i < mark[0] + mark[1] ? 1 : 2, long = kind === 0 ? 0.03 : 0.014; b.tube(steel, [[x, y, z - 0.002], [x, y, z + long]], 0.0009, { segments: 4 }); b.place([x, y, z + long], 0, () => outward(b, [0, 0, 0], () => b.lathe(heads[kind]!, [0, 0, 0], [[0, -0.004], [0.0045, -0.001], [0.0045, 0.002], [0, 0.005]], 10))); if (kind === 0) b.box(green, [x, y + 0.001, z + 0.013], [x + 0.03, y + 0.02, z + 0.0136], { bake: false }); });
 }
 
-export const kinds = { 'ticket-machine': ticketMachine, 'door-camera': doorCamera, 'lever-switch': leverSwitch, 'dented-cup': dentedCup, 'bathing-caps': bathingCaps, 'bagged-disc': baggedDisc, 'pin-map': pinMap };
+/** Bus tickets stuck to the slope of a ceiling, row over row from its foot at the back up to the front: `h` and `d` say how high it rises over how much floor, `y` where its foot is. The ones with a red edge read the same from behind; `free` places of the lowest row still wait for theirs. */
+function ticketCeiling(p: Piece): void {
+  const { b, w, h, d, item, random } = p, long = Math.hypot(h, d), foot = num(item.y, 0) || p.ceiling - h, up: Vec2 = [h / long, d / long], colors = texts(item.colors, ['#e9b9ae', '#a9c4c9', '#e8d79c', '#c9d3ab', '#efe9da']).map((c) => p.paint(paper(c))), red = p.paint(paper('#b5392d')), ink = p.paint(paper('#4a4a4c'));
+  const across = Math.max(1, Math.floor((w - 0.01) / 0.038)), rows = Math.max(1, Math.floor((long - 0.01) / 0.068)), free = Math.min(across, num(item.free, Math.round(across * 0.4)));
+  /** A sheet on the slope: its middle, its size, how far it is turned and how far it stands off the boards. */
+  const sheet = (brush: ReturnType<Piece['paint']>, u: number, v: number, wide: number, high: number, turn: number, off: number): void => {
+    const c = Math.cos(turn), s = Math.sin(turn), put = (x: number, y: number): Vec3 => [u + x * c - y * s, foot + (v + x * s + y * c) * up[0] - off * up[1], -d / 2 + (v + x * s + y * c) * up[1] + off * up[0]], [o, e, n] = [put(-wide / 2, -high / 2), put(wide / 2, -high / 2), put(-wide / 2, high / 2)];
+    b.quad(brush, o, [e[0] - o[0], e[1] - o[1], e[2] - o[2]], [n[0] - o[0], n[1] - o[1], n[2] - o[2]], { bake: false });
+  };
+  for (let r = 0; r < rows; r++) {
+    // A roll lasts for some weeks, so its color goes on for a while.
+    const lot = Math.floor(random() * colors.length);
+    for (let i = 0; i < (r === 0 ? across - free : across); i++) {
+      const u = (i - (across - 1) / 2) * 0.038 + between(p, -0.0015, 0.0015), v = 0.04 + r * 0.068 + between(p, -0.002, 0.002), turn = between(p, -0.035, 0.035), same = random() < 0.09, at = (x: number, y: number): Vec2 => [u + x * Math.cos(turn) - y * Math.sin(turn), v + x * Math.sin(turn) + y * Math.cos(turn)];
+      if (same) sheet(red, u, v, 0.041, 0.069, turn, 0.001);
+      sheet(colors[random() < 0.75 ? lot : Math.floor(random() * colors.length)]!, u, v, 0.034, 0.062, turn, 0.0018); sheet(ink, ...at(0, 0.021), 0.024, 0.007, turn, 0.0026); sheet(ink, ...at(0, -0.001), 0.022, 0.0025, turn, 0.0026); sheet(ink, ...at(-0.003, -0.007), 0.016, 0.0025, turn, 0.0026);
+    }
+  }
+}
+
+export const kinds = { 'ticket-ceiling': ticketCeiling,  'ticket-machine': ticketMachine, 'door-camera': doorCamera, 'lever-switch': leverSwitch, 'dented-cup': dentedCup, 'bathing-caps': bathingCaps, 'bagged-disc': baggedDisc, 'pin-map': pinMap };

@@ -148,6 +148,10 @@ describe('what is no fault', () => {
     const bare = (c: Change): void => { delete (c.level.openings![0] as { canopy?: unknown }).canopy; };
     expect(free(bare)).toMatch(/no roof over it/); expect(free((c) => { bare(c); c.site.push({ type: 'canopy', at: [0, -6], w: 5, d: 3 } as unknown as SiteItem); })).toBe('');
   });
+  it('a beam under the ceiling over a door', () => {
+    const over = (type: string): string => { const c = new Change(soundHome(), structuredClone(HOUSEHOLD)); c.items('Bedroom', () => true, put(type, 4.9, 1.2, 0, { w: 1.6 })); return words(judged(c.spec, c.people, 'blocked-door').findings).join(); };
+    expect(over('sofa')).toMatch(/in the way of the door/); expect(over('old-beam')).toBe('');
+  });
 });
 
 describe('a sound home', () => {

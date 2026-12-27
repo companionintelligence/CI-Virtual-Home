@@ -104,7 +104,7 @@ Sunny Home / Dahlia
   Who decides?: Ruth does. I prepare things, and Ruth says yes or no.
   Who decides?: What costs money or goes to somebody else always waits for that yes.
   shows around: This way. I will go ahead.
-  shows around: This is the Companion Core of the Adler family, the computer that I run on. It stands here in the house.
+  shows around: This is the Companion Core of the Adlers, the computer that I run on. It stands here in the house.
   shows around: That is the short way round. The rest is yours to find.
   sent away: I will be by the Core.
   called back: Here I am.
@@ -137,7 +137,7 @@ Sunny Home / Lupin
   Who decides?: Noam does. I prepare things, and Noam says yes or no.
   Who decides?: What costs money or goes to somebody else always waits for that yes.
   shows around: This way. I will go ahead.
-  shows around: This is the Companion Core of the Adler family, the computer that I run on. It stands here in the house.
+  shows around: This is the Companion Core of the Adlers, the computer that I run on. It stands here in the house.
   shows around: That is the short way round. The rest is yours to find.
   sent away: I will be by the Core.
   called back: Back again.
@@ -1848,7 +1848,7 @@ Vanilla House / Fern
   Who decides?: Thandi does. I prepare things, and Thandi says yes or no.
   Who decides?: What costs money or goes to somebody else always waits for that yes.
   shows around: This way. I will go ahead.
-  shows around: This is the Companion Core of the Mbatha family, the computer that I run on. It stands here in the house.
+  shows around: This is the Companion Core of the Mbathas, the computer that I run on. It stands here in the house.
   shows around: That is the short way round. The rest is yours to find.
   sent away: I will be by the Core.
   called back: Back again.
@@ -1881,7 +1881,7 @@ Vanilla House / Acorn
   Who decides?: Sipho does. I prepare things, and Sipho says yes or no.
   Who decides?: What costs money or goes to somebody else always waits for that yes.
   shows around: This way. I will go ahead.
-  shows around: This is the Companion Core of the Mbatha family, the computer that I run on. It stands here in the house.
+  shows around: This is the Companion Core of the Mbathas, the computer that I run on. It stands here in the house.
   shows around: That was my round. Stay as long as you like.
   sent away: Then I leave you to it.
   called back: Back again.
@@ -2109,7 +2109,7 @@ Cute Starter Cottage / Gingersnap
   Who decides?: Ngozi does. I prepare things, and Ngozi says yes or no.
   Who decides?: What costs money or goes to somebody else always waits for that yes.
   shows around: Gladly. Three places, then I leave you in peace.
-  shows around: This is the Companion Core of the Nwachukwu family, the computer that I run on. It stands here in the house.
+  shows around: This is the Companion Core of the Nwachukwus, the computer that I run on. It stands here in the house.
   shows around: That was my round. Stay as long as you like.
   sent away: Then I leave you to it.
   called back: Here I am.
@@ -2142,7 +2142,7 @@ Cute Starter Cottage / Crumpet
   Who decides?: Emeka does. I prepare things, and Emeka says yes or no.
   Who decides?: What costs money or goes to somebody else always waits for that yes.
   shows around: Gladly. Three places, then I leave you in peace.
-  shows around: This is the Companion Core of the Nwachukwu family, the computer that I run on. It stands here in the house.
+  shows around: This is the Companion Core of the Nwachukwus, the computer that I run on. It stands here in the house.
   shows around: That is the short way round. The rest is yours to find.
   sent away: I will be by the Core.
   called back: Back again.

@@ -60,11 +60,19 @@ export class Interior {
   /** Top of the floor a point of a room stands on. Over a tall room of the storey below, that is this storey's. */
   private floorOf(room: HouseRoom): number { return room.level === this.level ? room.floor : this.level.floor; }
 
+  /** Top of a taller part of the storey beside a partition, where another storey stands over the part behind it. A wall that stopped at the storey's own top would leave the bare back of the storey above in view from there. */
+  private stepped(axis: 'x' | 'z', line: number, from: number, to: number): number {
+    const { level } = this, side = (u: number, v: number): { top: number; under: boolean } => { const [x, z] = axis === 'x' ? [u, line + v] : [line + v, u]; return { top: wallTop(level, volumeAt(level, x, z)), under: this.above.some((o) => o.level.spec.footprint.some((r) => contains(r, x, z))) }; };
+    let high = -Infinity;
+    for (let u = from + 0.1; u < to; u += 0.3) { const [p, q] = [side(u, -0.2), side(u, 0.2)]; if (p.under !== q.under) high = Math.max(high, p.under ? q.top : p.top); }
+    return high;
+  }
+
   private screen(spec: Partition, index: number): Screen | null {
     const { level, house } = this, [ax, az] = spec.from, [bx, bz] = spec.to, axis = Math.abs(bx - ax) >= Math.abs(bz - az) ? 'x' : 'z', off = axis === 'x' ? Math.abs(bz - az) : Math.abs(bx - ax), start = axis === 'x' ? ax : az, end = axis === 'x' ? bx : bz;
     if (Math.abs(end - start) < 0.05) return null;
     if (off > 0.05) house.problem(`partition ${index} of ${level.id} runs at an angle`);
-    const style = spec.style ?? 'solid', full = this.attic ? level.ceiling + 6 : Math.max(level.ceiling, level.top, ...this.above.map((o) => o.level.floor)), gap = style === 'solid' || style === 'arch' ? 0.45 : 0.12, top = style === 'half' ? level.floor + (spec.height ?? 1.1) : spec.height === undefined || spec.height > level.spec.clear - gap ? full : level.floor + spec.height;
+    const style = spec.style ?? 'solid', full = this.attic ? level.ceiling + 6 : Math.max(level.ceiling, level.top, ...this.above.map((o) => o.level.floor), this.stepped(axis, axis === 'x' ? (az + bz) / 2 : (ax + bx) / 2, Math.min(start, end), Math.max(start, end))), gap = style === 'solid' || style === 'arch' ? 0.45 : 0.12, top = style === 'half' ? level.floor + (spec.height ?? 1.1) : spec.height === undefined || spec.height > level.spec.clear - gap ? full : level.floor + spec.height;
     const line = axis === 'x' ? (az + bz) / 2 : (ax + bx) / 2, from = Math.min(start, end), to = Math.max(start, end), screen: Screen = { index, spec, level, axis, line, from, to, top: Math.min(top, this.underStairs(spec, axis === 'x' ? { x: from, z: line - PARTITION, w: to - from, d: PARTITION * 2 } : { x: line - PARTITION, z: from, w: PARTITION * 2, d: to - from })), style, solid: style === 'solid' || style === 'half' || style === 'arch', doors: [] };
     for (const d of doorsOf(spec)) {
       const at = start + Math.sign(end - start) * d.at, from = Math.max(screen.from, at - d.w / 2), to = Math.min(screen.to, at + d.w / 2);

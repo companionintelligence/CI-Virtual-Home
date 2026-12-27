@@ -91,6 +91,9 @@ function drain(kit: Kit, e: FreeEdge, shape: Shape, middle: number, deep: number
       if (f.hole.head > y - 0.1 && f.hole.sill < eave && d > -f.half - f.reach.left - more - PIPE.w && d < f.half + f.reach.right + more + PIPE.w) return null;
     }
     for (const h of house.holes) if (!h.beyond && h.run.side === side && Math.abs(h.run.line - wall) < 0.6 && h.head > y - 0.1 && h.sill < eave && Math.abs(at0 - h.at) < h.w / 2 + 0.1) return null;
+    // Nor in the corner beside a door or a window of a wall that stands across: it would run down before its casing.
+    const [px, , pz] = onSide(side, wall, at0, 0, 0.1), [run, off] = along ? [pz, px] : [px, pz];
+    for (const h of house.holes) if (!h.beyond && (h.run.side === 'N' || h.run.side === 'S') !== along && h.head > y - 0.1 && h.sill < eave && Math.abs(off - h.run.line) < 0.55 && Math.abs(run - h.at) < h.w / 2 + 0.2) return null;
     return { y, ground };
   };
   const from = (start: number, step: number): { at: number; y: number; ground: boolean } | null => {

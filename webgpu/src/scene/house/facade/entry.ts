@@ -96,7 +96,7 @@ function land(house: House, { door, w, deep, y, deck, brick, rail, base }: Landi
   b.place(at, FACING[side], () => {
     if (brick) for (let k = 0; k < n; k++) rowlock(house, b.batch(door.yard, { finish: 'concrete', color: '#a79e90' }), brick, w, -k * riser, k * going);
     if (!rail) return;
-    const look = railLook(house, rail === 'timber' ? 'timber' : 'metal', undefined, 0.95), x = w / 2 - 0.07;
+    const own = typeof rail === 'object' ? rail : {}, look = railLook(house, (own.style ?? rail) === 'timber' ? 'timber' : 'metal', own.color, 0.95), x = w / 2 - 0.07;
     for (const s of [-1, 1]) {
       buildRail(b, door.yard, look, { from: [s * x, 0, WALL_OUT - deep + 0.05], to: [s * x, 0, -0.07], posts: [false, true], outdoors: true });
       if (n > 1) buildRail(b, door.yard, look, { from: [s * x, -(n - 1) * riser, run - 0.07], to: [s * x, 0, -0.07], posts: [true, false], steps: { going, riser }, outdoors: true });

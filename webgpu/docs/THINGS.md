@@ -1185,6 +1185,122 @@ Wine glasses in a row, the low ones on the left, each with a line of nail varnis
 
 A tuning fork on a cord with a block of spruce, beside a door in place of a bell. 0.07 by 0.42 m, wall.
 
+### rover
+
+![rover](things/rover.jpg)
+
+A garden rover somebody built from what there was: six wheels of wheelbarrows, a frame of bed rails, a washing-up bowl and the lamp of a bicycle; the tyre at its front left is newer. 0.7 by 0.98 by 0.94 m, floor. Options: `on` `trestles` or `ground` (then `h` 0.5); `text` its number; `bowl`, `color`. Adler: `rover`.
+
+### inspection-camera
+
+![inspection-camera](things/inspection-camera.jpg)
+
+A lens like a pea on two metres of gray cable, coiled on its hook, with its small screen. 0.24 by 0.52 by 0.1 m, wall. Adler: `inspection-camera`.
+
+### tying-rings
+
+![tying-rings](things/tying-rings.jpg)
+
+Iron rings on iron plates in the wall of an old stable. 4.2 by 0.95 by 0.3 m, wall. Options: `n`, default 5; `names` in chalk over the first ones; `lamp` the number of the ring that holds a lamp by its cable, and `lumens`; `scarf` the number of the one with a scarf, and `wool`. Adler: `tying-rings`.
+
+### ear-tags
+
+![ear-tags](things/ear-tags.jpg)
+
+Ear tags of cows on nails down the frame of a door, each with a number and a word in felt pen. 0.075 by 1.1 m, wall. Options: `tags` from top to bottom. Adler: `ear-tags`.
+
+### yard-sign
+
+![yard-sign](things/yard-sign.jpg)
+
+A long painted board over the way into a yard, on two tarred posts with iron shoes, read from both sides. 5.4 by 4.4 m, floor; one drives through. Options: `text`; `ghost` the word that shows through under the last one; `color`, `ink`, `wood`; `board` its height. Adler: `sign`.
+
+### blanket-door
+
+![blanket-door](things/blanket-door.jpg)
+
+A quilted removal blanket on seven brass rings in place of a door. 0.84 by 1.86 m, hung from above. Options: `drawn` 0 to 1; `y` its lower edge over the floor; `color`, `stitch`. Adler: `blanket-door`.
+
+### chain-hoist
+
+![chain-hoist](things/chain-hoist.jpg)
+
+An iron beam under a roof with a hand chain hoist on it, and from its hook a lamp of dented milk pails. 0.66 by 3.4 by 2.6 m, hung from above. Options: `y` the height of the pails over the floor; `n`, default 3; `lumens`; `color` of the hoist. Adler: `chain-hoist`.
+
+### blind-arch
+
+![blind-arch](things/blind-arch.jpg)
+
+A bricked-up arch for the outside of an old wall: a ring of bricks on edge, younger bricks within, the pins of its gates. 2.8 by 2.6 m, wall. Options: `text` the year on its stone; `color` of the ring; `fill` of the younger bricks.
+
+### ramp-table
+
+![ramp-table](things/ramp-table.jpg)
+
+A table made from the tailboard of a van: oak planks with ribs against slipping and the old paint in the grooves. 4 by 0.75 by 0.95 m, floor. Options: `color`, `paint`. Adler: `ramp-table`.
+
+### firm-boxes
+
+![firm-boxes](things/firm-boxes.jpg)
+
+Boxes of one removal firm in an even stack, with the stripe of the firm and what somebody wrote on them. 1.5 by 1.05 by 0.42 m, floor. Options: `columns`, `rows`, default 3 each; `text` one line for all or a list from the lower left; `color` of the stripe. Adler: `nine-boxes`.
+
+### wrapped
+
+![wrapped](things/wrapped.jpg)
+
+Somebody's furniture packed in gray blankets with yellow webbing and a label on a string, its feet showing. 1.1 by 1.9 by 0.6 m, floor. Any store, hall or removal. Options: `look` `wardrobe`, `chair`, `clock`, `table`, `mirror`, or `blankets` for a stack of folded ones, each with a size to fit; `text` on the label; `color`.
+
+### sack-truck
+
+![sack-truck](things/sack-truck.jpg)
+
+A sack truck of steel tube, leaning as somebody left it. 0.52 by 1.25 by 0.62 m, floor. Options: `with` `boxes`; `color`.
+
+### leaning-boards
+
+![leaning-boards](things/leaning-boards.jpg)
+
+Skirting boards that lean against the wall they are meant for. 0.8 by 2.3 by 0.42 m, floor. Any home that is not finished. Options: `n`; `color` of the primer.
+
+### framed-receipt
+
+![framed-receipt](things/framed-receipt.jpg)
+
+A receipt on pale carbon paper in a narrow frame that will not hang straight. 0.3 by 0.4 m, wall. Any firm or shop. Options: `text` a line for each thing received; `head`, `sign`; `tilt` in degrees; `color` of the paper, `ink`, `frame`. Adler: `receipt`.
+
+### empty-rooms
+
+![empty-rooms](things/empty-rooms.jpg)
+
+Small prints of empty rooms, pinned in rows: a wall, a floor, light from a window, pale squares where pictures hung. 1.7 by 0.6 m, wall. Options: `columns`, `rows`. Adler: `last-looks`.
+
+### box-labels
+
+![box-labels](things/box-labels.jpg)
+
+A wall papered with the labels of other people's boxes. 1.3 by 1.7 m, wall. Options: `text` a list; `n` in a row, `rows`.
+
+### boot-brush
+
+An iron boot brush screwed to the floor, worn on one side, and a line of white paint across the way, as long as the piece is wide; `line: false` leaves the brush alone. 1 by 0.13 by 0.26 m, floor. Mbatha: `shoe-brush`.
+
+### pencil-lane
+
+The way a marble goes over an old floor, drawn in pencil: straight for a third of its length and then no longer, with a stroke for every metre and a date where it stops. 6 by 0.5 m, on the floor; it runs from the left end to the right. Options: `text`, `color`. Mbatha: `pencil-lane`.
+
+### bark-sack
+
+A sack of pine bark, open at the top, with a hollow the size of somebody who has had to sit down. 0.66 by 0.56 by 0.6 m, floor. Options: `text`, `color`. Mbatha: `bark-sack`.
+
+### pod-label, clay-pipe, glass-marble, perfume-tester
+
+A green pod with a luggage label on red string (`text`, one entry a line); a piece of clay drain with a thumb print in its rim; a green marble with a chip (`color`); a square bottle, a third full, that was never for sale (`text`, `color`). All of them on a table top or, with `y`, wherever they lie. Mbatha: `tag-thirty-one`, `piece-of-pipe`, `green-marble`, `last-tester`.
+
+### pod-frame, sweating-crate, pod-jars, vanilla-posts, floor-grate
+
+A slatted frame with dark pods in rows, (1.4 by 0.07 by 1.8 m, floor, `color`; with an `h` of its own it stands on legs, over a bed 0.4); a crate lined with felt, its lid tied down with string and a thermometer in its side (0.62 by 0.34 by 0.44 m, `color`); glass jars with ground stoppers, a month on each and the pods in them darker from left to right (`n` 1 to 12, `w` for all of them together). Crate and jars on a top. And vanilla as it is grown: a trough of bark with a row of posts, two vines on each that climb up, turn over and hang down again (2.5 by 1.95 by 0.52 m, floor, `n` posts, `color` of the trough; 4,600 triangles, half of what a bench of pots costs, for more green). A cast grate over a drain, flat on the floor of a dairy, a yard or a glasshouse (0.3 by 0.3 m, `color`). Mbatha: `pod-bed`, `wool-crate`, `twelve-jars`.
+
 ### school-model
 
 ![school-model](things/school-model.jpg)
@@ -1433,7 +1549,7 @@ Options: `trough: true` a stone basin under it; `color`.
 
 ![horse-trough](things/horse-trough.jpg)
 
-A trough hewn from one stone.
+A trough hewn from one stone. `with: 'daisies'` plants it; `flower` is their colour, `full: 2` twice as many, `bloom: 1.5` larger heads.
 
 1.5 by 1.05 by 0.62 m, floor. Any yard.
 
@@ -1685,6 +1801,8 @@ They came with eight homes, household by household. In brackets stand the usual 
 - **dented-cup** (0.2 by 0.26 by 0.14 m, table top; `travel-trophy`): thin silver with two handles and a dent; `text` engraved, `piece: false` leaves out the bishop that stands in it.
 - **bathing-caps** (0.92 by 0.27 by 0.13 m, wall, lower edge at 1.45 m; `cap-row`): caps on a board with pegs; `colors` from left to right, `roses` the number of the one with rubber roses, 0 for none.
 - **bagged-disc** (0.16 by 0.14 by 0.16 m, table top; `demo-disc`): a silver disc in a clear bag; `text` in felt pen, `leans: true` leans it at what is behind it.
+- **ticket-ceiling** (0.66 by 1.1 by 0.8 m, on a slope; `ticket-ceiling`): bus tickets in rows on the slope of a ceiling: `room.over([x, z], 'ticket-ceiling', { y, h, d, rot })` with `y` where it begins, `h` how high it rises over `d` of floor, its foot at the back; those with a red edge read the same from behind, `free` places of the lowest row still wait, `colors` of the rolls.
+- **sugar-bowl** (0.24 by 0.12 by 0.14 m, table top; `sugar-bowl`): white china with its lid on and a pencil on a string from the knob; `open: true` lays the lid beside it and shows the lumps in rows of three, `pencil: false`, `color`, `band`.
 - **pin-map** (1.6 by 1.15 by 0.09 m, wall, lower edge at 0.95 m; `wall-map`): a coast on cork, darkened where fingers went along it; `flags`, `black` and `white` how many pins of each kind.
 
 ### A parish hall with nine clocks
@@ -1722,6 +1840,138 @@ They came with eight homes, household by household. In brackets stand the usual 
 
 ![Posters, a comb and three suns](things/of-iyer-2.jpg)
 
+## Things of a practice of architects
+
+### light-table
+
+![light-table](things/light-table.jpg)
+
+A table with a top of glass that is lit from below: an oak case, a shelf for rolls, two sheets through which the light comes, the mark of a red crayon that slipped once.
+
+2 by 0.9 by 0.95 m, floor. Lintel and Sill: `light-table`.
+
+Options: `sheets` how many drawings lie on it; `mark` color of the crayon, or false; `light` color of the glass; `color` of the wood.
+
+### barre
+
+![barre](things/barre.jpg)
+
+The rail of a dancing school, one high and one low, worn to a shine where hands lay, now with drawings on bulldog clips: a plan, a stair in section, a street front, the edge of a roof.
+
+3.6 by 0.72 by 0.17 m, wall, 0.42 m up. Lintel and Sill: `dance-barre`.
+
+Options: `sheets` how many; `gone` which places are empty; `color` of the ash.
+
+### tree-line
+
+![tree-line](things/tree-line.jpg)
+
+Twenty small trees for a model, hung up on a line by wooden pegs to dry.
+
+4 by 0.24 by 0.14 m, hangs from the ceiling. Lintel and Sill: `tree-line`.
+
+Options: `n` how many; `drop` metres below the ceiling; `sag`; `colors`.
+
+### taximeter
+
+![taximeter](things/taximeter.jpg)
+
+A taximeter in black enamel on a brass foot, three numerals behind its glass, its flag up.
+
+0.2 by 0.32 by 0.15 m, table top. Lintel and Sill: `taximeter`.
+
+Options: `flag` what the flag says; `fare` what the drums say; `color`.
+
+### punch-bowl
+
+![punch-bowl](things/punch-bowl.jpg)
+
+A bowl for punch in cut glass with a ladle over its rim and a label on a thread.
+
+0.36 by 0.27 by 0.36 m, table top. Lintel and Sill: `punch-bowl`.
+
+Options: `text` on the label; `color` of the glass.
+
+### numbered-kettle
+
+![numbered-kettle](things/numbered-kettle.jpg)
+
+A kettle in enamel with a brass tag, because in this house every thing has a number.
+
+0.28 by 0.25 by 0.2 m, table top. Lintel and Sill: `numbered-kettle`.
+
+Options: `text` on the tag; `color`.
+
+### lath-room
+
+![lath-room](things/lath-room.jpg)
+
+A room laid out on the floor at full size: laths for its walls, a gap for the door, the swing of the door and the words of its things in chalk. One steps over it.
+
+6.4 by 0.02 by 3.6 m, floor, nothing to walk around. Lintel and Sill: `lath-classroom`.
+
+Options: `words` a list of [word, x, z] with places as shares of the size; `tall` height of the letters; `chalk` color.
+
+### column-board
+
+![column-board](things/column-board.jpg)
+
+A drawing board on two columns of cast iron with a wheel to tilt it, a rule on its cords, pencil stubs in the groove in order of length.
+
+1.5 by 1.05 by 0.95 m, floor. Lintel and Sill: `gideon-board`.
+
+Options: `tilt` in degrees; `color` of the iron.
+
+### card-corridor
+
+![card-corridor](things/card-corridor.jpg)
+
+What was sawn out of a model in white card: a corridor with ten doors, open at both ends, now a stand for pencils.
+
+0.46 by 0.17 by 0.12 m, table top. Lintel and Sill: `cut-out-corridor`.
+
+Options: `color` of the card.
+
+### brass-semicolon
+
+![brass-semicolon](things/brass-semicolon.jpg)
+
+A paperweight of brass in the shape of a semicolon on a typed page.
+
+0.21 by 0.02 by 0.3 m, table top. Lintel and Sill: `brass-semicolon`.
+
+Options: `text` lines of the page; `page` false for the brass alone.
+
+### hen-drawing
+
+![hen-drawing](things/hen-drawing.jpg)
+
+A drawing in ink in a narrow frame, with its number: the first one ever, a hen house with its ladder and its round hole, or another of the same hand.
+
+0.36 by 0.48 by 0.02 m, wall. Lintel and Sill: `hen-house-drawing`.
+
+Options: `look` hen-house (default), house (the whole house cut open along its stair), plan, stair, front, roof; `text` the number, '' for none; `color` of the frame, `sheet` of the paper.
+
+### pinned-drawings
+
+![pinned-drawings](things/pinned-drawings.jpg)
+
+Drawings pinned to a wall edge to edge, as they hang while something is being thought about: plans, a street front, a yellow sheet of tracing paper, an old blueprint, lines in red where somebody disagreed. No board behind them.
+
+2.4 by 1.2 by 0.01 m, wall. Any office that draws.
+
+Options: `w` and `h`: up to 0.62 m one row, above that two sheets stand over each other here and there.
+
+### gym-card
+
+![gym-card](things/gym-card.jpg)
+
+The card of a member in a black frame, kept long after.
+
+0.24 by 0.19 by 0.02 m, wall. Lintel and Sill: `gym-card`.
+
+Options: `text` up to three lines.
+
 ## Life by life
 
 1145 things of 44 lives, as they were on 26 December 2026. Nine lives have their new homes, and their tables say what those homes show; "better now" names a piece that was made after them. The other tables are proposals made from the first words of each description: the designer still chooses color, size and wear, and a different piece where that is better. For 230 things there is no piece that would tell the truth, and they stand in the last row of each table; look through the chapters above and through the household of [DESIGN.md](DESIGN.md) before you draw one. Words after a name are options, `part` is a part of the garden in [PARTS.md](PARTS.md).
@@ -1758,29 +2008,29 @@ What is asked for most and does not exist yet: fountain pens on chains, long sha
 | --- | --- |
 | `held-crate` | crate-forty-one |
 | `volumes` | ledgers |
-| `hoist` (its hook in black) | chain-hoist |
+| `chain-hoist` | chain-hoist |
 | `sea-boots` (in green) | waders |
 | `tin` | on-call-tin |
-| `sign` look slate or board | sign |
+| `yard-sign` | sign |
 | sofa, `slipcover-sofa` or `l-sectional` | green-sofa |
 | `chest` | trunk |
-| `framed-print` | receipt, last-looks |
+| `framed-receipt`, `empty-rooms` | receipt, last-looks |
 | `key-board` | key-wall |
 | `companion-core` | companion-core |
 | `letter` | gone-away-letter |
-| `dining-table`, `farmhouse-table` or `trestle-table` | ramp-table |
+| `ramp-table` | ramp-table |
 | `dining-chair`, `windsor-chair` or `bentwood-chair` | noams-chair |
 | `coffee-for-two` | bens-cup |
 | `crate` | cable-crate |
-| `carton-stack` | nine-boxes |
-| `throw-blanket` | blanket-door |
+| `firm-boxes` | nine-boxes |
+| `blanket-door` | blanket-door |
 | `clawfoot-tub` | wrong-tub |
-| `trough-planter` | daisy-trough |
+| `horse-trough` | daisy-trough |
 | part of the garden | spiral |
 | `old-radio` look cab | cab-radio |
 | `van-shutters` | van-shutters |
 | `milk-tank` | milk-tank |
-| **missing** | tying-rings, ear-tags, rover, inspection-camera |
+| `tying-rings`, `ear-tags`, `rover`, `inspection-camera` | the same |
 
 ### banerjee
 
@@ -2278,7 +2528,7 @@ As the home `mesamariposa` shows them.
 | `tin` | biscuit-tin |
 | `line-book` | ledger |
 | `tin` shape square | deed-box |
-| `ceramic-bowl` | sugar-bowl |
+| `sugar-bowl` | sugar-bowl |
 | `plate-stack` | cake-plates |
 | `dining-chair`, `windsor-chair` or `bentwood-chair` | two-chairs |
 | `tall-cabinet` | television-cupboard |
@@ -2289,7 +2539,7 @@ As the home `mesamariposa` shows them.
 | `lantern` | dormer-lamp, railway-lamp |
 | `seedling-tray` | fourteen-stops |
 | `crate` | patio-crates |
-| part of the building | ticket-ceiling |
+| `ticket-ceiling` | ticket-ceiling |
 | part of the garden | hydrangeas |
 | `driver-seat` | driver-seat |
 | `bus-mirror` | bus-mirror |
@@ -2745,19 +2995,30 @@ As the home `flowerycottage` shows them.
 | `house-model` (on its step) | blue-scarf-figure |
 | `line-book` | number-register |
 | `sign` look brass | brass-plate |
-| `framed-print` | hen-house-drawing |
+| `hen-drawing` | hen-house-drawing |
 | `companion-core` | companion-core |
-| `dining-table`, `farmhouse-table` or `trestle-table` | light-table |
+| `light-table` | light-table |
 | `shoe-rack` | boot-rack |
 | `ceramic-bowl` | dog-bowl |
-| part of the building | dance-barre, outside-handle-window |
+| `barre` | dance-barre |
+| `leaning-sash` | outside-handle-window |
 | `hook-board` holds mugs, slips | mug-board |
 | `school-model` | school-model |
 | `plumb-bob` | plumb-bob |
 | `flat-file` in green | drawing-chests |
 | `gutter-wall` | gutter-wall |
 | `flask` lids 2 | two-lid-flask |
-| **missing** | punch-bowl, numbered-kettle, taximeter, cut-out-corridor, gideon-board, red-folder, brass-semicolon, gym-card, tree-line, tissue-drawer, lath-classroom |
+| `punch-bowl` | punch-bowl |
+| `numbered-kettle` | numbered-kettle |
+| `taximeter` | taximeter |
+| `card-corridor` | cut-out-corridor |
+| `column-board` | gideon-board |
+| `folder` in red | red-folder |
+| `brass-semicolon` | brass-semicolon |
+| `gym-card` | gym-card |
+| `tree-line` | tree-line |
+| `lath-room` | lath-classroom |
+| `flat-file` (its third drawer) | tissue-drawer |
 
 ### loamfield
 

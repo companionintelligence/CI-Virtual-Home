@@ -8,7 +8,8 @@ export interface StairLook {
   /** `straight`; `L` with a quarter landing; `U` that turns back beside itself; `spiral`, for a second way up only. */ kind?: 'straight' | 'L' | 'U' | 'spiral';
   w?: number; /** Depth of a tread: 0.25 is the least, 0.28 is comfortable. */ going?: number; /** Which way it turns, for someone who climbs. */ turn?: 'left' | 'right';
   /** The share of the steps before the landing of an L. */ split?: number; /** Depth of the landing of an L or a U; as deep as the stair is wide when left out, and never less than 0.85. */ landing?: number;
-  style?: 'timber' | 'colonial' | 'closed'; treads?: Filed['treadWood']; stringer?: string; rail?: Filed['handrailSide'];
+  /** Metres between the two flights of a U, 0.1 when left out. From 0.6 on it is an open well: light falls through it, and a table stands at its foot. */ gap?: number;
+  style?: 'timber' | 'colonial' | 'closed'; /** Boards between the treads; `timber` leaves them open when it says nothing. */ riser?: Filed['riser']; treads?: Filed['treadWood']; stringer?: string; rail?: Filed['handrailSide']; /** The color of the rail that a hand holds. */ handrail?: string;
 }
 interface Run { at: P; rot: number; risers: number; y: number }
 
@@ -22,7 +23,7 @@ export class Stairs {
   /** What it leaves open in the floor above. */ readonly hole: Box;
   /** Where one stands before it, and after it above. */ readonly before: Box; readonly after: Box;
   constructor(readonly from: Room, readonly to: Storey, readonly side: Side, where: Where, readonly climbs: Side, readonly look: StairLook) {
-    const { kind = 'straight', w = 0.95, going = 0.26, turn = 'left', split = 0.5, landing = w } = look, rise = to.y - from.storey.y, n = Math.max(2, Math.ceil(rise / STAIR.riser - 1e-6)), rot = TOWARD[climbs], [ix, iz] = STEP[OPPOSITE[side]], line = lineOf(from.inner, side);
+    const { kind = 'straight', w = 0.95, going = 0.26, turn = 'left', split = 0.5, landing = w, gap = 0.1 } = look, rise = to.y - from.storey.y, n = Math.max(2, Math.ceil(rise / STAIR.riser - 1e-6)), rot = TOWARD[climbs], [ix, iz] = STEP[OPPOSITE[side]], line = lineOf(from.inner, side);
     if (lengthwise(side) === lengthwise(climbs)) from.problem(`a stair along the ${NAMES[side]} wall climbs ${lengthwise(side) ? 'E or W' : 'N or S'}, not ${climbs}`);
     if (going < STAIR.going) from.problem(`treads of ${going} m are too shallow; ${STAIR.going} is the least`);
     if (landing < Math.min(w, 0.85)) from.problem(`a landing of ${landing} m is too short to turn on; ${Math.min(w, 0.85)} is the least`);
@@ -35,8 +36,8 @@ export class Stairs {
       this.runs = []; this.landing = null; this.box = this.hole = { x0: at[0] - 0.95, z0: at[1] - 0.95, x1: at[0] + 0.95, z1: at[1] + 0.95 }; this.before = this.after = this.box;
       return;
     }
-    this.runs = kind === 'straight' ? [{ at, rot, risers: n, y: 0 }] : [{ at, rot, risers: first, y: 0 }, kind === 'L' ? { at: ahead(at, rot, run + deep / 2, sign * w / 2), rot: rot + sign * 90, risers: n - first, y: y1 } : { at: ahead(at, rot, run, sign * (w + 0.1)), rot: rot + 180, risers: n - first, y: y1 }];
-    this.landing = kind === 'straight' ? null : { y: y1, box: kind === 'L' ? outline(ahead(at, rot, run + deep / 2), rot, w, deep) : outline(ahead(at, rot, run + deep / 2, sign * (w + 0.1) / 2), rot, 2 * w + 0.1, deep) };
+    this.runs = kind === 'straight' ? [{ at, rot, risers: n, y: 0 }] : [{ at, rot, risers: first, y: 0 }, kind === 'L' ? { at: ahead(at, rot, run + deep / 2, sign * w / 2), rot: rot + sign * 90, risers: n - first, y: y1 } : { at: ahead(at, rot, run, sign * (w + gap)), rot: rot + 180, risers: n - first, y: y1 }];
+    this.landing = kind === 'straight' ? null : { y: y1, box: kind === 'L' ? outline(ahead(at, rot, run + deep / 2), rot, w, deep) : outline(ahead(at, rot, run + deep / 2, sign * (w + gap) / 2), rot, 2 * w + gap, deep) };
     const last = this.runs[this.runs.length - 1]!, head = ahead(last.at, last.rot, (last.risers - 1) * going), covered = [...this.runs.flatMap((r) => this.shape(r, 0, r.risers - 1)), ...(this.landing?.box ?? [])];
     this.box = around(covered);
     // Open above every tread from which one would knock one's head on the floor above.
@@ -64,10 +65,10 @@ export class Stairs {
     const b = around(good); return { x0: mm(b.x0 - 0.025), z0: mm(b.z0 - 0.025), x1: mm(b.x1 + 0.025), z1: mm(b.z1 + 0.025) };
   }
   filed(): Filed {
-    const { kind = 'straight', style = 'timber', turn, split, treads, stringer, rail } = this.look, first = this.runs[0]?.risers ?? this.risers;
+    const { kind = 'straight', style = 'timber', turn, split, riser, treads, stringer, rail, handrail } = this.look, first = this.runs[0]?.risers ?? this.risers;
     return {
       type: kind === 'straight' ? style : kind, at: [this.foot[0], this.foot[1]], rot: this.rot, to: this.to.id, w: this.w, autoVoid: true, run: mm((kind === 'straight' ? 1 : 2) * (first - 1) * this.going),
-      ...(kind !== 'straight' && kind !== 'spiral' && { style, landing: this.look.landing ?? this.w, turn: turn ?? 'left' }), ...(kind === 'L' && { split: split ?? 0.5 }), ...(treads && { treadWood: treads }), ...(stringer && { stringer }), ...(rail && { handrailSide: rail }),
+      ...(kind !== 'straight' && kind !== 'spiral' && { style, landing: this.look.landing ?? this.w, turn: turn ?? 'left' }), ...(kind === 'U' && this.look.gap !== undefined && { gap: this.look.gap }), ...(kind === 'L' && { split: split ?? 0.5 }), ...(riser && { riser }), ...(treads && { treadWood: treads }), ...(stringer && { stringer }), ...(rail && { handrailSide: rail }), ...(handrail && { handrail }),
     } as Filed;
   }
 }

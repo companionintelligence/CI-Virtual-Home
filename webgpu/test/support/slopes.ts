@@ -1,3 +1,4 @@
+import { PIECES } from '../../src/scene/furniture/registry';
 import { SPECIES, type SpeciesName } from '../../src/scene/foliage/species';
 import { plotOf, type HomePlan } from '../../src/scene/plan';
 import { lineDistance } from '../../src/scene/house/site/shapes';
@@ -15,7 +16,7 @@ interface Footprints { levels: readonly { footprint: readonly Box[]; stands?: st
 
 const within = (r: Box, x: number, z: number, by = 0): boolean => x > r.x - by && x < r.x + r.w + by && z > r.z - by && z < r.z + r.d + by;
 /** How deep something may sink into the ground, and how far it may stand off it, before one sees it. */
-const SUNK = 0.12, OFF = 0.08;
+const SUNK = 0.12, OFF = 0.08, /** How far above it the bars may be that a lamp or a basket hangs from. */ HANGS = 3.5;
 /** Metres between the places looked at along a wall, and how far outside it one stands. */
 const APART = 0.3, OUT = 0.6;
 
@@ -69,7 +70,8 @@ function inGarden({ rooms, items, plants, walkable, waters, ground: land }: Home
     if (!outdoors.has(zone)) continue;
     const by = y - ground(x, z);
     if (by < -SUNK) found.push({ kind: 'buried', what: type, at: [x, y, z], by: -by });
-    else if (by > OFF && !carried(x, y, z)) found.push({ kind: 'in the air', what: type, at: [x, y, z], by });
+    // What is made for a ceiling hangs from whatever is above it, as from the bars of a glasshouse.
+    else if (by > OFF && !carried(x, y, z) && !(PIECES[type]?.mount === 'ceiling' && solid.cast([x, y + 0.03, z], [0, 1, 0], HANGS).length > 0)) found.push({ kind: 'in the air', what: type, at: [x, y, z], by });
   }
   for (const { species, x, y, z, held } of plants) {
     if (held) continue;

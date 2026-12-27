@@ -1,5 +1,6 @@
 import type { Design } from '../homes/kit';
 import { garageLab } from '../homes/garage-lab';
+import { practiceTownhouse } from '../homes/practice-townhouse';
 import type { Office, OfficeSpec, StopId } from './layout';
 
 const STOPS: readonly string[] = ['desk', 'table', 'studio', 'server'] satisfies StopId[];
@@ -14,4 +15,5 @@ export function fromDesign({ id, name, spec, places }: Design): Office {
 /** The offices that have a design of their own in src/scene/homes; each stands in for the older one of its id. scripts/adopt-design.mjs adds a line here and an import above. */
 export const DESIGNED: readonly Office[] = [
   fromDesign(garageLab),
+  fromDesign(practiceTownhouse),
 ];

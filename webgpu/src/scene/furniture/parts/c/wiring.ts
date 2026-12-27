@@ -25,8 +25,10 @@ function bare(s: Settler, room: HouseRoom, spot: Spot, y: number, reach: number)
   const wall = s.backing(room, spot, 2 * PLATE[0] + 0.03, y - PLATE[1] - 0.012, y + PLATE[1] + 0.012, { from: 0, reach, whole: 1 });
   if (!wall || wall.uneven > 0.003 || wall.rail > 0) return null;
   const at = spot.moved(0, -wall.back), box = at.moved(0, 0.05).box(2 * PLATE[0], 0.09, y - PLATE[1], y + PLATE[1]);
-  return taken(s, room, box) ? null : at;
+  return taken(s, room, box) || onDoor(s, room, at) ? null : at;
 }
+/** The leaf of a shut door is as flat and bare as a wall, and yet nobody screws a plate to it. */
+const onDoor = (s: Settler, room: HouseRoom, { at }: Spot): boolean => s.doorsOf(room).some(({ from, to, line, long }) => { const [along, across] = long ? [at[1], at[0]] : at; return Math.abs(across - line) < 0.35 && along > from - PLATE[0] && along < to + PLATE[0]; });
 const taken = (s: Settler, room: HouseRoom, box: Aabb, but?: Standing): boolean => s.standing.some((o) => o !== but && o.room.level === room.level && PIECES[o.type]?.mount !== 'rug' && meet(o.box, box)) || s.unpacked.some((o) => meet(o, box));
 
 /** A switch beside the door that a room is entered by. */

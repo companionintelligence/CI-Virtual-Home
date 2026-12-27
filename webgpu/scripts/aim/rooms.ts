@@ -74,13 +74,13 @@ export class RoomPicker {
     this.inside = plan.rooms.filter((r) => r.indoor).map((r) => r.box);
   }
 
-  /** Where to stand in a room, for a window of some shape: in the room itself, in the way into a small one, or where a flight of stairs or the like fills it, right in front of it. */
+  /** Where to stand in a room, for a window of some shape: in the room itself, in the way into a small one, between its walls where there is no more room than that, or where a flight of stairs or the like fills it, right in front of it. */
   pick(room: PlanRoom, lens: Lens): { landing: Landing; judged: Judged } | null {
     const { min, max } = room.box, w = max[0] - min[0], d = max[2] - min[2], small = w * d < SMALL || Math.min(w, d) < NARROW;
-    return this.search(room, lens, small ? BEFORE : -0.04, true) ?? this.search(room, lens, -0.04, false) ?? this.search(room, lens, 1.8, false);
+    return this.search(room, lens, small ? BEFORE : -0.04, true) ?? this.search(room, lens, -0.04, false) ?? this.search(room, lens, -0.04, false, true) ?? this.search(room, lens, 1.8, false);
   }
 
-  private search(room: PlanRoom, lens: Lens, beyond: number, alone: boolean): { landing: Landing; judged: Judged } | null {
+  private search(room: PlanRoom, lens: Lens, beyond: number, alone: boolean, tight = false): { landing: Landing; judged: Judged } | null {
     const { min: least, max: most } = room.box, min: Vec3 = [least[0] - beyond, least[1], least[2] - beyond], max: Vec3 = [most[0] + beyond, most[1], most[2] + beyond], small = alone && beyond > 0;
     const { grid } = this.site.space, see = this.see(room), step = Math.min(small ? 0.42 : Infinity, Math.max(0.24, Math.sqrt((max[0] - min[0]) * (max[2] - min[2]) / 70))), tried = new Set<string>(), tilts = small ? DEEP : TILTS;
     type Spot = { eye: Vec3; yaw: number; tilt: number; judged: Judged };
@@ -91,7 +91,7 @@ export class RoomPicker {
       tried.add(key);
       const eye: Vec3 = [p[0], p[1] + EYE, p[2]], feet = this.site.footing(eye), here = this.site.roomAt(eye), out = Math.hypot(Math.max(least[0] - p[0], 0, p[0] - most[0]), Math.max(least[2] - p[2], 0, p[2] - most[2]));
       // A visitor is not put where furniture would shut them in, nor into a smaller room inside this one, nor for a look into this one onto another floor or to other people.
-      if (!feet || Math.hypot(feet[0] - p[0], feet[2] - p[2]) > 0.1 || (alone && here?.id !== room.id && !(small && out > 0 && here && here.whose === room.whose && Math.abs(p[1] - least[1]) < 0.35)) || this.hemmed(eye) || overgrown(this.growth, eye)) return [];
+      if (!feet || Math.hypot(feet[0] - p[0], feet[2] - p[2]) > 0.1 || (alone && here?.id !== room.id && !(small && out > 0 && here && here.whose === room.whose && Math.abs(p[1] - least[1]) < 0.35)) || (!tight && this.hemmed(eye)) || overgrown(this.growth, eye) || (here?.id !== room.id && !this.looksInto(room, eye))) return [];
       const judge = see(eye), away = small && here?.id !== room.id ? STEPS_OUT + FURTHER * out : 0;
       let best: Spot | null = null;
       for (let k = 0; k < WAYS / 2; k++) for (const tilt of tilts) { const yaw = turnTo(0, k * 2 * TURN), judged = judge(yaw, tilt, lens); judged.total -= away; if (!best || judged.total > best.judged.total) best = { eye, yaw, tilt, judged }; }
@@ -106,6 +106,16 @@ export class RoomPicker {
 
   /** Judges one view of a room. */
   judge(room: PlanRoom, eye: Vec3, yaw: number, tilt: number, lens: Lens): Judged { return this.see(room)(eye)(yaw, tilt, lens); }
+
+  /** From next door one looks through an opening: if a wall is between, one would see that wall and take it for the room. */
+  private looksInto({ box: { min, max } }: PlanRoom, eye: Vec3): boolean {
+    let free = 0;
+    for (const u of [0.15, 0.5, 0.85]) for (const v of [0.15, 0.5, 0.85]) for (const y of [0.5, 1.1]) {
+      const way = [min[0] + (max[0] - min[0]) * u - eye[0], min[1] + y - eye[1], min[2] + (max[2] - min[2]) * v - eye[2]] as const, d = Math.hypot(...way);
+      if (!this.shapes.nearest(...eye, way[0] / d, way[1] / d, way[2] / d, d, 0)) free++;
+    }
+    return free >= 2;
+  }
 
   /** Something is right before the eyes, or right behind the head. */
   private hemmed(eye: Vec3): boolean {

@@ -236,7 +236,8 @@ function atticLight(kit: Kit, m: RoofModel, s: Side, outline: Convex<string>): {
   const wanted = m.roof.gableWindow;
   if (!wanted) return null;
   const { b, house } = kit, peak = outline.points.reduce((p, q) => (q[1] > p[1] ? q : p)), rise = peak[1] - m.plate, u = peak[0], line = edgeOf(m.walls, s);
-  if (rise < 1.1) return null;
+  // Nor where a taller part of the house stands against this end: it would look into a room there.
+  if (rise < 1.1 || kit.outside.solid(onSide(s, line, u, m.plate + Math.max(0.42, rise * 0.28) + 0.2, 0.3))) return null;
   const chimney = m.placed.stack, [px, , pz] = onSide(s, line, u, 0);
   if (chimney && Math.hypot(chimney.x - px, chimney.z - pz) < 1.4) return null;
   // The board along the rake stays clear by a hand's breadth.

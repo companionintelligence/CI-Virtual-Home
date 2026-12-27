@@ -136,7 +136,8 @@ export function buildRail(b: MeshBuilder, zone: Zone, look: RailLook, { from, to
     } else if (style === 'colonial') {
       if (steps) for (let z = steps.going * 0.24; z < L - 0.05; z += steps.going / 2) { const y0 = Math.floor(z / steps.going + 1e-6) * steps.riser, y1 = Math.min(roof, k * z + under); if (y1 - y0 > 0.12) turnedBaluster(b, body, z, y0 - 0.003, y1); }
       else {
-        b.box(body, [-0.024, 0, inner0], [0.024, 0.022, inner1], { skip: ['B'], bevel: 0.005, bake: false, occlude: false });
+        // Along an open well one looks at its underside from the storeys below.
+        b.box(body, [-0.024, 0, inner0], [0.024, 0.022, inner1], { bevel: 0.005, bake: false, occlude: false });
         const n = Math.max(1, Math.round((inner1 - inner0) / 0.115)), gap = (inner1 - inner0) / n;
         for (let i = 0; i < n; i++) turnedBaluster(b, body, inner0 + (i + 0.5) * gap, 0.018, under);
       }

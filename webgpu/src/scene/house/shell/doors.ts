@@ -30,6 +30,8 @@ export function doorSurface(color: string): Surface {
 export function solidLook(kind: TrimStyle['doors'], w: number, h: number, wood: Surface, entry: boolean, roll: number): LeafLook {
   const s = Math.min(0.115, w * 0.17), foot = 0.22, top = h - s, middle = w / 2, m = 0.05, pane = (box: Box2, grid: Grid = 'none'): Field => ({ box, glass: { grid } });
   const pairOf = (y0: number, y1: number, glazed = false): Field[] => ([[s, middle - m], [middle + m, w - s]] as const).map(([a, z]): Field => (glazed ? pane([a, y0, z, y1]) : { box: [a, y0, z, y1], raised: true }));
+  // A low one, as into a cupboard under a stair, has two rows of panels and no more.
+  if (!entry && h < 1.86 && !['plank', 'grooved', 'flush'].includes(kind)) return { wood, fields: kind === 'six' ? [...pairOf(0.14, h * 0.5 - 0.05), ...pairOf(h * 0.5 + 0.05, top)] : [{ box: [s, 0.14, w - s, h * 0.5 - 0.05] }, { box: [s, h * 0.5 + 0.05, w - s, top] }] };
   switch (kind) {
     case 'six': return { wood, fields: [...pairOf(foot, 0.9), ...pairOf(1.04, 1.74), ...pairOf(1.86, top, entry)] };
     case 'two': return entry
@@ -67,16 +69,17 @@ export function hang({ b, palette }: House, { front, back, pane }: LeafPaint, w:
   hinges(b, metal(grip.pin > 0 ? front : back), h, grip.pin);
 }
 
-/** Fills a door opening of an outside wall, or lines it as an archway. The leaves are shut. */
+/** Fills a door opening of an outside wall, or lines it as an archway. The leaves are shut, unless a single one is left `ajar`. */
 export function hangDoor(fit: Fit, outside: Outside): void {
   const { house, b, hole, w, h, head, mid, yard, zone, style, frame } = fit, { opening, beyond, entry } = hole, kind = leafOf(hole), framed = kind !== 'none', sleek = SLEEK.has(house.palette.style.key);
   lineHole(fit, outside, framed); sillOutside(fit); sillInside(fit, framed);
   if (cased(house, hole)) { casing(fit, 'in', 0); if (beyond) casing(fit, 'out'); }
   if (!framed) return;
-  const f = 0.045, x0 = -w / 2 + f, x1 = w / 2 - f, transom = opening?.transom ?? 0, high = transom > 0.12 ? h - transom : head.rise > 0 ? head.at(w / 2) : h, over = high < h - 0.05, top = over ? high - 0.03 : h - f, grid = opening?.grid ?? 'none';
+  const f = 0.045, x0 = -w / 2 + f, x1 = w / 2 - f, transom = opening?.transom ?? 0, round = opening?.roundTop === true && head.rise > 0, high = round ? h : transom > 0.12 ? h - transom : head.rise > 0 ? head.at(w / 2) : h, over = high < h - 0.05, top = round ? head.inset(f).at(x1) : over ? high - 0.03 : h - f, grid = opening?.grid ?? 'none';
   const pair = kind === 'double' || kind === 'french', glassy = kind === 'french' || kind === 'glazed', count = pair ? 2 : 1, gap = 0.003, y0 = 0.024, wide = (x1 - x0) / count - gap * (pair ? 1.5 : 2), tall = top - y0 - gap;
   const own = opening?.color ?? house.spec.palette.door ?? (!traditional(house) && lightnessOf(house.palette.trim) < 0.35 ? house.palette.trim : house.palette.style.wood[0]!), wood = glassy && opening?.color === undefined ? frame : doorSurface(own);
-  const out = opening?.swing === 'out', z = mid + (out ? DEEP - 0.025 : 0.025 - DEEP), roll = house.random(`door:${hole.run.level.id}:${hole.run.side}:${hole.at}`)(), round = kind === 'single' && opening?.porthole, look = glassy ? glazedLook(wide, tall, wood, grid, sleek) : round ? roundLook(wide, wood, round === true ? {} : round) : solidLook(style.doors, wide, tall, wood, true, roll);
+  const out = opening?.swing === 'out', z = mid + (out ? DEEP - 0.025 : 0.025 - DEEP), roll = house.random(`door:${hole.run.level.id}:${hole.run.side}:${hole.at}`)(), hatch = kind === 'single' && opening?.porthole, boarded = { upright: true, every: wide / Math.round(wide / 0.14) };
+  const look: LeafLook = glassy ? glazedLook(wide, tall, wood, grid, sleek) : hatch ? { ...roundLook(wide, wood, hatch === true ? {} : hatch), ...(round && { lines: boarded }) } : round ? { wood, lines: boarded, fields: [] } : solidLook(style.doors, wide, tall, wood, true, roll);
   inFrame(fit, () => {
     frameHole(fit, f, { open: true });
     if (over) {
@@ -89,14 +92,19 @@ export function hangDoor(fit: Fit, outside: Outside): void {
       }
     }
     // A stop all around closes the gap beside the leaf.
-    const stop = loopUnder(b, headOf(w, top, 0), x0, x1, 0);
+    const stop = loopUnder(b, round ? head.inset(f) : headOf(w, top, 0), x0, x1, 0);
     if (out) rim(b, b.batch(zone, frame), stop, 0.013, mid - DEEP + 0.004, z - 0.0235, 'back', { open: true }); else rim(b, b.batch(yard, frame), stop, 0.013, z + 0.0235, mid + DEEP - 0.004, 'front', { open: true });
     const bar = entry && sleek && !glassy && !round, grip = { front: bar ? 'bar' as const : handleOf(house, style), back: handleOf(house, style), locked: entry || !pair, pin: out ? 0.026 : -0.026 };
     for (let i = 0; i < count; i++) {
       const last = i === 1;
       // The second leaf of a pair is bolted, and only the first has a handle inside.
-      if (!last) b.place([x0 + gap, y0, z], 0, () => hang(house, { front: yard, back: zone, pane: beyond ? zone : yard }, wide, tall, look, grip));
+      if (!last) { const turn = pair || out ? 0 : Math.min(110, Math.max(0, opening?.ajar ?? 0)), face = turn > 30 ? zone : yard; b.place([x0 + gap, y0, z], turn, () => hang(house, { front: face, back: zone, pane: beyond ? zone : face }, wide, tall, look, grip)); }
       else b.place([x1 - gap, y0, z], 180, () => hang(house, { front: zone, back: yard, pane: beyond ? zone : yard }, wide, tall, look, { front: 'none', back: bar ? 'none' : handleOf(house, style), locked: false, pin: out ? -0.026 : 0.026 }));
+    }
+    // Over the square part of a leaf with a round top: the same boards, on under the arch.
+    if (round) {
+      const under = head.inset(f + gap), foot = y0 + tall, cap = loopUnder(b, under, x0 + gap, x1 - gap, foot), each = wide / Math.round(wide / 0.14);
+      for (const [zoned, turn] of [[yard, 0], [zone, 180]] as const) b.place([0, 0, z], turn, () => { const skin = b.batch(zoned, wood); b.polygon(skin, cap.map(([x, y]): Vec3 => [x, y, 0.022]), { upright: true }); for (let i = 1; i < count * Math.round(wide / 0.14); i++) { const x = x0 + gap + i * each; groove(b, skin, turn ? -x : x, foot, under.at(x), 0.022, true); } });
     }
     if (pair) part(b, b.batch(out ? zone : yard, wood), [-0.022, y0, out ? z - 0.031 : z + 0.022], [0.022, y0 + tall, out ? z - 0.022 : z + 0.031], { skip: [out ? 'S' : 'N'], bevel: 0.002, upright: true });
     if (bar && pair) b.place([0.06, 0, z + 0.022], 0, () => pull(b, b.batch(yard, house.palette.metal), 0.64, Math.min(1.92, tall - 0.28)));

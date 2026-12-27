@@ -18,7 +18,7 @@ const AT_WORK: Readonly<Record<string, number>> = { 'drawer-bench': 0.8, 'rack-s
 const foot = (t: Thing): number => (t.item.type === 'washing-line' ? t.y1 - 0.95 : t.y0);
 /** What belongs into a shower, over a tub or beside a toilet. */
 const HELPS = /^(shower-stool|shower-curtain|grab-rail|toilet-brush)$/, WET = /shower|tub|toilet|sink|vanity/, helps = (a: Thing, b: Thing): boolean => (HELPS.test(a.item.type) && WET.test(b.item.type)) || (HELPS.test(b.item.type) && WET.test(a.item.type));
-const SEAT = /chair|stool|pouf|bench|seat|ottoman|cushion|beanbag|bean-bag/, SOFT = /curtain|lamp|plant|palm|vase|pot$|lily|leaf|fern|sconce|mirror-cabinet|washing-line|jar-bench|turning-table/;
+const SEAT = /chair|stool|pouf|bench|seat|ottoman|cushion|beanbag|bean-bag/, SOFT = /curtain|shutters|lamp|plant|palm|vase|pot$|lily|leaf|fern|sconce|mirror-cabinet|washing-line|jar-bench|turning-table/;
 const shape = (t: Thing, w = t.w, d = t.d): P[] => outline(t.p, t.rot, w, d);
 const name = (t: Thing): string => `${t.item.type} at ${mm(t.p[0])}, ${mm(t.p[1])}`;
 /** By how much one box reaches past another on each side. */
@@ -112,7 +112,7 @@ function openBeyond(r: Room, zone: readonly P[]): boolean { return zone.every(([
 
 function blocks(r: Room, t: Thing, h: Hole, say: (text: string) => void): void {
   // One looks through the tubes of a scaffold.
-  if (t.on || t.item.through === true || SOFT.test(t.item.type) || t.item.type === 'scaffold' || h.opening.type === 'door' || h.opening.type === 'slider' || r.bays.some((b) => b.side === h.side && inBox(b.box, ...t.p))) return;
+  if (t.on || t.item.through === true || (h.opening.type === 'garage' && /^(car|two-seater|work-van)$/.test(t.item.type)) || SOFT.test(t.item.type) || t.item.type === 'scaffold' || h.opening.type === 'door' || h.opening.type === 'slider' || r.bays.some((b) => b.side === h.side && inBox(b.box, ...t.p))) return;
   const face = strip(r.box, h.side, h.at - h.w / 2, h.at + h.w / 2, FACE + 0.3), over = Math.min(t.y1, h.head) - Math.max(t.y0, h.sill);
   if (over > 0.12 && cross(shape(t), corners(face), 0.05)) say(`${name(t)}, ${mm(t.y1)} m high, stands before the window at ${h.at} in the ${NAMES[h.side]} wall, whose sill is at ${mm(h.sill)} m`);
 }

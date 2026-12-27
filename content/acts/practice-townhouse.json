@@ -90,6 +90,28 @@
    },
    "about": "Reads what nobody reads, beside the front door.",
    "body": "m13"
+  },
+  "rhys": {
+   "name": "Rhys",
+   "role": {
+    "title": "Model maker, and keeper of birthdays",
+    "at": "Lintel & Sill, model shop, second floor",
+    "since": "Five years",
+    "week": "In the mornings he makes trees: dried yarrow, dipped in glue and green dust, hung on a line by their feet, twenty at a time. On Tuesdays he cuts walls. On Wednesdays he populates: eighty-four children at one to fifty, each in a different coat. On Thursdays Delphine tells him who has had a haircut. Whoever begins here gets a figure on the first day, by five o’clock, and a mug with a number. Birthdays he has in his head, with the cake that belongs to them. He has dropped sixty-three mugs in five years, and every one of them is still on the board.",
+    "tools": [
+     "a dozen pairs of tweezers",
+     "a fine saw",
+     "dried yarrow",
+     "a brush with three hairs",
+     "a washing line for trees",
+     "tissue paper"
+    ],
+    "people": "Everybody, once a year, with candles. And the two who have retired, to whom he sends a photograph of the roof at New Year.",
+    "hard": "Anything with a handle, and a last day that is not a retirement.",
+    "proud": "That at one to fifty one can recognise Gideon from behind."
+   },
+   "about": "Builds the models, and everybody who stands in them.",
+   "body": "m01"
   }
  },
  "scenes": [
@@ -97,7 +119,7 @@
    "id": "fourteen-lines",
    "title": "Fourteen lines",
    "when": "17:30",
-   "room": "Meeting Room",
+   "room": "Drawing office",
    "outcome": "The council has the form back, and on it stands one thing, very small.",
    "things": {
     "form": {
@@ -108,27 +130,29 @@
    },
    "start": {
     "gideon": {
-     "at": "table",
-     "sits": true
+     "at": "light-table",
+     "doing": "waits"
     },
     "hira": {
-     "behind": "stair hall"
+     "behind": "First landing"
     }
    },
    "steps": [
     {
      "who": "hira",
      "does": "comes in",
-     "to": "table",
-     "says": "A third less, writes the council. What might we leave out? Reuben has put the east gable, because it will leak."
+     "to": "light-table",
+     "says": "A third less, writes the council, and what might we leave out? The others have hung their forms on the barre."
     },
     {
      "who": "gideon",
-     "says": "And you?"
+     "says": "What has Reuben left out?"
     },
     {
      "who": "hira",
-     "says": "Whatever is flat. Oskar has left out an adjective."
+     "does": "points at",
+     "at": "barre",
+     "says": "The east gable, because it will leak. Oskar has left out an adjective."
     },
     {
      "who": "gideon",
@@ -171,7 +195,7 @@
         },
         {
          "who": "hira",
-         "says": "Then they have to come here, and show us what they want to take away."
+         "says": "Then they have to come here, and show us on the light table what they want to take away."
         },
         {
          "who": "gideon",
@@ -214,8 +238,8 @@
   {
    "id": "see-trudi",
    "title": "See Trudi",
-   "when": "09:05",
-   "room": "Meeting Room",
+   "when": "07:05",
+   "room": "Stair hall",
    "app": "baikal",
    "service": "Google Calendar",
    "outcome": "In the address book there is a roofer now, under R, and under T a spaniel.",
@@ -227,52 +251,47 @@
     }
    },
    "start": {
-    "oskar": {
-     "at": "table",
-     "sits": true
+    "rhys": {
+     "at": "hen-drawing",
+     "doing": "waits"
     },
     "delphine": {
-     "behind": "reception"
+     "behind": "Entrance hall"
     }
    },
    "steps": [
     {
-     "together": [
-      {
-       "who": "oskar",
-       "says": "The gale has taken thirty slates. It has rained through the stairs on to our own model."
-      },
-      {
-       "who": "delphine",
-       "does": "comes in",
-       "to": "table"
-      }
-     ]
+     "who": "rhys",
+     "does": "looks at",
+     "at": "house-model",
+     "says": "It has rained down the stairs all night, and on to our own model. The two pensioners have been washed off the roof."
     },
     {
      "who": "delphine",
-     "says": "The two pensioners have been washed off the roof. I need a roofer. Reuben is on a scaffold, without reception."
+     "does": "comes in",
+     "to": "house-model",
+     "says": "The gale took thirty slates. First the real roof, then the small one."
     },
     {
-     "who": "oskar",
-     "says": "Has anybody read the address book?"
+     "who": "rhys",
+     "says": "Reuben knows a roofer."
     },
     {
      "who": "delphine",
-     "says": "Under roofer there is nothing. Under slates it says: see Trudi."
+     "says": "Reuben is out looking for his scaffold, without reception. Under roofer there is nobody. Under slates it says: see Trudi."
     },
     {
      "who": "delphine",
      "does": "shows",
      "what": "phone",
-     "to": "oskar",
+     "to": "rhys",
      "says": "Trudi, spaniel, afraid of drills."
     },
     {
      "wait": 1.0
     },
     {
-     "who": "oskar",
+     "who": "rhys",
      "says": "That is a dog."
     },
     {
@@ -290,15 +309,18 @@
          "says": "Good morning. May I speak to Trudi?"
         },
         {
-         "who": "oskar",
-         "says": "You cannot be serious."
+         "wait": 1.2
+        },
+        {
+         "who": "rhys",
+         "says": "And what does she say?"
         },
         {
          "who": "delphine",
-         "says": "She is still asleep, says a man. He can be here at ten."
+         "says": "She is still asleep, says a man. But he can be here at ten."
         },
         {
-         "who": "oskar",
+         "who": "rhys",
          "does": "nods"
         }
        ],
@@ -309,19 +331,21 @@
        "steps": [
         {
          "who": "delphine",
-         "says": "Reuben comes down at noon. He knows them all by their dogs."
+         "says": "Reuben comes down at noon. He has all of them under their dogs."
         },
         {
-         "who": "oskar",
-         "says": "By what?"
+         "who": "rhys",
+         "says": "Then who is Biscuit?"
         },
         {
          "who": "delphine",
-         "says": "The plumber is under Biscuit. You have four minutes, I will explain it to you."
+         "says": "The plumber. You have four minutes, I will explain it to you."
         },
         {
-         "who": "oskar",
-         "says": "And under what am I?"
+         "who": "rhys",
+         "does": "looks at",
+         "at": "house-model",
+         "says": "And who has me under what?"
         }
        ],
        "outcome": "At noon a voice from a scaffold explained the system. It is by dogs."
@@ -334,7 +358,7 @@
    "id": "lightproof",
    "title": "Lightproof",
    "when": "15:40",
-   "room": "Meeting Room",
+   "room": "Reception",
    "app": "paperless",
    "service": "Google Drive",
    "outcome": "One word is struck out of page fifty-three, and it had been in there since 2009.",
@@ -347,11 +371,11 @@
    },
    "start": {
     "oskar": {
-     "at": "table",
+     "at": "desk",
      "sits": true
     },
     "gideon": {
-     "behind": "stair hall"
+     "behind": "Entrance hall"
     }
    },
    "steps": [
@@ -364,7 +388,7 @@
       {
        "who": "gideon",
        "does": "comes in",
-       "to": "table"
+       "to": "desk"
       }
      ]
     },
@@ -374,13 +398,21 @@
     },
     {
      "who": "oskar",
-     "says": "So I looked for the word in the old contracts. It is in every one of them. Since 2009. Copied from school to school."
+     "says": "So I looked for the word in the old contracts. It is in every one of them, since 2009. Copied from school to school."
     },
     {
      "wait": 1.2
     },
     {
+     "who": "oskar",
+     "does": "hands over",
+     "what": "contract",
+     "to": "gideon",
+     "says": "It was a typing mistake."
+    },
+    {
      "who": "gideon",
+     "does": "reads",
      "says": "In every one of those schools they took out my skylight."
     },
     {
@@ -392,13 +424,6 @@
      "says": "I thought it was the money. I drew each of them a little narrower than the last."
     },
     {
-     "who": "oskar",
-     "does": "shows",
-     "what": "contract",
-     "to": "gideon",
-     "says": "It was a typing mistake."
-    },
-    {
      "ask": "What do they do with the word?",
      "answers": [
       {
@@ -406,7 +431,7 @@
        "steps": [
         {
          "who": "oskar",
-         "says": "I strike it out. Here, and here, and I sign in the margin."
+         "says": "Then I strike it out. Here, and on page ninety, and I sign in the margin."
         },
         {
          "who": "gideon",
