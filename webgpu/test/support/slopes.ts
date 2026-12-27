@@ -61,17 +61,19 @@ function underWalls({ rooms, openings }: HomePlan, plans: readonly Box[], ground
   }
 }
 
+/** Small things that are tied to a plant or a string, and so stand on nothing. */
+const HUNG: ReadonlySet<string> = new Set(['pod-label']);
 /** What stands on the lot. The land around it, plants in ponds and climbers on their trellis are not looked at. */
 function inGarden({ rooms, items, plants, walkable, waters, ground: land }: HomePlan, ground: (x: number, z: number) => number, solid: Solid, found: Misfit[]): void {
   const plot = plotOf(land), outdoors = new Set(rooms.filter((r) => !r.indoor).map((r) => r.id));
-  /** Whether something is there that carries it: a floor, a wall, a pot. */
-  const carried = (x: number, y: number, z: number): boolean => walkable.some((w) => !w.ground && within(w.rect, x, z, 0.05) && Math.abs(w.y - y) < 0.12) || solid.cast([x, y + 0.03, z], [0, -1, 0], 0.12).length > 0 || ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dz]) => solid.cast([x, y + 0.05, z], [dx, 0, dz], 0.4).length > 0);
+  /** Whether something is there that carries it: a floor, a pot, or a wall `beside` it. What stands on a table has no wall to hang from, and its own sides are none: a kettle once hung four metres over a yard unseen. */
+  const carried = (x: number, y: number, z: number, beside = true): boolean => walkable.some((w) => !w.ground && within(w.rect, x, z, 0.05) && Math.abs(w.y - y) < 0.12) || solid.cast([x, y + 0.03, z], [0, -1, 0], 0.12).length > 0 || (beside && ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dz]) => solid.cast([x, y + 0.05, z], [dx, 0, dz], 0.4).length > 0));
   for (const { type, zone, at: [x, y, z] } of items) {
     if (!outdoors.has(zone)) continue;
     const by = y - ground(x, z);
     if (by < -SUNK) found.push({ kind: 'buried', what: type, at: [x, y, z], by: -by });
     // What is made for a ceiling hangs from whatever is above it, as from the bars of a glasshouse.
-    else if (by > OFF && !carried(x, y, z) && !(PIECES[type]?.mount === 'ceiling' && solid.cast([x, y + 0.03, z], [0, 1, 0], HANGS).length > 0)) found.push({ kind: 'in the air', what: type, at: [x, y, z], by });
+    else if (by > OFF && !carried(x, y, z, PIECES[type]?.mount !== 'top' || HUNG.has(type)) && !(PIECES[type]?.mount === 'ceiling' && solid.cast([x, y + 0.03, z], [0, 1, 0], HANGS).length > 0)) found.push({ kind: 'in the air', what: type, at: [x, y, z], by });
   }
   for (const { species, x, y, z, held } of plants) {
     if (held) continue;

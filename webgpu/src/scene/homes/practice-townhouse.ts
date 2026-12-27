@@ -249,7 +249,7 @@ const g = garden(h), IRONWORK = '#25382f', FENCE = 14.42 + 2.42, AT = [-9.05, 0,
 g.path([[-12.9, 15.66], [12.9, 15.66]], { w: 2.3, surface: 'pavers', color: '#cfc7b4' }); g.way({ w: 1.6, surface: 'pavers', color: '#cfc7b4' });
 // Railings along the whole terrace, with a gate before each door; on a March morning their shadows lie on the pale stone.
 h.site.push(part({ type: 'railings', path: [[-12.8, FENCE], [12.8, FENCE]], h: 1.05, color: IRONWORK, kerb: true, gates: AT.map((x) => ({ at: x + 12.8, w: 1.3, ajar: x === 0 ? 96 : 0 })) } as never));
-g.put('sign', [1.04, 14.48], 0, { y: 1.42, w: 0.44, h: 0.32, look: 'brass', text: 'Lintel & Sill\nGideon\nHira\n ' }); g.place('brass-plate', [1.02, 14.5], { y: 1.9, seen: 'S' });
+g.put('sign', [1.04, 14.48], 0, { y: 0, w: 0.44, h: 0.32, look: 'brass', text: 'Lintel & Sill\nGideon\nHira\n ' }); g.place('brass-plate', [1.02, 14.5], { y: 1.6, seen: 'S' });
 
 // Somebody came by bicycle, and somebody has watered the two pots.
 g.bicycles([3.0, 15.35], 1, 90, ['#a4552f']); g.put('flower-pots', [-1.75, 14.95], 0); g.put('flower-pots', [-3.9, 14.95], 0);
@@ -259,13 +259,13 @@ g.terrace([-4.45, -0.6, 1.72, 4.72], { surface: 'pavers', color: '#bdb4a0' });
 const wall = (path: readonly (readonly [number, number])[], more: object = {}): unknown => h.site.push(part({ type: 'garden-wall', path, h: 2.1, t: 0.3, material: 'brick', coping: 'stone', copingColor: STONE, color: BRICKS, ...more } as never));
 wall([[-4.72, 4.3], [-4.72, -16.4]]); wall([[4.72, 1.5], [4.72, -16.4]]); wall([[-12.9, -16.55], [12.9, -16.55]], { gates: [{ at: 4.1, w: 1.05, h: 1.85, color: '#3d5a45', ajar: 0 }, { at: 16.0, w: 1.15, h: 1.85, color: GREEN, ajar: 70 }, { at: 21.8, w: 1.05, h: 1.85, color: '#51705c', ajar: 0 }] });
 g.path([[1.72, 1.4], [3.1, 0.2], [3.1, -16.4]], { w: 1.15, surface: 'brick', color: '#a5744f' });
-g.put('gutter-wall', [-4.46, -4.6], 90, { w: 3.4, h: 1.75, d: 0.18 }); g.place('gutter-wall', [-4.4, -4.6], { y: 1.1, seen: 'E' }); g.put('horse-trough', [-4.05, -6.9], 90, { w: 0.9, h: 0.6, d: 0.42 }); g.put('garden-bench', [1.95, -4.6], 270); g.put('kettle-and-mug', [1.95, -4.05], 250, { y: 0.49 }); g.put('watering-can', [-3.9, -2.6], 30);
+g.put('gutter-wall', [-4.46, -4.6], 90, { w: 3.4, h: 1.75, d: 0.18 }); g.place('gutter-wall', [-4.4, -4.6], { y: 1.1, seen: 'E' }); g.put('horse-trough', [-4.05, -6.9], 90, { w: 0.9, h: 0.6, d: 0.42 }); g.put('garden-bench', [1.95, -4.6], 270); g.put('watering-can', [-3.9, -2.6], 30);
 // A piece of roof on the ground: here they try what a slate, a valley and a gutter do in the rain.
 h.site.push(part({ type: 'canopy', at: [-0.9, -9.4], w: 2.0, d: 1.7, rot: 90, h: 0.34, roof: 'gable', pitch: 35, finish: 'shingle', roofColor: SLATE, posts: 'both', post: 'timber', color: '#9a7a52', drain: 'pipe' } as never));
 h.site.push(part({ type: 'espalier', from: [4.5, -11.8], to: [4.5, -4.2], h: 1.9, shape: 'fan', tree: 'pear', old: 0.6 } as never)); g.tree('apple', [-2.6, -12.6], 4.6); g.tree('pear', [-9, -7.5], 5.2); g.tree('apple', [9.2, -9.5], 4.8);
 g.border([[-4.5, -8.2], [-4.5, -15.9]], 1.1, { mix: 'cottage', side: 'right' }); g.border([[4.5, -1.2], [4.5, -3.8]], 0.75, { mix: 'cottage', side: 'left' });
 g.bicycles([0.6, -15.5], 4, 0); g.bins([-1.6, -15.9], 2, 0, { color: '#6b6a66' });
-g.put('umbrella-table', [-2.7, 1.7], 0, { color: '#e9e2cf' }); g.put('kettle-and-mug', [-2.7, 1.7], 40, { y: 0.74 });
+g.put('umbrella-table', [-2.7, 1.7], 0, { color: '#e9e2cf' }); g.put('kettle-and-mug', [-2.43, 1.7], 40, { y: -2.16 });
 g.put('flower-pots', [0.9, 4.2], 0); g.put('flower-pots', [-4.0, 4.1], 90);
 // The gardens of the sisters: one grows vegetables, the other dries its washing.
 g.kitchenGarden([6.2, -15.6, 11.8, -11.6], { tools: true }); h.site.push({ type: 'washing-line', at: [-8.9, -2.6], w: 5, h: 2.1 } as never); g.border([[-12.6, -16.2], [-5.4, -16.2]], 1.1, { mix: 'cottage', side: 'right' });

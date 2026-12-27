@@ -290,7 +290,7 @@
    "title": "One condition",
    "when": "16:00",
    "room": "Office",
-   "outcome": "She goes down holding on and comes back up holding on. It is the best report he ever had.",
+   "outcome": "She goes down holding on and comes back up holding on. It is a very good handrail, she says.",
    "things": {
     "permit": {
      "is": "the permit for the greenhouse, with a stamp and one condition",
@@ -351,15 +351,17 @@
        "steps": [
         {
          "who": "thandi",
-         "says": "Then first I hold on. Down, and up again."
+         "does": "goes to",
+         "to": "low-bookshelf",
+         "says": "Then first I go down, holding on, and come up again."
         },
         {
          "who": "sipho",
-         "says": "And? How is it?"
+         "says": "And then you tell me how it is."
         },
         {
          "who": "thandi",
-         "says": "It is a very good handrail."
+         "says": "And then once more, with a tray."
         },
         {
          "who": "sipho",
@@ -372,7 +374,7 @@
        "steps": [
         {
          "who": "sipho",
-         "says": "Nobody inspects his own stairs. I will ask Frith."
+         "says": "Nobody inspects his own stairs. I will ask Frith, from the next district."
         },
         {
          "who": "thandi",

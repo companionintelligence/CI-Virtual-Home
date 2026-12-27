@@ -261,8 +261,19 @@ function emptyRooms(p: Piece): void {
 /** A wall papered with the labels of other people's boxes: card, tape and paper, cut out and pasted side by side like bricks, each with what somebody once wrote on it. `text` is a list, used again and again; `n` in a row. */
 function boxLabels(p: Piece): void {
   const { b, w, h, d, item } = p, z = -d / 2, GROUND = ['#c49a68', '#efe9da', '#b98b58', '#e6d8b4', '#dfe5e6', '#c8a374', '#f0e2b0'], INK = ['#22262e', '#1f3f7a', '#2b2622', '#8f2f26'], said = texts(item.text, ['Misc', 'More misc', 'Kitchen 3', 'FRAGILE', 'Books', 'Do not ask', 'Hats?', 'Bathroom', 'Fragile, probably', 'Aunt Ida', 'Nursery', 'This side up', 'Cables, all', 'Winter', 'Open first', 'Piano stool', 'Garden', 'Not mine', 'Dolls (2)', 'Attic']), rows = Math.max(1, Math.round(num(item.rows, h / 0.17))), usual = Math.max(1, num(item.n, w / 0.34)), rh = h / rows;
-  let k = Math.floor(p.random() * said.length);
-  many(rows, (r) => { let x = -w / 2 - (r % 2 ? rh * 0.5 : 0); while (x < w / 2 - 0.02) { const text = said[k++ % said.length]!, long = Math.min(w / usual * between(p, 0.72, 1.28) * (text.length > 11 ? 1.25 : 1), w * 0.8), x0 = Math.max(-w / 2, x), x1 = w / 2 - (x + long) < 0.08 ? w / 2 : x + long, iw = x1 - x0, y0 = h - (r + 1) * rh, up = 0.0006 + (k % 3) * 0.0005, tone = GROUND[(k * 3 + r) % GROUND.length]!; if (iw > 0.03) { b.box(p.paint(paper(tone)), [x0, y0, z], [x1, y0 + rh, z + up], { ...LOOSE, bevel: 0 }); if (iw > 0.12) front(b, words(p, `${k % 4 === 0 ? 'stencil' : k % 5 === 0 ? 'type' : 'ink'}+airy`, text, [tone, INK[k % INK.length]!], iw / rh), [(x0 + x1) / 2, y0 + rh / 2, z + up + 0.0004], iw - 0.002, rh - 0.002); } x += long; } });
+  // Every text is one label in one look and shape, wherever it is pasted: a room papered with sixty takes as many pictures as there are texts, not sixty.
+  const looks = said.map((text, i) => ({ text, ground: GROUND[(i * 3) % GROUND.length]!, ink: INK[i % INK.length]!, hand: `${i % 4 === 0 ? 'stencil' : i % 5 === 0 ? 'type' : 'ink'}+airy`, aspect: Math.round(Math.min(2.6, Math.max(1.2, 0.95 + text.length * 0.095)) * 10) / 10 }));
+  let k = Math.floor(p.random() * looks.length);
+  many(rows, (r) => {
+    const row: (typeof looks)[number][] = [], full = usual * 1.7; let long = 0;
+    do { const next = looks[k++ % looks.length]!; row.push(next); long += next.aspect; } while (long + looks[k % looks.length]!.aspect / 2 < full);
+    let x = -w / 2; const y0 = h - (r + 1) * rh;
+    for (const [i, { text, ground, ink, hand, aspect }] of row.entries()) {
+      const x1 = i === row.length - 1 ? w / 2 : x + (aspect / long) * w, up = 0.0006 + ((k + i) % 3) * 0.0005;
+      b.box(p.paint(paper(ground)), [x, y0, z], [x1, y0 + rh, z + up], { ...LOOSE, bevel: 0 });
+      front(b, words(p, hand, text, [ground, ink], aspect, { seed: 262 }), [(x + x1) / 2, y0 + rh / 2, z + up + 0.0004], x1 - x - 0.002, rh - 0.002); x = x1;
+    }
+  });
 }
 
 export const kinds = { 'leaning-boards': leaningBoards, 'framed-receipt': framedReceipt, 'empty-rooms': emptyRooms, 'box-labels': boxLabels, rover, 'inspection-camera': inspectionCamera, 'tying-rings': tyingRings, 'ear-tags': earTags, 'yard-sign': yardSign, 'blanket-door': blanketDoor, 'chain-hoist': chainHoist, 'blind-arch': blindArch, 'ramp-table': rampTable, 'firm-boxes': firmBoxes, wrapped, 'sack-truck': sackTruck };

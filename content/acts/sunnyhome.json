@@ -229,7 +229,7 @@
    "steps": [
     {
      "who": "noam",
-     "says": "The whole lounge, measured to the thumb. Now I push the crate through it and see where it sticks.",
+     "says": "The whole lounge, and you can hold it in your hand. The dark thing in the middle is the crate.",
      "to": "ruth"
     },
     {
@@ -242,7 +242,7 @@
      "does": "shows",
      "what": "scan",
      "to": "ruth",
-     "says": "In the passage it sticks. At the garden door it sticks as well."
+     "says": "The passage is narrower than the crate. The garden door as well. I have held the tape to both."
     },
     {
      "who": "ruth",
@@ -254,13 +254,13 @@
      "does": "hands over",
      "what": "scan",
      "to": "ruth",
-     "says": "Then you push it."
+     "says": "Then you find the way."
     },
     {
      "who": "ruth",
      "does": "looks at",
      "at": "blind-arch",
-     "says": "Here it runs out as if it were on rails.",
+     "says": "Here it would run out as if it were on rails.",
      "to": "noam"
     },
     {
@@ -272,7 +272,7 @@
     },
     {
      "who": "ruth",
-     "says": "It is an arch that somebody has filled with bricks. I have dusted that for ten years.",
+     "says": "It is an arch that somebody has filled with bricks. I have dusted that for eight years.",
      "to": "noam"
     },
     {
@@ -308,7 +308,7 @@
        "steps": [
         {
          "who": "noam",
-         "says": "Hold until asked, it says on the label. Nobody has asked.",
+         "says": "Hold until asked, it says on the card. Nobody has asked.",
          "to": "ruth"
         },
         {

@@ -94,7 +94,7 @@ export function hangDoor(fit: Fit, outside: Outside): void {
     // A stop all around closes the gap beside the leaf.
     const stop = loopUnder(b, round ? head.inset(f) : headOf(w, top, 0), x0, x1, 0);
     if (out) rim(b, b.batch(zone, frame), stop, 0.013, mid - DEEP + 0.004, z - 0.0235, 'back', { open: true }); else rim(b, b.batch(yard, frame), stop, 0.013, z + 0.0235, mid + DEEP - 0.004, 'front', { open: true });
-    const bar = entry && sleek && !glassy && !round, grip = { front: bar ? 'bar' as const : handleOf(house, style), back: handleOf(house, style), locked: entry || !pair, pin: out ? 0.026 : -0.026 };
+    const bar = entry && sleek && !glassy && !round && !hatch, grip = { front: bar ? 'bar' as const : handleOf(house, style), back: handleOf(house, style), locked: entry || !pair, pin: out ? 0.026 : -0.026 };
     for (let i = 0; i < count; i++) {
       const last = i === 1;
       // The second leaf of a pair is bolted, and only the first has a handle inside.

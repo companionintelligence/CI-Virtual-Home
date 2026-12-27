@@ -61,7 +61,7 @@ export function placeItem({ b, zone, level, item, at, floor, turn, palette, ceil
     b.place([at[0], floor + base, at[1]], turn, () => {
       const piece: Piece = {
         b, zone, w, h, d, item, palette: ranged(palette, item), random, ceiling: ceiling - base, wall, paint: (surface, kind) => { const solid = kind === undefined || kind === 'surface' || kind === 'thin'; return b.batch(zone, solid ? painted(surface) : surface, kind, solid || kind === 'shade'); },
-        own: (finish, fallback) => ({ finish, color: item.color ?? fallback }), print: (name, colors, aspect, finish) => b.print(zone, { name, colors, aspect, seed: hashOf(seed) % 9973 }, finish),
+        own: (finish, fallback) => ({ finish, color: item.color ?? fallback }), print: (name, colors, aspect, finish, own) => b.print(zone, { name, colors, aspect, seed: own ?? hashOf(seed) % 9973 }, finish),
         lamp: (position, lumens, shape = 'pendant') => { luminaires.push({ zone, kind: shape, position: b.toWorld(position), lumens, facing: b.directionToWorld([0, -1, 0]) }); },
       };
       def.build(piece);

@@ -73,7 +73,21 @@ export class Theatre implements Disposable {
     session.animators.add(update);
     this.scope.defer(() => { session.animators.delete(update); this.leave(); for (const list of this.lists) list.remove(); });
     // The home is built again: everybody comes back into the new one.
-    this.scope.defer(session.onBuild(() => { if (!this.people && !this.stage) return; const scene = this.stage?.scene.id ?? null, place = this.stage?.play.place, paused = this.stage?.play.paused; this.empty(); const { turn } = this; void session.settled.then(() => { if (turn !== this.turn || !this.show) return; if (scene) void this.play(scene, place).then(() => { if (paused && this.stage) { this.stage.play.paused = true; this.tell(); } }); else void this.call(); }); }));
+    this.scope.defer(session.onBuild(() => {
+      if (!this.people && !this.stage) return;
+      const scene = this.stage?.scene.id ?? null, place = this.stage?.play.place, paused = this.stage?.play.paused;
+      this.empty();
+      const { turn } = this;
+      let covered = false;
+      const back = session.settled.then(async () => {
+        if (turn !== this.turn || !this.show) return;
+        if (!scene) { void this.call(); return; }
+        await this.play(scene, place, covered);
+        if (paused && this.stage) { this.stage.play.paused = true; this.tell(); }
+      });
+      // The last picture of a scene stays until everybody is where he was.
+      if (scene) covered = session.awaits(back);
+    }));
     this.scope.listen(window, 'keydown', (e) => this.key(e as KeyboardEvent), { capture: true });
     this.scope.listen(window, 'resize', () => { if (this.stage) this.stage.key = ''; });
   }
@@ -149,7 +163,7 @@ export class Theatre implements Disposable {
 
   /** The next one that was not seen here. */
   async start(): Promise<void> { const { show, seen } = this; if (show) await this.play((show.scenes.find((s) => !seen.has(s.id)) ?? show.scenes[0]!).id); }
-  async play(id: string, /** Where it was before the home was built again. */ from?: Play['place']): Promise<void> {
+  async play(id: string, /** Where it was before the home was built again. */ from?: Play['place'], /** Whether its last picture lies over the home until this has ended. */ covered = false): Promise<void> {
     const { show, options: { session, views, tour, changed, hud } } = this, scene = show?.scenes.find((s) => s.id === id) ?? show?.scenes[0];
     if (!show || !scene || this.starting) return;
     this.starting = true; this.seen.add(scene.id);
@@ -157,7 +171,7 @@ export class Theatre implements Disposable {
     try {
       this.end(false);
       window.clearTimeout(this.wait);
-      const { turn } = this, dark = !session.immersive;
+      const { turn } = this, dark = !session.immersive && !covered;
       changed(); hud.panels.close();
       const t = tour(); if (t && t.director.state.phase !== 'closed') t.director.close();
       // Words are there while the figures come.
@@ -198,7 +212,8 @@ export class Theatre implements Disposable {
       if (told) { window.dispatchEvent(new CustomEvent(INTERACTION, { detail: told })); this.stage.host = true; }
       this.options.changed();
       session.wake();
-      if (dark) { for (let i = 0; i < SETTLES; i++) await new Promise((next) => { window.setTimeout(next, 120); window.requestAnimationFrame(next); session.wake(); }); void session.fade.in(0.5); }
+      if (dark || covered) for (let i = 0; i < SETTLES; i++) await new Promise((next) => { window.setTimeout(next, 120); window.requestAnimationFrame(next); session.wake(); });
+      if (dark) void session.fade.in(0.5);
     } catch (error) {
       console.error(error); this.end(); void session.fade.in();
     } finally { this.starting = false; if (!this.stage) { changed(); this.view.show(null); void session.fade.in(); if (!this.residents) void this.call(); } }
