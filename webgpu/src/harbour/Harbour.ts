@@ -1,4 +1,4 @@
-import { HANDOFF_SECONDS, converse, residents, profiles, placeNames, type Resident, type Place } from '@opencompanion/harbour';
+import { supportsHostedCast, HANDOFF_SECONDS, converse, residents, profiles, placeNames, type Resident, type Place } from '@opencompanion/harbour';
 import { Group } from 'three/webgpu';
 import type { HomeSession } from '../app/HomeSession';
 import type { Engine, FrameContext } from '../core/Engine';
@@ -69,6 +69,7 @@ export class Harbour {
   private tab: Tab = 'Story';
   private selected: Resident = 'rose';
   private voices = false;
+  private readonly hosted = supportsHostedCast(location.origin);
   private server = false;
   private sending?: AbortController;
   private editing?: string;
@@ -249,10 +250,11 @@ export class Harbour {
         hour: a.hour,
         place: a.people.get(id)?.place,
         signal: controller.signal,
-        endpoint: this.server ? '/api/harbour/chat' : undefined,
+        hosted: this.hosted && this.server,
+        endpoint: this.server && !this.hosted ? '/api/harbour/chat' : undefined,
       });
       if (!controller.signal.aborted)
-        this.say(id, reply.text, { local: 'Written reply', browser: 'On-device AI', server: 'Local AI' }[reply.source]);
+        this.say(id, reply.text, { local: 'Written reply', browser: 'On-device AI', server: 'Local AI', hosted: 'Live AI' }[reply.source]);
     } catch {
       if (!controller.signal.aborted) this.output.textContent = 'The conversation ended. Please try again.';
     } finally {
@@ -319,13 +321,19 @@ export class Harbour {
             : 'At ') +
           placeNames[p.place] +
           '.';
+      if (this.hosted) {
+        line += '\n' + (this.server
+          ? 'Live AI is on for this visit. Questions include this resident’s notes and recent chat.'
+          : 'Live AI sends your question, this resident’s notes and recent chat to OpenCompanion when you ask.');
+        add('server', this.server ? 'Disconnect live AI' : 'Use live AI');
+      }
       add('find', 'Find ' + person.name);
       add('news', 'Ask for news');
       add('plans', 'Ask about plans');
       if (!a.exchange) add('tab:Invite', 'Invite a neighbour');
       add('tab:Memory', 'Memories');
       if ('speechSynthesis' in window) add('voice', this.voices ? 'Mute voice' : 'Play voice');
-      if (import.meta.env.VITE_QUAY_AI === 'yes') {
+      if (!this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
         line +=
           '\n' +
           (this.server
@@ -500,7 +508,7 @@ export class Harbour {
       base,
       this.title,
       [...this.actions, ...['Story', 'People', 'Places'].map((tab) => action('tab:' + tab, tab))],
-      this.previousLine || this.line
+      this.hosted && this.tab === 'Talk' && !this.server ? this.line : this.previousLine || this.line
     );
   }
   press(id: string) {

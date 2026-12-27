@@ -7880,6 +7880,31 @@ var HarbourLife = class {
   }
 };
 
+// src/visitor.ts
+var service = "https://opencompanion.org/api/harbour-turn";
+var origins = ["https://homes.ci.computer", "https://ci-virtual-home.pages.dev"];
+var supportsHostedCast = (origin) => origins.includes(origin);
+function visitorTurn(life, id, question, hour, place2) {
+  const all = life.memories(id);
+  const facts = all.filter((e) => e.kind !== "conversation" && e.kind !== "private");
+  const story = life.story();
+  const history = all.filter((e) => e.kind === "conversation").slice(0, 2).reverse().map((e) => e.text.slice(0, 850));
+  const memories = [
+    ...facts.filter((e) => e.kind === "note").slice(0, 4),
+    ...facts.filter((e) => e.kind !== "note").slice(0, 6)
+  ].map((e) => ({ kind: e.kind, text: e.text.slice(0, 450) }));
+  return {
+    id,
+    question,
+    hour: (hour % 24 + 24) % 24,
+    place: place2 ?? life.routine(id, hour).place,
+    step: story.step,
+    bond: story.bond,
+    memories,
+    history
+  };
+}
+
 // src/dialogue.ts
 var pending2 = /* @__PURE__ */ new WeakMap();
 var limit2 = 18e3;
@@ -7925,7 +7950,13 @@ async function proxy(messages, endpoint, model, signal) {
     cache: "no-store",
     redirect: "error",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages, max_tokens: 120, temperature: 0.72, stream: false, ...model ? { model } : {} }),
+    body: JSON.stringify({
+      messages,
+      max_tokens: 120,
+      temperature: 0.72,
+      stream: false,
+      ...model ? { model } : {}
+    }),
     signal
   });
   if (!res.ok) return;
@@ -7936,7 +7967,10 @@ async function onDevice(messages, signal) {
   const model = globalThis.LanguageModel;
   if (!model || await model.availability() !== "available") return;
   signal.throwIfAborted();
-  const session = await model.create({ initialPrompts: [messages[0]], signal });
+  const session = await model.create({
+    initialPrompts: [messages[0]],
+    signal
+  });
   try {
     signal.throwIfAborted();
     return line(await session.prompt(messages[1].content, { signal }));
@@ -8003,8 +8037,28 @@ function local(life, id, text, options, note) {
   const index2 = replies[id].findIndex((r) => last?.endsWith(r + "\u201D"));
   return replies[id][(index2 + 1) % replies[id].length];
 }
-async function generate(messages, options, signal) {
-  if (options.endpoint) {
+async function hosted(turn4, signal) {
+  if (typeof location === "undefined" || !supportsHostedCast(location.origin)) return;
+  const response = await fetch(service, {
+    method: "POST",
+    mode: "cors",
+    credentials: "omit",
+    redirect: "error",
+    referrerPolicy: "no-referrer",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(turn4),
+    signal
+  });
+  if (!response.ok) return;
+  const data = await response.json();
+  if (data?.id === turn4.id) return line(data.text);
+}
+async function generate(messages, turn4, options, signal) {
+  if (turn4) {
+    const text2 = await hosted(turn4, signal).catch(() => void 0);
+    if (text2) return { text: text2, source: "hosted" };
+  } else if (options.endpoint) {
     const text2 = await proxy(messages, options.endpoint, options.model, signal).catch(() => void 0);
     if (text2) return { text: text2, source: "server" };
   }
@@ -8036,13 +8090,24 @@ async function converse(life, id, text, options) {
   });
   try {
     const messages = context(life, id, question, options.hour, options.place);
-    const answer = await Promise.race([generate(messages, options, turn4.signal), cancelled]);
+    const answer = await Promise.race([
+      generate(
+        messages,
+        options.hosted ? visitorTurn(life, id, question, options.hour, options.place) : void 0,
+        options,
+        turn4.signal
+      ),
+      cancelled
+    ]);
     options.signal?.throwIfAborted();
     if (!timeout) turn4.signal.throwIfAborted();
     if (life.revision !== revision || turns.get(id) !== turn4)
       throw new DOMException("That conversation ended", "AbortError");
     const note = question.match(/^(?:please\s+)?remember\s+(?:that\s+)?(.+)$/i)?.[1] ?? (/^(?:my name is |call me |i prefer )/i.test(question) ? question : void 0);
-    const result = answer ?? { text: local(life, id, question, options, note), source: "local" };
+    const result = answer ?? {
+      text: local(life, id, question, options, note),
+      source: "local"
+    };
     if (note) life.remember(id, note);
     if (!note) life.recordTurn(id, question, result.text);
     return result;
@@ -8060,7 +8125,8 @@ export {
   createHarbourCast,
   placeNames,
   profiles,
-  residents
+  residents,
+  supportsHostedCast
 };
 /*! Bundled license information:
 
