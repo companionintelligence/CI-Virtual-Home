@@ -63,7 +63,7 @@ function massOf(house: House): Block[] {
   for (const level of house.levels) {
     // Glass on eight sides stands where its walls would.
     if (level.spec.lookout) continue;
-    const open = carried(house.spec, level.id), { plinth } = level.spec, proud = WALL_OUT + (plinth?.proud ?? 0.04), below = house.levels.filter((o) => o !== level && o.floor < level.floor - 0.3).flatMap((o) => each.get(o)!.map((v) => ({ plan: v.plan, /** A second storey in the same roof stands on the one below, whose walls end at the knee. */ top: o.spec.knee !== undefined && level.spec.knee !== undefined && v.volume.h === undefined ? o.top : wallTop(o, v.volume) })));
+    const open = carried(house.spec, level.id), { plinth } = level.spec, proud = WALL_OUT + (plinth?.proud ?? 0.04), below = house.levels.filter((o) => o !== level && o.floor < level.floor - 0.3).flatMap((o) => each.get(o)!.map((v) => ({ plan: v.plan, /** A second storey in the same roof, or a lantern on it, stands on the one below, whose walls end at the knee and whose room goes on up to its ceiling. */ top: o.spec.knee !== undefined && (level.spec.knee !== undefined || level.spec.aloft === true) && v.volume.h === undefined ? o.top : wallTop(o, v.volume) })));
     const masonry = (v: FootprintRect): boolean => ['brick', 'stone', 'concrete'].includes(v.material ?? level.spec.material ?? house.palette.cladding);
     for (const { volume, plan } of each.get(level)!) {
       const top = wallTop(level, volume), base = { level, volume, hangs: false };

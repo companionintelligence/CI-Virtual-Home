@@ -7,11 +7,12 @@ import { guardLevel, railColorOf, railOf } from './stairs/guards';
 import { planHoles } from './stairs/holes';
 import { railLook, stairLook, type StairLook } from './stairs/looks';
 import { planStairs, type StairPlan } from './stairs/plan';
+import { framing } from './surfaces';
 
 /** Stairs, the railings around every hole in a floor, and the railings a storey lists. */
 export function buildStairs(house: House): void {
   const looks = new Map<StairPlan, StairLook>();
-  for (const plan of planStairs(house)) { const look = stairLook(plan, railLook(house, railOf(house, plan), railColorOf(house, plan))); looks.set(plan, look); buildStair(house, plan, look); }
+  for (const plan of planStairs(house)) { const rail = railLook(house, railOf(house, plan), railColorOf(house, plan)), { handrail } = plan.spec, look = stairLook(plan, handrail ? { ...rail, hand: framing(handrail, false) } : rail); looks.set(plan, look); buildStair(house, plan, look); }
   for (const level of house.levels) { guardLevel(house, level, looks); slideRugs(house, level); }
 }
 

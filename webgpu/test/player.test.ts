@@ -765,7 +765,7 @@ describe('words', () => {
       }
     }
     // An office has its floors from its plan as well.
-    expect([...new Set(listed('practice-townhouse', 'office').map((name) => name.split('/')[0]))]).toEqual(['Ground floor', 'Drawing floor', 'Archive floor']);
+    expect([...new Set(listed('practice-townhouse', 'office').map((name) => name.split('/')[0]))]).toEqual(['Garden floor', 'Ground floor', 'First floor', 'Second floor', 'Attic']);
     expect(floorNames(plan('hub-courtyard', 'office').plan.storeys).map((f) => f.name)).toEqual(['Court level', 'Gallery level']);
   });
 });

@@ -362,8 +362,9 @@ function pond(g: Garden, w: Water, plan: WaterPlan, zone: Zone, random: () => nu
       const size = 0.13 + Math.pow(random(), 2) * 0.36, q = shore[(k + 1) % shore.length]!, l = gap(p, q) || 1, into = (random() - 0.35) * 0.3, x = p[0] - (q[1] - p[1]) / l * into, z = p[1] + (q[0] - p[0]) / l * into;
       s = 0.35 + random() * (random() < 0.35 ? 3.4 : 0.6);
       if (under.some((h) => insideOutline(h.outline, x, z))) continue;
-      boulder(b, zone, [x, z], w.rim - 0.09, size, random);
-      if (random() < 0.4) house.plants.push(plantOf(random() < 0.6 ? 'reed' : 'iris', { x: x - (q[1] - p[1]) / l * 0.3, z: z + (q[0] - p[0]) / l * 0.3, y: w.surface - 0.22 }, random, { height: 0.7 + random() * 0.5 }));
+      // A drain in a fen has a bank of peat: no stones, and more reed.
+      const bare = item.stones === false; if (!bare) boulder(b, zone, [x, z], w.rim - 0.09, size, random);
+      if (random() < (bare ? 0.85 : 0.4)) house.plants.push(plantOf(random() < 0.6 ? 'reed' : 'iris', { x: x - (q[1] - p[1]) / l * 0.3, z: z + (q[0] - p[0]) / l * 0.3, y: w.surface - 0.22 }, random, { height: 0.7 + random() * 0.5 }));
     }
   }
   const lily = across > 2 ? Math.round(clamp(Math.abs(area(w.outline)) * 0.12, 2, 26)) : 1, inner = offsetLoop(w.outline, -Math.min(0.8, across * 0.25)), pads = scatter(random, r, 0.62, (x, z) => insideOutline(inner, x, z) && Math.sin(x * 1.3 + i) + Math.cos(z * 1.1 - i) > -0.2 && g.free(x, z, 0.5, (h) => h.i === i || h.kind === 'door'), { max: lily });

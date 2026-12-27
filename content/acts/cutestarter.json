@@ -74,20 +74,20 @@
    "id": "how-was-the-weather",
    "title": "How was the weather?",
    "when": "16:10",
-   "room": "Living Room",
+   "room": "Front room",
    "app": "grist",
    "service": "Airtable",
    "outcome": "The book and the table agree. Both have the same gap, and only one person knows whose it is.",
    "things": {
     "ledger": {
-     "is": "the ledger of the village’s small loans, closed",
-     "like": "folder",
-     "with": "ngozi"
+     "is": "the ledger of the village’s small loans, with a green ribbon",
+     "like": "book",
+     "on": "desk"
     }
    },
    "start": {
     "ngozi": {
-     "at": "sofa",
+     "at": "desk",
      "sits": true
     },
     "emeka": {
@@ -98,8 +98,8 @@
     {
      "who": "emeka",
      "does": "comes in",
-     "to": "ngozi",
-     "says": "How was the weather?"
+     "to": "desk",
+     "says": "The hall is empty. How was the weather?"
     },
     {
      "who": "ngozi",
@@ -107,22 +107,26 @@
     },
     {
      "who": "emeka",
-     "says": "You say that every Wednesday. Today you said it to the wall."
+     "does": "sits down",
+     "at": "desk",
+     "says": "The second chair is cold. Nobody has sat here since three."
     },
     {
      "who": "ngozi",
-     "says": "Somebody did not come. That happens."
-    },
-    {
-     "who": "emeka",
-     "says": "It has not happened in six years. I sit in the kitchen, Ngozi. I count the cups."
+     "does": "picks up",
+     "what": "ledger",
+     "says": "The book and the table say the same. One line is empty in both."
     },
     {
      "wait": 1.0
     },
     {
+     "who": "emeka",
+     "says": "That has not happened in six years. Do I know the line?"
+    },
+    {
      "who": "ngozi",
-     "says": "You drove a bus. You know that one does not talk about who gets off where."
+     "says": "You drove a bus. One does not talk about who gets off where."
     },
     {
      "who": "emeka",
@@ -135,7 +139,10 @@
        "answer": "Nothing, and that is an answer",
        "steps": [
         {
-         "wait": 1.5
+         "who": "ngozi",
+         "does": "puts down",
+         "what": "ledger",
+         "says": "The kettle is still warm."
         },
         {
          "who": "emeka",
@@ -165,11 +172,11 @@
         },
         {
          "who": "ngozi",
-         "says": "Then start with the tomatoes."
+         "says": "Then start with the ones who like tomatoes."
         },
         {
          "who": "emeka",
-         "does": "nods",
+         "does": "stands up",
          "says": "Hold tight, then."
         }
        ],
@@ -183,7 +190,7 @@
    "id": "thirty-three",
    "title": "Thirty-three, without a note",
    "when": "16:45",
-   "room": "Living Room",
+   "room": "Yellow kitchen",
    "app": "firefly-iii",
    "service": "YNAB",
    "outcome": "Two accounts have a note now, and on both of them it says the same.",
@@ -192,30 +199,28 @@
      "is": "the household book, with two entries that have no note",
      "like": "tablet",
      "with": "ngozi"
+    },
+    "tin": {
+     "is": "the biscuit tin, two short",
+     "like": "tin",
+     "on": "table"
     }
    },
    "start": {
-    "ngozi": {
-     "at": "sofa",
+    "emeka": {
+     "at": "driver-seat",
      "sits": true
     },
-    "emeka": {
-     "behind": "front door"
+    "ngozi": {
+     "behind": "hall"
     }
    },
    "steps": [
     {
-     "together": [
-      {
-       "who": "ngozi",
-       "says": "On Fridays Chidi is the auditor. He has found something. Sit down."
-      },
-      {
-       "who": "emeka",
-       "does": "comes in",
-       "to": "ngozi"
-      }
-     ]
+     "who": "ngozi",
+     "does": "comes in",
+     "to": "table",
+     "says": "On Fridays Chidi is the auditor. He has found something. Stay where you are."
     },
     {
      "who": "chidi",
@@ -223,6 +228,8 @@
     },
     {
      "who": "ngozi",
+     "does": "sits down",
+     "at": "table",
      "says": "That was me."
     },
     {
@@ -238,7 +245,7 @@
     },
     {
      "who": "emeka",
-     "says": "Since April. He does not know. Nobody was to know."
+     "says": "Since April. I saw your face just now, in the mirror over the stove."
     },
     {
      "who": "ngozi",
@@ -263,15 +270,12 @@
         },
         {
          "who": "ngozi",
-         "says": "In this book I may. It is ours."
+         "says": "In this book I may. It is ours, not the bank’s."
         },
         {
          "who": "emeka",
-         "says": "And he?"
-        },
-        {
-         "who": "ngozi",
-         "says": "He gets one envelope from now on. And you take it, with a tomato."
+         "does": "nods",
+         "says": "One envelope from now on. I take it, with a tomato."
         }
        ],
        "outcome": "On both lines stands a name, and there is one payment now instead of two."

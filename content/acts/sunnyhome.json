@@ -53,7 +53,7 @@
    "id": "until-it-looks-right",
    "title": "Until it looks right",
    "when": "18:20",
-   "room": "Dining",
+   "room": "Kitchen",
    "app": "mealie",
    "service": "Paprika",
    "outcome": "The recipe has a picture where a sentence used to be, and it is on their own Core.",
@@ -71,28 +71,24 @@
    },
    "start": {
     "noam": {
-     "at": "table",
-     "sits": true,
+     "at": "breakfast-bar",
      "doing": "reads"
     },
     "ruth": {
-     "behind": "kitchen"
+     "at": "range",
+     "doing": "waits"
     }
    },
    "steps": [
     {
-     "together": [
-      {
-       "who": "ruth",
-       "does": "comes in",
-       "to": "table"
-      },
-      {
-       "who": "noam",
-       "says": "One cup of flour, my mother writes. And then: until it looks right.",
-       "to": "ruth"
-      }
-     ]
+     "who": "noam",
+     "says": "One cup of flour, my mother writes. And then: until it looks right.",
+     "to": "ruth"
+    },
+    {
+     "who": "ruth",
+     "does": "goes to",
+     "to": "noam"
     },
     {
      "who": "ruth",
@@ -109,14 +105,16 @@
      "to": "ruth"
     },
     {
+     "who": "ruth",
+     "does": "points at",
+     "at": "hook-board",
+     "says": "Ben’s, beside the window. It has two handles, but it is a cup.",
+     "to": "noam"
+    },
+    {
      "who": "noam",
      "does": "puts down",
      "what": "recipe"
-    },
-    {
-     "who": "ruth",
-     "says": "The one with two handles. It is a cup.",
-     "to": "noam"
     },
     {
      "who": "ruth",
@@ -204,118 +202,127 @@
    ]
   },
   {
-   "id": "boxes-or-furniture",
-   "title": "Boxes or furniture",
-   "when": "20:40",
-   "room": "Library Lounge",
-   "app": "homebox",
-   "service": "Sortly",
-   "outcome": "Everything they own is on one list, on their own Core, and they agree about nearly all of it.",
+   "id": "a-crate-called-cabinet",
+   "title": "One way out, and it is a wall",
+   "when": "17:10",
+   "room": "Lounge in the stable",
+   "app": "ci-web-xr-scan",
+   "service": null,
+   "outcome": "On Friday Ben will be asked about a wall.",
    "things": {
-    "list": {
-     "is": "the list of everything they own",
+    "scan": {
+     "is": "the lounge, measured, and small enough to hold",
      "like": "tablet",
      "with": "noam"
     }
    },
    "start": {
-    "noam": {
+    "ruth": {
      "at": "sofa",
      "sits": true
     },
-    "ruth": {
-     "behind": "kitchen"
+    "noam": {
+     "at": "held-crate",
+     "doing": "types"
     }
    },
    "steps": [
     {
-     "together": [
-      {
-       "who": "noam",
-       "says": "Nine boxes, I typed. Kind: furniture. Somebody has changed that back to boxes."
-      },
-      {
-       "who": "ruth",
-       "does": "comes in",
-       "to": "noam"
-      }
-     ]
-    },
-    {
-     "who": "ruth",
-     "says": "Because they are boxes. I have moved two thousand households. I know a box."
+     "who": "noam",
+     "says": "The whole lounge, and you can hold it in your hand. The dark thing in the middle is the crate.",
+     "to": "ruth"
     },
     {
      "who": "noam",
-     "says": "You put your cup on that one every morning. That makes it a table."
-    },
-    {
-     "who": "ruth",
-     "says": "It makes it a box with a cup on it."
+     "does": "goes to",
+     "to": "ruth"
     },
     {
      "who": "noam",
      "does": "shows",
-     "what": "list",
+     "what": "scan",
      "to": "ruth",
-     "says": "Then look at the last line. That one is new."
+     "says": "The passage is narrower than the crate. The garden door as well. I have held the tape to both."
     },
     {
      "who": "ruth",
-     "says": "One man, on permanent loan, condition fair."
-    },
-    {
-     "wait": 1.0
+     "says": "My father got it in here, and he did not take the roof off.",
+     "to": "noam"
     },
     {
      "who": "noam",
-     "says": "Fair?"
+     "does": "hands over",
+     "what": "scan",
+     "to": "ruth",
+     "says": "Then you find the way."
     },
     {
-     "ask": "What do they write beside the nine boxes?",
+     "who": "ruth",
+     "does": "looks at",
+     "at": "blind-arch",
+     "says": "Here it would run out as if it were on rails.",
+     "to": "noam"
+    },
+    {
+     "who": "noam",
+     "does": "points at",
+     "at": "blind-arch",
+     "says": "That is a wall.",
+     "to": "ruth"
+    },
+    {
+     "who": "ruth",
+     "says": "It is an arch that somebody has filled with bricks. I have dusted that for eight years.",
+     "to": "noam"
+    },
+    {
+     "ask": "What do they do about the arch?",
      "answers": [
       {
-       "answer": "Furniture, until she unpacks them",
+       "answer": "Ask Ben who closed it",
        "steps": [
         {
          "who": "ruth",
-         "says": "Furniture. But I decide when they stop."
+         "says": "On Friday I ask my father who closed that arch.",
+         "to": "noam"
         },
         {
          "who": "noam",
-         "says": "And when would that be?"
+         "says": "He will say that there was a draught.",
+         "to": "ruth"
         },
         {
          "who": "ruth",
-         "says": "When you find me another table."
+         "says": "Then I ask him which came first, the draught or the crate.",
+         "to": "noam"
         },
         {
          "who": "noam",
          "does": "nods"
         }
-       ],
-       "outcome": "The boxes are furniture until the day somebody opens one."
+       ]
       },
       {
-       "answer": "Boxes, and a date for opening one",
+       "answer": "Leave the bricks where they are",
+       "outcome": "The measured lounge stays on their own Core, and so does the way out.",
        "steps": [
         {
          "who": "noam",
-         "says": "One box. On Sunday. You choose which."
+         "says": "Hold until asked, it says on the card. Nobody has asked.",
+         "to": "ruth"
         },
         {
          "who": "ruth",
-         "says": "The one with the kettle. I have been buying kettles for eight years."
+         "does": "hands over",
+         "what": "scan",
+         "to": "noam",
+         "says": "Then the bricks stay, and you keep that. On the day somebody asks, we know the way."
         },
         {
          "who": "noam",
-         "does": "hands over",
-         "what": "list",
-         "to": "ruth",
-         "says": "Write that in. We appear to own four."
+         "does": "nods"
         }
-       ],
-       "outcome": "They stay boxes, and on Sunday one of them will be opened."
+       ]
       }
      ]
     }
@@ -325,7 +332,7 @@
    "id": "do-not-ask",
    "title": "Hold until asked",
    "when": "15:20",
-   "room": "Dining",
+   "room": "Tack room office",
    "app": "paperless",
    "service": "Google Drive",
    "outcome": "The ledger of 1987 can be searched, except for the one card that nobody is meant to find.",
@@ -338,11 +345,11 @@
    },
    "start": {
     "ruth": {
-     "at": "table",
+     "at": "desk",
      "sits": true
     },
     "noam": {
-     "behind": "kitchen"
+     "behind": "Entry between the gables"
     }
    },
    "steps": [
@@ -350,12 +357,13 @@
      "together": [
       {
        "who": "ruth",
-       "says": "It found the crate at once, on the typed label. It did not find the card behind the label."
+       "says": "It found the crate at once, on the typed label. It did not find the card behind the label.",
+       "to": "noam"
       },
       {
        "who": "noam",
        "does": "comes in",
-       "to": "table"
+       "to": "desk"
       }
      ]
     },
@@ -440,6 +448,142 @@
         }
        ],
        "outcome": "The card is back where it was, and both of them know what it says."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boxes-or-furniture",
+   "title": "Boxes or furniture",
+   "when": "20:40",
+   "room": "Loaders’ loft",
+   "app": "homebox",
+   "service": "Sortly",
+   "outcome": "Everything they own is on one list, on their own Core, and they agree about nearly all of it.",
+   "things": {
+    "list": {
+     "is": "the list of everything they own",
+     "like": "tablet",
+     "with": "noam"
+    },
+    "cup": {
+     "is": "her cup, for the last tea of the day",
+     "like": "mug",
+     "with": "ruth"
+    }
+   },
+   "start": {
+    "noam": {
+     "at": "desk",
+     "sits": true,
+     "doing": "types"
+    },
+    "ruth": {
+     "behind": "Way between the rooms"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "noam",
+       "says": "Nine boxes, I typed. Kind: furniture. Somebody has changed that back to boxes.",
+       "to": "ruth"
+      },
+      {
+       "who": "ruth",
+       "does": "comes in",
+       "to": "firm-boxes"
+      }
+     ]
+    },
+    {
+     "who": "ruth",
+     "says": "Because they are boxes. I have moved two thousand households. I know a box.",
+     "to": "noam"
+    },
+    {
+     "who": "noam",
+     "says": "You sit on them, and you put your cup on them. That makes them furniture.",
+     "to": "ruth"
+    },
+    {
+     "who": "ruth",
+     "does": "puts down",
+     "what": "cup",
+     "says": "It makes them boxes with a cup on top.",
+     "to": "noam",
+     "at": "firm-boxes"
+    },
+    {
+     "who": "ruth",
+     "does": "goes to",
+     "to": "noam"
+    },
+    {
+     "who": "noam",
+     "does": "shows",
+     "what": "list",
+     "to": "ruth",
+     "says": "Then look at the last line. That one is new."
+    },
+    {
+     "who": "ruth",
+     "says": "One man, on permanent loan, condition fair."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "noam",
+     "says": "Fair?"
+    },
+    {
+     "ask": "What do they write beside the nine boxes?",
+     "answers": [
+      {
+       "answer": "Furniture, until she unpacks them",
+       "steps": [
+        {
+         "who": "ruth",
+         "says": "Furniture. But I decide when they stop."
+        },
+        {
+         "who": "noam",
+         "says": "And when would that be?"
+        },
+        {
+         "who": "ruth",
+         "says": "When you find me another table."
+        },
+        {
+         "who": "noam",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The boxes are furniture until the day somebody opens one."
+      },
+      {
+       "answer": "Boxes, and a date for opening one",
+       "steps": [
+        {
+         "who": "noam",
+         "says": "One box. On Sunday. You choose which."
+        },
+        {
+         "who": "ruth",
+         "says": "The one with the kettle. I have been buying kettles for eight years."
+        },
+        {
+         "who": "noam",
+         "does": "hands over",
+         "what": "list",
+         "to": "ruth",
+         "says": "Write that in. We appear to own four."
+        }
+       ],
+       "outcome": "They stay boxes, and on Sunday one of them will be opened."
       }
      ]
     }

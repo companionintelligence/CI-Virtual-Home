@@ -140,6 +140,8 @@ export function hang(s: Settler, jobs: readonly Job[]): void {
       place(j, pair.item, pair.spot, back, pair.low);
       continue;
     }
+    // Shutters inside run on their rail before the window they shut, and stay there.
+    if (item.type === 'van-shutters') { place(j, item, spot, wall && wall.covered > 2 ? wall.back : 0, low); continue; }
     if (FIXED.has(item.type)) {
       const cloth = item.type === 'cafe-curtain' ? short(j, spot, low) : null, back = wall && wall.covered > 2 ? wall.back : 0, own = cloth ?? fitted(j, spot, low, back), whole = own.spot === spot ? wall : s.backing(room, own.spot, own.item.w ?? w, low, low + h);
       place(j, item.type === 'upper-cabinets' && whole && whole.covered < 9 ? { ...own.item, open: true } : own.item, own.spot, back, cloth?.low ?? low);

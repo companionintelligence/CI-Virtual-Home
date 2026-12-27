@@ -99,6 +99,8 @@ export interface ArchStairs {
   /** colonial / closed: the stringer (and riser) colour */
   stringer?: Colour;
   handrailSide?: 'left' | 'right' | 'both' | 'none';
+  /** the colour of the rail that a hand holds, when it is not the one of the style */
+  handrail?: Colour;
   /** cut the void over the run in the storey above from the flight itself (voids[] need not list it) */
   autoVoid?: boolean;
 }
@@ -237,7 +239,8 @@ export interface Stoop {
   w?: number;
   /** the number of steps down to grade (default: the storey's y over 0.17 m risers) */
   steps?: number;
-  rail?: boolean | 'metal' | 'timber';
+  /** a rail on both sides, by its kind, or with a color of its own as the rails of garden steps have */
+  rail?: boolean | 'metal' | 'timber' | { style?: 'metal' | 'timber'; color?: Colour };
   material?: 'stone' | 'concrete' | 'brick' | 'timber';
   color?: Colour;
 }

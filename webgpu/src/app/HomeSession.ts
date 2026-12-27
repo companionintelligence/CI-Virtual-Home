@@ -35,7 +35,7 @@ const settling = (features: TierFeatures): number => (features.screenSpace ? 28 
 /** The parts of a tier that the home itself is built from; the others only change the passes. */
 const built = ({ ambientOcclusion: _a, bloom: _b, screenSpace, maxPixelRatio: _p, ...rest }: TierFeatures): string => JSON.stringify([rest, screenSpace?.floorReflection ?? null]);
 /** The next frame of the page. A headset, or another tab in front, stops them, and work that waits for one must go on. */
-/** Milliseconds that a photograph waits for its light at most. */
+/** Milliseconds that a photograph waits for its light at most, and the last picture of a home that was built again for the people of a scene. */
 const PATIENCE = 8000;
 const frame = (): Promise<void> => new Promise((done) => { const late = window.setTimeout(done, 80); requestAnimationFrame(() => { window.clearTimeout(late); done(); }); });
 /** Milliseconds of work between two frames while a home is being lit. */
@@ -95,6 +95,8 @@ export class HomeSession implements Disposable {
   private seen = { revision: -1, exposure: 0, focus: 0, aperture: 0 };
   private busy = 0;
   private work: Promise<void> = Promise.resolve();
+  /** What else has to be back before the last picture of a home that is built again goes; null while there is no such picture. */
+  private guests: Promise<unknown>[] | null = null;
   /** The real room shows behind the home. */
   private through = false;
   /** How much a headset that cannot keep up leaves out. It holds for the next home as well. */
@@ -157,6 +159,8 @@ export class HomeSession implements Disposable {
   /** Called in every frame in which an opened home, or the camera around it, has moved: for what the page writes on the picture. */
   onShape(listener: () => void): () => void { this.shapeListeners.add(listener); return () => { this.shapeListeners.delete(listener); }; }
   /** The home is about to be built again: whatever was added to it by hand has to go first. */
+  /** Keeps the last picture of a home that is being built again until `guest` has come to an end as well, if that does not take too long. False where no picture is on screen, as in a headset. */
+  awaits(guest: Promise<unknown>): boolean { this.guests?.push(guest); return this.guests !== null; }
   onBuild(listener: () => void): () => void { this.buildListeners.add(listener); return () => { this.buildListeners.delete(listener); }; }
 
   /** Builds a planned home in place of the one there, and lights every room before it can be seen. */
@@ -328,8 +332,16 @@ export class HomeSession implements Disposable {
     if (!this.planned || this.busy > 0) return;
     this.busy++;
     this.work = (async () => {
-      await this.fade.out();
-      try { await this.construct(() => {}); } finally { this.stands(); void this.fade.in(); }
+      // On a screen the last picture stays until the home is there again, and the people of a scene with it. In a headset it would move with the head, so there is only the fade.
+      const show = this.immersive ? null : this.hold(), guests: Promise<unknown>[] = [];
+      this.guests = show && guests;
+      // Whoever hears of the building waits for this work, so it has to have begun by then: there is a step between in any case.
+      await (show ? Promise.resolve() : this.fade.out());
+      try { await this.construct(() => {}); } finally {
+        this.guests = null;
+        this.stands();
+        if (show) void Promise.race([Promise.allSettled(guests), new Promise((go) => { window.setTimeout(go, PATIENCE); })]).then(() => { show(0.5); }); else void this.fade.in();
+      }
     })();
   }
 

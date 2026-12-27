@@ -2,7 +2,7 @@ import { facing, headingOf, turnTo } from '../navigation/pose';
 import type { Site } from '../navigation/Site';
 import { LENS } from '../navigation/WalkSpace';
 import type { Aabb, Vec3 } from '../scene/geometry/MeshBuilder';
-import type { HomePlan } from '../scene/plan';
+import type { HomePlan, Leaf } from '../scene/plan';
 import { composed, type Framing } from '../player/views';
 
 /** Somebody in the picture: his eyes, the way he faces, and his feet. */
@@ -36,10 +36,16 @@ const POOR = -1.5;
 const HEAD = 0.17, ARMS = 0.36;
 /** What a second face is worth in a picture of two, and what it costs to see somebody without his head. */
 const SECOND = 0.5, HEADLESS = 1.8;
-/** Plants, lamps and screens: a visitor walks past them, and a picture of people does not go through them. */
+/** Plants, lamps and screens, and the leaves of doors as they stand open: a visitor walks past them, and a picture of people does not go through them. */
 const STANDS = /plant|palm|paradise|peace-lily|fiddle|fern|cactus|pampas|monstera|tree|aloe|lamp$|vase|jug|desk-set|monitor|bouquet|lantern|laptop/, HANGS = /pendant|hanging|wall|ceiling/;
-export function standing({ items }: HomePlan): Aabb[] {
-  return items.filter((i) => i.size[1] > 0.2 && STANDS.test(i.type) && !HANGS.test(i.type)).map(({ at: [x, y, z], size: [w, h, d], turn }) => { const a = turn * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), e = (w * c + d * s) * 0.4, f = (w * s + d * c) * 0.4; return { min: [x - e, y, z - f], max: [x + e, y + h, z + f] }; });
+export function standing({ items, leaves = [] }: Pick<HomePlan, 'items' | 'leaves'>): Aabb[] {
+  return [...leaves.flatMap(slats), ...items.filter((i) => i.size[1] > 0.2 && STANDS.test(i.type) && !HANGS.test(i.type)).map(({ at: [x, y, z], size: [w, h, d], turn }): Aabb => { const a = turn * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), e = (w * c + d * s) * 0.4, f = (w * s + d * c) * 0.4; return { min: [x - e, y, z - f], max: [x + e, y + h, z + f] }; })];
+}
+/** Metres around a leaf within which it hides half of a face, and in how many upright strips one is taken that stands askew: a single box around it would be a cupboard. */
+const LEAF = 0.13, STRIPS = 5;
+function slats({ from: [x, z], to, y, high }: Leaf): Aabb[] {
+  const dx = to[0] - x, dz = to[1] - z, n = Math.min(Math.abs(dx), Math.abs(dz)) < 0.06 ? 1 : STRIPS;
+  return Array.from({ length: n }, (_, i): Aabb => { const a = [x + dx * i / n, z + dz * i / n] as const, b = [x + dx * (i + 1) / n, z + dz * (i + 1) / n] as const; return { min: [Math.min(a[0], b[0]) - LEAF, y, Math.min(a[1], b[1]) - LEAF], max: [Math.max(a[0], b[0]) + LEAF, y + high, Math.max(a[1], b[1]) + LEAF] }; });
 }
 /** Whether a line passes through one of them. */
 function veiled(eye: Vec3, to: Vec3, about: readonly Aabb[] = []): boolean {

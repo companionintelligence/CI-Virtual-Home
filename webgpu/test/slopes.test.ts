@@ -31,6 +31,11 @@ describe('what goes wrong on a slope', () => {
   it('sees things float and light under the walls where the ground lies too low', () => { const kinds = moved(farmhouse, -0.8); expect(kinds).toContain('gap under a wall'); expect(kinds).toContain('in the air'); });
   it('sees earth in the rooms and buried things where it lies too high', () => { const kinds = moved(farmhouse, 0.6); expect(kinds).toContain('earth in a room'); expect(kinds).toContain('buried'); });
 
+  it('sees a small thing hang over a yard, though its own sides are right beside it', () => {
+    const [x, z] = farmhouse.site!.map((i) => (i as { at?: readonly [number, number] }).at).find(Array.isArray) as [number, number], spec = { ...farmhouse, site: [...farmhouse.site!, { type: 'kettle-and-mug', at: [x + 1.2, z], y: 4 }] } as HouseSpec;
+    expect(misfitsOf(planHouse(spec, { texelsPerMetre: 1 }), spec).map((m) => `${m.kind}: ${m.what}`)).toContain('in the air: kettle-and-mug');
+  });
+
   const problems = (spec: HouseSpec): string => planHouse(spec, { texelsPerMetre: 1 }).problems.join('\n');
   it('tells of a window under ground and of a door in the air', () => {
     const [garden, main] = walkout.levels as [HouseSpec['levels'][number], HouseSpec['levels'][number]];

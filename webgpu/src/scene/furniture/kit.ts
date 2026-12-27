@@ -34,7 +34,7 @@ export interface Piece {
   paint(surface: Surface, kind?: BatchKind): Brush;
   /** A finish in the item's own color, or else in `fallback`. */
   own(finish: Finish, fallback: string): Surface;
-  print(name: string, colors: readonly string[], aspect: number, finish: Finish): Brush;
+  print(name: string, colors: readonly string[], aspect: number, finish: Finish, seed?: number): Brush;
   /**
    * A 2700 K lamp, dimmed with the home's other lamps. `position` is the bulb's: inside its shade, and 3 cm or more from anything solid. A
    * hood throws its light toward the local -Y. Shades, globes and bulbs in plain view are of kind 'shade', which shows its own paint while

@@ -1,3 +1,4 @@
+import { PIECES } from '../../furniture/registry';
 import type { Vec2, Vec3 } from '../../geometry/MeshBuilder';
 import { bedrooms, behind, between, doorstep, gap, groups, inside, isBath, isHall, sleepers, things } from './ask';
 import { apart, boxOf, holds, other, sum, type Place, type Room, type Thing } from './place';
@@ -7,7 +8,7 @@ import type { Rect } from '../../schema/HomeSpec';
 
 const said = (t: Thing | string): string => (typeof t === 'string' ? t : t.type).replace(/-/g, ' ');
 /** Stands on the floor and takes its place there. */
-const stands = (t: Thing): boolean => t.y < 0.35 && t.h > 0.3 && t.w * t.d > 0.06 && !/rug|mat$|curtain|pendant|chandelier|banner-frame|ceiling|blind|throw|cushion/.test(t.type);
+const stands = (t: Thing): boolean => t.y < 0.35 && t.h > 0.3 && t.w * t.d > 0.06 && PIECES[t.type]?.mount !== 'ceiling' && !/rug|mat$|curtain|pendant|chandelier|banner-frame|ceiling|blind|throw|cushion/.test(t.type);
 /** Chairs can be pushed in, and the gap between a sofa and its table is meant to be narrow. */
 const PUSHED = /(dining|task|conference|office|shell|ladderback|windsor|bentwood)-chair$|stool|coffee-table|ottoman|pouf|toilet|carton|basket/;
 /** Seats of a room, counted in persons. */

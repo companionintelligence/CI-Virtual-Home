@@ -13,7 +13,7 @@ const PANE = 0.5, DOOR = 0.82;
 
 /** A house of glass on a low wall. Local z runs from its back at -d/2 to its front at d/2; with a ridge both long sides are fronts. */
 export function buildGlasshouse(g: Garden, { item, i }: Entry): void {
-  const { b, house } = g, { at, rot = 0, style = 'lean-to', w = 6, d = style === 'span' ? 3 : 2.2, h = 2.9, eave = 1.75, color = '#eef0ea', base = {}, door = style === 'span' ? 'right' : 'front', inside = 'pots', steam = 0 } = item as unknown as Glasshouse;
+  const { b, house } = g, { at, rot = 0, style = 'lean-to', w = 6, d = style === 'span' ? 3 : 2.2, h = 2.9, eave = 1.75, color = '#eef0ea', base = {}, door = style === 'span' ? 'right' : 'front', inside = 'pots', steam = 0, back: free } = item as unknown as Glasshouse;
   const span = style === 'span', y = g.standAt(at[0], at[1], item.y), zone = house.yardAt(at[0], at[1]), random = g.random(i, 'glass'), curb = base.h ?? 0.45, sill = curb + 0.035, a = w / 2, e = d / 2, back = span ? 0 : -e, reach = e - back;
   const frame = b.batch(zone, framed(color)), fine = b.batch(zone, framed(color), 'surface', false), glass = b.batch(zone, { finish: 'gloss', color: '#e4efea' }, 'glass', false), wall = b.batch(zone, facing(base.material ?? 'brick', base.color));
   const pane = (...p: Vec3[]): void => b.polygon(glass, p, LOOSE), slope = (z: number): number => h - (h - eave) * (Math.abs(z - back)) / reach, lean = (): number => (random() - 0.5) * 0.004;
@@ -74,7 +74,23 @@ export function buildGlasshouse(g: Garden, { item, i }: Entry): void {
     }
     // The ridge, or the plate on the wall, with a row of small crests.
     if (span) { bar(b, frame, [-a - 0.02, h + 0.015, 0], [a + 0.02, h + 0.015, 0], 0.07, 0.08); for (let x = -a + 0.08; x < a; x += 0.16) b.cylinder(fine, [x, h + 0.05, 0], [x, h + 0.13, 0], 0.012, { top: 0.002, segments: 6, bevel: 0, caps: false }); }
-    else { bar(b, frame, [-a, h - 0.01, -e + 0.03], [a, h - 0.01, -e + 0.03], 0.06, 0.1); b.box(b.batch(zone, { finish: 'blackMetal', color: '#8d9092' }), [-a - 0.02, h + 0.02, -e - 0.004], [a + 0.02, h + 0.14, -e + 0.008], LOOSE); b.quad(b.batch(zone, { finish: 'blackMetal', color: '#8d9092' }), [-a - 0.02, h + 0.02, -e + 0.12], [w + 0.04, 0, 0], [0, 0.036, -0.12], LOOSE); }
+    else {
+      const lead = b.batch(zone, { finish: 'blackMetal', color: '#8d9092' }), u0 = free ? Math.max(-a, free.from ?? -a) : a, u1 = free ? Math.min(a, free.to ?? a) : a;
+      bar(b, frame, [-a, h - 0.01, -e + 0.03], [a, h - 0.01, -e + 0.03], 0.06, 0.1);
+      // Where the wall goes on above it, a strip of lead keeps the rain out.
+      for (const [p, q] of [[-a, Math.min(u0, a)], [Math.max(u1, -a), a]] as const) if (q - p > 0.05) { b.box(lead, [p - 0.02, h + 0.02, -e - 0.004], [q + 0.02, h + 0.14, -e + 0.008], LOOSE); b.quad(lead, [p - 0.02, h + 0.02, -e + 0.12], [q - p + 0.04, 0, 0], [0, 0.036, -0.12], LOOSE); }
+      // Where it stands free above a lower wall, its back is glass as well, on a sill over the gutter, and small crests run along the top.
+      if (free && u1 - u0 > 0.2 && h - free.h > 0.15) {
+        const z = -e + 0.03, m = Math.max(1, Math.round((u1 - u0) / (2 * PANE)));
+        bar(b, frame, [u0, free.h, z], [u1, free.h, z], 0.06, 0.07); b.quad(lead, [u1, free.h - 0.05, -e + 0.02], [u0 - u1, 0, 0], [0, 0.03, -0.24], LOOSE);
+        for (let k = 0; k <= m; k++) {
+          const x = mix(u0, u1, k / m), x1 = mix(u0, u1, (k + 1) / m), f: Vec3[] = [[x1, free.h, z], [x, free.h, z], [x, h - 0.04, z], [x1, h - 0.04, z]];
+          bar(b, k % 3 ? fine : frame, [x, free.h, z], [x, h - 0.04, z], k % 3 ? 0.022 : 0.04, 0.045, { up: [0, 0, 1], ease: 0.003, caps: false });
+          if (k < m) { pane(...f); foggy(f, 0, 0.9 / fog, 60 + x); }
+        }
+        for (let x = u0 + 0.08; x < u1; x += 0.24) b.cylinder(fine, [x, h + 0.03, z], [x, h + 0.12, z], 0.012, { top: 0.002, segments: 5, bevel: 0, caps: false });
+      }
+    }
     // The ends.
     for (const s of [-1, 1]) {
       const x = s * (a - 0.03), lo = span ? -e : -e, m = Math.max(2, Math.round((e - lo) / PANE)), has = (s < 0 && door === 'left') || (s > 0 && door === 'right'), even = Array.from({ length: m + 1 }, (_, k) => mix(lo + 0.05, e - 0.05, k / m)), cuts = has ? [...even.filter((z) => Math.abs(z - mid) > half + 0.12), mid - half, mid + half].sort((p, q) => p - q) : even;

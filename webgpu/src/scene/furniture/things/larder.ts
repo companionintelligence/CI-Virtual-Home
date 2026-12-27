@@ -61,6 +61,22 @@ function tinCups(p: Piece): void {
     b.tube(body, [[R * 0.93, H * 0.82, 0], [R * 1.28, H * 0.84, 0], [R * 1.44, H * 0.62, 0], [R * 1.3, H * 0.32, 0], [R * 0.94, H * 0.22, 0]], 0.0034, { segments: 6, smooth: 2 }); if (!tin) for (let k = 0; k < 3; k++) { const a = p.random() * TAU, y = k ? between(p, 0.05, 0.3) * H : H * 0.92; b.place([0, y, 0], a * 57.3, () => rubbed(p, { finish: 'blackMetal', color: '#2f2d2c' }, [0, 0, R * (0.93 + 0.06 * y / H) + 0.0006], [between(p, 0.002, 0.005), 0, 0], [0, between(p, 0.0015, 0.004), 0], {})); } }); }
 }
 
+/** A white sugar bowl with its lid on, or `open` with the lid beside it and lumps in rows of three. A pencil hangs on a string from its knob, as whoever takes one signs for it; `pencil: false` leaves it out. */
+function sugarBowl(p: Piece): void {
+  const { b, w, d, h, item } = p, open = item.open === true, R = Math.min(d - 0.03, w * 0.55) / 2, x = w / 2 - R - 0.015, H = h * 0.62, china = p.paint({ finish: 'porcelain', color: str(item.color, '#f3f0e8') }), line = p.paint(enamel(str(item.band, '#3a5f86')));
+  b.lathe(china, [x, 0, 0], [[R * 0.4, 0.002], [R * 0.52, 0], [R * 0.56, 0.004], [R * 0.54, 0.009], [R * 0.78, H * 0.24], [R * 0.97, H * 0.55], [R, H * 0.74], [R * 0.95, H]], 28, 50); b.lathe(china, [x, 0, 0], [[R * 0.95, H], [R * 0.89, H - 0.001], [R * 0.93, H * 0.72], [R * 0.7, H * 0.3], [0, H * 0.24]], 28, 50); hoop(b, line, [x, H * 0.9, 0], R * 0.972, 0.0011);
+  mirror((s) => b.tube(china, [[x, H * 0.84, s * R * 0.96], [x, H * 0.92, s * (R + 0.012)], [x, H * 0.62, s * (R + 0.013)], [x, H * 0.46, s * R * 0.92]], 0.0032, { segments: 6, smooth: 3 }));
+  // Where its lid is: on it, or leaning on its rim.
+  const lid = (): void => { b.lathe(china, [0, 0, 0], [[R * 0.9, -0.002], [R * 0.99, 0], [R * 0.99, 0.003], [R * 0.8, H * 0.18], [R * 0.36, H * 0.32], [R * 0.13, H * 0.36], [R * 0.11, H * 0.41], [R * 0.2, H * 0.5], [R * 0.17, H * 0.59], [0, H * 0.61]], 28, 50); if (open) b.lathe(china, [0, 0, 0], [[0, 0.004], [R * 0.7, 0.002], [R * 0.9, -0.002]], 28, 50); };
+  if (open) b.place([x - R * 1.62, 0.003, -0.012], 20, lid); else b.place([x, H, 0], 0, lid);
+  if (open) { const lump = p.paint({ finish: 'porcelain', color: '#fbfaf6' }), a = R * 0.36; for (let i = 0; i < 15; i++) { const y = H * 0.3 + Math.floor(i / 9) * a * 0.8, q = i % 9; b.place([x + (q % 3 - 1) * a * 1.12, y, (Math.floor(q / 3) - 1) * a * 1.12], jitter(p, 7), () => b.box(lump, [-a * 0.46, 0, -a * 0.46], [a * 0.46, a * 0.76, a * 0.46], { bevel: 0.0012, occlude: false })); } }
+  if (item.pencil === false) return;
+  // The pencil lies before it. Its string goes from the knob over the lid and down to the table.
+  const r = 0.0036, z = d / 2 - 0.02, from = -w / 2 + 0.006, to = Math.min(from + 0.12, x - 0.012); b.cylinder(p.paint(enamel('#b63a2c')), [from, r, z], [to - 0.014, r, z - 0.012], r, { segments: 6 }); b.cylinder(p.paint(wood('#dcb583', 'pine')), [to - 0.014, r, z - 0.012], [to - 0.003, r * 0.85, z - 0.0132], r, { top: r * 0.25, segments: 6, bevel: 0 });
+  const [cx, y0, cz] = open ? [x - R * 1.62, 0.003, -0.012] : [x, H, 0], over = (q: number, y: number): Vec3 => [cx - q * R * 0.75, y, cz + q * R * 0.66];
+  cord(p, [over(0.12, y0 + H * 0.385), over(0.36, y0 + H * 0.34), over(0.8, y0 + H * 0.205), over(1.02, y0 + 0.004), ...(open ? [] : [over(1.07, H * 0.55)]), over(1.12, 0.0014), [from + 0.026, 0.0014, z - 0.014], [from + 0.008, r * 2 + 0.0006, z - 0.001]], 0.0009, paper('#d9cfb8'));
+}
+
 /** Tins of dented aluminium one on the other in a frame with a handle, and forks in a rubber band beside them: a lunch for as many as there are forks. */
 function lunchTower(p: Piece, storeys: number): void {
   const { b, w, h, d } = p, r = Math.min(d * 0.4, 0.068), x = -w / 2 + r + 0.008, tin = { finish: 'aluminium', color: '#b4b7b6' } as const, each = (h * 0.76) / (storeys + 0.35), open = p.item.open === true, skin = p.paint(tin), wire = p.paint(STEEL), n = b.segments(28, 16);
@@ -184,4 +200,4 @@ function trayShower(p: Piece): void {
   for (const inside of [false, true]) { const along = (u: number): number => ((left > 0) === inside ? u : 1 - u), back = inside ? 0.0016 : 0; b.grid(stuff, folds * 6, 5, (u, v) => sheet(0.05 + v * 0.95, along(u), back)); b.grid(hem, folds * 6, 1, (u, v) => sheet(v * 0.05, along(u), back)); } for (let i = 0; i < folds; i++) { const { at: [x, z], out: [ox, oz] } = around(Math.min(0.999, from * 0.985 + drawn * 0.985 * (i + 0.02) / folds + 0.004)); b.place([x, ry - 0.014, z], Math.atan2(ox, oz) * 57.3, () => hoop(b, p.paint({ finish: 'plastic', color: '#dcdcd6' }), [0, 0, 0], 0.021, 0.0016, 0, 12, 5)); }
 }
 
-export const kinds: Record<string, (p: Piece) => void> = { 'small-stove': smallStove, flask, 'tin-cups': tinCups, 'lunch-tin': lunchTin, 'bread-peel': breadPeel, 'flour-bin': flourBin, 'crust-drum': crustDrum, 'knife-rack': knifeRack, 'pantry-shelves': pantryShelves, 'tray-shower': trayShower };
+export const kinds: Record<string, (p: Piece) => void> = { 'small-stove': smallStove, flask, 'tin-cups': tinCups, 'sugar-bowl': sugarBowl, 'lunch-tin': lunchTin, 'bread-peel': breadPeel, 'flour-bin': flourBin, 'crust-drum': crustDrum, 'knife-rack': knifeRack, 'pantry-shelves': pantryShelves, 'tray-shower': trayShower };

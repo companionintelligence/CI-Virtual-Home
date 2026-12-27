@@ -9,6 +9,7 @@ import { cast, soFar, within } from '../src/scene/furniture/parts/c/probe';
 import { storyPlaces } from '../src/player/places';
 import { planPlace } from '../src/scene/planPlace';
 import { MeshBuilder } from '../src/scene/geometry/MeshBuilder';
+import { holesOf, shellOf } from './support/holes';
 import { createHouse } from '../src/scene/house/context';
 import { fitToMetric } from '../src/scene/house/metric';
 import { HOUSEHOLD } from '../src/scene/furniture/household';
@@ -105,11 +106,21 @@ describe('the kit for homes', () => {
     expect(strip(true)).toBe(''); expect(strip(false)).toMatch(/through the west wall/); expect(strip(true, 'sofa')).toMatch(/through the west wall/);
     const before = (sill?: number): string => { const all = small(); all.east.outside('E', mid(), { type: 'door', style: 'cased', leaf: 'none', w: 1.6, h: 1.4, ...(sill && { sill }) } as never); all.east.by('E', mid(), 'loveseat'); return faults(all.h); };
     expect(before()).toMatch(/loveseat .* stands in the way of the door in the east wall/); expect(before(0.6)).toBe('');
+    const garage = (type: string): string => { const all = small(); all.east.outside('E', mid(), { type: 'garage', w: 2.6, h: 2.2 } as never); all.east.put(type, [all.east.box.x1 - 0.75, (all.east.box.z0 + all.east.box.z1) / 2], 90, { w: 1.2, d: 1.2 }); return faults(all.h); };
+    expect(garage('car')).not.toMatch(/before the window/); expect(garage('wardrobe')).toMatch(/stands before the window/);
     const rest = (y: number, type = 'floor-cushion'): string => {
       const h = home(LOOK), g = h.storey('l1', { name: 'Ground floor', outline: [[-6, -4, 0, 4]] }), hall = g.room('Hall', [-6, -4, 0, 4], { use: 'hall' }), up = h.storey('l2', { name: 'Upstairs', over: g, outline: [[-6, -4, 0, 4]] }), stair = (up.room('Upper room', [-6, -4, 0, 4]), hall.stairs(up, 'N', 0.9, 'W', { w: 1.2 }));
       hall.frontDoor('S', end(0.6)); h.roof(up, { type: 'hip', pitch: 25 }); const third = 3 * up.y / stair.risers; hall.put(type, [stair.foot[0] - 2.5 * (stair.box.x1 - stair.box.x0) / (stair.risers - 1), (stair.box.z0 + stair.box.z1) / 2], 0, { w: 0.3, d: 0.3, h: 0.08, y: third + y }); return faults(h);
     };
     expect(rest(0)).toBe(''); expect(rest(-0.4)).toMatch(/high where there are only/); expect(rest(0, 'floor-lamp')).toMatch(/high where there are only/);
+  });
+
+  it('hangs no louvre in a gable that a taller part of the house hides', () => {
+    const h = home(LOOK), g = h.storey('l1', { name: 'Ground floor', outline: [[0, -3, 6, 3], { box: [6, -2.5, 10, 2.5], h: 2.6 }] }), up = h.storey('l2', { name: 'Upper floor', over: g, outline: [[0, -3, 6, 3]] });
+    g.room('Living room', [0, -3, 6, 3], { use: 'living' }).frontDoor('S', mid()); g.room('Shed', [6, -2.5, 10, 2.5]); up.room('Bedroom', [0, -3, 6, 3], { use: 'bed-guest' });
+    h.roof(up, { type: 'gable', ridge: 'z', pitch: 45 }); h.roof([6, -2.5, 10, 2.5], { from: g, y: 2.6, type: 'gable', ridge: 'x', pitch: 45, gableWindow: 'louvre' });
+    const slats = (x0: number, x1: number): number => planHouse(drawn(h).spec, { texelsPerMetre: 2 }).batches.reduce((n, { positions: p }) => { for (let i = 0; i < p.length; i += 3) if (p[i]! > x0 && p[i]! < x1 && p[i + 1]! > 3.2 && p[i + 1]! < 4.4 && Math.abs(p[i + 2]!) < 0.4) n++; return n; }, 0);
+    expect(slats(10, 10.4)).toBeGreaterThan(20); expect(slats(5.6, 5.9)).toBe(0);
   });
 
   it('names whoever has a room that is not in the plan', () => {
@@ -206,6 +217,25 @@ describe('the kit for homes', () => {
     // What one walks on begins half a tread before the lowest step.
     expect(flight.rect.z + flight.rect.d).toBeCloseTo(good.s.foot[1] + good.s.going / 2, 2);
     expect(faults(two(0.4).h)).toMatch(/stair/);
+  }, 60_000);
+
+  it('leaves an open well between the flights of a U, as wide as it is told, and the planner builds it so', () => {
+    const h = home(LOOK), g = h.storey('l1', { name: 'Ground floor', outline: [[-5, -5, 5, 5]] }), hall = g.room('Hall', [-5, -5, 5, 5]), up = h.storey('l2', { name: 'Upstairs', over: g, outline: [[-5, -5, 5, 5]] }); up.room('Landing', [-5, -5, 5, 5]); hall.frontDoor('S', end(0.4));
+    const s = hall.stairs(up, 'W', 0.1, 'N', { kind: 'U', turn: 'right', w: 0.9, gap: 0.8 }); h.roof(up, { type: 'gable', ridge: 'x', pitch: 30 });
+    expect(s.box.x1 - s.box.x0).toBeCloseTo(2.6, 2); expect(s.runs[1]!.at[0] - s.runs[0]!.at[0]).toBeCloseTo(1.7, 2); expect(s.over(s.box.x0 + 1.3, s.foot[1] - 0.6)).toBe(Infinity);
+    const design = drawn(h), plan = planHouse(design.spec, OPTIONS), flights = plan.walkable.filter((w) => w.rise).map((w) => w.rect.x + w.rect.w / 2).sort((a, b) => a - b);
+    expect(design.problems).toEqual([]); expect(plan.problems).toEqual([]); expect(flights).toHaveLength(2); expect(flights[1]! - flights[0]!).toBeCloseTo(1.7, 1);
+  }, 60_000);
+
+  it('stands a lantern on a roof over an attic: no ground is levelled for it, and its walls go down to the ceiling', () => {
+    const lot = { w: 24, d: 26, street: 'S', ground: 'lawn' } as const, h = home({ ...LOOK, lot: { ...lot, land: slope(lot, [-1, -0.4, 0.4, 1]) } }), g = h.storey('l1', { name: 'Ground floor', outline: [[-5, -4, 5, 4]] }), hall = g.room('Hall', [-5, -4, 5, 4]);
+    const up = h.storey('l2', { name: 'Attic', over: g, outline: [[-5, -4, 5, 4]], knee: 0.8, ceiling: 2.9 }), top = h.storey('l3', { name: 'Lantern', y: 6.7, aloft: true, outline: [[-1, -1, 1, 1]], ceiling: 2 });
+    up.room('Attic', [-5, -4, 5, 4]); top.room('Lantern', [-1, -1, 1, 1], { whose: 'others', bare: true }); top.void([-0.9, -0.9, 0.9, 0.9]); hall.frontDoor('S', mid(), { ajar: 80 }); hall.stairs(up, 'W', at(1.5), 'N'); h.roof(up, { type: 'gable', ridge: 'x', pitch: 40 }); h.roof(top, { type: 'hip', pitch: 15 });
+    const { spec } = drawn(h); expect(spec.lot.land!.pads!.every((p) => p.y < 1)).toBe(true);
+    expect(holesOf(shellOf(spec)).filter(({ at: [x, y, z] }) => y > 4 && Math.abs(x) < 1.3 && Math.abs(z) < 1.3)).toEqual([]);
+    // The leaf of a door that is left ajar reaches into the room; a shut one stays in its wall.
+    const reach = (ajar: boolean): number => { const own = structuredClone(spec); if (!ajar) delete own.levels[0]!.openings![0]!.ajar; let far = Infinity; for (const b of shellOf(own).b.batches.values()) if (b.finish.toString() && b.zone === 'l1.0') for (let i = 0; i < b.vertices; i++) { const [x, y, z] = [b.positions[i * 3]!, b.positions[i * 3 + 1]!, b.positions[i * 3 + 2]!]; if (Math.abs(x) < 0.55 && y > 1 && y < 1.3 && z > 2 && z < 4) far = Math.min(far, z); } return far; };
+    expect(reach(false)).toBeGreaterThan(3.7); expect(reach(true)).toBeLessThan(3.3);
   }, 60_000);
 
   it('opens a window in a gable to its full height', () => {

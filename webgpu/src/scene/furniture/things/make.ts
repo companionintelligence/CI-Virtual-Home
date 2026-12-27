@@ -35,9 +35,9 @@ export const texts = (v: unknown, usual: readonly string[]): readonly string[] =
 export type Cut = readonly [number, number, number, number];
 export const cell = (i: number, columns: number, rows: number): Cut => { const x = i % columns, y = rows - 1 - Math.floor(i / columns) % rows; return [x / columns, y / rows, (x + 1) / columns, (y + 1) / rows]; };
 /** Letters: see `writeWords` for how they are laid out. `look` is a hand and its flags, such as `chalk+left+dusty`; a list becomes the cells of a sheet with so many `columns`. */
-export function words(p: Piece, look: string, text: string | readonly string[], colors: readonly string[], aspect: number, { finish = 'paper', columns = 1 }: { finish?: Surface['finish']; columns?: number } = {}): Brush {
+export function words(p: Piece, look: string, text: string | readonly string[], colors: readonly string[], aspect: number, { finish = 'paper', columns = 1, seed }: { finish?: Surface['finish']; columns?: number; seed?: number } = {}): Brush {
   const list = typeof text === 'string' ? [text] : text, rows = Math.ceil(list.length / columns);
-  return p.print(`words:${look}${list.length > 1 ? `[${columns}x${rows}]` : ''}|${list.join('\f')}`, colors.map(paintable), aspect, finish);
+  return p.print(`words:${look}${list.length > 1 ? `[${columns}x${rows}]` : ''}|${list.join('\f')}`, colors.map(paintable), aspect, finish, seed);
 }
 
 /** A part of a picture on a flat patch from `origin` along two edges; it faces du x dv. */

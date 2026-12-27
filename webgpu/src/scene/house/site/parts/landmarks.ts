@@ -17,7 +17,7 @@ function timetable(b: MeshBuilder, zone: string, x0: number, y0: number, w: numb
 }
 
 export function buildBusShelter(g: Garden, { item, i }: Entry): void {
-  const { b, house } = g, { at, rot = 0, w = 3.4, d = 1.6, h = 2.3, style = 'brick', color = style === 'brick' ? '#a0583f' : '#3d5a52', roof = '#5a5f60', bench = true, sign = true } = item as unknown as BusShelter, y = g.standAt(at[0], at[1], item.y), zone = house.yardAt(at[0], at[1]), random = g.random(i, 'shelter');
+  const { b, house } = g, { at, rot = 0, w = 3.4, d = 1.6, h = 2.3, style = 'brick', color = style === 'brick' ? '#a0583f' : '#3d5a52', roof = '#5a5f60', bench = true, sign = true, lamp = false } = item as unknown as BusShelter, y = g.standAt(at[0], at[1], item.y), zone = house.yardAt(at[0], at[1]), random = g.random(i, 'shelter');
   if (w < 1.8 || d < 1) { g.problem(`bus-shelter ${i} is too small to wait in: ${w} by ${d} m`); return; }
   const brick = style === 'brick', half = w / 2, back = -d / 2, front = d / 2, T = brick ? 0.215 : 0.05, frameColor = brick ? '#5d4a38' : color, frame = b.batch(zone, framed(frameColor)), wall = b.batch(zone, brick ? facing('brick', color) : framed(color)), pane = b.batch(zone, { finish: 'gloss', color: '#dfe9e5' }, 'glass', false), steel = b.batch(zone, { finish: 'brushedSteel', color: '#8f9493' });
   b.place([at[0], y, at[1]], rot, () => {
@@ -62,7 +62,15 @@ export function buildBusShelter(g: Garden, { item, i }: Entry): void {
     const gutter = b.batch(zone, { finish: 'brushedSteel', color: '#7e8485' }), gy = eave + 0.08, gz = back - 0.2;
     b.sweep(gutter, Array.from({ length: 9 }, (_, k): Vec2 => { const a = Math.PI * k / 8; return [-0.055 * Math.cos(a), -0.055 * Math.sin(a)]; }).concat(Array.from({ length: 9 }, (_, k): Vec2 => { const a = Math.PI * (8 - k) / 8; return [-0.049 * Math.cos(a), -0.049 * Math.sin(a)]; })), [[-half - 0.13, gy, gz], [half + 0.13, gy, gz]]);
     b.tube(gutter, [[half - 0.1, gy - 0.05, gz], [half - 0.1, gy - 0.16, gz], [half - 0.1, gy - 0.26, back - 0.06], [half - 0.1, 0.12, back - 0.06], [half - 0.1, 0.05, back - 0.13]], 0.033, { segments: 9 });
-    b.occluder([-half - 0.1, eave + 0.13, back - 0.15], [half + 0.1, eave + 0.19, front + 0.2]);
+    // What keeps the sky off the boards rises with them: a level one would lie before them at the front and leave them black.
+    for (let k = 0; k < 4; k++) { const z0 = mix(back - 0.15, front + 0.2, k / 4), z1 = mix(back - 0.15, front + 0.2, (k + 1) / 4); b.occluder([-half - 0.1, slope(z1) + 0.15, z0], [half + 0.1, slope(z1) + 0.2, z1]); }
+    if (lamp) {
+      // An enamelled dish on a short rod from the rafters, white inside, with a glass that burns at night.
+      const z = back + d * 0.45, hung: Vec3 = [0, slope(z) - 0.06, z];
+      b.lathe(b.batch(zone, { finish: 'gloss', color: '#2f5a45' }), hung, [[0.15, -0.05], [0.146, -0.032], [0.06, 0.012], [0.014, 0.022], [0.014, 0.12]], 22); b.lathe(b.batch(zone, { finish: 'gloss', color: '#f4f1e6' }), hung, [[0, 0], [0.05, 0], [0.143, -0.045], [0.15, -0.05]], 22);
+      b.lathe(b.batch(zone, { finish: 'gloss', color: '#ffeccb' }, 'lens', false), hung, [[0, -0.085], [0.028, -0.08], [0.045, -0.055], [0.04, -0.004]], 16);
+      house.luminaires.push({ zone, kind: 'pendant', position: b.toWorld([0, hung[1] - 0.12, z]), lumens: 620, facing: [0, -1, 0] });
+    }
     if (bench) {
       const seat = mixed(b, zone, { finish: 'oak', color: '#9a744c' }, random, 0.08), z0 = back + T + 0.06, x1 = half - T - 0.12;
       for (let k = 0; k < 4; k++) b.box(seat(), [-x1, 0.43, z0 + k * 0.1], [x1, 0.468, z0 + k * 0.1 + 0.09], { ...LOOSE, bevel: 0.007 });

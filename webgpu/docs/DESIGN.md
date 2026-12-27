@@ -124,12 +124,12 @@ Every window begins from `window` in `home()`. Further options: `grid` none, 2x2
 
 ```ts
 const stair = hall.stairs(upper, 'W', 0.9, 'N', { w: 0.95, going: 0.26 });   // at the west wall, the flight begins 0.9 m from the north end; one climbs north
-hall.stairs(upper, 'S', 0, 'W', { kind: 'L', turn: 'right', split: 0.3 });   // also U and spiral; landing: 1.2 makes it deeper
+hall.stairs(upper, 'S', 0, 'W', { kind: 'L', turn: 'right', split: 0.3 });   // also U and spiral; landing: 1.2 makes it deeper, and gap: 0.8 opens a well between the flights of a U
 porch(front, 1.6, { w: 2.6, roof: 'gable', posts: { n: 2, style: 'square' }, rail: { style: 'timber' } });
 balcony(upperRoom, 'S', 1.5, { from: 0, to: 4 });     // after outside(); kind: 'loggia' cuts it into the house
 ```
 
-`where` is the west or north end of the whole flight. The kit works out risers (at most 0.19 m), the hole above, the rail and the headroom, and says when 0.7 m before the first or after the last step is missing. A stair to a storey under the roof has to arrive where one can stand: **climb toward the ridge**. Visitors stop where a slope comes lower than about 1.7 m over the floor, so a room under the roof needs its paths under the high part. A flight for 2.7 m takes 15 risers and 3.7 m.
+`where` is the west or north end of the whole flight. `handrail: '#cdb48a'` gives the rail that a hand holds a color of its own, on the flight and round the opening above; a porch takes `stoop: { rail: { style: 'timber', color: '#cdb48a' } }`. The kit works out risers (at most 0.19 m), the hole above, the rail and the headroom, and says when 0.7 m before the first or after the last step is missing. A stair to a storey under the roof has to arrive where one can stand: **climb toward the ridge**. Visitors stop where a slope comes lower than about 1.7 m over the floor, so a room under the roof needs its paths under the high part. A flight for 2.7 m takes 15 risers and 3.7 m.
 
 Everything else that is built on is `h.feature({ ... })`. `docs/PARTS.md` shows the parts with pictures: garden walls, glasshouses, canopies, arcades, buttresses, footbridges, sitting steps, espaliers, orchards, jetties, solar panels, lanterns, screens, stoves, cupboards, box beds, lifts, trusses. Parts do not reserve their floor by themselves; add `room.ghost('stove', p, rot, [w, h, d])`.
 

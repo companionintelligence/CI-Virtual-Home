@@ -143,6 +143,18 @@ it('has no lampshade and no light before a face, wherever else there is a view',
   expect(off(lookAt(site, { ...ask, lamps: [lamp] }, lens)!.eye, lamp)).toBeGreaterThan(0.3);
   expect(off(lookAt(site, { ...ask, all: [face, light] }, lens)!.eye, light.eye)).toBeGreaterThan(0.2);
 }, 60_000);
+it('does not look at a face through the leaf of an open door, straight or askew', async () => {
+  const { site, plan } = await stage('asymmetry'), room = plan.rooms.find((r) => r.name === 'Dining')!, [x, z] = [(room.box.min[0] + room.box.max[0]) / 2, (room.box.min[2] + room.box.max[2]) / 2], face: Seen = { eye: [x, 4.4, z], yaw: 0, floor: 3.22 };
+  const ask = { kind: 'over' as const, who: [face], thing: null, all: [face], free: { x: 0, y: 0.24, w: 1, h: 0.76 } }, lens = { tan: 0.42, aspect: 1.6 }, { eye } = lookAt(site, ask, lens)!, [dx, dz] = [eye[0] - x, eye[2] - z], l = Math.hypot(dx, dz);
+  // Half a metre before the face, across the line to it.
+  const across = (askew: number): { from: [number, number]; to: [number, number] } => { const a = Math.atan2(dx, dz) + Math.PI / 2 + askew, m = [x + dx / l * 0.6, z + dz / l * 0.6] as const, [sx, sz] = [Math.sin(a) * 0.4, Math.cos(a) * 0.4]; return { from: [m[0] - sx, m[1] - sz], to: [m[0] + sx, m[1] + sz] }; };
+  for (const askew of [0, 0.5, -0.5]) {
+    const leaf = { ...across(askew), y: 3.22, high: 2 }, about = standing({ items: [], leaves: [leaf] }), free = { all: [], free: ask.free, about };
+    expect(shows(site, lookAt(site, ask, lens)!, face, free, lens)).toBe(false);
+    const other = lookAt(site, { ...ask, about }, lens)!;
+    expect(shows(site, other, face, free, lens)).toBe(true); expect(flat(other.eye, eye)).toBeGreaterThan(0.2);
+  }
+}, 60_000);
 
 describe('playing', () => {
   let home: Stage;

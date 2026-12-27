@@ -37,8 +37,9 @@ function thingOf({ use, item }: Own): ThingUse | null {
 
 /** The places of a home for whoever is met in it: those of `placesOf`, but for rooms where people keep to themselves, and always those by the Core. */
 export function spotsOf(plan: SpotPlan, places: readonly Own[]): Place[] {
-  const rooms = new Map(plan.rooms.map((room, zone) => [room.id, { zone, use: useOf(room) }]));
-  return places.flatMap((own): Place[] => { const { zone, use } = rooms.get(own.room)!, thing = thingOf(own); return thing === null || (CLOSED.has(use) && thing !== 'core') ? [] : [{ ...own, use, thing, zone, own }]; });
+  const rooms = new Map(plan.rooms.map((room, zone) => [room.id, { zone, use: useOf(room), eats: room.program === 'kitchen-dining' }]));
+  // Where one room is for cooking and for eating, people dine at its table and on its chairs.
+  return places.flatMap((own): Place[] => { const { zone, use, eats } = rooms.get(own.room)!, thing = thingOf(own); return thing === null || (CLOSED.has(use) && thing !== 'core') ? [] : [{ ...own, use: eats && (thing === 'table' || thing === 'chair' || thing === 'sofa') ? 'dining' : use, thing, zone, own }]; });
 }
 
 /** What a day asks for: the uses and things that would do, the best first, and a room by its name when a person has one of their own. */

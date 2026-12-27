@@ -4,7 +4,7 @@ export const IS = {
   armchair: /^(club-chair|lounge-chair|barrel-chair|slipper-chair|wingback-armchair|mission-armchair|rattan-armchair|rocking-chair|chaise-lounge)$/,
   low: /^(coffee-table|round-coffee-table|trunk-coffee-table|nesting-tables|side-table|drum-table|c-table|ottoman)$/,
   coffee: /^(coffee-table|round-coffee-table|trunk-coffee-table)$/,
-  dining: /^(octagonal-table|trestle-table|farmhouse-table|glass-dining-table|oval-dining-table|round-dining-table|pedestal-dining-table|bistro-table|folding-table|dining-table|dining-set|conference-table|tennis-table)$/,
+  dining: /^(octagonal-table|trestle-table|farmhouse-table|glass-dining-table|oval-dining-table|round-dining-table|pedestal-dining-table|bistro-table|folding-table|dining-table|dining-set|conference-table|tennis-table|ramp-table)$/,
   chair: /^(bentwood-chair|ladderback-chair|shell-chair|dining-chair|windsor-chair|conference-chair|cushioned-bench|bench|work-bench-seat)$/,
   stool: /^(bar-stool|wood-stool|saddle-stool)$/,
   bed: /^(upholstered-bed|headboard-bed|sleigh-bed|four-poster-bed|canopy-bed|platform-bed|single-bed|bunk-bed|loft-bed|toddler-bed|house-bed|crib|crate-cot|care-bed|wall-bed|wall-bed-open|sofa-bed-open)$/,

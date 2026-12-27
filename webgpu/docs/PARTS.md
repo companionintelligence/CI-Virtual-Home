@@ -32,7 +32,7 @@ panes from within, with drops along the sill. It may be 20 m long and 4.2 deep (
 
     part({ type: 'glasshouse', at: [5, -9.1], w: 7.5, d: 2.2, h: 2.35, eave: 1.65 })
 
-A lean-to must stay lower than the wall it leans on. For a winter garden one lives in, build a level with a glass roof instead (below).
+A lean-to must stay lower than the wall it leans on, unless `back: { h, from, to }` says over what height, and from where to where along it, its back is glass too: then it may look over the eaves of a low byre. For a winter garden one lives in, build a level with a glass roof instead (below).
 
 **espalier** (`from`, `to`, `h` 2, `shape` tiers | fan, `tree` apple | pear | fig, `old` 0 to 1 for a trunk like a leg with knuckles and moss, `fruit`, `wires` where no wall holds it; draw it 0.3 before
 the wall, not over a window, and from left to right as one stands before it: along a wall that looks north that is from east to west),
@@ -155,7 +155,7 @@ and a flat roof. If it does not fit, the block says where its flat is. Other fla
 A `footbridge` that ends at the outer edge of a gallery, with the gallery's height less 0.02 as its `y`, opens the railing there.
 
 **bus-shelter** (`parts/bus-shelter.jpg`, fixture `stop`): bench, timetable and a roof that sends its rain to the back. `style` brick | steel, `w` 3.4, `d` 1.6, `h` 2.3, `color`, `roof`,
-`bench`, `sign`. It opens south at `rot` 0. The timetable has columns and no names.
+`bench`, `sign`, `lamp` (under its roof, it burns at night). It opens south at `rot` 0. The timetable has columns and no names.
 
     part({ type: 'bus-shelter', at: [-7.4, 11.4], style: 'brick' })
 
@@ -219,7 +219,7 @@ of a `field-wall`, a hedge or a fence.
 
 **birds** (`parts/birds.jpg`, fixture `lanes`): `kind` hen | duck | goose, `n` 6, over `w` 5 by `d` 4, `cock: true`. They stand, peck, sit and look, and do not move. With them: `hen-house`, `duck-house`. **sheep** in the same way (`n` 7 over 14 by 5).
 
-**crop-rows** (`parts/old-garden.jpg`, fixture `oldgarden`): a dug bed with a ridge for each row. `at`, `rot`, `w` its length, `crops` from the back to the front: beans on poles, tomatoes on canes, leeks, lettuce, dahlias, herbs, hollyhocks. `young` 0 to 1
+**crop-rows** (`parts/old-garden.jpg`, fixture `oldgarden`): a dug bed with a ridge for each row. `at`, `rot`, `w` its length, `crops` from the back to the front: beans on poles, tomatoes on canes, leeks, lettuce, dahlias, herbs, hollyhocks. `box: 0.26` lets them stand close together in a box of boards of that height, on paving or in a bus shelter (then say `y`, the height of the paving). `young` 0 to 1
 for spring. Tall ones to the back.
 
     part({ type: 'crop-rows', at: [-3, 8], w: 4, crops: ['beans', 'tomatoes', 'leeks', 'lettuce'] })
@@ -500,7 +500,7 @@ Put a chair or a table into it, not a cupboard.
 - **Half levels**: `floorOffset` on a room, up to 0.45 with a step, more with `indoor-steps`.
 - **Stairs**: `timber`, `colonial`, `closed`, `spiral`, and `L`, `U` with `turn`, `landing`, `split`; `autoVoid: true` cuts the floor above.
 - **Bays**: `bay` with `form: 'box' | 'canted' | 'bow'`; one over another with `roof: 'none'` on the lower. An upper one alone is an oriel.
-- **Round-headed doors and windows** `head: 'arch'`, **shutters**, **awnings** `canopy: { kind: 'awning' }`, **window seats, book walls, niches** `builtin`.
+- **Round-headed doors and windows** `head: 'arch'` (over a door the arch is a light; `roundTop: true` lets the leaf itself go up into it, from 1.85 m, so give the door `h: 2.3`; `porthole: true` sets a round pane in a brass ring into the leaf), **shutters**, **awnings** `canopy: { kind: 'awning' }`, **window seats, book walls, niches** `builtin`.
 - **Water**: `rill`, `channel`, `pool` with `shape: 'lap' | 'basin'` and `fountains`, `pond` with reeds.
 
 ## Not there yet

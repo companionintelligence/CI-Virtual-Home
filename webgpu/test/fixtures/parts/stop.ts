@@ -14,7 +14,7 @@ export const stop = example('stop', 'Cottage at the bus stop', {
   }],
   roofs: [{ over: { x: -5, z: -3.5, w: 10, d: 7 }, y: 3, type: 'gable', ridge: 'x', pitch: 50, overhang: 0.3, finish: 'shingle' }],
   site: [
-    { type: 'path', path: [[0, 4], [0, 14]], w: 1.4, surface: 'brick' }, part({ type: 'bus-shelter', at: [-7.4, 11.4] }), part({ type: 'bus-shelter', at: [7.4, 11.4], style: 'steel', w: 4.2 }),
+    { type: 'path', path: [[0, 4], [0, 14]], w: 1.4, surface: 'brick' }, part({ type: 'bus-shelter', at: [-7.4, 11.4], lamp: true }), part({ type: 'bus-shelter', at: [7.4, 11.4], style: 'steel', w: 4.2 }),
     part({ type: 'pillar-box', at: [2, 11.8], rot: 15 }), part({ type: 'flagpole', at: [8.6, 3.6], flag: ['#2f6f7a', '#e9b44c', '#2f6f7a', '#e9b44c'], h: 8 }), part({ type: 'weathercock', at: [3.6, 0] }),
   ],
   entry: { level: 'l1', side: 'S', at: 0 },
