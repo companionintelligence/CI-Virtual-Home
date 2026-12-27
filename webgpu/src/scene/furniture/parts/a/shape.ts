@@ -10,7 +10,7 @@ export interface LoftOptions {
   /** The last ring lies around a dead level face, which shows no trace of the bevel that rolls into it. */ level?: boolean;
   /** Extra shade, 0-1, by place or by ring: seams and creases too fine to model. */ dim?: ((p: Vec3) => number) | undefined; tone?: readonly number[] | undefined;
 }
-interface Part { brush: Brush; at: Float64Array; normal: Float64Array; tangent: Float64Array; handed: Int8Array; uv: Float64Array; shade: Float64Array; faces: number[] }
+interface Part { brush: Brush; at: Float64Array; normal: Float64Array; tangent: Float64Array; handed: Int8Array; uv: Float64Array; shade: Float64Array; faces: number[]; /** From its head, and stirs in the wind. */ hangs?: true }
 
 const RAYS = Array.from({ length: 10 }, (_, i): Vec3 => { const r = Math.sqrt((i + 0.5) / 10), a = i * 2.399963229728653; return [r * Math.cos(a), r * Math.sin(a), Math.sqrt(1 - r * r)]; });
 const REACH = 0.5;
@@ -22,6 +22,11 @@ export function ripple(random: () => number, size = 0.3): (x: number, y: number)
   const waves = Array.from({ length: 4 }, (_, i) => { const a = random() * 6.283, k = 6.283 / size * (0.6 + 0.35 * i); return [Math.cos(a) * k, Math.sin(a) * k, random() * 6.283] as const; });
   return (x, y) => waves.reduce((sum, [a, b, c]) => sum + Math.sin(x * a + y * b + c), 0) / 4;
 }
+
+/** The two triangles of the cell of a sheet that ends at column `i` and row `j`, of `columns` cells in a row. */
+const cut = (i: number, j: number, columns: number, other = false): number[] => { const q = j * (columns + 1) + i, r = q - columns - 1; return other ? [r - 1, r, q - 1, r, q, q - 1] : [r - 1, r, q, r - 1, q, q - 1]; };
+/** The same, cut toward the middle of the sheet: the other way, a triangle at a corner would have all its points on the rim and lie flat in the seam. */
+export const quartered = (i: number, j: number, columns: number, rows: number): number[] => cut(i, j, columns, (i * 2 <= columns) !== (j * 2 <= rows));
 
 /** The outline of a rectangle with round corners as [x, z], counter-clockwise from above. `corner` spans each corner, `side` each straight. */
 export function roundRect(w: number, d: number, r: number, corner = 2, side: number | readonly [number, number] = 1): Vec2[] {
@@ -104,7 +109,7 @@ export class Shop {
   get weight(): number { return this.parts.reduce((sum, part) => sum + part.faces.length / 3, 0); }
 
   /** Triangles counter-clockwise from outside. Vertices with the same `group` share a normal. A print's `uv` runs 0-1 over the whole picture. */
-  mesh(brush: Brush, at: readonly Vec3[], uv: readonly Vec2[], group: readonly number[], faces: readonly number[], shade?: ArrayLike<number>, /** Groups whose normal is known. */ set?: ReadonlyMap<number, Vec3>): void {
+  mesh(brush: Brush, at: readonly Vec3[], uv: readonly Vec2[], group: readonly number[], faces: readonly number[], shade?: ArrayLike<number>, /** Groups whose normal is known. */ set?: ReadonlyMap<number, Vec3>, /** It belongs to a closed body, in which a gap would show. */ whole = false): void {
     const n = at.length, sum = new Float64Array((group.reduce((m, g) => Math.max(m, g), 0) + 1) * 3), us = new Float64Array(n * 3), vs = new Float64Array(n * 3), place = new Int32Array(n).fill(-1), kept: number[] = [], used: number[] = [];
     for (let f = 0; f < faces.length; f += 3) {
       const p = at[faces[f]!]!, q = at[faces[f + 1]!]!, r = at[faces[f + 2]!]!, ex = q[0] - p[0], ey = q[1] - p[1], ez = q[2] - p[2], gx = r[0] - p[0], gy = r[1] - p[1], gz = r[2] - p[2], fx = ey * gz - ez * gy, fy = ez * gx - ex * gz, fz = ex * gy - ey * gx;
@@ -129,13 +134,21 @@ export class Shop {
       const [s, t] = uv[i]!;
       part.uv[j * 2] = brush.slot < 0 ? s : brush.slot + fit(s); part.uv[j * 2 + 1] = brush.slot < 0 ? t : fit(t);
     }
-    // Where cloth pinches together a sliver may fold over on itself: nothing of it shows, so it is left out.
-    part.faces = kept.filter((_, f) => {
-      const [i, j, l] = [kept[f - f % 3]! * 3, kept[f - f % 3 + 1]! * 3, kept[f - f % 3 + 2]! * 3], q = part.at, ex = q[j]! - q[i]!, ey = q[j + 1]! - q[i + 1]!, ez = q[j + 2]! - q[i + 2]!, gx = q[l]! - q[i]!, gy = q[l + 1]! - q[i + 1]!, gz = q[l + 2]! - q[i + 2]!, v = part.normal;
-      return (ey * gz - ez * gy) * (v[i]! + v[j]! + v[l]!) + (ez * gx - ex * gz) * (v[i + 1]! + v[j + 1]! + v[l + 1]!) + (ex * gy - ey * gx) * (v[i + 2]! + v[j + 2]! + v[l + 2]!) > 0;
-    });
+    // Where cloth pinches together a sliver may fold over on itself: nothing of it shows, so it is left out. In the seam of a closed body it gets a face of its own.
+    const across = (f: number): Vec3 => { const [p, q, r] = [0, 1, 2].map((c) => { const i = kept[f + c]! * 3; return [part.at[i]!, part.at[i + 1]!, part.at[i + 2]!] as Vec3; }) as [Vec3, Vec3, Vec3]; return cross(subtract(q, p), subtract(r, p)); };
+    const folded = new Set<number>();
+    for (let f = 0; f < kept.length; f += 3) { const n = across(f); if (!([0, 1, 2].reduce((sum, c) => { const i = kept[f + c]! * 3; return sum + n[0] * part.normal[i]! + n[1] * part.normal[i + 1]! + n[2] * part.normal[i + 2]!; }, 0) > 0)) folded.add(f); }
+    if (folded.size > 0 && whole) {
+      const more = [...folded].flatMap((f) => [0, 1, 2].map((c) => ({ from: kept[f + c]!, normal: unit(across(f)) }))), longer = <T extends Float64Array | Int8Array>(list: T, size: number): T => { const out = new (list.constructor as new (n: number) => T)(list.length + more.length * size); out.set(list); more.forEach(({ from }, i) => { for (let c = 0; c < size; c++) out[list.length + i * size + c] = list[from * size + c]!; }); return out; };
+      part.at = longer(part.at, 3); part.normal = longer(part.normal, 3); part.tangent = longer(part.tangent, 3); part.handed = longer(part.handed, 1); part.uv = longer(part.uv, 2); part.shade = longer(part.shade, 1);
+      more.forEach(({ normal }, i) => { const t = (m + i) * 3, along = [part.tangent[t]!, part.tangent[t + 1]!, part.tangent[t + 2]!] as Vec3, flat = subtract(along, scale(normal, dot(along, normal))); part.normal.set(normal, t); part.tangent.set(unit(length(flat) < 1e-6 ? cross(normal, Math.abs(normal[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]) : flat), t); });
+      [...folded].forEach((f, i) => { for (let c = 0; c < 3; c++) kept[f + c] = m + i * 3 + c; });
+    } else if (folded.size > 0) part.faces = kept.filter((_, i) => !folded.has(i - i % 3));
     this.parts.push(part);
   }
+
+  /** What `build` makes of thin cloth hangs from its top and stirs in the wind. */
+  hanging(build: () => void): void { const from = this.parts.length; build(); for (const part of this.parts.slice(from)) if (part.brush.batch.kind === 'thin') part.hangs = true; }
 
   /** A skin over rings listed from one end to the other; the rings may run either way around. */
   loft(brush: Brush, rings: readonly Loop[], { flat = Infinity, first, last, level: even = false, along = false, inside = false, dim = () => 1, tone = [] }: LoftOptions = {}): void {
@@ -173,15 +186,15 @@ export class Shop {
   }
 
   /** An open sheet of cloth facing d/du x d/dv. `uv` maps a print; otherwise the pattern follows the cloth. */
-  sheet(brush: Brush, columns: number, rows: number, at: (u: number, v: number) => Vec3, { dim, uv, exact = false }: { dim?: ((p: Vec3) => number) | undefined; uv?: ((u: number, v: number) => Vec2) | undefined; /** Keeps the number of columns, for folds that need them. */ exact?: boolean } = {}): void {
+  sheet(brush: Brush, columns: number, rows: number, at: (u: number, v: number) => Vec3, { dim, uv, exact = false, sewn = false }: { dim?: ((p: Vec3) => number) | undefined; uv?: ((u: number, v: number) => Vec2) | undefined; /** Keeps the number of columns, for folds that need them. */ exact?: boolean; /** Another sheet closes it along its rim. */ sewn?: boolean } = {}): void {
     const nu = exact ? columns : this.b.segments(columns, 1), nv = this.b.segments(rows, 1), points: Vec3[] = [], map: Vec2[] = [], faces: number[] = [];
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
       const p = at(i / nu, j / nv), left = i > 0 ? points[points.length - 1]! : p, under = j > 0 ? points[(j - 1) * (nu + 1) + i]! : p, was = map[map.length - 1], low = map[(j - 1) * (nu + 1) + i];
       points.push(p);
       map.push(uv ? uv(i / nu, j / nv) : [i > 0 ? was![0] + length(subtract(p, left)) : 0, j > 0 ? low![1] + length(subtract(p, under)) : 0]);
-      if (i > 0 && j > 0) { const q = points.length - 1, r = q - nu - 1; faces.push(r - 1, r, q, r - 1, q, q - 1); }
+      if (i > 0 && j > 0) faces.push(...(sewn ? quartered(i, j, nu, nv) : cut(i, j, nu)));
     }
-    this.mesh(brush, points, map, points.map((_, i) => i), faces, dim && points.map(dim));
+    this.mesh(brush, points, map, points.map((_, i) => i), faces, dim && points.map(dim), undefined, sewn);
   }
 
   /** A top made of triangles, level or nearly so. It takes the light baked for the room, so what stands on it shades it as it does the floor. */
@@ -196,7 +209,7 @@ export class Shop {
 
   /** Wood or metal turned on a lathe: [radius, height] from bottom to top. */
   turned(brush: Brush, center: Vec3, profile: readonly Vec2[], { segments = 14, last = 'soft', first, along = true }: { segments?: number; /** `null` leaves it open. */ last?: 'soft' | 'hard' | null; first?: 'soft' | 'hard'; along?: boolean } = {}): void {
-    const n = this.b.segments(segments, 6);
+    const n = this.b.turns(segments, Math.max(...profile.map(([r]) => r)), 6);
     this.loft(brush, profile.map(([r, y]) => oval(r, r, n).map(([x, z]): Vec3 => [center[0] + x, center[1] + y, center[2] + z])), { along, ...(last ? { last } : {}), ...(first ? { first } : {}) });
   }
 
@@ -272,7 +285,7 @@ export class Shop {
   /** Lays everything made on the bench into the home's batches. */
   done(): void {
     const rays = this.b.quality < 0.75 ? RAYS.filter((_, i) => i % 2 === 0) : RAYS, floor = this.origin[1], boxes = Float64Array.from(this.blocks.flatMap(({ min, max }) => [...min, ...max]));
-    for (const { brush: { batch, tint }, at, normal, tangent, handed, uv, shade, faces } of this.parts) {
+    for (const { brush: { batch, tint }, at, normal, tangent, handed, uv, shade, faces, hangs } of this.parts) (hangs ? (build: () => void) => { this.b.swaying(build); } : (build: () => void) => { build(); })(() => {
       const base = batch.vertices;
       for (let j = 0, n = handed.length; j < n; j++) {
         const i = j * 3, x = at[i]!, y = at[i + 1]!, z = at[i + 2]!, nx = normal[i]!, ny = normal[i + 1]!, nz = normal[i + 2]!, rise = clamp((y - floor) / 0.3), under = clamp(0.75 - ny);
@@ -280,7 +293,56 @@ export class Shop {
         batch.vertex(x, y, z, nx, ny, nz, tangent[i]!, tangent[i + 1]!, tangent[i + 2]!, handed[j] === -1 ? -1 : 1, uv[j * 2]!, uv[j * 2 + 1]!, tint, -1 - Math.round(clamp(light) * 255), 0, 0);
       }
       for (let f = 0; f < faces.length; f += 3) batch.triangle(base + faces[f]!, base + faces[f + 1]!, base + faces[f + 2]!);
-    }
+    });
+  }
+
+  /**
+   * What hangs close together lies on what hung there before, as cloth does. A map tells how far out the hanging things stand, a centimetre to a cell; each thing given to the function that comes
+   * back is built as if it were alone and then moved forward, point by point, by as much as lies under it. Nothing comes further out than `most`.
+   */
+  layers(wide: number, high: number, most: number): (build: () => void) => void {
+    const cell = 0.01, nx = Math.ceil(wide / cell) + 40, ny = Math.ceil(high / cell) + 30, x0 = -nx * cell / 2, y0 = -0.15, none = -1e6, front = new Float32Array(nx * ny).fill(none), soft = 0.05, [ax, ay, az] = this.axes;
+    return (build) => {
+      const from = this.parts.length; build(); const made = this.parts.slice(from), local = made.map(({ at }) => { const q = new Float64Array(at.length); for (let i = 0; i < at.length; i += 3) q.set(this.home([at[i]!, at[i + 1]!, at[i + 2]!]), i); return q; });
+      /** Goes through the cells that the new things cover, with how far out they stand there. */
+      const cover = (put: (cell: number, z: number) => void): void => made.forEach(({ faces }, m) => {
+        const q = local[m]!, spot = (x: number, y: number, z: number): void => { if (x >= 0 && y >= 0 && x < nx && y < ny) put(y * nx + x, z); }, X = (i: number): number => (q[i]! - x0) / cell, Y = (i: number): number => (q[i + 1]! - y0) / cell;
+        for (let i = 0; i < q.length; i += 3) spot(Math.floor(X(i)), Math.floor(Y(i)), q[i + 2]!);
+        for (let f = 0; f < faces.length; f += 3) {
+          const [i, j, l] = [faces[f]! * 3, faces[f + 1]! * 3, faces[f + 2]! * 3], xs = [X(i), X(j), X(l)], ys = [Y(i), Y(j), Y(l)], area = (xs[1]! - xs[0]!) * (ys[2]! - ys[0]!) - (xs[2]! - xs[0]!) * (ys[1]! - ys[0]!);
+          if (Math.abs(area) < 1e-6) continue;
+          for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y++) for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x++) {
+            const u = x + 0.5, v = y + 0.5, s = ((xs[1]! - u) * (ys[2]! - v) - (xs[2]! - u) * (ys[1]! - v)) / area, t = ((xs[2]! - u) * (ys[0]! - v) - (xs[0]! - u) * (ys[2]! - v)) / area;
+            if (s >= 0 && t >= 0 && s + t <= 1) spot(x, y, s * q[i + 2]! + t * q[j + 2]! + (1 - s - t) * q[l + 2]!);
+          }
+        }
+      });
+      const back = new Float32Array(nx * ny).fill(-none); cover((c, z) => { if (z < back[c]!) back[c] = z; });
+      let push = new Float32Array(nx * ny); let some = false;
+      push.forEach((_, c) => { if (back[c]! < 1 && front[c]! > none) { push[c] = Math.max(0, front[c]! - back[c]! + 0.004); some ||= push[c]! > 0; } });
+      if (some) {
+        // Cloth bridges what lies under it: as far out as the highest within three centimetres, and even between.
+        const pass = (step: number, r: number, highest: boolean): void => { push = push.map((_, c) => { let v = 0, n = 0; for (let e = -r; e <= r; e++) { const o = c + e * step; if (o < 0 || o >= push.length || (step === 1 && Math.floor(o / nx) !== Math.floor(c / nx))) continue; v = highest ? Math.max(v, push[o]!) : v + push[o]!; n++; } return highest ? v : v / n; }); };
+        for (const step of [1, nx]) pass(step, 4, true);
+        for (let i = 0; i < 2; i++) for (const step of [1, nx]) pass(step, 2, false);
+      }
+      const at = (x: number, y: number): number => { const u = clamp((x - x0) / cell - 0.5, 0, nx - 1.001), v = clamp((y - y0) / cell - 0.5, 0, ny - 1.001), i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j, c = j * nx + i; return (push[c]! * (1 - s) + push[c + 1]! * s) * (1 - t) + (push[c + nx]! * (1 - s) + push[c + nx + 1]! * s) * t; }, edge = most - soft, held = (z: number): number => (z <= edge ? z : edge + soft * (1 - Math.exp((edge - z) / soft)));
+      made.forEach((part, m) => {
+        const q = local[m]!;
+        for (let i = 0; i < q.length; i += 3) {
+          const x = q[i]!, y = q[i + 1]!, z = q[i + 2]!, to = held(z + (some ? at(x, y) : 0)), move = to - z;
+          if (move === 0) continue;
+          q[i + 2] = to; for (let k = 0; k < 3; k++) part.at[i + k]! += az[k]! * move;
+          if (!some) continue;
+          const n: Vec3 = [part.normal[i]!, part.normal[i + 1]!, part.normal[i + 2]!], out = dot(n, az), e = 0.01, sx = dot(n, ax) - out * (at(x + e, y) - at(x - e, y)) / (2 * e), sy = dot(n, ay) - out * (at(x, y + e) - at(x, y - e)) / (2 * e);
+          part.normal.set(unit(add(add(scale(ax, sx), scale(ay, sy)), scale(az, out))), i);
+        }
+        // A sliver that came to lie the other way round is wound the other way.
+        const { at: p, normal: v, faces: f } = part;
+        for (let k = 0; k < f.length; k += 3) { const [i, j, l] = [f[k]! * 3, f[k + 1]! * 3, f[k + 2]! * 3], n = cross([p[j]! - p[i]!, p[j + 1]! - p[i + 1]!, p[j + 2]! - p[i + 2]!], [p[l]! - p[i]!, p[l + 1]! - p[i + 1]!, p[l + 2]! - p[i + 2]!]); if (n[0] * (v[i]! + v[j]! + v[l]!) + n[1] * (v[i + 1]! + v[j + 1]! + v[l + 1]!) + n[2] * (v[i + 2]! + v[j + 2]! + v[l + 2]!) < 0) { const o = f[k + 1]!; f[k + 1] = f[k + 2]!; f[k + 2] = o; } }
+      });
+      cover((c, z) => { if (z > front[c]!) front[c] = z; });
+    };
   }
 
   private home(p: Vec3): Vec3 { const q = subtract(p, this.origin); return [dot(q, this.axes[0]), dot(q, this.axes[1]), dot(q, this.axes[2])]; }

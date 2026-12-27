@@ -265,6 +265,18 @@ describe('a visitor', () => {
     expect(Math.cos(start.yaw), 'its things are in the north').toBeGreaterThan(0.7);
   });
 
+  it('begins in the house, not in a workshop across the yard that is nearer to the street', () => {
+    const room = (id: string, name: string, level: number, x: number, w: number, indoor = true): object => ({ id, name, level, indoor, box: { min: [x, 0, 0], max: [x + w, 3, 6] } }), items = (n: number, zone: string, x: number): object[] => Array.from({ length: n }, (_, i) => ({ zone, type: 'stool', at: [x + (i % 3), 0, 0.5], size: [0.3, 0.5, 0.3] }));
+    const plan = {
+      ...house, id: 'yard', waters: [], colliders: [], bounds: { min: [0, 0, 0], max: [20, 3, 6] }, viewpoint: { eye: [26, 2, 20], target: [10, 1, 3] }, walkable: [{ rect: { x: -5, z: -5, w: 30, d: 30 }, y: 0 }],
+      rooms: [room('living', 'Front room', 1, 0, 8), room('shop', 'Brick room', 0, 14, 6), room('yard', 'Yard', 0, -20, 60, false)], items: [...items(9, 'living', 1), ...items(7, 'shop', 15)],
+      openings: [['living', 4], ['shop', 17]].map(([a, x]) => ({ rooms: [a, 'yard'], center: [x, 1, 6], normal: [0, 0, 1], halfWidth: 0.5 })),
+    } as unknown as NavigablePlan;
+    expect(new Site(plan, () => 0).arrival([26, 2, 20]).x).toBeLessThan(8);
+    // With a door between them it is a wing of the house, and one comes in where one is.
+    expect(new Site({ ...plan, openings: [...plan.openings, { rooms: ['living', 'shop'], center: [11, 1, 3], normal: [1, 0, 0], halfWidth: 0.5 }] } as unknown as NavigablePlan, () => 0).arrival([26, 2, 20]).x).toBeGreaterThan(13);
+  });
+
   it('finds the picture in a room: its length, all of the thing it is about and no lamp before the eyes', () => {
     const hall = { min: [0, 0, 0], max: [8, 3, 3] } as Aabb, plan = { ...house, id: 'hall', waters: [], openings: [], bounds: hall, rooms: [{ id: 'hall', name: 'Hall', level: 0, indoor: true, box: hall }], walkable: [{ rect: { x: 0, z: 0, w: 8, d: 3 }, y: 0 }], colliders: [[-0.2, 0, 0, 3], [8, 8.2, 0, 3], [0, 8, -0.2, 0], [0, 8, 3, 3.2]].map(([x0, x1, z0, z1]) => ({ min: [x0, 0, z0], max: [x1, 3, z1] })) } as unknown as NavigablePlan;
     const look = (more: object = {}, aspect = 1.6, name = 'Bedroom'): Pose => { const home = new Site({ ...plan, ...more }, () => 0); Object.assign(home.lens, { tan: viewTan(aspect, 0.6, 0.44), aspect }); return home.within({ box: hall, name })!; };

@@ -57,10 +57,10 @@ export class Shade {
   constructor(readonly site: Site) {
     const { plants = [] } = site.plan as Partial<Pick<HomePlan, 'plants'>>, land = this.land = remembered(site.ground, 0.6);
     this.crowns = plants.flatMap(({ species: name, x, z, y, height, spread }) => {
-      const species = speciesFor(name), info = species && speciesInfo(species), palm = species === 'palm' || species === 'fan-palm';
+      const species = speciesFor(name), info = species && speciesInfo(species), palm = species?.endsWith('palm');
       if (info?.kind !== 'tree') return [];
       const wide = info.spread * (spread ?? height / info.height) / 2;
-      return [[x, (y ?? land(x, z)) + height * (palm ? 0.9 : 0.62), z, 1 / wide, 1 / (height * (palm ? 0.14 : 0.4)), (palm ? 0.55 : 0.95) / wide] as const];
+      return [[x, (y ?? land(x, z)) + height * (palm ? 0.9 : species === 'old-oak' ? 0.73 : 0.62), z, 1 / wide, 1 / (height * (palm ? 0.14 : species === 'old-oak' ? 0.28 : 0.4)), (palm ? 0.55 : 0.95) / wide] as const];
     });
   }
 

@@ -3,11 +3,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SCHEME_STYLES, schemeOf as theirs } from '../../assets/house-scheme';
 import { MeshBuilder, type Vec2, type Vec3 } from '../src/scene/geometry/MeshBuilder';
-import { contains, createHouse, type House, type HouseLevel } from '../src/scene/house/context';
+import { contains, createHouse, type House, type HouseLevel, type HouseRoom } from '../src/scene/house/context';
 import { fitToMetric, WALL_IN } from '../src/scene/house/metric';
 import { planHouse } from '../src/scene/house/planHouse';
 import { roofsOf, within } from '../src/scene/house/roofs/model';
-import { ceilingWells } from '../src/scene/house/roofs/placed';
+import { buildRoofs } from '../src/scene/house/roofs';
+import { ceilingWells, underRoof } from '../src/scene/house/roofs/placed';
 import { buildShell } from '../src/scene/house/shell';
 import { Interior, type Doorway } from '../src/scene/house/shell/interior';
 import { Outside } from '../src/scene/house/shell/outside';
@@ -18,6 +19,7 @@ import { flightBox, heading, planStairs, riserOf } from '../src/scene/house/stai
 import { claddingSurface, floorSurface } from '../src/scene/house/surfaces';
 import type { HouseSpec, StyleKey } from '../src/scene/house/types';
 import { OUTWARD, perimeter, wallPoint, wallTop, volumeAt, type WallHole } from '../src/scene/house/walls';
+import { lotHeight } from '../src/scene/landscape/lotGround';
 import { OFFICES } from '../src/scene/office';
 import { packBatches, type HomePlan, type PackedBatch } from '../src/scene/plan';
 import { planPlace } from '../src/scene/planPlace';
@@ -71,8 +73,10 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
       if (h.kind === 'bay' || (h.kind === 'door' && leafOf(h) === 'none')) continue;
       const { at: u, w, sill, head } = h, middle = (sill + head) / 2, rim = 0.02;
       const edges: [string, number, number][] = [['left', u - w / 2 + rim, middle], ['right', u + w / 2 - rim, middle], ['top', u, head - rim]];
-      for (const [name, a, y] of edges) if (!stopped(built, h, a, y)) open.push(`${nameOf(h)}: no frame on the ${name}`);
-      // A sliding panel may stand open, and then lies before or behind another one.
+      // Where a window goes on around the corner there is no post.
+      for (const [name, a, y] of edges) if (name !== (h.turns === 1 ? 'right' : h.turns === -1 ? 'left' : null) && !stopped(built, h, a, y)) open.push(`${nameOf(h)}: no frame on the ${name}`);
+      // Leaves that fold away stand open as far as the design says; a sliding panel may stand open, and then lies before or behind another one.
+      if (h.opening?.folding?.open) continue;
       const middles = [0.25, 0.5, 0.75].filter((t) => stopped(built, h, u + w * (t - 0.5), sill + (head - sill) * 0.45)).length;
       if (middles < (h.kind === 'slider' ? 1 : 3)) open.push(`${nameOf(h)}: open`);
     }
@@ -170,9 +174,9 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
     for (const h of house.holes) {
       const before = trianglesOf(house.b);
       fillHole(house, outside, h);
-      // By the leaf or sash, and as much again for a frame and its casings. An arch takes more.
-      const n = trianglesOf(house.b) - before, leaf = leafOf(h), parts = h.kind === 'door' ? (leaf === 'double' || leaf === 'french' ? 2 : 1) : Math.max(1, Math.round(h.w / 1.25)), arched = h.opening?.head === 'arch' || h.opening?.head === 'segmental';
-      if (n > 420 * (1 + parts) * (arched ? 1.6 : 1)) heavy.push(`${nameOf(h)}, ${h.w.toFixed(1)} m wide: ${n} triangles`);
+      // By the leaf or sash, and as much again for a frame and its casings. An arch or a porthole in a door takes more, and a round window with its nineteen panes and its ring of stones the most.
+      const n = trianglesOf(house.b) - before, leaf = leafOf(h), parts = h.kind === 'door' ? (leaf === 'double' || leaf === 'french' ? 2 : 1) : Math.max(1, Math.round(h.w / 1.25)), arched = h.opening?.head === 'arch' || h.opening?.head === 'segmental' || !!h.opening?.porthole, round = h.opening?.head === 'round';
+      if (n > 420 * (1 + parts) * (round ? 3.4 : arched ? 1.6 : 1)) heavy.push(`${nameOf(h)}, ${h.w.toFixed(1)} m wide: ${n} triangles`);
     }
     expect(heavy).toEqual([]);
   });
@@ -225,7 +229,7 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (_, spec) => {
 });
 
 it.each([
-  ['flowerycottage', 'l1', 0.6, 4.4, 'Dining Room'], ['vanilla', 'l2', 2.4, -1.5, 'Landing'], ['familyhouse-nora', 'l1', 0.6, -1.2, 'Foyer'], ['riverbend', 'l2', 1.5, 0.2, 'East Hall'], ['walkup-duplex', 'l3', 2.4, -1, 'Upper Hall'], ['seraphine', 'l2', -5.8, 2, 'Nursery'],
+  ['vanilla', 'l2', 2.4, -1.5, 'Landing'], ['familyhouse-nora', 'l1', 0.6, -1.2, 'Foyer'], ['riverbend', 'l2', 1.5, 0.2, 'East Hall'], ['walkup-duplex', 'l3', 2.4, -1, 'Upper Hall'], ['seraphine', 'l2', -5.8, 2, 'Photo Archive'],
 ] as const)('%s: air that no room of %s is drawn in goes to the room it opens to', (id, level, x, z, room) => {
   const { house } = shellOf(specs.find((s) => s.id === id)!);
   expect(house.roomAt(level, x, z)).toBeNull();
@@ -235,12 +239,36 @@ it.each([
 const beamed = (house: House): HouseLevel[] => house.levels.filter((l) => l.rooms.some((r) => r.indoor && ceilingOf(house, r) === 'beams'));
 const timbered = specs.filter((s) => beamed(createHouse(fitToMetric(s), new MeshBuilder())).length > 0);
 
-it('has beams where a home or its style asks for them', () => { expect(timbered.map((s) => s.id).sort()).toEqual(['asymmetry', 'gardennook', 'lakecabin', 'mediterranean', 'onestory']); });
+it('has beams where a home or its style asks for them', () => { expect(timbered.map((s) => s.id).sort()).toEqual(['asymmetry', 'garden-flat', 'gardennook', 'mediterranean', 'newcrest', 'onestory']); });
+
+/** Under a roof the beams of a room are rafters. Where they cross a line along the ridge, `aside` metres from the middle of the room, as somebody sees them who looks up. */
+function rafters(spec: HouseSpec, { bounds: { x, z, w, d }, floor }: HouseRoom, asides: (half: number) => number[]): { along: 0 | 2; from: number; to: number; lines: number[][] } {
+  const house = createHouse(fitToMetric(spec), new MeshBuilder());
+  buildShell(house); buildRoofs(house);
+  const solid = new Solid({ batches: packBatches(house.b, house.zones, { texelsPerMetre: 2 }).batches } as unknown as HomePlan), alongX = roofsOf(house).find((m) => m.type === 'gable' && within(m.walls, x + w / 2, z + d / 2))!.ridge === 'x', [from, to] = alongX ? [x, x + w] : [z, z + d], middle = alongX ? z + d / 2 : x + w / 2;
+  return { along: alongX ? 0 : 2, from, to, lines: asides((alongX ? d : w) / 2).map((aside) => {
+    const step = 0.01, heights = Array.from({ length: Math.floor((to - from - 2 * WALL_IN) / step) - 1 }, (_, i) => { const u = from + WALL_IN + (i + 1) * step; return { u, y: solid.cast(alongX ? [u, floor + 0.1, middle + aside] : [middle + aside, floor + 0.1, u], [0, 1, 0], 6).find((h) => h.front)?.t ?? NaN }; });
+    // The boards between them are as high as most of the line is.
+    const boards = heights.map((h) => h.y).filter((y) => !Number.isNaN(y)).sort((p, q) => p - q)[Math.floor(heights.length * 0.6)]!, out: number[] = [];
+    let first: number | null = null;
+    for (const { u, y } of heights) { const timber = y < boards - 0.1 && y > boards - 0.4; if (timber) first ??= u; else if (first !== null) { if (u - first > 0.06 && u - first < 0.16) out.push((first + u - step) / 2); first = null; } }
+    return out;
+  }) };
+}
 
 describe.each(timbered.map((s) => [s.id, s] as const))('the beams of %s', (_, spec) => {
   it('run from wall to wall in every such room, with the lamps between them', () => {
     const plan = planHouse(spec, { texelsPerMetre: 2 }), house = createHouse(fitToMetric(spec), new MeshBuilder()), beams = plan.items.filter((i) => i.type === 'ceiling-beam');
     for (const level of beamed(house)) for (const room of level.rooms.filter((r) => r.indoor && ceilingOf(house, r) === 'beams')) {
+      if (underRoof(room)) {
+        // Down both slopes, from the ridge to the foot of the roof, no more than a good metre from one to the next and from the gables.
+        const { along, from, to, lines } = rafters(spec, room, (half) => [0.2, half - 0.25, -0.2, 0.25 - half]), [first] = lines, stops = [from, ...first!, to];
+        expect(first!.length, room.name).toBeGreaterThan(1);
+        for (const line of lines) { expect(line, room.name).toHaveLength(first!.length); line.forEach((u, k) => expect(Math.abs(u - first![k]!), room.name).toBeLessThan(0.02)); }
+        stops.slice(1).forEach((u, k) => expect(u - stops[k]!, room.name).toBeLessThan(1.2));
+        expect(plan.luminaires.filter((l) => l.zone === room.zone && l.kind === 'downlight' && first!.some((u) => Math.abs(l.position[along] - u) < 0.1)), room.name).toEqual([]);
+        continue;
+      }
       const own = beams.filter((i) => i.zone === room.zone), short = Math.min(room.bounds.w, room.bounds.d);
       expect(own.filter((i) => i.size[0] > short - 2 * WALL_IN - 0.2).length, room.name).toBeGreaterThan(1);
     }
@@ -278,8 +306,9 @@ it('meets a place of work in the street, before its front', { timeout: 120_000 }
   for (const { id } of OFFICES) {
     const made = planPlace({ kind: 'office', source: id, options: { texelsPerMetre: 2 } });
     if (!made.ok) throw new Error(made.message);
-    const { eye } = made.plan.viewpoint!;
-    expect(eye[1], id).toBeGreaterThan(1.4); expect(eye[1], id).toBeLessThan(2);
+    // Where a workshop stands on a slope the street lies lower than its floor.
+    const { eye } = made.plan.viewpoint!, { ground } = made.plan, high = eye[1] - (ground.kind === 'lot' ? lotHeight(ground)(eye[0], eye[2]) : 0);
+    expect(high, id).toBeGreaterThan(1.4); expect(eye[1], id).toBeLessThan(2);
     expect(made.plan.rooms.some(({ indoor, box: { min, max } }) => indoor && eye.every((v, i) => v > min[i]! && v < max[i]!)), id).toBe(false);
   }
 });

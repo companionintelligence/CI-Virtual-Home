@@ -1,10 +1,11 @@
 import { PART, type BatchKind, type Brush, type Finish, type MeshBuilder, type Part, type Print, type Surface, type Vec3, type Zone } from '../geometry/MeshBuilder';
 import type { Told } from '../house/types';
+import type { Fittings } from '../../../../assets/spec/base';
 
 /** The materials a home's furniture agrees on. Colors are #rrggbb averages, as seen. */
 export interface RoomPalette {
   wood: Surface; /** Kitchen and bathroom fronts. */ cabinet: Surface; counter: Surface; fabric: Surface; /** Cushions, throws, a second chair. */ fabric2: Surface; rug: string; accent: string;
-  /** Handles, taps, lamp stems, legs. */ metal: Surface; trim: string; wall: string;
+  /** Handles, taps, lamp stems, legs. */ metal: Surface; trim: string; wall: string; /** A plain range of taps, in place of what the style has. */ fittings?: Fittings;
   style: 'modern' | 'farmhouse' | 'cottage' | 'mediterranean' | 'mid-century' | 'industrial' | 'scandi' | 'tropical' | 'craftsman';
   /** What the room is called, which tells what its shelves hold. */ room?: string;
 }
@@ -50,7 +51,7 @@ export interface PieceDef {
   /** Metres above the floor for wall pieces that do not say. */
   mountY?: number;
   /** Boxes to walk around, when the outline is not simply the piece's size; [] for none. */
-  solid?: (p: { w: number; h: number; d: number }) => readonly { min: Vec3; max: Vec3 }[];
+  solid?: (p: { w: number; h: number; d: number; /** Degrees that it stands open. */ open?: number }) => readonly { min: Vec3; max: Vec3 }[];
   build(p: Piece): void;
 }
 export type PieceSet = Record<string, PieceDef>;

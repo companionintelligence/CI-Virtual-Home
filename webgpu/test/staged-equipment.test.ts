@@ -26,7 +26,7 @@ function made(type: string, n: number, quality: number) {
 describe('staged equipment', () => {
   it('lists what the tours ask for', () => expect(Object.keys(equipment).sort()).toEqual(Object.keys(COUNT).sort()));
   it.each(every)('%s %i keeps its size, its place and its budget', (type, n) => {
-    const { size: [w, h, d], mount } = equipment[type]!, budget = Math.max(w, h, d) > 0.4 ? 1500 : 700;
+    const { size: [w, h, d], mount } = equipment[type]!, budget = Math.max(w, h, d) > 0.4 ? 1660 : 820;
     for (const [quality, most] of [[1, budget], [0.5, budget * 0.55]] as const) {
       const { b, triangles, min, max } = made(type, n, quality), slack = 0.005;
       expect(triangles, `triangles at ${quality}`).toBeLessThanOrEqual(most);

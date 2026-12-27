@@ -1,12 +1,13 @@
 import type { Aabb, Vec2, Vec3 } from '../../../geometry/MeshBuilder';
 import type { HouseRoom } from '../../../house/context';
 import { greenery } from '../../greenery';
-import { PIECES } from '../../registry';
+import { PIECES, hashOf } from '../../registry';
 import { outOfView } from './corners';
 import { hang } from './hanging';
 import { Settler, Spot, meet, type Job, type Listed, type Standing } from './settle';
 import { LOWER, TALL, usable, type Other } from './usable';
 import { beforeWalls } from '../../../house/walls';
+import { seeded } from '../../../noise';
 
 /** What stands with its back right against the wall. */
 const FITTED = /^(counter-run|sink-run|corner-run|range|dishwasher|washing-machine|dryer|fridge|pantry-cabinet|vanity-sink|double-vanity|toilet|bathtub|wardrobe|bookcase|bookshelf|tall-cabinet|mudroom-bench|cube-storage)$/;
@@ -109,7 +110,9 @@ function lowered(s: Settler, j: Job): Job {
 export function stand(s: Settler, listing: Job, all: readonly Job[]): boolean {
   const j = lowered(s, listing);
   const { room, item, size: [w, h, d], seed } = j, at = j.instead ?? drawnUp(s, j), listed = new Spot(item.at, item.rot ?? 0), floor = all.filter((o) => o.room.level !== room.level || !drawnTo(item.type, listed, j.size, o.item)), y = typeof item.y === 'number' ? item.y : null, low = y === null ? room.floor : room.level.floor + y;
-  if (item.type === 'fireplace') { s.put(room, item, at, room.floor + (y ?? 0), seed); return true; }
+  // What a designer has fitted in, on a hearth or in a doorway, is not moved.
+  if (item.kept === true) { s.put(room, item, listed, room.floor + (y ?? 0), seed); return true; }
+  if (item.type === 'fireplace' || item.type === 'stair-lift') { s.put(room, item, at, room.floor + (y ?? 0), seed); return true; }
   if (item.type === 'column') {
     // Its height runs up to what it carries, so only its foot follows the ground. One drawn into an outside wall stands in front of it, in the garden's light.
     const from = room.floor + (y ?? 0), spot = new Spot(beforeWalls(s.house.runs, room.level, at.at, Math.max(w, d)), at.turn), ground = s.groundUnder(room, spot, w, d, from);
@@ -145,6 +148,7 @@ export function stand(s: Settler, listing: Job, all: readonly Job[]): boolean {
   if (room.indoor && CASES.test(item.type)) { const wall = s.backing(room, spot, free.w, base + 0.3, base + Math.min(h, 1.9) - 0.05, { from: 0, reach: free.d / 2 + 0.1 }), into = wall && wall.rail && wall.rail < RAILS ? free.d / 2 - (wall.back - wall.rail) + 0.003 : 0; if (into > 0) spot = spot.moved(0, into); }
   if (room.indoor && !KITCHEN.test(item.type)) spot = besideBoards(s, room, spot, [free.w, h, free.d], base, taken);
   if (s.drapes.length) spot = offCloth(s, j, spot, [free.w, h, free.d], base, taken);
+  if (room.indoor && SEATS.test(item.type)) spot = gotUpFrom(s, listing, spot, [free.w, h, free.d], base, others(s, listing, floor));
   const place = usable(s, j, spot, [free.w, h, free.d], base, others(s, listing, floor));
   if (place) {
     s.put(place.room === room ? room : { ...room, zone: place.room.zone }, { ...sized(item, [w, d], { w: place.w, d: free.d }), ...(place.h < h ? { h: place.h } : {}) }, place.spot, base, seed);
@@ -155,6 +159,25 @@ export function stand(s: Settler, listing: Job, all: readonly Job[]): boolean {
   if (room.indoor && h > LEAFY && item.type in greenery) { const better = outOfView(s, j, spot, base, taken); s.put(room, better.item, better.spot, base, seed); }
   else s.put(room, sized(item, [w, d], free), spot, base, seed);
   return true;
+}
+
+/** Metres behind a chair that has been drawn out that are kept for walking past it. */
+const PAST = 0.55;
+/**
+ * Chairs stand the way people leave them: most pushed in and hardly askew, some drawn out and turned a little to the side they got up to, a desk chair wherever it rolled.
+ * One keeps the place it has where there is no room for that, or where somebody would have to squeeze past.
+ */
+function gotUpFrom(s: Settler, { room, item, seed }: Job, spot: Spot, [w, h, d]: Vec3, base: number, all: readonly Other[]): Spot {
+  const random = seeded(hashOf(`${seed}:left`)), rolls = item.type === 'task-chair' || item.type === 'gaming-chair', stool = item.type.endsWith('stool'), side = random() < 0.5 ? -1 : 1, up = random() < (rolls ? 0.6 : stool ? 0.2 : 0.34), back = up ? (stool ? 0.05 + random() * 0.1 : 0.1 + random() * 0.15) : random() * 0.035, turn = side * (up ? (rolls ? 10 + random() * 30 : 5 + random() * 11) : 0.6 + random() * 3), aside = (random() - 0.5) * 0.04;
+  const now = spot.box(w, d, base, base + h), known = all.filter((o) => !meet(o.box, now, 0.01)), clear = (at: Spot, deep: number): boolean => { const box = at.box(w, deep, base, base + h); return !known.some((o) => meet(o.box, box, 0.01)); }, tight = s.struck(room, spot, w, d, base + 0.06, base + Math.min(h, 1.9));
+  for (const much of [1, 0.55, 0.2]) {
+    const at = new Spot(spot.to(aside * much, -back * much), (spot.turn + turn * much + 360) % 360);
+    if (!clear(at, d) || (!tight && s.struck(room, at, w, d, base + 0.06, base + Math.min(h, 1.9))) || s.blocks(room, at, w, d) || s.hinders(room, at, w, d) || s.overHole(room, at, w, d) || s.narrows(room, at, w, d, base) || !Settler.inside(room, at.at)) continue;
+    // Whoever comes by goes around behind it.
+    if (back * much > 0.05) { const past = at.moved(0, -(d + PAST) / 2 - 0.01); if (!clear(past, PAST) || s.struck(room, past, w * 0.8, PAST, base + 0.1, base + 1.5)) continue; }
+    return at;
+  }
+  return spot;
 }
 
 /** The nearest place on a landing where a piece stands free of the stair and its railing, turned along them where there is no other room. */
@@ -267,6 +290,8 @@ const crowding = (s: Settler, room: HouseRoom, type: string, [w, h, d]: Vec3) =>
 /** Stands a thing on what is under it: a table, a shelf, a stack of books. Where there is nothing, on the next piece of about that height, on a small table of its own, or on the floor. */
 export function rest(s: Settler, j: Job, floor: readonly Job[]): void {
   const { room, item, size: [w, h, d], seed } = j, y = wanted(j), at = carried(s, j, y), listed = typeof item.y === 'number';
+  // A cloth over a handle hangs where it is put.
+  if (item.type === 'pegged-towel') { s.put(room, item, at, y, seed); return; }
   if (item.type === 'roll-holder') { const wall = s.behind(room, at.moved(0, 0.12), y + 0.08, 0.5); s.put(room, item, wall === null ? at : at.moved(0, 0.12 - wall + 0.038), y, seed, undefined, wall !== null); return; }
   if (item.type === 'speakers' && y > room.floor + 1.6) {
     // High on a wall they flank its television.
@@ -295,6 +320,9 @@ export function rest(s: Settler, j: Job, floor: readonly Job[]): void {
   if (item.type === 'pot-on-hob') { const grate = s.crown(room, at, 0.14, 0.14, y - 0.06, y + 0.05); if (grate !== null) { s.put(room, item, at, grate, seed); return; } }
   const post = s.standing.find((o) => o.type === 'column' && Math.hypot(...o.spot.from(at.at)) < 0.12 && Math.abs(o.box.max[1] - y) < 0.15);
   if (post) { s.put(room, item, new Spot(post.spot.at, at.turn), post.box.max[1] - 0.008, seed); return; }
+  // What is listed inside a hut stands on its floor, and what a hand holds on the felt under it.
+  const hut = s.standing.find((o) => o.room === room && (o.type === 'weather-hut' || o.type === 'paper-hand') && Math.hypot(...o.spot.from(at.at)) < 0.1 && y > o.box.min[1] && y < o.box.max[1]);
+  if (hut) { s.put(room, item, new Spot(hut.spot.at, at.turn), hut.box.min[1] + (hut.type === 'paper-hand' ? 0.004 : 0.068), seed); return; }
   const free = s.freed(room, at, w, d, y, h, { shrink: false, most: 0.2 }).spot, foot = s.footOf(room, item, seed), found = s.rest(room, free, foot, h, y, { ...(listed ? {} : { up: 0.6, down: 0.8, roam: 0.2 }), crowd: crowding(s, room, item.type, [w, h, d]) });
   if (found) { s.put(room, item, found.spot, found.y, seed); return; }
   const base = s.groundUnder(room, free, w, d, room.floor), high = y - base;

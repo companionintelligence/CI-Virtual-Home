@@ -6,7 +6,10 @@ import { Cover, OpenHome, Spring, homeTop, piecesOf, regionOf, sortInto, type Ho
 import type { HomeMaterials } from '../src/scene/HomeMaterials';
 import { planHouse, type HousePlan } from '../src/scene/house/planHouse';
 import type { HouseSpec } from '../src/scene/house/types';
+import { FOOT, onGround } from '../src/scene/looseThings';
+import { createGround } from '../src/scene/terrain';
 import { FINISH_BITS, REACH_STEPS, WALL_SIDE, topOf } from '../src/scene/walls';
+import { uphill } from './fixtures/slopes/uphill';
 
 const folder = join(import.meta.dirname, '../public/homes'), ids = readdirSync(folder).filter((f) => f !== 'index.json').map((f) => f.replace('.json', ''));
 const plans = new Map<string, HousePlan>();
@@ -14,7 +17,7 @@ const planOf = (id: string): HousePlan => plans.get(id) ?? plans.set(id, planHou
 
 /** What an opened home sets on the materials of its slices. */
 const stand = (): HomeMaterials => {
-  const cutaway = { ...Object.fromEntries(['walls', 'region', 'plane'].map((name) => [name, { value: new Vector4() }])), ...Object.fromEntries(['partitions', 'cutting', 'glow', 'focus', 'room', 'covers'].map((name) => [name, { value: 0 }])) };
+  const cutaway = { ...Object.fromEntries(['walls', 'region', 'plane', 'dug'].map((name) => [name, { value: new Vector4() }])), ...Object.fromEntries(['partitions', 'cutting', 'glow', 'focus', 'room', 'covers'].map((name) => [name, { value: 0 }])) };
   return { cutaway: { ...cutaway, sunk: [] }, get: () => ({}) } as unknown as HomeMaterials;
 };
 const opened = (id: string, view: HomeView, eye: Vector3 | null = null): OpenHome => {
@@ -82,7 +85,9 @@ describe.each(ids)('%s, opened', (id) => {
     expect(rooms.length).toBe(plan.rooms.filter((r) => r.indoor).length);
     for (const { room, storey, at } of rooms) {
       expect(at.y).toBeCloseTo(room.box.min[1] + 1.1 + storey * 4, 1);
-      expect(home.partAt({ x: at.x, y: room.box.min[1] + 1.1, z: at.z })).toMatchObject({ storey, lid: false });
+      // At the foot of a slope the name stands where the roof was. There the place right over the floor counts.
+      const parts = [1.1, 0.2].map((up) => home.partAt({ x: at.x, y: room.box.min[1] + up, z: at.z }));
+      expect(parts.find((p) => !p.lid) ?? parts[0], room.name).toMatchObject({ storey, lid: false });
     }
   });
 });
@@ -141,10 +146,31 @@ describe('a cut', () => {
 });
 
 it('carries pools and what stands on a roof with their own piece', () => {
-  const plan = planOf('flowerycottage'), pond = new Object3D(), home = new OpenHome(plan, [{ mesh: new Mesh(), batch: plan.batches[0]! }].slice(1), stand(), [{ object: pond, at: new Vector3(200, 0, 200) }]);
+  const plan = planOf('familyhome'), pond = new Object3D(), home = new OpenHome(plan, [{ mesh: new Mesh(), batch: plan.batches[0]! }].slice(1), stand(), [{ object: pond, at: new Vector3(200, 0, 200) }]);
   const storey = plan.storeys.findIndex((s) => s.roofs?.length), roof = plan.storeys[storey]!.roofs![0]!, x = (roof.x0 + roof.x1) / 2, z = (roof.z0 + roof.z1) / 2;
   expect(home.partAt({ x, y: topOf(roof, x, z) + 0.1, z }).lid).toBe(true);
   home.show({ mode: 'floors' }, true); home.update(0, null, true);
   expect(pond.position.y).toBe(0);
   expect(home.group).toBeInstanceOf(Group);
+});
+
+describe('a home in a hill', () => {
+  const plan = planHouse(uphill, { texelsPerMetre: 2 }), { storeys, ground } = plan, land = createGround(ground), pieces = piecesOf(storeys), region = regionOf(plan);
+  it('leaves everything that stands on the ground beside it to one piece, whatever its height', () => {
+    const cover = new Cover(plan, (x, y, z) => y - land(x, z) < FOOT), { min, max } = region, marks = onGround(plan.batches, (x, z) => x > min.x - 1.5 && x < max.x + 1.5 && z > min.z - 1.5 && z < max.z + 1.5 && !cover.any(x, z), land);
+    let found = 0, astray = 0;
+    plan.batches.forEach((batch, b) => {
+      const shares = sortInto(batch, pieces, cover, region, marks[b]), key = (of: ArrayLike<number>, i: number): string => `${of[i]},${of[i + 1]},${of[i + 2]}`, yard = new Set<string>(), { indices } = shares.at(-1) ?? { indices: [] };
+      expect(shares).toHaveLength(pieces.length + 1);
+      for (let i = 0; i < indices.length; i += 3) yard.add(key(indices, i));
+      for (let t = 0; t < marks[b]!.length; t++) if (marks[b]![t]) { found++; if (!yard.has(key(batch.indices, t * 3))) astray++; }
+      for (const share of shares.slice(0, -1)) if (share) for (let i = 0; i < share.indices.length; i += 3) if (yard.has(key(share.indices, i))) astray++;
+    });
+    expect(found).toBeGreaterThan(100); expect(astray).toBe(0);
+  });
+  it('counts no paving on the ground among the terraces of a storey over another', () => {
+    const paved = plan.walkable.filter(({ rect: r, y, rise, ground: open }) => !rise && !open && Math.abs(y - land(r.x + r.w / 2, r.z + r.d / 2)) < FOOT), whole = new Cover(plan), cover = new Cover(plan, (x, y, z) => y - land(x, z) < FOOT);
+    const over = (c: Cover): number => paved.filter(({ rect: r }) => storeys.some((_, i) => i > 0 && c.over(i, r.x + r.w / 2, r.z + r.d / 2))).length, rooms = storeys.slice(1).flatMap((s) => s.outline), inside = paved.filter(({ rect: r }) => rooms.some((o) => r.x + r.w / 2 > o.x && r.x + r.w / 2 < o.x + o.w && r.z + r.d / 2 > o.z && r.z + r.d / 2 < o.z + o.d)).length;
+    expect(over(whole)).toBeGreaterThan(over(cover)); expect(over(cover)).toBe(inside);
+  });
 });

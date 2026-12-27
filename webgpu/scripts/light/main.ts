@@ -16,7 +16,7 @@ import { isMainThread, serve, threaded } from './threads';
 interface Index { version: 1; homes: Record<string, string>; phones: Record<string, string> }
 
 /** Bytes of light that a phone may load for one home. One with more to tell is told more coarsely there. */
-const MOST = 560_000;
+const MOST = 500_000;
 const COARSER = 1.15;
 
 async function main(root: string, ids: readonly string[], effort: Effort): Promise<void> {
@@ -27,6 +27,8 @@ async function main(root: string, ids: readonly string[], effort: Effort): Promi
   const index: Index = existsSync(list) ? { phones: {}, ...JSON.parse(readFileSync(list, 'utf8')) } as Index : { version: 1, homes: {}, phones: {} };
   for (const id of ids.length > 0 ? ids : all) {
     const from = performance.now(), request: PlanRequest = id === coastalHillside.id ? { kind: 'coastal', options: {} } : houses.includes(id) ? { kind: 'house', source: JSON.parse(readFileSync(`${root}/public/homes/${id}.json`, 'utf8')), options: {} } : { kind: 'office', source: id, options: {} };
+    // What stands around a lot keeps clear of the first look at the home (see World.sight). Light that is baked before that look is chosen fits no plan made after it.
+    if (request.kind === 'house' && !(request.source as { landings?: unknown }).landings) { console.error(`${id}: first pnpm aim:rooms ${id}, then its light: what stands around the lot depends on where the home is first seen from`); process.exitCode = 1; continue; }
     const planned = planPlace(request);
     if (!planned.ok) { console.error(`${id}: ${planned.message} ${planned.problems.join('; ')}`); process.exitCode = 1; continue; }
     const pool = threaded(new URL(import.meta.url), Math.min(64, availableParallelism())), baked = await bakeLight(planned.plan, effort, pool);

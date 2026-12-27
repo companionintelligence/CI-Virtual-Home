@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { Box3, DirectionalLight, Vector3, Vector4 } from 'three/webgpu';
 import { arrangeClouds, cloudField, FIELD_SIZE, FIELD_SPAN } from '../src/rendering/tsl/cloudField';
 import { kindsFor, SHAPES } from '../src/rendering/tsl/cloudShapes';
-import { SunShadow } from '../src/rendering/sunShadow';
+import { airLeaves, HeightFog } from '../src/rendering/tsl/heightFogNode';
+import { DISC, EDGE, SunShadow } from '../src/rendering/sunShadow';
 import { ev100FromLux } from '../src/core/photometry';
 import { ATMOSPHERE, luminance, skyIlluminance, sunAt, transmittance } from '../src/scene/atmosphere';
 import { Journey } from '../src/scene/journey';
@@ -57,6 +58,35 @@ describe('the shadow maps', () => {
     // The home's own map spends its texels on the home.
     const { left, right, top, bottom } = light.shadow.camera;
     expect(right - left).toBeLessThan(40); expect(top - bottom).toBeLessThan(40);
+  });
+});
+
+describe('the air before what is far away', () => {
+  it('leaves a street as it is, turns a hill three kilometres off blue, and does not hide one at eight', () => {
+    expect(Math.min(...airLeaves(60, 1))).toBeGreaterThan(0.99);
+    const [near, middle, far] = [1000, 3000, 8000].map((metres) => airLeaves(metres, 1)) as unknown as [number[], number[], number[]];
+    for (const [r, g, b] of [near, middle, far] as [number, number, number][]) { expect(r).toBeGreaterThan(g); expect(g).toBeGreaterThan(b); }
+    expect(near[1]).toBeGreaterThan(0.9);
+    expect(middle[0]! - middle[2]!).toBeGreaterThan(0.15);
+    expect(far[1]).toBeGreaterThan(0.45); expect(far[2]).toBeLessThan(0.45);
+  });
+  it('is thicker in haze', () => {
+    airLeaves(3000, 2).forEach((left, i) => { expect(left).toBeLessThan(airLeaves(3000, 1)[i]!); });
+    const fog = new HeightFog(), before = fog.air.value.clone();
+    fog.setAir(2);
+    expect(fog.air.value.x).toBeGreaterThan(before.x); expect(fog.air.value.z / fog.air.value.x).toBeLessThan(before.z / before.x);
+  });
+});
+
+describe('the edge of a shadow', () => {
+  it('passes the reads one after another, whichever way it runs and however soft it is', () => {
+    expect(DISC.every(([x, y]) => Math.hypot(x, y) <= 1)).toBe(true);
+    for (let turn = 0; turn < 180; turn += 3) {
+      const a = turn * Math.PI / 180, across = DISC.map(([x, y]) => (x * Math.cos(a) + y * Math.sin(a)) * EDGE.most).sort((p, q) => p - q);
+      // Each read is a texel and a half wide itself. Only the few outermost may lie farther apart: they count little.
+      for (let i = 2; i < across.length - 2; i++) expect(across[i]! - across[i - 1]!, `${turn} degrees`).toBeLessThan(2.2);
+      expect(Math.abs(across.reduce((sum, v) => sum + v, 0)) / across.length).toBeLessThan(0.25);
+    }
   });
 });
 

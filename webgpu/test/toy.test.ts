@@ -9,7 +9,7 @@ import { planPlace, type Planned } from '../src/scene/planPlace';
 import { DAY, hourOf, onDome, shareAt, shareOf, type Dome } from '../src/ui/arc';
 import { arrange, boxOf, type Box, type Form, type Label } from '../src/ui/labels';
 import { cutAt, EAST, extent, faceAt, littleFaces, littleHouse, littlePlan, NORTH, outline, placeOf, reachOf, skyAt, SOUTH, WEST, type LittlePlan, type LittlePose } from '../src/ui/littleHouse';
-import { floorNames } from '../src/ui/words';
+import { floorIn, floorNames, theFloor } from '../src/ui/words';
 
 const homes = join(import.meta.dirname, '../public/homes'), ids = readdirSync(homes).filter((f) => f !== 'index.json').map((f) => f.replace('.json', '')), options = { quality: 0.4, texelsPerMetre: 2 };
 const known = new Map<string, Planned>();
@@ -73,7 +73,7 @@ describe.each(['coastal', ...ids])('the little %s', (id) => {
   it('answers for the room under a finger once its roof is off, from every side', () => {
     const top = house.home, { floor, rooms } = house.storeys[top]!, missed: string[] = [];
     // A room that others reach into has no place that is only its own, and a narrow one hides behind its walls.
-    const large = rooms.filter((r) => !r.other && Math.min(r.x1 - r.x0, r.z1 - r.z0) > 2 && (r.x1 - r.x0) * (r.z1 - r.z0) > 12 && !rooms.some((o) => o !== r && Math.min(o.x1, r.x1) - Math.max(o.x0, r.x0) > 0.5 && Math.min(o.z1, r.z1) - Math.max(o.z0, r.z0) > 0.5));
+    const large = rooms.filter((r) => !r.other && Math.min(r.x1 - r.x0, r.z1 - r.z0) > 2.1 && (r.x1 - r.x0) * (r.z1 - r.z0) > 12 && !rooms.some((o) => o !== r && Math.min(o.x1, r.x1) - Math.max(o.x0, r.x0) > 0.5 && Math.min(o.z1, r.z1) - Math.max(o.z0, r.z0) > 0.5));
     for (let turn = 0; turn < 8; turn++) {
       const azimuth = turn * Math.PI / 4 + 0.4, faces = littleFaces(house, pose(house, { azimuth, walls: [0.3, 0.3, 0.3, 0.3] }, (i, lid) => (i > top || lid ? { lift: 5, shown: 0 } : { lift: 0, shown: 1 })));
       const found = (r: { id: string; x0: number; z0: number; x1: number; z1: number }): boolean => [0.35, 0.5, 0.65].some((u) => [0.35, 0.5, 0.65].some((v) => faceAt(faces, ...placeOf(house, azimuth, [r.x0 + (r.x1 - r.x0) * u, floor, r.z0 + (r.z1 - r.z0) * v]))?.room === r.id));
@@ -207,9 +207,14 @@ describe('the names of the floors', () => {
     // Over a ground floor lies the first.
     expect(called([{ floor: -2.8 }, { name: 'Ground Floor', floor: 0 }, { floor: 3 }, { floor: 6 }])).toEqual(['Basement', 'Ground floor', 'First floor', 'Second floor']);
   });
+  it('are small inside a sentence, but for the one that is somebody’s', () => {
+    expect(called(plan('mirage').storeys).map(theFloor)).toEqual(['the water level', 'Selam’s level', 'the bedroom level', 'the lane level']);
+    expect(['Ground floor', 'Selam’s level', 'Children’s floor'].map(floorIn)).toEqual(['ground floor', 'Selam’s level', 'children’s floor']);
+    expect(['Under the roof', 'By the lake', 'Roof', 'Overlook'].map(theFloor)).toEqual(['the floor under the roof', 'the floor by the lake', 'the roof', 'the overlook']);
+  });
   it('are written out, unless more than three stand side by side', () => {
     expect(called(plan('aurora').storeys, 'short')).toEqual(['Ground floor', 'Upper floor', 'Roof pavilions']);
-    expect(called(plan('mirage').storeys, 'short')).toEqual(['Street', 'Main', 'Bedroom', 'Clerestory']);
+    expect(called(plan('mirage').storeys, 'short')).toEqual(['Water', 'Selam’s', 'Bedroom', 'Lane']);
     // Two of its four storeys are the home, but all four are in the row.
     expect(called(plan('walkup-duplex').storeys, 'short')).toEqual(['Ground', 'Gallery', 'Bedroom', 'Top']);
     expect(called(['Podium ground floor', 'Floor two', 'Floor three', 'Roof'].map((name, i) => ({ name, floor: i * 3 })), 'short')).toEqual(['Ground', 'Two', 'Three', 'Roof']);

@@ -141,8 +141,11 @@ describe.each(homes.map((spec) => [spec.id, spec] as const))('%s', (_, spec) => 
   });
 
   it('shows its Core where the file puts it', () => {
-    const hero = spec.hero as { level: string; at: [number, number] }, cores = s.standing.filter((o) => o.type === 'companion-core'), anchor = house.anchors.find((a) => a.id === 'core')!;
-    expect(cores).toHaveLength(1); expect(cores[0]!.room.level.id).toBe(hero.level); expect(Math.hypot(anchor.at[0] - hero.at[0], anchor.at[2] - hero.at[1])).toBeLessThan(1.6);
+    // A design lists its Core among the things of a room; the point one is told about it at is set by planHouse, see kit.test.ts.
+    const own = spec.levels.flatMap((l) => (l.rooms ?? []).flatMap((r) => (r.items ?? []).filter((i) => i.type === 'companion-core').map((i) => ({ level: l.id, at: i.at })))), hero = (spec.hero ?? own[0]) as { level: string; at: [number, number] }, cores = s.standing.filter((o) => o.type === 'companion-core'), anchor = house.anchors.find((a) => a.id === 'core')!;
+    expect(cores).toHaveLength(1); expect(cores[0]!.room.level.id).toBe(hero.level);
+    if (!spec.hero) return;
+    expect(Math.hypot(anchor.at[0] - hero.at[0], anchor.at[2] - hero.at[1])).toBeLessThan(1.6);
     expect(anchor.at[1]).toBeGreaterThan(cores[0]!.box.min[1]); expect(anchor.at[1]).toBeLessThan(cores[0]!.box.max[1]);
   });
 
@@ -151,6 +154,12 @@ describe.each(homes.map((spec) => [spec.id, spec] as const))('%s', (_, spec) => 
     // The open lot is ground, not geometry.
     for (const o of s.standing.filter((q) => mountOf(q) === 'top' && !APART.test(q.type) && !onBrackets(q) && !(!q.room.indoor && told.get(q)![3] === house.grade))) {
       const others = Object.create(s, { standing: { value: s.standing.filter((q) => q !== o) } }) as Settler, base = told.get(o)![3];
+      // A cloth on pegs has what it covers right behind it, and nothing below.
+      if (o.type === 'pegged-towel') {
+        const [w, h, d] = o.size, { min, max } = o.box, solid = others.standing.flatMap((q) => within(q.parts, { min: [min[0] - 0.1, min[1], min[2] - 0.1], max: [max[0] + 0.1, max[1], max[2] + 0.1] }));
+        if (![-0.42, 0, 0.42].every((u) => [0.15, 0.85].every((v) => { const [x, z] = o.spot.to(u * w, d / 2); return cast(solid, [x, base + v * h, z], o.spot.dir(0, -1), d + 0.02).length > 0; }))) floating.push(name(o));
+        continue;
+      }
       if (!s.footOf(o.room, { type: o.type, at: [0, 0], w: o.size[0], h: o.size[1], d: o.size[2] }, 'foot').some(([u, v]) => { const [x, z] = o.spot.to(u, v), on = others.rest(o.room, new (o.spot.constructor as new (at: [number, number], turn: number) => typeof o.spot)([x, z], 0), [[0, 0]], 0.02, base, { up: 0.012, down: 0.02, roam: 0 }); return on !== null && Math.abs(on.y - base) < 0.009; })) floating.push(name(o));
     }
     expect(floating).toEqual([]);
@@ -159,7 +168,8 @@ describe.each(homes.map((spec) => [spec.id, spec] as const))('%s', (_, spec) => 
   it('hangs things flat on the wall, with wall behind both their ends', () => {
     const loose: string[] = [];
     for (const o of s.standing.filter((q) => mountOf(q) === 'wall' && !FIXED.test(q.type))) {
-      const [w, h, d] = o.size, base = told.get(o)![3], wall = s.backing(o.room, o.spot, w, base, base + h);
+      // A line with washing or pages reaches far out into the room.
+      const [w, h, d] = o.size, base = told.get(o)![3], wall = s.backing(o.room, o.spot, w, base, base + h, { reach: Math.max(1, 0.5 + d / 2) });
       // Where built-in shelves take the whole wall, a picture hangs on one of their uprights.
       const post = wall && wall.back - d / 2 > 0.003 ? s.upright(o.room, o.spot, w, base, base + h) : null;
       if (post && Math.abs(post.along) < 0.02 && Math.abs(post.back - d / 2) < 0.003) continue;

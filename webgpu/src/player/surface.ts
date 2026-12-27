@@ -5,7 +5,7 @@ import type { HomePlan } from '../scene/plan';
 type Drawn = { batches: readonly Pick<HomePlan['batches'][number], 'kind' | 'ranges' | 'positions' | 'indices'>[] };
 
 /** What one looks through. */
-const CLEAR: ReadonlySet<string> = new Set(['glass', 'frosted', 'shade', 'lens', 'flame', 'pool']);
+const CLEAR: ReadonlySet<string> = new Set(['glass', 'frosted', 'mist', 'shade', 'lens', 'flame', 'pool', 'milky']);
 /** Metres that a triangle may reach out of the box of a thing and still belong to it, but for below, where the cushion is that it lies on, and those before a point where something counts as in front of it. */
 const LOOSE = 0.02, UNDER = 0.002, BEFORE = 0.02;
 /** The picture of a thing is cut into so many fields, and one point is looked for in each. */

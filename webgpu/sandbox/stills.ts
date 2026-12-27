@@ -1,23 +1,27 @@
 // Stills of a home or an office. ?place=<id>&still=wide|tall|inside|above|apart takes what scripts/stills.json describes, the same every time, and leaves it in
 // `window.pictures` for scripts/render-stills.mjs: one picture, or from above the home closed and opened, alike to the pixel around it, and in `window.places` where its rooms
-// are then. &light=<preset> takes them in another light. `window.take(still, width, height, frames)` takes any other picture. ?live works the light out while drawing.
+// are then. &light=<preset> takes them in another light. `window.take(still, width, height, frames)` takes any other picture; scripts/look.mjs does. ?live works the light out while drawing, ?webgl draws with WebGL 2.
 // ?propose=<count> leaves small pictures from the best cameras the plan has for the still in `window.offers` instead.
+import { setMonth } from '../src/scene/atmosphere';
 import { shaftsOf } from '../src/rendering/pipeline/RenderPipeline';
 import { Vector3, WebGPURenderer, type PassNode, type Texture } from 'three/webgpu';
 import { textureLimits } from '../src/core/detect';
 import { loadLight, type LightField } from '../src/light/LightField';
 import { loadImpostorAtlas } from '../src/scene/FoliageImpostorSystem';
-import { axesOf, lensTan, VIEWS, type Shot, type View } from '../src/scene/framing';
+import { axesOf, lensTan, projector, VIEWS, type Shot, type View } from '../src/scene/framing';
 import type { Vec2, Vec3 } from '../src/scene/geometry/MeshBuilder';
 import { coastalHillside } from '../src/scene/homes/coastalHillside';
 import { OFFICES } from '../src/scene/office';
 import type { HomeViewMode, OpenHome } from '../src/scene/OpenHome';
 import type { PlanRoom } from '../src/scene/plan';
+import { bring } from '../src/scene/furniture/things';
 import { planPlace } from '../src/scene/planPlace';
 import { LIGHTING_PRESETS, type LightingPreset } from '../src/scene/SkyAndLightingSystem';
 import stills from '../scripts/stills.json';
 import { photographerOf } from '../test/support/photographer';
 import { Lab, query } from './stage';
+
+await bring('all');
 
 /** A picture to take: the camera, the weather of a preset at an hour of its own, the moment on the clock, and stops brighter than the meter says. */
 export interface Still extends Shot {
@@ -27,14 +31,17 @@ export interface Still extends Shot {
   /** Whether it is taken in the light of every preset as well. */ lights?: boolean;
 }
 
+if (query.has('month')) setMonth(Number(query.get('month')));
 const place = query.get('place') ?? '', view = (query.get('still') ?? 'wide') as View, stored = (stills as unknown as Record<string, Partial<Record<View, Still>>>)[place]?.[view];
 /** The same camera in the light of a preset, at its own hour. */
 const under = ({ hour: _hour, ev: _ev, bright: _bright, ...still }: Still, weather: LightingPreset): Still => ({ ...still, weather });
 const chosen = stored && query.has('light') ? under(stored, query.get('light') as LightingPreset) : stored;
 if (!query.has('tier')) query.set('tier', '2');
+// Nothing in them that would look another way a moment later, but for ?living.
+if (!query.has('living')) query.set('off', [query.get('off'), 'living'].filter(Boolean).join());
 if (!query.has('t')) query.set('t', String(chosen?.t ?? 2));
 
-const planned = planPlace(place === coastalHillside.id ? { kind: 'coastal', options: {} } : OFFICES.some((o) => o.id === place) ? { kind: 'office', source: place, options: {} } : { kind: 'house', source: await (await fetch(`../homes/${place}.json`)).json(), options: {} });
+const planned = planPlace(place === coastalHillside.id ? { kind: 'coastal', options: {} } : !query.has('draft') && OFFICES.some((o) => o.id === place) ? { kind: 'office', source: place, options: {} } : { kind: 'house', source: await (await fetch(`../homes/${place}.json`)).json(), options: {} });
 if (!planned.ok) throw new Error(planned.message);
 const { plan } = planned;
 /** The light computed beforehand for this very state of the place, if there is any. */
@@ -43,7 +50,7 @@ async function fetchLight(): Promise<LightField | null> {
   const { homes } = await fetch('../light/index.json').then((r) => r.json(), () => ({ homes: {} })) as { homes: Record<string, string> }, file = homes[plan.id];
   return file ? loadLight(`../light/${file}`, plan) : null;
 }
-const baked = await fetchLight(), renderer = new WebGPURenderer({ antialias: true, reversedDepthBuffer: !query.has('forward'), requiredLimits: await textureLimits() });
+const baked = await fetchLight(), renderer = new WebGPURenderer({ antialias: true, reversedDepthBuffer: !query.has('forward'), forceWebGL: query.has('webgl'), requiredLimits: query.has('webgl') ? {} : await textureLimits() });
 await renderer.init(); renderer.setClearColor(0x000000, 1);
 const lab = new Lab(renderer, await loadImpostorAtlas(renderer), chosen?.weather ?? 'bright-midday'), { camera, lighting, exposure } = lab, project = camera.updateProjectionMatrix.bind(camera);
 let rise = 0, light = '';
@@ -55,6 +62,9 @@ const LINEAR = Float32Array.from({ length: 256 }, (_, i) => (i <= 10 ? i / 255 /
 
 /** Draws `count` frames, each as soon as the last one is on the screen. */
 async function rest(count: number): Promise<void> { for (let i = 0; i < count; i++) { lab.frame(); await new Promise(requestAnimationFrame); } }
+
+/** The height of the sun, in radians, under which the hour and not the weather says how bright the picture is. */
+const LOW_SUN = 0.2;
 
 /** Stands the camera there in the light it asks for, and waits until the picture rests. */
 async function aim(still: Still, width: number, height: number): Promise<void> {
@@ -70,9 +80,11 @@ async function aim(still: Still, width: number, height: number): Promise<void> {
     light = now;
     lighting.applyPreset(weather);
     if (hour !== LIGHTING_PRESETS[weather].weather.hour) { lighting.setHour(hour); lighting.update(9); lighting.update(9); }
-    exposure.setCompensation(LIGHTING_PRESETS[weather].weather.compensation);
+    // Whatever the weather, dusk is never shown as bright as day.
+    exposure.setCompensation(Math.min(LIGHTING_PRESETS[weather].weather.compensation, lighting.sunPosition.elevation < LOW_SUN ? lighting.compensation : Infinity));
     lab.pipeline.shafts.value = shaftsOf(lighting.sunPosition.elevation);
     await lab.visit(plan, { eye: [...eye], at }, baked);
+    while (lab['generator'].current!.gathering) await rest(1);
   } else {
     // The same light: only the camera moves.
     camera.position.set(...eye);
@@ -104,7 +116,7 @@ async function develop(width: number, height: number, frames: number): Promise<s
 }
 
 /** Frames that make a picture new, those it is taken from among them: the passes that build on earlier ones forget what was before, and the sub-pixel shifts come round, which are 32. */
-const ROUND = 64;
+const ROUND = Number(query.get('round') ?? 64);
 const counter = (renderer as unknown as { _nodes: { nodeFrame: { frameId: number } } })._nodes.nodeFrame;
 /** Sets the clock and the count of frames back, so that all that moves is where it was, and draws up to the frames of the next picture. */
 async function again({ time, count }: { time: number; count: number }, frames: number): Promise<void> { lab['advance'](time - lab['time']); counter.frameId = count; await rest(ROUND - frames); }
@@ -218,4 +230,4 @@ function outline(shot: Shot): object {
   const eyes = photographerOf(plan), aspect = width / height, { top, foot, wall, storeys, lifts } = eyes.shapeOf(shot, aspect), line = (points: readonly (Vec2 | Vec3)[]): number[][] => points.map((p) => p.map(share));
   return { box: eyes.frameOf(shot, aspect).map(share), shape: { top: line(top), foot: line(foot), wall: share(wall), ...(view === 'apart' && { storeys: storeys.map(line), lifts: line(lifts) }) } };
 }
-Object.assign(window, { lab, take, states, pictures, places, offers, ready: { place, view, chosen: chosen !== undefined, stops: Math.round(stops * 100) / 100, outline: chosen?.pitch ? outline(chosen) : null, light: baked ? 'computed beforehand' : 'live', draws: renderer.info.render.drawCalls } });
+Object.assign(window, { lab, plan, projector, take, states, pictures, places, offers, ready: { place, view, chosen: chosen !== undefined, stops: Math.round(stops * 100) / 100, outline: chosen?.pitch ? outline(chosen) : null, light: baked ? 'computed beforehand' : 'live', draws: renderer.info.render.drawCalls } });

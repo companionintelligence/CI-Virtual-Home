@@ -72,6 +72,7 @@ function cup(p: Piece, [x, y, z]: Vec3, turn: number, clay: Brush): void {
     b.lathe(clay, [0, 0, 0], [[0.032, 0], [0.071, 0.0125], [0.0695, 0.0145], [0.034, 0.0055], [0, 0.005]], 16, 50);
     b.lathe(clay, [0, 0.0052, 0], [[0.021, 0], [0.034, 0.022], [0.0395, 0.054], [0.0378, 0.0545], [0.0355, 0.04]], 13, 55); b.lathe(coffee, [0, 0.0052, 0], [[0.0362, 0.042], [0, 0.042]], 13);
     b.tube(clay, [[0.035, 0.051, 0], [0.05, 0.053, 0], [0.0585, 0.043, 0], [0.053, 0.03, 0], [0.033, 0.023, 0]], 0.0034, { segments: 5, smooth: 1, caps: false });
+    b.mark('cup', p.zone, [0, 0.05, 0], 0.07);
   });
 }
 /** Two cups across from each other and a plate of biscuits between them. */

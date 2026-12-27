@@ -83,7 +83,9 @@ const bookshelf = made((k, p) => {
   const bays = cabinet(k, { w: w - 2 * (fancy ? 0.02 : 0), d: d - (fancy ? 0.02 : 0) }, foot, h - crown, { ...set, inset: true, rows: Array.from({ length: rows }, (_, i) => open(i === rows - 1 ? 1.12 : 1, 1)) });
   base(k, p, fancy ? 'bracket' : 'plinth', w - (fancy ? 0.04 : 0), d - 0.02, foot, set.body);
   if (fancy) { const zf = d / 2 - 0.02; molding(k, set.body, w - 0.04, -d / 2 + 0.01, zf, [[0, h - crown - 0.002], [0.003, h - crown + 0.004], [0.006, h - 0.026], [0.014, h - 0.014], [0.018, h - 0.012], [0.018, h - 0.001], [0.017, h]]); }
-  fill(k, p, bays, (i) => (i === rows - 1 ? 'baskets' : (i * 7 + Math.round(w * 10)) % 4 === 0 ? 'mixed' : 'books'), 4200);
+  // `clear`: how many of the lowest boards stay empty, for homes where somebody climbs.
+  const clear = number(p.item.clear) ?? 0;
+  fill(k, p, bays, (i) => (i >= rows - clear ? 'empty' : i === rows - 1 ? 'baskets' : (i * 7 + Math.round(w * 10)) % 4 === 0 ? 'mixed' : 'books'), 4200);
 });
 const lowBookshelf = made((k, p) => {
   const { w, d, random } = p, h = Math.min(p.h, 0.77), set = casework(k, p, true);

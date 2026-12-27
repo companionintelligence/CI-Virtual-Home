@@ -1,10 +1,18 @@
-import type { House } from '../../src/scene/house/context';
+import { MeshBuilder } from '../../src/scene/geometry/MeshBuilder';
+import { createHouse, type House } from '../../src/scene/house/context';
+import { buildFacade } from '../../src/scene/house/facade';
+import { buildFeatures } from '../../src/scene/house/features';
+import { fitToMetric } from '../../src/scene/house/metric';
+import { buildRoofs } from '../../src/scene/house/roofs';
+import { buildShell } from '../../src/scene/house/shell';
+import { buildStairs } from '../../src/scene/house/stairs';
+import type { HouseSpec } from '../../src/scene/house/types';
 
 type Vec3 = [number, number, number];
 /** A place where one looks at the back of something, which is not drawn, and sees what lies behind it. */
 export interface Hole { at: Vec3; /** Square metres of it in the view that shows most. */ size: number; /** Metres to what is seen instead. */ gap: number; eye: Vec3; from: string }
 
-const CLEAR = new Set(['glass', 'frosted', 'shade', 'lens', 'flame', 'pool']);
+const CLEAR = new Set(['glass', 'frosted', 'mist', 'shade', 'lens', 'flame', 'pool', 'milky']);
 /** Views from outside: how steeply they look down, or up from where a visitor stands, and from how many sides. */
 const RINGS = [[4, 16], [22, 12], [48, 8], [89.9, 1], [-32, 5], [-62, 3]] as const;
 /** How high a visitor's eyes are, and how close to a storey's lines they come. */
@@ -20,7 +28,7 @@ const LEAST = 0.009, BEHIND = 0.25;
 /** Places tried for a cut through the triangles along each axis. */
 const BINS = 10;
 
-class Triangles {
+export class Triangles {
   /** One corner of each triangle and the two edges from it, near ones together. */
   readonly shape: Float32Array;
   /** 0: drawn from its front only, 1: from both sides, 2: seen through. */
@@ -110,6 +118,12 @@ class Triangles {
   }
 }
 
+/** The building alone: no garden, no furniture. */
+export function shellOf(spec: HouseSpec): House {
+  const house = createHouse(fitToMetric(spec), new MeshBuilder(0.5));
+  for (const build of [buildShell, buildStairs, buildFacade, buildRoofs, buildFeatures]) build(house);
+  return house;
+}
 /** Looks at a building from all around and from within every room, and lists where it is open. */
 export function holesOf(house: House): Hole[] {
   const solid = new Triangles(house), found: Hole[] = [], add = (hole: Hole): void => { const same = found.find((h) => Math.hypot(h.at[0] - hole.at[0], h.at[1] - hole.at[1], h.at[2] - hole.at[2]) < 0.6); if (!same) found.push(hole); else if (hole.size > same.size) Object.assign(same, hole); };
@@ -122,7 +136,7 @@ export function holesOf(house: House): Hole[] {
 }
 
 /** Draws the depths of fronts, backs and panes from far away, and looks closely wherever a back comes first. */
-function fromOutside(solid: Triangles, { grade, levels }: House, lift: number, turn: number, add: (hole: Hole) => void): void {
+function fromOutside(solid: Triangles, { grade, levels, land, landAt }: House, lift: number, turn: number, add: (hole: Hole) => void): void {
   const { shape, kind, count, met } = solid, e = lift * Math.PI / 180, a = turn * Math.PI / 180, d: Vec3 = [-Math.cos(e) * Math.sin(a), -Math.sin(e), -Math.cos(e) * Math.cos(a)], r: Vec3 = [Math.cos(a), 0, -Math.sin(a)], up: Vec3 = [-Math.sin(e) * Math.sin(a), Math.cos(e), -Math.sin(e) * Math.cos(a)], flat = new Float32Array(count * 9);
   let ulo = Infinity, uhi = -Infinity, vlo = Infinity, vhi = -Infinity;
   for (let t = 0; t < count * 9; t += 9) {
@@ -134,6 +148,16 @@ function fromOutside(solid: Triangles, { grade, levels }: House, lift: number, t
     }
   }
   const u0 = Math.floor(ulo) - 1, v0 = Math.floor(vlo) - 1, w = Math.ceil(uhi) - u0 + 1, h = Math.ceil(vhi) - v0 + 1, front = new Float32Array(w * h), back = new Float32Array(w * h).fill(Infinity), pane = new Float32Array(w * h).fill(Infinity), place = (u: number, v: number, t: number): Vec3 => [r[0] * u + up[0] * v + d[0] * t, up[1] * v + d[1] * t, r[2] * u + up[2] * v + d[2] * t], ground = (v: number): number => (lift < 0 ? Infinity : (v * up[1] - grade) / -d[1]), begins = (v: number): number => (lift < 0 ? (grade + EYES - v * up[1]) / d[1] + 0.03 : -Infinity);
+  /** Where one begins to look up: at the height of a visitor's eyes over the ground there, which on a slope is not that of the lot. */
+  const starts = (u: number, v: number): number => {
+    let t = begins(v);
+    if (lift > 0 || !land) return t;
+    for (let i = 0; i < 6; i++) { const [x, y, z] = place(u, v, t), up = landAt(x, z) + EYES - y; if (Math.abs(up) < 0.02) return t; t += up / d[1]; }
+    const [x, y, z] = place(u, v, t);
+    return y > landAt(x, z) + 1 ? t : Infinity;
+  };
+  // Worked out for every fourth point, as the ground is even enough.
+  const COARSE = 4, across = Math.ceil(w / COARSE), eyes = lift < 0 && land ? Float32Array.from({ length: across * Math.ceil(h / COARSE) }, (_, i) => starts((u0 + (i % across + 0.5) * COARSE) * STEP, (v0 + (Math.floor(i / across) + 0.5) * COARSE) * STEP)) : null, startOf = (i: number, j: number): number => (eyes ? eyes[Math.floor(j / COARSE) * across + Math.floor(i / COARSE)]! : begins((v0 + j + 0.5) * STEP));
   // The ground ends every view.
   for (let j = 0; j < h; j++) front.fill(ground((v0 + j + 0.5) * STEP), j * w, (j + 1) * w);
   for (let t = 0; t < count; t++) {
@@ -146,12 +170,12 @@ function fromOutside(solid: Triangles, { grade, levels }: House, lift: number, t
       const p = p0 + pj * j, q = q0 + qj * j, least = begins((v0 + j + 0.5) * STEP);
       let from = i0, to = i1;
       for (let side = 0; side < 3; side++) { const at = side === 0 ? p : side === 1 ? q : 1 - p - q, by1 = side === 0 ? pi : side === 1 ? qi : -pi - qi; if (by1 > 1e-12) from = Math.max(from, Math.ceil((-1e-5 - at) / by1)); else if (by1 < -1e-12) to = Math.min(to, Math.floor((-1e-5 - at) / by1)); else if (at < -1e-5) to = -1; }
-      for (let i = from, far = ta + p * tb + q * tc + from * slope, at = j * w + from; i <= to; i++, at++, far += slope) if (far < into[at]! && far > least) into[at] = far;
+      for (let i = from, far = ta + p * tb + q * tc + from * slope, at = j * w + from; i <= to; i++, at++, far += slope) if (far < into[at]! && far > (eyes ? startOf(i, j) : least)) into[at] = far;
     }
   }
   // Whoever looks up stands beside the building.
-  const plans = lift < 0 ? levels.flatMap((l) => l.spec.footprint) : [], beside = (u: number, v: number): boolean => { const [x, , z] = place(u, v, begins(v)); return !plans.some((r) => x > r.x - NEAR && x < r.x + r.w + NEAR && z > r.z - NEAR && z < r.z + r.d + NEAR); };
-  const open = (i: number): boolean => front[i]! - back[i]! > 0.04 && back[i]! < pane[i]! && (lift > 0 || beside((u0 + i % w + 0.5) * STEP, (v0 + (i / w | 0) + 0.5) * STEP)), done = new Uint8Array(w * h), stack: number[] = [];
+  const plans = lift < 0 ? levels.flatMap((l) => l.spec.footprint) : [], beside = (u: number, v: number, from: number): boolean => { const [x, , z] = place(u, v, from); return Number.isFinite(from) && !plans.some((r) => x > r.x - NEAR && x < r.x + r.w + NEAR && z > r.z - NEAR && z < r.z + r.d + NEAR); };
+  const open = (i: number): boolean => front[i]! - back[i]! > 0.04 && back[i]! < pane[i]! && (lift > 0 || beside((u0 + i % w + 0.5) * STEP, (v0 + (i / w | 0) + 0.5) * STEP, startOf(i % w, i / w | 0))), done = new Uint8Array(w * h), stack: number[] = [];
   for (let i = 0; i < w * h; i++) {
     if (done[i] || !open(i)) continue;
     let n = 0, gap = 0, u = 0, v = 0, t = 0;
@@ -163,8 +187,8 @@ function fromOutside(solid: Triangles, { grade, levels }: House, lift: number, t
     }
     if (n < 2 || gap / n < BEHIND) continue;
     // Its true size: a narrow strip fills much less than the squares it was found in.
-    const cu = (u0 + u / n + 0.5) * STEP, cv = (v0 + v / n + 0.5) * STEP, start = lift < 0 ? begins(cv) : t / n - 4, reach = t / n - start, sum: Vec3 = [0, 0, 0];
-    if (lift < 0 && buried(solid, place(cu, cv, begins(cv)))) continue;
+    const cu = (u0 + u / n + 0.5) * STEP, cv = (v0 + v / n + 0.5) * STEP, start = lift < 0 ? starts(cu, cv) : t / n - 4, reach = t / n - start, sum: Vec3 = [0, 0, 0];
+    if (lift < 0 && (!Number.isFinite(start) || buried(solid, place(cu, cv, start)))) continue;
     let size = 0, wide = 0;
     for (let x = -REACH; x <= REACH; x += FINE) for (let y = -REACH; y <= REACH; y += FINE) {
       const eye = place(cu + x, cv + y, start);
@@ -174,7 +198,7 @@ function fromOutside(solid: Triangles, { grade, levels }: House, lift: number, t
       size += FINE * FINE; wide += Math.min(30, far - met.back) * FINE * FINE;
       for (let k = 0; k < 3; k++) sum[k]! += (eye[k]! + d[k]! * met.back) * FINE * FINE;
     }
-    if (size >= LEAST && wide / size >= BEHIND) add({ at: sum.map((s) => s / size) as Vec3, size, gap: wide / size, eye: place(cu, cv, lift < 0 ? begins(cv) : start - 5), from: lift < 0 ? `beside it, looking ${-lift} degrees up` : `outside, ${lift} degrees up` });
+    if (size >= LEAST && wide / size >= BEHIND) add({ at: sum.map((s) => s / size) as Vec3, size, gap: wide / size, eye: place(cu, cv, lift < 0 ? start : start - 5), from: lift < 0 ? `beside it, looking ${-lift} degrees up` : `outside, ${lift} degrees up` });
   }
 }
 

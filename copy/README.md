@@ -4,7 +4,7 @@
 
 [Houses](#houses) · [Offices](#offices) · [Pages](#pages) · [Interface](#interface) · [Videos](#videos) · [Tools](#tools) · [Archive](#archive)
 
-890 tour stops · 360 social scripts · 107 ad cuts · 577 app stories
+890 tour stops · 360 social scripts · 107 ad cuts · 576 app stories
 
 ## How to edit
 

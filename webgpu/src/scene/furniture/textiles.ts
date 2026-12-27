@@ -7,19 +7,22 @@ import { pillow } from './parts/a/upholstery';
 
 const wallOf = (p: Piece): number => -p.d / 2;
 
-/** A pair of lined curtains drawn aside, from just under the ceiling to the floor, sometimes with sheers behind them. */
+/** A pair of lined curtains drawn aside, from just under the ceiling to the floor, sometimes with sheers behind them; `sheer` false keeps those away. */
 const curtains = made((k, p) => {
-  const { w, h, palette, random } = p, wall = wallOf(p), z = wall + 0.118, top = Math.max(Math.min(h + 0.03, p.ceiling - 0.06), Math.min(p.ceiling - 0.11, h * 1.32)), color = p.item.color ?? palette.fabric2.color ?? '#d8cdb8', kind = random(), cloth: Finish = lightnessOf(color) > 0.66 || (kind >= 0.6 && kind < 0.82) ? 'cotton' : kind < 0.6 ? 'linen' : 'velvet', drape = k.paint({ finish: cloth, color }, 'thin'), tied = random() < 0.25 && !['modern', 'scandi', 'industrial'].includes(palette.style) && p.item.y === undefined, veiled = random() < 0.5 && w > 0.9;
+  const { w, h, palette, random } = p, wall = wallOf(p), z = wall + 0.12, top = Math.max(Math.min(h + 0.03, p.ceiling - 0.06), Math.min(p.ceiling - 0.11, h * 1.32)), color = p.item.color ?? palette.fabric2.color ?? '#d8cdb8', kind = random(), cloth: Finish = lightnessOf(color) > 0.66 || (kind >= 0.6 && kind < 0.82) ? 'cotton' : kind < 0.6 ? 'linen' : 'velvet', drape = k.paint({ finish: cloth, color }, 'thin'), tied = random() < 0.25 && !['modern', 'scandi', 'industrial'].includes(palette.style) && p.item.y === undefined, veiled = p.item.sheer !== false && random() < 0.5 && w > 0.9;
   const hung = pole(k, p, w, top, z, wall), each = Math.min(w * 0.32, 0.78), folds = Math.max(3, Math.round(each / 0.105)), head = top - (hung === 'track' ? 0.006 : hung === 'pipe' ? -0.034 : 0.03), narrow = w < 0.75, sides = narrow ? [random() < 0.5 ? -1 : 1] : [-1, 1], wide = narrow ? w * 0.5 : each;
-  for (const s of sides) {
-    const x0 = s < 0 ? -w / 2 + 0.015 : w / 2 - 0.015 - wide, x1 = x0 + wide;
-    pleats(k, drape, { x0, x1, y0: 0.014, y1: head, z, folds, depth: Math.min(0.042, wide / folds * 0.42), random, pinched: hung === 'pole', tie: tied ? { y: 0.98, side: s as 1 | -1 } : null });
-    if (hung === 'pole') rings(k, k.paint(palette.metal), spread(folds, x0 + wide / folds * 0.5, x1 - wide / folds * 0.5), top, z, 0.021);
-  }
+  k.hanging(() => {
+    for (const s of sides) {
+      // One is drawn a little further than the other.
+      const drawn = wide * (narrow ? 1 : 0.86 + random() * 0.26), x0 = s < 0 ? -w / 2 + 0.015 : w / 2 - 0.015 - drawn, x1 = x0 + drawn;
+      pleats(k, drape, { x0, x1, y0: 0.006, y1: head, z, folds, depth: Math.min(0.042, wide / folds * 0.42), random, pinched: hung === 'pole', tie: tied ? { y: 0.98, side: s as 1 | -1 } : null });
+      if (hung === 'pole') rings(k, k.paint(palette.metal), spread(folds, x0 + drawn / folds * 0.5, x1 - drawn / folds * 0.5), top, z, 0.021);
+    }
+  });
   if (veiled && !narrow) {
-    const sheer = k.paint({ finish: 'sheer', color: lightnessOf(color) > 0.8 ? '#f7f4ec' : '#f1ede3' }, 'thin'), rail = wall + 0.066, reach = Math.min(w * 0.4, each + 0.34);
+    const sheer = k.paint({ finish: 'sheer', color: lightnessOf(color) > 0.8 ? '#f7f4ec' : '#f1ede3' }, 'thin'), rail = wall + 0.055, reach = Math.min(w * 0.4, each + 0.34);
     k.brick(k.paint({ finish: 'aluminium', color: '#dedbd3' }), [-w / 2 + 0.03, top - 0.018, rail - 0.006], [w / 2 - 0.03, top - 0.004, rail + 0.006], { bevel: 0.001 });
-    for (const s of [-1, 1]) pleats(k, sheer, { x0: s < 0 ? -w / 2 + 0.03 : w / 2 - 0.03 - reach, x1: s < 0 ? -w / 2 + 0.03 + reach : w / 2 - 0.03, y0: 0.02, y1: top - 0.016, z: rail, folds: Math.max(4, Math.round(reach / 0.085)), depth: 0.016, random, pinched: false, rows: 3 });
+    k.hanging(() => { for (const s of [-1, 1]) pleats(k, sheer, { x0: s < 0 ? -w / 2 + 0.03 : w / 2 - 0.03 - reach, x1: s < 0 ? -w / 2 + 0.03 + reach : w / 2 - 0.03, y0: 0.02, y1: top - 0.016, z: rail, folds: Math.max(4, Math.round(reach / 0.085)), depth: 0.0115, random, pinched: false, rows: 3 }); });
   }
 });
 
@@ -28,7 +31,7 @@ const cafe = made((k, p) => {
   const { w, h, palette, random } = p, wall = wallOf(p), z = wall + 0.045, color = p.item.color ?? '#efe9dc', cloth = k.paint({ finish: random() < 0.6 ? 'linen' : 'cotton', color }, 'thin'), y = h - 0.02;
   pole(k, p, w - 0.03, y, z, wall, true);
   const wide = w > 0.7, gap = wide ? 0.035 : 0, half = (w - 0.05 - gap) / (wide ? 2 : 1);
-  for (const s of wide ? [-1, 1] : [0]) { const x0 = s === 0 ? -half / 2 : s < 0 ? -w / 2 + 0.025 : gap / 2, folds = Math.max(4, Math.round(half / 0.068)); pleats(k, cloth, { x0, x1: x0 + half, y0: 0.004, y1: y - 0.012, z, folds, depth: 0.0125, random, pinched: false, rows: 3 }); rings(k, k.paint(palette.metal), spread(Math.max(3, Math.round(folds / 2)), x0 + half / folds * 0.5, x0 + half - half / folds * 0.5), y, z, 0.0115); }
+  k.hanging(() => { for (const s of wide ? [-1, 1] : [0]) { const x0 = s === 0 ? -half / 2 : s < 0 ? -w / 2 + 0.025 : gap / 2, folds = Math.max(4, Math.round(half / 0.068)); pleats(k, cloth, { x0, x1: x0 + half, y0: 0.004, y1: y - 0.012, z, folds, depth: 0.0125, random, pinched: false, rows: 3 }); rings(k, k.paint(palette.metal), spread(Math.max(3, Math.round(folds / 2)), x0 + half / folds * 0.5, x0 + half - half / folds * 0.5), y, z, 0.0115); } });
 });
 
 const cushions = made((k, p) => {
@@ -41,27 +44,27 @@ const cushions = made((k, p) => {
 
 /** A thick throw folded in three, its last edge to the front with the fringe hanging from it. */
 const throwBlanket = made((k, p) => {
-  const { w, d, palette, random } = p, cloth = k.paint(p.own(random() < 0.5 ? 'wool' : 'knit', palette.fabric2.color ?? '#c9b79c')), phone = k.b.quality < 0.75, layers = 3, t = 0.1 / layers, thick = t * 0.56, wave = ripple(random, 0.3), fine = ripple(random, 0.13), z0 = -d / 2 + 0.024, z1 = d / 2 - 0.066, bends = phone ? 3 : 5, flats = phone ? 3 : 5, middle = (z0 + z1) / 2;
+  const { w, d, palette, random } = p, cloth = k.paint(p.own(random() < 0.5 ? 'wool' : 'knit', palette.fabric2.color ?? '#c9b79c')), phone = k.b.quality < 0.75, layers = 3, t = 0.082 / layers, thick = t * 0.52, wave = ripple(random, 0.3), fine = ripple(random, 0.13), z0 = -d / 2 + 0.024, z1 = d / 2 - 0.066, bends = phone ? 3 : 5, flats = phone ? 3 : 6, ends0 = random() * 6, ends1 = random() * 6, slide = (random() - 0.5) * 0.09, middle = (z0 + z1) / 2;
   // The middle line of the cloth seen from the side, [z, y], from its lowest edge at the back to and fro up to the last one.
   const line: Vec2[] = [], layer: number[] = [];
   for (let i = 0; i < layers; i++) {
-    const s = i % 2 ? -1 : 1, [from, to] = s > 0 ? [z0, z1] : [z1, z0], y = t * (i + 0.5), short = (i * 7 % 5 - 2) * 0.004;
+    const s = i % 2 ? -1 : 1, [from, to] = s > 0 ? [z0, z1] : [z1, z0], y = t * (i + 0.5), short = i === layers - 1 ? -0.016 - random() * 0.012 : (i * 7 % 5 - 2) * 0.005 + (random() - 0.5) * 0.016;
     for (let q = 0; q <= flats; q++) { line.push([from + (to - s * short - from) * q / flats, y]); layer.push(i); }
     if (i < layers - 1) for (let q = 1; q < bends; q++) { const a = q / bends * Math.PI; line.push([to - s * short + s * Math.sin(a) * t * 0.72, y + t / 2 - Math.cos(a) * t / 2]); layer.push(i + q / bends); }
   }
   const n = line.length, out = line.map((_, i): Vec2 => { const [az, ay] = line[Math.max(0, i - 1)]!, [cz, cy] = line[Math.min(n - 1, i + 1)]!, l = Math.hypot(cz - az, cy - ay) || 1; return [-(cy - ay) / l, (cz - az) / l]; });
   /** Where the cloth lies `u` across from -1 to 1: it settles toward its edges, and no two layers end at the same place. */
   const at = (i: number, u: number, side: number): Vec3 => {
-    const [z, y] = line[i]!, up = layer[i]! / layers, half = w / 2 - 0.016 + 0.01 * Math.sin(layer[i]! * 2.3 + (u > 0 ? 1 : 4)) - 0.034 * Math.pow(Math.min(1, Math.abs(z - middle) * 2 / (z1 - z0)), 7), x = u * half, edge = Math.min(1, (1 - Math.abs(u)) * half / 0.026), h = thick * side * (i === 0 || i === n - 1 ? 0.5 : 1) * Math.sqrt(0.16 + 0.84 * (1 - Math.pow(1 - edge, 2)));
-    return [x + 0.004 * fine(z, layer[i]!), Math.max(0.001, y + out[i]![1] * h + up * (0.012 * wave(x, z) - 0.022 * Math.pow(Math.abs(u), 4))), z + out[i]![0] * h + (middle - z) * 0.07 * Math.pow(Math.abs(u), 6) + 0.01 * wave(x + 4, layer[i]! * 0.09) + 0.003 * fine(x, layer[i]!)];
+    const [z, y] = line[i]!, up = layer[i]! / layers, half = w / 2 - 0.026 + 0.02 * Math.sin(layer[i]! * 2.3 + (u > 0 ? ends0 : ends1)) - 0.012 * Math.pow(Math.min(1, Math.abs(z - middle) * 2 / (z1 - z0)), 9), x = u * half, edge = Math.min(1, (1 - Math.abs(u)) * half / 0.026), h = thick * side * (i === 0 || i === n - 1 ? 0.5 : 1) * Math.sqrt(0.16 + 0.84 * (1 - Math.pow(1 - edge, 2)));
+    return [x + 0.004 * fine(z, layer[i]!), Math.max(0.001, y + out[i]![1] * h + up * (0.02 * wave(x, z) - 0.03 * Math.pow(Math.abs(u), 3))), z + out[i]![0] * h + (middle - z) * 0.07 * Math.pow(Math.abs(u), 6) + 0.013 * wave(x + 4, layer[i]! * 0.09) + slide * u * (layer[i]! / layers - 0.4) + 0.003 * fine(x, layer[i]!)];
   };
-  const inner = [-0.985, ...spread(k.b.segments(7, 3) + 1, -0.94, 0.94), 0.985], stops = [-1, ...inner, 1], ring = (u: number): Vec3[] => [...line.map((_, i) => at(i, u, -1)), ...line.map((_, i) => at(n - 1 - i, u, 1))];
+  const inner = [-0.985, ...spread(k.b.segments(9, 3) + 1, -0.95, 0.95), 0.985], stops = [-1, ...inner, 1], ring = (u: number): Vec3[] => [...line.map((_, i) => at(i, u, -1)), ...line.map((_, i) => at(n - 1 - i, u, 1))];
   k.loft(cloth, stops.map(ring), { along: true, tone: [0.62, ...inner.map(() => 1), 0.62] });
   for (const u of [-1, 1]) { const pts = ring(u), faces: number[] = []; for (let i = 0; i + 1 < n; i++) { const far = 2 * n - 1 - i; if (u > 0) faces.push(i, far, i + 1, i + 1, far, far - 1); else faces.push(i, i + 1, far, i + 1, far - 1, far); } k.mesh(cloth, pts, pts.map(([, y, z]): Vec2 => [z, y]), pts.map((_, i) => i), faces, pts.map(() => 0.7)); }
   k.block([-w / 2 + 0.03, 0, z0 + 0.02], [w / 2 - 0.03, t * (layers - 1), z1 - 0.01]);
   // Twisted ends of the yarn lie over the edge, side by side and none quite straight.
   const yarn = k.paint(p.own('wool', palette.fabric2.color ?? '#c9b79c')), ends = Math.round(w / (phone ? 0.05 : 0.03)), last = n - 1;
-  for (let i = 0; i < ends; i++) { const u = -0.95 + 1.9 * i / (ends - 1), [x, y, z] = at(last, u, 0), o = (random() - 0.5) * 0.014, long = 0.05 + random() * 0.01; k.rod(yarn, [[x, y + 0.001, z - 0.006], [x + o * 0.4, y - 0.012, z + 0.011], [x + o, y - 0.012 - long, z + 0.013]], (q) => 0.0036 + 0.0014 * q, { segments: phone ? 4 : 3, ends: null }); }
+  for (let i = 0; i < ends; i++) { const u = -0.95 + 1.9 * i / (ends - 1), [x, y, z] = at(last, u, 0), o = (random() - 0.5) * 0.014, long = 0.05 + random() * 0.01; k.rod(yarn, [[x, y + 0.001, z - 0.006], [x + o * 0.4, y - 0.012, z + 0.011], [x + o, Math.max(0.005, y - 0.012 - long), z + 0.013 + Math.max(0, long + 0.017 - y) * 0.8]], (q) => 0.0036 + 0.0014 * q, { segments: phone ? 4 : 3, ends: null }); }
 });
 
 const dark = (color: string, by = 0.32): string => blend(color, '#2c241d', by);

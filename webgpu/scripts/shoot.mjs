@@ -1,4 +1,5 @@
 // Renders dev pages on real GPU hardware and fails on any console error: [SIZE=390x844] node scripts/shoot.mjs <out-dir> <path>...
+import './help.mjs';
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';

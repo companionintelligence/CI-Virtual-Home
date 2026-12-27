@@ -1,5 +1,6 @@
 // Writes the sample models beside samples/garden-studio.json: pnpm build:samples. They show what a home's file may bring along: a stool with pictures packed as KTX2, and a paper
 // lantern with paint in its vertices that gives light. Both are drawn here from nothing but numbers.
+import './help.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodeToKTX2 } from 'ktx2-encoder';
 import { glb, type Part } from './samples/glb.ts';

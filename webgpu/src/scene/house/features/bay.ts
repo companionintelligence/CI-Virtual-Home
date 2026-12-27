@@ -36,7 +36,7 @@ export function baysOf(house: House): Bay[] {
   const holes = house.holes.filter((h) => h.kind === 'bay' && h.bay), stacked = (h: WallHole, way: 1 | -1): boolean => holes.some((o) => o !== h && o.run.side === h.run.side && Math.abs(o.run.line - h.run.line) < 0.3 && Math.abs(o.at - h.at) < 0.4 && o.run.level.index === h.run.level.index + way);
   list = holes.map((hole): Bay => {
     const spec = hole.bay!, { level, side, line } = hole.run, half = hole.w / 2, deep = Math.max(0.35, spec.depth - WALL_IN), lid = Math.min(hole.head, level.ceiling - 0.2), slant = spec.form === 'canted' ? Math.min(deep, half - 0.3) : 0;
-    const inner: Vec2[] = [[-half, 0], [-half + slant, deep], [half - slant, deep], [half, 0]], across = side === 'N' || side === 'S', out = side === 'N' || side === 'W' ? -1 : 1;
+    const inner: Vec2[] = spec.form === 'bow' ? [[-half, 0], [0, deep], [half, 0]] : [[-half, 0], [-half + slant, deep], [half - slant, deep], [half, 0]], across = side === 'N' || side === 'S', out = side === 'N' || side === 'W' ? -1 : 1;
     const asked = (house.spec.features ?? []).find((f): f is BuiltinFeature => f.type === 'builtin' && f.kind === 'window-seat' && f.level === level.id && [f.from, f.to].every((p) => Math.abs((across ? p[1] : p[0]) - line) < 0.35 && Math.abs((across ? p[0] : p[1]) - hole.at) < half + 0.3));
     const used = level.rooms.some((r) => (r.spec.items ?? []).some((i) => { const u = (across ? i.at[0] : i.at[1]) - hole.at, d = ((across ? i.at[1] : i.at[0]) - line) * out; return Math.abs(u) < half + 0.1 && d > -0.3 && d < deep + 0.2; })), sill = spec.sill ?? 0.45;
     return { hole, spec, half, deep, floor: level.floor, lid, inner, seat: asked ?? (!used && spec.depth > 0.7 && hole.w < 4.5 && sill > 0.3 && sill < 0.65 ? true : null), above: stacked(hole, 1), below: stacked(hole, -1) };
@@ -45,9 +45,16 @@ export function baysOf(house: House): Bay[] {
   return list;
 }
 
+/** The air in the bays, as the plan keeps it: from the inner face of the wall they stand before to their windows. */
+export const nooksOf = (house: House): { outline: Vec2[]; bottom: number; top: number }[] => baysOf(house).map(({ hole: { run, at }, half, inner, floor, lid }) => ({
+  outline: [...inner, [half, -WALL_IN] as Vec2, [-half, -WALL_IN] as Vec2].map(([u, out]) => { const [x, , z] = wallPoint(run, at + u, 0, out); return [x, z] as Vec2; }), bottom: floor, top: lid,
+}));
+
 type Skirt = 'grade' | 'bay' | 'oriel' | 'none';
+/** The lowest and the highest ground before the wall that a bay stands on. */
+const footing = (house: House, run: WallHole['run'], at: number): { low: number; high: number } => { const [x, , z] = wallPoint(run, at, 0, 0.8); return house.landAround({ x: x - 0.6, z: z - 0.6, w: 1.2, d: 1.2 }); };
 /** How its foot is finished, and how far under its floor the walls end. */
-const skirtOf = (house: House, { below, spec, hole: { run }, floor }: Bay): Skirt => (below ? 'bay' : (spec.skirt as Skirt | undefined) ?? (run.level.index === 0 || floor - house.grade < 0.9 ? 'grade' : 'oriel')), DROP: Record<Skirt, number> = { grade: 0.02, bay: 0.03, oriel: 0.3, none: 0.24 };
+const skirtOf = (house: House, { below, spec, hole: { run, at }, floor }: Bay): Skirt => (below ? 'bay' : (spec.skirt as Skirt | undefined) ?? (run.level.index === 0 && !house.land || floor - footing(house, run, at).high < 0.9 ? 'grade' : 'oriel')), DROP: Record<Skirt, number> = { grade: 0.02, bay: 0.03, oriel: 0.3, none: 0.24 };
 /** Height of the underside of a bay that hangs over a point, or null. */
 export function underBay(house: House, x: number, z: number): number | null {
   for (const bay of baysOf(house)) {
@@ -82,7 +89,7 @@ export function buildBays(house: House, outside: Outside): void {
 
 /** Curtains listed deep inside a bay that is narrower there than they are hang in front of its opening instead. */
 function drape({ hole: { run, at }, half, deep, inner }: Bay): void {
-  const across = run.side === 'N' || run.side === 'S', out = run.side === 'N' || run.side === 'W' ? -1 : 1, slant = half - inner[2]![0];
+  const across = run.side === 'N' || run.side === 'S', out = run.side === 'N' || run.side === 'W' ? -1 : 1, slant = half - (inner.length > 3 ? inner[2]![0] : 0);
   for (const item of run.level.rooms.flatMap((r) => r.spec.items ?? [])) {
     const u = (across ? item.at[0] : item.at[1]) - at, d = ((across ? item.at[1] : item.at[0]) - run.line) * out;
     if (item.type !== 'curtains' || Math.abs(u) > half || d < 0 || d > deep || (item.w ?? 2.1) <= 2 * (half - slant * d / deep)) continue;
@@ -100,7 +107,7 @@ function buildBay(house: House, outside: Outside, bay: Bay): void {
   const skirt = skirtOf(house, bay), low = floor - DROP[skirt];
   if (skirt === 'grade') {
     const { plinth } = level.spec, stone = plinth ? claddingSurface(plinth.material ?? 'stone', plinth.color ?? '#a39c90') : /brick/i.test(clad.finish) ? clad : claddingSurface('stone', '#a39c90');
-    course(stone, [[0.035, house.grade - 0.15], [0.035, low]], true); course({ finish: 'honedStone', color: '#c9c2b4' }, [[0.035, low], [0.06, low], [0.06, low + 0.035], [0, low + 0.05]]);
+    course(stone, [[0.035, footing(house, run, hole.at).low - 0.15], [0.035, low]], true); course({ finish: 'honedStone', color: '#c9c2b4' }, [[0.035, low], [0.06, low], [0.06, low + 0.035], [0, low + 0.05]]);
   } else if (skirt === 'oriel') { course(trim, [[-0.34, low - 0.34], [-0.3, low - 0.26], [-0.12, low - 0.14], [-0.05, low - 0.1], [0.025, low - 0.05], [0.025, low], [0, low + 0.012]]); under(b, b.batch(yard, trim), ring(-0.34), low - 0.34); }
   else if (skirt === 'none') under(b, b.batch(yard, trim), ring(0), low);
   else course(trim, [[0, low - 0.14], [0.03, low - 0.13], [0.03, low - 0.01], [0.012, low], [0, low]]);
@@ -128,7 +135,7 @@ function buildBay(house: House, outside: Outside, bay: Bay): void {
     });
   }
   if (bay.seat) seat(house, bay, room);
-  else { const [a, z] = [wallPoint(run, hole.at - half + (half - inner[2]![0]) / 2, 0, -0.1), wallPoint(run, hole.at + half - (half - inner[2]![0]) / 2, 0, deep - 0.05)]; house.walkable.push({ rect: { x: Math.min(a[0], z[0]), z: Math.min(a[2], z[2]), w: Math.abs(a[0] - z[0]), d: Math.abs(a[2] - z[2]) }, y: floor }); }
+  else { const point = inner.length === 3, slant = point ? half : half - inner[2]![0], [a, z] = [wallPoint(run, hole.at - half + slant / 2, 0, -0.1), wallPoint(run, hole.at + half - slant / 2, 0, point ? deep / 2 : deep - 0.05)]; house.walkable.push({ rect: { x: Math.min(a[0], z[0]), z: Math.min(a[2], z[2]), w: Math.abs(a[0] - z[0]), d: Math.abs(a[2] - z[2]) }, y: floor }); }
   // Its roof.
   if (roof === 'none') { if (!above) { course(trim, [[0, high - 0.1], [0.03, high - 0.09], [0.03, high + 0.01], [-0.1, high + 0.012]]); over(b, b.batch(yard, { finish: 'aluminium', color: '#8f9193' }), ring(-0.1), high + 0.012); } return; }
   const sunk = Math.max(0, hole.head - high), { part } = b;

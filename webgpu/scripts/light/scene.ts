@@ -1,4 +1,5 @@
-import { FINISHES, SPECS } from '../../src/rendering/materials/finishes';
+import { POOL_LAMP } from '../../src/core/photometry';
+import { FINISHES, SPECS, kept } from '../../src/rendering/materials/finishes';
 import { kelvinToLinear, luminance, sunAt, type Rgb } from '../../src/scene/atmosphere';
 import { linear } from '../../src/scene/foliage/color';
 import { speciesFor, speciesInfo } from '../../src/scene/foliage/species';
@@ -8,8 +9,10 @@ import { lotMesh } from '../../src/scene/landscape/lotMesh';
 import type { HomePlan, Luminaire, LotPlan, PackedBatch } from '../../src/scene/plan';
 import { SETUP } from '../../src/scene/portals';
 import { printAt } from '../../src/scene/prints/places';
+import { builtInto, groundNormal } from '../../src/scene/groundNormal';
 import { createGround } from '../../src/scene/terrain';
 import { layoutOf, type Grid } from '../../src/light/layout';
+import { placesWithin, type Within } from './fit';
 import { CELLS } from './sky';
 import { CHARTED, CLOTH, LAND, MIRROR, THIN, TRIANGLE, Tracer, type Obstacles } from './tracer';
 import { growTree } from './tree';
@@ -34,24 +37,23 @@ export interface Scene extends Obstacles {
   /** Per corner of a triangle: texels across and up in the atlas, or the corner's own point. */ places: Float32Array;
   points: number; at: Float32Array; facing: Float32Array; marks: Uint8Array; /** Per point on a mesh the way along its surface to the middle of its triangles; nothing for others. */ inward: Float32Array; /** Light a point gives back, 0-1 per color, and the lamplight it gives off by itself. */ albedo: Float32Array; glow: Float32Array;
   width: number; /** The point of every texel of the atlas, or -1. */ texels: Int32Array; /** x, y, width and height of each chart, and the point of each vertex that has none. */ slots: Int32Array; vertices: Int32Array[];
-  grid: Grid; ground: number; /** Per place of the grid the point on top of what grows there, or -1. */ canopy: Int32Array; crowned: number; /** Points that stand for level ground far from the home and for the cells of the sky, then those on surfaces whose light is not kept. */ open: number; sky: number; unseen: number;
+  /** Points within the faces of meshes, right after those at their corners. */ within: Within; grid: Grid; ground: number; /** Places of the grid where nobody sees the ground. */ built: Uint8Array; /** The lot is not level, so that walls stand in soil. */ lies: boolean; /** Per place of the grid the point on top of what grows there, or -1. */ canopy: Int32Array; crowned: number; /** Points that stand for level ground far from the home and for the cells of the sky, then those on surfaces whose light is not kept. */ open: number; sky: number; unseen: number;
   lamps: Float32Array; suns: Float32Array; /** How kinds of lamps shine by the cosine of the way, and per kind: 1 where up and down are alike, 2 for a fire. */ curves: Float32Array; kinds: Uint8Array;
   /** `WINDOW` numbers each: middle, the way out, along its width and its height, half of both. */ windows: Float32Array;
 }
 
 const COVERS: Readonly<Record<LotPlan['cover'], Finish>> = { lawn: 'lawn', meadow: 'meadow', forest: 'forestFloor', desert: 'desertGround', gravel: 'gravel', urban: 'pavers' };
 const BEYOND: Readonly<Record<LotPlan['context'], Finish>> = { suburb: 'lawn', waterfront: 'lawn', city: 'asphalt', rural: 'meadow', forest: 'forestFloor', desert: 'desertGround', hillside: 'meadow' };
-/** Metres around a lot where rays can meet its land, small plants and trees; past them it is level and open. */
+/** Metres around a level lot where rays can meet its land, and around any where they meet small plants and trees; past them it is level and open. A lot on a slope has hills around it, which count as far as they go. */
 const NEARBY = 40, PLANTED = 25, WOODED = 150;
 /** Metres above the ground: a crown that begins lower belongs to what grows there, a higher one stands over it. */
 const LOWEST = 1;
 /** Shares of light that clear and frosted glass let through. */
-const THROUGH = { glass: 0.88, frosted: 0.6 } as const;
+const THROUGH = { glass: 0.88, frosted: 0.6, milky: 0.7 } as const;
 /** Numbers per crown: middle, 1 / radii, how dense, its point. */
 const CROWN = 8;
 /** Candela per square metre of what glows by itself, times its paint, as HomeMaterials draws it. */
 const NITS = { screen: 160, led: 900, cove: 1500 } as const;
-const POOL_LAMP = { lumens: 1500, color: [0.42, 0.88, 1] } as const;
 
 /** Leaves, blades and stones also mirror a little of the sky from their surface, whatever their color. */
 const glossy = (color: readonly number[]): Rgb => color.map((c) => Math.min(0.9, c + 0.03)) as unknown as Rgb;
@@ -71,7 +73,7 @@ function albedoOf(batch: PackedBatch, v: number, prints: HomePlan['prints']): Rg
 /** Average color of a vertex as light sees it. */
 function colorOf(batch: PackedBatch, v: number, prints: HomePlan['prints']): Rgb {
   if (batch.kind === 'mirror') return [0.92, 0.93, 0.92];
-  const paint = [0, 1, 2].map((k) => (batch.tints[v * 4 + k]! / 255) ** 2 * 4), own = batch.tints[v * 4 + 3]! & 64 ? [1, 1, 1] : SPECS[FINISHES[finishPart(batch.normals[v * 4 + 3]!)]!].color;
+  const finish = FINISHES[finishPart(batch.normals[v * 4 + 3]!)]!, absolute = (batch.tints[v * 4 + 3]! & 64) > 0, told = [0, 1, 2].map((k) => (batch.tints[v * 4 + k]! / 255) ** 2 * 4) as unknown as Rgb, paint = absolute ? kept(told, finish) : told, own = absolute ? [1, 1, 1] : SPECS[finish].color;
   const print = batch.kind === 'print' ? printAt(prints, batch.uvs[v * 2]!, batch.uvs[v * 2 + 1]!)?.colors.map(linear) : undefined, drawn = print?.length ? [0, 1, 2].map((k) => print.reduce((sum, c) => sum + c[k]!, 0) / print.length) : [1, 1, 1];
   return [0, 1, 2].map((k) => Math.min(0.92, paint[k]! * (print?.length ? drawn[k]! : own[k]!))) as unknown as Rgb;
 }
@@ -94,7 +96,7 @@ export function buildScene(plan: HomePlan): Scene {
   };
   const patches = new Map<number, { from: number[]; corners: number[] }>();
   batches.forEach(({ kind, indices }, b) => {
-    if (kind === 'flame') return;
+    if (kind === 'flame' || kind === 'mist') return;
     for (let i = 0; i < indices.length; i += 3) {
       const c = chartOf(b, i);
       if (c < 1) continue;
@@ -171,15 +173,19 @@ export function buildScene(plan: HomePlan): Scene {
       return made;
     }));
   });
+  const within = placesWithin(batches, vertices, (b, v, at, normal) => { const batch = batches[b]!; return add(at, normal, albedoOf(batch, v, plan.prints), glowOf(batch, v), markOf(batch)); });
 
-  // Level ground over the lot, then the tops of what grows there, one point for each crown, for the open land and for each cell of the sky.
+  // The ground of the lot, then the tops of what grows there, one point for each crown, for the open land and for each cell of the sky.
   const { ground: land } = plan, height = createGround(land), box = land.kind === 'lot' ? { x: -land.w / 2 - 2, z: -land.d / 2 - 2, w: land.w + 4, d: land.d + 4 } : { x: plan.bounds.min[0] - 10, z: plan.bounds.min[2] - 10, w: plan.bounds.max[0] - plan.bounds.min[0] + 20, d: plan.bounds.max[2] - plan.bounds.min[2] + 20 };
-  const step = 0.25, grid: Grid = { x: box.x, z: box.z, step, columns: Math.ceil(box.w / step) + 1, rows: Math.ceil(box.d / step) + 1 }, ground = marks.length;
+  const step = 0.25, grid: Grid = { x: box.x, z: box.z, step, columns: Math.ceil(box.w / step) + 1, rows: Math.ceil(box.d / step) + 1 }, ground = marks.length, lies = land.kind === 'lot' && land.land !== undefined, near = lies ? Infinity : NEARBY;
   const covering = glossy(SPECS[land.kind === 'lot' ? COVERS[land.cover] : 'ground'].color), beyond = glossy(SPECS[land.kind === 'lot' ? BEYOND[land.context] : 'ground'].color), watery = land.kind === 'lot' ? land.cuts.filter((c) => c.water).map((c) => c.water!.level) : [land.seaLevel];
+  // Snow gives most of the light back.
+  const snowed = land.kind === 'lot' && (land.winter?.snow ?? 0) > 0.03 ? glossy([0.84, 0.86, 0.89]) : null;
   for (let j = 0; j < grid.rows; j++) for (let i = 0; i < grid.columns; i++) {
     const x = grid.x + i * step, z = grid.z + j * step, y = height(x, z), over = land.kind === 'lot' && (Math.abs(x) > land.w / 2 || Math.abs(z) > land.d / 2);
-    add([x, y + 0.04, z], [0, 1, 0], watery.some((level) => y < level - 0.05) ? [0.03, 0.05, 0.06] : over ? beyond : covering);
+    add([x, y + 0.04, z], lies ? groundNormal(height, x, z, step) : [0, 1, 0], watery.some((level) => y < level - 0.05) ? [0.03, 0.05, 0.06] : snowed ?? (over ? beyond : covering));
   }
+  const buried = builtInto(land), built = Uint8Array.from({ length: marks.length - ground }, (_, i) => (buried?.(grid.x + i % grid.columns * step, grid.z + Math.floor(i / grid.columns) * step) ? 1 : 0));
   const crowns: number[] = [], leaves: Rgb[] = [], tops = new Float32Array(grid.columns * grid.rows).fill(-Infinity);
   /** Raises the top of what grows over a place. It counts a little beyond a plant's edge, where its leaves reach. */
   const cover = (x: number, z: number, wide: number, middle: number, up: number): void => {
@@ -193,8 +199,8 @@ export function buildScene(plan: HomePlan): Scene {
     const species = speciesFor(name) ?? 'viburnum', info = speciesInfo(species);
     const near = info.kind === 'tree' ? WOODED : PLANTED;
     if (info.kind === 'climber' || x < box.x - near || x > box.x + box.w + near || z < box.z - near || z > box.z + box.d + near) continue;
-    const foot = y ?? height(x, z), hedge = info.kind === 'hedge', wide = Math.max(0.05, (hedge ? 0.7 : info.spread * (spread ?? tall / info.height)) / 2), palm = species === 'palm' || species === 'fan-palm', tree = info.kind === 'tree';
-    const middle = foot + tall * (palm ? 0.9 : tree ? 0.62 : 0.5), up = tall * (palm ? 0.14 : tree ? 0.4 : 0.55), color = glossy(linear(leaf ?? info.leaf).map((c) => c * tone * 0.5));
+    const foot = y ?? height(x, z), hedge = info.kind === 'hedge', wide = Math.max(0.05, (hedge ? 0.7 : info.spread * (spread ?? tall / info.height)) / 2), palm = species.endsWith('palm'), tree = info.kind === 'tree';
+    const high = species === 'old-oak', middle = foot + tall * (palm ? 0.9 : high ? 0.73 : tree ? 0.62 : 0.5), up = tall * (palm ? 0.14 : high ? 0.28 : tree ? 0.4 : 0.55), color = glossy(linear(leaf ?? info.leaf).map((c) => c * tone * 0.5));
     crowns.push(x, middle, z, 1 / wide, 1 / up, 1 / wide, (tree ? palm ? 1.1 : 1.9 : hedge ? 5 : info.kind === 'shrub' ? 2.6 : 1.4) / (2 * wide), -1); leaves.push(color);
     // Low plants stand in the shade of their neighbors and of trees, but not in their own. The lowest leaves of a tall tree do.
     if (middle - up < foot + LOWEST) cover(x, z, wide, middle, up); else cover(x, z, wide, foot + LOWEST, 0);
@@ -208,7 +214,7 @@ export function buildScene(plan: HomePlan): Scene {
   // Streets, the houses next door and other plain faces have no light on file, but they give some back: from halfway between each corner and the middle of the face.
   const unseen = marks.length, plain = batches.map((batch, b) => {
     const { kind, positions, normals, indices } = batch, own = new Int32Array(positions.length / 3).fill(-1), middle = new Float64Array(own.length * 4);
-    if (kind === 'flame' || kind === 'glow' || kind === 'lens' || kind === 'glass' || kind === 'frosted') return own;
+    if (kind === 'flame' || kind === 'glow' || kind === 'mist' || kind === 'lens' || kind in THROUGH) return own;
     for (let i = 0; i < indices.length; i += 3) {
       if (chartOf(b, i) > 0 || vertices[b]![indices[i]!]! >= 0) continue;
       const t = [indices[i]!, indices[i + 1]!, indices[i + 2]!], [p, q, r] = t.map((v) => [positions[v * 3]!, positions[v * 3 + 1]!, positions[v * 3 + 2]!]) as unknown as [Vec3, Vec3, Vec3], area = Math.hypot(...cross([q[0] - p[0], q[1] - p[1], q[2] - p[2]], [r[0] - p[0], r[1] - p[1], r[2] - p[2]]));
@@ -223,14 +229,14 @@ export function buildScene(plan: HomePlan): Scene {
   let shell = 0;
   batches.forEach((batch, b) => {
     const { kind, positions, indices } = batch, gone = batch.ranges.filter(({ part }) => part === SETUP);
-    if (kind === 'flame' || kind === 'glow' || kind === 'lens') return;
-    const clear = kind === 'glass' || kind === 'frosted', count = positions.length / 3, joined = Int32Array.from({ length: count }, (_, i) => i), root = (v: number): number => { let r = v; while (joined[r] !== r) r = joined[r] = joined[joined[r]!]!; return r; };
+    if (kind === 'flame' || kind === 'glow' || kind === 'mist' || kind === 'lens') return;
+    const clear = kind in THROUGH, count = positions.length / 3, joined = Int32Array.from({ length: count }, (_, i) => i), root = (v: number): number => { let r = v; while (joined[r] !== r) r = joined[r] = joined[joined[r]!]!; return r; };
     if (!clear) for (let i = 0; i < indices.length; i += 3) { const r = root(indices[i]!); joined[root(indices[i + 1]!)] = r; joined[root(indices[i + 2]!)] = r; }
     for (let i = 0; i < indices.length; i += 3) {
       const [p, q, r] = [indices[i]!, indices[i + 1]!, indices[i + 2]!], corner = [0, 1, 2].map((a) => positions[p * 3 + a]!), e = [0, 1, 2].map((a) => positions[q * 3 + a]! - corner[a]!) as unknown as Vec3, f = [0, 1, 2].map((a) => positions[r * 3 + a]! - corner[a]!) as unknown as Vec3;
       // What lies about only while the Core is set up casts no shade on the days after.
       if (Math.hypot(...cross(e, f)) < 1e-10 || gone.some(({ start, count }) => i >= start && i < start + count)) continue;
-      if (clear) { panes.push(...corner, ...e, ...f); through.push(THROUGH[kind]); continue; }
+      if (clear) { panes.push(...corner, ...e, ...f); through.push(THROUGH[kind as keyof typeof THROUGH]); continue; }
       const chart = chartOf(b, i), charted = chart > 0, limit = (v: number, from: number, size: number): number => Math.min(from + size - 1.001, Math.max(from + 0.001, v));
       solid.push(...corner, ...e, ...f);
       flags.push((kind === 'thin' ? THIN : kind === 'shade' ? CLOTH : kind === 'mirror' ? MIRROR : 0) | (charted ? CHARTED : 0));
@@ -246,12 +252,18 @@ export function buildScene(plan: HomePlan): Scene {
   const lay = (positions: Float32Array, indices: Uint32Array): void => {
     for (let i = 0; i < indices.length; i += 3) {
       const t = [0, 1, 2].map((j) => indices[i + j]!), x = t.map((v) => positions[v * 3]!), z = t.map((v) => positions[v * 3 + 2]!);
-      if (Math.min(...x) > box.x + box.w + NEARBY || Math.max(...x) < box.x - NEARBY || Math.min(...z) > box.z + box.d + NEARBY || Math.max(...z) < box.z - NEARBY) continue;
+      if (Math.min(...x) > box.x + box.w + near || Math.max(...x) < box.x - near || Math.min(...z) > box.z + box.d + near || Math.max(...z) < box.z - near) continue;
       const y = t.map((v) => positions[v * 3 + 1]!);
       solid.push(x[0]!, y[0]!, z[0]!, x[1]! - x[0]!, y[1]! - y[0]!, z[1]! - z[0]!, x[2]! - x[0]!, y[2]! - y[0]!, z[2]! - z[0]!); flags.push(LAND); pores.push(0); shells.push(-1); places.push(0, 0, 0, 0, 0, 0);
     }
   };
-  if (land.kind === 'lot') { const mesh = lotMesh(land); lay(mesh.positions, mesh.lot); lay(mesh.positions, mesh.beyond); }
+  /** Soil under all of the land. A ray that goes down inside a hill would find nothing, and be taken for one that ends on open land in full daylight. This sheet faces down, so from above it is the back of something. */
+  const bury = (positions: Float32Array): void => {
+    let [low, wide] = [0, 0];
+    for (let v = 0; v < positions.length; v += 3) { low = Math.min(low, positions[v + 1]!); wide = Math.max(wide, Math.abs(positions[v]!), Math.abs(positions[v + 2]!)); }
+    lay(Float32Array.from([-wide, low - 1, -wide, 3 * wide, low - 1, -wide, -wide, low - 1, 3 * wide]), Uint32Array.from([0, 1, 2]));
+  };
+  if (land.kind === 'lot') { const mesh = lotMesh(land); lay(mesh.positions, mesh.lot); lay(mesh.positions, mesh.beyond); if (lies) bury(mesh.positions); }
   else {
     const n = 176, cx = box.x + box.w / 2, cz = box.z + box.d / 2, warp = (i: number): number => Math.sinh((i / n * 2 - 1) * 5.4) / Math.sinh(5.4) * 1300, positions = new Float32Array((n + 1) ** 2 * 3), indices: number[] = [];
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = cx + warp(i), z = cz + warp(j), a = j * (n + 1) + i, b = a + n + 1; positions.set([x, height(x, z), z], a * 3); if (i < n && j < n) indices.push(a, b, a + 1, a + 1, b, b + 1); }
@@ -272,7 +284,7 @@ export function buildScene(plan: HomePlan): Scene {
 
   const suns = Float32Array.from(HOURS.flatMap((hour) => sunAt(hour).direction)), lamps = hang(plan, obstacles, shells, warm);
   const windows = Float32Array.from(plan.glazing.flatMap(({ center, outward, width: wide, height: high }) => { const u = unit(cross(Math.abs(outward[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], outward)); return [...center, ...outward, ...u, ...cross(outward, u), wide / 2, high / 2, 0, 0]; }));
-  return { ...obstacles, windows, places: sorted(new Float32Array(count * 6), places, 6, order), points: marks.length, at: Float32Array.from(at), facing: Float32Array.from(facing), marks: Uint8Array.from(marks), inward: Float32Array.from({ length: marks.length * 3 }, (_, i) => inward[i] ?? 0), albedo: Float32Array.from(albedo), glow: Float32Array.from(glow), width, texels, slots, vertices, grid, ground, canopy, crowned, open, sky, unseen, lamps, suns, curves: Float32Array.from(KINDS.flatMap((kind) => Array.from({ length: CURVE + 2 }, (_, i) => LAMP_KINDS[kind].curve(Math.min(1, i / CURVE))))), kinds: Uint8Array.from(KINDS, (kind) => (kind === 'pendant' || kind === 'shade' ? 1 : 0) | (kind === 'fire' ? 2 : 0)) };
+  return { ...obstacles, windows, places: sorted(new Float32Array(count * 6), places, 6, order), points: marks.length, at: Float32Array.from(at), facing: Float32Array.from(facing), marks: Uint8Array.from(marks), inward: Float32Array.from({ length: marks.length * 3 }, (_, i) => inward[i] ?? 0), albedo: Float32Array.from(albedo), glow: Float32Array.from(glow), width, texels, slots, vertices, within, grid, ground, built, lies, canopy, crowned, open, sky, unseen, lamps, suns, curves: Float32Array.from(KINDS.flatMap((kind) => Array.from({ length: CURVE + 2 }, (_, i) => LAMP_KINDS[kind].curve(Math.min(1, i / CURVE))))), kinds: Uint8Array.from(KINDS, (kind) => (kind === 'pendant' || kind === 'shade' ? 1 : 0) | (kind === 'fire' ? 2 : 0)) };
 }
 
 const KINDS = Object.keys(LAMP_KINDS) as Luminaire['kind'][];

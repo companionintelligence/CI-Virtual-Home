@@ -2,17 +2,18 @@ import { contains, type House, type HouseLevel, type HouseRoom } from '../contex
 import { SLAB } from '../metric';
 import { dropOf } from '../roofs/lining';
 import { roofsOf, within } from '../roofs/model';
-import { underRoof } from '../roofs/placed';
+import { capOf, underRoof } from '../roofs/placed';
 import { Interior } from '../shell/interior';
 import { underBay } from './bay';
 
 const air = new WeakMap<HouseLevel, Interior>();
 /** Height of the ceiling over a point of a room: its own, the slope of the roof, or the ceiling of the storey above where the floor between is open. */
 export function ceilingOver(house: House, room: HouseRoom, x: number, z: number): number {
-  const { level, spec: { ceiling } } = room;
+  const { level } = room;
   if (underRoof(room)) {
-    const under = roofsOf(house).filter((m) => within(m.over, x, z, 1e-6) && m.plate > room.floor + 0.3).map((m) => m.top(x, z) - dropOf(m));
-    if (under.length > 0) return Math.min(Math.max(...under), ceiling?.kind === 'glass' ? Infinity : level.spec.knee !== undefined ? room.ceiling : room.ceiling + (ceiling?.rise ?? 1.1));
+    // The roof of a taller part of the house, whose wall and eaves reach over a wing beside it, is not the ceiling there.
+    const over = roofsOf(house).filter((m) => within(m.over, x, z, 1e-6) && m.plate > room.floor + 0.3), low = Math.min(...over.map((m) => m.plate)), under = over.filter((m) => m.plate < low + 1.5).map((m) => m.top(x, z) - dropOf(m));
+    if (under.length > 0) return Math.min(Math.max(...under), capOf(room));
   }
   let inside = air.get(level);
   if (!inside) { inside = new Interior(house, level); air.set(level, inside); }

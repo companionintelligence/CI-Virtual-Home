@@ -28,7 +28,7 @@ export function shadeWithin({ b }: House, [x0, y0, z0]: Vec3, [x1, y1, z1]: Vec3
 }
 
 /** How high the space under the roofs over a storey reaches at a point. */
-function underRoofs(house: House, level: HouseLevel, x: number, z: number): number {
+export function underRoofs(house: House, level: HouseLevel, x: number, z: number): number {
   const over = roofsOf(house).filter((m) => !m.beam && m.type !== 'flat' && m.plate > level.floor - 0.3 && within(m.over, x, z)).map((m) => m.under(x, z) - 0.1);
   return over.length > 0 ? Math.max(...over) : level.ceiling;
 }
@@ -78,19 +78,21 @@ export function divideBays(house: House, interior: Interior): void {
 export function closeOutside(house: House, lit: readonly HouseRoom[]): void {
   const { b } = house;
   for (const run of house.runs) {
-    const { level } = run, along = lengthwise(run.side), holes = house.holes.filter((h) => h.run === run || (h.beyond?.level === level && lengthwise(h.run.side) === along && Math.abs(h.run.line - run.line) < 0.02)), spans = (rects: readonly Rect[]): number[] => rects.flatMap((r) => (along === 'x' ? [r.x, r.x + r.w] : [r.z, r.z + r.d])).filter((u) => u > run.from + 0.01 && u < run.to - 0.01);
+    if (run.level.spec.lookout) continue;
+    const { level } = run, along = lengthwise(run.side), holes = house.holes.filter((h) => h.run === run || ((h.beyond?.level === level || h.also === level) && lengthwise(h.run.side) === along && Math.abs(h.run.line - run.line) < 0.02)), spans = (rects: readonly Rect[]): number[] => rects.flatMap((r) => (along === 'x' ? [r.x, r.x + r.w] : [r.z, r.z + r.d])).filter((u) => u > run.from + 0.01 && u < run.to - 0.01);
     const edges = spans(level.spec.footprint), tops = [run.from, ...edges, run.to].flatMap((u) => [topAt(run, u - 0.005), topAt(run, u + 0.005)]), foot = level.floor - SLAB, top = Math.max(...tops), [before, after] = ends(house, run, 0, WALL_OUT);
     // Over a room below with such slots, the wall begins above them.
     const under = lit.filter((r) => Math.abs(r.ceiling - foot) < 1e-3).map((r) => r.bounds), over = (u: number): boolean => { const [x, , z] = wallPoint(run, u, 0); return under.some((r) => contains(r, x, z, 0.02)); };
-    const us = cuts([before, after, ...edges, ...spans(under), ...holes.flatMap((h) => [h.at - h.w / 2, h.at + h.w / 2])], before, after), ys = cuts([foot, ...(under.length > 0 ? [foot + SLOT_SPACE] : []), ...tops, ...holes.flatMap((h) => [h.sill, h.head])], foot, top);
+    const us = cuts([before, after, ...edges, ...spans(under), ...holes.flatMap((h) => [h.at - h.w / 2, h.at + h.w / 2])], before, after), ys = cuts([foot, ...(house.land ? [level.floor] : []), ...(under.length > 0 ? [foot + SLOT_SPACE] : []), ...tops, ...holes.flatMap((h) => [h.sill, h.head])], foot, top);
     const open = (u: number, y: number, walk: boolean): boolean => y > topAt(run, u) || holes.some((h) => Math.abs(u - h.at) < h.w / 2 && y > h.sill && y < h.head && (!walk || h.kind === 'door' || h.kind === 'slider' || h.kind === 'bay'));
-    const box = (u0: number, u1: number, y0: number, y1: number, inner = WALL_IN): [Vec3, Vec3] => { const p = wallPoint(run, u0, y0, -inner), q = wallPoint(run, u1, y1, holes.some((h) => h.beyond) ? WALL_IN : WALL_OUT); return [p.map((v, k) => Math.min(v, q[k]!)) as unknown as Vec3, p.map((v, k) => Math.max(v, q[k]!)) as unknown as Vec3]; };
+    const box = (u0: number, u1: number, y0: number, y1: number, inner = WALL_IN, outer = WALL_OUT): [Vec3, Vec3] => { const p = wallPoint(run, u0, y0, -inner), q = wallPoint(run, u1, y1, holes.some((h) => h.beyond) ? WALL_IN : outer); return [p.map((v, k) => Math.min(v, q[k]!)) as unknown as Vec3, p.map((v, k) => Math.max(v, q[k]!)) as unknown as Vec3]; };
     // Under a gable of glass a low strip of wall stays clear of the room, where it would pass for the end of a ceiling with nothing to see over it.
     const [face0, , face1] = wallPoint(run, 0, 0, WALL_OUT), glazed = roofsOf(house).some((m) => m.roof.gableGlass?.includes(run.side) && m.carriers.some((v) => v.level === level) && Math.abs(edgeOf(m.walls, run.side) - (along === 'x' ? face1 : face0)) < 0.05);
     // The sheet stands on the wall's line, where those of its neighbors meet it and neither this storey's rooms nor those beside it reach.
     for (const { u0, u1, v0, v1 } of blocks(us, ys, (u, y) => !open(u, y, false) && !(y < foot + SLOT_SPACE && over(u)))) {
       const a = Math.max(u0, run.from), z = Math.min(u1, run.to);
-      b.occluder(...box(u0, u1, v0, v1, glazed ? WALL_IN - 0.03 : WALL_IN));
+      // The base of a wall lies a little behind its face. On a slope one sees much of it, and a box before it would keep all light away.
+      b.occluder(...box(u0, u1, v0, v1, glazed ? WALL_IN - 0.03 : WALL_IN, house.land && v1 < level.floor + 0.01 ? WALL_OUT - 0.03 : WALL_OUT));
       if (z - a > 1e-3) shadeWithin(house, ...box(a, z, v0, v1), lengthwise(run.side) === 'x' ? 'z' : 'x', run.line);
     }
     for (const { u0, u1, v0, v1 } of blocks(us, ys, (u, y) => !open(u, y, true))) b.collider(...box(u0, u1, v0, v1));

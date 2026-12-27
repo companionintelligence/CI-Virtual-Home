@@ -1,6 +1,7 @@
 // The apps: their name in our catalogue, the store's own label for them, and their real logo and screenshot.
 import { costNote, disclosure as privacyLabel, listing, priceLine } from '../../../assets/story/app-stories.ts';
 import type { Listing } from '../../../assets/story/app-stories.ts';
+import { mayShow } from '../../../assets/story/store-now.mjs';
 import type { AppMedia, CiShot, MediaManifest, MediaShot } from '../../../scripts/story/lib/media.mts';
 import { readJson } from './repo.ts';
 
@@ -11,7 +12,7 @@ interface CatalogApp { id: string; name: string; kind?: string; replaces?: strin
 export const catalog: ReadonlyMap<string, CatalogApp> =
   new Map(readJson<{ apps: CatalogApp[] }>('content/story/catalog-apps.json').apps.map(a => [a.id, a]));
 const feed = readJson<{ checked: string; apps: Listing[] }>('content/story/hub-listings.json');
-export const listings: ReadonlyMap<string, Listing> = new Map(feed.apps.map(a => [a.id, a]));
+export const listings: ReadonlyMap<string, Listing> = new Map(feed.apps.filter(a => mayShow(a.id)).map(a => [a.id, a]));
 export const checked: string = feed.checked;
 export const media = readJson<MediaManifest>('content/story/app-media.json');
 

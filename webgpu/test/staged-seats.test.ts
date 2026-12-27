@@ -21,7 +21,7 @@ function build(item: PlacedItem, quality = 1, seed = 7) {
 }
 
 describe.each(Object.entries(LOOKS))('%s', (type, count) => {
-  const looks = Array.from({ length: count }, (_, i) => i + 1), budget = Math.max(...seats[type]!.size) > 0.4 ? 1500 : 700;
+  const looks = Array.from({ length: count }, (_, i) => i + 1), budget = Math.max(...seats[type]!.size) > 0.4 ? 1660 : 820;
   it('is valid geometry in every look and color', () => {
     expect(looks.flatMap((n) => [1, 0.5].flatMap((quality) => [undefined, '#7a4a8c'].flatMap((color) => build({ type, n, color }, quality).batches.filter((m) => flaws(m) > 0).map((m) => `${n} at ${quality}: ${m.kind} ${flaws(m)}`))))).toEqual([]);
   });

@@ -13,7 +13,7 @@ const LEAFY: Look = { shape: 'leaf', bend: 0.45, fold: 0.34, lean: 0.45, gloss: 
 export const domed = (n: number, i: number, from = 0): Vec3 => { const y = from + (1 - from) * (1 - (i + 0.5) / n), r = Math.sqrt(1 - y * y), a = i * GOLDEN; return [r * Math.cos(a), y, r * Math.sin(a)]; };
 
 /** A shrub that branches from the ground into a mound of clumps. With `twigs` its body is made of those, and the leaves only lie over them up close. */
-function mound(s: Sprout, { height, spread, clumps: n, clump, foliage, twigs: cards, base = 0.12, stems = 5 }: { height: number; spread: number; clumps: number; clump: number; base?: number; stems?: number; foliage: Omit<Leafage, 'heart'>; twigs?: Omit<Twigs, 'heart'> }): Clump[] {
+export function mound(s: Sprout, { height, spread, clumps: n, clump, foliage, twigs: cards, base = 0.12, stems = 5 }: { height: number; spread: number; clumps: number; clump: number; base?: number; stems?: number; foliage: Omit<Leafage, 'heart'>; twigs?: Omit<Twigs, 'heart'> }): Clump[] {
   // Sprigs stand out from their clumps, so the clumps end that much before the shrub does.
   const lump = new PlaneNoise(Math.floor(s.random() * 1e6)), out = cards ? 0.04 : foliage.length * (foliage.perSprig * 0.2 + 0.4), r = Math.max(clump * 0.7, spread / 2 - clump * 0.7 - out), top = height - clump * 0.72 - out * 0.7, clumps: Clump[] = [];
   for (let i = 0; i < n; i++) { const d = domed(n, i, -0.25), k = (0.82 + 0.36 * lump.fbm(d[0] * 1.7 + 4, d[2] * 1.7 + d[1], 2)) * (i % 5 === 4 ? 0.5 : 1); clumps.push({ at: [d[0] * r * k, base * height + Math.max(0, d[1] + 0.25) / 1.25 * (top - base * height) * (0.9 + 0.1 * k), d[2] * r * k], radius: scale([clump, clump * 0.86, clump], s.span(0.82, 1.18)) }); }
@@ -47,7 +47,7 @@ const BALL: Look = { ...HEAD, root: 1.62, base: [1.02, 1.06, 1.14] }, ROUNDED: L
 /** Where the twelve sides of a regular solid face, tilted so that none lies level. */
 const SIDES: readonly Vec3[] = [-1, 1].flatMap((p) => [-1, 1].flatMap((q): Vec3[] => { const k = 1.618034 * q; return [[0, p, k], [p, k, 0], [k, 0, p]]; })).map(([x, y, z]) => unit([x * 0.9 + y * 0.3, y * 0.95 - x * 0.3 + z * 0.1, z - y * 0.1]));
 /** One cluster of small flowers of a head, seen from outside. */
-function mounted(s: Sprout, at: Vec3, face: Vec3, r: number, tint: Rgb, shade: number): void {
+export function mounted(s: Sprout, at: Vec3, face: Vec3, r: number, tint: Rgb, shade: number): void {
   const a = s.random() * TAU, side = unit(cross(face, Math.abs(face[1]) > 0.9 ? [1, 0, 0] : UP)), dir = add(scale(side, Math.cos(a)), scale(cross(side, face), Math.sin(a)));
   s.blade(subtract(at, scale(dir, r)), dir, face, r * 2, r * 2, HEAD, tint, shade, face);
 }
@@ -252,16 +252,17 @@ export function rose(s: Sprout): void {
 }
 
 /** Fleshy pointed leaves in a rosette. */
-export function agave(s: Sprout): void {
+export function agave(s: Sprout): void { agaves(s, 1); }
+export function agaves(s: Sprout, big: number): void {
   const n = 34;
   for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n, a = i * GOLDEN, rise = 0.12 + 1.28 * t ** 0.8, out: Vec3 = [Math.cos(a), 0, Math.sin(a)], dir = unit([out[0] * Math.cos(rise), Math.sin(rise), out[2] * Math.cos(rise)]), up = unit([-out[0] * Math.sin(rise), Math.cos(rise), -out[2] * Math.sin(rise)]), l = (0.56 + 0.1 * t) * s.span(0.92, 1.06), w = 0.13 - 0.045 * t, at: Vec3 = [out[0] * 0.05 * (1 - t), 0.05 + 0.1 * t, out[2] * 0.05 * (1 - t)], tone = s.span(0.9, 1.08), bend = 0.45 - 0.6 * (1 - t);
+    const t = (i + 0.5) / n, a = i * GOLDEN, rise = 0.12 + 1.28 * t ** 0.8, out: Vec3 = [Math.cos(a), 0, Math.sin(a)], dir = unit([out[0] * Math.cos(rise), Math.sin(rise), out[2] * Math.cos(rise)]), up = unit([-out[0] * Math.sin(rise), Math.cos(rise), -out[2] * Math.sin(rise)]), l = big * (0.56 + 0.1 * t) * s.span(0.92, 1.06), w = big * (0.13 - 0.045 * t), at: Vec3 = [big * out[0] * 0.05 * (1 - t), big * (0.05 + 0.1 * t), big * out[2] * 0.05 * (1 - t)], tone = s.span(0.9, 1.08), bend = 0.45 - 0.6 * (1 - t);
     s.blade(at, dir, up, l, w, { shape: 'fleshy', bend, fold: 0.5, lean: 0.12, gloss: 0.42, through: 0.06, sway: [0, 0.002], root: 0.6, base: [1.1, 1.08, 0.95] }, tinted(WHITE, tone), 0.72 + 0.28 * t, dir);
-    s.blade(add(at, scale(up, -0.02)), dir, scale(up, -1), l * 0.985, w * 0.9, { shape: 'fleshy', bend: -bend, fold: 0.2, lean: 0.12, gloss: 0.35, through: 0, sway: [0, 0.002], root: 0.35 }, tinted([0.86, 0.9, 0.92], tone), 0.6, scale(up, -1));
+    s.blade(add(at, scale(up, -0.02 * big)), dir, scale(up, -1), l * 0.985, w * 0.9, { shape: 'fleshy', bend: -bend, fold: 0.2, lean: 0.12, gloss: 0.35, through: 0, sway: [0, 0.002], root: 0.35 }, tinted([0.86, 0.9, 0.92], tone), 0.6, scale(up, -1));
     const c = Math.cos(bend), sn = Math.sin(bend), tip = Math.abs(bend) > 1e-3 ? add(at, add(scale(dir, l * sn / bend), scale(up, -l * (1 - c) / bend))) : add(at, scale(dir, l)), end = unit(subtract(scale(dir, c), scale(up, sn)));
     s.limb([add(tip, scale(end, -0.012)), add(tip, scale(end, 0.028))], [0.0035, 0.0006], [0.05, 0.025, 0.018], { sides: 4 });
     // Teeth along both margins.
-    for (let k = 0; k < 9; k++) for (const q of [1, -1]) { const f = 0.18 + 0.72 * k / 9, side = cross(dir, up), wide = w * 0.5 * (f < 0.5 ? 0.78 + 0.44 * f : 1 - (f - 0.5) * 1.35), b = bend * f, p = add(at, add(scale(dir, l * (Math.abs(bend) > 1e-3 ? Math.sin(b) / bend : f)), add(scale(up, -l * (Math.abs(bend) > 1e-3 ? (1 - Math.cos(b)) / bend : 0) + wide * 0.48), scale(side, q * wide * 0.88)))); s.blade(p, add(scale(side, q), scale(dir, 0.6)), up, 0.011, 0.007, { shape: 'spine', role: FIXED, through: 0, lean: 0.2, sway: [0, 0], fine: true }, [0.09, 0.045, 0.03]); }
+    for (let k = 0; k < 9; k++) for (const q of [1, -1]) { const f = 0.18 + 0.72 * k / 9, side = cross(dir, up), wide = w * 0.5 * (f < 0.5 ? 0.78 + 0.44 * f : 1 - (f - 0.5) * 1.35), b = bend * f, p = add(at, add(scale(dir, l * (Math.abs(bend) > 1e-3 ? Math.sin(b) / bend : f)), add(scale(up, -l * (Math.abs(bend) > 1e-3 ? (1 - Math.cos(b)) / bend : 0) + wide * 0.48), scale(side, q * wide * 0.88)))); s.blade(p, add(scale(side, q), scale(dir, 0.6)), up, 0.011 * big, 0.007 * big, { shape: 'spine', role: FIXED, through: 0, lean: 0.2, sway: [0, 0], fine: true }, [0.09, 0.045, 0.03]); }
   }
 }
 export function yucca(s: Sprout): void {

@@ -9,6 +9,11 @@ export interface Activity {
 /** Frames a second for a view in which only the leaves and the water move. */
 const AMBIENT = 30;
 
+/** Seconds after which a phone that nobody has touched may let its picture stand, or leaves in the wind would warm it for as long as the page is open. */
+const UNTOUCHED = 45;
+/** Whether all that moves by itself should come to rest. */
+export const mayRest = ({ mobile, headset }: { mobile: boolean; headset: boolean }, quiet: number): boolean => mobile && !headset && quiet > UNTOUCHED;
+
 /**
  * Draws only what is worth drawing: every frame while something changes, about thirty a second where the garden moves in front of a
  * resting camera, and none at all in a room where nothing does. The canvas keeps its last picture in between.

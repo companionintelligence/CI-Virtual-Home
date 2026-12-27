@@ -1,7 +1,7 @@
 import type { Brush, MeshBuilder, QuadOptions, Surface, Vec2, Vec3, Zone } from '../../geometry/MeshBuilder';
 import { whoseIs, type House, type HouseRoom } from '../context';
 import { WALL_IN } from '../metric';
-import { claddingSurface, floorSurface, lightnessOf } from '../surfaces';
+import { TIMBER, claddingSurface, floorSurface, lightnessOf } from '../surfaces';
 import type { Side } from '../../schema/HomeSpec';
 import { OUTWARD, onWall, reachOf, volumeAt, wallPoint, type WallHole } from '../walls';
 import { sidesOf, skinOf } from './inside';
@@ -27,7 +27,7 @@ export const traditional = (house: House): boolean => TRADITIONAL.test(house.spe
 export function fitOf(house: House, hole: WallHole): Fit {
   const { b, palette } = house, { opening, w, sill, head: top, run, beyond, kind } = hole, h = top - sill, transom = opening?.transom ?? 0, zone = hole.room?.zone ?? hole.yard, style = trimOf(house);
   const rise = opening?.head === 'arch' ? Math.min(w / 2, kind === 'window' ? h * 0.4 : transom > 0.2 ? transom : h - 2) : opening?.head === 'segmental' ? Math.min(0.26, Math.max(0.06, w * 0.13)) : 0;
-  const [x, , z] = wallPoint(run, hole.at, 0, -0.3), volume = volumeAt(run.level, x, z), cladding = volume?.material ?? run.level.spec.material ?? palette.cladding, boarded = BOARDED.has(claddingSurface(cladding).finish) || cladding === 'timber';
+  const [x, , z] = wallPoint(run, hole.at, 0, -0.3), volume = volumeAt(run.level, x, z), cladding = volume?.material ?? run.level.spec.material ?? palette.cladding, boarded = BOARDED.has(claddingSurface(cladding).finish) || TIMBER.has(cladding);
   const trim = run.level.spec.trimColor ?? palette.trim, frame = opening?.frame ?? (traditional(house) && lightnessOf(trim) > 0.6 ? trim : '#23262a');
   return {
     house, b, hole, w, h, head: headOf(w, h, rise), out: reachOf(hole), in: -WALL_IN, mid: beyond ? 0 : boarded ? 0.12 : 0.07, yard: hole.yard, zone, style, frame: { finish: 'paintedWood', color: frame }, board: { finish: 'paintedWood', color: trim }, trim: trimSurface(house), boarded,
@@ -43,6 +43,14 @@ export const onFace = ({ b, hole, out }: Fit, face: 'in' | 'out', build: () => v
 function piece({ b, hole: { run, at, sill } }: Fit, brush: Brush, points: readonly Vec3[], options: QuadOptions = {}): void {
   const way = run.side === 'S' || run.side === 'W' ? 1 : -1;
   b.polygon(brush, points.map(([x, y, z]) => wallPoint(run, at + way * x, sill + y, z)), options);
+}
+
+/** A face of the wall around a hole that is no rectangle, seen from outside or from the room; its pattern runs on from the wall beside it. */
+export const outward = (fit: Fit, brush: Brush, points: readonly Vec3[], hole: readonly Vec3[]): void => around(fit, brush, points, hole, false);
+export const inward = (fit: Fit, brush: Brush, points: readonly Vec3[], hole: readonly Vec3[]): void => around(fit, brush, points, hole, true);
+function around({ b, hole: { run, at, sill } }: Fit, brush: Brush, points: readonly Vec3[], hole: readonly Vec3[], back: boolean): void {
+  const way = run.side === 'S' || run.side === 'W' ? 1 : -1, put = (list: readonly Vec3[]): Vec3[] => { const out = list.map(([x, y, z]) => wallPoint(run, at + way * x, sill + y, z)); return back ? out.reverse() : out; };
+  b.polygon(brush, put(points), { holes: [put(hole)] });
 }
 
 const OPPOSITE: Record<Side, Side> = { N: 'S', S: 'N', E: 'W', W: 'E' };

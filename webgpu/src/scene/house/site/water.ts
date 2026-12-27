@@ -2,7 +2,10 @@ import type { Brush, MeshBuilder, Surface, Vec2, Vec3, Zone } from '../../geomet
 import { distanceToOutline, insideOutline } from '../../landscape/outline';
 import type { WaterPlan } from '../../plan';
 import { plantOf } from '../../foliage/species';
+import { HELD } from '../../landscape/land';
 import { SLAB } from '../metric';
+import type { Side } from '../types';
+import { OUTWARD } from '../walls';
 import { blend, lightnessOf, woodFinish } from '../surfaces';
 import { roofTopAt } from '../roofs';
 import { num, outlineOf, type Entry, type Garden } from './garden';
@@ -11,7 +14,7 @@ import type { Basin } from './raised';
 import { area, blob, box, centroid, clamp, difference, disc, gap, kidney, lengthOf, mix, noisyLoop, offsetLoop, overlapping, resample, ribbon, scatter, slab, toward, wound, type Outline } from './shapes';
 
 /** A body of water in the garden, sized before anything is cut out for it. */
-export interface Water extends Basin { kind: 'pool' | 'basin' | 'rill' | 'pond' | 'hottub' | 'turtle'; entry: Entry; surface: number; /** Straight sides, so it can have steps. */ straight: boolean; /** A shore of grass and stones instead of a rim. */ natural: boolean }
+export interface Water extends Basin { kind: 'pool' | 'basin' | 'rill' | 'pond' | 'hottub' | 'turtle'; entry: Entry; surface: number; /** Straight sides, so it can have steps. */ straight: boolean; /** A shore of grass and stones instead of a rim. */ natural: boolean; /** The edge that its water runs over: corner `p` to `q` of the outline, and the way out over it. */ spill?: { p: Vec2; q: Vec2; out: Vec2 } | undefined }
 
 const RIM = 0.055;
 /** How fast water takes red, green and blue out of the light, for every metre of it. */
@@ -28,7 +31,7 @@ export function planWaters(g: Garden): Water[] {
       const outline = wound(item.poly && item.poly.length > 2 ? outlineOf(item) : shape === 'kidney' ? kidney(at, w, d, rot) : shape === 'free' ? blob(g.random(i), at, w, d, rot, 0.1) : shape === 'round' ? disc(at, w / 2, d / 2, g.b.segments(48, 20)) : slab(at, w, d, rot)), [cx, cz] = centroid(outline), given = rimOf(g, entry, cx, cz), want = num(item.depth) ?? deep!;
       // Nothing can be dug into a flat roof: a pool on one stands on it, with its walls in sight.
       const roof = roofTopAt(g.house, cx, cz), on = roof !== null && roof > given - want && roof < given + 0.3 ? roof + 0.02 : -9, rim = given - on > 0.25 ? given : on + Math.min(want, 0.6), depth = clamp(Math.min(want, rim - Math.max(on, roofUnder(g, outline, rim) + 0.03)), 0.12, 2.4);
-      out.push({ entry, kind: rill ? 'rill' : shape === 'basin' ? 'basin' : 'pool', outline, rim, floor: rim - depth, surface: rim - (depth < 0.6 ? 0.045 : 0.06), straight: outline.length < 24, natural: false });
+      out.push({ entry, kind: rill ? 'rill' : shape === 'basin' ? 'basin' : 'pool', outline, rim, floor: rim - depth, surface: rim - (depth < 0.6 ? 0.045 : 0.06), straight: outline.length < 24, natural: false, spill: item.spill && !rill ? spillOf(outline, item.spill as Side) : undefined });
     } else if (item.type === 'pond') {
       const raw = item.poly && item.poly.length > 2 ? outlineOf(item) : disc(at, (item.w ?? 4) / 2, (item.d ?? 3) / 2, 40), natural = item.shape === 'organic' || (item.smooth !== undefined && item.smooth !== false) || !item.poly, rim = Math.min(...raw.map(([x, z]) => g.standAt(x, z, item.y))), r = box(raw);
       out.push({ entry, kind: 'pond', outline: natural ? noisyLoop(raw, g.random(i, 'shore'), clamp(Math.min(r.w, r.d) * 0.05, 0.05, 0.3), 2.6, 0.4) : wound(raw), rim, floor: rim - clamp(Math.min(r.w, r.d) * 0.16, 0.4, 0.9), surface: rim - (natural ? 0.11 : 0.07), straight: !natural, natural });
@@ -43,6 +46,37 @@ export function planWaters(g: Garden): Water[] {
   // The largest pool comes first: it is the one that gets a true mirror image, and light on the walls beside it.
   return out.sort((p, q) => rank(q) - rank(p));
 }
+/** The edge of a pool that faces a side the most. */
+function spillOf(outline: Outline, side: Side): NonNullable<Water['spill']> | undefined {
+  const [sx, , sz] = OUTWARD[side], ring = wound(outline), edges = ring.map((p, k) => { const q = ring[(k + 1) % ring.length]!, long = gap(p, q) || 1, out: Vec2 = [(q[1] - p[1]) / long, -(q[0] - p[0]) / long]; return { p, q, long, out }; }).filter((e) => e.long > 0.8);
+  return edges.filter((e) => e.out[0] * sx + e.out[1] * sz > 0.8).sort((a, c) => c.long - a.long)[0];
+}
+/** The strip that a spilling edge stands on. A terrace wall leaves it out: the pool's own wall takes its place. */
+export const spillStrip = ({ spill }: Water, more = 0): Outline | null => { if (!spill) return null; const { p, q, out: [ox, oz] } = spill, at = ([x, z]: Vec2, o: number): Vec2 => [x + ox * o, z + oz * o]; return [at(p, -0.1), at(q, -0.1), at(q, HELD + 0.12 + more), at(p, HELD + 0.12 + more)]; };
+/** Water that runs over the edge: a wall whose top lies just under the surface, wet on its outside, and the channel at its foot that catches it. */
+function spillOver(g: Garden, w: Water, zone: Zone, color: string, stone: string): void {
+  const { b, house } = g, { p, q, out } = w.spill!, long = gap(p, q), thick = HELD + 0.03, foot = Math.min(...[0.1, 0.5, 0.9].map((t) => { const [x, z] = toward(p, q, t); return house.landAt(x + out[0] * (thick + 0.35), z + out[1] * (thick + 0.35)); })), top = w.surface - 0.004;
+  if (top - foot < 0.15) return;
+  const wet = b.batch(zone, { finish: 'gloss', color: sunk(blend(color, '#2f4f58', 0.35), 0.5) }), side = b.batch(zone, { finish: 'concrete', color: blend(stone, '#8d877b', 0.12) }), kerb = b.batch(zone, { finish: 'concrete', color: stone }), pool = b.batch(zone, { finish: 'gloss', color: sunk(color, 1.6) }, 'surface', false);
+  // In its frame it runs along +x and its outside is toward +z.
+  const [a, dir] = [toward(p, q, 0.5), Math.atan2(out[0], out[1]) * 180 / Math.PI];
+  b.place([a[0], 0, a[1]], dir, () => {
+    const x = long / 2, ends = 0.22;
+    b.quad(wet, [-x, top, thick], [long, 0, 0], [0, 0, -thick - 0.001], { bake: false });
+    // Tiles, dark with water, that it runs down in broad sheets and narrow threads, and pale where it falls into the channel.
+    b.quad(b.batch(zone, { finish: 'squareTile', color: blend(color, '#24363a', 0.45) }), [-x, foot + 0.06, thick], [long, 0, 0], [0, top - foot - 0.06, 0]);
+    const random = house.random('spill'), run = [0.06, 0.15, 0.27].map((t) => b.batch(zone, { finish: 'gloss', color: blend(blend(color, '#24363a', 0.35), '#e6f1ef', t) }, 'surface', false)), foam = b.batch(zone, { finish: 'paint', color: '#e4eeec' }, 'surface', false);
+    for (let u = -x + 0.02; u < x - 0.05;) { const w = Math.min(x - u - 0.02, 0.015 + Math.pow(random(), 3) * 0.24); b.quad(run[Math.floor(random() * 3)]!, [u, foot + 0.06, thick + 0.004], [w, 0, 0], [0, top - foot - 0.06, 0], { bake: false }); b.quad(foam, [u - 0.01, foot + 0.054, thick + 0.05 + random() * 0.05], [w + 0.02, 0, 0], [0, 0, -0.06 - random() * 0.04], { bake: false }); u += w + 0.012 + random() * random() * 0.22; }
+    // A pier at each end closes the coping and keeps the water on its way.
+    for (const s of [-1, 1]) b.box(side, [Math.min(s * x, s * (x + ends)), foot - 0.3, -0.05], [Math.max(s * x, s * (x + ends)), w.rim + RIM, thick + 0.06], { bevel: 0.01, skip: ['B'] });
+    b.quad(pool, [-x, foot + 0.05, thick + 0.42], [long, 0, 0], [0, 0, -0.42], { bake: false });
+    b.box(kerb, [-x - ends, foot - 0.2, thick + 0.42], [x + ends, foot + 0.09, thick + 0.58], { bevel: 0.01, skip: ['B'] });
+    for (const s of [-1, 1]) b.box(kerb, [Math.min(s * x, s * (x + ends)), foot - 0.2, thick], [Math.max(s * x, s * (x + ends)), foot + 0.09, thick + 0.42], { bevel: 0.01, bake: false, skip: ['B'] });
+    b.collider([-x - ends, foot, -0.05], [x + ends, w.rim + 0.05, thick + 0.06]);
+    b.occluder([-x, foot, 0.01], [x, top - 0.02, thick - 0.01]);
+  });
+}
+
 /** Top of a pool's walls: as far over the paving or terrace around it as the spec puts it. */
 function rimOf(g: Garden, { item }: Entry, x: number, z: number): number {
   const y = num(item.y);
@@ -76,6 +110,18 @@ export function copingStones(b: MeshBuilder, brushes: readonly Brush[], outline:
   }
 }
 
+/** The coping of a pool on all edges but the one that it spills over. */
+function copingAround(b: MeshBuilder, brushes: readonly Brush[], w: Water, wide: number, random: () => number): void {
+  const ring = wound(w.outline), n = ring.length, first = ring.findIndex((p) => gap(p, w.spill!.p) < 1e-3), near = offsetLoop(ring, -0.03, 3), far = offsetLoop(ring, wide, 3);
+  for (let s = 1; s < n; s++) {
+    const i = (first + s) % n, j = (i + 1) % n, k = (first + 1) % n;
+    // Beside the spilling edge the stones end square with it, at the piers.
+    const at = (loop: Outline, c: number): Vec2 => (loop === far && (c === first || c === k) ? ((): Vec2 => { const p = ring[c]!, [ox, oz] = w.spill!.out, f = far[c]!, d = (f[0] - p[0]) * ox + (f[1] - p[1]) * oz; return [f[0] - ox * d, f[1] - oz * d]; })() : loop[c]!);
+    const a = at(near, i), c = at(near, j), d = at(far, j), e = at(far, i), count = Math.max(1, Math.round(gap(e, d) / 0.62)), slit = 0.003 / Math.max(gap(e, d), 0.05);
+    for (let m = 0; m < count; m++) { const t0 = m / count + (m === 0 ? 0 : slit), t1 = (m + 1) / count - (m === count - 1 ? 0 : slit); flag(b, brushes[Math.floor(random() * brushes.length)]!, [toward(a, c, t0), toward(a, c, t1), toward(e, d, t1), toward(e, d, t0)], w.rim - 0.03, w.rim + RIM, 0.012); }
+  }
+}
+
 /** Three shades of one stone or wood. */
 export function shades(b: MeshBuilder, zone: Zone, surface: Surface, spread = 0.08, castShadow = false): Brush[] {
   const { color } = surface;
@@ -89,7 +135,7 @@ export function buildWaters(g: Garden, waters: readonly Water[]): void {
   const size = (w: Water): number => (w.kind === 'pond' ? 1 / (1 + Math.abs(area(w.outline))) : 0);
   for (const w of [...waters].sort((p, q) => size(p) - size(q))) {
     const { b, house } = g, zone = g.zoneOf(w.outline), { item, i } = w.entry, random = g.random(i, 'water');
-    if (w.floor < g.grade && !w.natural) house.cuts.push({ outline: offsetLoop(w.outline, w.kind === 'hottub' ? 0.18 : 0.04), y: w.floor - 0.4, bank: 0 });
+    if (w.floor < Math.max(...w.outline.map(([x, z]) => house.landAt(x, z))) && !w.natural) house.cuts.push({ outline: offsetLoop(w.outline, w.kind === 'hottub' ? 0.18 : 0.04), y: w.floor - 0.4, bank: 0 });
     const plan: WaterPlan = { kind: w.kind === 'pond' ? 'pond' : 'pool', outline: w.outline.map((p): Vec2 => [p[0], p[1]]), surface: w.surface, floor: w.floor, lights: [], zone };
     if (w.kind === 'pond') { pond(g, w, plan, zone, random); house.waters.push(plan); continue; }
     if (w.kind === 'hottub') { hotTub(g, w, zone); const [x, z] = centroid(w.outline); plan.lights = [[x, w.floor + 0.35, z]]; house.waters.push(plan); continue; }
@@ -97,15 +143,17 @@ export function buildWaters(g: Garden, waters: readonly Water[]): void {
     shell(b, zone, w, color);
     const c = item.coping, own = typeof c === 'object' && c !== null ? c : null, wide = c === false ? 0 : own?.w ?? (w.kind === 'basin' ? 0.45 : w.kind === 'rill' ? 0.18 : 0.35), stone = own?.color ?? (w.kind === 'rill' ? '#cfc9bd' : STONE), wood = own?.material === 'timber';
     const brushes = shades(b, zone, wood ? { finish: woodFinish(stone), color: stone } : { finish: 'concrete', color: stone }, wood ? 0.07 : 0.05);
-    if (wide > 0) copingStones(b, brushes, w.outline, 0.03, wide, w.rim - 0.03, w.rim + RIM, wood ? 1.6 : wide < 0.2 ? 0.5 : 0.62, random);
+    if (w.spill) { spillOver(g, w, zone, color, stone); if (wide > 0) copingAround(b, brushes, w, wide, random); }
+    else if (wide > 0) copingStones(b, brushes, w.outline, 0.03, wide, w.rim - 0.03, w.rim + RIM, wood ? 1.6 : wide < 0.2 ? 0.5 : 0.62, random);
     // One that stands above its ground shows its outside.
-    const rim = offsetLoop(w.outline, Math.max(0.12, wide - 0.03)), low = Math.max(roofUnder(g, w.outline, w.rim), Math.min(...resample(rim, 1, true).map(([x, z]) => g.groundAt(x, z))));
+    const rim = offsetLoop(w.outline, w.spill ? 0.02 : Math.max(0.12, wide - 0.03)), low = Math.max(roofUnder(g, w.outline, w.rim), Math.min(...resample(rim, 1, true).map(([x, z]) => g.groundAt(x, z))));
     const inside = g.tops.some((t) => (t.kind === 'terrace' || t.kind === 'deck') && Math.abs(t.y - w.rim) < 0.2 && insideOutline(t.outline, ...centroid(w.outline)));
     if (!inside && w.rim - low > 0.08) {
       const face = b.batch(zone, wood ? { finish: 'cedar', color: stone } : { finish: 'stucco', color: blend(stone, '#8d877b', 0.12) });
       rim.forEach((p, k) => { const q = rim[(k + 1) % rim.length]!; if (gap(p, q) > 0.01) b.quad(face, [q[0], low - 0.15, q[1]], [p[0] - q[0], 0, p[1] - q[1]], [0, w.rim - 0.02 - low + 0.15, 0], { bake: rim.length < 12 }); });
       const r = box(rim); b.collider([r.x, low, r.z], [r.x + r.w, Math.max(low + 0.1, w.rim), r.z + r.d]);
     }
+    if (w.kind === 'pool' && typeof item.cover === 'string') { (w.outline.length === 4 ? covered : slatted)(b, zone, w, item.cover); g.take('water', offsetLoop(w.outline, wide), i); continue; }
     if (w.kind === 'pool') { enter(g, w, zone, color); plan.lights = uplights(b, w, zone); if (item.shape === 'lap') lanes(b, w, zone, item.rot ?? 0); }
     if (w.kind === 'turtle') { turtle(b, w, zone, item.at ?? [0, 0], item.w ?? 8, item.d ?? 6, item.rot ?? 0); plan.lights = uplights(b, w, zone); }
     if (w.kind === 'basin' && item.island) island(g, w, zone, random);
@@ -116,8 +164,34 @@ export function buildWaters(g: Garden, waters: readonly Water[]): void {
   }
 }
 
+/** A lid of boards over a pool of any outline, in two halves that one lifts off: every board is cut to the edge, and one on top holds each half together. */
+function slatted(b: MeshBuilder, zone: Zone, w: Water, color: string): void {
+  const rim = wound(offsetLoop(w.outline, 0.1)), r = box(rim), y = w.rim + RIM + 0.004, n = Math.max(4, Math.round(r.d / 0.148)), step = r.d / n, slit = 0.009, mid = r.x + r.w / 2, woods = [0, 0.1, 0.2].map((k) => b.batch(zone, { finish: 'cedar', color: blend(color, '#6e6354', k) }));
+  /** From where to where the outline reaches along x at a z, or along z at an x. */
+  const reach = (at: number, k: 0 | 1): readonly [number, number] | null => { const hits = rim.flatMap((p, i) => { const q = rim[(i + 1) % rim.length]!; return (p[k] - at) * (q[k] - at) < 0 ? [p[1 - k]! + (q[1 - k]! - p[1 - k]!) * (at - p[k]) / (q[k] - p[k])] : []; }); return hits.length < 2 ? null : [Math.min(...hits), Math.max(...hits)]; };
+  for (let i = 0; i < n; i++) {
+    const z0 = r.z + i * step + slit / 2, z1 = z0 + step - slit, a = reach(Math.max(z0, r.z + 0.015), 1), c = reach(Math.min(z1, r.z + r.d - 0.015), 1);
+    if (!a || !c) continue;
+    for (const s of [0, 1] as const) { const e = mid + (s ? slit : -slit); if (Math.abs(a[s] - e) > 0.05 && Math.abs(c[s] - e) > 0.05) b.prism(woods[(i * 7 + s * 2) % 3]!, wound([[a[s], z0], [c[s], z1], [e, z1], [e, z0]]), y, y + 0.028, { bake: false }); }
+  }
+  for (const s of [-1, 1]) { const x = mid + s * r.w * 0.24, c = reach(x, 0); if (c) b.box(woods[1]!, [x - 0.04, y + 0.028, c[0] + 0.05], [x + 0.04, y + 0.05, c[1] - 0.05], { bevel: 0.004, skip: ['B'] }); }
+  b.collider([r.x, w.floor, r.z], [r.x + r.w, y + 0.05, r.z + r.d]);
+}
+
+/** A pool put to bed for the winter: a sheet of canvas over its rim, slack in the middle, held by straps with springs to pins in the coping. */
+function covered(b: MeshBuilder, zone: Zone, w: Water, color: string): void {
+  const [p, q, , s] = wound(w.outline) as [Vec2, Vec2, Vec2, Vec2], long = gap(p, q), deep = gap(p, s), over = 0.16, y = w.rim + RIM + 0.012, u: Vec2 = [(q[0] - p[0]) / long, (q[1] - p[1]) / long], v: Vec2 = [(s[0] - p[0]) / deep, (s[1] - p[1]) / deep];
+  const at = (m: number, n: number, h: number): Vec3 => [p[0] + u[0] * m + v[0] * n, h, p[1] + u[1] * m + v[1] * n], sag = (m: number, n: number): number => y - 0.05 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, m / long))), 0.5) * Math.sin(Math.PI * Math.min(1, Math.max(0, n / deep)));
+  const sheet = b.batch(zone, { finish: 'canvas', color }), band = b.batch(zone, { finish: 'canvas', color: blend(color, '#d8d5cc', 0.35) }), steel = b.batch(zone, { finish: 'brushedSteel' }), turned = u[0] * v[1] - u[1] * v[0] > 0;
+  b.grid(sheet, Math.max(4, Math.round(long * 1.5)), Math.max(4, Math.round(deep * 3)), (i, j) => { const m = -over + (turned ? i : 1 - i) * (long + over * 2), n = -over + (1 - j) * (deep + over * 2); return at(m, n, sag(m, n)); });
+  const strap = (along: boolean, k: number): void => { const reach = along ? long : deep, points = Array.from({ length: 13 }, (_, i) => -over + i / 12 * (reach + over * 2)); for (let i = 0; i < 12; i++) { const a = points[i]!, c = points[i + 1]!, put = (t: number, side: number): Vec3 => (along ? at(t, k + side, sag(t, k) + 0.004) : at(k + side, t, sag(k, t) + 0.004)), ring = [put(a, -0.025), put(a, 0.025), put(c, 0.025), put(c, -0.025)]; b.polygon(band, along === turned ? ring.reverse() : ring, { bake: false }); } for (const e of [-1, 1]) { const from = e < 0 ? -over : reach + over, to = from + e * 0.11; b.tube(steel, [along ? at(from, k, y) : at(k, from, y), along ? at(to, k, w.rim + RIM + 0.006) : at(k, to, w.rim + RIM + 0.006)], 0.007, { segments: 5 }); } };
+  for (const [reach, along] of [[deep, true], [long, false]] as const) { const n = Math.max(1, Math.round(reach / 1.1) - (along ? 1 : 0)); for (let i = 0; i < n; i++) strap(along, (i + (along ? 1 : 0.5)) / (along ? n + 1 : n) * reach); }
+  const r = box(offsetLoop(w.outline, over)); b.collider([r.x, w.floor, r.z], [r.x + r.w, y + 0.02, r.z + r.d]);
+}
+
 /** Whether a pool has lamps under water. */
-const hasLamps = (w: Water): boolean => (w.kind === 'pool' || w.kind === 'turtle') && w.surface - w.floor > 0.2;
+/** Lamps under water, unless the file says `lamps: false`: a small pool of a small house has none. */
+const hasLamps = (w: Water): boolean => (w.kind === 'pool' || w.kind === 'turtle') && w.surface - w.floor > 0.2 && (w.entry.item as { lamps?: boolean }).lamps !== false;
 
 /** The tiled walls and floor under the water, bluer the deeper they lie, with a darker band along the waterline. */
 function shell(b: MeshBuilder, zone: Zone, w: Water, color: string): void {
@@ -126,7 +200,7 @@ function shell(b: MeshBuilder, zone: Zone, w: Water, color: string): void {
     const p = ring[k]!, q = ring[(k + 1) % ring.length]!, du: Vec3 = [q[0] - p[0], 0, q[1] - p[1]];
     if (gap(p, q) < 1e-4) continue;
     for (let r = 0; r < rows; r++) b.quad(tiled(w.surface - mix(w.floor, y, (r + 0.5) / rows)), [p[0], mix(w.floor, y, r / rows), p[1]], du, [0, (y - w.floor) / rows, 0], { bake });
-    b.quad(band, [p[0], y, p[1]], du, [0, top - y, 0], { bake: false });
+    b.quad(band, [p[0], y, p[1]], du, [0, (w.spill && gap(p, w.spill.p) < 1e-3 ? w.surface - 0.004 : top) - y, 0], { bake: false });
   }
   b.polygon(tiled(deep), [...ring].reverse().map(([x, z]): Vec3 => [x, w.floor, z]));
   // Contact shade in the basin: its own walls.

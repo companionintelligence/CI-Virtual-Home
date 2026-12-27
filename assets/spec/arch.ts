@@ -14,16 +14,19 @@ import type { Stairs, Vec2, Rect, Side, Colour } from './index.js';
 
 // ---- shared vocabularies ---------------------------------------------------------------------------------------
 /** exterior claddings (materials.ts / textures.ts sets) */
-export type CladdingKind = 'stucco' | 'siding' | 'brick' | 'stone' | 'timber' | 'corrugated' | 'board-and-batten' | 'concrete' | 'shingle';
+export type CladdingKind = 'stucco' | 'siding' | 'brick' | 'stone' | 'timber' | 'corrugated' | 'board-and-batten' | 'concrete' | 'shingle'
+  | 'hand-brick' | 'ashlar' | 'fieldstone' | 'flint' | 'rammed-earth' | 'limewash' | 'board-concrete' | 'larch' | 'charred' | 'zinc' | 'copper';
 /** a room floor: a kind and, for most kinds, a tone */
 export type FloorKind =
   | 'oak' | 'honey-oak' | 'walnut' | 'cherry' | 'white-oak' | 'grey-wash' | 'herringbone' | 'chevron'
   | 'tile' | 'hex-tile' | 'checker' | 'terracotta' | 'stone' | 'pavers' | 'slate' | 'concrete' | 'carpet'
-  | 'marble' | 'terrazzo' | 'phthalo-terrazzo' | 'charcoal-terrazzo' | 'deck';
+  | 'marble' | 'terrazzo' | 'phthalo-terrazzo' | 'charcoal-terrazzo' | 'deck'
+  | 'encaustic' | 'linoleum' | 'cork' | 'brick-paver' | 'flagstone';
 /** a room's wall finish */
 export type WallKind =
   | 'paint' | 'plaster' | 'painted-brick' | 'brick' | 'stone' | 'concrete' | 'wallpaper' | 'wainscot'
-  | 'board-and-batten' | 'shiplap' | 'timber' | 'tile';
+  | 'board-and-batten' | 'shiplap' | 'timber' | 'tile'
+  | 'limewash' | 'plywood' | 'cork' | 'board-concrete' | 'hand-brick' | 'ashlar' | 'rammed-earth';
 /** a room's ceiling */
 export type CeilingKind = 'flat' | 'timber' | 'beams' | 'glass' | 'vault' | 'tray' | 'double';
 
@@ -61,6 +64,10 @@ export interface RoomCeiling {
   /** C3: always an object — `{ kind: 'double' }` for a double-height room (the storey above opens over it) */
   kind: CeilingKind;
   color?: Colour;
+  /** beams under a slope: the boards between the rafters (default: painted like other ceilings) */
+  between?: Colour;
+  /** no moulding where it meets the walls, whatever the style of the house: a cellar, a store, a house of a plain decade */
+  plain?: boolean;
   /** vault: the ridge height over the wall top (default 1.1 m); tray: the step (0.25 m) */
   rise?: number;
   /** vault: the ridge runs along 'x' or 'z' (default: the room's long axis) */
@@ -182,6 +189,8 @@ export interface Chimney {
   material?: 'brick' | 'stone' | 'stucco' | 'metal';
   color?: Colour;
   cap?: 'stone' | 'pots' | 'metal';
+  /** the storeys, by id, in whose rooms the stack shows its own masonry; in all others it wears what their walls wear */
+  bare?: readonly string[];
 }
 export interface Dormer {
   at: number;
@@ -193,7 +202,7 @@ export interface Dormer {
 export interface ArchRoof {
   type: 'gable' | 'hip' | 'shed' | 'flat' | 'aframe-glass' | 'terracotta' | 'pent';
   /** the roofing, independent of the form (default by type) */
-  finish?: 'shingle' | 'seam' | 'tile' | 'slate' | 'shake' | 'membrane';
+  finish?: 'shingle' | 'seam' | 'tile' | 'slate' | 'shake' | 'membrane' | 'zinc' | 'copper' | 'thatch';
   /** fascia, rake boards and gutters (a flat roof: its slab edge and coping) */
   trim?: Colour;
   soffit?: Colour;
@@ -313,9 +322,11 @@ export interface BayFeature {
   side: Side;
   /** the bay's centre along the side */
   at: number;
+  /** the wall it stands in, where the storey has several on that side */
+  line?: number;
   w: number;
   depth: number;
-  form?: 'box' | 'canted';
+  form?: 'box' | 'canted' | 'bow'; // bow: two walls that meet in a point, as those of a ship
   /** 'none': no roof of its own — a bay over another bay stands on its roof-less top */
   roof?: 'hip' | 'shed' | 'flat' | 'gable' | 'none';
   roofColor?: Colour;
@@ -330,6 +341,8 @@ export interface BayFeature {
 }
 export interface FireplaceFeature {
   type: 'fireplace';
+  /** `false` leaves the opening of a brick or stone hearth black and cold: a stove stands before it. */
+  fire?: false;
   level: string;
   at: Vec2;
   /** the heading the hearth faces into the room (rot 0 faces +Z) */

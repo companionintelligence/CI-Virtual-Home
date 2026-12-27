@@ -1,13 +1,13 @@
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 
-/** What someone asks for with a button: a step `back`, the `previous` or `next` way to look at the home, a story to `play` or pause, another `light`. */
-export type Command = 'back' | 'previous' | 'next' | 'play' | 'light';
+/** What someone asks for with a button: a step `back`, the `previous` or `next` way to look at the home, a story to `play` or pause, another `light`, a word with a companion (`talk`), or the answer above or below. */
+export type Command = 'back' | 'previous' | 'next' | 'play' | 'light' | 'talk' | 'up' | 'down';
 
 /** What the sticks and triggers ask for, each from -1 to 1. */
 export interface PadState { right: number; up: number; forward: number; fast: boolean; lookRight: number; lookUp: number }
 
 /** Buttons by their place in the standard layout. */
-const COMMANDS: readonly (readonly [number, Command])[] = [[0, 'play'], [1, 'back'], [3, 'light'], [4, 'previous'], [5, 'next']];
+const COMMANDS: readonly (readonly [number, Command])[] = [[0, 'play'], [1, 'back'], [2, 'talk'], [3, 'light'], [4, 'previous'], [5, 'next'], [12, 'up'], [13, 'down']];
 const FAST = 10, SINK = 6, RISE = 7;
 /** Sticks at rest are seldom at zero. */
 const DEAD = 0.18;

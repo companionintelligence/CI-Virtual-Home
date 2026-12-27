@@ -7,12 +7,12 @@ type Model = 'box' | 'updown' | 'globe' | 'gooseneck';
 const MODELS: Partial<Record<string, Model>> = { modern: 'updown', scandi: 'updown', 'mid-century': 'globe', industrial: 'gooseneck' };
 const WIDE: Record<Model, number> = { box: 0.18, updown: 0.1, globe: 0.17, gooseneck: 0.32 }, TALL: Record<Model, number> = { box: 0.18, updown: 0.14, globe: 0.2, gooseneck: 0.3 }, IRON: Surface = { finish: 'blackMetal', color: '#23272a' }, LUMENS = 380;
 
-/** Lamps beside a door: those its opening asks for, and beside the way in unless it says no. */
-export function buildLanterns(f: Front): void {
-  const { b, house, half, h, room, reach, sleek, fit: { hole, yard } } = f, asked = hole.opening?.lantern;
+/** Lamps beside a door: those its opening asks for, and beside the way in unless it says no. `hang` draws one at the current place. */
+export function buildLanterns(f: Front, hang = (model: Model): void => wallLamp(f.house, f.fit.yard, model)): void {
+  const { b, house, half, h, room, reach, sleek, fit: { hole } } = f, asked = hole.opening?.lantern;
   if (asked === false || !(asked || hole.entry)) return;
-  const model = MODELS[house.palette.style.key] ?? (sleek ? 'updown' : 'box'), garage = hole.kind === 'garage', y = Math.min(garage ? 2 : 1.78, h - 0.12), wide = WIDE[model], free = (['left', 'right'] as const).flatMap((side) => f.flank(side, wide + 0.02) ?? []).sort((p, q) => q.free - p.free);
-  const sides = free.length > 1 && hole.w >= 1.2 ? free : free.slice(0, 1), even = sides.every((s) => Math.abs(s.from - sides[0]!.from) < 0.02);
+  const over = asked === 'gooseneck', model = over ? 'gooseneck' : MODELS[house.palette.style.key] ?? (sleek ? 'updown' : 'box'), garage = hole.kind === 'garage', y = Math.min(garage ? 2 : 1.78, h - 0.12), wide = WIDE[model], free = (['left', 'right'] as const).flatMap((side) => f.flank(side, wide + 0.02) ?? []).sort((p, q) => q.free - p.free);
+  const sides = over ? [] : free.length > 1 && hole.w >= 1.2 ? free : free.slice(0, 1), even = sides.every((s) => Math.abs(s.from - sides[0]!.from) < 0.02);
   // Clear of the seams between claddings and of the braces of a canopy, and as far out on one side as on the other, where there is room for that.
   const clear = ({ way, from, free: left }: (typeof free)[number], d: number): boolean => { const x = way * (from + d); return d >= wide / 2 + 0.01 && d <= left - wide / 2 + 1e-6 && f.plain(x, y + 0.03, wide, 0.4) && f.braces.every((o) => Math.abs(o.x - x) > wide / 2 + 0.08 || o.foot > y + TALL[model] + 0.03); };
   const places = sides.map((side): Vec3 => {
@@ -20,11 +20,11 @@ export function buildLanterns(f: Front): void {
     return [side.way * (side.from + ((even ? spots.find((d) => sides.every((s) => clear(s, d))) : undefined) ?? spots.find((d) => clear(side, d)) ?? best)), y, 0];
   });
   // With no wall beside it one hangs over the head.
-  if (places.length === 0 && room.above - reach.above > 0.34) places.push([0, h + reach.above + 0.18, 0]);
+  if (places.length === 0 && room.above - reach.above > 0.34) places.push([0, h + reach.above + (over ? 0.3 : 0.18), 0]);
   if (places.length === 0) places.push(...[f.aside(wide, y)].filter((at) => at !== null));
   if (places.length === 0) { if (asked) house.problem(`facade: no wall for the lantern at ${hole.at.toFixed(1)} on ${hole.run.level.id} ${hole.run.side}`); return; }
   for (const at of places) {
-    b.place(at, 0, () => wallLamp(house, yard, model));
+    b.place(at, 0, () => hang(model));
     if (at[0] !== 0 && at[2] === 0) f.claim(at[0] < 0 ? { left: -at[0] + wide / 2 - half } : { right: at[0] + wide / 2 - half });
   }
   f.lamps.push(...places);
@@ -36,7 +36,7 @@ export function wallLamp({ b, luminaires }: House, zone: string, model: Model): 
   luminaires.push({ zone, kind: 'pendant', position: b.toWorld([0, -0.04, 0.3]), lumens: LUMENS, facing: [0, -1, 0] });
 }
 
-const LAMPS: Record<Model, (b: MeshBuilder, zone: string) => void> = {
+export const LAMPS: Record<Model, (b: MeshBuilder, zone: string) => void> = {
   /** Glazed on four sides under a hipped cap, on an arm. */
   box: (b, zone) => {
     const iron = b.batch(zone, IRON), panes = b.batch(zone, GLASS, 'glass', false), glow = b.batch(zone, { finish: 'wax', color: '#fff0d2' }, 'shade'), z = 0.135, low = -0.13, high = 0.075, r0 = 0.052, r1 = 0.07;

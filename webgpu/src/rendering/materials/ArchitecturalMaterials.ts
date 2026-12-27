@@ -7,7 +7,7 @@ import { FinishAtlas } from './FinishAtlas';
 import { finishSurface, type FinishInputs, type FinishNodes, type V4 } from './finishSurface';
 import { patternOf, type F, type V2, type V3 } from './patterns';
 
-export interface MaterialQuality { /** Texels across the finishes with fine structure; the rest use half. */ textureSize: number; parallaxSteps: number; parallaxFadeEnd: number; anisotropy: number }
+export interface MaterialQuality { /** Texels across the finishes with fine structure; the rest use half. */ textureSize: number; parallaxSteps: number; parallaxFadeEnd: number; anisotropy: number; wear?: 1 | 2 }
 
 export interface SurfaceOptions {
   /** Reads each vertex's color from the `paint` attribute (see packTint in MeshBuilder). */
@@ -22,14 +22,18 @@ export interface SurfaceOptions {
 export interface GlassOptions {
   /** Reads each vertex's own tint. */
   painted?: boolean;
-  /** Etched on one face: milky, and only shapes show through. */
-  frosted?: boolean;
+  /** 1 on drinking glasses and vases, 0 on panes. */
+  curved?: F | null;
+  /** Etched on one face: milky, and only shapes show through. A number says how milky at each place. */
+  frosted?: boolean | F;
   /** 1 where a pane is lit by the open air. Seen from a room it then mirrors only as much of that as a room would send. */
   outdoors?: F | null;
   envNode?: V3 | null;
 }
 /** The four faces of a double pane together mirror a tenth of the light, as a single face of this index would. */
 const PANE_INDEX = 1.925;
+/** Share of what lies behind it that a glass keeps back at its very outline. */
+const RIM = 0.62;
 
 /**
  * Builds the TSL PBR materials. Every finish is baked once into a texture array (see FinishAtlas), so any number of finishes can share
@@ -87,20 +91,23 @@ export class MaterialLibrary implements Disposable {
    * Architectural glass. What a pane mirrors lies over what shows through it, however clear it is, so by day a window holds the sky and
    * at night the lit room. It is alpha blended; true transmission needs a copy of the frame per eye, which tile-based GPUs cannot afford.
    */
-  glass({ painted = false, frosted = false, outdoors = null, envNode = null }: GlassOptions = {}): MeshPhysicalNodeMaterial {
+  glass({ painted = false, frosted = false, curved = null, outdoors = null, envNode = null }: GlassOptions = {}): MeshPhysicalNodeMaterial {
     const material = this.track(new MeshPhysicalNodeMaterial({ transparent: true, depthWrite: false, side: DoubleSide, forceSinglePass: true, premultipliedAlpha: true, roughness: frosted ? 0.55 : 0.02, metalness: 0, ior: PANE_INDEX }));
     material.name = 'glass';
     // The color below already carries its share, and the mirrored light keeps all of its own.
     material.setupPremultipliedAlpha = (_builder, output) => output;
     const base = ((PANE_INDEX - 1) / (PANE_INDEX + 1)) ** 2, stored = attribute<'vec4'>('paint', 'vec4');
     const body = (painted ? stored.rgb.mul(stored.rgb).mul(4) : uniform(new Color('#0d1c18'))) as unknown as V3;
-    const mirrored = normalView.dot(positionViewDirection).abs().clamp(0, 1).oneMinus().pow(5).mul(1 - base).add(base);
+    // A film that lies on a pane in places mirrors nothing where it is not.
+    const lies = typeof frosted === 'object' ? frosted : float(1), mirrored = normalView.dot(positionViewDirection).abs().clamp(0, 1).oneMinus().pow(5).mul(1 - base).add(base).mul(lies);
     // Clear glass only takes light away, the more the darker it is; an etched face scatters some of its own.
-    const held = (frosted ? float(0.8) : body.dot(vec3(0.2126, 0.7152, 0.0722)).oneMinus().clamp(0, 1).mul(0.1)) as unknown as F;
+    const left = (typeof frosted === 'object' ? frosted.mul(0.8) : frosted ? float(0.8) : body.dot(vec3(0.2126, 0.7152, 0.0722)).oneMinus().clamp(0, 1).mul(0.1)) as unknown as F;
+    // Seen from the side a glass is as thick as it is round, and bends what is behind it aside: it draws itself with dark edges. Panes have none, see `hangPanes`.
+    const rim = (curved ? curved.mul(normalView.dot(positionViewDirection).abs().clamp(0, 1).oneMinus().pow(3)).mul(RIM) : float(0)) as unknown as F, held = left.add(left.oneMinus().mul(rim)) as unknown as F;
     material.colorNode = frosted ? mix(body, vec3(0.74, 0.78, 0.76), 0.6).mul(held) : vec3(0);
     material.opacityNode = mirrored.oneMinus().mul(held.oneMinus()).oneMinus();
     // The film falls with the root of the light in the viewer's room, so its square is about that light. It is 1 while the viewer is outside.
-    if (outdoors) material.specularIntensityNode = mix(float(1), windowFilm.mul(windowFilm), outdoors);
+    if (outdoors) material.specularIntensityNode = typeof frosted === 'object' ? mix(float(1), windowFilm.mul(windowFilm), outdoors).mul(frosted) : mix(float(1), windowFilm.mul(windowFilm), outdoors);
     // No sheet is quite flat: the seal around it draws it in.
     material.normalNode = Fn(() => {
       const at = positionWorld, bow = sin(vec3(at.y.mul(2.7).add(at.x.mul(1.1)), at.x.add(at.z).mul(2.3), at.y.mul(3.1).sub(at.z.mul(1.4)))).mul(0.006);

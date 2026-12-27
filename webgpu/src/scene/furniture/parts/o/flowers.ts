@@ -17,7 +17,7 @@ export const VARIETIES: readonly Variety[] = ([
 /** A ring of a head's skin: radius and height in head radii, and the light that reaches it. Lips and the folds between them alternate from the stem to the heart. */
 type Ring = readonly [number, number, number];
 /** One closed skin over whorls of petals: smooth over each petal, creased at the lips and in the folds. */
-function whorls(p: Piece, brush: Brush, r: number, rings: readonly Ring[], petals: number, columns: number, wave = 0.1, lift = -0.06): void {
+function whorled(p: Piece, brush: Brush, r: number, rings: readonly Ring[], petals: number, columns: number, wave = 0.1, lift = -0.06): void {
   const { b } = p, spin = p.random() * TAU, last = rings.length - 1, step = (k: number): [number, number] => [rings[k]![0] - rings[k - 1]![0], rings[k]![1] - rings[k - 1]![1]];
   for (let k = 1, from = 0; k <= last; k++) {
     if (k < last) { const [q, y] = step(k), [next, rise] = step(k + 1); if (q * next + y * rise > 0.5 * Math.hypot(q, y) * Math.hypot(next, rise)) continue; }
@@ -36,9 +36,10 @@ function petalled(p: Piece, brush: Brush, at: Vec3, out: Vec3, size: number, pet
 }
 const petal = (p: Piece, color: string, range = 0.05): Brush => p.paint({ finish: 'leaf', color: varied(p, color, range) });
 
-/** A head standing on y = 0. The `fine` ones are for bouquets, the others for buckets seen by the dozen. */
-function head(p: Piece, { kind, tones: [outer, inner] }: Variety, r: number, fine: boolean): void {
-  const { b, random } = p, skin = petal(p, outer), heart = petal(p, inner);
+/** A head standing on y = 0. The `fine` ones are for bouquets, the others for buckets seen by the dozen; `close` ones are round even from an arm's length. */
+type Detail = boolean | 'close';
+function head(p: Piece, { kind, tones: [outer, inner] }: Variety, r: number, fine: Detail): void {
+  const { b, random } = p, whorls = (_: Piece, brush: Brush, size: number, rings: readonly Ring[], petals: number, columns: number, wave?: number, lift?: number): void => whorled(p, brush, size, rings, petals, fine === 'close' ? columns * 3 : columns, wave, lift), skin = petal(p, outer), heart = petal(p, inner);
   switch (kind) {
     case 'rose':
       whorls(p, skin, r, fine ? [[0.2, -0.1, 0.4], [0.92, 0.26, 0.75], [1.05, 0.62, 1], [0.72, 0.5, 0.35]] : [[0.3, -0.05, 0.35], [1, 0.52, 1], [0.62, 0.48, 0.35]], 3, fine ? 11 : 9);
@@ -95,14 +96,14 @@ const DEPTH: Surface = { finish: 'leaf', color: '#2c3c22' };
 /** Paper around a bunch: its radius at the foot and at the rim, and how high the rim is. */
 export interface Wrap { low: number; wide: number; high: number }
 /** One kind of flower standing in a neck of radius `neck` at the origin and opening to a dome of radius `spread` and `tall` high. Inside a wrap everything keeps clear of the paper. */
-export function bunch(p: Piece, variety: Variety, neck: number, spread: number, tall: number, wrap: Wrap | null = null): void {
+export function bunch(p: Piece, variety: Variety, neck: number, spread: number, tall: number, wrap: Wrap | null = null, detail: Detail = false): void {
   const within = (y: number): number => (wrap ? wrap.low + (wrap.wide - wrap.low) * Math.pow(Math.min(1, y / wrap.high), 1.2) - 0.013 : Infinity);
   const { b, random } = p, { r, n: full, lean, bare, leaf: shape, long, wide, green } = GROWTH[variety.kind], share = Math.max(0.6, b.quality), n = Math.max(3, Math.round(full * Math.pow(spread / 0.15, 2) * share)), size = r / Math.sqrt(share), stem = p.paint({ finish: 'leaf', color: varied(p, green, 0.06) }), leaves = [0, 1, 2].map(() => petal(p, green, 0.1)), turn = random() * TAU, own = variety.kind === 'spire' ? size * 8 : variety.kind === 'greens' ? size * 2.2 : size, high = tall - own, strap = shape === SHAPES.strap;
   b.lathe(p.paint(DEPTH), [0, 0, 0], bare > 0 ? [[neck * 0.8, high * 0.08], [neck * 0.7, high * 0.16], [0, high * 0.2]] : [[neck * 0.8, 0], [neck * 0.8, high * 0.12], [neck * 0.6, high * 0.26], [0, high * 0.34]], 7);
   for (let i = 0; i < n; i++) {
     const a = turn + i * 2.39996, out = Math.sqrt((i + 0.35) / n), x = Math.cos(a), z = Math.sin(a), y = high * (1 - (wrap ? 0.16 : 0.3) * out * out) * vary(random, 1, wrap ? 0.02 : 0.05), q = Math.min((spread - size * 0.6) * out, within(y) - size), at: Vec3 = [x * q, y, z * q];
     b.tube(stem, [[x * neck * out * 0.85, 0, z * neck * out * 0.85], [at[0] * 0.95, y + 0.002, at[2] * 0.95]], 0.0022, { segments: 3, caps: false });
-    b.along(at, [at[0] + x * out * lean, at[1] + 1, at[2] + z * out * lean], () => head(p, variety, size * vary(random, 1, 0.1), false));
+    b.along(at, [at[0] + x * out * lean, at[1] + 1, at[2] + z * out * lean], () => head(p, variety, size * vary(random, 1, 0.1), detail));
   }
   for (let i = 0, m = Math.round((strap ? 12 : bare > 0 ? 18 : 32) * share); i < m; i++) {
     const a = turn + i * 2.39996 + vary(random, 0, 0.3), t = (i + 0.5) / m, y = high * (strap ? 0.02 + 0.2 * t : 0.04 + 0.68 * t); if (wrap && y < wrap.high * 0.86) continue;
@@ -130,9 +131,9 @@ export function pail(p: Piece, r: number, h: number, skin: Surface = { finish: '
   const { b } = p; b.lathe(p.paint(skin), [0, 0, 0], [[r * 0.74, 0], [r * 0.93, h * 0.74], [r * 0.955, h * 0.76], [r * 0.975, h - 0.012], [r * 1.01, h - 0.006], [r * 0.98, h], [r * 0.9, h - 0.05]], 13); b.lathe(p.paint({ finish: 'gloss', color: '#1f2a22' }), [0, h - 0.05, 0], [[r * 0.9, 0], [0, 0]], 7);
 }
 /** A sheet of paper folded around a bunch, open at the top. */
-export function sleeve(p: Piece, low: number, wide: number, y0: number, y1: number, color: string): void {
-  const { b, random } = p, paper = p.paint({ finish: 'paper', color }), turn = random() * TAU, at = (u: number, v: number, thick: number): Vec3 => { const a = u * TAU, q = low + (wide - low) * Math.pow(v, 1.2) - thick + 0.05 * wide * v * Math.sin(5 * a + turn); return [Math.cos(a) * q, y0 + (y1 - y0) * v * (1 + 0.08 * v * Math.sin(3 * a + turn)), -Math.sin(a) * q]; };
-  b.grid(paper, 15, 2, (u, v) => at(u, v, 0), { closed: true }); b.grid(paper, 15, 2, (u, v) => at(1 - u, v, 0.0015), { closed: true, shade: (_, v) => 0.25 + 0.6 * v });
+export function sleeve(p: Piece, low: number, wide: number, y0: number, y1: number, color: string, close = false): void {
+  const { b, random } = p, n = close ? 48 : 15, m = close ? 7 : 2, paper = p.paint({ finish: 'paper', color }), turn = random() * TAU, at = (u: number, v: number, thick: number): Vec3 => { const a = u * TAU, q = low + (wide - low) * Math.pow(v, 1.2) - thick + 0.05 * wide * v * Math.sin(5 * a + turn); return [Math.cos(a) * q, y0 + (y1 - y0) * v * (1 + 0.08 * v * Math.sin(3 * a + turn)), -Math.sin(a) * q]; };
+  b.grid(paper, n, m, (u, v) => at(u, v, 0), { closed: true }); b.grid(paper, n, m, (u, v) => at(1 - u, v, 0.0015), { closed: true, shade: (_, v) => 0.25 + 0.6 * v });
 }
 /** A blank price card on a stick, leaning back a little. */
 export function card(p: Piece, at: Vec3): void {

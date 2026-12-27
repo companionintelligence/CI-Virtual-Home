@@ -1,0 +1,354 @@
+{
+  "v": 1,
+  "slug": "rademaker",
+  "place": "walkup-duplex",
+  "kind": "family",
+  "logline": "Four people with four histories sit at a table sawn from the floor of a gym. In April somebody is coming to supper whom Dmitri last saw when he was six. What do you cook for ten years?",
+  "story": "They took a tape measure to every viewing, because the table was there first. It is four metres twenty long and comes out of the floor of a gym that was being pulled down, and the free-throw line runs across it, just past the butter. Of seventeen flats it fitted into one: up a long flight of steps, along an open gallery, second door. The landlord asked whether they would not like to see the bathroom as well.\n\nFernanda teaches grown-ups to read and write, in the evenings, in the old bus station. Chike answers the emergency number, four days on and four off. Ayaan came to them when he was three. Five years ago the telephone rang on a Thursday: there was a boy of eleven, just for the weekend. Dmitri had a sports bag and very large shoes. The bag is on top of his wardrobe now, flat.\n\nWhat holds them together is noise. At this table everybody says what he thinks, all at the same time, until six o’clock, when it has to be laid. Whoever has not been able to get a word in finds himself in Ayaan’s comic, drawn from behind. What is unfinished has been lying beside the butter since January. It is a letter from Dmitri’s sister, who is twenty-six now, and would like to come to supper. They have four chairs that match and one that folds. Nobody has yet said out loud which of them is going to be hers.",
+  "object": {
+    "thing": "A table four metres twenty long, sawn from the floor of a gym, the varnish the colour of honey, with a red line across it and a quarter of a blue circle.",
+    "room": "table-room",
+    "why": "Homework, haircuts, letters from the council and four kinds of truth are dealt with here at the same time. Nobody may lean over the red line. That is the only rule of the house to which everybody keeps, and it was made by nobody. Beyond it Ayaan has his studio. There is room for a dozen people. So far there have been four."
+  },
+  "thread": {
+    "question": "Dmitri’s sister has written after ten years, and in April she is coming to supper. What do you cook for somebody whom you last saw when you were six, and will there still be a chair for her when it snows?",
+    "beats": [
+      { "month": "January", "what": "A letter comes with a stamp on it. Dmitri tells Ayaan first, on Friday, with the scissors in his hand, because then nobody has to look at anybody. In the comic that week a cat appears with only one sideburn." },
+      { "month": "March", "what": "He remembers a kitchen that was yellow and a supper that crunched. He builds the kitchen out of blocks and cannot find the door. Chike cooks what crunched, evening after evening, until on the seventh try Dmitri gets up from the table and goes out on to the gallery for a while." },
+      { "month": "April", "what": "Vera comes, with a blue pot under her arm, because she does not like to arrive with empty hands. In the pot is what is already standing on the stove. They eat supper twice.", "turn": "funny" },
+      { "month": "June", "what": "The second supper. The folding chair is in its place, and she does not come. There is no message either. At ten o’clock Dmitri folds the chair up himself.", "turn": "wrong" },
+      { "month": "July", "what": "In issue one hundred and two, on page four, somebody is standing under the lamp at the bottom of the steps, seen from behind. Ayaan had seen her from the gallery and had not told anybody. For three Fridays he goes without a haircut, and on the rota there is no D." },
+      { "month": "September", "what": "The barber by the bridge takes Dmitri on, two days a week to begin with. In the contract there is one line for the person who is to be told if something happens. One line is not enough." },
+      { "month": "October", "what": "A customer has booked for five o’clock under the name of Miller. She has the same double crown at the back of her head as he has, and she knows how the tune goes on." },
+      { "month": "December", "what": "In the blue pot there is a second helping. On the stairs, in the order in which people came in, there are five pairs of shoes." }
+    ]
+  },
+  "people": [
+    {
+      "id": "fernanda",
+      "name": "Fernanda",
+      "age": 44,
+      "role": "Teaches grown-ups to read, finishes other people’s sentences",
+      "archetype": "educator",
+      "look": {
+        "build": "Tall and loose-limbed, with a voice that was made for the far end of a bus station.",
+        "hair": "Grey-brown curls, pinned up with whatever was lying on the table.",
+        "clothes": "A long cardigan with chalk on its left cuff, and boots, because the bus station is not heated from below.",
+        "carries": "A bag with twelve pairs of reading glasses from a lost property office.",
+        "moves": "Comes in talking, backwards, with her shoulder against the door."
+      },
+      "past": "Fernanda taught at a big school for thirteen years, until a father signed a letter in front of her by drawing a small house. She looked at the house, and he looked at her. A week later she rented the waiting room of the old bus station and hung up a notice. Nobody came, because it was a notice. So she stood beside it and read it out. On the first evening there were five of them, and they sat as far from the lamp as they could. The eldest is seventy-eight now. He reads the sports page aloud, results first.",
+      "job": {
+        "title": "Teacher of reading and writing for grown-ups",
+        "at": "The waiting room of the old bus station in Ironbridge Row",
+        "since": "Six years, after thirteen at a big school",
+        "week": "Mondays to Thursdays from half past six until nine. Mondays are names and addresses, Tuesdays forms, Wednesdays whatever somebody has in his pocket, Thursdays the newspaper. In the mornings she makes the sheets at the long table, one word to a line. On Fridays she goes along to offices with people who would rather not go alone, and holds her tongue there, which is the hardest part of her week. On Sundays she wipes twelve pairs of glasses.",
+        "tools": ["sheets in large type", "twelve pairs of reading glasses", "a timetable from the year of the last bus", "a flask", "a tray of sand, for people who press too hard"],
+        "people": "Twenty-three pupils between eighteen and seventy-eight. And a woman at the county who would like to know in per cent what it means when somebody writes his own name.",
+        "hard": "When somebody stays away it is never because of the reading.",
+        "proud": "Mr Abasi with the sports page, aloud, so that the whole bus station knows who won."
+      },
+      "loves": ["The moment when somebody writes his own name and looks at it", "A quarrel before six o’clock", "Handwriting of every kind", "Offices, once they have closed"],
+      "avoids": ["The word just", "Red ink", "Silence at table", "Finishing sentences, which she is working on"],
+      "habits": ["Finishes other people’s sentences, and is right about half the time", "Counts to seven behind her back before she helps anybody", "Reads signs aloud, slowly, when she is tired", "Leaves the gallery door open and says that it was the wind"],
+      "worry": "That she talks so much that nobody notices when one of the four has stopped.",
+      "wish": "To hear somebody read out the last page of a book who has also read the first.",
+      "with": [
+        { "id": "dmitri", "how": "When he had been with them for three weeks she let him cut her hair. It was terrible, and she wore it for a month, once to a wedding." },
+        { "id": "chike", "how": "After a bad night he tells her nothing and peels potatoes. She reads to him then, something in which nothing happens." },
+        { "id": "ayaan", "how": "She finishes his sentences. In the next issue he finishes hers." }
+      ],
+      "says": [
+        "Take your time. I have the whole evening.",
+        "You were going to say:",
+        "Who left the gallery door open?",
+        "That letter has only come a little early."
+      ],
+      "before": "The county gave her class a rented learning page. The way in was explained in writing. Fernanda read it out: at least eight characters, one of them special. Mr Abasi asked what was meant by special. It took three evenings until everybody was inside. On the fourth there were pictures in front of it, and a request to touch all the traffic lights. Nobody did. Rosalind, who is sixty-one, put on her coat. They go on asking until you get something wrong, she said. The sheets come from the long table now. What people write stays in a folder on the Core, under first names.",
+      "companion": {
+        "name": "Syllable",
+        "runtime": "Hermes",
+        "character": "Warm, patient, and with a habit that Fernanda finds hard to bear: it does not finish her sentences. If she stops in the middle, it waits. She has discovered in this way that now and then she did not know the end herself.",
+        "does": "Drafts letters to offices and landlords in short sentences, so that her pupils can read what is being sent in their name. On Sundays it goes through her sheets for the week and marks every word that has more than three syllables.",
+        "never": "It sends nothing. And it does not write anybody’s name at the bottom: it draws a line there and leaves room.",
+        "dialogue": [
+          "Fernanda: Write that the heating in number six has been",
+          "Syllable: Has been what?",
+          "Fernanda: You could have guessed that.",
+          "Syllable: I could. Cold, or making a noise?",
+          "Fernanda: Making a noise.",
+          "Syllable: Then it is as well that I asked."
+        ]
+      }
+    },
+    {
+      "id": "chike",
+      "name": "Chike",
+      "age": 42,
+      "role": "Answers the emergency number, cooks slowly, looks for a glove",
+      "archetype": "shift-worker",
+      "look": {
+        "build": "Broad and upright. He sits very still and fills a doorway in a friendly way.",
+        "hair": "Shaved to a shadow. Dmitri does it on the first free day.",
+        "clothes": "A dark blue pullover with a number on the shoulder. At home an apron with nothing written on it.",
+        "carries": "The foam cover of a headset in his breast pocket, and one glove.",
+        "moves": "Slowly, as though he were always carrying a full tray."
+      },
+      "past": "Chike was a cook for two years, in a kitchen where everybody shouted. One night the man beside him fell down between the stoves, and Chike rang the number. What he remembers is the voice at the other end. It was as if somebody had pushed a chair under him. He went to find out where it worked. That was eighteen years ago, and he has answered there ever since, in the headset that he was given on his first day, its band held together by tape. He has talked three children into the world, and one calf. The man between the stoves sends him a sausage every New Year.",
+      "job": {
+        "title": "Call handler on the county emergency line",
+        "at": "The control room, a hall without windows, second row, desk seven",
+        "since": "Eighteen years",
+        "week": "Four on and four off: two days from seven to seven, then two nights, then four days of which he sleeps through the first. The first question is always where. Then come the others, always in the same order, however loud it is. On quiet nights it is old people who would like to know what time it is, and he tells them. After a night he gets off the bus two stops early and walks. On free days he cooks things that take six hours. He knows every bad corner in the county and has never seen most of them.",
+        "tools": ["a headset with tape round its band", "two screens and a map", "a list of questions that he no longer needs", "a flask", "one good pen"],
+        "people": "Oona Brandt, the shift leader, who can tell from his back how a call is going. And whoever is ringing at this moment.",
+        "hard": "He hears how it begins, and almost never how it ends.",
+        "proud": "That afterwards people do not remember his voice, only that they knew what to do."
+      },
+      "loves": ["Stock that has been on since the morning", "A house in which people shout about nothing", "The first bus after a night shift", "Dmitri’s opinion on salt"],
+      "avoids": ["The word quick in recipes", "Telephones during supper", "Saying what happened", "Looking for a glove by himself"],
+      "habits": ["Says where are you? when he answers his own telephone", "Lays potatoes out by size before he begins", "Repeats a sentence before he answers it", "Keeps his gloves in the bread bin, so that he knows where they are"],
+      "worry": "That one day it will be one of his own four on the line.",
+      "wish": "To be told, just once, how one of them turned out.",
+      "with": [
+        { "id": "fernanda", "how": "She has twenty-three people who must on no account be hurried, and he has twelve hours of people who are in a hurry. In the evening they swap." },
+        { "id": "dmitri", "how": "They cook side by side and talk about necklines and onions. Dmitri’s first sentence in this house was: that needs salt." },
+        { "id": "ayaan", "how": "Ayaan draws him with his headset on, even in the bath. Chike has asked for a copy of that one." }
+      ],
+      "says": [
+        "Where are you?",
+        "We have time.",
+        "Has anybody seen my other glove?",
+        "Say it again, slowly. I am not going anywhere."
+      ],
+      "before": "For two years a rented loudspeaker with a name stood beside the stove, and Chike used it as an egg timer. He never tells what he has heard on a shift. One evening in the winter he did, for once, with flour on his hands, and very quietly, to Fernanda. When he had finished there was a pause. Sorry, said the loudspeaker, I did not quite get that. He does not know what it did get. He did not want to have to wonder. What people say on the line stays on the line. He pulled the plug out with two floury fingers. It holds the door open at the bus station now.",
+      "companion": {
+        "name": "Landmark",
+        "runtime": "OpenClaw",
+        "character": "Deep, level and never in a hurry. It asks where before it asks what, which he noticed on the first day and has not mentioned. When there are several people talking it waits, and then addresses the one who has not said anything.",
+        "does": "On his second free day it fills in what the council wants, in the browser: parking, bins, school dinners, one form at a time, out of what he has typed. On Fridays it looks up how the night buses are running.",
+        "never": "It submits nothing. And it knows nothing about his work except the hours. He told it once that there are things it should not ask, and it has not asked which.",
+        "dialogue": [
+          "Landmark: The school would like to know who may collect Ayaan.",
+          "Chike: Fernanda. Me. Dmitri.",
+          "Landmark: There are two lines.",
+          "Chike: We are four.",
+          "Landmark: I can put Fernanda in the first and the rest of you in the second.",
+          "Chike: Put us in small letters."
+        ]
+      }
+    },
+    {
+      "id": "ayaan",
+      "name": "Ayaan",
+      "age": 13,
+      "role": "Draws the comic of the household, everybody from behind",
+      "archetype": "creative",
+      "look": {
+        "build": "Small for thirteen and mostly folded up, his knees higher than the table.",
+        "hair": "A dark fringe that he corrects himself between two Fridays, which upsets somebody.",
+        "clothes": "A grey hood with ink on its right cuff, and two socks that were chosen separately.",
+        "carries": "A pencil behind each ear and a sketchbook with a rubber band.",
+        "moves": "Nobody hears him come. At some point it turns out that he has been there for a while."
+      },
+      "past": "Ayaan was three when he came, with a wooden spoon in his hand, and he did not put it down for a month. The spoon was the first thing that he drew. The second was Chike at the stove: two legs and the bow of an apron, because that is the view from the floor. When he was seven he made it into a magazine, four pages, one copy. In issue eight a boy with very large shoes is standing in the doorway. Ayaan draws everybody from behind, because then they are looking at the same thing as the reader. Himself he draws as a cat.",
+      "job": {
+        "title": "Publisher of a household comic, one copy, and pupil in year eight",
+        "at": "The far end of the long table, beyond the red line",
+        "since": "Issue one, when he was seven",
+        "week": "School until half past three. From four o’clock he sits where the elbows stop, and draws what the others did yesterday. On Wednesdays it is German, with a machine and a textbook, and he believes the textbook. About every third Friday an issue is ready. It is read at supper and goes round the table from right to left. On the rota he has the bins and the spoons. On Fridays at half past four he has a standing appointment for his hair.",
+        "tools": ["two pencils, one hard and one very soft", "a sketchbook with a rubber band", "a stapler that sticks", "a lamp that clips on to a hood"],
+        "people": "Three readers at home, and Mrs Oyelaran on the ground floor, who pays in shortbread and reads it twice.",
+        "hard": "He sees more than he draws, and then he has to decide what to do with the rest.",
+        "proud": "Issue seventy, in which nobody says a word."
+      },
+      "loves": ["Backs", "The sound of the stapler when it works", "The top stair, with the light off", "German words that have swallowed other words"],
+      "avoids": ["Being asked what it means", "Gym", "Drawing hands", "Going first"],
+      "habits": ["Draws himself as a cat, always on something high", "Hums when he is hiding something", "Eats from the outside inwards", "Gives characters a chair before he gives them a face"],
+      "worry": "That Dmitri will go with her when she leaves.",
+      "wish": "An issue with five backs in it.",
+      "with": [
+        { "id": "dmitri", "how": "Dmitri tells him things first, during the haircut, when nobody has to look at anybody. Ayaan keeps still for that, not for the hair." },
+        { "id": "fernanda", "how": "She is the only one whom he draws in the middle of a sentence. The bubble always runs off the edge of the page." },
+        { "id": "chike", "how": "They sit in the kitchen after a night shift and do not talk about it, and both of them know exactly what." }
+      ],
+      "says": [
+        "That is not you. That is the back of you.",
+        "It comes out when it is ready.",
+        "Cats do not have homework.",
+        "I only draw what is there."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "dmitri",
+      "name": "Dmitri",
+      "age": 16,
+      "role": "Cuts hair on the gallery on Fridays, has a sister",
+      "archetype": "business-owner",
+      "look": {
+        "build": "Long and quick, with very calm hands. The rest of him has nearly caught up with his feet.",
+        "hair": "Dark blond, short at the sides, with a double crown at the back that lies down for nobody.",
+        "clothes": "A black apron with five pockets over a school shirt, and white shoes that he cleans with a toothbrush.",
+        "carries": "Two pairs of scissors in a leather case, and a comb where other people have a pen.",
+        "moves": "Walks round people as though they were sitting down."
+      },
+      "past": "Until he was eleven Dmitri lived in six places, and in every one of them somebody cut his hair in the kitchen, in a hurry. In the sixth he did it himself. He came to the Rademakers for a weekend. On the Sunday he said that Chike’s neckline was a disgrace, and that he could do something about it. On the Monday nobody rang to have him fetched. From before he remembers a yellow kitchen, a tune without an ending, and that somebody taller always went in front. At the office they wrote it down: one sister, contact lost. He was allowed to keep the pencil.",
+      "job": {
+        "title": "Barber by appointment, on Fridays, and pupil in year eleven",
+        "at": "A swivel chair on the open gallery; in winter the end of the hall",
+        "since": "He was fourteen. Before that it was only relatives",
+        "week": "School from Monday to Friday, with examinations in June. On Fridays from four until eight there are eight appointments, half an hour each: neighbours, two of Fernanda’s pupils, a night porter, and at half past four Ayaan. On the first Saturday of the month he takes the bus and his scissors to Hagop Hovsepian. On Mondays he sharpens. Letters from the council he reads in half a minute, and for that he needs a week.",
+        "tools": ["two pairs of scissors", "clippers with a cable that is just long enough", "a swivel chair from a bank", "a hand mirror", "a soft brush", "a notebook with what everybody said last time"],
+        "people": "Eight customers a week, who tell him things that they do not tell at home. And Mr Lindgren, the barber by the bridge, who has twice looked at his necklines through the window and said nothing.",
+        "hard": "Customers who ask where he is from, and then wait.",
+        "proud": "A straight neckline. Only another barber would notice."
+      },
+      "loves": ["The first cut, after which there is no going back", "Rain on the gallery roof with somebody under the cape", "People’s ears", "Being told to take off a little more"],
+      "avoids": ["Envelopes with a window", "The sentence: it will grow again", "Kitchens in which he does not know where the glasses are", "Being thanked twice"],
+      "habits": ["Looks at the back of a head first and at the face afterwards", "Sweeps three times", "Hums while he cuts, always the same tune, and always stops at the same place", "Puts his shoes on the second step, because that was free on the first evening"],
+      "worry": "That she will be a stranger. Or that she will not be one.",
+      "wish": "That somebody says: you used to do that when you were little.",
+      "with": [
+        { "id": "ayaan", "how": "He tells him everything first. In return Ayaan draws his shoes a little larger every year." },
+        { "id": "fernanda", "how": "She taught him that a letter may be read twice. He taught her that a person may stop talking under a cape." },
+        { "id": "chike", "how": "On bad mornings Dmitri shaves his head without asking anything, and takes longer over it than he needs to." }
+      ],
+      "says": [
+        "How much off?",
+        "Hold still. It is nearly straight.",
+        "I have read it. Half of it.",
+        "Half an hour. That is what it says in the book."
+      ],
+      "before": "When Dmitri turned sixteen he was allowed to ask for his life so far, and he asked. It turned up in seven rented accounts and one office drawer. There were photographs with people who had moved away since. There were reports on a page that wanted the email address of a parent. One account had been closed because nobody was paying for it. In the drawer lay a matchbox with a date on it, and in the matchbox a tooth. Fernanda laid it all out on the long table. From now on it would be in one place, she said, and he would decide who reads it. He thought about that. First me, he said.",
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "hall", "name": "Hall with the shoe stairs", "for": ["fernanda", "chike", "ayaan", "dmitri"], "m2": 6, "beside": ["toilet", "table-room", "living-room", "landing"], "light": "Off the open gallery, whenever somebody has left the door open.", "needs": "A wall of coats, a stair whose lowest steps are a shelf, a plug for clippers in winter, and a chair that folds.", "feel": "The shoes say who is in, and in what order." },
+      { "id": "toilet", "name": "Toilet", "for": ["fernanda", "chike", "ayaan", "dmitri"], "m2": 4, "beside": ["hall"], "light": "A slit over the door, borrowed from the hall.", "needs": "A bolt with a good loud click, back numbers, and a lamp.", "feel": "The only quiet room before six o’clock." },
+      { "id": "table-room", "name": "Table room with the kitchen", "for": ["fernanda", "chike", "ayaan", "dmitri"], "m2": 31, "beside": ["hall", "living-room"], "light": "From over the gorge in the morning, and from the gallery side in the evening, low, along the whole table.", "needs": "Four metres twenty of table and room to walk round it, a stove that can stay on for six hours, a stool for potatoes, and a slate on the wall.", "feel": "Loud, warm, and somebody is always just getting up." },
+      { "id": "living-room", "name": "Living room, two steps down", "for": ["fernanda", "chike", "ayaan", "dmitri"], "m2": 19, "beside": ["hall", "table-room"], "light": "From the gallery, broken by railings and by people going past.", "needs": "A sofa for four who do not agree, a desk by the door for the Core, and a shelf for glasses and folders.", "feel": "Two steps lower than the rest, and voices drop with it." },
+      { "id": "landing", "name": "Landing", "for": ["fernanda", "chike", "ayaan", "dmitri"], "m2": 5, "beside": ["hall", "parents-room", "dmitris-room", "ayaans-room", "bath", "gable-room"], "light": "A bulb, and what comes up the stairs.", "needs": "A top step wide enough to sit on while others go past.", "feel": "The dress circle." },
+      { "id": "parents-room", "name": "Room for sleeping by day", "for": ["fernanda", "chike"], "m2": 14, "beside": ["landing"], "light": "None, if possible: two curtains, one behind the other.", "needs": "Darkness at noon, a door that shuts softly, and one lamp by which somebody can read aloud.", "feel": "A theatre when there is no performance." },
+      { "id": "dmitris-room", "name": "Dmitri’s room", "for": ["dmitri"], "m2": 10.5, "beside": ["landing"], "light": "From the court, onto the mirror, from three o’clock.", "needs": "A mirror with good light, a drawer that locks, a wardrobe with room on top.", "feel": "Tidy, as in a shop. The sports bag lies on top, flat." },
+      { "id": "ayaans-room", "name": "Ayaan’s room", "for": ["ayaan"], "m2": 10, "beside": ["landing"], "light": "Late sun over the roof of the gallery, and the tops of heads going by.", "needs": "A crate for back numbers, a bed for drawing in, and a wall for pages that are still wet.", "feel": "Smells of pencil and of toast." },
+      { "id": "bath", "name": "Bath", "for": ["fernanda", "chike", "ayaan", "dmitri"], "m2": 7.5, "beside": ["landing"], "light": "A roof window, with rain on it.", "needs": "A mirror for four people who are all late, and a hook for each of them.", "feel": "In the mornings a queue, with opinions." },
+      { "id": "gable-room", "name": "Gable room", "for": ["fernanda", "chike", "ayaan", "dmitri"], "m2": 13, "beside": ["landing"], "light": "From the end wall, late and golden, with the kiln in it.", "needs": "A camp bed, an ironing board, and nothing that could not be moved in ten minutes.", "feel": "For whoever is coming. It has been called that for five years." }
+    ],
+    "outside": "A long pale block of concrete stands above the gorge, with two white galleries along its front, one over the other, and twelve doors in twelve colours. The violet one is theirs. A tower of open steps leads up to it, beside the shaft of a lift that was promised and never came. On Fridays the swivel chair stands on the gallery, and neighbours lean beside it who only wanted to go past. At the back a small balcony hangs over the gorge. In the court below stands an old bottle kiln in which the whole block does its washing. They need a roof over the swivel chair, a railing that will bear a neighbour for half an hour, and somebody who shuts the door.",
+    "arrival": "There are a great many steps, and visitors are out of breath when they get to the second door, which is open. Inside there is a stair, and on its lowest steps stand shoes, one pair to a step, in the order in which people came in. Yours go on the next free step. By then somebody has called out where are you? and somebody else has finished your sentence. There is a chair before there is a question about your name. Nobody mentions the red line. Guests keep their elbows behind it all the same, and could not say why.",
+    "changed": "They sawed the table out of the gym themselves, at night, with permission, and carried it over the bridge in one piece. To get it in, two windows had to come out. The gym’s changing room hooks are in the bath. Chike has taken the bell off its spring, so that it only clicks when he sleeps. On the gallery Dmitri painted a white circle for the feet of the chair, and the landlord, who came to complain, went home with a straight neckline. Fernanda has written what is behind it on every cupboard door, in large type, for guests.",
+    "rituals": ["At six o’clock everything is cleared off the table, by everybody, at once.", "Shoes go on the stairs in the order in which people come in.", "On Fridays at half past four Ayaan has his hair cut, and Dmitri tells him something.", "After a bad night there are potatoes, and nobody asks."],
+    "sounds": ["Scissors on the gallery", "Everybody at once", "A bolt, then paper", "A stapler that sticks, and a word", "Fernanda reading out departures, slowly"],
+    "unfinished": ["The kitchen out of blocks, which has no door", "The fifth chair", "A tune that always stops at the same place", "Who leaves the gallery door open"]
+  },
+  "things": [
+    { "id": "long-table", "thing": "A table four metres twenty long, sawn from a gym floor, honey-coloured, with a red line across it, a quarter of a blue circle, and a hundred dents from balls.", "room": "table-room", "at": "down the middle of the room, its far end under the window", "whose": "all", "why": "The free-throw line ended up past the butter by chance. Since then the butter has had a permanent place.", "use": "Lay your forearms on it up to the red line. Not further." },
+    { "id": "butter-dish", "thing": "A white butter dish with a lid that does not belong to it, standing with one edge on a red line.", "room": "table-room", "at": "on the long table, exactly at the line", "whose": "all", "why": "When there is a quarrel somebody moves it by a centimetre.", "use": "Lift the lid and look which way the knife is pointing." },
+    { "id": "wooden-spoon", "thing": "A small wooden spoon with a bitten edge, hanging from a ribbon.", "room": "table-room", "at": "over the stove, out of the way of the steam", "whose": "ayaan", "why": "Nobody cooks with it. When there is soup Chike stirs once with it, for form’s sake.", "use": "Hold it like somebody who is three." },
+    { "id": "potato-stool", "thing": "A low stool with a sack of potatoes beside it and a knife worn as thin as a leaf.", "room": "table-room", "at": "between the stove and the wall", "whose": "chike", "why": "How the night was can be read from the pot, by the number.", "use": "Sit down, take the biggest one, and say nothing." },
+    { "id": "glove-bin", "thing": "A bread bin with a rolling lid, and in it a loaf and one brown glove.", "room": "table-room", "at": "at the end of the worktop", "whose": "chike", "why": "The other one has been missing since February. There have been searches with a list.", "use": "Roll the lid up. It is still only one." },
+    { "id": "rota-slate", "thing": "A roof slate with a rota in chalk: bins, spoons, floor, balcony, and beside them four letters, one of which has been wiped away and written in again.", "room": "table-room", "at": "beside the door to the hall", "whose": "all", "why": "In July there was no D on it for three weeks. The place is still a little darker.", "use": "Breathe on it and read what stood there last week." },
+    { "id": "blue-pot", "thing": "A blue enamel pot with a chip in the shape of a boot, its lid tied down with kitchen string.", "room": "table-room", "at": "on the shelf over the stove, since April", "whose": "guest", "why": "It was forgotten here. So far nobody has rung up about it, on either side.", "use": "Undo the string. It has been tied by somebody who did it often." },
+    { "id": "folding-chair", "thing": "A wooden folding chair with the name of a brewery burnt into its back, and a cushion that is much too good for it.", "room": "hall", "at": "behind the coats, folded", "whose": "guest", "why": "The cushion was not there before April.", "use": "Unfold it and see whether it stands. It pinches on the left." },
+    { "id": "shoe-steps", "thing": "A wooden stair with a pair of shoes on each of the lowest steps: boots, trainers, very large white trainers, and slippers with ink on them.", "room": "hall", "at": "from the coats up, one pair to a step", "whose": "all", "why": "The second step is Dmitri’s, because on the first evening that was the one that was free.", "use": "Take off your own and look for the next free step." },
+    { "id": "door-sensor", "thing": "A small white box beside the gallery door, its battery gone, with a slip of paper stuck across it: 3 to 1.", "room": "hall", "at": "on the door frame, at the height of the handle", "whose": "all", "why": "It said when the door was opened, and not who. That turned out not to help.", "use": "Open the door and wait whether something happens." },
+    { "id": "companion-core", "thing": "The Companion Core, dark and plain, about as big as a kitten asleep, on an old school desk among four bunches of keys.", "room": "living-room", "at": "on the desk by the hall door, away from the radiator", "whose": "all", "why": "Whoever comes home drops his keys beside it. In the comic it has ears.", "use": "Pick up a bunch and guess from the weight whose it is." },
+    { "id": "reading-glasses", "thing": "An egg box with twelve pairs of reading glasses in it, all different, one of them with a pearl chain.", "room": "living-room", "at": "on the shelf over the desk", "whose": "fernanda", "why": "They were left on buses. One strength or another always suits.", "use": "Try them on one after the other until the clock is sharp." },
+    { "id": "last-timetable", "thing": "A bus timetable behind glass, yellow, with one line ringed in pencil.", "room": "parents-room", "at": "beside the lamp, on Fernanda’s side", "whose": "fernanda", "why": "It is from the last year of the bus station. When she reads it aloud, nobody has ever stayed awake as far as the evening services.", "use": "Read the departures from Oakenholt, slowly, with the footnotes." },
+    { "id": "first-name", "thing": "A sheet of lined paper in a narrow frame, with the same name on it nineteen times, the last one across all the lines.", "room": "landing", "at": "at the top of the stairs", "whose": "fernanda", "why": "He gave it to her in a rolled-up newspaper. She had it framed the same afternoon.", "use": "Follow the last one with a finger, without lifting it." },
+    { "id": "scissors-case", "thing": "A leather case for two pairs of scissors and a comb, sewn by hand, with one stitch too many.", "room": "dmitris-room", "at": "under the mirror, buckle to the front", "whose": "dmitri", "why": "He made it himself, from a boot of Chike’s. The other boot is still there.", "use": "Open the buckle, and count what is in it.", "carried": true },
+    { "id": "sports-bag", "thing": "A blue sports bag, empty and folded flat, its zip closed.", "room": "dmitris-room", "at": "on top of the wardrobe, right at the back", "whose": "dmitri", "why": "Fernanda asked once whether it could be thrown away. He said: next year.", "use": "Look for it from the bed. It takes a moment." },
+    { "id": "matchbox-tooth", "thing": "A matchbox with a date on it in ballpoint, and something in it that rattles.", "room": "dmitris-room", "at": "in the drawer that locks", "whose": "dmitri", "why": "Somebody kept it for him, at a time when he thought that nobody was keeping anything.", "use": "Shake it, very lightly, next to your ear." },
+    { "id": "comic-crate", "thing": "A fruit crate with ninety-four issues standing on edge, one copy of each, and between them tabs made of cereal packets.", "room": "ayaans-room", "at": "beside the bed, within reach", "whose": "ayaan", "why": "Number eight is worn soft. Dmitri borrows it from time to time, without saying so.", "use": "Pull out issue seventy and read it. There is not a word in it." },
+    { "id": "hood-lamp", "thing": "A small lamp on a clothes peg, with tape round its switch.", "room": "ayaans-room", "at": "on the edge of the crate", "whose": "ayaan", "why": "Clipped to a hood, it looks wherever he looks.", "use": "Clip it on, and look at your hands." },
+    { "id": "camp-bed", "thing": "A camp bed with a grey blanket, a towel folded on top of it, and on the towel a new toothbrush in its wrapping.", "room": "gable-room", "at": "under the end window", "whose": "guest", "why": "The towel is changed on Sundays, whether or not anybody has been.", "use": "Sit down on it and look at the kiln." },
+    { "id": "swivel-chair", "thing": "A swivel chair from a bank, its red leather mended with tape, on a white circle, with hair in the cracks of the boards.", "room": "garden", "at": "on the gallery, two steps from the front door", "whose": "dmitri", "why": "A manager sat in it for thirty years. The back still leans a little towards the safe.", "use": "Sit down, and let yourself be turned to face the street." },
+    { "id": "hand-mirror", "thing": "A round hand mirror with a crack across one edge, hanging from a nail in the railing.", "room": "garden", "at": "on the gallery, beside the swivel chair", "whose": "dmitri", "why": "He holds it up at the end, behind people’s heads, and says nothing until they nod.", "use": "Hold it up behind you. Do you know that person?" },
+    { "id": "bentwood-chairs", "thing": "Two bentwood chairs on a balcony no larger than a door, one of them with its feet through the railing.", "room": "garden", "at": "over the gorge, at the back", "whose": "all", "why": "Chike sits here on free evenings and listens to sirens. He can tell from them where.", "use": "Sit down, and put your feet where the others are." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "07:00", "to": "07:20", "who": ["dmitri", "ayaan"], "room": "bath", "at": "the mirror", "doing": "Stand side by side. One has corrected his own fringe with nail scissors, and the other has just seen it." },
+      { "from": "07:00", "to": "07:20", "who": ["fernanda"], "room": "table-room", "at": "long-table", "doing": "Reads out what it says on the milk, in order to wake up." },
+      { "from": "07:00", "to": "07:40", "who": ["chike"], "room": "away", "at": "the last two stops on foot", "doing": "Walks home from the night with his collar up and one hand in his pocket." },
+      { "from": "07:20", "to": "08:00", "who": ["fernanda", "ayaan", "dmitri"], "room": "table-room", "at": "long-table", "doing": "Have breakfast, all three talking, and nobody reaches over the red line.", "says": "Who left the gallery door open?" },
+      { "from": "07:40", "to": "08:00", "who": ["chike"], "room": "hall", "at": "shoe-steps", "doing": "Puts his boots on the next free step and stays sitting beside them." },
+      { "from": "08:00", "to": "15:40", "who": ["ayaan", "dmitri"], "room": "away", "at": "school, down a great many steps", "doing": "Go down side by side, and one of them looks at the back of everybody’s head." },
+      { "from": "08:00", "to": "08:30", "who": ["chike"], "room": "table-room", "at": "potato-stool", "doing": "Peels one potato, very slowly, and lays it in an empty pot." },
+      { "from": "08:00", "to": "08:30", "who": ["fernanda"], "room": "table-room", "at": "long-table", "doing": "Reads out the departures of a bus that no longer runs, until somebody puts down a knife." },
+      { "from": "08:30", "to": "13:00", "who": ["fernanda"], "room": "away", "at": "an office with numbered chairs", "doing": "Sits beside somebody who is filling in a form, and holds her own hands." },
+      { "from": "08:30", "to": "13:30", "who": ["chike"], "room": "parents-room", "at": "the bed", "doing": "Sleeps behind two curtains with a pillow over one ear." },
+      { "from": "13:00", "to": "15:40", "who": ["fernanda"], "room": "table-room", "at": "long-table", "doing": "Writes one word to a line in large letters and says each of them aloud to the stove." },
+      { "from": "13:30", "to": "15:40", "who": ["chike"], "room": "table-room", "at": "glove-bin", "doing": "Puts bones into cold water and looks for something in the bread.", "says": "We have time." },
+      { "from": "15:40", "to": "16:00", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "table-room", "at": "long-table", "doing": "Eat toast and tell the day in four directions." },
+      { "from": "16:00", "to": "20:10", "who": ["dmitri"], "room": "garden", "at": "swivel-chair", "doing": "Walks round somebody under a cape, tilts a head with two fingers and snips.", "says": "How much off?" },
+      { "from": "16:00", "to": "17:00", "who": ["ayaan"], "room": "garden", "at": "hand-mirror", "doing": "Leans on the railing until it is his turn, and then moves nothing but his eyes." },
+      { "from": "16:00", "to": "18:00", "who": ["fernanda"], "room": "living-room", "at": "reading-glasses", "doing": "Reads a letter to a landlord aloud, with three different pairs of glasses on." },
+      { "from": "16:00", "to": "18:00", "who": ["chike"], "room": "table-room", "at": "potato-stool", "doing": "Skims, tastes, waits, and tastes again." },
+      { "from": "17:00", "to": "18:00", "who": ["ayaan"], "room": "table-room", "at": "long-table", "doing": "Staples an issue beyond the red line, and says a word to the stapler." },
+      { "from": "18:00", "to": "18:20", "who": ["fernanda", "chike", "ayaan"], "room": "table-room", "at": "long-table", "doing": "Clear everything off the table at once, and one of them is still talking." },
+      { "from": "18:20", "to": "22:00", "who": ["chike"], "room": "away", "at": "desk seven", "doing": "Puts on a headset with tape round it, pulls up his chair and asks where.", "says": "Where are you?" },
+      { "from": "18:20", "to": "20:10", "who": ["ayaan"], "room": "landing", "at": "first-name", "doing": "Sits on the top stair with a lamp on his hood and draws somebody’s back." },
+      { "from": "18:20", "to": "20:10", "who": ["fernanda"], "room": "garden", "at": "hand-mirror", "doing": "Leans on the railing and tells the customer the end of his own story.", "says": "You were going to say:" },
+      { "from": "20:10", "to": "21:00", "who": ["fernanda", "ayaan", "dmitri"], "room": "table-room", "at": "long-table", "doing": "Eat, while a comic goes round the table from right to left." },
+      { "from": "21:00", "to": "22:00", "who": ["dmitri"], "room": "dmitris-room", "at": "scissors-case", "doing": "Oils a joint, wipes it, and writes three words into a notebook." },
+      { "from": "21:00", "to": "22:00", "who": ["ayaan"], "room": "ayaans-room", "at": "comic-crate", "doing": "Lies on his bed with his feet up the wall and rubs somebody out." },
+      { "from": "21:00", "to": "22:00", "who": ["fernanda"], "room": "living-room", "at": "companion-core", "doing": "Listens to a sentence of her own, and finds that it has no end." }
+    ],
+    "weekend": [
+      { "from": "07:00", "to": "09:00", "who": ["ayaan"], "room": "ayaans-room", "at": "hood-lamp", "doing": "Draws in bed, with his own breath in the light." },
+      { "from": "07:00", "to": "09:00", "who": ["dmitri"], "room": "dmitris-room", "at": "the bed", "doing": "Sleeps diagonally, his feet outside." },
+      { "from": "07:00", "to": "09:00", "who": ["fernanda"], "room": "table-room", "at": "butter-dish", "doing": "Drinks coffee by herself and enjoys talking to nobody." },
+      { "from": "07:00", "to": "09:00", "who": ["chike"], "room": "table-room", "at": "wooden-spoon", "doing": "Sets a stock on the stove and stirs it once, with something very small." },
+      { "from": "09:00", "to": "10:30", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "table-room", "at": "long-table", "doing": "Have breakfast until the bread is gone, all of them wrong about the same film." },
+      { "from": "10:30", "to": "12:30", "who": ["dmitri", "chike"], "room": "bath", "at": "the mirror", "doing": "Shave a head, slowly, and talk about onions." },
+      { "from": "10:30", "to": "12:30", "who": ["fernanda"], "room": "living-room", "at": "reading-glasses", "doing": "Wipes twelve pairs of glasses and looks through each at the gallery." },
+      { "from": "10:30", "to": "12:30", "who": ["ayaan"], "room": "garden", "at": "bentwood-chairs", "doing": "Draws the washing line of the whole block, sock by sock." },
+      { "from": "12:30", "to": "14:00", "who": ["fernanda", "ayaan", "dmitri", "chike"], "room": "garden", "at": "the bottle kiln in the court", "doing": "Carry four baskets of washing in and one glove back out." },
+      { "from": "14:00", "to": "16:00", "who": ["chike", "ayaan"], "room": "table-room", "at": "potato-stool", "doing": "Fill dumplings: one of them thirty, the other three, with faces." },
+      { "from": "14:00", "to": "16:00", "who": ["dmitri"], "room": "living-room", "at": "companion-core", "doing": "Moves a yellow wall by one block and shakes his head." },
+      { "from": "14:00", "to": "16:00", "who": ["fernanda"], "room": "gable-room", "at": "camp-bed", "doing": "Irons, changes a towel that nobody has used, and looks out." },
+      { "from": "16:00", "to": "18:00", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "living-room", "at": "the sofa", "doing": "Watch the film from this morning, and nobody will admit to anything." },
+      { "from": "18:00", "to": "19:30", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "table-room", "at": "long-table", "doing": "Clear, lay, eat, and one of them moves the butter by a centimetre." },
+      { "from": "19:30", "to": "21:00", "who": ["chike"], "room": "garden", "at": "bentwood-chairs", "doing": "Listens to a siren on the other side of the gorge and follows it with his chin." },
+      { "from": "19:30", "to": "21:00", "who": ["dmitri", "ayaan"], "room": "table-room", "at": "rota-slate", "doing": "Wash up against each other, with a referee’s decision about a fork." },
+      { "from": "19:30", "to": "22:00", "who": ["fernanda"], "room": "parents-room", "at": "last-timetable", "doing": "Reads aloud, in a voice in which nothing can happen." },
+      { "from": "21:00", "to": "22:00", "who": ["chike"], "room": "parents-room", "at": "the bed", "doing": "Lies on his back and gets as far as the evening services." },
+      { "from": "21:00", "to": "22:00", "who": ["dmitri", "ayaan"], "room": "landing", "at": "first-name", "doing": "Sit on the top stair and are supposed to be asleep." }
+    ]
+  },
+  "scenes": [
+    { "id": "hold-still", "title": "Hold still", "when": "16:35 on a Friday in January", "who": ["ayaan", "dmitri"], "room": "garden", "at": "swivel-chair", "happens": "It is Ayaan’s turn. Dmitri ties the cape round his neck, and that is when things get told, because nobody has to look at anybody. I have a sister, he says, and combs. She has written. The scissors go twice round the same ear. She would like to come to supper. And? asks Ayaan, without moving his lips. I was six, says Dmitri. At supper Ayaan has only one sideburn. It is meant to be like that, he says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "six-candles", "title": "In, out, and in again", "when": "17:10 on a wet Sunday in February", "who": ["dmitri", "fernanda"], "room": "living-room", "at": "companion-core", "happens": "There are seven folders and an envelope, and Companion Memory takes only what Dmitri gives it. Fernanda sits beside him and looks out of the window, which she finds hard. This one, he says. Not that. That goes back. At the very bottom there is a birthday with six candles, and from the edge an arm reaches in, thin, with a watch that is much too big. He puts it in. He takes it out. He puts it in again.", "app": "ci-memory", "service": null, "why": "Seven accounts that belonged to other people each had a piece of him. On the Core are only the papers that he put there himself.", "agent": null, "approval": "fernanda", "xr": null },
+    { "id": "a-cat-in-room-one", "title": "A cat at the first address", "when": "19:40 on a Saturday in February", "who": ["dmitri", "ayaan", "fernanda"], "room": "living-room", "at": "reading-glasses", "happens": "Dmitri has put his pictures on a map of the county, each where it was taken. At the last address they lie so thick that one has to leaf through them: the table, the gallery, a birthday with hats. He goes back, address by address, to the first. One picture. It is very quiet there, says Fernanda. It needs company, says Ayaan. On Friday there are two. The second is a cat, and it has moved up to make room.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Atlas", "sees": "The county as a dark map on the school desk, with seven small lights on it. On the last lies a stack of pictures as thick as a book. On the first lies a single one: six candles, and an arm that reaches in from the edge." } },
+    { "id": "attempt-seven", "title": "It was yellow, and it crunched", "when": "18:40 on a Tuesday in March", "who": ["chike", "dmitri"], "room": "table-room", "at": "wooden-spoon", "happens": "It was yellow, says Dmitri, and it crunched. That is all he knows. Where were you? asks Chike. In the kitchen. In Tandoor it says: attempt one, polenta, no. Three, cornflakes, no, but nice. Six, too good. Tonight it is macaroni with breadcrumbs, butter and sugar, which is what a cupboard holds at the end of a month. Dmitri chews. He puts down his fork, and is out on the gallery for some time. He comes back for more.", "app": "tandoor", "service": "paprika", "why": "The rented page always had something quicker to offer. The Core has every failure, and what was said about it.", "agent": null, "approval": null, "xr": null },
+    { "id": "where-was-the-door", "title": "Where was the door?", "when": "15:10 on a Sunday in March", "who": ["dmitri", "ayaan"], "room": "living-room", "at": "companion-core", "happens": "Dmitri is building a kitchen out of blocks. The walls are yellow. The table is as high as his chin was. The window goes on the right, because of the sun on the floor. But somebody has to come in, and there is no place left for a door. He tries it beside the stove, then behind the table. How did you get in? asks Ayaan. Dmitri thinks. I was always there already, he says. He saves it without one.", "app": "blockbench", "service": "magicavoxel", "why": "It is a room to be built at one’s own desk, and shown to nobody yet. Blockbench runs from the Core, and the file lies there with his other things.", "agent": null, "approval": null, "xr": null },
+    { "id": "two-suppers", "title": "Two suppers", "when": "19:00 on the second Saturday in April", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "table-room", "at": "blue-pot", "happens": "Vera stands in the doorway with a blue pot under her arm and her shoes in her hand. It is only macaroni, she says, he used to like it, I could not do anything else at sixteen. Nobody speaks, which does not happen at this table. Chike lifts the lid off his own pan. Breadcrumbs, butter, sugar. They look from the one to the other. Hers has a little more salt. First they eat hers, and then his.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "then-write-cold", "title": "Then write: cold", "when": "10:20 on a Thursday in May", "who": ["fernanda"], "room": "table-room", "at": "long-table", "happens": "The heating in number six is unsatisfactory, Syllable has written to the landlord. Rosalind reads it aloud, a finger under the line, because it is her heating. She gets as far as the last word. What is that? Fernanda counts to seven behind her back. Not good, she says. And what is it? Cold, says Rosalind. Then write cold. She crosses it out herself. At the bottom there is a line, and on it she writes her name.", "app": "ci-hermes", "service": null, "why": "The draft is made on the Core, and passes through the chat service that Fernanda chose. The name is left open, because somebody can write it.", "agent": "fernanda", "approval": "fernanda", "xr": null },
+    { "id": "colour-of-the-car", "title": "The colour of the car", "when": "20:30 on a Sunday in May", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "living-room", "at": "companion-core", "happens": "For the parking permit the council wants to know the colour of the car. Landmark has filled in the rest, and waits. Grey, says Chike. Blue, calls Fernanda. Green, says Ayaan, from behind it is green. So all four go down to the yard. There is no car. There is a dry rectangle, and a dandelion. Chike looks at the dandelion. I went to the parents’ evening in it, he says, and took the bus home. In March.", "app": "ci-openclaw", "service": null, "why": "Landmark opens the council’s page in a browser on the Core and fills in what it has been given. It stops where nobody has told it anything.", "agent": "chike", "approval": "chike", "xr": null },
+    { "id": "listening-lady", "title": "A little more off the back", "when": "18:30 on a Friday in May", "who": ["dmitri", "fernanda"], "room": "garden", "at": "hand-mirror", "happens": "A letter from the council has been scanned, and so, says Dmitri, it has been read. By whom? asks Fernanda. He reads it himself. Somebody has complained about the noise, and somebody will come on the fifteenth, which is today. Now a lady sits in the swivel chair under a cape and listens. Snip. That is not loud, she says after half an hour. She looks into the mirror. Could you take off a little more at the back?", "app": "paperless", "service": "google-drive", "why": "Letters used to lie on the stairs, or in a rented drive under scan 14. Now they are on the Core, and a date can be looked for.", "agent": null, "approval": null, "xr": null },
+    { "id": "folded", "title": "Ten past seven, eight, nine", "when": "19:10 on the last Saturday in June", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "table-room", "at": "long-table", "happens": "The folding chair stands at the end of the table with the good cushion on it, and the door is open because of the heat. At eight Chike turns the stove down. At nine he turns it off, and Ayaan goes out to look down the steps. Nobody, he says, and sits down. She will have missed the bus, says Fernanda. There is no bus on Saturdays, says Dmitri. At ten he folds the chair. It pinches on the left.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "three-to-one", "title": "When, and not who", "when": "17:30 on a wet Sunday in July", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "hall", "at": "door-sensor", "happens": "The sensor was meant to settle who leaves the gallery door open. It settles when. Today they look up that Saturday, although nobody has suggested it. Open from ten to seven until ten past ten. So she could have come in. She could also have looked in, says Fernanda, and hears herself. I move that we take it down, she says. Three to one. It ought to be able to say who, says Ayaan, and goes upstairs.", "app": "home-assistant", "service": "amazon-alexa", "why": "Such a sensor used to report to a service that sent a picture of an open door. This one told the Core, and the Core told whoever asked. That was enough.", "agent": null, "approval": null, "xr": null },
+    { "id": "page-four", "title": "Seen from above", "when": "22:10 on a Thursday in July", "who": ["dmitri", "ayaan"], "room": "ayaans-room", "at": "comic-crate", "happens": "Ayaan scans every issue, so that people can read with butter on their fingers. Dmitri is reading number one hundred and two in bed. Page four: the steps by night, from above, one lamp, and under it a woman, both hands in her coat. At the back of her head there are two crowns. He crosses the landing in his socks. How long was she standing there? he asks. Ayaan sits up. Until you folded the chair, he says.", "app": "komga", "service": null, "why": "The issues exist in one copy each. Their scans are on the Core, where the household can read them, and nobody else has been asked.", "agent": null, "approval": null, "xr": null },
+    { "id": "the-eyes", "title": "Who takes out the eyes", "when": "08:20 on a hot Saturday in August", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "table-room", "at": "potato-stool", "happens": "It was a bad night. Chike sits down on the stool and peels, and after a while he sets out two more stools and two knives. The brothers have not spoken for three weeks. One peels, says Chike, the other takes out the eyes. Fernanda reads departures. Somewhere after Oakenholt Ayaan says to a potato: I thought you would go with her. Where to? asks Dmitri. She has not even got a chair. They eat mashed potato until Tuesday.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "one-line", "title": "Person to be notified", "when": "19:50 on a Sunday in September", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "table-room", "at": "long-table", "happens": "The contract with the barber by the bridge has six pages, and Dmitri has been reading it for half a minute. Where do I sign? When you get there, says Fernanda. On page four there is a line for the person who is to be told if something happens. It holds one. He looks along the table. Fernanda is talking, Ayaan is drawing, Chike has fallen asleep over his spoon. Second door, he types. There is always somebody in.", "app": "docuseal", "service": "docusign", "why": "The contract could have been signed on a page that keeps copies for both sides. It lies on the Core, and Mr Lindgren has his on paper.", "agent": null, "approval": "fernanda", "xr": null },
+    { "id": "miller-at-five", "title": "Miller, five o’clock", "when": "17:00 on a windy Friday in October", "who": ["dmitri"], "room": "garden", "at": "swivel-chair", "happens": "The customer at five calls herself Miller and has her collar up. Dmitri looks at the back of her head first, as always. Two crowns. He puts the cape round her, very carefully. How much off? he asks. He hums, because he does when he cuts, and stops where he always stops. Under the cape somebody hums the rest. The door was open, says Vera. There were four pairs of shoes. I did not know where to put mine.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "it-went-out", "title": "It was not closed, it went out", "when": "18:10 on a Friday in November", "who": ["ayaan", "dmitri"], "room": "hall", "at": "shoe-steps", "happens": "In winter the barber’s shop is the end of the hall. Ayaan sits on the third step and has his history essay read aloud. In 1961, says the voice, the bottle kiln was closed. It was not closed, says the cape. It went out. We had all gone to a wedding, says old Mr Oyelaran, and everybody thought that somebody had stayed behind. Ayaan already has a pencil in his hand. Whose wedding? he asks. Mine, says the cape.", "app": "kokoro", "service": null, "why": "The essay is read out by a voice on the Core. It was not sent to a page that would have liked to write the ending as well.", "agent": null, "approval": null, "xr": null },
+    { "id": "next-please", "title": "Nobody sighs at this counter", "when": "11:00 on a Saturday in November", "who": ["fernanda"], "room": "living-room", "at": "reading-glasses", "happens": "Behind the school desk stands an official who does not exist. Your name, please? he says, and waits. Rosalind has put on her good coat for this. Your address? She breathes in, and Fernanda, on the sofa, finishes it for her. Thank you, says the official, who cannot tell one voice from another. That was not me, says Rosalind. Then your address, please. She says it, all of it, with the comma. Next, please. She stays. Once more, she says.", "app": "ci-spatial-companion-webxr", "service": null, "why": "They practise with a figure in their own browser and a language model on the Core. Nobody films them, and nobody is waiting behind them.", "agent": null, "approval": null, "xr": { "product": "Avatar", "sees": "A figure in a grey jacket behind the school desk, as large as life. It looks straight ahead, asks for the name and address, and waits for as long as it takes." } },
+    { "id": "on-the-left", "title": "The window was on the left", "when": "16:20 on the second Sunday in December", "who": ["dmitri", "ayaan"], "room": "living-room", "at": "companion-core", "happens": "Vera came to fetch her pot three hours ago. Dmitri shows her the kitchen out of blocks. She laughs so much that Ayaan puts down his pencil. The window was on the left, she says. The sun came in through the door, that was always open, because of the smoke. He takes out a wall. Light falls across the yellow floor, up to the table. And there, says Vera, you used to sit and cut the fringes off things.", "app": "blockbench", "service": "magicavoxel", "why": "The kitchen lies on the Core with his other papers. It can be corrected when somebody comes who was there.", "agent": null, "approval": null, "xr": null },
+    { "id": "five-pairs", "title": "Five pairs", "when": "18:00 on the 24th of December", "who": ["fernanda", "chike", "ayaan", "dmitri"], "room": "hall", "at": "shoe-steps", "happens": "It has been snowing for two days, and somebody has left the gallery door open. Ayaan sits on the top stair, drawing. From up there only the shoes can be seen. Boots. Boots with chalk on them. Slippers. Two very large white ones. Then a brown pair, wet through, in the hand of somebody in socks. Where do I put them? asks Vera. On the next step, says Dmitri. In the table room somebody unfolds a chair, and it pinches.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Dmitri, who is sixteen and has asked for his life so far", "situation": "It has come in seven folders and an envelope, and some of it he would rather not read today.", "want": "to put in one piece at a time, and take it out again if it was too early", "so that": "it is in one place, and is only as much as he can stand", "app": "ci-memory", "good": "After a wet Sunday there are twenty things in it, one of them was in twice, and the envelope is closed again." },
+    { "as": "Fernanda, whose pupils sign what they have read", "situation": "A landlord has to be written to, and the letter is for somebody who has been reading for two years.", "want": "a draft in short sentences, with a line instead of a name", "so that": "her pupil can read it aloud, change it and sign it", "app": "ci-hermes", "good": "One word was too long, and it was not Fernanda who crossed it out." },
+    { "as": "Chike, who has slept for four hours", "situation": "The parking permit runs out, and the form asks for things that nobody has looked at for months.", "want": "the form filled in as far as anybody knows, and a question for the rest", "so that": "he only has to go down and look", "app": "ci-openclaw", "good": "There is one open field, the question is a fair one, and nothing has been submitted." },
+    { "as": "Chike, who is cooking a memory", "situation": "All he has is a colour and a noise.", "want": "to keep every attempt with what was said about it", "so that": "he does not cook number three again in number six", "app": "tandoor", "good": "Seven attempts, seven remarks, and under the last one there is only the time." },
+    { "as": "Dmitri, who reads letters for half a minute", "situation": "The council has written, there is a window in the envelope, and somewhere in it is a date.", "want": "the letter scanned, and to be able to look for the date", "so that": "he reads the rest on the day before and not on the day after", "app": "paperless", "good": "The fifteenth is found, he has read both sides, and somebody has sat in the chair and listened." },
+    { "as": "Ayaan, who cannot hear his own sentences", "situation": "The essay has four pages, and on one of them it drags.", "want": "to have it read aloud while he sits on the stairs with a pencil", "so that": "he hears where people stop listening", "app": "kokoro", "good": "He has crossed out half a page, and there is a wedding in it now." },
+    { "as": "Fernanda, whose class is afraid of counters", "situation": "On Monday three of them have to go to an office where somebody will sigh.", "want": "somebody to practise with who asks the usual questions and has time", "so that": "they know the questions before they are standing there", "app": "ci-spatial-companion-webxr", "good": "Rosalind has given her address four times, and the fourth time she looked up while she did it." }
+  ]
+}

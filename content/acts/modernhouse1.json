@@ -1,0 +1,321 @@
+{
+ "format": "act/v1",
+ "place": "modernhouse1",
+ "title": "An organ in the bath",
+ "cast": {
+  "claire": {
+   "name": "Claire",
+   "role": {
+    "title": "Vet for large animals, one of three partners",
+    "at": "Other people’s cowsheds between Pennard Mill and the coast, and a desk beside the boot wall at home",
+    "since": "Nineteen years, the last twelve as a partner",
+    "week": "She is out from half past six: cows that will not get up, herds that have to be tested, the same tail four hundred times. On Wednesdays it is horses, whose owners have read something. Every third night she is on call, and then the telephone lies in the soap dish. On Thursday evenings she writes the bills for all three partners, because the other two can only treat. On Sunday evenings three vans stand in the yard, and they share out the week over a pot of tea.",
+    "tools": [
+     "a glove that reaches to the shoulder",
+     "two ropes with wooden handles, for calves",
+     "a stethoscope, at present lent to an organ",
+     "a hoof knife",
+     "a headlamp with a strap that has been licked",
+     "always the same bucket",
+     "string"
+    ],
+    "people": "She answers to her partners, Rufus Moss and Morag Tennant, and at three in the morning to whoever is holding the torch.",
+    "hard": "Standing in a yard beside somebody who has got up at four for thirty years, on the day on which the last trailer drives off.",
+    "proud": "A camel. It had toothache, there was no table high enough, and in the end both of them behaved well."
+   },
+   "about": "Brings home calves’ news, mud, and murders that are not solved yet.",
+   "body": "f01"
+  },
+  "etienne": {
+   "name": "Etienne",
+   "role": {
+    "title": "Organ builder with a workshop of one",
+    "at": "Half the month in the gable and the old drying shed, half on a scaffold in somebody’s cold chapel",
+    "since": "Fourteen years on his own",
+    "week": "When he is at home he begins at eight, with the window open, to hear what the air is like. Until half past ten he gives pipes wind, one after another, and takes away metal that one would not see on a fingernail. Then he carries them across the yard and sets them in the gable, because in a workshop, he says, a pipe will tell you anything. From half past four Lea holds the keys. Every second week he lives on a scaffold and sends postcards with pitches on them. Fridays are for letters to parish councils, with many words in them and one figure.",
+    "tools": [
+     "five small knives whose handles are keys from the organ on which he failed",
+     "a brass cone for opening pipes and a brass cup for closing them",
+     "white sheepskin",
+     "bone glue",
+     "a mirror on a stick",
+     "a stethoscope with a green ribbon",
+     "walking boots"
+    ],
+    "people": "He answers to chapels, and at present to Mrs Rudd of Pennard Mill, who would like to know on the first of every month what percentage has been reached.",
+    "hard": "Telling a congregation that has collected for its organ for six years that it should have collected for the roof.",
+    "proud": "A cinema organ on the coast, with a drum, a siren and a horse in it. When it comes up out of the floor, grown-up people take hold of each other’s sleeves."
+   },
+   "about": "Gives old pipes their voices back, and apologises to them for the delay.",
+   "body": "m05"
+  },
+  "hugo": {
+   "name": "Hugo",
+   "age": 17,
+   "role": {
+    "title": "Last year of school, stroke oar in the town’s four",
+    "at": "The upper school in Dunmere and the boathouse below the mill, from September beside a small forge in the back of Nan Tully’s van",
+    "since": "In the boat since he was twelve",
+    "week": "Four mornings out of seven he is on the water at ten to six, as long as there is any. School is from half past eight, by bus: physics because of the levers, biology because of the cow, and a third subject that needs a library. In June there are exams. Everybody asks what comes then, and he says that he is thinking. When Claire is on call he sleeps in his trousers. From September he is with Nan Tully: he holds, he pulls out old nails, he fetches water, and at five he goes to sleep on the bus and is woken at the terminus.",
+    "tools": [
+     "two oars with a ring of tape at the right height",
+     "a hoof pick",
+     "a rasp as long as his arm",
+     "a leather apron, from September",
+     "a torch that he holds for others"
+    ],
+    "people": "He answers to a cox half his size, to four teachers, and from September to Nan Tully, who talks to horses, and to people in figures.",
+    "hard": "He knows what he wants to do. It is only that one has to say it, aloud, to somebody who picks up the receiver.",
+    "proud": "A horseshoe that he made himself one evening in May. It looks like a question mark. It lies on his window sill with the open end up."
+   },
+   "about": "Rows, holds horses, eats what is left, and stops behind the sluice.",
+   "child": true
+  },
+  "lea": {
+   "name": "Lea",
+   "age": 12,
+   "role": {
+    "title": "Year seven, and key holder to an organ builder",
+    "at": "The lower school beside the weir, and the left end of an organ bench",
+    "since": "On the bench for seven years",
+    "week": "School is from half past eight to a quarter to four. In maths she sits at the back, where there is room for a book under the desk. On Tuesdays she swims, slowly, because she is thinking of something. From half past four she holds keys for her father, C, C sharp, D, an hour and a half, sixty pages, it depends on the pipes. On Saturdays she sorts pipes by length in the bath and calls out what is missing. In September comes year eight, in which one has to stand up and say who one is.",
+    "tools": [
+     "the left forefinger",
+     "a novel with at least six hundred pages",
+     "a pencil for writing on metal",
+     "a soft brush",
+     "the tweezers from a certain tin"
+    ],
+    "people": "She answers to Miss Farr, who teaches maths and can see through desks. Etienne answers to her. When she says that a pipe is too high, he goes up again.",
+    "hard": "In her class they can all play something by now. When they ask what she can play she says: E.",
+    "proud": "The trumpet in the third row. Etienne had given it up. She held its lowest note for two afternoons and an entire retreat from Moscow, and then it came."
+   },
+   "about": "Holds one key for as long as it takes, and reads.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "do-not-boil",
+   "title": "Do not let it boil",
+   "when": "18:40",
+   "room": "Library Lounge",
+   "app": "mealie",
+   "service": "Paprika",
+   "outcome": "There are two folders for recipes now, and one of them is not for supper.",
+   "things": {
+    "recipe": {
+     "is": "Hugo’s recipe, with the heading out of sight",
+     "like": "tablet",
+     "with": "claire"
+    }
+   },
+   "start": {
+    "etienne": {
+     "at": "sofa",
+     "sits": true
+    },
+    "claire": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "who": "claire",
+     "does": "comes in",
+     "to": "etienne",
+     "says": "Do not lift the spoon. It is standing up in the soup by itself."
+    },
+    {
+     "who": "etienne",
+     "says": "It is Hugo’s turn. He soaked the bones overnight. He was so careful."
+    },
+    {
+     "who": "claire",
+     "says": "He followed a recipe. Heat gently, do not let it boil, strain through a cloth."
+    },
+    {
+     "who": "etienne",
+     "says": "That sounds familiar."
+    },
+    {
+     "who": "claire",
+     "does": "shows",
+     "what": "recipe",
+     "to": "etienne",
+     "says": "Now read the heading."
+    },
+    {
+     "who": "etienne",
+     "says": "Bone glue. For valves."
+    },
+    {
+     "who": "hugo",
+     "says": "I put carrots in."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "etienne",
+     "says": "It is very good glue, Hugo."
+    },
+    {
+     "ask": "What becomes of the pot?",
+     "answers": [
+      {
+       "answer": "It goes into the workshop",
+       "steps": [
+        {
+         "who": "etienne",
+         "says": "I have been waiting all week for a glue like that. Would you be so kind, and carry it over?"
+        },
+        {
+         "who": "hugo",
+         "says": "And what do we eat?"
+        },
+        {
+         "who": "claire",
+         "says": "Boots. No. Bread."
+        }
+       ],
+       "outcome": "Three valves are glued, and they smell faintly of carrot."
+      },
+      {
+       "answer": "They taste it, out of respect",
+       "steps": [
+        {
+         "who": "claire",
+         "says": "One spoon each. He stood there all afternoon."
+        },
+        {
+         "who": "etienne",
+         "says": "And if it sets?"
+        },
+        {
+         "who": "claire",
+         "says": "Then it is the first quiet supper in this house."
+        },
+        {
+         "who": "etienne",
+         "does": "nods"
+        }
+       ],
+       "outcome": "Each of them has had one spoon. Nobody has said a word since, or can."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oat-straw",
+   "title": "It could have been anybody",
+   "when": "17:20",
+   "room": "Library Lounge",
+   "outcome": "The trumpet has stopped coughing, and somebody in this house has been careless with straw.",
+   "things": {
+    "straw": {
+     "is": "a piece of straw, folded into a handkerchief of paper",
+     "like": "paper",
+     "with": "etienne"
+    }
+   },
+   "start": {
+    "claire": {
+     "at": "sofa",
+     "sits": true
+    },
+    "etienne": {
+     "behind": "garden room"
+    }
+   },
+   "steps": [
+    {
+     "who": "etienne",
+     "does": "comes in",
+     "to": "claire",
+     "says": "The trumpet in the third row has a cough. I took this out of it."
+    },
+    {
+     "who": "claire",
+     "says": "Straw. In this house hay and sawdust do not meet."
+    },
+    {
+     "who": "etienne",
+     "does": "hands over",
+     "what": "straw",
+     "to": "claire",
+     "says": "You have read three hundred murders. What do you say?"
+    },
+    {
+     "who": "claire",
+     "does": "reads"
+    },
+    {
+     "who": "claire",
+     "says": "Oat. Last year’s. From a barn with a damp corner."
+    },
+    {
+     "who": "etienne",
+     "says": "You can see that?"
+    },
+    {
+     "who": "claire",
+     "says": "I can smell it. I was there on Monday."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "etienne",
+     "says": "Were you."
+    },
+    {
+     "ask": "What does the detective say?",
+     "answers": [
+      {
+       "answer": "She confesses",
+       "steps": [
+        {
+         "who": "claire",
+         "says": "It was me. I stood next to it and listened. I had my sleeves full."
+        },
+        {
+         "who": "etienne",
+         "says": "You listened?"
+        },
+        {
+         "who": "claire",
+         "says": "You had the low one going. I had had my arm in a cow since six. It was very nice."
+        }
+       ],
+       "outcome": "Case closed. Boots stay outside, and the culprit has signed it."
+      },
+      {
+       "answer": "Barley. It could have been anybody",
+       "steps": [
+        {
+         "who": "claire",
+         "says": "Barley, I meant. It could have been anybody."
+        },
+        {
+         "who": "lea",
+         "says": "You said oat."
+        },
+        {
+         "who": "claire",
+         "says": "The witness is twelve, and has a book in front of her."
+        },
+        {
+         "who": "etienne",
+         "says": "Then I have only one question. When does the culprit come to listen again?"
+        }
+       ],
+       "outcome": "The case is open. The culprit has offered to help with the investigation."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

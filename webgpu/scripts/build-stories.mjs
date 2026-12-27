@@ -1,9 +1,12 @@
 // Writes public/stories/: one file for each family and office with what its tour says, and index.json with who lives where.
 // Usage: node --no-warnings scripts/build-stories.mjs [--check]
+import './help.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { runnerImport } from 'vite';
+import { stopsOf } from './designs.mjs';
+import { comparing } from './comparing.mjs';
 
 const APP = resolve(import.meta.dirname, '..'), REPO = resolve(APP, '..'), OUT = join(APP, 'public/stories');
 const load = async (file) => (await runnerImport(join(APP, file), { configFile: false, root: APP, logLevel: 'error' })).module;
@@ -11,11 +14,28 @@ const json = (file) => JSON.parse(readFileSync(join(REPO, file), 'utf8'));
 const { homes } = await load('site/data/homes.ts'), { offices, stationNames, questionsIn, storiesIn } = await load('site/data/directory.ts');
 const { appName, appMedia, privacyLabel } = await load('site/data/apps.ts'), { disclosure, errorBans } = await load('site/data/claims.ts'), { links } = await load('site/data/links.ts');
 
-/** Comparisons counsel has not cleared, by the words the stories use. */
-const services = json('content/story/services.json').services, named = new Map(services.flatMap((s) => [s.name, ...s.aliases].map((n) => [n.toLowerCase(), s.id])));
-const held = new Set(json('content/story/lander.json').hold);
-const mayCompare = (app, service) => !held.has(`${named.get(service.replace(/\s*\(.*?\)\s*/g, ' ').trim().toLowerCase())}|${app}`) && !errorBans.some((ban) => ban.test(`${appName(app)}, alternative to ${service}`));
+const { DESIGNED } = await load('src/scene/office/designed.ts');
 
+const roleTable = json('content/story/roles.json'), { designs } = await load('site/data/designs.ts'), { placesIn, officePlaces, hasAnchor } = await load('site/scripts/plan.ts'), planned = new Map();
+const placesOf = (id) => { if (!planned.has(id)) planned.set(id, placesIn(id)); return planned.get(id); };
+/** What the stories of a designed home that were written for the one before it can still be told at. A stop whose thing or room is gone is left out until the home has stories of its own. */
+function fitting({ id }, beats) {
+  if (!designs[id]) return { beats, stale: new Set() };
+  const places = placesOf(id), told = beats.filter((b) => hasAnchor(places, roleTable, b.anchor)), left = beats.filter((b) => !told.includes(b)).map((b) => b.id), spec = JSON.parse(readFileSync(join(APP, 'public/homes', `${id}.json`), 'utf8'));
+  if (left.length > 0) console.log(`${id}: ${left.length} stories have no place in the new home and are left out: ${left.join(', ')}`);
+  return { beats: told, stale: new Set(stopsOf(id, spec).lost) };
+}
+/** The same of a designed office: its stories are told at the desk, the table, the studio and the server, as far as its design has them. */
+function fittingOffice({ id }, stories) {
+  const office = DESIGNED.find((o) => o.id === id), at = stageOf(id);
+  if (!office) return { stories, stage: at };
+  const left = stories.filter((s) => !office.stops.some((p) => p.id === s.beat)).map((s) => `${s.beat}-${s.id}`), { lost } = stopsOf(id, { ...office.spec, places: [...office.spec.places ?? [], ...office.stops] });
+  if (left.length > 0) console.log(`${id}: ${left.length} stories have no place in the new office and are left out: ${left.join(', ')}`);
+  return { stories: stories.filter((s) => !left.includes(`${s.beat}-${s.id}`)), stage: Object.fromEntries(Object.entries(at).filter(([stop]) => !lost.includes(stop))) };
+}
+/** Whether a place has a design that came after its stories. */
+const isNew = (id) => Boolean(designs[id]) || DESIGNED.some((o) => o.id === id);
+const mayCompare = comparing(json, appName, errorBans);
 const tidy = (text) => text?.replace(/\s+/g, ' ').trim();
 const list = (words, last) => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} ${last} ${words.at(-1)}`);
 /** Drops what is empty, so a file holds only what there is to say. */
@@ -71,7 +91,7 @@ const TRIES = { aurora: 'movie-night', lakecabin: 'camera', mesamariposa: 'recor
 const NEXT = { aurora: 'core', lakecabin: 'core', mesamariposa: 'hub', 'studio-loft': 'core', seraphine: 'stick' };
 
 function familyStory(home, written) {
-  const { family, feature } = home, { file } = family, stage = { ...stageOf(home.id), ...ARRIVAL }, kind = new Map(file.chapters.map((c) => [c.id, KINDS[c.kind]])), clips = narration(family.slug, written), stories = storiesIn(home.id);
+  const { family, feature } = home, told = fitting(home, family.file.beats), here = new Set(told.beats.map((b) => b.chapter)), file = { ...family.file, beats: told.beats, chapters: family.file.chapters.filter((c) => !designs[home.id] || here.has(c.id)) }, stage = { ...Object.fromEntries(Object.entries(stageOf(home.id)).filter(([beat]) => !told.stale.has(beat))), ...ARRIVAL }, kind = new Map(file.chapters.map((c) => [c.id, KINDS[c.kind]])), clips = narration(family.slug, written), stories = storiesIn(home.id);
   const own = (person) => {
     const rooms = file.chapters.filter((c) => c.kind === 'room' || c.kind === 'outside').map((c) => ({ id: c.id, beats: file.beats.filter((b) => b.chapter === c.id && b.member === person) }));
     return (rooms.reduce((best, r) => (r.beats.length > best.beats.length ? r : best), rooms[0]).beats[0] ?? file.beats.find((b) => b.member === person))?.id;
@@ -101,7 +121,7 @@ function familyStory(home, written) {
 /** Stops of an office's tour at each desk; the rest of its stories are in the list. */
 const PER_DESK = 3;
 function officeStory(office) {
-  const stage = stageOf(office.id), all = questionsIn(office.id), desks = Object.keys(stationNames).filter((id) => all.some((s) => s.beat === id));
+  const { stories: all, stage } = fittingOffice(office, questionsIn(office.id)), desks = Object.keys(stationNames).filter((id) => all.some((s) => s.beat === id));
   return {
     id: office.id, kind: 'office', place: office.id, placeName: office.name, title: office.name, label: disclosure('fictional-company'),
     tagline: `${office.look}.`, about: 'Every stop is one small job, and the app from the Companion Hub store that does it.', page: `workplace?space=${office.id}`, people: [],
@@ -115,8 +135,20 @@ function officeStory(office) {
   };
 }
 
+// A place whose design has room for its life tells that; the others keep their story of before. LIVES=all tells every life, whatever its home: for work and for tests, and nothing to be committed.
+const { lifeAt, everyLife, lacking, lives } = await load('site/data/lives.ts'), { tell } = await load('scripts/lives/tell.ts'), walks = existsSync(join(APP, 'scripts/lives/walks.json')) ? JSON.parse(readFileSync(join(APP, 'scripts/lives/walks.json'), 'utf8')) : {};
+/** The story of a place out of content/lives; null where it is not shown yet. */
+function lifeStory({ id, name }, page) {
+  const life = lifeAt(id);
+  if (!life) return null;
+  const { story, missing } = tell(life, { places: (life.kind === 'family' ? placesOf : officePlaces)(id), cameras: cameras[life.slug], walk: walks[life.slug], placeName: name, page, app, print: disclosure, anywhere: everyLife });
+  for (const what of missing) console.log(`${id}: no place for ${what}`);
+  return story;
+}
+for (const life of lives.values()) { const lost = designs[life.place] && !lifeAt(life.place) ? lacking(life) : null; if (lost?.length) console.log(`${life.place}: its life waits for a place for ${lost.join(', ')}. Until then the story of before is told.`); }
+
 const { items, siteItems, zones, zoneRooms, rooms, kindNames, home } = json('content/story/roles.json');
-const written = new Map(), stories = [...homes.map((h) => familyStory(h, written)), ...offices.map(officeStory)];
+const written = new Map(), stories = [...homes.map((h) => lifeStory(h, `family/${h.family.slug}`) ?? familyStory(h, written)), ...offices.map((o) => lifeStory(o, `workplace?space=${o.id}`) ?? officeStory(o))];
 for (const story of stories) written.set(`${story.id}.json`, JSON.stringify(lean(story)));
 written.set('index.json', JSON.stringify({
   places: stories.map((s) => ({ id: s.place, name: s.placeName, kind: s.kind, story: s.id, title: s.title })), roles: { items, siteItems, zones, zoneRooms, rooms, kindNames, home },

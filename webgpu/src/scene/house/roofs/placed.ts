@@ -1,9 +1,11 @@
 import type { Vec2, Vec3 } from '../../geometry/MeshBuilder';
 import { contains, type House, type HouseLevel, type HouseRoom } from '../context';
 import { WALL_IN, WALL_OUT } from '../metric';
+import type { Lantern } from '../parts';
 import type { Chimney, Dormer as DormerSpec, Rect, Side } from '../types';
-import { edgeOf, grown, planOf, roofsOf, top, volumesOf, within, type Bounds, type EdgeKind, type RoofFace, type RoofModel } from './model';
+import { SIDES, boundsOf, edgeOf, grown, planOf, roofsOf, standsIn, top, volumesOf, within, type Bounds, type EdgeKind, type RoofFace, type RoofModel } from './model';
 import { at, inside, rectangle, type Convex } from './polygon';
+import { goesOn, type WallHole } from '../walls';
 
 const acrossX = (s: Side): boolean => s === 'N' || s === 'S';
 
@@ -14,16 +16,18 @@ export interface Dormer {
   /** The roof at its front, and the tops of its cheeks there. */ base: number; eave: number;
   /** How steeply its own roof falls: to the sides, or for sheds and flats to the front. */ tan: number;
   /** The room it opens into, under a sloping ceiling. */ room: HouseRoom | null;
+  /** A room nobody enters lies behind it, of which only its window tells. */ lived?: true;
+  /** Of one with a height of its own: its window's height. */ glass?: number; color?: string;
 }
 /** A roof window: its middle, its width along the eave and its length up the slope. */
-export interface Skylight { face: RoofFace; x: number; z: number; w: number; d: number; /** The room it lights, and the storey whose flat ceiling its light well goes through. */ room: HouseRoom | null; through: HouseLevel | null }
+export interface Skylight { face: RoofFace; x: number; z: number; w: number; d: number; /** The room it lights, and the storey whose flat ceiling its light well goes through. */ room: HouseRoom | null; through: HouseLevel | null; lantern?: Lantern; /** A light pipe. */ pipe?: true }
 export interface Stack { x: number; z: number; w: number; d: number; base: number; top: number; spec: Chimney; /** Up to here it is part of the outside wall behind it. */ eaves?: number }
-export interface Placed { dormers: Dormer[]; skylights: Skylight[]; stack: Stack | null }
+export interface Placed { dormers: Dormer[]; skylights: Skylight[]; stack: Stack | null; /** Where solar panels lie, seen from above. */ panels?: Bounds[] }
 
 /** Rooms whose ceiling is the roof itself. */
 export const underRoof = (r: HouseRoom): boolean => r.level.spec.knee !== undefined || r.spec.ceiling?.kind === 'vault' || r.spec.ceiling?.kind === 'glass';
 /** The height such a ceiling stops at: flat across the top of a tall roof. */
-export const capOf = (r: HouseRoom): number => (r.spec.ceiling?.kind === 'glass' ? Infinity : r.level.spec.knee !== undefined ? r.ceiling : r.ceiling + (r.spec.ceiling?.rise ?? 1.1));
+export const capOf = (r: HouseRoom): number => (r.spec.ceiling?.kind === 'glass' ? Infinity : r.level.spec.knee !== undefined ? r.ceiling + (r.spec.ceiling?.kind === 'vault' ? r.spec.ceiling.rise ?? 0 : 0) : r.ceiling + (r.spec.ceiling?.rise ?? 1.1));
 /** The room whose air fills a point, up to its ceiling or the roof in its place. */
 export const roomIn = (house: House, [x, y, z]: Vec3): HouseRoom | null => house.rooms.find((r) => r.indoor && y > r.floor && contains(r.bounds, x, z) && y < (underRoof(r) ? Math.min(capOf(r), Math.max(r.ceiling, ...roofsOf(house).filter((m) => m.plate > r.floor + 0.3 && within(m.over, x, z)).map((m) => m.under(x, z)))) : r.ceiling)) ?? null;
 /** Whether a point lies in the thickness of a roof or in the loft under it. */
@@ -45,15 +49,28 @@ export const livedIn = (house: House, m: RoofModel, s: Side): boolean => [0.2, 0
 export function placeOn(house: House, m: RoofModel, models: readonly RoofModel[]): Placed {
   const { roof } = m, out: Placed = { dormers: [], skylights: [], stack: null };
   if (m.beam || m.lidded) return out;
+  check(house, m);
   for (const d of roof.dormers ?? []) { const placed = dormer(house, m, d); if (placed) out.dormers.push(placed); else house.problem(`roof ${m.index} has no room for its dormer at ${d.at}`); }
-  for (const { at, w = 0.8, d = 1.1 } of roof.skylights ?? []) {
+  piercing(house, m, out.dormers);
+  for (const { at, pipe, w = pipe ? 0.55 : 0.8, d = pipe ? w : 1.1, lantern } of roof.skylights ?? []) {
+    if (pipe) { out.skylights.push({ ...skylight(house, m, at, w + 0.14, w + 0.14, models), pipe }); if (w < 0.25 || w > 0.9 || lantern || m.type === 'flat') house.problem(`roof ${m.index}: the light pipe at ${at} is a tube 0.25 to 0.9 across on a slope; a flat roof takes a skylight or a lantern`); continue; }
     // One longer than its slope is laid along the eave.
     const [spot, turned] = [skylight(house, m, at, w, d, models), skylight(house, m, at, d, w, models)];
-    out.skylights.push(turned.w * turned.d > spot.w * spot.d * 1.2 ? turned : spot);
+    const best = turned.w * turned.d > spot.w * spot.d * 1.2 ? turned : spot;
+    if (lantern && best.face.side !== null) house.problem(`roof ${m.index}: a lantern stands on a flat roof`);
+    out.skylights.push(lantern && best.face.side === null ? { ...best, lantern } : best);
   }
   if (roof.chimney) out.stack = stack(m, roof.chimney);
   return out;
 }
+/** Says what no roofer would build. */
+function check(house: House, m: RoofModel): void {
+  const { roof } = m, half = SIDES.filter((s) => roof.ends?.[s] === 'half-hip');
+  if (half.some((s) => m.type !== 'gable' || acrossX(s) === (m.ridge === 'x'))) house.problem(`roof ${m.index}: a half hip cuts off the top of a gable, at an end of the ridge of a gable roof`);
+  if (m.finish === 'thatch' && m.faces.some((f) => f.tan < 0.83)) house.problem(`roof ${m.index}: thatch keeps the rain out from 40 degrees on, better 45 to 55`);
+}
+/** Height over the floor at which the front of a dormer with a height of its own stands on the roof: one sees out sitting down. */
+const SKIRT = 0.45;
 /** What stands higher right beside a point of a roof: walls that rise past it, an attic's too, and roofs that end over it. */
 function beside(house: House, m: RoofModel, models: readonly RoofModel[], x: number, z: number, wide: number, long: number): Bounds[] {
   const volumes = volumesOf(house), h = m.top(x, z), here = volumes.filter((v) => within(v.bounds, x, z)), steps = [-0.5, -0.25, 0, 0.25, 0.5];
@@ -86,6 +103,15 @@ function skylight(house: House, m: RoofModel, asked: Vec2, w: number, d: number,
 }
 /** Places around a point of a slope, the nearest first: up and down it, and a little to the sides. */
 const nearby = ([x, z]: Vec2, alongX: boolean, wide = 3): Vec2[] => Array.from({ length: (wide * 2 + 1) * 61 }, (_, i): Vec2 => { const p = (i % (wide * 2 + 1) - wide) * 0.1, q = (Math.floor(i / (wide * 2 + 1)) - 30) * 0.05; return alongX ? [x + p, z + q] : [x + q, z + p]; }).sort((p, q) => Math.hypot(p[0] - x, p[1] - z) - Math.hypot(q[0] - x, q[1] - z));
+/** Corners of a storey with knee walls that are higher than the slopes over them, beside a dormer or too near the eaves: they would cut the roof open. */
+function piercing(house: House, m: RoofModel, dormers: readonly Dormer[]): void {
+  if (!house.spec.asDrawn || m.type === 'flat' || m.type === 'glass') return;
+  for (const { spec, floor } of house.levels) if (spec.knee !== undefined && !spec.aloft && standsIn(m, floor, spec.footprint)) for (const f of spec.footprint) {
+    if (f.h !== undefined || !within(planOf(m), f.x + f.w / 2, f.z + f.d / 2)) continue;
+    const r = grown(boundsOf(f), WALL_OUT), out = [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]].find(([x, z]) => within(m.over, x!, z!) && m.under(x!, z!) < floor + spec.knee! - 0.02 && !dormers.some((d) => Math.abs((acrossX(d.side) ? x! : z!) - d.u) < d.w / 2 + 0.02));
+    if (out) { house.problem(`roof ${m.index}: the wall of ${spec.name} comes up through it at ${out.map((v) => v!.toFixed(1)).join(', ')}, where there is room for a knee of ${Math.max(0, m.under(out[0]!, out[1]!) - floor).toFixed(1)}; lower the knee or stand the storey farther in, and keep a bay under a dormer 0.5 narrower than the dormer`); return; }
+  }
+}
 /** Where a roof window lies and how much smaller it is made: at the place asked for, or as near to it as it is clear of a higher roof. */
 function clearSpot(m: RoofModel, [x, z]: Vec2, w: number, d: number, models: readonly RoofModel[]): { x: number; z: number; k: number } {
   const face = m.faceAt(x, z), alongX = acrossX(face.side ?? 'S'), others = models.filter((o) => o !== m && !o.beam && o.type !== 'glass');
@@ -105,14 +131,19 @@ function dormer(house: House, m: RoofModel, spec: DormerSpec): Dormer | null {
   while (half < 20 && inside(face.whole, ...point(half + 0.05), 1e-6)) half += 0.05;
   const roofing = top(m, face), room = ((r) => (r && underRoof(r) ? r : null))(roomUnder(house, m, ...point(half * 0.4)));
   // In a room the sill stands at a height one can look out from; elsewhere the dormer sits in the middle of the slope.
-  let front = room ? Math.min(half * 0.4, Math.max(0.05, (room.floor + 0.72 - at(roofing, ...point(0))) / face.tan)) : half * 0.3;
+  let front = room ? Math.min(half * 0.4, Math.max(0.05, (room.floor + (spec.h ? SKIRT : 0.72) - at(roofing, ...point(0))) / face.tan)) : half * 0.3;
+  // A large one stands on the wall of its room, where that stands in from the wall that carries the roof.
+  const wall = room ? Math.min(...room.level.spec.footprint.map(boundsOf).filter((r) => (along ? u > r.x0 && u < r.x1 : u > r.z0 && u < r.z1)).map((r) => (edgeOf(r, side) - line) * inward)) : 0;
+  if (spec.h && wall > WALL_OUT + 0.05) front = Math.max(front, wall - 0.02);
   while (front < half && [-w / 2, 0, w / 2].some((k) => { const [x, z] = point(front), q: Vec2 = along ? [x + k, z] : [x, z + k]; return m.rising.some((v) => within(grown(v.bounds, WALL_OUT + 0.06), ...q)); })) front += 0.05;
   const base = at(roofing, ...point(front)), ridge = at(roofing, ...point(half)), pitch = style === 'shed' ? 14 : style === 'flat' ? 2 : style === 'eyebrow' ? 0 : 40, tan = Math.tan(pitch * Math.PI / 180);
-  const rise = style === 'gable' || style === 'glazed' ? w / 2 * tan + 0.1 : style === 'eyebrow' ? 0.24 : (ridge - base) / face.tan * tan * 0.6 + 0.12, high = Math.min(style === 'eyebrow' ? 0.72 : room ? 1.45 : 1.25, ridge - base - rise - 0.1);
+  const rise = style === 'gable' || style === 'glazed' ? w / 2 * tan + 0.1 : style === 'eyebrow' ? 0.24 : (ridge - base) / face.tan * tan * 0.6 + 0.12, high = Math.min(spec.h ? spec.h - (style === 'gable' || style === 'glazed' ? w / 2 * tan : 0) - 0.07 : style === 'eyebrow' ? 0.72 : room ? 1.45 : 1.25, ridge - base - rise - 0.1);
+  if (spec.h && high < spec.h - (style === 'gable' || style === 'glazed' ? w / 2 * tan : 0) - 0.3) house.problem(`roof ${m.index}: its dormer at ${spec.at} is as high as the roof lets it, ${(high + 0.07).toFixed(1)} m instead of ${spec.h}`);
+  if (spec.h && room && style !== 'eyebrow' && front > 0.3 && base - room.floor > 1.25) house.problem(`roof ${m.index}: its dormer at ${spec.at} stands on the wall of ${room.name}, where the roof is ${(base - room.floor).toFixed(1)} m over the floor, too high to look out over; the storey has to reach nearer to the eaves there`);
   // A lean-to ends at the ridge at the latest.
   const fall = style === 'shed' ? Math.min(tan, Math.max(0.07, (ridge - base - high - 0.09) * face.tan / (ridge - base))) : tan;
   // One that stands above the room's flat ceiling lights the loft over it.
-  return high < (style === 'eyebrow' ? 0.4 : 0.6) ? null : { face, side, style, u, w, line, front, base, eave: base + high, tan: fall, room: room && capOf(room) - base > 0.8 ? room : null };
+  return high < (style === 'eyebrow' ? 0.4 : 0.6) ? null : { face, side, style, u, w, line, front, base, eave: base + high, tan: fall, room: room && capOf(room) - base > 0.8 ? room : null, ...(spec.h && { glass: spec.glass ?? Math.min(1.7, Math.max(1.35, Math.min(high, room ? capOf(room) - base : Infinity) - 0.35)) }), ...(spec.color && { color: spec.color }) };
 }
 
 function stack(m: RoofModel, spec: Chimney): Stack {
@@ -125,7 +156,18 @@ function stack(m: RoofModel, spec: Chimney): Stack {
 /** Plan of the opening under a dormer or roof window, cut out of the roof where a room is lit through it. */
 export function curbsOf(m: RoofModel): Convex<EdgeKind>[] {
   const tags: [EdgeKind, EdgeKind, EdgeKind, EdgeKind] = ['curb', 'curb', 'curb', 'curb'], { dormers, skylights } = m.placed;
-  return [...dormers.filter((d) => d.room).map((d) => { const r = dormerWell(d); return rectangle(r.x, r.z, r.x + r.w, r.z + r.d, tags); }), ...skylights.filter((s) => s.room).map((s) => { const r = wellOf(s); return rectangle(r.x, r.z, r.x + r.w, r.z + r.d, tags); })];
+  return [...dormers.filter((d) => d.room).map((d) => { const r = dormerWell(d), box = rectangle(r.x, r.z, r.x + r.w, r.z + r.d, tags); return peaked(d, r) ?? box; }), ...skylights.filter((s) => s.room).map((s) => { const r = wellOf(s); return rectangle(r.x, r.z, r.x + r.w, r.z + r.d, tags); })];
+}
+/** Under a gable the ceiling of a dormer rises to its peak or to the lid of the room, and so the hole runs on to a point. */
+function peaked({ side, u, w, line, front, base, eave, tan, style, face, room }: Dormer, r: Rect): Convex<EdgeKind> | null {
+  const flat = eave - base - 0.03, lid = capOf(room!) - base, half = w / 2 - 0.09, peak = flat + w / 2 * tan, high = Math.min(peak, lid);
+  if ((style !== 'gable' && style !== 'glazed') || high < flat + 0.02) return null;
+  const cut = half * (peak - high) / (peak - flat), way = side === 'S' || side === 'E' ? -1 : 1, along = acrossX(side), far = line + way * (front + high / face.tan), at = (p: number, q: number): Vec2 => (along ? [p, q] : [q, p]);
+  const near = way > 0 ? (along ? r.z : r.x) : along ? r.z + r.d : r.x + r.w, eaves = way > 0 ? (along ? r.z + r.d : r.x + r.w) : along ? r.z : r.x;
+  const points = [at(u - half, near), at(u + half, near), at(u + half, eaves), ...(cut > 0.01 ? [at(u + cut, far), at(u - cut, far)] : [at(u, far)]), at(u - half, eaves)];
+  // Turned the way rectangles are.
+  if ((way > 0) !== along) points.reverse();
+  return { points, tags: points.map((): EdgeKind => 'curb') };
 }
 /** The hole a dormer leaves in its slope, seen from above. */
 export function dormerWell({ side, u, w, line, front, base, eave, face }: Dormer): Rect {
@@ -143,3 +185,6 @@ export const ceilingWells = (models: readonly RoofModel[], level: HouseLevel): R
   const r = wellOf(s), b = s.room!.bounds, x0 = Math.max(r.x, b.x + WALL_IN + 0.05), z0 = Math.max(r.z, b.z + WALL_IN + 0.05), x1 = Math.min(r.x + r.w, b.x + b.w - WALL_IN - 0.05), z1 = Math.min(r.z + r.d, b.z + b.d - WALL_IN - 0.05);
   return { x: x0, z: z0, w: Math.max(0.1, x1 - x0), d: Math.max(0.1, z1 - z0) };
 }));
+
+/** Openings that stand in a wall and go on past a height, as the sheets of glass of a hall do into its gable. */
+export const tallPanes = (house: House, side: Side, line: number, over: number): WallHole[] => house.holes.filter((h) => goesOn(house, h) && h.run.side === side && Math.abs(h.run.line - line) < 0.24 && h.head > over + 0.01 && h.sill < over + 6);

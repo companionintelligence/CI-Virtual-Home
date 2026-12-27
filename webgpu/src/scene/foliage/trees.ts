@@ -178,16 +178,31 @@ function broadleaf(s: Sprout, o: Broadleaf): void {
 }
 
 const dome = (t: number): number => Math.sqrt(Math.max(0.05, 1 - Math.abs(t * 1.5 - 0.52) ** 2.2)), egg = (t: number): number => Math.max(0.12, Math.sin(Math.PI * Math.min(1, 0.13 + t * 0.87)) ** 0.72);
-const GRAY: Rgb = [0.165, 0.14, 0.115], BROWN: Rgb = [0.12, 0.088, 0.062];
+export const GRAY: Rgb = [0.165, 0.14, 0.115], BROWN: Rgb = [0.12, 0.088, 0.062];
 
-export const oak = (s: Sprout): void => broadleaf(s, {
+/** The twigs of a tree in winter, drawn in the color of its bark. They hide little, so there are many. */
+const BARE = { picture: 'bare', leaf: 0.0134, lift: 0.35, deep: [0.72, 0.7, 0.68], fresh: [1.06, 1.02, 0.98], gloss: 0.1, dark: 0.7, sway: 0.02 } as const;
+
+const OAK: Broadleaf = {
   height: 9, spread: 8, clear: 2.1, leader: 0.52, trunk: 0.27, clumps: 58, clump: [1.12, 0.8, 1.12], profile: dome, bark: { color: GRAY, kind: 'fissured' },
   foliage: { count: 2800, picture: 'lobed', leaf: 0.0814, lift: 0.3, deep: [0.5, 0.56, 0.45], fresh: [1, 1, 0.92] },
-});
-export const linden = (s: Sprout): void => broadleaf(s, {
+}, LINDEN: Broadleaf = {
   height: 8, spread: 5.4, clear: 1.9, leader: 0.8, trunk: 0.17, clumps: 52, clump: [0.86, 0.7, 0.86], profile: egg, bark: { color: GRAY, kind: 'fissured' },
   foliage: { count: 2000, picture: 'heart', leaf: 0.0661, lift: 0.15, deep: [0.5, 0.57, 0.45], fresh: [1, 1, 0.92] },
-});
+};
+export const oak = (s: Sprout): void => broadleaf(s, OAK);
+/** An oak of three hundred years in a wood: a bare stem as high as a house, and a wide crown over it. */
+export const oldOak = (s: Sprout): void => broadleaf(s, { ...OAK, height: 13, spread: 12.5, clear: 6, leader: 0.6, trunk: 0.5, clumps: 60, clump: [1.6, 1.12, 1.6], foliage: { ...OAK.foliage, count: 3600, leaf: 0.092 } });
+/** The leafy end of an oak's limb, which grows toward its own +X. */
+export function oakBough(s: Sprout): void {
+  const stem: Vec3[] = [[-0.3, -0.03, 0], [0, 0, 0], [0.5, 0.08, 0.07], [1.05, 0.24, -0.04], [1.6, 0.36, 0.05]], clumps: Clump[] = [];
+  for (let i = 0; i < 13; i++) { const t = (i + 0.5) / 13, a = i * GOLDEN, r = 0.75 * Math.sin(Math.PI * (0.2 + t * 0.62)); clumps.push({ at: [0.35 + t * 1.65, 0.1 + 0.28 * t + Math.sin(a) * r * 0.55, Math.cos(a) * r], radius: scale([0.5, 0.34, 0.5], s.span(0.8, 1.2)) }); }
+  branches(s, stem, clumps, { radius: 0.055, color: GRAY, bark: 'fissured', sides: 7, flare: 1 });
+  twigs(s, clumps, { ...OAK.foliage, count: 330, heart: (p) => [p[0] * 0.7, p[1] - 0.35, p[2] * 0.4] });
+}
+export const linden = (s: Sprout): void => broadleaf(s, LINDEN);
+export const bareOak = (s: Sprout): void => broadleaf(s, { ...OAK, foliage: { ...BARE, count: 2300 } });
+export const bareLinden = (s: Sprout): void => broadleaf(s, { ...LINDEN, foliage: { ...BARE, leaf: 0.0116, count: 1900 } });
 /** A small ornamental tree in flat tiers: Japanese maple, dogwood. */
 export function maple(s: Sprout): void {
   const stems = 3, bark = { radius: 0.075, color: [0.13, 0.1, 0.075] as Rgb, bark: 'plain' as const, sides: 7, flare: 1.35 }, all: Clump[] = [], PLATES = 15;
@@ -200,7 +215,9 @@ export function maple(s: Sprout): void {
   }
   twigs(s, all, { count: 2000, picture: 'palmate', leaf: 0.0562, lift: 0.1, heart: (p) => [p[0] * 0.55, p[1] - 0.7, p[2] * 0.55], deep: [0.56, 0.54, 0.5], fresh: [1.04, 1, 0.95] });
 }
-export function birch(s: Sprout): void {
+export const birch = (s: Sprout): void => birches(s, { count: 2300, picture: 'heart', leaf: 0.0467, lift: -0.75, deep: [0.54, 0.58, 0.45], fresh: [1.02, 1, 0.92], sway: 0.055 });
+export const bareBirch = (s: Sprout): void => birches(s, { ...BARE, count: 2100, leaf: 0.0106, lift: -0.75, sway: 0.045 });
+function birches(s: Sprout, foliage: Omit<Twigs, 'heart'>): void {
   // Two or three white stems from one root, with fine hanging twigs.
   const stems = s.random() < 0.5 ? 2 : 3, all: Clump[] = [];
   for (let i = 0; i < stems; i++) {
@@ -213,7 +230,7 @@ export function birch(s: Sprout): void {
     s.limb(foot.map((y) => at(Math.max(y, 0.02))).map((p, k): Vec3 => [p[0], foot[k]!, p[2]]), rough, [0.13, 0.115, 0.1], { sides: 9, bark: 'fissured', gnarl: 1.8 });
     all.push(...mine);
   }
-  twigs(s, all, { count: 2300, picture: 'heart', leaf: 0.0467, lift: -0.75, heart: (p) => [p[0] * 0.25, p[1] - 0.25, p[2] * 0.25], deep: [0.54, 0.58, 0.45], fresh: [1.02, 1, 0.92], sway: 0.055 });
+  twigs(s, all, { ...foliage, heart: (p) => [p[0] * 0.25, p[1] - 0.25, p[2] * 0.25] });
 }
 interface Weeping {
   color: Rgb; bark: Bark; crown: Omit<Twigs, 'heart' | 'sway'>;
@@ -259,7 +276,7 @@ export function cherry(s: Sprout): void {
   // Young leaves come out among the flowers.
   twigs(s, clumps.filter((_, i) => i % 3 === 0), { count: 300, picture: 'oval', leaf: 0.0496, lift: 0.3, heart: () => [0, 2.3, 0], deep: [0.6, 0.62, 0.46], fresh: [1.15, 1.06, 0.8], dark: 0.4 });
 }
-function orchard(s: Sprout, height: number, spread: number, clear: number, count: number, foliage: Omit<Twigs, 'heart'>, fruit: { count: number; radius: number; long: number }, bark: Rgb): void {
+export function orchard(s: Sprout, height: number, spread: number, clear: number, count: number, foliage: Omit<Twigs, 'heart'>, fruit: { count: number; radius: number; long: number }, bark: Rgb): void {
   const lump = new PlaneNoise(Math.floor(s.random() * 1e6)), trunk: Vec3[] = [[0, -0.2, 0], [0, 0.1, 0], [s.span(-0.05, 0.05), clear * 0.55, s.span(-0.05, 0.05)], [s.span(-0.06, 0.06), clear, s.span(-0.06, 0.06)]], mid = (clear + height) / 2, tall = (height - clear) / 2, size = spread * 0.17;
   const clumps = crown(s, count, [size, size * 0.85, size], (t, a, depth) => { const y = t * 2 - 1, r = (spread / 2 - size * 0.7) * Math.sqrt(Math.max(0.03, 1 - y * y * 0.96)) * depth * (0.82 + 0.36 * lump.fbm(Math.cos(a) * 1.6 + 4, Math.sin(a) * 1.6 + t, 2)); return [Math.cos(a) * r, mid + y * (tall - size * 0.6), Math.sin(a) * r]; });
   branches(s, trunk, clumps, { radius: spread * 0.024, color: bark, bark: 'plain', sides: 8 });
@@ -270,6 +287,13 @@ function orchard(s: Sprout, height: number, spread: number, clear: number, count
   }
 }
 export const apple = (s: Sprout): void => orchard(s, 4, 3.8, 1.15, 34, { count: 1450, picture: 'oval', leaf: 0.056, lift: 0.25, deep: [0.52, 0.58, 0.45], fresh: [1, 1, 0.92] }, { count: 46, radius: 0.043, long: 0.92 }, GRAY);
+export const bareApple = (s: Sprout): void => orchard(s, 4, 3.8, 1.15, 34, { ...BARE, count: 1200, leaf: 0.0098 }, { count: 0, radius: 0, long: 1 }, GRAY);
+/** A shrub that has shed its leaves: many thin stems out of one root. */
+export function bareShrub(s: Sprout): void {
+  const clumps = crown(s, 16, [0.26, 0.24, 0.26], (t, a, depth) => { const r = 0.5 * Math.sqrt(1 - (t * 0.85) ** 2) * depth; return [Math.cos(a) * r, 0.45 + t * 0.68, Math.sin(a) * r]; });
+  for (const [i, { at }] of clumps.entries()) { const a = i * GOLDEN, foot: Vec3 = [Math.cos(a) * 0.09, -0.05, Math.sin(a) * 0.09], { path, radii } = curved([foot, [at[0] * 0.45 + foot[0] * 0.5, at[1] * 0.5, at[2] * 0.45 + foot[2] * 0.5], at], [0.011, 0.008, 0.004]); s.limb(path, radii, tinted(GRAY, s.span(0.8, 1.15)), { sides: 5, bark: 'plain', curved: true, sway: 0.01 }); }
+  twigs(s, clumps, { ...BARE, count: 210, leaf: 0.0094, heart: () => [0, 0.2, 0] });
+}
 export const citrus = (s: Sprout): void => orchard(s, 3, 2.4, 0.85, 26, { count: 920, picture: 'oval', leaf: 0.0598, lift: 0.2, deep: [0.54, 0.6, 0.48], fresh: [1.08, 1.06, 0.95], gloss: 0.85 }, { count: 42, radius: 0.045, long: 1.04 }, GRAY);
 
 /** An old tree: a short lumpy trunk, a few crooked limbs that show between the leaves, and silvery sprays with sky in between. */
@@ -333,21 +357,25 @@ export function pine(s: Sprout): void {
 const FROND: Look = { shape: 'lance', bend: 0.75, fold: 0.3, lean: 0.35, gloss: 0.6, through: 0.45, sway: [0.03, 0.06], root: 0.85 };
 /** Where the pieces begin that a frond is made of from afar, a card each, and where the last one ends. */
 const PIECES = [0.1, 0.36, 0.64, 0.94] as const;
-export function palm(s: Sprout): void {
-  const h = 4.35, a0 = s.random() * TAU, bow = s.span(0.15, 0.5), at = (t: number): Vec3 => [Math.cos(a0) * bow * t * t, h * t, Math.sin(a0) * bow * t * t], n = 12, top = at(1);
+export const palm = (s: Sprout): void => palmIn(s, 0);
+/** One that has stood in a wind from the sea all its life. It leans toward its own +X, turns up again toward the light, and its fronds stream that way. */
+export const windPalm = (s: Sprout): void => palmIn(s, 1);
+function palmIn(s: Sprout, wind: number): void {
+  const h = wind ? s.span(3.7, 4.1) : 4.35, a0 = wind ? s.span(-0.16, 0.16) : s.random() * TAU, bow = wind ? s.span(1.5, 2.1) : s.span(0.15, 0.5), out0 = (t: number): number => bow * (wind ? 1.75 * t - 0.75 * t * t : t * t), at = (t: number): Vec3 => [Math.cos(a0) * out0(t), h * t, Math.sin(a0) * out0(t)], n = 12, top = at(1);
   s.limb([[0, -0.25, 0], ...Array.from({ length: n + 1 }, (_, i) => at(i / n))], [0.27, 0.23, ...Array.from({ length: n }, (_, i) => 0.165 - 0.035 * i / n)], [0.205, 0.177, 0.138], { sides: 11, bark: 'ringed' });
   s.ball(add(top, [0, 0.05, 0]), [0.17, 0.3, 0.17], [0.2, 0.15, 0.08], { sides: 8, rings: 5 });
   const fronds = 26;
   for (let i = 0; i < fronds; i++) {
     const t = (i + 0.5) / fronds, a = i * GOLDEN, rise = 1.25 - 1.75 * t, dry = t > 0.93, long = s.span(2, 2.35) * (dry ? 0.8 : 1), out: Vec3 = [Math.cos(a), 0, Math.sin(a)], d0 = unit([out[0], Math.tan(Math.max(-1.1, Math.min(1.2, rise))), out[2]]), sag = 1.15 + 0.3 * t, root = add(top, [out[0] * 0.1, 0.16 - t * 0.22, out[2] * 0.1]);
-    const p = (k: number): Vec3 => add(root, [d0[0] * long * k, d0[1] * long * k - sag * long * 0.36 * k * k, d0[2] * long * k]), side: Vec3 = [-out[2], 0, out[0]], tone = s.span(0.86, 1.12), color: Rgb = dry ? [2.3, 1.35, 1.6] : [1, 1, 1];
+    // The wind takes hold of a frond more the farther out: those that grew against it fold over the crown.
+    const p = (k: number): Vec3 => add(root, [d0[0] * long * k + wind * long * 0.62 * k * k * (1 - 0.45 * out[0]), d0[1] * long * k - sag * long * 0.36 * k * k * (1 - wind * 0.3), d0[2] * long * k * (1 - wind * 0.3 * k)]), way = wind ? subtract(p(0.7), p(0.1)) : out, side: Vec3 = wind ? unit([-way[2], 0, way[0]]) : [-out[2], 0, out[0]], tone = s.span(0.86, 1.12), color: Rgb = dry ? [2.3, 1.35, 1.6] : [1, 1, 1];
     s.limb([p(0), p(0.25), p(0.5), p(0.75), p(1)], [0.028, 0.02, 0.014, 0.009, 0.004], dry ? [0.24, 0.17, 0.09] : [0.2, 0.26, 0.08], { sides: 4, sway: 0.09 });
     const m = s.many(48), apart = 0.88 * long / m, onward = (f: number): Vec3 => unit(subtract(p(Math.min(1, f + 0.03)), p(f - 0.03))), above = (along: Vec3): Vec3 => { const n = cross(side, along); return n[1] > 0 ? n : scale(n, -1); }, reach = (f: number): number => 0.16 + 0.42 * Math.sin(Math.PI * Math.min(1, 0.16 + f * 0.8)), light = (f: number): number => (0.55 + 0.45 * f) * (t > 0.6 ? 0.8 : 1);
     s.near(() => {
       for (let k = 0; k < m; k++) for (const q of [1, -1]) {
         const f = 0.12 + 0.88 * (k + 0.5 + q * 0.14) / m, along = onward(f), over = above(along);
         // Narrow leaflets stand up from the rib in a V, not all at the same angle, and droop at their tips. Between any two there is more air than leaf.
-        s.blade(p(f), unit(add(add(scale(side, q), scale(along, 0.55 + f * 0.5 + s.span(-0.1, 0.1))), scale(over, s.span(0.05, 0.7)))), unit(add(over, scale(side, -q * 0.3))), reach(f) * s.span(0.86, 1.12), apart * s.span(0.38, 0.5), { ...FROND, bend: dry ? 1.5 : s.span(0.6, 1.05), sway: [0.03 + 0.07 * f, 0.05 + 0.08 * f] }, tinted([color[0] * s.span(0.9, 1.15), color[1], color[2]], tone * s.span(0.8, 1.16)), light(f), unit(add(over, scale(out, 0.3))));
+        s.blade(p(f), unit(add(add(scale(side, q), scale(along, 0.55 + f * 0.5 + s.span(-0.1, 0.1))), add(scale(over, s.span(0.05, 0.7)), [wind * 0.7, 0, 0]))), unit(add(over, scale(side, -q * 0.3))), reach(f) * s.span(0.86, 1.12), apart * s.span(0.38, 0.5), { ...FROND, bend: dry ? 1.5 : s.span(0.6, 1.05), sway: [0.03 + 0.07 * f, 0.05 + 0.08 * f] }, tinted([color[0] * s.span(0.9, 1.15), color[1], color[2]], tone * s.span(0.8, 1.16)), light(f), unit(add(over, scale(out, 0.3))));
       }
     });
     s.far(() => {

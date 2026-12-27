@@ -33,6 +33,7 @@ const USES: readonly Use[] = [
   { on: /^(cube-storage|low-bookshelf)$/, where: /garage|store$|carport|cellar/i, things: [], free: 9, each: 9 },
   { on: /^(cube-storage|low-bookshelf)$/, where: /mud|laundry|utility|closet|dressing|wardrobe|entry|hall/i, things: ['towel-stack', 'post-pile', 'book-stack', 'jade-plant', 'ceramic-bowl'], free: 0.6, each: 1.1, bare: true },
   { on: /^(cube-storage|low-bookshelf)$/, things: POTS, free: 0.6, each: 0.95, bare: true },
+  { on: /^(sideboard|console-table|demilune-console|shoe-cabinet)$/, where: /mud|entry|hall|foyer|vestibule|porch/i, things: ['post-pile', 'vase', 'ceramic-bowl', 'table-clock', 'succulent-tray', 'jade-plant'], free: 0.7, each: 0.75 },
   { on: /^(sideboard|console-table|demilune-console|media-credenza|sofa-table)$/, things: POTS, free: 0.7, each: 0.75 },
 ];
 /** All that a table of a neighbor's flat, seen through a window or from high above, is laid with. */
@@ -44,6 +45,8 @@ const kinOf = (type: string): string => KIN[type] ?? type;
 const AIR = 0.17, NEAR = 0.08, APART = 3.2, LEVEL: Vec2 = [0.3, 1.35];
 /** What stays below a television that hangs over it. */
 const LOW = 0.15;
+/** Height of the grates of a stove. */
+const GRATE = 0.918;
 
 const mountOf = (type: string): string => PIECES[type]?.mount ?? 'floor';
 /** What stands on a piece, and where each begins and ends along it. */
@@ -86,8 +89,18 @@ function work(s: Settler, host: Standing, top: number, random: () => number): vo
   if (on.length === 0) lay(s, host.room, 'book-stack', new Spot(host.spot.to((random() < 0.5 ? -1 : 1) * (w / 2 - 0.2), -d / 2 + 0.15), host.spot.turn + 8), top, `${host.seed}:books`, 0.1);
 }
 
+/** Now and then a pan is left on a stove, on one of the burners in front, its handle turned aside. */
+function stove(s: Settler, { room, spot, size: [w, , d], box, seed }: Standing): void {
+  const random = seeded(hashOf(`${seed}:pan`)), [pw, ph, pd] = PIECES['pan-on-hob']!.size, side = random() < 0.5 ? -1 : 1, top = box.min[1] + GRATE, turn = side * (16 + random() * 22), at = spot.moved(side * w * 0.3, d * 0.19);
+  if (random() > 0.6 || w > 1.3 || s.standing.some((o) => o.room === room && mountOf(o.type) === 'top' && meet(o.box, spot.box(w, d, top - 0.03, top + 0.3)))) return;
+  // The middle of the pan is over the burner, not the middle of pan and handle.
+  const lies = new Spot(at.at, spot.turn + (side > 0 ? turn : 180 + turn)).moved(0.09, 0);
+  if (!s.struck(room, lies, pw * 0.8, pd * 0.8, top + 0.012, top + ph, true)) s.put(room, { type: 'pan-on-hob', at: lies.at, rot: lies.turn }, lies, top, `${seed}:pan`);
+}
+
 /** Lays small things on tops that the house file leaves bare: where people live, a worktop, a table or a sideboard is seldom empty. Those whose seeds are in `leave` stay as they are. */
 export function dress(s: Settler, leave: ReadonlySet<string> = new Set()): void {
+  for (const host of s.standing.filter((o) => o.type === 'range' && o.room.indoor && whoseIs(o.room.spec) !== 'others')) stove(s, host);
   for (const host of s.standing.filter((o) => !leave.has(o.seed) && (mountOf(o.type) === 'floor' || o.type === 'worktop') && !o.room.zone.startsWith('yard-'))) {
     const { room, type, seed, spot, size: [w, , d] } = host, passed = whoseIs(room.spec) === 'others', use = (passed ? [PASSED] : USES).find((q) => q.on.test(type) && (!q.where || q.where.test(room.name))), desk = !passed && /^(core|writing|standing)-desk$/.test(type), top = use || desk ? topOf(s, host) : null;
     if (top === null || top - room.floor < LEVEL[0] || top - room.floor > LEVEL[1]) continue;

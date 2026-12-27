@@ -6,7 +6,7 @@ import { at } from '../context.ts';
 import type { Ctx } from '../context.ts';
 import { checkedOn, costNote, priceLine } from '../data/apps.ts';
 import { claim } from '../data/claims.ts';
-import { appStories, offices } from '../data/directory.ts';
+import { appStories, offices, sceneStories } from '../data/directory.ts';
 import type { AppStory } from '../data/directory.ts';
 import { homes } from '../data/homes.ts';
 import { houseOf } from '../data/houses.ts';
@@ -24,7 +24,8 @@ import { button, section } from '../components/ui.ts';
 
 const FIRST = ['immich', 'home-assistant', 'penpot', 'jitsi', 'vaultwarden', 'paperless', 'navidrome', 'forgejo', 'nextcloud'];
 const place = (s: AppStory): number => (FIRST.includes(s.id) ? FIRST.indexOf(s.id) : FIRST.length);
-export const ordered: readonly AppStory[] = [...appStories].sort((a, b) => place(a) - place(b));
+/** An app that is in a scene of a life is told by that scene, and any other by the question written for it. */
+export const ordered: readonly AppStory[] = appStories.map(s => sceneStories.get(s.id) ?? s).sort((a, b) => place(a) - place(b));
 
 /** The little house of the home each story is set in. One rule for a home, and no picture until one of its stories is on the page. */
 const houses = (ctx: Ctx): Html => html`<style>${raw(homes.flatMap(h => { const own = houseOf(h.id); return own ? [`[data-place=${h.id}]>.story-place::before{background-image:url(${at(ctx, own.src)})}`] : []; }).join(''))}</style>`;
@@ -38,12 +39,12 @@ export function appsPage(ctx: Ctx): Page {
   <form class="find find-apps needs-js" role="search" data-stories>
     <label class="find-text">${icon('search')}<span class="vh">Search by app, task or service</span><input type="search" name="q" placeholder="Try Google Photos or Slack" autocomplete="off"></label>
     <label class="find-topic"><span class="vh">Choose a home${OFFICES_PUBLIC && ' or office'}</span><select name="place"><option value="">All places</option><optgroup label="Homes">${homes.map(h => html`<option value="${h.id}">${h.name}</option>`)}</optgroup>${OFFICES_PUBLIC && html`<optgroup label="Offices">${offices.map(o => html`<option value="${o.id}">${o.name}</option>`)}</optgroup>`}</select></label>
-    <label class="find-topic"><span class="vh">Filter stories</span><select name="scope"><option value="">All stories</option><option value="alternatives">Cloud alternatives</option><option value="films">Video stories</option><option value="homes">At home</option><option value="work">At work</option></select></label>
+    <label class="find-topic"><span class="vh">Filter stories</span><select name="scope"><option value="">All stories</option><option value="alternatives">Cloud alternatives</option>${sceneStories.size > 0 && html`<option value="scenes">From somebody’s year</option>`}<option value="films">Video stories</option><option value="homes">At home</option><option value="work">At work</option></select></label>
   </form>
   <p class="quick"><span>Rented today:</span>${strip.map(s => html`<a href="${at(ctx, `apps?${new URLSearchParams({ q: s.service.name })}`)}" data-quick="${s.service.name}" data-campaign>${s.service.name}</a>`)}</p>
 </div></section>
 <section class="section stories-band" id="stories" aria-labelledby="stories-title"><div class="wrap">
-  <header class="list-head"><h2 class="vh" id="stories-title">The stories</h2><p class="find-count" role="status">${String(appStories.length)} stories</p><button type="button" class="text-button" data-clear hidden>Clear filters</button>${button(hubAlternatives, `${compareLabel} on Companion Hub`, { look: 'link' })}</header>
+  <header class="list-head"><h2 class="vh" id="stories-title">The stories</h2><p class="find-count" role="status">${String(appStories.length)} stories</p><button type="button" class="text-button" data-clear hidden>Clear filters</button>${sceneStories.size > 0 && button(at(ctx, 'user-stories'), 'What each of them was after', { look: 'link' })}${button(hubAlternatives, `${compareLabel} on Companion Hub`, { look: 'link' })}</header>
  ${houses(ctx)}<ul class="stories" id="story-list" data-fold="24">${ordered.map(s => storyCard(ctx, s))}</ul>
   <p class="find-none" hidden>No matches. Try a shorter name or clear the filters.</p>
   <p class="actions centre needs-js"><button class="btn btn-secondary" type="button" data-more aria-controls="story-list">Show more stories</button></p>

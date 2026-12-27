@@ -1,4 +1,5 @@
 import type { PatternName } from '../../rendering/materials/patterns';
+import type { Growing as Stirring, GrowingCorners, Mark, Move, MoveKind, Sway } from '../living/marks';
 import { triangulate } from './triangulate';
 
 /**
@@ -18,9 +19,9 @@ export interface Surface { finish: Finish; color?: string | undefined; tint?: st
 /**
  * surface: opaque, one-sided. thin: two-sided, lets some light through (leaves, paper, sheer cloth). floor: a room's floor. print: a
  * picture from the home's print atlas. glass / frosted: panes. mirror. cove, lens, shade: lit with the home's lamps (hidden strip,
- * bare bulb, lampshade cloth). screen: a softly lit display. led: always on, in its own color. flame: a hearth. pool: tiles under water. window: one of the houses around, with the room behind it (see `windowCode`). glow: light of a lamp outside on what it shines on.
+ * bare bulb, lampshade cloth). screen: a softly lit display. led: always on, in its own color. flame: a hearth. pool: tiles under water. snow: what fell on the rest, see house/winter.ts. window: one of the houses around, with the room behind it (see `windowCode`). glow: light of a lamp outside on what it shines on.
  */
-export type BatchKind = 'surface' | 'thin' | 'floor' | 'print' | 'glass' | 'frosted' | 'mirror' | 'cove' | 'lens' | 'shade' | 'screen' | 'led' | 'flame' | 'pool' | 'window' | 'glow';
+export type BatchKind = 'surface' | 'thin' | 'floor' | 'print' | 'glass' | 'frosted' | 'mist' | 'mirror' | 'cove' | 'lens' | 'shade' | 'screen' | 'led' | 'flame' | 'pool' | 'snow' | 'window' | 'glow' | 'milky';
 
 /** Where a surface takes its reflections and lamps from: a room's id or an outdoor zone. */
 export type Zone = string;
@@ -66,9 +67,9 @@ const grown = <T extends Growing>(from: T, size: number): T => { const to = new 
 
 /**
  * What becomes of a part where a home is shown opened. `loose`: it stays where it stands. `wall`: it sinks with the wall it is part of or fixed to. `within`: hidden inside walls
- * and floors, only there to throw shadows, it is left out. `lid`: a roof or a ceiling, it comes off whole. `building`: the first of the buildings around the lot, which make way one by one.
+ * and floors, only there to throw shadows, it is left out. `lid`: a roof or a ceiling, it comes off whole. `ground`: it lies on the ground, whatever stands beside it, and goes only where the earth under it does. `building`: the first of the buildings around the lot, which make way one by one.
  */
-export const PART = { loose: 0, wall: 1, within: 2, lid: 3, building: 16 } as const;
+export const PART = { loose: 0, wall: 1, within: 2, lid: 3, ground: 9, building: 16 } as const;
 export type Part = typeof PART[keyof typeof PART] | FixedPart;
 /** The mark of what is fixed to one wall, a side of WALL_SIDE, however far it stands out from it. */
 type FixedPart = 4 | 5 | 6 | 7 | 8;
@@ -112,6 +113,14 @@ export class Batch {
     this.uvs[i * 2] = u; this.uvs[i * 2 + 1] = v; this.tints[i] = tint; this.charts[i] = chart; this.chartUvs[i * 2] = s; this.chartUvs[i * 2 + 1] = t;
     return i;
   }
+  /** A new vertex half way between two others. */
+  between(a: number, b: number): number {
+    const { positions: p, normals: n, tangents: g, uvs, charts, chartUvs: c } = this, half = (list: ArrayLike<number>, size: number, k: number): number => (list[a * size + k]! + list[b * size + k]!) / 2, i = this.vertices;
+    this.vertex(half(p, 3, 0), half(p, 3, 1), half(p, 3, 2), 0, 0, 0, 0, 0, 0, 1, half(uvs, 2, 0), half(uvs, 2, 1), this.tints[a]!, charts[a]! < 0 && charts[b]! < 0 ? Math.round((charts[a]! + charts[b]!) / 2) : charts[a]!, half(c, 2, 0), half(c, 2, 1));
+    for (let k = 0; k < 3; k++) { this.normals[i * 4 + k] = Math.round(half(n, 4, k)); this.tangents[i * 4 + k] = Math.round(half(g, 4, k)); }
+    this.normals[i * 4 + 3] = n[a * 4 + 3]!; this.tangents[i * 4 + 3] = g[a * 4 + 3]!;
+    return i;
+  }
   triangle(a: number, b: number, c: number): void {
     if (this.indexCount + 3 > this.indices.length) this.indices = grown(this.indices, this.indices.length * 2);
     this.indices[this.indexCount++] = a; this.indices[this.indexCount++] = b; this.indices[this.indexCount++] = c;
@@ -137,8 +146,75 @@ const isSquare = (m: readonly number[], k: number): boolean => m.every((v) => v 
 export interface SweepOptions { closed?: boolean; /** Which way the profile's y axis points; needs to stay off the path's direction. */ up?: Vec3; /** Rounds the profile's own corners. */ smooth?: boolean; caps?: boolean; occlude?: boolean }
 export interface TubeOptions { segments?: number; closed?: boolean; caps?: boolean; /** Adds points along a curve through the path, per span. */ smooth?: number; /** Radius multiplier along the path, 0-1. */ taper?: (t: number) => number }
 
+/** Heights that `drape` was told last: a place, and how high the ground is there. */
+const ASKED = new Float64Array(3 * 4096), ASKED_BY = new Uint32Array(4096);
+/** Counts what is draped: heights that something else asked for do not count. */
+let draped = 0;
+
 /** Chart 0 is never baked: it stays fully lit. */
 export const OPEN_CHART = 0;
+
+/** Metres: a shorter edge is never divided over uneven ground, and a longer one than the second is looked at in three places. How often a triangle may be divided, and how far beside a corner the slope under it is taken. */
+const UNDIVIDED = 0.12, LOOKED_AT = 0.6, OFTEN = 9, BESIDE = 0.04;
+/** The last edges that were asked for the corner half way along them, three numbers each: both ends and that corner. */
+const HALVED = new Int32Array(3 * 2048), HALVED_BY = new Uint32Array(2048);
+let halved = 0;
+/** The heights of the ground under the corners of what is laid over it, from the first of them on. */
+let under = new Float64Array(1024);
+
+/** Lays what a batch has got since its `first` corner and its `start`th index over ground `at` a place so high. */
+function layOver(batch: Batch, first: number, start: number, at: (x: number, z: number) => number, slack: number): void {
+  const reach = batch.vertices - first, own = ++halved;
+  if (under.length < reach) under = new Float64Array(reach * 2);
+  for (let i = 0; i < reach; i++) under[i] = at(batch.positions[(first + i) * 3]!, batch.positions[(first + i) * 3 + 2]!);
+  if (slack !== Infinity) {
+    const halves = new Map<number, number>(), triangles = batch.indices.slice(start, batch.indexCount);
+    /** The corner half way along an edge, or -1 where the ground does not bend away from it. Both sides of an edge ask the same question, so that no crack opens along it: the last answers are kept. */
+    const half = (a: number, b: number): number => {
+      const i = a < b ? a : b, j = a < b ? b : a, spot = (Math.imul(i, 73856093) ^ Math.imul(j, 19349663)) >>> 21, k = spot * 3;
+      if (HALVED_BY[spot] !== own || HALVED[k] !== i || HALVED[k + 1] !== j) { const made = middle(i, j, a, b); HALVED_BY[spot] = own; HALVED[k] = i; HALVED[k + 1] = j; HALVED[k + 2] = made; }
+      return HALVED[k + 2]!;
+    };
+    const middle = (i: number, j: number, a: number, b: number): number => {
+      const p = batch.positions, ax = p[i * 3]!, az = p[i * 3 + 2]!, bx = p[j * 3]!, bz = p[j * 3 + 2]!, dx = bx - ax, dz = bz - az, long = Math.sqrt(dx * dx + dz * dz);
+      if (long <= UNDIVIDED) return -1;
+      const ya = i < first ? at(ax, az) : under[i - first]!, rise = (j >= first && ax + dx === bx && az + dz === bz ? under[j - first]! : at(ax + dx, az + dz)) - ya;
+      if (!(Math.abs(at(ax + dx * 0.5, az + dz * 0.5) - ya - rise * 0.5) > slack) && !(long > LOOKED_AT && (Math.abs(at(ax + dx * 0.25, az + dz * 0.25) - ya - rise * 0.25) > slack || Math.abs(at(ax + dx * 0.75, az + dz * 0.75) - ya - rise * 0.75) > slack))) return -1;
+      const key = i * 1e7 + j, told = halves.get(key);
+      if (told !== undefined) return told;
+      const made = batch.between(a, b), k = made - first;
+      if (k === under.length) { const more = new Float64Array(k * 2); more.set(under); under = more; }
+      under[k] = at(batch.positions[made * 3]!, batch.positions[made * 3 + 2]!);
+      halves.set(key, made);
+      return made;
+    };
+    const lay = (a: number, b: number, c: number, deep: number): void => {
+      let p = -1, q = -1, r = -1;
+      if (deep <= OFTEN) { p = half(a, b); q = half(b, c); r = half(c, a); }
+      if (p < 0 && q < 0 && r < 0) batch.triangle(a, b, c);
+      else if (p >= 0 && q >= 0 && r >= 0) { lay(a, p, r, deep + 1); lay(p, b, q, deep + 1); lay(r, q, c, deep + 1); lay(p, q, r, deep + 1); }
+      else if (p >= 0) { if (q >= 0) { lay(p, b, q, deep + 1); lay(a, p, q, deep + 1); lay(a, q, c, deep + 1); } else if (r >= 0) { lay(a, p, r, deep + 1); lay(p, b, c, deep + 1); lay(p, c, r, deep + 1); } else { lay(a, p, c, deep + 1); lay(p, b, c, deep + 1); } }
+      else if (q >= 0) { if (r >= 0) { lay(r, q, c, deep + 1); lay(a, b, q, deep + 1); lay(a, q, r, deep + 1); } else { lay(a, b, q, deep + 1); lay(a, q, c, deep + 1); } }
+      else { lay(a, b, r, deep + 1); lay(b, c, r, deep + 1); }
+    };
+    batch.indexCount = start;
+    for (let i = 0; i < triangles.length; i += 3) lay(triangles[i]!, triangles[i + 1]!, triangles[i + 2]!, 0);
+  }
+  const { positions: p, normals: n, indices, vertices, indexCount } = batch;
+  for (let i = first; i < vertices; i++) {
+    const y = under[i - first]!, ny = n[i * 4 + 1]! / 32767;
+    p[i * 3 + 1]! += y;
+    if (ny === 0) continue;
+    // A face leans with the ground under it.
+    const x = p[i * 3]!, z = p[i * 3 + 2]!, nx = n[i * 4]! / 32767 - ny * (at(x + BESIDE, z) - y) / BESIDE, nz = n[i * 4 + 2]! / 32767 - ny * (at(x, z + BESIDE) - y) / BESIDE, l = Math.hypot(nx, ny, nz) || 1;
+    n[i * 4] = Math.round(nx / l * 32767); n[i * 4 + 1] = Math.round(ny / l * 32767); n[i * 4 + 2] = Math.round(nz / l * 32767);
+  }
+  // A sliver, whose corners were all but in line, may have turned over: it is wound the other way then.
+  for (let i = start; i < indexCount; i += 3) {
+    const a = indices[i]!, b = indices[i + 1]!, c = indices[i + 2]!, x = p[a * 3]!, y = p[a * 3 + 1]!, z = p[a * 3 + 2]!, bx = p[b * 3]! - x, by = p[b * 3 + 1]! - y, bz = p[b * 3 + 2]! - z, cx = p[c * 3]! - x, cy = p[c * 3 + 1]! - y, cz = p[c * 3 + 2]! - z;
+    if ((by * cz - bz * cy) * (n[a * 4]! + n[b * 4]! + n[c * 4]!) + (bz * cx - bx * cz) * (n[a * 4 + 1]! + n[b * 4 + 1]! + n[c * 4 + 1]!) + (bx * cy - by * cx) * (n[a * 4 + 2]! + n[b * 4 + 2]! + n[c * 4 + 2]!) < 0) { indices[i + 1] = c; indices[i + 2] = b; }
+  }
+}
 
 export class MeshBuilder {
   readonly batches = new Map<string, Batch>();
@@ -147,10 +223,21 @@ export class MeshBuilder {
   readonly screens: Aabb[] = [];
   readonly colliders: Aabb[] = [];
   readonly prints: Print[] = [];
+  readonly rolls: { zone: Zone; track: { at: Vec3; t: number }[]; r: number; color: string }[] = [];
+  /** What lives in the home when nobody acts, see scene/living. */
+  readonly marks: Mark[] = [];
+  readonly moves: Stirring<Move>[] = [];
+  readonly sways: Stirring<Sway>[] = [];
   /** Set while building something that is not worth drawing from afar. */
   small = false;
   /** What is being built, for homes shown opened. */
   part: Part = PART.loose;
+  /** Builds something that is one whole for a home shown opened, whatever its builders say of their parts. */
+  marked(part: Part, build: () => void): void {
+    const before = this.part;
+    Object.defineProperty(this, 'part', { get: () => part, set: () => undefined, configurable: true, enumerable: true });
+    try { build(); } finally { Object.defineProperty(this, 'part', { value: before, writable: true, configurable: true, enumerable: true }); }
+  }
   /** When what is being built is drawn. */
   when: When = WHEN.always;
   private frame: Frame = IDENTITY;
@@ -160,6 +247,12 @@ export class MeshBuilder {
   constructor(readonly quality = 1) {}
 
   segments(wanted: number, least = 3): number { return Math.max(least, Math.round(wanted * this.quality * this.rounding)); }
+  /** How many straight pieces a bend needs so that none lies further than `error` metres off the curve it stands for. */
+  facets(radius: number, turn = 2 * Math.PI, error = 0.0015): number { const e = error / (this.quality * this.rounding * this.frame.k); return Math.max(1, Math.ceil(turn / (2 * Math.acos(1 - Math.min(1, e / Math.max(1e-6, radius)))) - 1e-6)); }
+  /** Whether people can step up to what is built. The street and what lies beyond it are only seen from afar. */
+  near = true;
+  /** Pieces around something turned: as many as were asked for, more where it is so wide that they would show, and fewer where it is so slim that nobody could tell. */
+  turns(wanted: number, radius: number, least = 5): number { return Math.max(least, Math.min(this.facets(radius, undefined, 0.0004), Math.max(this.segments(wanted, least), this.near && radius * this.frame.k > 0.055 && this.quality >= 0.75 ? Math.min(44, this.facets(radius, undefined, radius * this.frame.k < 0.16 ? 0.00125 : 0.0016)) : 0))); }
   private rounding = 1;
   /** Builds something with fewer segments around its curves, for what is seen in passing. */
   roughly(share: number, build: () => void): void { const before = this.rounding; this.rounding = before * share; try { build(); } finally { this.rounding = before; } }
@@ -181,6 +274,30 @@ export class MeshBuilder {
     return { min, max };
   }
 
+  /** Says that something steams, smokes, burns or falls at a point. */
+  mark(kind: Mark['kind'], zone: Zone, at: Vec3, size: number, high?: number): void { this.marks.push({ kind, zone, at: this.toWorld(at), size: size * this.frame.k, when: this.when, ...(high !== undefined && { high: high * this.frame.k }) }); }
+
+  /** What `build` makes turns about `axis` through `pivot`. `rest`: the degrees by which a hand is built turned already. Leave its light unbaked. */
+  turning(kind: MoveKind, pivot: Vec3, axis: Vec3, build: () => void, rest = 0): void {
+    const corners = this.made(build), { m, k } = this.frame, way = [0, 1, 2].map((r) => (m[r * 3]! * axis[0] + m[r * 3 + 1]! * axis[1] + m[r * 3 + 2]! * axis[2]) / k) as unknown as Vec3;
+    this.moves.push({ kind, pivot: this.toWorld(pivot), axis: way, rest, corners });
+  }
+
+  /** What `build` makes hangs from its top and stirs in the wind. Only cloth of the kind `thin` does. */
+  swaying(build: () => void): void {
+    const corners = this.made(build).filter(({ batch }) => batch.kind === 'thin');
+    let top = -Infinity, bottom = Infinity;
+    for (const { batch: { positions }, from, to } of corners) for (let i = from; i < to; i++) { const y = positions[i * 3 + 1]!; if (y > top) top = y; if (y < bottom) bottom = y; }
+    if (corners.length > 0) this.sways.push({ top, bottom, corners });
+  }
+
+  /** The corners that `build` adds. */
+  private made(build: () => void): GrowingCorners[] {
+    const before = new Map([...this.batches.values()].map((batch) => [batch, batch.vertices]));
+    build();
+    return [...this.batches.values()].flatMap((batch) => { const from = before.get(batch) ?? 0; return batch.vertices > from ? [{ batch, from, to: batch.vertices }] : []; });
+  }
+
   /** Runs `build` with +Y pointing from `from` to `to`; it gets the distance between them. */
   along(from: Vec3, to: Vec3, build: (length: number) => void): void {
     const y = unit(subtract(to, from)), x = unit(Math.abs(y[1]) > 0.99 ? cross([0, 0, -1], y) : cross(y, [0, 1, 0])), z = cross(x, y);
@@ -192,6 +309,31 @@ export class MeshBuilder {
     this.frame = { o: this.toWorld(origin), m: total, square: isSquare(total, size), k: size };
     if (outer) this.ground = this.frame.o[1];
     try { build(); } finally { this.frame = previous; this.ground = wasGround; }
+  }
+
+  /**
+   * Runs `build`, which makes something as if it stood on level ground at height 0, and lays it over ground that is not: each of its corners rises by the
+   * height of the ground under it, so that what is upright stays upright. Long edges are divided where the ground bends more than `slack` metres away from them;
+   * without a limit nothing is divided, as for a slope that is even.
+   */
+  drape(ground: (x: number, z: number) => number, build: () => void, slack = 0.012): void {
+    const before: number[] = [], from = { charts: this.charts.length, boxes: [this.occluders, this.screens, this.colliders].map((list) => list.length) };
+    // Batches are only ever added, so each keeps its place in line.
+    for (const batch of this.batches.values()) before.push(batch.vertices, batch.indexCount);
+    build();
+    let turn = 0;
+    // Corners over and beside each other ask for the same heights: the last few thousand are kept, each in the one place its spot leads to.
+    const own = ++draped;
+    const at = (x: number, z: number): number => { const spot = (Math.imul(Math.round(x * 500), 73856093) ^ Math.imul(Math.round(z * 500), 19349663)) >>> 20, k = spot * 3; if (ASKED_BY[spot] !== own || ASKED[k] !== x || ASKED[k + 1] !== z) { const y = ground(x, z); ASKED_BY[spot] = own; ASKED[k] = x; ASKED[k + 1] = z; ASKED[k + 2] = y; } return ASKED[k + 2]!; };
+    for (const batch of this.batches.values()) {
+      const first = before[turn++] ?? 0, start = before[turn++] ?? 0;
+      if (batch.vertices !== first) layOver(batch, first, start, at, slack);
+    }
+    for (let i = from.charts; i < this.charts.length; i++) {
+      const c = this.charts[i]!, [x, y, z] = c.origin, low = at(x, z), over = (d: Vec3): Vec3 => [d[0], d[1] + at(x + d[0], z + d[2]) - low, d[2]];
+      this.charts[i] = { ...c, origin: [x, y + low, z], du: over(c.du), dv: over(c.dv) };
+    }
+    [this.occluders, this.screens, this.colliders].forEach((list, k) => { for (let i = from.boxes[k]!; i < list.length; i++) { const { min, max } = list[i]!, y = at((min[0] + max[0]) / 2, (min[2] + max[2]) / 2); list[i] = { min: [min[0], min[1] + y, min[2]], max: [max[0], max[1] + y, max[2]] }; } });
   }
 
   /** Something was taken away again: its triangles have lost their size, but are still there. */
@@ -324,7 +466,7 @@ export class MeshBuilder {
 
   /** Turns a profile of [radius, height] points, listed bottom to top on the outside, around the Y axis through `center`. Corners sharper than `crease` degrees stay crisp. */
   lathe(brush: Brush, center: Vec3, profile: readonly Vec2[], segments = 24, crease = 44): void {
-    const { batch } = brush, widest = Math.max(...profile.map((p) => p[0])), sharp = Math.cos(crease * Math.PI / 180), n = this.segments(segments, 5);
+    const { batch } = brush, widest = Math.max(...profile.map((p) => p[0])), sharp = Math.cos(crease * Math.PI / 180), n = this.turns(segments, widest);
     const flat = profile.slice(1).map((p, j): Vec3 => unit([p[1] - profile[j]![1], profile[j]![0] - p[0], 0]));
     const smooth = (here: number, other: number): Vec3 => { const a = flat[here]!, b = flat[other]; return b && dot(a, b) > sharp ? unit(add(a, b)) : a; };
     let run = 0;
@@ -433,15 +575,15 @@ export class MeshBuilder {
   }
 
   /** A flat polygon in any plane, listed counter-clockwise seen from its front. Its pattern lies level, or up the slope with `upright`. */
-  polygon(brush: Brush, points: readonly Vec3[], options: QuadOptions & { holes?: readonly (readonly Vec3[])[] } = {}): void {
+  polygon(brush: Brush, points: readonly Vec3[], options: QuadOptions & { holes?: readonly (readonly Vec3[])[]; /** Metres from its left and right end within which its light is that a little further in: for a wall that ends inside another or against it. */ shy?: number } = {}): void {
     let n: Vec3 = [0, 0, 0];
     points.forEach((p, i) => { const q = points[(i + 1) % points.length]!; n = add(n, cross(p, q)); });
     if (length(n) < 1e-9) return;
     n = unit(n);
     const u = Math.abs(n[1]) > 0.999 ? [1, 0, 0] as Vec3 : unit(cross([0, 1, 0], n)), v = cross(n, u), flat = (p: Vec3): Vec2 => [dot(p, u), dot(p, v)];
     const outline = points.map(flat), holes = (options.holes ?? []).map((h) => h.map(flat)), all = [...outline, ...holes.flat()], solid = [...points, ...(options.holes ?? []).flat()];
-    const a0 = Math.min(...outline.map((p) => p[0])), a1 = Math.max(...outline.map((p) => p[0])), b0 = Math.min(...outline.map((p) => p[1])), b1 = Math.max(...outline.map((p) => p[1])), h = dot(points[0]!, n);
-    const chart = options.bake === false ? OPEN_CHART : this.chart(brush, add(scale(n, h), add(scale(u, a0), scale(v, b0))), scale(u, a1 - a0), scale(v, b1 - b0), n);
+    const a0 = Math.min(...outline.map((p) => p[0])), a1 = Math.max(...outline.map((p) => p[0])), b0 = Math.min(...outline.map((p) => p[1])), b1 = Math.max(...outline.map((p) => p[1])), h = dot(points[0]!, n), shy = Math.min(options.shy ?? 0, (a1 - a0) / 3);
+    const chart = options.bake === false ? OPEN_CHART : this.chart(brush, add(scale(n, h), add(scale(u, a0 + shy), scale(v, b0))), scale(u, a1 - a0 - 2 * shy), scale(v, b1 - b0), n);
     const ids = solid.map((p, i) => {
       const [a, b] = all[i]!, s = (a - a0) / (a1 - a0), t = (b - b0) / (b1 - b0), across = options.unitUv ? s : a, up = options.unitUv ? t : b;
       return this.vertex(brush, p, n, options.upright ? v : u, options.upright ? -1 : 1, options.upright ? up : across, options.upright ? across : up, chart, s, t);
@@ -467,7 +609,7 @@ export class MeshBuilder {
   }
 
   /** A smooth sheet from a function of (u, v) in 0-1; it faces d/du x d/dv. For cloth, petals, shells and anything free-form. */
-  grid(brush: Brush, columns: number, rows: number, at: (u: number, v: number) => Vec3, { closed = false, shade }: { /** The first and last columns meet. */ closed?: boolean; /** Baked light, 0-1, instead of the usual darkening toward the ground. */ shade?: (u: number, v: number) => number } = {}): void {
+  grid(brush: Brush, columns: number, rows: number, at: (u: number, v: number) => Vec3, { closed = false, shade, uv }: { /** The first and last columns meet. */ closed?: boolean; /** Metres in the pattern, instead of the way along the sheet. */ uv?: (p: Vec3) => Vec2; /** Baked light, 0-1, instead of the usual darkening toward the ground. */ shade?: (u: number, v: number) => number } = {}): void {
     const nu = this.segments(columns, closed ? 5 : 1), nv = this.segments(rows, 1), points: Vec3[] = [], { batch } = brush, base = batch.vertices;
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) points.push(at(i / nu, j / nv));
     const get = (i: number, j: number): Vec3 => points[Math.min(nv, Math.max(0, j)) * (nu + 1) + (closed ? (i + nu) % nu : Math.min(nu, Math.max(0, i)))]!;
@@ -480,7 +622,8 @@ export class MeshBuilder {
       if (length(du) < 1e-7) du = subtract(get(i + 1, j === 0 ? 1 : j - 1), get(i - 1, j === 0 ? 1 : j - 1));
       if (length(dv) < 1e-7) dv = subtract(get(i, j + 1), get(i, j));
       const raw = cross(du, dv), n = length(raw) > 1e-12 ? unit(raw) : ([0, 1, 0] as Vec3), side = subtract(du, scale(n, dot(du, n))), tangent = length(side) > 1e-9 ? unit(side) : unit(cross([0, 1, 0.01], n));
-      this.vertex(brush, points[j * (nu + 1) + i]!, n, tangent, 1, i / nu * wide, j / nv * tall, shade ? -1 - Math.round(Math.min(1, Math.max(0, shade(i / nu, j / nv))) * 255) : -1, i / nu, j / nv);
+      const [across, up] = uv ? uv(points[j * (nu + 1) + i]!) : [i / nu * wide, j / nv * tall];
+      this.vertex(brush, points[j * (nu + 1) + i]!, n, tangent, 1, across, up, shade ? -1 - Math.round(Math.min(1, Math.max(0, shade(i / nu, j / nv))) * 255) : -1, i / nu, j / nv);
     }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
       const a = base + j * (nu + 1) + i, b = a + nu + 1, p = points[j * (nu + 1) + i]!, q = points[j * (nu + 1) + i + 1]!, r = points[(j + 1) * (nu + 1) + i]!, s = points[(j + 1) * (nu + 1) + i + 1]!;
@@ -510,6 +653,14 @@ export class MeshBuilder {
     });
   }
 
+  /** A soft skin whose normals are known better than its triangles tell: they are given with each point, as is its place in the pattern. `along` is the way the pattern's rows run. */
+  skin(brush: Brush, points: readonly Vec3[], normals: readonly Vec3[], uvs: readonly Vec2[], along: Vec3, triangles: readonly (readonly [number, number, number])[]): void {
+    const ids = points.map((p, i) => { const n = normals[i]!, [u, v] = uvs[i]!; return this.vertex(brush, p, n, unit(subtract(along, scale(n, dot(along, n)))), 1, u, v, OPEN_CHART, 0, 0); });
+    for (const [a, b, c] of triangles) brush.batch.triangle(ids[a]!, ids[b]!, ids[c]!);
+  }
+
+  /** A ball on its way along a track, again and again. `t`: seconds from the start. */
+  roll(zone: Zone, track: readonly { at: Vec3; t: number }[], r: number, color: string): void { this.rolls.push({ zone, r, color, track: track.map(({ at, t }) => ({ at: this.toWorld(at), t })) }); }
   occluder(min: Vec3, max: Vec3): void { this.occluders.push(this.worldBox(min, max)); }
   /** Something that lets light through but hides what is behind it, such as a blind let down. */
   screen(min: Vec3, max: Vec3): void { this.screens.push(this.worldBox(min, max)); }

@@ -12,7 +12,7 @@ import { eyeOf, facing, headingOf, viewTan, type Pose } from '../src/navigation/
 import { levelOf, sectionOf } from '../src/navigation/section';
 import { Site } from '../src/navigation/Site';
 import { subjectsOf } from '../src/navigation/subject';
-import { EYE } from '../src/navigation/visitor';
+import { EYE, HEADROOM, RADIUS } from '../src/navigation/visitor';
 import type { Aabb, Vec3 } from '../src/scene/geometry/MeshBuilder';
 import { planHouse } from '../src/scene/house/planHouse';
 import type { HouseSpec } from '../src/scene/house/types';
@@ -21,8 +21,6 @@ import { createGround } from '../src/scene/terrain';
 import { openHome } from './support/opened';
 
 const folder = join(import.meta.dirname, '../public/homes'), specs = readdirSync(folder).filter((f) => f !== 'index.json').map((f) => JSON.parse(readFileSync(join(folder, f), 'utf8')) as HouseSpec);
-/** The rooms nobody can walk to, since their plans give them no door from indoors. */
-const SHUT: Readonly<Record<string, readonly string[]>> = { aurora: ['Roof Store'], 'modernhome-nora': ['Garage & Utility'], palnknoll: ['Garage'] };
 const FPS = 20, times = { grid: 0, path: 0, flight: 0, walks: 0, flights: 0, dives: 0 };
 const timed = <T>(key: 'grid' | 'path' | 'flight', work: () => T): T => { const from = performance.now(), result = work(); times[key] = Math.max(times[key], performance.now() - from); return result; };
 const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[2] - b[2]) + Math.abs(a[1] - b[1]);
@@ -58,7 +56,7 @@ function misses(site: Site, dive: Dive, { min, max }: Aabb): string | null {
   return null;
 }
 
-describe.each(specs.map((s) => [s.id, s] as const))('%s', (id, spec) => {
+describe.each(specs.map((s) => [s.id, s] as const))('%s', (_id, spec) => {
   const plan = planHouse(spec, { texelsPerMetre: 2 }), site = new Site(plan, createGround(plan.ground)), { space, air } = site, unit = unitOf(spec);
   timed('grid', () => space.grid);
   const start = site.arrival(plan.viewpoint.eye), feet: Vec3 = [start.x, start.y - EYE, start.z], own = plan.rooms.filter((r) => r.indoor && unit.rooms.has(`${spec.levels[r.level]?.id}/${r.name}`));
@@ -76,11 +74,18 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (id, spec) => {
     expect(soft.length, 'doors that give way').toBeLessThanOrEqual(1);
   });
 
-  it('can be walked and flown through, into every room that has a door', () => {
+  it('can be walked and flown through, into every indoor room', () => {
     const wrong: string[] = [], shut: string[] = [], places = Array.from({ length: space.grid.count }, (_, i) => space.grid.place(i));
     for (const { name, box: { min, max } } of own) {
       // A bed may well part a room in two, but at least a third of its floor can be walked on.
       const inside = places.filter(([x, y, z]) => x > min[0] && x < max[0] && z > min[2] && z < max[2] && y > min[1] - 0.1 && y < max[1] - 0.1), some = inside.filter((_, i) => i % Math.ceil(inside.length / 20) === 0), open = some.filter((p) => space.grid.nearest(p, 0.05, feet));
+      if (inside.length === 0) {
+        // In the well of a stair and in a store under the foot of a roof there is nowhere to stand. One is shown such a place from beside it.
+        const tall = (x: number, z: number): boolean => { const f = space.floorAt(x, z, min[1], 0.1); return f !== null && !space.raycast([x, f + 0.1, z], [0, 1, 0], HEADROOM - 0.1); }, fits = Array.from({ length: 900 }, (_, i): [number, number] => [min[0] + RADIUS + (i % 30) / 29 * (max[0] - min[0] - 2 * RADIUS), min[2] + RADIUS + Math.floor(i / 30) / 29 * (max[2] - min[2] - 2 * RADIUS)]).filter(([x, z]) => [[0, 0], [RADIUS, 0], [-RADIUS, 0], [0, RADIUS], [0, -RADIUS]].every(([dx, dz]) => tall(x + dx! * 0.99, z + dz! * 0.99)));
+        const beside = site.within({ name, box: { min, max } }, 0), off = beside ? Math.hypot(Math.max(min[0] - beside.x, 0, beside.x - max[0]), Math.max(min[2] - beside.z, 0, beside.z - max[2])) : Infinity;
+        if (fits.length > 90 || off > 1.5 || !space.path(feet, [beside!.x, beside!.y - EYE, beside!.z])) shut.push(name);
+        continue;
+      }
       if (open.length * 3 <= some.length) { shut.push(name); continue; }
       const away = ([x, , z]: Vec3): number => Math.hypot(x - (min[0] + max[0]) / 2, z - (min[2] + max[2]) / 2), goal = open.reduce((a, b) => (away(b) < away(a) ? b : a)), mode = new WalkMode(site);
       timed('path', () => space.path(feet, goal));
@@ -93,7 +98,7 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (id, spec) => {
       if (!flight || through) wrong.push(`${name}: ${through ? `the flight goes through something at ${through}` : 'no flight'}`);
     }
     expect(wrong).toEqual([]);
-    expect(shut, 'no way on foot').toEqual(SHUT[id] ?? []);
+    expect(shut, 'no way on foot').toEqual([]);
   }, 60_000);
 
   it('can be entered from above in every room once it is opened, and one stands there on the floor', () => {
@@ -158,9 +163,9 @@ describe.each(specs.map((s) => [s.id, s] as const))('%s', (id, spec) => {
     const region = regionOf(plan), storeys = plan.storeys.filter((s) => !s.empty);
     for (const axis of ['x', 'z'] as const) for (const flip of [false, true]) {
       const cut = sectionOf(plan, region, axis, flip), k = axis === 'x' ? 0 : 2, o = 2 - k, plane = region.min[axis] + (region.max[axis] - region.min[axis]) * cut.at, put = (along: number, y: number, across: number): Vec3 => (k === 0 ? [along, y, across] : [across, y, along]);
-      // Wherever there is a room behind the plane, one sees a metre into one, and no wall lies lengthwise in it.
+      // A wing that stands back behind a garden shows its outside. Wherever else there is a room behind the plane, one sees a metre into one, and no wall lies lengthwise in it.
       const looks = storeys.flatMap(({ floor, levels }) => {
-        const behind = plan.rooms.filter(({ indoor, level, box: { min, max } }) => indoor && levels.includes(level) && (flip ? max[k]! > plane : min[k]! < plane)), from = Math.min(...behind.map((r) => r.box.min[o]!)), to = Math.max(...behind.map((r) => r.box.max[o]!));
+        const behind = plan.rooms.filter(({ indoor, level, box: { min, max } }) => indoor && levels.includes(level) && (flip ? max[k]! > plane && min[k]! < plane + 1.5 : min[k]! < plane && max[k]! > plane - 1.5)), from = Math.min(...behind.map((r) => r.box.min[o]!)), to = Math.max(...behind.map((r) => r.box.max[o]!));
         return Array.from({ length: Math.max(0, Math.floor((to - from) / 0.25)) }, (_, i) => put(plane + (flip ? -0.12 : 0.12), floor + 1.5, from + (i + 0.5) * 0.25)).filter((p) => behind.some(({ box: { min, max } }) => p[o]! > min[o]! && p[o]! < max[o]!));
       }).map((p) => site.roomAt(p) !== null && space.raycast(p, put(flip ? 1 : -1, 0, 0), 1.12) === null);
       expect(cut).toMatchObject({ axis, flip }); expect(Math.abs(cut.at - 0.5)).toBeLessThanOrEqual(0.2501);

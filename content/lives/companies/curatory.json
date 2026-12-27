@@ -1,0 +1,423 @@
+{
+  "v": 1,
+  "slug": "curatory",
+  "place": "dev-shop-unit",
+  "kind": "company",
+  "logline": "They write sixty words about each thing in museums that hardly anybody visits, and mend six hundred voices. Now they have found a bill, and the oldest comb in the county is younger than the bus stop outside.",
+  "story": "It began with a fish. For twelve years Yara sat on a folding chair in a large museum and was asked the same question all day long: is that real? In the last room, into which hardly anybody went, hung a stuffed pike. Its label said: Fish, large. In front of everything else people read, glanced up and walked on. In front of the pike they laughed, and then they looked. When it was to be thrown out, on account of the label, she carried it home on the tram and gave notice.\n\nCuratory makes guides for small museums, the kind with a stove and a volunteer: a voice in the ear and sixty words beside each object. There are eleven of them, in a grey unit between a tile shop and a gym. This season everything hangs on the Heritage Room at Saltby Green. It has three hundred visitors a year and a comb that is a thousand years old. The comb is here on loan, and a large grant rests on it. In January Joaquin found a bill from 1923. One comb, antler, in the old style.\n\nWhat holds them together is a long table at which every word may be struck out, but no person. What is unfinished is a conversation. Somebody has to tell Mrs Garrow, who is eighty-one and irons the cushion that the comb lies on. Joaquin has not told anybody yet. He has been bringing cake.",
+  "object": {
+    "thing": "A stuffed pike, a metre and a quarter long, varnished brown, with a glass eye and a small yellowed card beneath it: Fish, large.",
+    "room": "gallery",
+    "why": "The company exists because of that card. It has two words on it, and whoever reads them laughs and then looks properly. When somebody here writes a sentence that is too long, somebody else points through the wall in the direction of the pike. In December it turns out that the card was wrong all the time."
+  },
+  "thread": {
+    "question": "The oldest comb in the county was made in 1923. Who is going to tell the woman who irons its cushion, and what will the label say when it is no longer allowed to say a thousand years?",
+    "beats": [
+      { "month": "January", "what": "In the county archive Joaquin is looking for the bill for a roof, and finds one for a comb. Antler, in the old style, for the pageant, 1923. The next morning there is cake." },
+      { "month": "March", "what": "After the fourteenth cake he puts the bill on the table. The grant rested on the comb, and he withdraws the application himself, twenty minutes before the deadline. Two hundred new handsets are off, and so is everything that Naledi had planned for the spring.", "turn": "wrong" },
+      { "month": "May", "what": "Four of them have been to Saltby Green to tell Mrs Garrow. None of them did. On the kitchen shelf stand four jars of plum jam." },
+      { "month": "June", "what": "Mrs Garrow comes by bus to see how her comb is, and reads the slip of paper that nobody was quick enough to cover up. That was a wet day, she says. Her mother had worn it.", "turn": "funny" },
+      { "month": "July", "what": "The new label is finished and faultless until Mrs Garrow hears it over the telephone. One word is wrong. It is the only one that everybody had liked." },
+      { "month": "October", "what": "The label has been hanging for six weeks, and now the others ring up, in low voices. A sword. A mammoth’s tooth. There are twenty-three of them, and all of them would like to be asked." },
+      { "month": "November", "what": "A small foundation that nobody had applied to sends a letter. It would like to pay for corrections." },
+      { "month": "December", "what": "The pike is taken down to be dusted. Then the seven windows are lit, it snows, and the comb is worn for the second time in its life." }
+    ]
+  },
+  "people": [
+    {
+      "id": "yara",
+      "name": "Yara",
+      "age": 45,
+      "role": "Founder, sat on a folding chair for twelve years",
+      "archetype": "business-owner",
+      "look": {
+        "build": "Tall, and yet always the first to have found a seat, with a view of the door.",
+        "hair": "Dark red, pinned up with a pencil that she then looks for.",
+        "clothes": "A blue guard’s jacket without its badge. The two little holes are still there.",
+        "carries": "A folding chair under her arm, into every museum, and a stack of old entrance tickets.",
+        "moves": "Along the walls, slowly, with her hands behind her back."
+      },
+      "past": "Yara needed a job for the summer and stayed for twelve years. The chair stood between two rooms. Is that real? people asked her, up to forty times a day. Everything that you see here is real, she said, because that was what it said in the staff instructions. When it was quiet she watched what they did in front of the glass, and noted on the backs of old tickets how long they stood there. When the last room was closed she owned two carrier bags full of tickets, one fish, and the suspicion that people can look perfectly well if they are not told too much.",
+      "job": {
+        "title": "Founder, asks museums what they are proud of",
+        "at": "Curatory, 6 Cartwheel Park, and other people’s galleries",
+        "since": "Seven years, after twelve on the chair",
+        "week": "On Mondays she rings up four museums and asks how the roof is. On Tuesdays and Wednesdays she is out with the chair, and sits in a room for two hours before she says anything about it. On Thursdays she writes offers that are too long, and Rashida cuts them. On Fridays at four the labels of the week are read out, and each of them may strike out a word. In between she does whatever a boss does: wages, landlord, the bass from the gym. At five she switches on the seven windows herself.",
+        "tools": ["a folding chair with a number on it", "old entrance tickets, for notes", "a torch for rooms into which nobody goes", "a very long telephone list"],
+        "people": "Ten colleagues and their rents. And directors who also wind the clock, sell the tickets and sweep up.",
+        "hard": "Selling people less, when they are afraid that they have not got enough.",
+        "proud": "A room in Merrow in which people now stand for seven minutes. There is nothing in it but an anvil."
+      },
+      "loves": ["Rooms nobody goes into", "Custodians with a very large bunch of keys", "The moment when somebody takes off the earpiece and simply looks", "Radiators in museums"],
+      "avoids": ["The word unique", "Guided tours", "Getting to the point", "Reception counters made of glass"],
+      "habits": ["Counts under her breath how long people stand somewhere", "Sits down first and talks afterwards", "Keeps the strips of paper that Rashida cuts off her speeches", "Begins her stories in the wrong decade"],
+      "worry": "That somebody will ask her again whether that is real, and she will have to look at Joaquin first.",
+      "wish": "To tell a story from which there is nothing to cut.",
+      "with": [
+        { "id": "rashida", "how": "Rashida cuts her speeches to sixty words. Yara keeps the offcuts in a tin and reads aloud from them at Christmas." },
+        { "id": "joaquin", "how": "He keeps bringing cake. She has decided not to ask why until he makes the one with the plums." }
+      ],
+      "says": [
+        "What are you proud of? No, really.",
+        "To cut a long story short: in the beginning",
+        "Sit down. Look at it first.",
+        "Is that adjective doing any work?"
+      ],
+      "before": "A small museum for glass had put its whole research on a rented page: thirty years, every goblet. Sixteen of Curatory’s labels pointed to it. Then the museum closed for good, and nobody thought about the next renewal date. One Tuesday a visitor in quite a different museum pressed the button for more about this, and landed on an offer for garden furniture. He complained, very politely. Yara rang up the old curator. A copy? he said. There had been one, on paper. He could not think what had become of it. The sources now lie beside the labels, in the room without a window.",
+      "companion": null
+    },
+    {
+      "id": "ilse",
+      "name": "Ilse",
+      "age": 39,
+      "role": "Carries the guides to the museums, gets lost on the way to the van",
+      "archetype": "traveller",
+      "look": {
+        "build": "Wiry, with one shoulder lower than the other, from the suitcase.",
+        "hair": "Fair, in a plait that has been slept on in many guest houses.",
+        "clothes": "Trousers with a great many pockets, in the last of which is what she is looking for. A museum’s cloakroom ticket pinned to her collar.",
+        "carries": "A brown suitcase full of cables, and slippers for museums with parquet.",
+        "moves": "Fast, and in the wrong direction."
+      },
+      "past": "Ilse was a stage electrician with a travelling opera, two hundred nights a year in towns that she knew only from behind. Once, on a free afternoon, she wandered into a museum of buttons to get out of the rain. A woman of ninety explained the buttons to her for two hours. The lamp over the best case was broken. Ilse had a screwdriver on her. When it lit up, the woman saw a blue in it that she had forgotten. The opera drove on to the next town without her. She says that she had simply gone the wrong way at the crossroads.",
+      "job": {
+        "title": "Installer of guides and teacher of volunteers",
+        "at": "A guest house near a museum, and the room without a window",
+        "since": "Six years",
+        "week": "Two nights in every museum, usually from Tuesday to Thursday. On the first day she lays cables, on the second she teaches volunteers who have never needed one. In the evening she eats whatever they have cooked. On Mondays she is here, updates the Core, coils up cables, and tells Dmitri who has broken what. On Fridays she drives to wherever something hums. In a museum she finds every fuse box at once. For the way from the coffee machine to the van she allows ten minutes.",
+        "tools": ["a suitcase with a cable for every kind of wall", "a head torch", "slippers for parquet", "sheets in very large type", "a tester that beeps"],
+        "people": "Volunteers between seventy and ninety-three, who call her child and are usually right.",
+        "hard": "Leaving again on the third day, when they have just begun to tell her things.",
+        "proud": "A gentleman of eighty-eight who now shows the others how it is done."
+      },
+      "loves": ["Volunteers over eighty", "Fuse boxes with handwriting in them", "Breakfast in guest houses", "Museums with a single subject"],
+      "avoids": ["The words: you can’t miss it", "Car parks with more than one level", "Cable ties", "Saying goodbye before the soup"],
+      "habits": ["Knows two hundred museums by their sockets", "Turns left when somebody says right, and is surprised every time", "Writes on every broken part who it was and how sorry", "Asks a cat the way"],
+      "worry": "That one of her old ladies will no longer be there when she comes back with the longer cable.",
+      "wish": "A museum in which she is allowed to stay for a week.",
+      "with": [
+        { "id": "dmitri", "how": "She brings him every broken handset with a note about who broke it and how sorry they were. He reads the note first." },
+        { "id": "naledi", "how": "Naledi rides along to catch the dawn. At four in the morning they drink tea out of one lid." }
+      ],
+      "says": [
+        "Who has got the key to the cellar?",
+        "Take your time. It has taken me years.",
+        "Is that the front or the back?",
+        "He was very, very sorry."
+      ],
+      "before": "The lessons for the volunteers were on a rented course page. It locked out people who had not been seen there for ninety days, so as to keep things tidy. On the opening day in Merrow Mr Teague, who is eighty-four, stood in front of fifty guests in his good suit and pressed. Are you still active? asked the page. He looked at Ilse. The guests looked at him. He would say so, he said. Then he switched off the page and explained the anvil himself, for an hour. There are no courses any more. There is a sheet in large type, and it lies beside the anvil.",
+      "companion": {
+        "name": "Tally",
+        "runtime": "Hermes",
+        "character": "Calm, accurate with numbers, and very fond of lists that get shorter. When Ilse has lost her way it asks what she can see, and does not mention that she has been there before.",
+        "does": "Before every trip it drafts the packing list and the sheet for the volunteers, out of her notes from last time. On Fridays it lists which handsets are out, where, and since when.",
+        "never": "It sends nothing to a museum that Ilse has not read. And it never puts down anybody’s age as a reason.",
+        "dialogue": [
+          "Tally: You have packed twelve cables for Saltby Green.",
+          "Ilse: And?",
+          "Tally: The Heritage Room has one socket.",
+          "Ilse: Behind the stove?",
+          "Tally: Behind the stove. Mrs Garrow needs it for the kettle.",
+          "Ilse: Then put down a flask as well."
+        ]
+      }
+    },
+    {
+      "id": "dmitri",
+      "name": "Dmitri",
+      "age": 50,
+      "role": "Mends voices, keeps a jar, would rather not talk",
+      "archetype": "maker",
+      "look": {
+        "build": "Heavy and careful, like a wardrobe that somebody has taught to walk softly.",
+        "hair": "A grey beard, cut short, because of the solder.",
+        "clothes": "A brown overall with a loupe on a string, and a cardigan under it from October to May.",
+        "carries": "A screwdriver behind his ear, and usually a screw between his lips.",
+        "moves": "He does not walk past things. He stops at each of them for a moment."
+      },
+      "past": "Dmitri mended cinema projectors, for as long as there were any. He sat in small dark rooms, saw every film without the sound and liked them better that way. When the last cinema on his round no longer needed him, he took a box of loudspeakers home, in case. Yara had a hundred broken audio guides standing about and was explaining to him at length what they were for. He opened one while she was talking. A tooth fell out, a small one, a child’s. He held it up to the light. I’ll need a jar, he said. That was the interview.",
+      "job": {
+        "title": "Handset mender with six hundred patients",
+        "at": "The workshop floor, seven metres of bench under the round skylights",
+        "since": "Seven years, from the first box on",
+        "week": "On Mondays the crates come back from the museums. He unscrews each handset, shakes it over a jar, cleans it, mends it, and listens to it from beginning to end, because a voice can also be broken in the middle. That is about thirty a day. On Wednesdays he charges, on Thursdays he packs, by number, never by alphabet. On Fridays he does things that nobody has asked for: hinges, the lamp in the toilet, a tile for the tile shop. He is spoken to about ten times a day, and answers four of them.",
+        "tools": ["a set of very small screwdrivers", "a loupe", "a soldering iron with a cork handle", "a brush made of badger hair", "six hundred numbered pigeonholes"],
+        "people": "Six hundred handsets, and whoever is standing in front of a glass case somewhere and hears nothing.",
+        "hard": "Finding out that nothing is broken, and somebody was only holding it the wrong way round.",
+        "proud": "Handset 88, which was in a goat, and works."
+      },
+      "loves": ["The jar", "Screws that go back into their own hole", "People who come in, put something down, and go", "The first file of the morning"],
+      "avoids": ["Meetings", "Glue", "Being asked how it is coming along", "Voices that are trying to sell something"],
+      "habits": ["Reads the note about the culprit before he looks at the damage", "When somebody asks how he is, tells them how many are done", "Keeps pigeonholes free for handsets that are lost", "Turns things over before he admires them"],
+      "worry": "That one of them is out there somewhere, still talking, and nobody is charging it.",
+      "wish": "A day on which everything that needs saying has been said by noon.",
+      "with": [
+        { "id": "naledi", "how": "Her first file every morning is a whispered good morning. He listens to it twice, to check the sound." },
+        { "id": "ilse", "how": "Ilse tells him at length who it was, and how. In return she gets everything back within the week, and never a bill for his nerves." }
+      ],
+      "says": [
+        "Turn it over.",
+        "Thirty-one.",
+        "It isn’t broken. It’s lonely.",
+        "Nobody asked me."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "naledi",
+      "name": "Naledi",
+      "age": 34,
+      "role": "Records voices and rooms, sleeps among the cables",
+      "archetype": "creative",
+      "look": {
+        "build": "Slight and quick, and able to stand still for four minutes without swaying.",
+        "hair": "Short twists under a pair of headphones that have left a dent.",
+        "clothes": "Everything that she wears is soft, because of the rustling. No zips, no keys, no bracelet.",
+        "carries": "A microphone in a grey sock.",
+        "moves": "On the outer edges of her feet, as other people walk past sleeping babies."
+      },
+      "past": "Naledi cut sound for documentary films, mostly doors. A door, a step, a door. One evening she had to find a second of quiet to put between two sentences, and discovered that she had a hundred kinds of it in a folder: a school in the holidays, a church with a cold radiator, a kitchen after a quarrel. They were better than the films. She sent the folder to four museums, with the question whether they knew what they sounded like when nobody was there. Three did not answer. The fourth was Yara. She rang up, and for once she did not say anything for a while.",
+      "job": {
+        "title": "Recordist of voices and empty rooms",
+        "at": "The recording room, and a van with a mattress in it",
+        "since": "Five years",
+        "week": "Twice a month she rides along with Ilse and sleeps in the van, because museums sound best at half past four in the morning. On the other days she records people who have never spoken into anything: custodians, a miller, a woman who can explain a thimble. She edits in the afternoons and takes out the coughs, but not the breathing. In autumn it is crane number four for the harbour museum’s guide, with Anwen Penhallow as the voice. Every recording begins with four seconds of nothing. She labels them all.",
+        "tools": ["a microphone in a grey sock", "three metres of old oak floor", "headphones", "a drawer of shoes, for footsteps", "blankets"],
+        "people": "Whoever is afraid of the microphone. And Dmitri, who hears it when she has cheated.",
+        "hard": "Asking a custodian to say it once more, after he has just told her about his wife.",
+        "proud": "Nineteen seconds in a mill, just after the wheel has stopped."
+      },
+      "loves": ["The sound of a room with nobody in it", "Snow on a tin roof", "People who swallow before they say something true", "Slippers"],
+      "avoids": ["Refrigerators", "Carpets", "Crisps", "Background music, even in lifts"],
+      "habits": ["Asks whole museums to be quiet and hums while she edits", "Claps once when she comes into a room", "Whispers good morning into the first file", "Takes the bread out of its paper in the yard"],
+      "worry": "That there will soon be no room left in which nothing is humming.",
+      "wish": "To record a room before anybody has ever been in it.",
+      "with": [
+        { "id": "dmitri", "how": "He is the only person who has noticed that her nothings are all different." },
+        { "id": "ilse", "how": "They have shared the van for five years. Ilse talks in her sleep, about sockets, and there is a recording." }
+      ],
+      "says": [
+        "Once more, and leave the breath in.",
+        "Who is wearing a zip?",
+        "That is not nothing. That is the attic.",
+        "Can the fridge wait?"
+      ],
+      "before": "Her rooms used to be in a rented sound store that tidied up once a year. It was a courtesy. It looked for files without content, listed them, and put them in the bin after thirty days. The list came while she was in a mill without reception. There were thirty-eight recordings on it, on which according to the store there was nothing to be heard: a cathedral at four, a gallery with a cooling stove, a classroom in August. They were her best. She got them back, all except one. That was the one with the snow.",
+      "companion": null
+    },
+    {
+      "id": "rashida",
+      "name": "Rashida",
+      "age": 41,
+      "role": "Writes sixty words after three hours alone with a thing",
+      "archetype": "journalist",
+      "look": {
+        "build": "Upright, narrow, with a stare that makes objects confess.",
+        "hair": "Black, smooth, tied back so tightly that nothing can fall on the exhibit.",
+        "clothes": "A grey dress with one pocket, and in it one pencil. White gloves, in the breast of a jacket, like other people’s handkerchiefs.",
+        "carries": "A kitchen timer set to a hundred and eighty minutes.",
+        "moves": "Walks round a thing once, sits down, and does not get up again."
+      },
+      "past": "Rashida wrote for a newspaper, the small items on page seven: found, lost, fell off a lorry. Thirty words, no more. Then the paper brought in a page that could be scrolled, and there was no longer an end to it. Longer, they said, people will scroll. She wrote nine hundred words about a lost glove, was praised, and felt ill. In her lunch hour she went to a museum to read something short. Fish, large, it said. A week later there was only the hook. She found out who had carried it off, and applied with a card on which there were three words.",
+      "job": {
+        "title": "Label writer, sixty words per object",
+        "at": "The mezzanine, opposite whatever is standing there today",
+        "since": "Six years",
+        "week": "Two objects a week. On Mondays and Wednesdays she sits opposite one of them for three hours, without a telephone and without a word. In the afternoons she writes, and crosses out until it hurts. On Tuesdays she cuts what other people have written, Yara above all. On Thursdays she rings up people who know better: a farrier, a dentist, somebody’s aunt. On Fridays at four she reads aloud, standing, and everybody may take away a word. She has never yet lost a verb.",
+        "tools": ["a kitchen timer", "white gloves", "a pencil and scissors", "a locked glass case for adjectives", "a list of verbs that have not been used for a while"],
+        "people": "Objects, which do not answer. And people who are standing in front of them in wet shoes and have half a minute.",
+        "hard": "The fifty-nine words that were good as well.",
+        "proud": "A label for a child’s boot that has no adjective, and in front of which nobody says anything."
+      },
+      "loves": ["The verb that saves two adjectives", "Things that have been mended badly", "Dictionaries with somebody else’s notes", "Full stops"],
+      "avoids": ["Greetings cards", "The word iconic", "Being told to take her time", "Exhibits with a sound button"],
+      "habits": ["Buys a birthday card, writes nothing on it, and keeps it", "Puts on gloves before she reads a letter", "Points at the wall when somebody says unique", "Counts words on her fingers, by tens"],
+      "worry": "That she has already used the right word, for something less important.",
+      "wish": "To find the right words once for somebody who is alive.",
+      "with": [
+        { "id": "joaquin", "how": "He checks her facts and she checks his hopes. Neither has ever been thanked for it." },
+        { "id": "yara", "how": "She takes out two thirds. She has never told Yara that she reads the offcuts as well." }
+      ],
+      "says": [
+        "That is sixty-one.",
+        "Who did it, and what with?",
+        "Important is not a fact.",
+        "Which word would you miss?"
+      ],
+      "before": "A rented writing page went with her for two years, and it meant well. It underlined short sentences in green, because they might seem abrupt, and offered her something warmer. For clay whistle it suggested charming. She switched the suggestions off. After every improvement they were on again. On the afternoon on which it recommended breathtaking for a chamber pot, she got up, took a small glass case from the shelf, and locked the word in. The labels are now written on the Core, where nothing is underlined. The case is nearly full.",
+      "companion": null
+    },
+    {
+      "id": "joaquin",
+      "name": "Joaquin",
+      "age": 36,
+      "role": "Finds money in the mornings, facts in the afternoons, bakes",
+      "archetype": "researcher",
+      "look": {
+        "build": "Lanky, with ink on his little finger and flour on the other hand.",
+        "hair": "Black curls, damp, because he always has a hat with him.",
+        "clothes": "A raincoat in May and sandals in April, depending on what was forecast.",
+        "carries": "A folder with footnotes, an umbrella, and since January a cake tin.",
+        "moves": "Bent forward, like somebody looking for a coin."
+      },
+      "past": "Joaquin was going to be a historian and wrote for six years about a treaty between two villages. In the last week he found out that one of the villages had never existed. A clerk had invented it, to settle something. His professor advised him to put that into a footnote. He put it into the title, and there was no degree. Afterwards he sat in the county archive, reading invoices for pleasure. That was where Yara found him. She wanted to know whether a certain anvil was real. The anvil was, he said after two days. The smith was not.",
+      "job": {
+        "title": "Grant writer until noon, archive reader after it",
+        "at": "A desk by the north window, and the county archive, seat six",
+        "since": "Four years",
+        "week": "Mornings are forms: what for, how much, why now, and once, how do you measure wonder? Twelve applications a year, of which five succeed. On Tuesday and Thursday afternoons he is in the archive, seat six, with a pencil, because ink is forbidden. He checks every date on every label, and finds something wrong with one in three. On Wednesdays he has been baking lately. On Fridays he strikes out a word and defends a footnote. He looks at the weather forecast in the morning and dresses for it.",
+        "tools": ["a pencil", "a ruler for reading old hands line by line", "a folder of footnotes", "an umbrella", "a round cake tin"],
+        "people": "Foundations whose names nobody can pronounce. And museums that have a hole in the roof and are too polite to mention it.",
+        "hard": "Knowing something before the others do, and having to sit at lunch with them.",
+        "proud": "Footnote four for the thimble. It is longer than the label, and true."
+      },
+      "loves": ["Footnotes", "Invoices, because nobody lies in them for fun", "The county archive when the heating comes on", "Weather forecasts"],
+      "avoids": ["The word presumably", "Round numbers", "Looking Yara in the eye on Wednesdays", "Rainbows, as a source"],
+      "habits": ["Doubts every date and believes every forecast", "Bakes when he knows something", "Reads the bottom of a page first", "Carries an umbrella through a dry June"],
+      "worry": "That it will be true.",
+      "wish": "To doubt something once, and to be wrong.",
+      "with": [
+        { "id": "yara", "how": "He has known since a Tuesday, and brings cake. She praises the cake, and that makes it worse." },
+        { "id": "rashida", "how": "She strikes out his perhaps, and he puts it back in as a footnote." }
+      ],
+      "says": [
+        "According to whom?",
+        "There is a bill for that.",
+        "It will clear up at three.",
+        "Would anybody like another piece?"
+      ],
+      "before": "His nine hundred footnotes were with a rented service that made lists of sources out of them. It got better and better at it. After one improvement it recognised occupations as first names and put them where they belonged. A baker in Merrow, who had complained about the price of flour in six letters, had now written six books. A widow, Mrs Miller, had become a mill. Joaquin found it in the evening, a quarter of an hour before the printer closed. He put every one of them right by hand. The footnotes now lie where the labels lie, and are allowed to be odd.",
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "gallery", "name": "Gallery with seven windows", "for": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "m2": 46, "beside": ["reception", "desks", "meeting-room"], "light": "Through seven deep windows from the south. From five o’clock on it is the other way round, and the street gets the light.", "needs": "Seven deep cases with their backs to the room, a wall for a fish, a bench, and somewhere to put a folding chair.", "feel": "A museum that has been set down by mistake beside a car park." },
+      { "id": "reception", "name": "Reception and coats", "for": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "m2": 12, "beside": ["gallery", "toilets"], "light": "Through the glazed door.", "needs": "Hooks, a box of white gloves, and a counter at which nobody has to stand.", "feel": "People wipe their feet here, although nobody has asked them to." },
+      { "id": "toilets", "name": "Toilets", "for": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "m2": 11, "beside": ["reception"], "light": "None, apart from an honest bulb.", "needs": "Two of them, one without a step. And an arrow that can be believed.", "feel": "The most visited room, as in every museum." },
+      { "id": "desks", "name": "Desks for eight at the north window", "for": ["yara", "joaquin", "ilse"], "m2": 44, "beside": ["gallery", "workshop", "recording-room", "meeting-room", "kitchen", "mezzanine"], "light": "From the north, even, over an orchard, without a shadow all day.", "needs": "Eight desks, a long window, a tin of paper strips within reach, and quiet enough for the telephone.", "feel": "Somebody is reading something aloud to himself, and somebody else is counting along." },
+      { "id": "workshop", "name": "Workshop for handsets", "for": ["dmitri"], "m2": 34, "beside": ["desks", "comms-room"], "light": "From above, through round skylights that look like moons.", "needs": "Seven metres of bench, six hundred numbered pigeonholes, charging racks, a jar, and a roller door for the van.", "feel": "Warm solder and spirit. A hundred small voices, very quiet, being tested." },
+      { "id": "comms-room", "name": "Room without a window, with the Core", "for": ["ilse"], "m2": 14.5, "beside": ["workshop"], "light": "From a lamp with a pull cord.", "needs": "Shelves for cables, one good socket, cool air, and the Core at the height of a hand.", "feel": "The suitcase lives here. It is the only room in which Ilse has never got lost." },
+      { "id": "recording-room", "name": "Recording room with its own floor", "for": ["naledi"], "m2": 13, "beside": ["desks"], "light": "None, and behind two doors.", "needs": "Doubled walls, three metres of old oak to walk on, a chest of drawers for telephones and shoes, and no refrigerator near by.", "feel": "People begin to whisper, and then do not know why." },
+      { "id": "meeting-room", "name": "Meeting room with a glass wall", "for": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "m2": 18, "beside": ["gallery", "desks"], "light": "Second hand, through glass, from both sides.", "needs": "A table on which a model can stand, eight chairs, and a locked case for adjectives.", "feel": "Whoever says impressive in here has to look at the case." },
+      { "id": "kitchen", "name": "Kitchen with the glass table", "for": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "m2": 22, "beside": ["desks"], "light": "From the meadow, in the mornings, across the table.", "needs": "A table for eleven, an oven that Joaquin has been using lately, and a shelf for jars.", "feel": "The museum’s only room in which touching is allowed." },
+      { "id": "mezzanine", "name": "Mezzanine, for writing and for paper", "for": ["rashida", "joaquin"], "m2": 38, "beside": ["desks"], "light": "From the skylights, in circles that move slowly over the floor.", "needs": "A plinth and a chair three metres apart, archive shelves, a sofa, and a stair that creaks when somebody is coming.", "feel": "From above, whoever sits here looks like an exhibit." }
+    ],
+    "outside": "In front is a forecourt with a low wall. On it stand two empty plinths, and on one of them a black cat has a regular appointment. The tile shop is on the left and the gym on the right, and anybody who comes out of the door with a suitcase gets them the wrong way round. At the back the roller door opens on to a yard with the van, and behind that a meadow falls away to a stream. They need a place where a van can stand without humming, a wall to eat sandwiches on, and signs that tell the truth.",
+    "arrival": "Beside the door it says: Door, 1994, steel. People smile at that, and after that they read everything. At reception there is a box of white gloves, and under it a notice: for the exhibits. The visitor is given neither a badge nor a brochure but a chair, facing the pike. Somebody brings coffee and lets a minute go by. If it is Yara, that is the last quiet minute for some time. Then she asks what they are proud of. Most of them say the wrong thing first.",
+    "changed": "They cut seven openings of different sizes into the metal front and built a case behind each, so that the unit looks to the street like the inside of something. Dmitri sawed the pigeonholes and numbered them by hand. The floor in the recording room comes from a museum that got linoleum. Two old glass cases, laid flat, have become the kitchen table, and the crumbs under the glass have been labelled. Everything in the unit that anybody has ever asked about has a small card beside it, the fuse box included.",
+    "rituals": ["On Fridays at four the labels are read out, standing, and each of them may strike out a word.", "At five Yara switches on the seven windows and stays outside for a moment.", "Every morning begins with four seconds, whispered.", "Whoever uses an adjective twice puts it into the case and gives Rashida the key."],
+    "sounds": ["Oak boards, walked on in socks", "A small screw falling into a dish", "The bass from the gym, through the wall", "A pencil crossing something out", "A drawer full of telephones"],
+    "unfinished": ["The conversation with Mrs Garrow", "Pigeonhole 219", "A plinth with nothing on it", "Two hundred new handsets, which are now planned for later"]
+  },
+  "things": [
+    { "id": "pike", "thing": "A stuffed pike a metre and a quarter long, varnished brown, one glass eye looking at the ceiling, and under it a yellowed card: Fish, large.", "room": "gallery", "at": "on the wall opposite the seven windows, at eye level", "whose": "yara", "why": "She carried it across the city on the tram, wrapped in a guard’s jacket. An old man gave up his seat to it.", "use": "Read the card. Then look at it for as long as you like." },
+    { "id": "the-comb", "thing": "A comb of pale antler as long as a hand, with a horse’s head at each end, the two of them looking away from each other, and all its teeth.", "room": "mezzanine", "at": "on a grey cushion on the plinth, when it is not in window four", "whose": "guest", "why": "Mrs Garrow irons the cushion. She has lent it to them, and the comb with it, in that order.", "use": "Put on gloves, lift it, and look between the teeth.", "carried": true },
+    { "id": "bill-copy", "thing": "A photocopy of a handwritten bill with three items on it: canvas, two beards, one comb, antler, in the old style.", "room": "mezzanine", "at": "in a folder marked Roof, on the archive shelves", "whose": "joaquin", "why": "He filed it under roof because that was what he had been looking for. Since then he has not been able to find it, and always knows where it is.", "use": "Read the date in the top right-hand corner." },
+    { "id": "three-hour-chair", "thing": "A plain chair three metres from a plinth, on the floor beside it a kitchen timer that goes up to a hundred and eighty.", "room": "mezzanine", "at": "facing whatever is standing there", "whose": "rashida", "why": "After the first hour, she says, you stop thinking about yourself. After the second it begins to talk.", "use": "Set the timer, sit down, and leave your telephone on the stair." },
+    { "id": "birthday-cards", "thing": "A grey archive box full of birthday cards, all of them bought, none of them written, sorted by the year in which it was already too late.", "room": "mezzanine", "at": "under the sofa", "whose": "rashida", "why": "Flowers, boats, a dog in a hat. Nothing is wrong with them except that there is room for a sentence.", "use": "Take one out. What would you write?" },
+    { "id": "guard-chair", "thing": "A folding chair of dark wood with a brass number on its back and a cushion worn down to the thread.", "room": "gallery", "at": "against the wall between two windows, with a view of the door", "whose": "yara", "why": "Number twelve. When she gave notice she asked for it instead of a clock.", "use": "Unfold it, sit down, and count how long somebody stands." },
+    { "id": "clay-owl", "thing": "A small owl of brown clay with one ear that was stuck on later, by somebody in a hurry, the wrong way round.", "room": "gallery", "at": "in window six, looking into the street", "whose": "all", "why": "Children stop in front of it on the way to school. It has never been on loan anywhere else, nobody wanted it.", "use": "Crouch down and look at it from the pavement." },
+    { "id": "white-gloves", "thing": "A cardboard box of white cotton gloves in three sizes, and under it a card: for the exhibits. For sandwiches please use your hands.", "room": "reception", "at": "on the counter, on the right", "whose": "rashida", "why": "The second sentence became necessary in the first week.", "use": "Take a pair, and notice what your hands do." },
+    { "id": "honest-arrow", "thing": "An enamel arrow, white on black, with the word Toilets on it, chipped at the tip.", "room": "toilets", "at": "on the wall opposite the door, pointing the right way", "whose": "yara", "why": "In the big museum it had pointed to the wrong side for as long as she was there. She unscrewed it on her last day.", "use": "Follow it, and be surprised." },
+    { "id": "offcuts-tin", "thing": "A biscuit tin full of strips of paper, each cut off straight, each with half a sentence of Yara’s on it.", "room": "desks", "at": "on the windowsill, lid beside it", "whose": "yara", "why": "Put together they make a second company, says Rashida, and it talks a great deal.", "use": "Take out three strips and lay them one below the other." },
+    { "id": "weather-house", "thing": "A small wooden weather house with a man and a woman in it, stuck on fine since the move.", "room": "desks", "at": "on Joaquin’s monitor", "whose": "joaquin", "why": "He knows that it is broken. He looks at it all the same, before the forecast.", "use": "Give it a tap. He is coming out again." },
+    { "id": "six-hundred-holes", "thing": "A wall of six hundred numbered pigeonholes, in most of them a grey handset with a strap, a few of them empty and swept.", "room": "workshop", "at": "along the whole back wall, behind the bench", "whose": "dmitri", "why": "The empty ones are kept free. He has never crossed out a number.", "use": "Find 88. There are tooth marks on it." },
+    { "id": "found-jar", "thing": "A tall preserving jar, half full: sand, raffle tickets, a chess pawn, beads, a milk tooth, a folded note.", "room": "workshop", "at": "on the bench, within reach of his left hand", "whose": "dmitri", "why": "He shakes every handset over it before he does anything else. Wedding rings go back. There were two.", "use": "Turn it slowly, and wait until something comes to the glass." },
+    { "id": "culprit-notes", "thing": "A bulldog clip with a thick bundle of brown luggage labels, on each a name, a museum, and one of three words: a little, very, terribly.", "room": "workshop", "at": "on a nail over the bench", "whose": "ilse", "why": "She began with it because people always asked her to pass it on.", "use": "Leaf through them. Terribly is the thickest section." },
+    { "id": "companion-core", "thing": "The Companion Core, dark and plain, no bigger than the plinth under a very small bust, and beside it a card in a brass frame: Computer, small.", "room": "comms-room", "at": "on the shelf at the height of a hand, under the pull cord", "whose": "ilse", "why": "There was a week of discussion about the comma. The card has been there longer than some of the staff.", "use": "Pull the cord, and read the second line of the card." },
+    { "id": "cable-suitcase", "thing": "A brown suitcase with stickers from two hundred museums, inside it coils of cable, each tied with a shoelace.", "room": "comms-room", "at": "under the shelf, packed, always", "whose": "ilse", "why": "It has been in every village in the county, and regularly at the gym.", "use": "Try to lift it with your left hand.", "carried": true },
+    { "id": "oak-floor", "thing": "Three metres of old oak boards screwed on to a frame, worn into a dip in the middle.", "room": "recording-room", "at": "along the wall, with a clear run at both ends", "whose": "naledi", "why": "A hundred and fifty years of visitors walked that dip. Board two complains, board five sighs.", "use": "Walk across it in socks, then in shoes, and listen to who you are." },
+    { "id": "sock-microphone", "thing": "A microphone on a heavy stand, in a grey woollen walking sock with a darned heel.", "room": "recording-room", "at": "at the height of a seated mouth", "whose": "naledi", "why": "The sock was Ilse’s. It takes the hiss out of people, and the fear.", "use": "Tell it what you had for breakfast. It is allowed to be boring." },
+    { "id": "telephone-drawers", "thing": "A chest with fifty flat drawers, in them old telephones, keys, clasps and single shoes, each drawer labelled with a noise.", "room": "recording-room", "at": "beside the inner door", "whose": "naledi", "why": "Under L there is a lady leaving. It is a left shoe.", "use": "Pull out a drawer, and close your eyes." },
+    { "id": "adjective-case", "thing": "A small glass case with a lock, full of slips of paper: unique, breathtaking, iconic, charming, important, important, important.", "room": "meeting-room", "at": "on the wall at the head of the table", "whose": "rashida", "why": "A word that is in there may be fetched out once a year, with reasons. Last year it was blue.", "use": "Read them aloud, one after the other, and see what happens to your face." },
+    { "id": "glass-table", "thing": "A long table made of two museum cases laid flat, under the glass a few crumbs, and beside them a card: crumbs, various.", "room": "kitchen", "at": "along the window to the meadow", "whose": "all", "why": "The crumbs are from the first lunch in this unit. They have been insured.", "use": "Put down your cup, and look underneath it." },
+    { "id": "cake-tin", "thing": "A round tin with a tiger on its lid, painted on it in white an inventory number, as though it belonged to a collection.", "room": "kitchen", "at": "on the table, on Wednesdays", "whose": "joaquin", "why": "It was empty until January.", "use": "Lift the lid. What does he know today?" },
+    { "id": "plum-jam", "thing": "Four jars of plum jam in a row, unopened, each with a handwritten label and a date in April or May.", "room": "kitchen", "at": "on the shelf over the sink, labels to the front", "whose": "all", "why": "One for everybody who went to Saltby Green in order to say it.", "use": "Turn a jar to the light, and do not ask." },
+    { "id": "cat-plinth", "thing": "A white plinth on a forecourt with a card on it: cat, black, visiting. It is dished on top, from use.", "room": "garden", "at": "on the low wall to the left of the door", "whose": "guest", "why": "There are two plinths. On the card of the other one it says: nothing, so far.", "use": "Sit down on the wall, and wait to see who comes." },
+    { "id": "cable-van", "thing": "A white van with a mattress between two cable drums, its windows papered over with old museum plans.", "room": "garden", "at": "behind the unit, by the roller door, where it always is", "whose": "ilse", "why": "It has five dents, and all of them are from car parks.", "use": "Lie down between the drums and listen to the rain on the roof." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "09:00", "to": "09:30", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "kitchen", "at": "glass-table", "doing": "Drink coffee round a glass table, and each holds up something that was found yesterday." },
+      { "from": "09:30", "to": "12:30", "who": ["rashida"], "room": "mezzanine", "at": "three-hour-chair", "doing": "Sits opposite a comb with her hands in her lap and does not move." },
+      { "from": "09:30", "to": "11:00", "who": ["dmitri"], "room": "workshop", "at": "found-jar", "doing": "Unscrews a handset, shakes it over a jar, and nods." },
+      { "from": "09:30", "to": "11:00", "who": ["ilse"], "room": "comms-room", "at": "cable-suitcase", "doing": "Winds cable over hand and elbow and ties a shoelace round it." },
+      { "from": "09:30", "to": "11:00", "who": ["naledi"], "room": "recording-room", "at": "oak-floor", "doing": "Crosses three metres of oak in socks, then in boots, then in one high heel.", "says": "Who is wearing a zip?" },
+      { "from": "09:30", "to": "12:30", "who": ["joaquin"], "room": "desks", "at": "weather-house", "doing": "Fills in a form with one hand and feels for his umbrella with the other." },
+      { "from": "09:30", "to": "11:00", "who": ["yara"], "room": "meeting-room", "at": "adjective-case", "doing": "Walks up and down with the telephone and draws a roof in the air.", "says": "What are you proud of? No, really." },
+      { "from": "11:00", "to": "12:30", "who": ["ilse", "dmitri"], "room": "workshop", "at": "culprit-notes", "doing": "Go through a crate together. She reads out who it was, and he listens with a screw between his lips.", "says": "He was very, very sorry." },
+      { "from": "11:00", "to": "12:30", "who": ["naledi"], "room": "recording-room", "at": "telephone-drawers", "doing": "Snips four seconds out of a church and hums." },
+      { "from": "11:00", "to": "12:30", "who": ["yara"], "room": "gallery", "at": "guard-chair", "doing": "Sits against the wall and counts two visitors who are looking at a fish." },
+      { "from": "12:30", "to": "13:15", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "kitchen", "at": "glass-table", "doing": "Eat sandwiches without gloves and fight about the word ancient." },
+      { "from": "13:15", "to": "16:30", "who": ["joaquin"], "room": "away", "at": "the county archive, seat six", "doing": "Moves a ruler down an old page, one line at a time." },
+      { "from": "13:15", "to": "15:00", "who": ["rashida"], "room": "mezzanine", "at": "three-hour-chair", "doing": "Writes, counts by tens on her fingers, and crosses out a whole hand." },
+      { "from": "13:15", "to": "15:00", "who": ["dmitri", "naledi"], "room": "workshop", "at": "six-hundred-holes", "doing": "Hold an earpiece to one ear each and look in different directions." },
+      { "from": "13:15", "to": "14:30", "who": ["yara"], "room": "desks", "at": "offcuts-tin", "doing": "Dictates a letter to the window that has reached the third page." },
+      { "from": "13:15", "to": "14:30", "who": ["ilse"], "room": "garden", "at": "cat-plinth", "doing": "Stands on the forecourt with a suitcase and turns round once.", "says": "Is that the front or the back?" },
+      { "from": "14:30", "to": "15:30", "who": ["ilse", "yara"], "room": "meeting-room", "at": "the long side of the table", "doing": "Unroll a floor plan and put coffee cups where the glass cases are." },
+      { "from": "15:00", "to": "17:00", "who": ["rashida"], "room": "desks", "at": "offcuts-tin", "doing": "Cuts the third page off a letter with a pair of scissors.", "says": "That is sixty-one." },
+      { "from": "15:00", "to": "16:30", "who": ["naledi"], "room": "garden", "at": "cable-van", "doing": "Airs a mattress and taps on a drum to hear what it sounds like." },
+      { "from": "15:00", "to": "17:00", "who": ["dmitri"], "room": "workshop", "at": "six-hundred-holes", "doing": "Puts mended handsets back into their numbers and wipes out an empty one." },
+      { "from": "15:30", "to": "17:00", "who": ["ilse"], "room": "comms-room", "at": "companion-core", "doing": "Reads a packing list aloud and takes something out at every second item." },
+      { "from": "15:30", "to": "16:50", "who": ["yara"], "room": "gallery", "at": "pike", "doing": "Shows a couple from a mill museum to a chair, and keeps quiet for a whole minute." },
+      { "from": "16:30", "to": "17:00", "who": ["joaquin"], "room": "kitchen", "at": "cake-tin", "doing": "Hangs up a dry umbrella and sifts flour." },
+      { "from": "16:30", "to": "17:00", "who": ["naledi"], "room": "recording-room", "at": "sock-microphone", "doing": "Says good night to a room and records what it answers." },
+      { "from": "16:50", "to": "17:00", "who": ["yara"], "room": "garden", "at": "cat-plinth", "doing": "Stands outside in front of seven lit windows with her hands behind her back." }
+    ],
+    "friday": [
+      { "from": "09:00", "to": "12:30", "who": ["ilse"], "room": "away", "at": "a mill museum where something hums", "doing": "Lies on her back under a glass case with a torch between her teeth." },
+      { "from": "09:00", "to": "10:30", "who": ["dmitri"], "room": "toilets", "at": "honest-arrow", "doing": "Stands on a ladder changing a bulb that is still working." },
+      { "from": "09:00", "to": "12:30", "who": ["naledi"], "room": "recording-room", "at": "sock-microphone", "doing": "Pours a glass of water for a miller and waits until he has stopped being afraid.", "says": "Once more, and leave the breath in." },
+      { "from": "09:00", "to": "12:30", "who": ["rashida"], "room": "mezzanine", "at": "birthday-cards", "doing": "Holds a card with a dog on it at arm’s length and puts it back." },
+      { "from": "09:00", "to": "12:30", "who": ["joaquin"], "room": "mezzanine", "at": "bill-copy", "doing": "Pulls folders from a shelf, reads the last line of each first, and frowns." },
+      { "from": "09:00", "to": "12:30", "who": ["yara"], "room": "desks", "at": "offcuts-tin", "doing": "Works out wages in pencil and asks the wall for less bass." },
+      { "from": "10:30", "to": "12:30", "who": ["dmitri"], "room": "workshop", "at": "found-jar", "doing": "Mends a tile cutter for the neighbours and tells nobody." },
+      { "from": "12:30", "to": "13:30", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "kitchen", "at": "glass-table", "doing": "Eat soup from one pot, while somebody is telling a story that begins in the wrong decade." },
+      { "from": "13:30", "to": "16:00", "who": ["ilse"], "room": "workshop", "at": "culprit-notes", "doing": "Ties brown labels on to a crate of handsets and writes terribly on two of them." },
+      { "from": "13:30", "to": "16:00", "who": ["dmitri"], "room": "workshop", "at": "six-hundred-holes", "doing": "Lifts one voice after another to his ear and says a number.", "says": "Thirty-one." },
+      { "from": "13:30", "to": "14:45", "who": ["naledi", "rashida"], "room": "recording-room", "at": "oak-floor", "doing": "Read a label to each other, once standing and once lying on the boards." },
+      { "from": "13:30", "to": "14:45", "who": ["yara", "joaquin"], "room": "meeting-room", "at": "adjective-case", "doing": "Argue about whether a word may be let out, with reasons." },
+      { "from": "14:45", "to": "16:00", "who": ["naledi"], "room": "recording-room", "at": "telephone-drawers", "doing": "Dials a number on a telephone that is connected to nothing, and records the seven." },
+      { "from": "14:45", "to": "16:00", "who": ["rashida"], "room": "mezzanine", "at": "three-hour-chair", "doing": "Writes out the label of the week in ink and blows on every line." },
+      { "from": "14:45", "to": "16:00", "who": ["yara"], "room": "reception", "at": "white-gloves", "doing": "Sorts white gloves into pairs and holds a left one up against the door." },
+      { "from": "14:45", "to": "16:00", "who": ["joaquin"], "room": "desks", "at": "weather-house", "doing": "Puts on his raincoat, looks at the sun, and takes it off again." },
+      { "from": "16:00", "to": "16:50", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "desks", "at": "offcuts-tin", "doing": "Stand in a row at the window while somebody reads aloud, and each lifts a pencil in turn.", "says": "Which word would you miss?" },
+      { "from": "16:50", "to": "17:00", "who": ["yara"], "room": "gallery", "at": "clay-owl", "doing": "Switches on window six last of all, and turns the owl by a finger’s breadth." },
+      { "from": "16:50", "to": "17:00", "who": ["ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "garden", "at": "cat-plinth", "doing": "Stand on the forecourt with their coats on and look at their own windows." }
+    ]
+  },
+  "scenes": [
+    { "id": "one-comb", "title": "One comb, antler", "when": "16:50 on a Tuesday in January", "who": ["joaquin", "rashida"], "room": "mezzanine", "at": "bill-copy", "happens": "Joaquin had only been looking for the bill for a roof. Now he is standing between his shelves with a copy from the county archive, reading the third line for the sixth time. One comb, antler, in the old style, for the pageant, 1923. Three metres away Rashida is sitting opposite that comb. How old is it exactly? she asks, without turning round. He folds up the sheet. Old, he says. The next morning there is cake.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "good-morning-file", "title": "The first file of the morning", "when": "09:10 on a frosty Monday in January", "who": ["dmitri", "naledi"], "room": "garden", "at": "cable-van", "happens": "Naledi’s first file every day is four seconds long. Good morning, it whispers. Today Syncthing has brought thirty recordings, and that one is missing. Dmitri puts down his screwdriver. He looks in the recording room. The windows of the van are white from inside. She was out for the dawn in Merrow, and has fallen asleep between two cable drums, the microphone still on. He bends down to it. Good morning, he says. It is his longest speech since Thursday.", "app": "syncthing", "service": "dropbox", "why": "The recordings pass from her computer to the Core, and from there to his. No rented folder lies in between, and so it is noticed when four seconds are missing.", "agent": null, "approval": null, "xr": null },
+    { "id": "cake-days", "title": "There was cake again", "when": "15:30 on a Wednesday in February", "who": ["ilse", "joaquin"], "room": "kitchen", "at": "cake-tin", "happens": "Joaquin’s cakes are all in Mealie, each with its date. Ilse only wants to know what is in the one with the poppy seed. She scrolls down. She knows those dates. They are in the calendar as well: comb, comb, loan of comb, grant for comb. He is cutting an enormous piece for Yara. Is something wrong with the comb? asks Ilse. He puts an even larger piece on her plate. She eats it, and does not ask again.", "app": "mealie", "service": "paprika", "why": "After every cake the rented page wanted to know how happy everybody had been. In Mealie on the Core only the date is added.", "agent": null, "approval": null, "xr": null },
+    { "id": "not-tired", "title": "It is not tired", "when": "12:10 on a Thursday in February", "who": ["rashida"], "room": "mezzanine", "at": "the-comb", "happens": "After three hours with a thing Rashida knows where it has been. A ladle has been in soup. A boot has been through a flood. The comb lies on its ironed cushion and has nothing to say. No hair has ever pulled at it, and no pocket has rubbed it smooth. It is not tired, she thinks. She writes: it was worn. Then her pencil adds: once. She puts a question mark after that, and takes off her gloves.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "how-sorry", "title": "Sorted by how sorry", "when": "11:20 on a Monday in March", "who": ["ilse", "dmitri"], "room": "workshop", "at": "culprit-notes", "happens": "For every broken handset Ilse has made two fields in Baserow: who, and how sorry. A guard in Merrow: very. A school class: all of them. A gentleman of eighty-six: not at all, it was ugly. Dmitri could sort the table by museum, or by date. He sorts it by the second field, the sorriest first. They will be lying awake, he says. The gentleman of eighty-six has to wait until Friday. Then he gets his back in green.", "app": "baserow", "service": "airtable", "why": "The list used to be in a rented table that allowed no more than a certain number of rows. They had more people who were sorry than that.", "agent": null, "approval": null, "xr": null },
+    { "id": "since-january", "title": "Since when have you known?", "when": "10:15 on the last Wednesday in March", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "kitchen", "at": "glass-table", "happens": "It is the fourteenth cake, and Joaquin does not cut it. He puts a sheet of paper in the middle of the table. One comb, he reads out, 1923. The refrigerator hums. Yara opens her mouth, and for the first time nothing comes out. Fretsaw, says Dmitri. Everybody turns round to him. You can see it on the insides of the teeth. Since when have you known? asks Yara. January, he says, and takes the knife. Nobody asked me.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "reason-for-withdrawal", "title": "Reason for withdrawal", "when": "16:40 on the 31st of March", "who": ["joaquin", "rashida", "yara"], "room": "desks", "at": "weather-house", "happens": "The grant would have paid for two hundred new handsets, and for Naledi’s dawns. It rests on the oldest comb in the county. Joaquin withdraws the application himself, twenty minutes before the deadline. Reason? asks the form. The comb is younger than the town hall, dictates Rashida. In Akaunting Yara moves a line out of April. May? asks Joaquin. She pushes it on, past December, until there are no more months. That evening the seven windows stay dark.", "app": "akaunting", "service": "xero", "why": "A rented page congratulated them on good months. The books on the Core hold their tongue in the others.", "agent": null, "approval": null, "xr": null },
+    { "id": "follow-the-cat", "title": "Follow the cat", "when": "09:10 on a Thursday in April", "who": ["ilse"], "room": "garden", "at": "cat-plinth", "happens": "Ilse has found her way round two hundred museums. Now she stands on the forecourt with her suitcase, looking for her van. Compass has written names into the air. Tile shop, twelve metres. Gym, fifteen. Saltby Green, a long way. Of the van it knows nothing. She turns round once, and now the tile shop is on the other side. A man with a gym bag says good morning for the third time. In the end she follows the cat.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": { "product": "Compass", "sees": "Thin lines standing over a wet forecourt, each with a name and a distance on it: tile shop, gym, the stream, and small at the back Saltby Green. Beneath them a black cat, without a label, walking off to the left." } },
+    { "id": "the-green-one", "title": "Steps one to thirteen", "when": "14:20 on a Monday in April", "who": ["ilse"], "room": "comms-room", "at": "companion-core", "happens": "Tally has drafted a sheet for the volunteers in Merrow, out of Ilse’s notes and in large type: eighteen steps, all correct. She rings up Mr Teague and reads it to him. At step two she hears a cup. At step five, a door. Are you still there? There is a green one here, says Mr Teague, from a long way off. I have pressed it. Now a lady is telling me about anvils. Ilse deletes steps one to thirteen.", "app": "ci-hermes", "service": null, "why": "Tally drafts on the Core, and its draft passes through the chat service that Ilse chose. What goes to Merrow is a sheet of paper, and she takes it there herself.", "agent": "ilse", "approval": "ilse", "xr": null },
+    { "id": "four-jars", "title": "Four jars of plum jam", "when": "16:30 on a cloudless Thursday in May", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "kitchen", "at": "plum-jam", "happens": "First Ilse drove to Saltby Green to tell Mrs Garrow, and came back with a jar of plum jam. The cushion had just been ironed, she said. Then Yara went, and began with combs in general. Then Rashida, with sixty words that she knew by heart, and was shown the roses. Now Joaquin comes through the door in a raincoat, all his footnotes under his arm. Nobody asks. He puts the fourth jar beside the others, label to the front.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "over-a-thousand", "title": "Nobody had told it", "when": "11:40 on a Wednesday in May", "who": ["rashida", "yara"], "room": "gallery", "at": "guard-chair", "happens": "On trial, a figure that answers questions is standing beside window four. A man with a towel round his neck has come over from the gym, because theirs is engaged. How old is that? he asks. Over a thousand years, says the figure. Rashida, on the steps, goes red. It got that from the old label, she says to Yara. Nobody has told it. The man bends down to the glass. Looks after itself, he says. Where are the toilets?", "app": "ci-spatial-companion-webxr", "service": null, "why": "The figure runs in their own browser with a language model on the Core. It says what it has been given to read, and that is exactly the trouble.", "agent": null, "approval": null, "xr": { "product": "Avatar", "sees": "A figure in a plain grey coat, as tall as a visitor, standing beside a lit case with a comb in it. It looks straight ahead over everybody’s head, very friendly, and answers aloud." } },
+    { "id": "look-at-the-floor", "title": "What the floor knows", "when": "15:10 on a Monday in June", "who": ["yara", "dmitri"], "room": "meeting-room", "at": "adjective-case", "happens": "The director from Quillhaven would like to know where his visitors stop, for how long, and which of them. Could the handsets not note that down? Yara says no, and gives her reasons, beginning with the year in which she got the chair. Dmitri is on the ladder, changing a bulb. Look at the floor, he says. Everybody looks up. Where they like it, the varnish is gone. He screws in the bulb. That was the whole of the advice.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "a-wet-day", "title": "A wet day", "when": "14:30 on the 26th of June", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "mezzanine", "at": "the-comb", "happens": "Mrs Garrow has come by bus, in a hat, with a fifth jar. She wants to see how her comb is. Beside it lies a slip of paper in Rashida’s writing, and nobody is quick enough to put a cake on it. Comb, 1923. Mrs Garrow gets out her glasses. That was a wet day, she says. My mother wore it in the procession. It smelled of glue. You knew? asks Joaquin. You all seemed so pleased, she says.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "swearing", "title": "She was not laughing", "when": "16:00 on a Friday in July", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "desks", "at": "offcuts-tin", "happens": "Fridays at four: Rashida reads aloud, and everybody may strike out a word. Comb, 1923. Made for a procession, in the old style. Worn once, in the rain, by the baker’s daughter, who was laughing. It has all its teeth. Not a pencil goes up. To be on the safe side Ilse rings up Mrs Garrow and holds the telephone to the paper. She was not laughing, says the telephone. She was swearing. It was sticking into her. Rashida beams.", "app": "inkscape", "service": "adobe-illustrator", "why": "The labels are set in Inkscape in a browser window, and the files are on the Core. Changing a word used to mean asking the rented account who was logged on.", "agent": null, "approval": null, "xr": null },
+    { "id": "there-was-something", "title": "There was something there", "when": "13:40 on a hot Tuesday in August", "who": ["naledi", "yara", "dmitri"], "room": "recording-room", "at": "sock-microphone", "happens": "Now Mrs Garrow is telling it herself, out of a loudspeaker. After the words a wet day four seconds go by, and a chair creaks. That is long, says Yara, of all people. In AudioMass Naledi cuts out three of them, and it looks very tidy. Dmitri comes past with a box of plugs, and stops. There was something there, he says, and goes on. Naledi looks at the gap. Then she puts the three seconds back.", "app": "audiomass", "service": "adobe-audition", "why": "The rented program found pauses by itself, and offered to remove them. AudioMass runs in the browser from the Core, and leaves that to her.", "agent": null, "approval": null, "xr": null },
+    { "id": "aquarium", "title": "A white line round the glass", "when": "10:30 on a foggy Thursday in September", "who": ["ilse", "yara", "joaquin"], "room": "meeting-room", "at": "adjective-case", "happens": "The Heritage Room stands on the meeting table, no bigger than a toolbox. Ilse has walked through it with her telephone. Joaquin bends down to the glass case in which the comb has lived for sixty years. All round it, a hand below the rim, runs a white line. Flood damage, he says, and begins a footnote. Ilse rings Saltby Green. That is how far the water came, says Mrs Garrow. In my husband’s aquarium. The carp was called Enoch.", "app": "ci-web-xr-scan", "service": null, "why": "The model was made on the Core out of a walk with a telephone. A surveyor would have measured the room, but he would not have asked about the carp.", "agent": null, "approval": null, "xr": { "product": "Companion Scan", "sees": "A village museum the size of a toolbox on a meeting table: a stove, two chairs, a row of hooks, and small labels floating over each. Round the glass case with the cushion, a hand below its rim, runs a thin white line." } },
+    { "id": "we-have-a-sword", "title": "We have got a sword", "when": "09:40 on a Monday in October", "who": ["yara", "ilse"], "room": "desks", "at": "offcuts-tin", "happens": "The new label has been up in Saltby Green for six weeks, and now others are ringing, all in a low voice. Ilse has added a field in EspoCRM: what is it really? A crusader’s sword, from an opera. A mammoth’s tooth, from a cow. A pirate’s map with a telephone number on the back. Yara reads until she has to sit down. They don’t want to be found out, she says. No, says Ilse. They want to be asked.", "app": "espocrm", "service": "salesforce", "why": "In the rented customer list every museum had a value and a probability. In their own, on the Core, it has a roof, a custodian, and now this field.", "agent": null, "approval": null, "xr": null },
+    { "id": "under-the-forks", "title": "Under the forks", "when": "15:20 on a Wednesday in October", "who": ["joaquin"], "room": "mezzanine", "at": "bill-copy", "happens": "When the glass museum closed, thirty years of research vanished with its rented page. Since then sixteen labels have pointed to nothing. Now the old curator’s housekeeper has sent a parcel of lining paper. He used to print everything out, because he did not trust the thing, and later they had needed something for the kitchen drawers. Paperless reads sheet after sheet, marmalade included. Source seven, writes Joaquin, pale with joy: second drawer from the top, under the forks.", "app": "paperless", "service": "evernote", "why": "A label points to a source, and a source has to be somewhere. These are on the Core, beside the labels, and no longer wherever somebody was paying for them.", "agent": null, "approval": null, "xr": null },
+    { "id": "by-heart", "title": "Number 219", "when": "16:10 on a wet Thursday in November", "who": ["dmitri", "ilse"], "room": "workshop", "at": "six-hundred-holes", "happens": "A parcel without a sender. In it is handset 219, missing for seven years, with a shoelace for a strap. Dmitri switches it on. Stop seven, he says, the lamplighter. Two thousand five hundred times. That is every evening. There is a slip with it: I know it by heart now. Thank you. In HomeBox Ilse changes lost to here. And how sorry? she asks, as always. He puts the slip into the jar. Not at all, he says.", "app": "homebox", "service": "sortly", "why": "A rented list used to strike off whatever had not been seen for twelve months. In HomeBox on the Core the missing one had gone on being there, with a pigeonhole and a question mark.", "agent": null, "approval": null, "xr": null },
+    { "id": "with-two-fish", "title": "A seam under the varnish", "when": "11:00 on the 4th of December", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "gallery", "at": "pike", "happens": "For the party the pike has to be dusted. Dmitri lifts it down and turns it over, as he does with everything. Two, he says. Two what? asks Yara. Fish. Medium. Down the middle, under the varnish, runs a seam with very small stitches. Yara sits down on her folding chair. Is that real? she asks, and hears it. Rashida is writing already. The old card stays. Under it there is now a second: Label, about 1910. With two fish.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "worn-twice", "title": "Worn twice", "when": "18:30 on the 22nd of December", "who": ["yara", "ilse", "dmitri", "naledi", "rashida", "joaquin"], "room": "gallery", "at": "the-comb", "happens": "The seven windows are lit, and in each of them is something that is not what it used to be. The tile shop has come, the gym, four museums and a man with a sword. Mrs Garrow asks for her comb. Gloves, calls Rashida. It is from 1923, says Mrs Garrow, and puts it in her hair. It sticks into her, and she says so, loudly. Rashida opens the case, strikes out once, and writes twice.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Rashida, who has sixty words and has been given a wrong one", "situation": "The label is set, everybody likes it, and the only witness is on the telephone.", "want": "to change one word without the whole card slipping", "so that": "what hangs there is what happened", "app": "inkscape", "good": "It says swearing, it is still sixty words, and Mrs Garrow has asked for a copy." },
+    { "as": "Dmitri, who mends in the order in which people are sorry", "situation": "There are thirty broken handsets, and behind each of them stands somebody.", "want": "a list with a field for that, and to be able to sort by it", "so that": "whoever is lying awake gets a green one first", "app": "baserow", "good": "The class from Tarnmouth had theirs back on Tuesday, all of them." },
+    { "as": "Naledi, whose best recordings have nothing on them", "situation": "A folder full of empty rooms has to get from her computer to the workshop.", "want": "the files over there exactly as they are here, the four seconds included", "so that": "nobody tidies them away because they are quiet", "app": "syncthing", "good": "Dmitri can tell the attic from the cellar, and has never been told which is which." },
+    { "as": "Joaquin, who has been sent a parcel of lining paper", "situation": "Two hundred sheets, some of them with fork marks, and somewhere among them are sixteen sources.", "want": "every sheet read in, and to be able to search for goblet", "so that": "a label can point to something again", "app": "paperless", "good": "Fourteen of the sixteen are back. Two were in the drawer that had a leak." },
+    { "as": "Ilse, whose pupils are between seventy and ninety-three", "situation": "Tomorrow she is showing six volunteers how it works, and she has eighteen steps.", "want": "a draft in large type, made from what went wrong last time", "so that": "she can cross out until only what is needed is left", "app": "ci-hermes", "good": "There is one step on the sheet, and Mr Teague has shown it to the others." },
+    { "as": "Yara, who has to know who has got what in a glass case", "situation": "Twenty-three museums have rung up, and none of them wants its name mentioned.", "want": "a page for every museum, with a field that asks the right question", "so that": "nobody is rung up twice, and nobody in front of others", "app": "espocrm", "good": "The man with the sword came of his own accord, with the sword." },
+    { "as": "Ilse, who counts six hundred handsets", "situation": "One of them has been missing for seven years, and still has a pigeonhole.", "want": "a list that does not give anything up", "so that": "there is a place for it when it comes", "app": "homebox", "good": "219 is lying in 219, with a shoelace." }
+  ]
+}

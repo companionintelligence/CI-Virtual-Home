@@ -1,0 +1,475 @@
+{
+ "format": "act/v1",
+ "place": "asymmetry",
+ "title": "A house that votes",
+ "cast": {
+  "folake": {
+   "name": "Folake",
+   "role": {
+    "title": "Elections manager of a borough council",
+    "at": "The council offices, second floor, in the room with the safe and the pencils",
+    "since": "Twenty-one years at the council, the last eight as manager",
+    "week": "At the council from Monday to Thursday, half past eight to five. In winter she inspects halls: is there a ramp, a kettle, a key, and who has the key? In March and April she trains three hundred and eighty poll clerks in groups of thirty, with a colleague who plays a voter and tries to leave with the pencil. The first Thursday in May is one shift, from five in the morning until the last ward has been read out. After it come expenses, lost umbrellas and the string. On Fridays she works at the long table at home, on everything that has no voter’s name in it.",
+    "tools": [
+     "a steel hand counter",
+     "ninety-four grey crates with seals, string and pencils",
+     "a folding ramp",
+     "floor plans of ninety-four halls, with the socket for the kettle marked in red",
+     "a torch for finding caretakers",
+     "a hand bell"
+    ],
+    "people": "She answers to the returning officer, who is brilliant on a stage for five minutes a year. Three hundred and eighty clerks depend on her, and she depends on a caretaker called Malcolm, who has the key.",
+    "hard": "The day after. Everybody talks about the result, and she drives round ninety-four halls to find out who has the string.",
+    "proud": "The ward that ended in a tie and was decided by two pencils of different length, in front of both candidates. Both shook her hand, and the one who lost sends her a card every May."
+   },
+   "about": "Counts the borough’s votes, chairs the family’s, keeps quiet about her own.",
+   "body": "f09"
+  },
+  "kunle": {
+   "name": "Kunle",
+   "role": {
+    "title": "Lift engineer with a firm of two vans",
+    "at": "Adeniran Lifts, in a railway arch behind the station, and at the top of a great many stairs",
+    "since": "Thirty-three years in the trade, eighteen with his own name on the van",
+    "week": "Out by seven. Mondays and Wednesdays are the council blocks: ropes, rollers, oil, and a word with whoever is waiting. Tuesdays are the two hospitals, where nothing may stand still at the same time as anything else, least of all lift two at the district hospital, on which a night porter depends. On Thursdays he goes to the cathedral tower, whose lift is approved for four persons or one canon with luggage. Fridays are for what broke since Monday. Every third weekend he is on call, and then the van stands with its nose to the road.",
+    "tools": [
+     "triangular keys on a curtain ring",
+     "feeler gauges",
+     "a brass plumb bob",
+     "a tin of rope grease",
+     "a relay brush made from a toothbrush",
+     "a head torch",
+     "chalk",
+     "a folding stool for talking through doors"
+    ],
+    "people": "Samira drives the second van and is better than he is with anything that has a screen. This year’s apprentice is not yet allowed to say five minutes. Kunle answers to whoever is stuck.",
+    "hard": "Sitting on the floor in front of a closed door and talking about anything at all, onions if necessary, while his hands do the real work behind the panel.",
+    "proud": "A lady in Falcon Court whom he got out on her ninetieth birthday, together with the cake. By then she had cut it, and passed him a slice through the gap."
+   },
+   "about": "Frees strangers from lifts, takes the stairs, owes his family a decision.",
+   "body": "m04"
+  },
+  "tobi": {
+   "name": "Tobi",
+   "age": 17,
+   "role": {
+    "title": "Pupil in his last year, set builder, forklift driver on Saturdays",
+    "at": "Kestrel Bay school, the garage at home, and a garden centre on the ring road",
+    "since": "Sets since year nine, the forklift since the week of his seventeenth birthday",
+    "week": "School from Monday to Friday, with three free periods in which everybody knows to look for him behind the scenery. In the evenings he builds, until a bell in the garage tells him that his supper has come down, with a note. On Saturdays from seven until three he drives the forklift at the garden centre: compost in spring, fir trees in December, and once a stone lion, for a lady who then wished to see it in four other places. On Sundays after breakfast his father shows him one thing.",
+    "tools": [
+     "a cordless screwdriver",
+     "canvas, size and a very wide brush",
+     "hinges, sorted by squeak",
+     "a stencil for bricks",
+     "a sliding bevel",
+     "a forklift that dislikes turning left"
+    ],
+    "people": "He answers to Miss Croft, who directs the plays and has written in his folder that the door must be braver. Two boys from year eight carry whatever he points at.",
+    "hard": "Taking everything apart on the Monday after the last performance, and keeping the screws.",
+    "proud": "A door in the second act at which the audience clapped. Nobody had come through it yet."
+   },
+   "about": "Builds castles by Sunday evening and owns one and a half pairs of shoes.",
+   "child": true
+  },
+  "ife": {
+   "name": "Ife",
+   "age": 15,
+   "role": {
+    "title": "Pupil in year ten and clerk of the house",
+    "at": "Kestrel Bay school, class 10b, and the top stair",
+    "since": "Clerk for five years, comedian for one, and only the first is known at home",
+    "week": "School for five days. German on Mondays and Wednesdays, which she likes, because the verb keeps one waiting. Chemistry on Thursdays, which she does not. On the first Sunday of the month she takes the minutes, with objections, and pins a copy to the stairs. On Tuesdays, while her parents dance in the garage, she rehearses in the laundry with the tumble dryer for a crowd. On the last Friday of the month there is an open evening at the youth club, which at home is known as chess.",
+    "tools": [
+     "a red minute book",
+     "a green pen for objections",
+     "a stopwatch",
+     "index cards",
+     "a handset that is not a microphone"
+    ],
+    "people": "She answers to Mr Brandt, who teaches German and pauses so well that she takes notes. A boy called Dev always goes on before her and always talks about his dog.",
+    "hard": "Asking for six rolls at the baker’s. She goes in with a piece of paper, and points.",
+    "proud": "Four seconds without a sound, and then all of them at once."
+   },
+   "about": "Keeps the family’s minutes, and seven minutes of her own.",
+   "child": true
+  },
+  "marlow": {
+   "name": "Quorum",
+   "light": "folake"
+  }
+ },
+ "scenes": [
+  {
+   "id": "skittle-alley",
+   "title": "Democracy in a skittle alley",
+   "when": "08:15",
+   "room": "Dining",
+   "app": "ci-hermes",
+   "outcome": "The letter is ready for her to send, and her notes on halls and keys have not left the Core.",
+   "things": {
+    "mug": {
+     "is": "her first tea of the day",
+     "like": "mug",
+     "with": "kunle"
+    },
+    "tablet": {
+     "is": "the draft to the landlord",
+     "like": "tablet",
+     "with": "folake"
+    }
+   },
+   "start": {
+    "folake": {
+     "at": "table",
+     "sits": true
+    },
+    "marlow": {
+     "at": "folake"
+    },
+    "kunle": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "who": "folake",
+     "does": "looks at",
+     "says": "The gale has taken the roof off my polling station. I need a pub with a ramp, a kettle and a landlord who says yes.",
+     "to": "marlow",
+     "at": "marlow"
+    },
+    {
+     "together": [
+      {
+       "who": "marlow",
+       "says": "There is one with a skittle alley. I have drafted the letter. It asks whether the pins could be covered, for dignity.",
+       "to": "folake"
+      },
+      {
+       "who": "kunle",
+       "does": "comes in",
+       "to": "folake"
+      }
+     ]
+    },
+    {
+     "who": "folake",
+     "does": "reads"
+    },
+    {
+     "who": "folake",
+     "says": "It is so polite that I would lend him my own house.",
+     "to": "marlow"
+    },
+    {
+     "who": "kunle",
+     "does": "puts down",
+     "what": "mug",
+     "says": "You are voting in a pub?",
+     "to": "folake"
+    },
+    {
+     "who": "folake",
+     "says": "The borough is. In the skittle alley.",
+     "to": "kunle"
+    },
+    {
+     "who": "folake",
+     "does": "hands over",
+     "what": "tablet",
+     "to": "kunle"
+    },
+    {
+     "ask": "What should Folake change in the draft?",
+     "answers": [
+      {
+       "answer": "Say plainly what she needs",
+       "steps": [
+        {
+         "who": "folake",
+         "says": "Take out dignity. Put in: all day Thursday, and the clerks bring their own lunch.",
+         "to": "marlow"
+        },
+        {
+         "who": "marlow",
+         "says": "Done. I send nothing. It waits here until you do.",
+         "to": "folake"
+        },
+        {
+         "who": "kunle",
+         "does": "points at",
+         "at": "tablet",
+         "says": "And the pins?",
+         "to": "folake"
+        },
+        {
+         "who": "folake",
+         "says": "The pins may stay. They have never tried to vote twice.",
+         "to": "kunle"
+        }
+       ]
+      },
+      {
+       "answer": "Leave it as polite as it is",
+       "outcome": "The letter goes out in her name, once she has read it a second time as a landlord.",
+       "steps": [
+        {
+         "who": "kunle",
+         "says": "Leave dignity in. He will read it out to the whole bar.",
+         "to": "folake"
+        },
+        {
+         "who": "folake",
+         "does": "nods"
+        },
+        {
+         "who": "folake",
+         "says": "Then he should also know that it is all day Thursday.",
+         "to": "marlow"
+        },
+        {
+         "who": "marlow",
+         "says": "I have added the day. It is a draft until you say otherwise.",
+         "to": "folake"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "who-speaks-for-it",
+   "title": "Who speaks for this one?",
+   "when": "19:20",
+   "room": "Dining",
+   "app": "wallos",
+   "service": "Rocket Money",
+   "outcome": "The list of what they pay for every month is on their own Core, and each line has had its minute.",
+   "things": {
+    "list": {
+     "is": "everything the family pays for every month",
+     "like": "paper",
+     "with": "folake"
+    }
+   },
+   "start": {
+    "folake": {
+     "at": "table",
+     "sits": true
+    },
+    "kunle": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "folake",
+       "says": "Item three. What we pay for every month. For each line, somebody has one minute to speak in its favour."
+      },
+      {
+       "who": "kunle",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "folake",
+     "says": "The second film service. Does anybody wish to speak?"
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "folake",
+     "says": "Nobody. It falls. Next: a singing course, since February. Whose is that?"
+    },
+    {
+     "who": "kunle",
+     "says": "It is cold in motor rooms. One gets hoarse."
+    },
+    {
+     "who": "folake",
+     "does": "shows",
+     "what": "list",
+     "to": "kunle",
+     "says": "You are a lift engineer."
+    },
+    {
+     "who": "kunle",
+     "says": "That is why nobody has heard me yet."
+    },
+    {
+     "who": "ife",
+     "says": "For the minutes: he sighed."
+    },
+    {
+     "ask": "How does the family vote on the singing course?",
+     "answers": [
+      {
+       "answer": "Keep it, but he has to sing",
+       "steps": [
+        {
+         "who": "folake",
+         "says": "Carried, four to none. With a demonstration under any other business."
+        },
+        {
+         "who": "kunle",
+         "says": "Here? Now?"
+        },
+        {
+         "who": "folake",
+         "says": "The kitchen has the better echo. We will wait."
+        },
+        {
+         "who": "kunle",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The singing course stays on the list, with a demonstration under any other business."
+      },
+      {
+       "answer": "Strike it, unless he defends it",
+       "steps": [
+        {
+         "who": "kunle",
+         "says": "Then I use my minute. In the third stairwell in Mill Street, I am very good."
+        },
+        {
+         "who": "folake",
+         "says": "Is there a witness?"
+        },
+        {
+         "who": "kunle",
+         "says": "A woman with shopping. She was stuck between two floors, and she asked for another one."
+        },
+        {
+         "who": "folake",
+         "says": "One month. And bring the witness."
+        }
+       ],
+       "outcome": "The singing course has one more month on the list, and a tenor who has to defend it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "motion-one",
+   "title": "A no with a staircase on it",
+   "when": "19:10",
+   "room": "Living",
+   "outcome": "Three slips say yes to a lift, and one has a small staircase drawn on it.",
+   "things": {
+    "slip": {
+     "is": "a voting slip with a small, neat staircase drawn on it",
+     "like": "card",
+     "with": "folake"
+    }
+   },
+   "start": {
+    "folake": {
+     "at": "sofa",
+     "sits": true
+    },
+    "kunle": {
+     "behind": "dining"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "folake",
+       "says": "Three slips say yes to a lift before your mother comes. And then there is this one."
+      },
+      {
+       "who": "kunle",
+       "does": "comes in",
+       "to": "folake"
+      }
+     ]
+    },
+    {
+     "who": "folake",
+     "does": "hands over",
+     "what": "slip",
+     "to": "kunle",
+     "says": "It is a drawing."
+    },
+    {
+     "who": "kunle",
+     "says": "It is a staircase. A good one. Look at the going on those steps."
+    },
+    {
+     "who": "folake",
+     "says": "You free people from lifts all day. And you vote for stairs?"
+    },
+    {
+     "who": "kunle",
+     "says": "I free people from lifts all day."
+    },
+    {
+     "who": "tobi",
+     "says": "Is that a no?"
+    },
+    {
+     "who": "folake",
+     "says": "It is an abstention with a drawing."
+    },
+    {
+     "ask": "Whose word counts tonight?",
+     "answers": [
+      {
+       "answer": "His mother’s, she has the knees",
+       "steps": [
+        {
+         "who": "kunle",
+         "says": "Then I will ring her. She will say that she is not a parcel."
+        },
+        {
+         "who": "folake",
+         "says": "And then?"
+        },
+        {
+         "who": "kunle",
+         "says": "Then she will ask whether it has a seat."
+        },
+        {
+         "who": "folake",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The motion is carried. Before he orders anything, he asks her what she wants."
+      },
+      {
+       "answer": "The drawing, because he is afraid",
+       "steps": [
+        {
+         "who": "folake",
+         "says": "What are you afraid of? It is your own trade."
+        },
+        {
+         "who": "kunle",
+         "does": "hands over",
+         "what": "slip",
+         "to": "folake",
+         "says": "That I build it well, and she comes, and then she is old."
+        },
+        {
+         "who": "folake",
+         "says": "For the minutes I will write: he asked for a week."
+        }
+       ],
+       "outcome": "The vote rests for a week, and the staircase hangs on the wall with a date under it."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -32,7 +32,7 @@ import { buildingOf, composed, findView, fitted, Outside, type Framing } from '.
 import type { Unpacked } from '../src/light/mixer';
 import { MeshBuilder, type Aabb, type Vec3 } from '../src/scene/geometry/MeshBuilder';
 import { coastalHillside } from '../src/scene/homes/coastalHillside';
-import { HomePlanner, PlanCanceled, PlanError } from '../src/scene/HomePlanner';
+import { HomePlanner, PartError, PlanCanceled, PlanError } from '../src/scene/HomePlanner';
 import { packBatches, type HomePlan } from '../src/scene/plan';
 import { openLight, planPlace } from '../src/scene/planPlace';
 import type { HomeView } from '../src/scene/OpenHome';
@@ -79,9 +79,9 @@ describe('the stories', () => {
     }
   });
 
-  it('gives the five homes with something to try their stop', () => {
+  it('gives the homes with something to try their stop', () => {
     expect(families.flatMap((s) => s.beats.flatMap((b) => (b.activity ? [[s.place, b.id, b.activity.id]] : []))).sort()).toEqual([
-      ['aurora', 'living-scene', 'movie-night'], ['lakecabin', 'garden-camera', 'camera'], ['mesamariposa', 'records-trim', 'record'], ['seraphine', 'office-tuning', 'receipts'], ['studio-loft', 'loft-wall', 'proofs'],
+      ['aurora', 'living-scene', 'movie-night'], ['seraphine', 'office-tuning', 'receipts'], ['studio-loft', 'loft-wall', 'proofs'],
     ]);
   });
 });
@@ -143,16 +143,19 @@ describe('where a story is told', () => {
 describe('the address', () => {
   it('reads a home, an office, an hour and the names of older links', () => {
     expect(readAddress('?home=aurora&family=halvorsen&beat=living-scene&tod=golden-hour')).toMatchObject({ home: 'aurora', office: null, family: 'halvorsen', beat: 'living-scene', time: 'golden-hour', embed: false, webgl: false });
+    // The coastal home is what the page shows when no other is named: its own name leads to it as well.
+    expect(readAddress('?home=coastal-hillside&tod=dusk')).toMatchObject({ home: null, office: null, time: 'blue-hour' });
     expect(readAddress('?house=aurora&tod=dusk&member=ingrid')).toMatchObject({ home: 'aurora', time: 'blue-hour', member: 'ingrid' });
     expect(readAddress('?office=garage-lab&home=aurora&embed=1&renderer=webgl')).toMatchObject({ office: 'garage-lab', home: null, embed: true, webgl: true });
     expect(readAddress('?tod=17.25').time).toBe(17.25);
     expect(readAddress('?tod=99').time).toBe(24);
     expect(readAddress('?embed=0').embed).toBe(false);
+    expect(readAddress('?home=aurora&demo=scan&people=0')).toMatchObject({ demo: 'scan', people: false });
     expect(['0', '1', '2', '3', '', '1.5', 'high'].map((q) => readAddress(`?home=aurora&q=${q}`).quality)).toEqual([0, 1, 2, null, null, null, null]);
   });
   it('takes no name that could be a path, and no hour that is none', () => {
     expect(readAddress('?home=../../etc&office=a%2Fb&beat=%3Cb%3E&tod=soon')).toMatchObject({ home: null, office: null, beat: null, time: null });
-    expect(readAddress('')).toEqual({ home: null, office: null, family: null, beat: null, member: null, app: null, spec: null, time: null, view: null, room: null, embed: false, webgl: false, quality: null });
+    expect(readAddress('')).toEqual({ scene: null, home: null, office: null, family: null, beat: null, member: null, app: null, spec: null, time: null, view: null, room: null, demo: null, people: true, embed: false, webgl: false, quality: null });
     // Every object has something under these names, and it is no home and no hour.
     for (const name of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) expect(readAddress(`?home=${name}&family=${name}&member=${name}&room=${name}&tod=${name}`), name).toEqual(readAddress(''));
   });
@@ -407,6 +410,25 @@ describe('planning away from the page', () => {
       planner.dispose();
     }
   }, 10_000);
+  it('sends for what only one place takes together with the worker, once', () => {
+    const heard: unknown[] = [], links: { rel: string; href: string }[] = [], codeOf = (place: string): string[] => (place === 'aurora' ? ['assets/plan-aurora.js', 'assets/paint-aurora.js'] : []);
+    vi.stubGlobal('Worker', class { postMessage(job: unknown): void { heard.push(job); } terminate(): void {} });
+    vi.stubGlobal('document', { createElement: () => ({}), head: { append: (own: { rel: string; href: string }) => { links.push(own); }, querySelector: (selector: string) => links.find(({ href }) => selector.includes(`"${href}"`)) ?? null } });
+    const planner = new HomePlanner(codeOf);
+    for (const place of ['aurora', 'aurora', 'brought-along', null]) planner.warm(place);
+    expect(links).toEqual(['assets/plan-aurora.js', 'assets/paint-aurora.js'].map((href) => ({ rel: 'modulepreload', href })));
+    expect(heard).toEqual(['aurora', 'aurora', 'brought-along'].map((place) => ({ expect: place })));
+    planner.dispose();
+  });
+  it('says when the page cannot fetch what it takes either: a home is not made without a part of it', async () => {
+    for (const part of ['../src/scene/planPlace', '../src/scene/furniture/things/large']) {
+      vi.resetModules();
+      vi.doMock(part, () => { throw new TypeError('Failed to fetch dynamically imported module'); });
+      const { HomePlanner: Anew } = await import('../src/scene/HomePlanner'), error = await new Anew().plan(nowhere).catch((e: unknown) => e);
+      expect(error, part).toMatchObject({ name: 'PartError', message: new PartError(null).message });
+      vi.doUnmock(part);
+    }
+  }, 60_000);
   it('hears of a part of the worker that does not come', async () => {
     const said: unknown[] = [], inside = { onmessage: null as ((event: { data: unknown }) => void) | null, postMessage: (): void => { throw new TypeError('Failed to fetch dynamically imported module'); } };
     vi.stubGlobal('self', inside);
@@ -596,7 +618,7 @@ describe('which stop a link opens', () => {
     for (const nothing of [{}, { beat: 'gone' }, { beat: '0' }, { beat: '99' }, { member: 'nobody' }, { app: 'none' }]) expect(stopFor(tale, nothing)).toBeNull();
   });
   it('starts every person at a stop of their own', () => {
-    for (const story of families) for (const person of story.people!) { const at = stopFor(story, { member: person.id }); expect(at, `${story.id}/${person.id}`).not.toBeNull(); expect(story.beats[at!]!.person, `${story.id}/${person.id}`).toBe(person.id); }
+    for (const story of families) for (const person of story.people!) { const at = stopFor(story, { member: person.id }); expect(at, `${story.id}/${person.id}`).not.toBeNull(); const beat = story.beats[at!]!; expect(beat.person === person.id || beat.told?.people?.includes(person.name), `${story.id}/${person.id}`).toBe(true); }
   });
   it('goes round the homes, and round the offices, one after another', () => {
     for (const kind of ['family', 'office'] as const) {
@@ -724,10 +746,12 @@ describe('words', () => {
   it('sends nobody to a neighbor, nor into a hall that has only a number', () => {
     expect(listed('two-bed-flat').filter((name) => !name.startsWith('First floor/'))).toEqual(['Ground floor/Stair lobby']);
     expect(listed('two-bed-flat')).toContain('First floor/Dining room');
-    expect(listed('garden-flat')).toContain('Garden floor/Stair hall');
+    expect(listed('walkup-duplex').length).toBeGreaterThan(3);
     for (const id of ['city-one-bed', 'garden-flat', 'studio-loft', 'two-bed-flat', 'walkup-duplex', 'corner-penthouse']) expect(listed(id).join(), id).not.toMatch(/flat|neighbou?r|parking|\bshop\b|\bstore\b|upper loft|common|\bcore\b/i);
     for (const { id } of index.places.filter((p) => p.kind === 'office')) expect(listed(id, 'office').join(), id).not.toMatch(/neighbou?r/i);
     for (const id of ['aurora', 'riverbend', 'cutestarter']) { const { plan: home } = plan(id); expect(listed(id), id).toEqual(storeys(home.rooms, undefined, home.storeys).flatMap((s) => s.rooms.map((r) => `${s.name}/${r.name}`))); }
+    // One that is written as people write keeps the names in it, and a title with a small word in it is a title all the same.
+    expect(['Sally and John\'s bedroom', 'Way to Zara’s room', 'Porch', 'Bath by the Stair', 'Boats And Tools', 'Stair, by Selam'].map(roomName)).toEqual(['Sally and John’s bedroom', 'Way to Zara’s room', 'Porch', 'Bath by the stair', 'Boats and tools', 'Stair, by Selam']);
     expect(['Common Two', 'Core Hall', 'Common Room', 'Meeting Room B', "Kids' Room"].map(roomName)).toEqual(['Shared hall', 'Stair hall', 'Common room', 'Meeting room B', 'Kids’ room']);
   });
   it('calls a floor what the page about the home calls it, with the same rooms on it', () => {
@@ -823,7 +847,7 @@ describe('things to try', () => {
     expect(clothIn(home, pane.zone, near(-3))).toBeNull();
   });
   it('lights what it puts into a room like the surfaces around it', () => {
-    const { plan: home } = plan('onestory'), zone = home.rooms.findIndex((r) => r.name === 'Kitchen'), { min, max } = home.rooms[zone]!.box, { width, height } = home.atlas, map = new Uint16Array(width * height * 4);
+    const { plan: home } = plan('onestory'), zone = home.rooms.findIndex((r) => r.indoor && r.level === 0), { min, max } = home.rooms[zone]!.box, { width, height } = home.atlas, map = new Uint16Array(width * height * 4);
     const fill = (lux: number, fires: number): void => { for (let i = 0; i < width * height; i++) [lux, lux / 2, lux / 4, fires].forEach((v, k) => { map[i * 4 + k] = DataUtils.toHalfFloat(v); }); };
     const light = new RoomLight(home, { map, width }, zone), spots = light.around(new Vector3((min[0] + max[0]) / 2, min[1] + 0.05, (min[2] + max[2]) / 2), new Vector3(0, 1, 0));
     expect(spots.length).toBeGreaterThan(0);
@@ -845,7 +869,10 @@ describe('things to try', () => {
     }
   });
   it('watches a stretch of open water that nothing hides, down to the waterline', () => {
-    const { plan: home, places } = plan('lakecabin'), site = new Site(home, createGround(home.ground)), deck = places.find((p) => p.type === 'deck')!, waters = openWaters(home), seen = findCrossing(site, waters, deck.box, home.plants)!;
+    const answer = planPlace({ kind: 'house', source: JSON.parse(readFileSync(join(import.meta.dirname, '../../content/houses/lakecabin.json'), 'utf8')), options: OPTIONS });
+    if (!answer.ok) throw new Error(answer.message);
+    // The first cabin, whose deck lay out over the water: the new one has no camera on the lake.
+    const { plan: home, places } = answer, site = new Site(home, createGround(home.ground)), deck = places.find((p) => p.type === 'deck')!, waters = openWaters(home), seen = findCrossing(site, waters, deck.box, home.plants)!;
     // The pond around the deck, and the lake the land is cut open for.
     expect(waters).toHaveLength(2);
     expect(seen).not.toBeNull();

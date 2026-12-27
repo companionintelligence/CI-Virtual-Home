@@ -35,6 +35,27 @@ describe('sunlight in a room', () => {
   });
 });
 
+describe('the white of what lies behind the glass', () => {
+  /** Light of lamps and of a dim north room, as the meter of a room reads it. */
+  const LAMPS = [1, 0.52, 0.17] as const, NORTH = [0.8, 1, 1.25] as const;
+  const room = (tint: readonly [number, number, number], scene = NOON, light = 300, indoorness = 1): ExposureController => { const c = new ExposureController(scene); c.setIndoorness(indoorness); c.setRoom({ lux: light, color: tint }); c.settle(); return c; };
+  const warmth = ([r, , b]: readonly number[]): number => r! / b!;
+  it('is that of the room for whoever stands in the open', () => { room(LAMPS, NOON, 300, 0).filmWhite.forEach((v) => expect(v).toBeCloseTo(1, 9)); });
+  it('takes most of the blue out of a garden seen from a room of lamps, and less at dusk', () => {
+    const day = room(LAMPS), dusk = room(LAMPS, { outdoorLux: 60, indoorLux: 120 }, 150);
+    expect(warmth(day.filmWhite)).toBeGreaterThan(1.3);
+    expect(warmth(dusk.filmWhite)).toBeGreaterThan(1.1); expect(warmth(dusk.filmWhite)).toBeLessThan(warmth(day.filmWhite));
+    // Never past what it is to someone who stands in the garden.
+    const open = new ExposureController(NOON); open.settle();
+    expect(warmth(day.balance) * warmth(day.filmWhite)).toBeLessThan(warmth(open.balance) * 1.001);
+  });
+  it('comes with a camera that takes daylight for white, and leaves lamps some of their gold', () => {
+    const shown = (tint: readonly [number, number, number]): number => { const c = room(tint); return warmth(tint) * warmth(c.balance); };
+    expect(shown(NORTH)).toBeGreaterThan(0.85); expect(shown(NORTH)).toBeLessThan(1.15);
+    expect(shown(LAMPS)).toBeGreaterThan(1.3); expect(shown(LAMPS)).toBeLessThan(3);
+  });
+});
+
 describe('the camera in a room', () => {
   it('is set for the light measured there, up to its walls and in a doorway', () => {
     for (const light of [60, 500, 3000]) for (const indoorness of [1, 0.6, 0.5]) expect(inRoom(light, NOON, indoorness).ev100).toBeCloseTo(ev100FromLux(light), 6);

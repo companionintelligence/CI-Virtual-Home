@@ -33,26 +33,28 @@ export function buildFlue(house: House, flue: Flue): void {
   const { x, z, w, d, top, roof } = s, spec: Chimney = { ...s.spec, material: s.spec.material ?? 'brick', color: s.spec.color ?? (s.spec.material === 'stucco' ? house.palette.wall : s.spec.material === 'stone' ? '#a39d92' : '#8a4a38') }, kit: Kit = { house, b, models: [], outside: null as never, free: [] };
   if (flue.outside && flue.wall) {
     const skin = claddingSurface(spec.material === 'metal' ? 'stucco' : spec.material!, spec.color), [ox, , oz] = OUTWARD[flue.wall.side], deep = acrossOf(flue.wall.side) ? d : w, wide = acrossOf(flue.wall.side) ? w : d, low = floor + 1.75, high = low + 0.5;
-    b.place([x - ox * deep / 2, 0, z - oz * deep / 2], FACING[flue.wall.side], () => shoulders(house, skin, wide, deep, house.grade - 0.05, low, high));
+    b.place([x - ox * deep / 2, 0, z - oz * deep / 2], FACING[flue.wall.side], () => shoulders(house, skin, wide, deep, house.landAround({ x: x - w / 2, z: z - d / 2, w, d }, SHOULDER).low - (house.land ? 0.15 : 0.05), low, high));
     // Its flashing would lie inside the shoulders.
     const model: RoofModel = { ...roof, type: 'flat', top: () => low - 0.4 };
     const eaves = Math.min(top - 0.5, Math.max(high + 0.1, (storeyUnder(house, roof) ?? level).top));
     lifted(house, () => buildChimney(kit, { ...model, placed: { ...roof.placed, stack: { x, z, w, d, base: high - 0.02, top, spec, eaves } } }));
     return;
   }
-  // Inside, it climbs through the rooms above in the finish of their walls.
+  // Inside, it climbs through the rooms above in the finish of their walls, or as its own bricks where somebody likes them.
   for (const l of house.levels) {
     if (l.floor < floor + 0.5 || !house.covers(l.id, x, z)) continue;
     const room = house.roomAt(l.id, x, z), y0 = l.floor - 0.01;
     if (!room?.indoor) continue;
-    const brush = b.batch(room.zone, skinOf(house, room, side, acrossOf(side) ? flue.back[1] : flue.back[0])), corner = (i: number, k: number): Vec3 => { const px = x + i * w / 2, pz = z + k * d / 2; return [px, ceilingOver(house, room, x + i * (w / 2 - 0.01), z + k * (d / 2 - 0.01)) + 0.01, pz]; };
+    const brush = b.batch(room.zone, spec.bare?.includes(l.id) ? claddingSurface(spec.material === 'metal' ? 'stucco' : spec.material!, spec.color) : skinOf(house, room, side, acrossOf(side) ? flue.back[1] : flue.back[0])), corner = (i: number, k: number): Vec3 => { const px = x + i * w / 2, pz = z + k * d / 2; return [px, ceilingOver(house, room, x + i * (w / 2 - 0.01), z + k * (d / 2 - 0.01)) + 0.01, pz]; };
     const ring = [corner(-1, 1), corner(1, 1), corner(1, -1), corner(-1, -1)];
     ring.forEach((p, i) => { const q = ring[(i + 1) % 4]!; b.polygon(brush, [[p[0], y0, p[2]], [q[0], y0, q[2]], q, p]); });
     const h = Math.min(...ring.map((p) => p[1]));
     b.occluder([x - w / 2, y0, z - d / 2], [x + w / 2, h, z + d / 2]); b.collider([x - w / 2, y0, z - d / 2], [x + w / 2, h, z + d / 2]);
   }
-  const foot = Math.min(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, k]) => roof.top(x + i! * w / 2, z + k! * d / 2))) - 0.25;
-  lifted(house, () => buildChimney(kit, { ...roof, placed: { ...roof.placed, stack: { x, z, w, d, base: Math.max(foot, level.top - SLAB), top, spec } } }));
+  // Before a gable it comes out of the low roof there, not out of the eaves far above it.
+  const free = !house.levels.some((l) => l.floor > floor + 0.5 && house.covers(l.id, x, z)), under = free ? roofsOf(house).filter((m) => m !== roof && m.plate > floor + 1.5 && m.plate < roof.plate - 0.5 && within(m.over, x, z)).sort((m, n) => m.plate - n.plate)[0] ?? roof : roof;
+  const foot = Math.min(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, k]) => under.top(x + i! * w / 2, z + k! * d / 2))) - 0.25;
+  lifted(house, () => buildChimney(kit, { ...under, placed: { ...under.placed, stack: { x, z, w, d, base: Math.max(foot, level.top - SLAB), top, spec } } }));
 }
 
 /** Builds what comes off with the roof when the home is opened. */

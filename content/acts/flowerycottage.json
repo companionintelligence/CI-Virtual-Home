@@ -1,0 +1,293 @@
+{
+ "format": "act/v1",
+ "place": "flowerycottage",
+ "title": "Pale food only",
+ "cast": {
+  "malia": {
+   "name": "Malia",
+   "role": {
+    "title": "Botanical illustrator for the county flora",
+    "at": "The glass room at home, at a white table that can be turned",
+    "since": "Twelve years, six hundred and four plates",
+    "week": "Every day from first light. On Mondays pencil, from the living plant, natural size. Tuesday to Thursday colour, as long as it keeps. On Fridays from eleven people bring what they have found, in jam jars, lunch boxes, once in a hat. On Saturdays she scans and writes the entry: height, flower, month, place. On Sundays she looks for what is missing. When the light goes she stops in the middle of a leaf, and the next morning the leaf is a different one.",
+    "tools": [
+     "hard pencils, sharpened with a scalpel",
+     "a hand lens on a bootlace",
+     "dividers",
+     "one sable brush for everything",
+     "white saucers with dried greens",
+     "damp moss",
+     "a needle for holding a petal open"
+    ],
+    "people": "The society pays by the plate and is mostly its chairman. A printing house is waiting. About thirty finders ring up, write, or simply stand in the garden.",
+    "hard": "A poppy. It is open at six, at ten it is beginning to go, and red takes two hours to dry.",
+    "proud": "Plate 212, a burdock leaf with a snail’s supper in it. The chairman counted the bites."
+   },
+   "about": "Draws every plant in the county, and still has one page to go.",
+   "body": "f09"
+  },
+  "sione": {
+   "name": "Sione",
+   "role": {
+    "title": "Textile conservator and mender of banners",
+    "at": "The county museum three days a week, otherwise under the dining room ceiling",
+    "since": "Eighteen years, a hundred and sixty banners",
+    "week": "Tuesday to Thursday at the museum, from half past eight until five: moths, costumes, a flag from a lifeboat. On Mondays and Fridays at home he lets the silk down at eight and lays a net of finer silk under a tear, ninety stitches to the length of a finger. In the afternoon he dyes thread in a milk pan. At half past four he dictates the report. On Saturdays people from bands and chapels fetch something, or bring something, usually in a bin bag.",
+    "tools": [
+     "curved needles as fine as an eyelash",
+     "silk thread split into three",
+     "tweezers with bent tips",
+     "a magnifying glass on a headband",
+     "lead shot in little linen bags",
+     "a hairdryer without heat",
+     "insect pins"
+    ],
+    "people": "Above him at the museum there is a keeper who is afraid of light. At home there are the committees, five or six people round a table, of whom one always cries.",
+    "hard": "To stop. A repair has to be weaker than the silk, so that next time the repair is what tears.",
+    "proud": "A miners’ banner that went out in the rain again last summer. It was not made for a cupboard."
+   },
+   "about": "Mends other people’s flags above his own supper.",
+   "body": "m07"
+  }
+ },
+ "scenes": [
+  {
+   "id": "full-attention",
+   "title": "Four pots of basil",
+   "when": "16:30",
+   "room": "Glass room",
+   "app": "hortusfox",
+   "outcome": "In the plant book four pots of basil each have a history, and one nettle has none.",
+   "things": {
+    "book": {
+     "is": "the plant book, open at basil",
+     "like": "tablet",
+     "with": "malia"
+    }
+   },
+   "start": {
+    "malia": {
+     "at": "jar-bench",
+     "doing": "reads"
+    },
+    "sione": {
+     "behind": "Dining room"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "malia",
+       "says": "First basil: watered twice a day. Second: watered, turned, talked to. Third: moved three times."
+      },
+      {
+       "who": "sione",
+       "does": "comes in",
+       "to": "malia"
+      }
+     ]
+    },
+    {
+     "who": "sione",
+     "says": "And the fourth?"
+    },
+    {
+     "who": "malia",
+     "says": "The same. Dead by Sunday. I know every plant on the lake path by its Latin name."
+    },
+    {
+     "who": "sione",
+     "does": "points at",
+     "at": "turning-table",
+     "says": "And this is number five. What about the nettle by the door?"
+    },
+    {
+     "who": "malia",
+     "does": "shows",
+     "what": "book",
+     "to": "sione",
+     "says": "One entry. Eight years old. Drawn, it says."
+    },
+    {
+     "who": "sione",
+     "says": "And since then?"
+    },
+    {
+     "who": "malia",
+     "says": "I have not looked at it."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "sione",
+     "says": "It is taller than I am."
+    },
+    {
+     "ask": "What happens to pot number five?",
+     "answers": [
+      {
+       "answer": "Nobody looks at it",
+       "steps": [
+        {
+         "who": "sione",
+         "says": "Then nobody looks at it. I will put it where it is in the way."
+        },
+        {
+         "who": "malia",
+         "says": "And who waters it?"
+        },
+        {
+         "who": "sione",
+         "says": "It will hear that it rains."
+        },
+        {
+         "who": "malia",
+         "does": "nods"
+        }
+       ],
+       "outcome": "Number five stands behind the coal bucket. It has been seen to grow, by accident."
+      },
+      {
+       "answer": "She draws it, and then leaves it alone",
+       "steps": [
+        {
+         "who": "malia",
+         "says": "I draw it. When I have drawn something, I leave it in peace."
+        },
+        {
+         "who": "sione",
+         "says": "Is that what happened to me?"
+        },
+        {
+         "who": "malia",
+         "says": "I am still on your hands."
+        },
+        {
+         "who": "sione",
+         "says": "Look before you sit down."
+        }
+       ],
+       "outcome": "Number five has been drawn. It is allowed to do what it likes now."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "write-fruit",
+   "title": "Write: fruit",
+   "when": "16:10",
+   "room": "Study",
+   "outcome": "The report about the banner is true, and one stain in it is a little more polite than it was.",
+   "things": {
+    "report": {
+     "is": "a report on an old banner, square by square",
+     "like": "paper",
+     "with": "sione"
+    }
+   },
+   "start": {
+    "malia": {
+     "at": "desk",
+     "sits": true
+    },
+    "sione": {
+     "behind": "dining room"
+    }
+   },
+   "steps": [
+    {
+     "who": "sione",
+     "does": "comes in",
+     "to": "malia",
+     "says": "At D eleven there is a stain. I have had it under the glass. It is port."
+    },
+    {
+     "who": "malia",
+     "says": "Port can happen to anybody."
+    },
+    {
+     "who": "sione",
+     "does": "shows",
+     "what": "report",
+     "to": "malia",
+     "says": "At the height of a mouth. And on the banner it says: Band of Clear Water. They had all promised never to touch a drop."
+    },
+    {
+     "who": "malia",
+     "says": "Oh dear. How large is it?"
+    },
+    {
+     "who": "sione",
+     "says": "He must have been carrying it, and singing."
+    },
+    {
+     "who": "malia",
+     "says": "Who reads the report?"
+    },
+    {
+     "who": "sione",
+     "says": "His great-granddaughter. She is bringing cake."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "sione",
+     "says": "A report has to be true."
+    },
+    {
+     "ask": "What does he write for square D eleven?",
+     "answers": [
+      {
+       "answer": "Fruit",
+       "steps": [
+        {
+         "who": "malia",
+         "says": "Write: fruit."
+        },
+        {
+         "who": "sione",
+         "says": "Fruit."
+        },
+        {
+         "who": "malia",
+         "says": "It was one, once. It only had some time to think."
+        },
+        {
+         "who": "sione",
+         "does": "nods"
+        }
+       ],
+       "outcome": "It says fruit. It is true, and it has been signed by a man with a clear conscience."
+      },
+      {
+       "answer": "Port",
+       "steps": [
+        {
+         "who": "sione",
+         "says": "Port. If I begin to be kind, nobody believes the rest."
+        },
+        {
+         "who": "malia",
+         "says": "And the cake?"
+        },
+        {
+         "who": "sione",
+         "says": "I shall tell her that he held it up straight. That is true as well."
+        },
+        {
+         "who": "malia",
+         "says": "Tell her that first."
+        }
+       ],
+       "outcome": "It says port. The great-granddaughter has laughed so much that she needed a glass of water."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

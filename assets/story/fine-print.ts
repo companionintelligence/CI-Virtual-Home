@@ -10,8 +10,8 @@ export type Disclosure = { id: string; text: string; required?: boolean };
 export type ClaimsDoc = { disclosures: Disclosure[]; allowedClaims?: { id: string; text: string }[] };
 export type Item = { id: string; text: string };
 
-/** What a page knows that changes what it owes: a voice-over (synthetic-voice), a named agent (attribution-agents, not-frontier, internet-steps), a logo (names-logos-owners), the tour (the player's About). */
-export type Facts = { narration?: boolean; agents?: boolean; logos?: boolean; tour?: boolean };
+/** What a page knows that changes what it owes: a voice-over (synthetic-voice), a named agent (attribution-agents, not-frontier, internet-steps), a logo (names-logos-owners), the word "replaces" between an app and a service (names-owners), the tour (the player's About). */
+export type Facts = { narration?: boolean; agents?: boolean; logos?: boolean; replaces?: boolean; tour?: boolean };
 type Rule = { id: string; when?: keyof Facts };
 const r = (id: string, when?: keyof Facts): Rule => ({ id, when });
 
@@ -25,9 +25,9 @@ export const SURFACES = {
   /** "How the Core starts" on a family's page, once an agent is named (internet-steps: "FTUE page", "any scene where Hermes or OpenClaw reaches outside the house") */
   'family-start': [r('internet-steps', 'agents')],
   /** the footer of a family's page (launch-not-offer: footer; scripted-scenes and stylised-art: family page footer; synthetic-voice: near the audio, here too;
-   *  names-owners stands with names-logos-owners until the pages say "alternative to"; not-frontier: the honesty clause, with the first agent) */
+   *  names-owners only where a page still says "replaces", since names-logos-owners supersedes it where it says "alternative to"; not-frontier: the honesty clause, with the first agent) */
   'family-footer': [r('launch-not-offer'), r('scripted-scenes'), r('stylised-art'), r('synthetic-voice', 'narration'), r('attribution-agents', 'agents'),
-    r('not-frontier', 'agents'), r('apps-availability'), r('names-owners'), r('names-logos-owners', 'logos')],
+    r('not-frontier', 'agents'), r('apps-availability'), r('names-owners', 'replaces'), r('names-logos-owners', 'logos')],
   /** the footer of a home's own page (launch-not-offer: footer) */
   'home-footer': [r('launch-not-offer')],
   /** the 404 page, which offers Buy Companion Core (launch-not-offer: footer) */

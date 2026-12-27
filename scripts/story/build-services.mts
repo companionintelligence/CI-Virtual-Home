@@ -5,7 +5,7 @@
 //                                  the mark) and DERIVED columns that this script computes and the check verifies:
 //   apps          the store apps that list the service in `replaces`. The catalog (content/story/catalog-apps.json, apps and excluded) is
 //                 the source for every app it knows; the apps of the 2026-10-18 store scan that the catalog does not know are carried as
-//                 they are (this script cannot reach the live store). The union, sorted.
+//                 they are. The union without what the store does not offer today (content/story/store-now.json), sorted.
 //   storyApps     the catalog apps in `apps` that are not marked avoid (the apps a story may name)
 //   storyStatus   ok when storyApps is not empty; excluded-only when every app is a catalog exclusion; else uncurated-only
 //   incumbentNameList  the name or an alias holds a word of the incumbent-attack list of content/story/claims.json (only the neutral form may use it)
@@ -45,7 +45,7 @@ export interface RegistryFile { v: number; generated: string; checked: string; s
 
 interface CatalogEntry { id: string; replaces?: string[]; storySafe?: string; inLiveStore?: boolean }
 interface FamilyLite { slug: string; beats: { id: string; service?: string; app?: { id: string; replaces?: string[] } }[] }
-export interface Inputs { file: RegistryFile; catalog: CatalogEntry[]; excluded: CatalogEntry[]; incumbentWords: string[]; families: FamilyLite[]; portalServices: Set<string> }
+export interface Inputs { file: RegistryFile; catalog: CatalogEntry[]; excluded: CatalogEntry[]; /** What the store said of an app: false when it does not offer it. */ offered: Record<string, boolean>; incumbentWords: string[]; families: FamilyLite[]; portalServices: Set<string> }
 
 const readJson = (p: string): any => JSON.parse(fs.readFileSync(p, 'utf8'));
 /** "GitLab (SaaS)" -> "GitLab" */
@@ -66,7 +66,7 @@ export function readInputs(root: string = ROOT): Inputs {
   const svcDir = path.join(root, 'portal', 'services');
   const portalServices = new Set<string>(fs.existsSync(svcDir) ? fs.readdirSync(svcDir).map((f) => f.replace(/\.[^.]+$/, '')) : []);
   return {
-    file: readJson(S('services.json')), catalog: catalog.apps, excluded: catalog.excluded ?? [],
+    file: readJson(S('services.json')), catalog: catalog.apps, excluded: catalog.excluded ?? [], offered: readJson(S('store-now.json')).apps,
     incumbentWords: alt ? alt[1].split('|') : [], families, portalServices,
   };
 }
@@ -120,7 +120,7 @@ export function build(inp: Inputs, today: string = process.env.SERVICES_TODAY ??
   const wordRe = inp.incumbentWords.length ? new RegExp(`\\b(${inp.incumbentWords.map(escapeRe).join('|')})\\b`, 'i') : null;
 
   const derived = src.services.map((s) => {
-    const apps = uniqSorted([...s.apps, ...(fromCatalog.get(s.id) ?? [])]);
+    const apps = uniqSorted([...s.apps, ...(fromCatalog.get(s.id) ?? [])]).filter((a) => inp.offered[a] !== false);
     const storyApps = apps.filter((a) => catalogIds.has(a) && safe.has(a));
     const storyStatus = storyApps.length ? 'ok' : apps.length && apps.every((a) => excludedIds.has(a)) ? 'excluded-only' : 'uncurated-only';
     return {

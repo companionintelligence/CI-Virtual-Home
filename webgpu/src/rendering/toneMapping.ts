@@ -9,6 +9,19 @@ export type ToneMappingName = 'agx' | 'aces';
 export const whiteBalance = uniform(new Color(1, 1, 1));
 /** How bright everything outdoors is drawn while the camera is set for a darker room (see ExposureController.film). 1 while probes are captured. */
 export const windowFilm = uniform(1);
+/** And its color (see ExposureController.filmWhite). White while probes are captured. */
+export const windowWhite = uniform(new Color(1, 1, 1));
+/** What light from outdoors is multiplied by in the picture. */
+export const windowLight = windowWhite.mul(windowFilm) as unknown as Node<'vec3'>;
+/** 1 while the viewer is in a room by day: the farther from its windows a pale wall is, the darker it is shown (see DEPTH in zoneLighting.ts). 0 outside, at night and while probes are captured. */
+export const roomDepth = uniform(0);
+/** Takes the film off the windows, or only what it holds back and not its color, and returns what puts it on again. */
+export function withoutFilm(color = true): () => void {
+  const film = windowFilm.value, depth = roomDepth.value, white = windowWhite.value.clone();
+  windowFilm.value = 1; roomDepth.value = 0;
+  if (color) windowWhite.value.setRGB(1, 1, 1);
+  return () => { windowFilm.value = film; roomDepth.value = depth; windowWhite.value.copy(white); };
+}
 /** Light of open shade in scene units, and how far deeper shade is made up for (see core/shade): not at all by night and while probes are captured. */
 export const openShade = uniform(new Vector2(1, 0));
 /** 1 where rooms far brighter than the viewer's are held back (see ExposureController.heldBack), 0 while probes are captured. */

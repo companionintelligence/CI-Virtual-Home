@@ -10,6 +10,8 @@ export interface TierFeatures {
   /** Metres at which parallax has fully faded to plain normal mapping. */
   parallaxFadeEnd: number;
   shadowMapSize: number;
+  /** Shadows of the sun with sharp edges near what casts them and soft ones far from it, not alike everywhere. */
+  sunEdges: boolean;
   roomProbeSize: number;
   /** Metres beyond which trees are drawn as impostors. */
   impostorDistance: number;
@@ -34,6 +36,10 @@ export interface TierFeatures {
   diffuseCones: 1 | 3 | 6;
   /** Additive window sunbeams drawn at once. */
   maxSunbeams: number;
+  /** Companions drawn at once, the nearest first. */
+  people: 1 | 2 | 3;
+  /** What moves in a home and around it when nobody acts, see docs/LIVING.md: 0 none of it, 1 less of it, 2 all. */
+  living: 0 | 1 | 2;
   // Tier 1 and up.
   /** Depth-only half-resolution SSAO on tier 1; GTAO from the MRT normals, resolved by TRAA, on tier 2. Darkens ambient light only. */
   ambientOcclusion: { method: 'ssao' | 'gtao'; resolutionScale: number; samples: number } | null;
@@ -62,21 +68,21 @@ export interface ScreenSpaceFeatures {
 }
 
 const TIER_0: TierFeatures = {
-  parallaxSteps: 4, parallaxFadeEnd: 10, shadowMapSize: 2048, roomProbeSize: 128, impostorDistance: 18, maxPixelRatio: 1.5, maxPixels: 2.4e6, maxSunbeams: 6,
-  materialSize: 512, maxRoomLamps: 2, water: 'mobile', clouds: false, terrainDetail: 112, treeLeaves: 6500, distantTrees: 260, grassDensity: 0.45, diffuseCones: 1,
+  parallaxSteps: 4, parallaxFadeEnd: 10, shadowMapSize: 2048, sunEdges: false, roomProbeSize: 128, impostorDistance: 18, maxPixelRatio: 1.5, maxPixels: 2.4e6, maxSunbeams: 6, living: 0,
+  materialSize: 512, maxRoomLamps: 2, water: 'mobile', clouds: false, terrainDetail: 112, treeLeaves: 6500, distantTrees: 260, grassDensity: 0.45, diffuseCones: 1, people: 1,
   ambientOcclusion: null, planarReflection: null, bloom: null, screenSpace: null,
 };
 
 const TIER_1: TierFeatures = {
-  ...TIER_0, parallaxSteps: 5, roomProbeSize: 256, impostorDistance: 28, maxPixelRatio: 2, maxPixels: 4.2e6, maxSunbeams: 12,
-  materialSize: 1024, maxRoomLamps: 4, clouds: true, terrainDetail: 176, treeLeaves: 9000, distantTrees: 480, grassDensity: 0.8, diffuseCones: 6,
+  ...TIER_0, parallaxSteps: 5, roomProbeSize: 256, impostorDistance: 28, maxPixelRatio: 2, maxPixels: 4.2e6, maxSunbeams: 12, living: 1,
+  materialSize: 1024, maxRoomLamps: 4, clouds: true, terrainDetail: 176, treeLeaves: 9000, distantTrees: 480, grassDensity: 0.8, diffuseCones: 6, people: 2,
   ambientOcclusion: { method: 'ssao', resolutionScale: 0.5, samples: 8 },
   planarReflection: { resolutionScale: 0.5 },
   bloom: { strength: 0.18, radius: 0.35, threshold: 1 },
 };
 
 const TIER_2: TierFeatures = {
-  ...TIER_1, parallaxSteps: 6, shadowMapSize: 4096, impostorDistance: 45, maxPixels: 8.9e6, maxSunbeams: 24, maxRoomLamps: 8, water: 'desktop', terrainDetail: 224, treeLeaves: 13_000, distantTrees: 800, grassDensity: 1.6,
+  ...TIER_1, parallaxSteps: 6, shadowMapSize: 4096, sunEdges: true, impostorDistance: 45, maxPixels: 8.9e6, maxSunbeams: 24, living: 2, maxRoomLamps: 8, water: 'desktop', terrainDetail: 224, treeLeaves: 13_000, distantTrees: 800, grassDensity: 1.6, people: 3,
   ambientOcclusion: { method: 'gtao', resolutionScale: 1, samples: 16 },
   screenSpace: {
     contactShadows: { maxDistance: 0.25, thickness: 0.02 },
@@ -110,14 +116,14 @@ export function resolveFeatures(tier: Tier, context: RenderContext): TierFeature
 /** Effects a person may switch off. Turning one back on only ever restores what the tier allows. */
 export const EFFECTS = {
   ambientOcclusion: 'Ambient occlusion', contactShadows: 'Contact shadows', planar: 'Planar reflections', reflections: 'Metal reflections', bloom: 'Bloom', volumetricFog: 'Sea mist', godrays: 'Sun shafts', lensflare: 'Lens flare',
-  temporalAntialiasing: 'Temporal anti-aliasing', sunbeams: 'Window sunbeams',
+  temporalAntialiasing: 'Temporal anti-aliasing', sunbeams: 'Window sunbeams', living: 'Living scenes',
 } as const;
 export type Effect = keyof typeof EFFECTS;
 
 export function availableEffects(f: TierFeatures): Effect[] {
   const s = f.screenSpace, has: Record<Effect, boolean> = {
     ambientOcclusion: f.ambientOcclusion !== null, contactShadows: !!s?.contactShadows, planar: f.planarReflection !== null, reflections: !!s?.reflections, bloom: f.bloom !== null, volumetricFog: !!s?.volumetricFog, godrays: !!s?.godrays,
-    lensflare: !!s?.lensflare, temporalAntialiasing: !!s?.temporalAntialiasing, sunbeams: f.maxSunbeams > 0,
+    lensflare: !!s?.lensflare, temporalAntialiasing: !!s?.temporalAntialiasing, sunbeams: f.maxSunbeams > 0, living: f.living > 0,
   };
   return (Object.keys(EFFECTS) as Effect[]).filter((name) => has[name]);
 }
@@ -125,7 +131,7 @@ export function availableEffects(f: TierFeatures): Effect[] {
 export function withoutEffects(f: TierFeatures, off: ReadonlySet<Effect>): TierFeatures {
   const keep = <T>(name: Effect, value: T): T | null => (off.has(name) ? null : value), s = f.screenSpace;
   return {
-    ...f, ambientOcclusion: keep('ambientOcclusion', f.ambientOcclusion), planarReflection: keep('planar', f.planarReflection), bloom: keep('bloom', f.bloom), maxSunbeams: off.has('sunbeams') ? 0 : f.maxSunbeams,
+    ...f, ambientOcclusion: keep('ambientOcclusion', f.ambientOcclusion), planarReflection: keep('planar', f.planarReflection), bloom: keep('bloom', f.bloom), maxSunbeams: off.has('sunbeams') ? 0 : f.maxSunbeams, living: off.has('living') ? 0 : f.living,
     screenSpace: s && {
       ...s, contactShadows: keep('contactShadows', s.contactShadows), reflections: keep('reflections', s.reflections), floorReflection: keep('planar', s.floorReflection), volumetricFog: keep('volumetricFog', s.volumetricFog),
       godrays: keep('godrays', s.godrays), lensflare: keep('lensflare', s.lensflare), temporalAntialiasing: s.temporalAntialiasing && !off.has('temporalAntialiasing'),

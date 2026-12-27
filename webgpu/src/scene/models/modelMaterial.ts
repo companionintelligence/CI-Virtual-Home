@@ -1,8 +1,8 @@
 import { MeshPhysicalNodeMaterial, MeshStandardNodeMaterial, type LightsNode, type Material, type MeshPhysicalMaterial, type MeshStandardMaterial } from 'three/webgpu';
-import { materialEmissive, mix } from 'three/tsl';
+import { materialEmissive, mix, vec3 } from 'three/tsl';
 import type { TierFeatures } from '../../core/features';
 import type { F, V3 } from '../../rendering/materials/patterns';
-import { windowFilm } from '../../rendering/toneMapping';
+import { windowFilm, windowLight } from '../../rendering/toneMapping';
 import { upTo, type HomeMaterials } from '../HomeMaterials';
 
 /** How bright a surface shines whose file says that it gives light at full strength: nits, as bright as a screen, and how far above white that may be in the picture. */
@@ -13,7 +13,7 @@ const OWN = new Set(['uuid', 'type', 'version', 'userData', 'name', 'side']);
 /** The lights of a home for things that its light on file knows nothing of: the probe and the lamps of the room they stand in, and the sun. */
 export function modelLights({ zones, cutaway }: HomeMaterials, open: boolean): LightsNode {
   const film = open ? null : mix(windowFilm, 1, zones.outdoors) as unknown as F;
-  return zones.lights({ place: open ? cutaway.place : null, film, sunshine: film ?? cutaway.sunshine(zones.metered) });
+  return zones.lights({ place: open ? cutaway.place : null, film, sunshine: film ? mix(windowLight, vec3(1), zones.outdoors) as unknown as V3 : cutaway.sunshine(zones.metered) });
 }
 
 /** A material of a glTF file as one of this home's: its own colors and pictures, lit by the room it stands in. `open`: for the opened home, which cuts it like everything else. */

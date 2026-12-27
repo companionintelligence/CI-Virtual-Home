@@ -11,12 +11,12 @@ const PETAL: Look = { shape: 'petal', role: BLOOM, bend: -0.5, lean: 0.25, gloss
 const out = (a: number): Vec3 => [Math.cos(a), 0, Math.sin(a)];
 
 /** Low leaves around the foot of a clump. */
-function foot(s: Sprout, n: number, radius: number, height: number, length: number, width: number, look: Look = LEAFY): void {
+export function foot(s: Sprout, n: number, radius: number, height: number, length: number, width: number, look: Look = LEAFY): void {
   const count = s.many(n), size = s.rich ** -0.4;
   for (let i = 0; i < count; i++) { const k = (i + 0.5) / count, a = i * GOLDEN, o = out(a), r = radius * Math.sqrt(k), y = height * (1 - k * 0.75) * s.span(0.25, 1), rise = 1.1 - 0.8 * k + s.span(-0.3, 0.3); s.blade([o[0] * r * 0.8, y * 0.75, o[2] * r * 0.8], unit([o[0] * Math.cos(rise) + s.span(-0.3, 0.3), Math.sin(rise), o[2] * Math.cos(rise) + s.span(-0.3, 0.3)]), unit(add(UP, scale(o, -0.4))), length * size * s.span(0.75, 1.2), width * size, look, tinted(blend([0.62, 0.68, 0.55], [1.2, 1.12, 1], y / height * s.span(0.6, 1)), s.span(0.86, 1.14)), 0.4 + 0.6 * Math.min(1, y / height + k * 0.3), unit(add(scale(o, 0.7), UP))); }
 }
 /** A stem from the clump to a bloom, with a slight bow. Returns the direction it ends in. */
-function stem(s: Sprout, from: Vec3, to: Vec3, thick: number, sway: number, color: Rgb = STEM): Vec3 {
+export function stem(s: Sprout, from: Vec3, to: Vec3, thick: number, sway: number, color: Rgb = STEM): Vec3 {
   const d = subtract(to, from), mid: Vec3 = [from[0] + d[0] * 0.3, from[1] + d[1] * 0.55, from[2] + d[2] * 0.3];
   s.limb([from, mid, to], [thick * 1.15, thick, thick * 0.85], color, { sides: 4, sway, stalk: true });
   return unit(subtract(to, mid));

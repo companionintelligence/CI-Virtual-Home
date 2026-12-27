@@ -8769,19 +8769,6 @@
       "tracking": []
     },
     {
-      "id": "runtipi",
-      "name": "Runtipi",
-      "alternatives": [],
-      "categories": [
-        "utilities"
-      ],
-      "price": 0,
-      "model": "free",
-      "currency": "USD",
-      "data": null,
-      "tracking": []
-    },
-    {
       "id": "sabnzbd",
       "name": "SABnzbd",
       "alternatives": [],

@@ -34,11 +34,11 @@ export const extend: Extend = { stairTypes: ['closed', 'L', 'U'], roofTypes: ['p
 export const replaces: Rule[] = ['stairs', 'raised-level'];
 
 const SIDES = ['S', 'N', 'E', 'W'];
-const CLAD = ['stucco', 'siding', 'brick', 'stone', 'timber', 'corrugated', 'board-and-batten', 'concrete', 'shingle'];
-const FLOOR_KINDS = ['oak', 'honey-oak', 'walnut', 'cherry', 'white-oak', 'grey-wash', 'herringbone', 'chevron', 'tile', 'hex-tile', 'checker', 'terracotta', 'stone', 'pavers', 'slate', 'concrete', 'carpet', 'marble', 'terrazzo', 'phthalo-terrazzo', 'charcoal-terrazzo', 'deck'];
-const WALL_KINDS = ['paint', 'plaster', 'painted-brick', 'brick', 'stone', 'concrete', 'wallpaper', 'wainscot', 'board-and-batten', 'shiplap', 'timber', 'tile'];
+const CLAD = ['stucco', 'siding', 'brick', 'stone', 'timber', 'corrugated', 'board-and-batten', 'concrete', 'shingle', 'hand-brick', 'ashlar', 'fieldstone', 'flint', 'rammed-earth', 'limewash', 'board-concrete', 'larch', 'charred', 'zinc', 'copper'];
+const FLOOR_KINDS = ['oak', 'honey-oak', 'walnut', 'cherry', 'white-oak', 'grey-wash', 'herringbone', 'chevron', 'tile', 'hex-tile', 'checker', 'terracotta', 'stone', 'pavers', 'slate', 'concrete', 'carpet', 'marble', 'terrazzo', 'phthalo-terrazzo', 'charcoal-terrazzo', 'deck', 'encaustic', 'linoleum', 'cork', 'brick-paver', 'flagstone'];
+const WALL_KINDS = ['paint', 'plaster', 'painted-brick', 'brick', 'stone', 'concrete', 'wallpaper', 'wainscot', 'board-and-batten', 'shiplap', 'timber', 'tile', 'limewash', 'plywood', 'cork', 'board-concrete', 'hand-brick', 'ashlar', 'rammed-earth'];
 const CEILING_KINDS = ['flat', 'timber', 'beams', 'glass', 'vault', 'tray', 'double'];
-const ROOF_FINISH = ['shingle', 'seam', 'tile', 'slate', 'shake', 'membrane'];
+const ROOF_FINISH = ['shingle', 'seam', 'tile', 'slate', 'shake', 'membrane', 'zinc', 'copper', 'thatch'];
 const ROOF_ENDS = ['gable', 'hip', 'open', 'abut'];
 const PART_STYLES = ['solid', 'half', 'posts', 'slats', 'glass', 'arch', 'bookcase'];
 const FEATURE_TYPES = ['porch', 'balcony', 'terrace', 'loggia', 'bay', 'fireplace', 'builtin'];

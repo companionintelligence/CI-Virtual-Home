@@ -2,7 +2,7 @@ import { button, fill, h, link, type Child } from '../ui/dom';
 import type { What } from '../ui/words';
 
 /** What a home looks like before it is drawn, and where its story can be read: written into tour.html by site/plugin.ts. */
-export interface Poster { name: string; src: string | null; /** For a screen that is taller than wide. */ tall?: string; story: string | null }
+export interface Poster { name: string; src: string | null; /** For a screen that is taller than wide. */ tall?: string; story: string | null; /** Files with the code that this place takes and others do not (scripts/shares). */ code?: readonly string[] }
 export type Posters = Readonly<Record<string, Poster>>;
 
 export function readPosters(): Posters {

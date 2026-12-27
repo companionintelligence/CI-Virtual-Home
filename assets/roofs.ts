@@ -75,8 +75,8 @@ const GUTTER: P2[] = [
 ];
 // S2 roofs[].finish → the kit's roofing (materials.ts ROOF_KIND by type name); slate and shake use the shingle set in
 // their own tones until the kit grows those textures (S1)
-const FINISH_KIND = { shingle: 'gable', seam: 'shed', tile: 'terracotta', membrane: 'flat', slate: 'gable', shake: 'gable' };
-const FINISH_COLOR = { slate: 0x4b5058, shake: 0x6e5a47 };
+const FINISH_KIND = { shingle: 'gable', seam: 'shed', tile: 'terracotta', membrane: 'flat', slate: 'gable', shake: 'gable', zinc: 'shed', copper: 'shed', thatch: 'gable' };
+const FINISH_COLOR = { slate: 0x4b5058, shake: 0x6e5a47, zinc: 0x8d9496, copper: 0x7fa595, thatch: 0x8f8066 };
 // S2 features a downspout keeps off (porch decks, bays, balconies) as plan rects [x0, z0, x1, z1]
 function featureRects(spec): number[][] {
   const out = [];

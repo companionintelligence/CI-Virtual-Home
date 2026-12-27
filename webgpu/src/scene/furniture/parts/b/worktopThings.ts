@@ -27,6 +27,7 @@ function pot(p: Piece, r: number, h: number): void {
   b.lathe(shell, [0, 0, 0], [[r * 0.9, 0.001], [r * 0.985, 0.009], [r, 0.022], [r, h - 0.004], [r * 1.025, h]], 22);
   b.lathe(shell, [0, h, 0], [[r * 1.02, 0.001], [r * 1.02, 0.005], [r * 0.93, 0.01], [r * 0.55, 0.024], [0, 0.03]], 22); b.lathe(steel, [0, h + 0.029, 0], [[0.007, 0], [0.007, 0.012], [0.018, 0.017], [0.017, 0.025], [0, 0.028]], 8, 60);
   for (const s of [-1, 1]) b.tube(shell, [[s * r * 0.98, h * 0.74, -0.034], [s * (r + 0.034), h * 0.78, -0.03], [s * (r + 0.034), h * 0.78, 0.03], [s * r * 0.98, h * 0.74, 0.034]], 0.0065, { segments: 6, smooth: 2, caps: false });
+  b.mark('pot', p.zone, [0, h + 0.02, 0], r * 2);
 }
 
 /** A whisk of thin wires, or a slotted turner, standing in a crock. */
@@ -36,6 +37,13 @@ const wires = (p: Piece, brush: Brush, foot: Vec3, head: Vec3): void => p.b.alon
 });
 
 export const worktopThings: PieceSet = {
+  'pan-on-hob': { size: [0.44, 0.075, 0.27], mount: 'top', build(p) {
+    // Left on the stove after breakfast: the pan dark from use, a turner lying in it. Its handle points to +X.
+    const { b } = p, r = 0.122, x = -0.09, iron = p.paint({ finish: 'blackMetal', color: '#26262a' }), used = p.paint({ finish: 'gloss', color: '#1b1714' }), grip = p.paint(p.random() < 0.5 ? { finish: 'plastic', color: '#1c1c1e' } : { finish: 'oak', color: '#8a5f3c' }), beech = p.paint({ finish: 'pine', color: '#c39a66' });
+    b.lathe(iron, [x, 0, 0], [[r * 0.8, 0], [r * 0.86, 0.004], [r, 0.04], [r + 0.002, 0.0425], [r - 0.0015, 0.043], [r * 0.85, 0.007]], 36, 50); b.lathe(used, [x, 0, 0], [[r * 0.855, 0.007], [0, 0.0062]], 32);
+    b.tube(iron, [[x + r - 0.004, 0.034, 0], [x + r + 0.03, 0.044, 0], [x + r + 0.06, 0.05, 0]], 0.006, { segments: 7 }); b.tube(grip, [[x + r + 0.052, 0.0485, 0], [x + r + 0.11, 0.057, 0], [0.216, 0.0625, 0]], 0.0098, { segments: 9, smooth: 2, taper: (t) => 0.86 + 0.2 * t });
+    b.place([x + 0.01, 0, 0.01], between(p, 105, 150), () => { b.tube(beech, [[-0.03, 0.0165, 0], [0.07, 0.036, 0], [0.13, 0.0535, 0], [0.185, 0.069, 0]], 0.0052, { segments: 7, smooth: 1 }); b.box(beech, [-0.085, 0.0085, -0.029], [-0.012, 0.0135, 0.029], { bevel: 0.0018, bake: false, occlude: false }); b.tube(beech, [[-0.02, 0.012, 0], [-0.03, 0.0165, 0]], 0.0055, { segments: 7 }); });
+  } },
   'pot-on-hob': { size: [0.3, 0.19, 0.24], mount: 'top', build(p) { const { b } = p, h = 0.12; pot(p, 0.1, h); woodenSpoon(b, wood(p), [-0.13, h + 0.0385, 0.075], [0.14, h + 0.037, 0.035], 0.021, 90); } },
   'tea-towel': { size: [0.3, 0.05, 0.2], mount: 'top', build(p) {
     const { b } = p, tones = ['#efe9dc', p.item.color ?? p.palette.fabric2.color ?? '#7d8c78', '#e6dfd0'];
@@ -104,13 +112,16 @@ export const worktopThings: PieceSet = {
   } },
   'place-setting': { size: [0.46, 0.12, 0.36], mount: 'top', build(p) {
     // The diner sits at +Z.
-    const { b } = p, look = variantOf(p, 3), set = p.paint(p.own('ceramic', ['#f1ede4', '#e4e1d8', '#dfe3e0'][look]!)), steel = p.paint(look === 2 ? { finish: 'brass' } : { finish: 'brushedSteel' }), cloth = p.paint({ finish: 'linen', color: look === 0 ? '#e9e2d2' : p.palette.fabric2.color ?? '#8a9384' }), z = 0.03;
-    if (look === 1) b.lathe(p.paint({ finish: 'wicker', color: '#b79a6c' }), [0, 0, z], [[0.17, 0], [0.171, 0.003], [0.166, 0.005], [0, 0.005]], 28, 60);
-    const base = look === 1 ? 0.005 : 0;
-    plate(b, set, [0, base, z], 0.135, 26); plate(b, look === 2 ? p.paint(glaze(blend(p.palette.accent, cream, 0.45))) : set, [0, base + 0.0085, z], 0.1, 22);
-    if (look === 2) napkin(b, cloth, [0.002, base + 0.0205, z], 0.07, 0.17, between(p, -6, 6)); else napkin(b, cloth, [-0.186, 0, z], 0.085, 0.2, between(p, -2, 2));
-    cutlery(b, steel, 'fork', [look === 2 ? -0.172 : -0.186, look === 2 ? 0 : 0.0075, z], between(p, -2, 2)); cutlery(b, steel, 'knife', [0.168, 0, z], between(p, -2, 2), 0.225); cutlery(b, steel, 'spoon', [0.196, 0, z], between(p, -2, 2), 0.195);
-    if (look === 1) { const at: Vec3 = [0.165, 0, -0.13], glass = p.paint({ finish: 'steel', color: '#dfe9e6' }, 'glass'); b.lathe(glass, at, [[0, 0.001], [0.033, 0.001], [0.033, 0.003], [0.006, 0.007], [0.0035, 0.08], [0.012, 0.09], [0.034, 0.118], [0.039, 0.145], [0.034, 0.185]], 16, 60); } else tumbler(p, [0.165, 0, -0.13]);
+    const { b } = p, look = variantOf(p, 3), set = p.paint(p.own('ceramic', ['#f1ede4', '#e4e1d8', '#dfe3e0'][look]!)), steel = p.paint(look === 2 ? { finish: 'brass' } : { finish: 'brushedSteel' }), cloth = p.paint({ finish: 'linen', color: look === 0 ? '#e9e2d2' : p.palette.fabric2.color ?? '#8a9384' });
+    // Laid by hand: nothing sits quite on one line, and no two places are the same.
+    const off = (most: number): number => between(p, -most, most), base = look === 1 ? 0.005 : 0, x = off(0.005), z = 0.03 + off(0.006), low = look === 2 ? 0 : 0.0075, part = (at: Vec3, turn: number, make: () => void): void => b.place(at, turn, make);
+    if (look === 1) b.lathe(p.paint({ finish: 'wicker', color: '#b79a6c' }), [off(0.003), 0, 0.03 + off(0.004)], [[0.17, 0], [0.171, 0.003], [0.166, 0.005], [0, 0.005]], 28, 60);
+    plate(b, set, [x, base, z], 0.135, 36); plate(b, look === 2 ? p.paint(glaze(blend(p.palette.accent, cream, 0.45))) : set, [x + off(0.005), base + 0.0085, z + off(0.005)], 0.1, 32);
+    if (look === 2) napkin(b, cloth, [x + off(0.008), base + 0.0205, z], 0.07, 0.17, off(11)); else napkin(b, cloth, [-0.186 + off(0.003), 0, z + off(0.007)], 0.085, 0.2, off(4));
+    part([(look === 2 ? -0.172 : -0.186) + off(0.004), low, z + off(0.008)], off(3.5), () => cutlery(b, steel, 'fork', [0, 0, 0], 0));
+    part([0.166 + off(0.003), 0, z + off(0.007)], off(2.5), () => cutlery(b, steel, 'knife', [0, 0, 0], 0, 0.225)); part([0.196 + off(0.003), 0, z + off(0.009)], off(3.5), () => cutlery(b, steel, 'spoon', [0, 0, 0], 0, 0.195));
+    const gx = 0.158 + off(0.02), gz = -0.128 + off(0.008);
+    if (look === 1) { const at: Vec3 = [gx, 0, gz], glass = p.paint({ finish: 'steel', color: '#dfe9e6' }, 'glass'); b.lathe(glass, at, [[0, 0.001], [0.033, 0.001], [0.033, 0.003], [0.006, 0.007], [0.0035, 0.08], [0.012, 0.09], [0.034, 0.118], [0.039, 0.145], [0.034, 0.185]], 16, 60); } else tumbler(p, [gx, 0, gz]);
   } },
   'plate-set': { size: [0.79, 0.75, 0.03], mount: 'wall', mountY: 1.5, build(p) {
     // Plates hung in a loose cluster round the point the item gives.
@@ -124,11 +135,15 @@ export const worktopThings: PieceSet = {
 
 /** An electric kettle on its base, handle at -X and spout at +X. */
 function kettle(p: Piece, x: number): void {
-  const { b } = p, body = p.paint(p.item.color ? { finish: 'gloss', color: p.item.color } : { finish: 'brushedSteel' }), dark = p.paint({ finish: 'plastic', color: '#1e1f21' }), r = 0.082;
+  const { b } = p, body = p.paint(p.item.color ? { finish: 'gloss', color: p.item.color } : { finish: 'brushedSteel' }), dark = p.paint({ finish: 'plastic', color: '#1e1f21' }), r = 0.082, jug: readonly Vec2[] = [[r * 0.98, 0], [r * 0.99, 0.055], [r * 0.95, 0.09], [r * 0.88, 0.125], [r * 0.76, 0.168], [r * 0.72, 0.174]];
   b.lathe(dark, [x, 0, 0], [[r + 0.004, 0], [r + 0.002, 0.016], [r * 0.9, 0.02]], 20);
-  b.lathe(body, [x, 0.02, 0], [[r * 0.98, 0], [r * 0.99, 0.055], [r * 0.88, 0.125], [r * 0.76, 0.168], [r * 0.72, 0.174]], 20);
+  b.lathe(body, [x, 0.02, 0], jug, 26);
   b.lathe(dark, [x, 0.193, 0], [[r * 0.73, 0], [r * 0.58, 0.011], [0, 0.016]], 20); b.lathe(dark, [x, 0.208, 0], [[0.0065, 0], [0.013, 0.012], [0.012, 0.02], [0, 0.022]], 8);
   b.tube(dark, [[x - r * 0.76, 0.18, 0], [x - r - 0.024, 0.186, 0], [x - r - 0.04, 0.15, 0], [x - r - 0.034, 0.085, 0], [x - r * 0.98, 0.058, 0]], 0.0095, { segments: 6, smooth: 2, caps: false });
-  b.mesh(body, [[x + r * 0.72, 0.19, -0.022], [x + r * 0.72, 0.19, 0.022], [x + r + 0.026, 0.196, 0], [x + r * 0.86, 0.13, 0]], [[0, 1, 2], [1, 3, 2], [0, 2, 3]], 20);
+  // The spout swells out of the wall of the jug from half way up and ends in a round lip, under a flap of the lid.
+  const wall = (y: number): number => { const i = Math.max(1, jug.findIndex(([, top]) => top >= y - 1e-9)), [r0, y0] = jug[i - 1]!, [r1, y1] = jug[i]!; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); }, lip = (a: number): number => 0.027 * Math.pow(Math.cos(a * Math.PI / 2), 1.2);
+  b.grid(body, 10, 6, (u, v) => { const a = u * 2 - 1, y = 0.078 + 0.09 * v, half = 0.004 + 0.027 * Math.pow(v, 0.6), z = a * half, lean = wall(y); return [x + Math.sqrt(lean * lean - z * z) - 0.0012 * a * a + lip(a) * Math.pow(v, 1.8), 0.02 + y + 0.004 * v * (1 - a * a), -z]; });
+  b.grid(dark, 10, 1, (u, v) => { const a = u * 2 - 1, z = a * 0.031, lean = wall(0.168); return [x + 0.03 + (Math.sqrt(lean * lean - z * z) + lip(a) - 0.031) * v, 0.1925 + 0.0025 * (1 - v), -z]; });
   ball(b, p.paint({ finish: 'plastic', color: '#d9772b' }, 'led'), [x - r - 0.028, 0.068, 0.0085], 0.0022, 6);
+  b.mark('kettle', p.zone, [x + r + 0.02, 0.2, 0], 0.06);
 }

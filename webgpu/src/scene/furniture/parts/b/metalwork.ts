@@ -1,5 +1,6 @@
 import type { Brush, MeshBuilder, Vec2, Vec3 } from '../../../geometry/MeshBuilder';
 import type { Piece } from '../../kit';
+import { fitted } from '../../fittings';
 import { outward } from './shapes';
 
 /** A pipe that rises from `at`, arches forward (+Z) and ends pointing down, `reach` ahead of its foot. */
@@ -22,9 +23,39 @@ export function crossHandle(b: MeshBuilder, metal: Brush, white: Brush, at: Vec3
   });
 }
 
+/** One tap on a pillar: a flange, a body with a waist, a short spout that looks down, and a handle of four spokes over its packing nut. A red or a blue dot says which water it is. */
+function pillar(p: Piece, metal: Brush, [x, y, z]: Vec3, high: number, reach: number, hot: boolean, turn: number): void {
+  const { b } = p, china = p.palette.fittings !== undefined && fitted(p.palette.fittings).grip === 'china', k = high / 0.12, n = b.quality < 0.75 ? 10 : 14;
+  b.lathe(metal, [x, y, z], [[0.0235, 0], [0.0235, 0.003], [0.0165, 0.007], [0.0125, 0.012], [0.0115, 0.03 * k], [0.0165, 0.04 * k], [0.0178, 0.05 * k], [0.0178, 0.066 * k], [0.0145, 0.072 * k], [0.0145, 0.08 * k], [0.0095, 0.083 * k], [0.0052, 0.085 * k], [0.0052, 0.1 * k]], n);
+  b.tube(metal, [[x, y + 0.055 * k, z + 0.012], [x, y + 0.061 * k, z + reach * 0.55], [x, y + 0.057 * k, z + reach * 0.85], [x, y + 0.045 * k, z + reach], [x, y + 0.034 * k, z + reach]], 0.0092, { segments: b.quality < 0.75 ? 7 : 9, smooth: 2, taper: (t) => 1.12 - 0.12 * t });
+  b.lathe(metal, [x, y + 0.03 * k, z + reach], [[0.0072, 0.001], [0.0082, 0], [0.0108, 0.001], [0.0108, 0.007], [0.0092, 0.009]], n);
+  const white = p.paint({ finish: 'porcelain', color: '#f4f2ec' }), arm = china ? white : metal;
+  b.place([x, y + 0.104 * k, z], turn, () => {
+    b.lathe(metal, [0, 0, 0], [[0.0085, -0.006], [0.011, -0.003], [0.011, 0.007], [0.0085, 0.0095]], n);
+    for (let i = 0; i < 4; i++) b.place([0, 0.002, 0], i * 90, () => b.along([0.008, 0, 0], [0.0315, 0, 0], (l) => b.lathe(arm, [0, 0, 0], [[0.0042, 0], [0.004, l * 0.45], [0.0064, l * 0.8], [0.0058, l * 0.95], [0, l]], 7)));
+    b.lathe(white, [0, 0, 0], [[0.0078, 0.009], [0.007, 0.0112], [0, 0.0118]], 10); b.lathe(p.paint({ finish: 'gloss', color: hot ? '#b23a30' : '#2f5f93' }), [0, 0.0114, 0], [[0.0034, 0], [0, 0.0009]], 8);
+  });
+}
+/** Taps of a plain range: two pillars, `spread` apart, or a small mixer as it comes out of a cardboard box. Says whether there is such a range. */
+function plain(p: Piece, metal: Brush, at: Vec3, reach: number, spread: number, kitchen: boolean): boolean {
+  if (!p.palette.fittings) return false;
+  const { b } = p, [x, y, z] = at;
+  if (fitted(p.palette.fittings).taps === 'pillars') { for (const s of [-1, 1]) pillar(p, metal, [x + s * spread, y, z], kitchen ? 0.165 : 0.115, reach * (kitchen ? 0.72 : 0.66), s < 0, 12 + s * 21); return true; }
+  const tall = kitchen ? 0.085 : 0.07, out = kitchen ? reach : reach * 0.82, n = b.quality < 0.75 ? 10 : 16;
+  b.lathe(metal, at, [[0.0255, 0], [0.0255, 0.003], [0.0235, 0.006], [0.0225, 0.012], [0.0215, tall], [0.0225, tall + 0.002]], n);
+  if (kitchen) { b.tube(metal, [[x, y + tall * 0.72, z + 0.014], [x, y + tall * 0.95, z + out * 0.4], [x, y + tall * 1.32, z + out * 0.84], [x, y + tall * 1.28, z + out * 0.97], [x, y + tall * 1.02, z + out]], 0.0092, { segments: 9, smooth: 2 }); b.lathe(metal, [x, y + tall * 0.9, z + out], [[0.008, 0.001], [0.0118, 0], [0.0118, 0.012], [0.0095, 0.014]], n); }
+  else { b.tube(metal, [[x, y + tall * 0.5, z + 0.012], [x, y + tall * 0.62, z + out * 0.55], [x, y + tall * 0.62, z + out * 0.88], [x, y + tall * 0.42, z + out]], 0.0115, { segments: 9, smooth: 2, taper: (t) => 1.15 - 0.2 * t }); b.lathe(metal, [x, y + tall * 0.3, z + out], [[0.0075, 0.001], [0.0112, 0], [0.0112, 0.009], [0.009, 0.011]], n); }
+  // The lever, with a mark of red and blue at its root.
+  b.place([x, y + tall + 0.003, z], 9, () => {
+    b.lathe(metal, [0, 0, 0], [[0.0222, 0], [0.0228, 0.003], [0.0228, 0.017], [0.02, 0.024], [0.012, 0.028], [0, 0.029]], n); b.tube(metal, [[0, 0.019, 0.012], [0, 0.026, 0.04], [0, 0.038, 0.084]], 0.0062, { segments: 7, taper: (t) => 1.35 - 0.35 * t });
+    for (const s of [-1, 1]) b.box(p.paint({ finish: 'gloss', color: s < 0 ? '#b23a30' : '#2f5f93' }), [s < 0 ? -0.004 : 0, 0.0095, 0.0216], [s < 0 ? 0 : 0.004, 0.0135, 0.0232], { bevel: 0, occlude: false, bake: false });
+  }, { pitch: -4 });
+  return true;
+}
+
 /** A kitchen tap on a worktop: `high` to the top of its arch, `reach` forward to the outlet. */
 export function kitchenTap(p: Piece, metal: Brush, [x, y, z]: Vec3, high = 0.32, reach = 0.19): void {
-  const { b } = p;
+  const { b } = p; if (plain(p, metal, [x, y, z], reach, 0.09, true)) return;
   if (classic(p)) {
     const white = p.paint({ finish: 'porcelain', color: '#f4f2ec' }), post: Vec2[] = [[0.024, 0], [0.024, 0.005], [0.014, 0.012], [0.011, 0.03], [0.0145, 0.052], [0.0125, 0.07]];
     for (const s of [-1, 1]) { b.lathe(metal, [x + s * 0.1, y, z], post, 12); crossHandle(b, metal, white, [x + s * 0.1, y + 0.082, z], 20 + s * 24); }
@@ -43,7 +74,7 @@ export function kitchenTap(p: Piece, metal: Brush, [x, y, z]: Vec3, high = 0.32,
 
 /** A basin's tap: a single lever, tall enough for its bowl, or a pair of cross handles beside a spout. */
 export function basinTap(p: Piece, metal: Brush, [x, y, z]: Vec3, high = 0.15, reach = 0.12, spread = 0.09): void {
-  const { b } = p;
+  const { b } = p; if (plain(p, metal, [x, y, z], reach, spread, false)) return;
   if (classic(p)) {
     const white = p.paint({ finish: 'porcelain', color: '#f4f2ec' });
     for (const s of [-1, 1]) { b.lathe(metal, [x + s * spread, y, z], [[0.021, 0], [0.02, 0.005], [0.011, 0.014], [0.009, 0.03]], 12); crossHandle(b, metal, white, [x + s * spread, y + 0.042, z], 15 + s * 30); }

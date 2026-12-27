@@ -3,14 +3,16 @@ import {
   type Camera, type LightsNode, type Node, type NodeBuilder, type Texture, type WebGPURenderer,
 } from 'three/webgpu';
 import {
-  Fn, attribute, bool, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cos, cross, float, floor, fract, int, interleavedGradientNoise, mix, mx_noise_float, positionGeometry, positionWorld, screenCoordinate, screenSize, select, sin, smoothstep, texture,
+  Fn, attribute, bool, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cos, cross, float, floor, fract, int, interleavedGradientNoise, mix, positionGeometry, positionWorld, screenCoordinate, screenSize, select, sin, smoothstep, texture,
   uint, uniform, varyingProperty, vec2, vec3, vec4,
 } from 'three/tsl';
 import type { TierFeatures } from '../../core/features';
 import { ResourceScope, type Disposable } from '../../core/ResourceScope';
 import { DETAIL_LAYER } from '../../rendering/layers';
 import { SPECS } from '../../rendering/materials/finishes';
+import { noiseAt } from '../../rendering/tsl/noise';
 import type { SkyUniforms } from '../../rendering/tsl/skyNode';
+import type { WinterState } from '../../rendering/tsl/winterNode';
 import type { GrassPatch, HomePlan } from '../plan';
 import { pictureLayer } from './detail';
 import { bladesOf, chunksAt, grassMask, HANDOVER, LEAST, LEAVING, PATCH_SEED, SHRINK, SPREAD, sward, tilesOf, tufts, tuftsAt, WIDEST, type GrassMask, type Sward, type Tile, type Tufts } from './lawn';
@@ -39,7 +41,7 @@ export const LAWN_TONE = [1.12, 1, 0.7] as const;
  * off. `fresh`, 0 to 1, is how much is left of the stripes since the lawn was cut.
  */
 export const lawnTone = (at: V2, lanes: F | null, far: F, fresh: F = float(1) as unknown as F): V3 => {
-  const noise = (metres: number, seed: number): F => mx_noise_float(vec3(at.x.div(metres), seed * 7.31, at.y.div(metres))).toVar() as unknown as F, slow = noise(47, 0), middling = noise(7.7, 1);
+  const noise = (metres: number, seed: number): F => noiseAt(vec3(at.x.div(metres), seed * 7.31, at.y.div(metres))).toVar() as unknown as F, slow = noise(47, 0), middling = noise(7.7, 1);
   const patches = noise(1.9, 21).mul(smoothstep(110, 40, far)).toVar(), clumps = noise(0.38, 22).mul(smoothstep(46, 12, far)).toVar(), even = slow.mul(0.14).add(middling.mul(0.17)).add(patches.mul(0.2)).add(clumps.mul(0.26)).add(1);
   const dry = mix(vec3(1), vec3(1.5, 1.16, 0.72), smoothstep(0, 0.6, middling.mul(0.7).add(slow).add(patches.mul(0.5))).mul(0.4)), lush = mix(vec3(1), vec3(0.7, 0.88, 0.78), smoothstep(0.1, 0.5, patches.sub(middling.mul(0.6))).mul(0.55));
   // Where feet and dogs run the soil shows through straw.
@@ -51,7 +53,7 @@ export const lawnTone = (at: V2, lanes: F | null, far: F, fresh: F = float(1) as
 
 export interface LawnContext {
   plan: HomePlan; features: TierFeatures; ground(x: number, z: number): number; sky: SkyUniforms; lights: LightsNode; /** Triangles all grass may take. */ budget: number;
-  /** `createDetailTexture` with the picture `tuft`. */ detail: Texture; cut?: Cut | undefined;
+  /** `createDetailTexture` with the picture `tuft`. */ detail: Texture; cut?: Cut | undefined; winter?: WinterState | null | undefined;
 }
 
 type Triple = readonly [number, number, number];
@@ -257,7 +259,7 @@ function lawnMaterial(context: LawnContext, source: Source, s: Sward, full: F): 
     // Blades leave one by one with distance, the last-numbered first; each shrinks into the ground before it goes.
     const thin = full.div(far.max(1e-3)).min(1).toVar(), share = thin.mul(thin).mul(float(reach).sub(far).div(reach * 0.45).clamp(0, 1)).toVar(), rank = number.add(0.5).div(blades), stands = share.mul(1 + SHRINK).sub(rank).div(share.mul(SHRINK).add(1e-4)).clamp(0, 1);
     const patch = patchinessNode(at).toVar(), covered = smoothstep(0.5, 0.95, here.cover).toVar(), grows = luck(4).lessThan(covered.mul(here.density.min(1))), low = smoothstep(0.6, 1.8, cameraPosition.y.sub(here.ground)).oneMinus().toVar(), short = mix(float(1), smoothstep(0.12, 0.35, far), low);
-    const h = select(grows, here.height.mul(luck(5).mul(0.36).add(0.74)).mul(patch.mul(0.22).add(0.89)).mul(stands).mul(covered.mul(0.4).add(0.6)).mul(short), float(0)).toVar();
+    const h = select(grows, here.height.mul(luck(5).mul(0.36).add(0.74)).mul(patch.mul(0.22).add(0.89)).mul(stands).mul(covered.mul(0.4).add(0.6)).mul(short).mul(context.winter ? context.winter.bare(at, here.height) : 1), float(0)).toVar();
     // The widest that keeps a blade above a pixel; thinner ones would sparkle.
     const broad = luck(6).mul(0.4).add(0.8).mul(width).div(thin.max(float(s.full).div(far).min(1).div(WIDEST))).max(pixelAt(far).mul(0.9)).toVar();
     const turn = luck(7).mul(2 * Math.PI), across = vec2(cos(turn), sin(turn)).toVar(), push = smoothstep(0, 0.7, flat).oneMinus().mul(low).mul(0.9).toVar(), lead = mix(vec2(across.y.negate(), across.x), away.xz.div(flat.max(1e-3)), push.min(1)).toVar();
@@ -273,8 +275,8 @@ function lawnMaterial(context: LawnContext, source: Source, s: Sward, full: F): 
     foot.assign(vec4(base.x, base.y.add(0.04), base.z, y));
     return swayed(builder, still, h.mul(up).mul(0.3).toVar() as unknown as F);
   })() as unknown as V3;
-  const seen = within(paint), y = within(foot).w;
-  material.colorNode = seen.rgb;
+  const seen = within(paint), y = within(foot).w, white = context.winter ? context.winter.onLeaves(y.mul(0.35).add(0.7) as unknown as F, true) : null;
+  material.colorNode = white ? context.winter!.blanched(context.winter!.dormant(seen.rgb as unknown as V3), white) : seen.rgb;
   material.aoNode = seen.a;
   material.normalNode = facing.normalize();
   material.roughnessNode = float(0.78);

@@ -1,5 +1,6 @@
 // Opens built homes the way a first visitor does, adds up what comes over the line, compressed as the site's host sends it, and fails over the limits:
 // node scripts/check-budget.mjs [home | office | default]... [--dist=dist]
+import './help.mjs';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';

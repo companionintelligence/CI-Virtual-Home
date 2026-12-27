@@ -1,0 +1,326 @@
+{
+ "format": "act/v1",
+ "place": "bghouse-olcia",
+ "title": "Eleven time zones to supper",
+ "cast": {
+  "araxi": {
+   "name": "Araxi",
+   "role": {
+    "title": "Crossword setter, retired chemistry teacher",
+    "at": "The study at home, for the county paper, under another name",
+    "since": "Teaching for thirty-eight years, until seven years ago; Litmus every Thursday since 1998",
+    "week": "On Fridays she reads the letters to Litmus. On Mondays she builds the next grid on the board, with black draughts for the dark squares, and at half past four two pupils come for chemistry who have no idea who is pouring their tea. On Tuesdays she writes clues and walks up and down. On Wednesdays she tests them, takes out what is not fair and brings the envelope to the editor’s box before the last collection. On Thursdays she waits for Hagop to reach for his pen. From June until September there is jam in between.",
+    "tools": [
+     "a board of fifteen by fifteen squares",
+     "black draughts",
+     "three walls of card drawers",
+     "a dictionary without a back",
+     "a thermometer for jam",
+     "a red pencil"
+    ],
+    "people": "She answers to an editor called Bridget, who does not do crosswords, and to several thousand strangers who do. In the paper her puzzle keeps company with the obituaries of a certain Saeed Tehrani, whom she has never met.",
+    "hard": "Throwing away a beautiful clue because one person in Ashby Dene could have solved it in a different way and been right.",
+    "proud": "A chemist who wrote to her after twenty years. He had become one because of a clue, and he quoted it, with a mistake."
+   },
+   "about": "Sets the crossword, boils the jam, says important things in squares.",
+   "body": "f13"
+  },
+  "hagop": {
+   "name": "Hagop",
+   "role": {
+    "title": "Sharpener on Saturdays, once a maker of surgical instruments",
+    "at": "The garage at 14 Marlpit Lane, street level, door open",
+    "since": "Forty-two years at the bench, and five of Saturdays",
+    "week": "On Saturdays from eight until noon he sharpens what the street brings, in the order of the steps. On the first Saturday of the month a boy called Dmitri comes by bus with hairdressing scissors, and gets the good stone. The other days are for what takes longer. On Mondays he sets saws. On Wednesday mornings he is at the hospital museum, where he tells visitors what each hook is for, until somebody has to sit down. On Thursdays he solves. In the evenings, when Nare has done her homework, they do one blade together that does not belong to anybody.",
+    "tools": [
+     "a treadle grindstone",
+     "three oilstones wrapped in flannel",
+     "a leather strop",
+     "brass jaws for the vice",
+     "a loupe",
+     "his thumb",
+     "cotton thread for testing scissors"
+    ],
+    "people": "He answers to the queue. Six restaurants, one hairdresser and a ballet school with a lot of ribbon depend on him, and so does Araxi’s fringe.",
+    "hard": "Telling somebody that a knife is finished, when it was their father’s and there is only a hand’s breadth of it left.",
+    "proud": "A hook for very small ears, number 1123, which nobody had been able to make and which he made on a Sunday."
+   },
+   "about": "Puts an edge on everything in the street except on what he says.",
+   "body": "m05"
+  },
+  "nare": {
+   "name": "Nare",
+   "age": 11,
+   "role": {
+    "title": "Pupil in year six, from September in year seven",
+    "at": "The primary school behind the lock, and then the big one across the canal, locker 118",
+    "since": "In Alderwick since January of last year",
+    "week": "School from Monday to Friday, along the towpath and over the lock. On Mondays she sits on the stairs and listens to the two pupils being wrong about chemistry. On Wednesdays she tests clues against her grandmother. On Thursdays she is first at the paper. On Saturdays she treads for four hours, with a break for a biscuit, and keeps the list of eggs. On Sundays at three there is the call, for which she prepares a page of questions and a card with the date. Since March the card is for the album. In the evenings she looks up the temperature.",
+    "tools": [
+     "a felt pen for dates",
+     "a pin with a red head",
+     "a notebook, used from both ends",
+     "a pencil that has been bitten by two generations",
+     "a thermometer with a view of the lane"
+    ],
+    "people": "She answers to Mr Adeyemi in class six, who lets her write the word of the day. A girl called Merle depends on her for company and for spelling.",
+    "hard": "Being asked by everybody whether she is looking forward to it.",
+    "proud": "Her first clue in the paper. Three letters, my mother walks on it and my grandmother puts it in lemonade. Four hundred people got it before breakfast."
+   },
+   "about": "Treads the grindstone, moves the pin, writes clues from the wrong end.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "second-or-seventh",
+   "title": "The second or the seventh",
+   "when": "15:10",
+   "room": "Living & Dining",
+   "app": "nextcloud",
+   "service": "Dropbox",
+   "outcome": "The film from the ice station has been played five times, and the pin on the map has moved.",
+   "things": {
+    "tablet": {
+     "is": "a film from a station in the ice",
+     "like": "tablet",
+     "with": "araxi"
+    }
+   },
+   "start": {
+    "araxi": {
+     "at": "sofa",
+     "sits": true
+    },
+    "hagop": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "araxi",
+       "says": "The ship sails on the. And there the picture stops. Then she talks about soup."
+      },
+      {
+       "who": "hagop",
+       "does": "comes in",
+       "to": "araxi"
+      }
+     ]
+    },
+    {
+     "who": "hagop",
+     "says": "She said the seventh."
+    },
+    {
+     "who": "araxi",
+     "says": "The second. I set crosswords. I know what fits."
+    },
+    {
+     "who": "araxi",
+     "does": "shows",
+     "what": "tablet",
+     "to": "hagop",
+     "says": "Listen again. The ship sails on the."
+    },
+    {
+     "who": "hagop",
+     "says": "Seventh."
+    },
+    {
+     "who": "nare",
+     "says": "Second. For a v you have to bite your lip. Her teeth are not doing it."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "hagop",
+     "says": "You looked at her teeth?"
+    },
+    {
+     "who": "nare",
+     "says": "I look at all of her."
+    },
+    {
+     "ask": "Whom do they believe?",
+     "answers": [
+      {
+       "answer": "Nare, she knows her mother’s teeth",
+       "steps": [
+        {
+         "who": "araxi",
+         "says": "Then it is the second. She is never wrong about her mother."
+        },
+        {
+         "who": "hagop",
+         "says": "I will sharpen the good knives. She likes them thin, the onions."
+        },
+        {
+         "who": "araxi",
+         "says": "That is five weeks away, Hagop."
+        },
+        {
+         "who": "hagop",
+         "says": "It is a lot of knives."
+        }
+       ],
+       "outcome": "The pin has moved as far as the harbour. Five days are a hand’s breadth."
+      },
+      {
+       "answer": "They ask her, on Thursday",
+       "steps": [
+        {
+         "who": "araxi",
+         "says": "On Thursday the line is better. We ask, and she says it twice."
+        },
+        {
+         "who": "hagop",
+         "says": "And if it is the seventh?"
+        },
+        {
+         "who": "araxi",
+         "says": "Then somebody upstairs has five days more to be cross with me."
+        },
+        {
+         "who": "hagop",
+         "does": "nods"
+        }
+       ],
+       "outcome": "On Thursday they ask, and until then the pin sits between two days."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planes",
+   "title": "They fly when he works",
+   "when": "10:20",
+   "room": "Study",
+   "app": "open-webui",
+   "service": "ChatGPT",
+   "outcome": "The clue has one answer again, and the language model has been given a mark for it.",
+   "things": {
+    "clue": {
+     "is": "the Thursday crossword, half set",
+     "like": "notebook",
+     "with": "araxi"
+    }
+   },
+   "start": {
+    "araxi": {
+     "at": "sofa",
+     "sits": true
+    },
+    "hagop": {
+     "behind": "Living & Dining"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "araxi",
+       "says": "They fly when he works. They flew when we met. Six letters."
+      },
+      {
+       "who": "hagop",
+       "does": "comes in",
+       "to": "araxi"
+      }
+     ]
+    },
+    {
+     "who": "hagop",
+     "says": "Is it for me?"
+    },
+    {
+     "who": "araxi",
+     "says": "It is for Thursday. I try them on the language model first. It has no tact."
+    },
+    {
+     "who": "hagop",
+     "says": "And what does it say?"
+    },
+    {
+     "who": "araxi",
+     "says": "Planes. It fits, and that is the trouble. A clue with two answers is not fair."
+    },
+    {
+     "who": "araxi",
+     "does": "shows",
+     "what": "clue",
+     "to": "hagop",
+     "says": "I have taken marks off for less."
+    },
+    {
+     "who": "hagop",
+     "says": "Sparks."
+    },
+    {
+     "who": "araxi",
+     "says": "You said that rather quickly."
+    },
+    {
+     "who": "hagop",
+     "says": "I was there. I was at the grindstone, and you had on a green dress."
+    },
+    {
+     "ask": "What does the paper print on Thursday?",
+     "answers": [
+      {
+       "answer": "The clue, with a word more",
+       "steps": [
+        {
+         "who": "araxi",
+         "says": "Not works. Sharpens. Now there is only one of him."
+        },
+        {
+         "who": "hagop",
+         "says": "Then everybody will know."
+        },
+        {
+         "who": "araxi",
+         "says": "It is perfectly fair. It is merely difficult."
+        },
+        {
+         "who": "hagop",
+         "says": "It is not even difficult."
+        }
+       ],
+       "outcome": "On Thursday it says: they fly when he sharpens. The whole street knows who that is."
+      },
+      {
+       "answer": "Another clue, this one is theirs",
+       "steps": [
+        {
+         "who": "araxi",
+         "says": "No. That one is not for the paper."
+        },
+        {
+         "who": "hagop",
+         "says": "What do they get, then?"
+        },
+        {
+         "who": "araxi",
+         "says": "Something with a lake in it. Give me until noon."
+        },
+        {
+         "who": "araxi",
+         "does": "hands over",
+         "what": "clue",
+         "to": "hagop",
+         "says": "That one you may keep."
+        }
+       ],
+       "outcome": "The paper gets a word about a lake. The other one is in her desk."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

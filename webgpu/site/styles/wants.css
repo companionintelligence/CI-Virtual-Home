@@ -1,0 +1,11 @@
+/* What each of them was after (pages/wants.ts). */
+.wants-open { padding-block: clamp(30px, 3.6vw, 56px) clamp(24px, 3vw, 40px); background: radial-gradient(60% 90% at 100% 0, #dceee8, transparent 70%), var(--vh-ivory); }
+.wants-open > .wrap { display: grid; gap: 16px; justify-items: start; } .wants-open .lede { max-width: 40em; }
+.wants-pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-top: 8px; font-size: clamp(1.2rem, 1.02rem + .75vw, 1.56rem); font-weight: 350; color: var(--vh-umber); }
+.wants-pick select { max-width: 100%; min-height: 48px; padding: 4px 34px 4px 2px; border: 0; border-bottom: 2px solid var(--vh-ember); border-radius: 0; appearance: none; background: linear-gradient(45deg, transparent 50%, var(--vh-ember) 50%) calc(100% - 15px) 54% / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--vh-ember) 50%) calc(100% - 8px) 54% / 7px 7px no-repeat; color: var(--vh-ember); font: inherit; font-weight: 500; cursor: pointer; }
+.wants-pick option { font-size: 1rem; color: var(--vh-ink); background: #fff; } .wants-pick span { font-size: 1rem; font-weight: 600; color: var(--vh-label); }
+.want-app { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 18px clamp(24px, 4vw, 64px); padding-block: clamp(24px, 3vw, 40px); border-top: 1px solid var(--vh-gilt); } .want-app[hidden] { display: none; }
+.want-app h2 { font-size: 1rem; align-self: start; } @media (min-width: 861px) { .want-app h2 { position: sticky; top: 92px; } } @media (max-width: 860px) { .want-app { grid-template-columns: minmax(0, 1fr); } }
+.want-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; } .want-list li { display: grid; gap: 8px; max-width: 46em; line-height: 1.55; }
+.want-list h3 { font-size: 1.3rem; font-weight: 450; letter-spacing: -.015em; line-height: 1.25; color: var(--vh-umber); } .want-line { font-weight: 550; }
+.want-ways { display: flex; flex-wrap: wrap; gap: 0 24px; } .want-ways a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }

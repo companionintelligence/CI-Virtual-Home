@@ -9,23 +9,24 @@
 //
 //   --fetch                 GET https://hub.ci.computer/api/store (the full published catalog; an array, or {apps:[...]})
 //   --save-live <file>      keep the fetched response (for --live later, or for the record)
-//   --repo <dir>            the CI-Marketplace clone (default: ../HUB/CI-Marketplace, ../CI-Marketplace, $CI_MARKETPLACE_DIR)
+//   --repo <dir>            the CI-Marketplace clone (default: $CI_MARKETPLACE_DIR, or the one beside this repository)
 //   --ref <ref>             which commit's manifests to read (default origin/main; run `git fetch` there first). Read with
 //                           `git cat-file`, so the clone's working tree and checked-out branch do not matter
 //   --manifests-dir <dir>   read apps/<id>/config.json from a directory instead of git
-//   --write                 write content/story/catalog-apps.json (only inLiveStore and the meta date change)
+//   --write                 write content/story/catalog-apps.json (only inLiveStore, the counts and the meta date change)
 //
 // Exit 1 when a story could be wrong today: an app in the catalog is gone from the store, or a manifest dropped a
 // `replaces` name a chip may claim. New store apps and renames are printed and do not fail. After --write, run
-// `pnpm run story:validate -- --complete` (apps that left the store now fail `app-not-in-store`).
+// `pnpm run story:validate -- --complete` (apps that left the store now fail `app-not-in-store`). `pnpm run story:store` does the same from
+// the checkout alone, without a request, and also writes the list of what may be shown.
 //
 // What this does NOT do: curate. storySafe, caveats, the agent link and QA status are judgements from reading each
 // manifest (CI-Common / r-catalog notes); a new store app is listed for a human to curate, never added.
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { ROOT, type CatalogFile } from './lib/context.mts';
 import { applyDiff, diffBlocks, diffCatalog, renderDiff, type LiveApp, type Manifest } from './lib/catalog-diff.mts';
+import { findStore, readStore } from './lib/marketplace.mts';
 
 const argv = process.argv.slice(2);
 const flag = (n: string): boolean => argv.includes(`--${n}`);
@@ -60,28 +61,11 @@ if (dir) {
     if (fs.existsSync(f)) manifests.set(id, JSON.parse(fs.readFileSync(f, 'utf8')));
   }
 } else {
-  const candidates = [val('repo'), process.env.CI_MARKETPLACE_DIR, path.join(ROOT, '..', 'HUB', 'CI-Marketplace'), path.join(ROOT, '..', 'CI-Marketplace'), path.join(ROOT, '..', '..', 'HUB', 'CI-Marketplace')].filter((x): x is string => !!x);
-  const repo = candidates.find((c) => fs.existsSync(path.join(c, '.git')));
-  if (!repo) { console.error(`no CI-Marketplace clone found (tried ${candidates.join(', ')}); pass --repo <dir> or --manifests-dir <dir>`); process.exit(2); }
-  const ref = val('ref') ?? 'origin/main';
-  const git = (args: string[], input?: string) => spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8', input, maxBuffer: 1 << 28 });
-  const ls = git(['ls-tree', '-r', '--name-only', ref, 'apps/']);
-  if (ls.status !== 0) { console.error(`git ls-tree ${ref} failed in ${repo}: ${ls.stderr}`); process.exit(2); }
-  const ids = ls.stdout.split('\n').map((l) => l.match(/^apps\/([^/]+)\/config\.json$/)?.[1]).filter((x): x is string => !!x);
-  const blobs = git(['cat-file', '--batch'], ids.map((id) => `${ref}:apps/${id}/config.json`).join('\n') + '\n');
-  // `cat-file --batch` prints "<sha> blob <size>\n<bytes>\n" per object, in order
-  const buf = Buffer.from(blobs.stdout, 'utf8');
-  let pos = 0;
-  for (const id of ids) {
-    const eol = buf.indexOf(10, pos);
-    const header = buf.subarray(pos, eol).toString('utf8').split(' ');
-    const size = Number(header[2]);
-    if (header[1] !== 'blob' || !Number.isFinite(size)) { pos = eol + 1; continue; }
-    const body = buf.subarray(eol + 1, eol + 1 + size).toString('utf8');
-    try { manifests.set(id, JSON.parse(body)); } catch { /* a manifest that is not JSON is a manifest problem, reported as "no manifest" */ }
-    pos = eol + 1 + size + 1;
-  }
-  console.log(`Read ${manifests.size} manifests from ${repo} at ${ref} (${git(['rev-parse', '--short', ref]).stdout.trim()}).`);
+  const repo = findStore(val('repo') ?? process.env.CI_MARKETPLACE_DIR ?? null);
+  if (!repo) { console.error('no CI-Marketplace clone found beside this one; pass --repo <dir> or --manifests-dir <dir>'); process.exit(2); }
+  const ref = val('ref') ?? 'origin/main', store = readStore(repo, ref);
+  for (const [id, m] of store.manifests) manifests.set(id, m);
+  console.log(`Read ${manifests.size} manifests from ${repo} at ${ref} (${store.commit}).`);
 }
 
 // ---- 3. compare and report
@@ -91,7 +75,7 @@ console.log(renderDiff(diff));
 
 if (flag('write')) {
   const date = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(CATALOG, JSON.stringify(applyDiff(catalog, live, date), null, 2) + '\n');
+  fs.writeFileSync(CATALOG, JSON.stringify(applyDiff(catalog, live, date), null, 1) + '\n');
   console.log(`\nWrote ${path.relative(ROOT, CATALOG)} (inLiveStore refreshed, snapshot date ${date}). Next: pnpm run story:validate -- --complete`);
 }
 process.exit(diffBlocks(diff) ? 1 : 0);

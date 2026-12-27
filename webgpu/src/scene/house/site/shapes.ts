@@ -39,9 +39,15 @@ export function segmentDistance(x: number, z: number, a: Vec2, b: Vec2): number 
   return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t);
 }
 export function lineDistance(x: number, z: number, line: readonly Vec2[], closed = false): number {
-  let nearest = line.length === 1 ? Math.hypot(x - line[0]![0], z - line[0]![1]) : Infinity;
-  for (let i = 0, n = closed ? line.length : line.length - 1; i < n; i++) nearest = Math.min(nearest, segmentDistance(x, z, line[i]!, line[(i + 1) % line.length]!));
+  if (line.length === 1) return Math.hypot(x - line[0]![0], z - line[0]![1]);
+  let nearest = Infinity;
+  for (let i = 0, n = closed ? line.length : line.length - 1; i < n; i++) nearest = nearer(nearest, x, z, line[i]!, line[i + 1 < line.length ? i + 1 : 0]!);
   return nearest;
+}
+/** The smaller of a distance and that to a piece of a line. Squares say sooner than a root that a piece lies farther away; the hair more keeps roundings from deciding. */
+export function nearer(nearest: number, x: number, z: number, a: Vec2, b: Vec2): number {
+  const dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1e-12)), ex = x - a[0] - dx * t, ez = z - a[1] - dz * t;
+  return ex * ex + ez * ez > nearest * nearest * (1 + 1e-12) ? nearest : Math.min(nearest, Math.hypot(ex, ez));
 }
 export const lengthOf = (line: readonly Vec2[], closed = false): number => { let sum = 0; for (let i = 0, n = closed ? line.length : line.length - 1; i < n; i++) sum += gap(line[i]!, line[(i + 1) % line.length]!); return sum; };
 
@@ -364,4 +370,28 @@ export function touching(a: readonly Vec2[], b: readonly Vec2[]): boolean {
   if (!overlapping(box(a), box(b))) return false;
   if (insideOutline(b, a[0]![0], a[0]![1]) || insideOutline(a, b[0]![0], b[0]![1])) return true;
   return a.some((p, i) => b.some((r, j) => crossing(p, a[(i + 1) % a.length]!, r, b[(j + 1) % b.length]!)));
+}
+
+/**
+ * The heights of a wall's top over what it has to cover, as masons build it: straight from one bend to the next, never below, and nowhere more
+ * than `slack` above where another bend would do.
+ */
+export function taut(points: readonly { s: number; y: number }[], slack = 0.22): number[] {
+  const out = points.map((p) => p.y);
+  const lay = (from: number, to: number): void => {
+    if (to - from < 2) return;
+    // The upper hull is the straightest line that covers all of them.
+    const hull: number[] = [];
+    for (let k = from; k <= to; k++) {
+      const c = points[k]!;
+      while (hull.length > 1) { const a = points[hull.at(-2)!]!, b = points[hull.at(-1)!]!; if ((b.y - a.y) * (c.s - a.s) <= (c.y - a.y) * (b.s - a.s) + 1e-9) hull.pop(); else break; }
+      hull.push(k);
+    }
+    let worst = slack, bend = -1;
+    for (let h = 0; h + 1 < hull.length; h++) { const a = points[hull[h]!]!, b = points[hull[h + 1]!]!; for (let k = hull[h]! + 1; k < hull[h + 1]!; k++) { const p = points[k]!; out[k] = a.y + (b.y - a.y) * (p.s - a.s) / Math.max(1e-6, b.s - a.s); if (out[k]! - p.y > worst) { worst = out[k]! - p.y; bend = k; } } }
+    if (bend < 0) return;
+    lay(from, bend); lay(bend, to); out[bend] = points[bend]!.y;
+  };
+  lay(0, points.length - 1);
+  return out;
 }

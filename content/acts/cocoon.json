@@ -1,0 +1,314 @@
+{
+ "format": "act/v1",
+ "place": "cocoon",
+ "title": "Somebody is always asleep",
+ "cast": {
+  "marisol": {
+   "name": "Marisol",
+   "role": {
+    "title": "Community midwife for a town and six villages",
+    "at": "Corran Hill and six villages; one desk among five midwives, and a small grey car",
+    "since": "Fifteen years, twelve of them in the same car",
+    "week": "From Monday to Friday eight visits a day: first the ones who have arrived, then the ones who are still expected. On Tuesdays the clinic in the chapel hall at Stell, behind a screen that belonged to a puppet theatre. Two nights a week she is on call, from eight until eight. When the telephone rings she asks one question and listens to the breathing behind the answer. In the morning she sleeps, if there is nobody at Crook End. On Thursdays from seven she stands in the night school in a leather apron and welds.",
+    "tools": [
+     "a wooden ear trumpet as long as a hand",
+     "a hanging scale with a cloth",
+     "a watch pinned upside down",
+     "flannels, which she warms on other people’s radiators",
+     "a torch",
+     "a flask that strangers fill for her"
+    ],
+    "people": "She answers to a head of service called Philippa, who has done two thousand and does not mention it. About thirty women have her number, and use it at twenty past three.",
+    "hard": "There are nights after which there is no crayon on the ledge. The house does not ask. Somebody runs her a bath, and Mateo signs for the water.",
+    "proud": "That hardly anybody remembers her afterwards. They remember the kitchen, the weather, and who was there."
+   },
+   "about": "Brings them into the world, and is not allowed near the cooker.",
+   "body": "f07"
+  },
+  "andres": {
+   "name": "Andres",
+   "role": {
+    "title": "Signalling technician on the railway",
+    "at": "Sixty miles of line from Corran Junction to the coast, seventeen level crossings, and a van full of drawers",
+    "since": "Eighteen years",
+    "week": "On Saturday at ten in the evening the last train is through and the line is handed over. Until Monday at four in the morning he tests points, relays and barriers, changes what is worn and signs for every screw. On Monday he sleeps. Tuesday is free. On Wednesday and Thursday he drives out to faults: a barrier with a wasps’ nest in it, a cable that a badger found interesting. On Friday he writes it all up. If something fails in between, the telephone asks for him by his number.",
+    "tools": [
+     "a relay tester in a leather case",
+     "two torches",
+     "feeler gauges",
+     "a key that opens every cabinet on the line",
+     "a brush for contacts",
+     "a red flag that he has never had to use"
+    ],
+    "people": "He answers to the signaller at Corran Junction, a woman called Constance, whose voice he knows better than his brother’s. Nine thousand people a day depend on him, and not one of them has heard of him.",
+    "hard": "When he does it well, nothing happens. After eighteen years of nothing happening he lies awake over one screw, gets dressed, and drives out to look.",
+    "proud": "A barrier that stayed down for four hours one stormy night, because one of his relays was in doubt. There was nothing wrong with the line. He had chosen that relay."
+   },
+   "about": "Keeps trains apart, and at home the washing machine from the sleepers.",
+   "body": "m01"
+  },
+  "mateo": {
+   "name": "Mateo",
+   "age": 7,
+   "role": {
+    "title": "Pupil in year two, deputy signalman on the stairs",
+    "at": "The primary school in Corran Hill, at the front, so that he does not have to shout; and the third stair at home",
+    "since": "Year two since September, deputy since his sixth birthday",
+    "week": "School from Monday to Friday, ten to nine until a quarter past three. On Wednesdays he is the one who rings the bell, and it is noticed when he is ill. After school he inspects: the arm, the wire, the lamp, the boots. Whoever goes upstairs while the arm is out takes off their shoes and is entered. On mornings with a crayon he draws before breakfast. On Fridays he goes swimming and stays under for longer than people like.",
+    "tools": [
+     "five crayons: blue, yellow, grey, green and white",
+     "a cap",
+     "a book to sign",
+     "a hand lamp with a red and a green glass",
+     "a stool"
+    ],
+    "people": "He answers to his father, and while his father is asleep to nobody. The postwoman, Mrs Tull and the man who reads the meter have all taken off their shoes for him.",
+    "hard": "The notes on the signal are in joined writing, and he cannot read joined writing. He has not told anybody. He looks at them for as long as seems right and says: noted.",
+    "proud": "One Sunday he stopped his grandfather halfway up the stairs, in his socks, with a birthday cake."
+   },
+   "about": "Deputy signalman, who keeps the quiet by shouting it.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "at-least-it-rings",
+   "title": "At least it rings",
+   "when": "19:20",
+   "room": "Family Room",
+   "app": "pi-hole",
+   "service": "AdGuard",
+   "outcome": "The television has been told to be quiet at night, and it was not the only one.",
+   "things": {
+    "list": {
+     "is": "what is awake at night in this house",
+     "like": "tablet",
+     "with": "andres"
+    }
+   },
+   "start": {
+    "andres": {
+     "at": "sofa",
+     "sits": true
+    },
+    "marisol": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "andres",
+       "says": "Two hundred and six times since midnight. The television. It was switched off."
+      },
+      {
+       "who": "marisol",
+       "does": "comes in",
+       "to": "andres"
+      }
+     ]
+    },
+    {
+     "who": "marisol",
+     "says": "Whom does it want?"
+    },
+    {
+     "who": "andres",
+     "says": "Its maker. It asks, and nobody answers, and it asks again."
+    },
+    {
+     "who": "marisol",
+     "says": "You were at the junction until three. I had soup on the stairs at eight, and again at ten."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "andres",
+     "says": "Did you ring?"
+    },
+    {
+     "who": "marisol",
+     "says": "At least it rings."
+    },
+    {
+     "who": "andres",
+     "does": "shows",
+     "what": "list",
+     "to": "marisol",
+     "says": "There is a rule ready. I only have to say yes, then it is quiet."
+    },
+    {
+     "who": "marisol",
+     "says": "For the television."
+    },
+    {
+     "ask": "What does Andres sign first?",
+     "answers": [
+      {
+       "answer": "The rule for the television",
+       "steps": [
+        {
+         "who": "andres",
+         "says": "That one first. It is one press."
+        },
+        {
+         "who": "marisol",
+         "says": "And the other one?"
+        },
+        {
+         "who": "andres",
+         "says": "The other one has to ring. When it gets later than ten, I ring."
+        },
+        {
+         "who": "marisol",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The television is quiet at night. On the list of the house there is a new line, and it is about him."
+      },
+      {
+       "answer": "One for himself",
+       "steps": [
+        {
+         "who": "andres",
+         "says": "In doubt, stop. I have that on my sleeve, and I drive on."
+        },
+        {
+         "who": "marisol",
+         "says": "Write it down. After ten: ring."
+        },
+        {
+         "who": "andres",
+         "says": "And who checks it?"
+        },
+        {
+         "who": "mateo",
+         "says": "Me."
+        }
+       ],
+       "outcome": "On the fridge hangs a rule for a signalling technician. He has signed it, and so has she."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nobody-was-asleep",
+   "title": "Nobody was asleep",
+   "when": "18:15",
+   "room": "Living Room",
+   "app": "home-assistant",
+   "service": "Google Home",
+   "outcome": "The arm on the stairs goes up again when nobody is asleep, and everybody has tested it.",
+   "things": {
+    "wire": {
+     "is": "a short piece of wire with a clean break in it",
+     "like": "cable",
+     "with": "andres"
+    }
+   },
+   "start": {
+    "marisol": {
+     "at": "sofa",
+     "sits": true
+    },
+    "andres": {
+     "behind": "foyer"
+    }
+   },
+   "steps": [
+    {
+     "who": "andres",
+     "does": "comes in",
+     "to": "marisol",
+     "says": "Ssh."
+    },
+    {
+     "who": "marisol",
+     "says": "Why are we whispering?"
+    },
+    {
+     "who": "andres",
+     "says": "The arm is out. Somebody is asleep. I have put the drill away since ten."
+    },
+    {
+     "who": "marisol",
+     "says": "I ate my crispbread in the garden, because of the crunching. Who is asleep?"
+    },
+    {
+     "who": "andres",
+     "says": "You."
+    },
+    {
+     "who": "marisol",
+     "says": "I am here, Andres."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "mateo",
+     "says": "I have counted. We are all awake."
+    },
+    {
+     "who": "andres",
+     "does": "shows",
+     "what": "wire",
+     "to": "marisol",
+     "says": "Behind the wardrobe. It broke, and the arm did what it should. In doubt, stop."
+    },
+    {
+     "ask": "What do they do, now that nobody is asleep?",
+     "answers": [
+      {
+       "answer": "They make noise",
+       "steps": [
+        {
+         "who": "marisol",
+         "says": "Then drill. Drill everything."
+        },
+        {
+         "who": "andres",
+         "says": "Now?"
+        },
+        {
+         "who": "marisol",
+         "says": "Mateo, tell the street that it may be loud."
+        },
+        {
+         "who": "mateo",
+         "says": "Loud, everybody, loud."
+        }
+       ],
+       "outcome": "From a quarter past six until seven the house was so loud that somebody across the road waved."
+      },
+      {
+       "answer": "She lies down after all",
+       "steps": [
+        {
+         "who": "marisol",
+         "says": "It is so quiet. I am going to lie down for ten minutes."
+        },
+        {
+         "who": "andres",
+         "says": "The arm is broken. How will they know?"
+        },
+        {
+         "who": "marisol",
+         "says": "Then you stand there and hold out yours."
+        },
+        {
+         "who": "andres",
+         "does": "nods"
+        }
+       ],
+       "outcome": "At a quarter past six somebody really is asleep, and the arm is right again."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

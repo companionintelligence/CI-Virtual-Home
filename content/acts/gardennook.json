@@ -1,0 +1,276 @@
+{
+ "format": "act/v1",
+ "place": "gardennook",
+ "title": "Six thousand tenants",
+ "cast": {
+  "wanjiru": {
+   "name": "Wanjiru",
+   "role": {
+    "title": "Audiologist with a soundproof van",
+    "at": "A former mobile library lined with cork and foam, in factory yards, playgrounds and the car parks of care homes",
+    "since": "Seven years with the van, and two before that in a basement",
+    "week": "From Monday to Thursday she is out with the van, and never before nine, because ears wake up slowly. Mondays are for factories: thirty men from the presses, one after another, who all say that their hearing is perfect. On Tuesdays and Wednesdays she is at schools, where somebody always presses the button to be nice to her. Thursdays are care homes, with new batteries in both pockets. On Fridays she writes up the week and makes recordings. In September she is to speak for twenty minutes to the audiologists of the county, who can hear it when one swallows.",
+    "tools": [
+     "a van with walls of cork and foam",
+     "two sets of headphones, red for the right ear and blue for the left",
+     "a button for yes",
+     "a tuning fork",
+     "drawings of the ear for people who nod too quickly",
+     "a bag of very small batteries"
+    ],
+    "people": "She answers to the county’s health office, which wants figures, and to whoever is sitting in the van and is afraid that the figures are right.",
+    "hard": "Telling a man of thirty-one what he will not be hearing at fifty, in a voice that he can still hear well.",
+    "proud": "A boy whom they had taken for a dreamer. On his first day with two small devices it rained on the roof of the van, and he asked who was knocking."
+   },
+   "about": "Listens for a living, and for pleasure to what is nearly nothing.",
+   "body": "f09"
+  },
+  "juma": {
+   "name": "Juma",
+   "role": {
+    "title": "Bee inspector for the county",
+    "at": "Other people’s back gardens in thirty parishes, from April to September",
+    "since": "Ten seasons, and the last two winters at home",
+    "week": "In the season he goes from garden to garden with a smoker and a notebook: opens, counts, smells, closes. A hive that is ill smells of glue, and then he comes back at dusk with a spade and a can. People do not thank him. They give him vegetables. From October to March he is at home with Zuri, builds, boils stock and looks through wax for other people. On Tuesdays he lifts the heavy boxes for Mr Osgood, to whom the thirty hives over the fence belong and who is eighty-three. Once a month the health visitor comes, and he irons.",
+    "tools": [
+     "a smoker with leather bellows",
+     "a hive tool like a flattened spoon",
+     "a notebook that has to be warmed before it opens",
+     "hair curlers for queens",
+     "a goose feather",
+     "a match for testing what he smells",
+     "a spade"
+    ],
+    "people": "He answers to an office for animal health, in the person of a Mrs Quail, who is afraid of bees. Four hundred beekeepers depend on him, and most of them are hiding something.",
+    "hard": "Burning a hive at dusk, in front of somebody who has known it for years.",
+    "proud": "A school in Dunmere that wanted a nest taken away, and now has a club for it, with a waiting list."
+   },
+   "about": "Goes from hive to hive for the county, and comes home with soup.",
+   "body": "m04"
+  }
+ },
+ "scenes": [
+  {
+   "id": "whose-turn",
+   "title": "Whose turn it was",
+   "when": "22:10",
+   "room": "Dining",
+   "outcome": "The log has a new column, and in the next room somebody has gone to sleep.",
+   "things": {
+    "log": {
+     "is": "the log of the nights, with crosses in it",
+     "like": "notebook",
+     "with": "juma"
+    }
+   },
+   "start": {
+    "wanjiru": {
+     "at": "table",
+     "sits": true
+    },
+    "juma": {
+     "behind": "living room"
+    }
+   },
+   "steps": [
+    {
+     "who": "juma",
+     "does": "comes in",
+     "to": "table",
+     "says": "She is wide awake, and takes an interest in the curtain."
+    },
+    {
+     "who": "wanjiru",
+     "says": "It is your turn."
+    },
+    {
+     "who": "juma",
+     "says": "It was my turn at two. Here is the cross."
+    },
+    {
+     "who": "juma",
+     "does": "shows",
+     "what": "log",
+     "to": "wanjiru",
+     "says": "A cross, at a quarter past two, and no name."
+    },
+    {
+     "who": "wanjiru",
+     "says": "It leans to the left. So it is mine."
+    },
+    {
+     "who": "juma",
+     "says": "Then who was I at two?"
+    },
+    {
+     "who": "wanjiru",
+     "says": "You were asleep. You said good morning to the beard comb."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "ask": "Who gets up?",
+     "answers": [
+      {
+       "answer": "Both of them, in socks",
+       "steps": [
+        {
+         "who": "juma",
+         "says": "Both. Then nobody can lean to the left."
+        },
+        {
+         "who": "wanjiru",
+         "says": "Ssh. Listen."
+        },
+        {
+         "who": "juma",
+         "says": "I hear nothing."
+        },
+        {
+         "who": "wanjiru",
+         "says": "That is it. The hive has started to hum, and she has stopped."
+        }
+       ],
+       "outcome": "They both went in. She had been waiting for the bees, and so had they."
+      },
+      {
+       "answer": "Nobody, for one more minute",
+       "steps": [
+        {
+         "who": "wanjiru",
+         "says": "One minute. She is about to let go. I can hear it in the breath."
+        },
+        {
+         "who": "juma",
+         "says": "You measure hearing for a living. I would have run."
+        },
+        {
+         "who": "wanjiru",
+         "says": "You would have woken the bees."
+        },
+        {
+         "who": "juma",
+         "does": "nods"
+        }
+       ],
+       "outcome": "One minute later it is quiet, and nobody has to write a cross."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gifts-received",
+   "title": "Gifts received in office",
+   "when": "19:40",
+   "room": "Dining",
+   "app": "libreoffice",
+   "service": "Google Workspace",
+   "outcome": "The county has its list, and for once everything on it is true.",
+   "things": {
+    "list": {
+     "is": "a form: gifts received by an inspector, with their value",
+     "like": "paper",
+     "with": "juma"
+    }
+   },
+   "start": {
+    "juma": {
+     "at": "table",
+     "sits": true
+    },
+    "wanjiru": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "juma",
+       "says": "Marrows, twenty-six. Duck egg, one. Half a ham, from a man who had been shouting."
+      },
+      {
+       "who": "wanjiru",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "wanjiru",
+     "says": "The county wants to know about the ham?"
+    },
+    {
+     "who": "juma",
+     "says": "The county wants an estimated value. For everything I was given this season. I am an honest man."
+    },
+    {
+     "who": "wanjiru",
+     "says": "And what is the longest line?"
+    },
+    {
+     "who": "juma",
+     "does": "shows",
+     "what": "list",
+     "to": "wanjiru",
+     "says": "This one. I go out to look at bees, and I come home with soup."
+    },
+    {
+     "who": "wanjiru",
+     "says": "A hundred and twelve times."
+    },
+    {
+     "who": "juma",
+     "says": "I cannot put a price on that. Some of it was very bad."
+    },
+    {
+     "ask": "What does he write in the last column?",
+     "answers": [
+      {
+       "answer": "Soup",
+       "steps": [
+        {
+         "who": "wanjiru",
+         "says": "Write soup. In the last column."
+        },
+        {
+         "who": "juma",
+         "says": "Value: soup."
+        },
+        {
+         "who": "wanjiru",
+         "says": "It is the only honest currency in this county."
+        }
+       ],
+       "outcome": "In the column for the value it says soup, a hundred and twelve times."
+      },
+      {
+       "answer": "Nothing, and he takes the list along",
+       "steps": [
+        {
+         "who": "juma",
+         "says": "No value. Then they will ask why I ate it."
+        },
+        {
+         "who": "wanjiru",
+         "says": "Because they were frightened, and you sat down."
+        },
+        {
+         "who": "juma",
+         "says": "That will not fit into the column."
+        },
+        {
+         "who": "wanjiru",
+         "says": "Then take them their bowls back. With something in them."
+        }
+       ],
+       "outcome": "Next season he brings back the bowls, and a jar of honey in each."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

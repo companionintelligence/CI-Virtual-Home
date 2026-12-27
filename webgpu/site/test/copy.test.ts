@@ -9,6 +9,8 @@ import { missingFinePrint } from '../../../scripts/story/lib/fine-print.mts';
 import { media } from '../data/apps.ts';
 import { bans, claim, claims, disclosure, errorBans } from '../data/claims.ts';
 import { appStories, offices } from '../data/directory.ts';
+import { regions } from '../data/county.ts';
+import { cast, lives } from '../data/lives.ts';
 import { homes } from '../data/homes.ts';
 import { mayCompare } from '../data/pairs.ts';
 import { APP, ROOT, readJson } from '../data/repo.ts';
@@ -69,16 +71,16 @@ describe('the fine print each kind of page owes', () => {
       const foot = page.slice(page.indexOf('<div class="foot-fine">')), printed = markedWith(foot, 'data-fine').map(([id]) => id), sentences = (wordsOf(foot).match(/[^.]+\./g) ?? []).filter(s => s.trim().split(' ').length > 4);
       expect(new Set(printed).size, route).toBe(printed.length);
       expect(new Set(sentences).size, route).toBe(sentences.length);
-      // A family's page owes both lines about names. The one about comparisons stands under its comparisons.
-      expect(printed, route).not.toContain('names-owners');
-      expect(markedWith(page, 'data-fine').filter(([id]) => id === 'names-owners'), route).toHaveLength(route.startsWith('family/') ? 1 : 0);
+      // No page says "replaces", so the line that explains the word stands nowhere: names-logos-owners supersedes it (its note in claims.json).
+      expect(page, route).not.toContain('names-owners');
     }
   });
   test('a page that says everything stays local says what uses the internet, once', () => {
     // The note of the claim hub-what in claims.json asks for the two together.
     for (const [route, page] of pages) {
       const words = wordsOf(page);
-      expect(words.split(disclosure('internet-steps')).length - 1, route).toBe(words.includes(claim('hub-what')) ? 1 : 0);
+      // A page that says how the Core starts says it too.
+      expect(words.split(disclosure('internet-steps')).length - 1, route).toBe(words.includes(claim('hub-what')) || page.includes('id="runs"') ? 1 : 0);
     }
   });
   test('a page says a voice is synthetic when there is one to hear, and only then', () => {
@@ -102,14 +104,14 @@ describe('the repository’s copy gate (scripts/story/lib/site-copy.mts)', () =>
     expect(named.length).toBeLessThan(12);
     const escaped = (s: string): string => s.replace(/&/g, '&amp;');
     // The gate knows the old site's addresses: its office page and its company pages carry the rules for a workplace.
-    const as: Record<string, string> = { '': 'index', workplace: 'office', apps: 'company/apps' };
+    const as: Record<string, string> = { '': 'index', workplace: 'office', apps: 'company/apps', people: 'family/people', county: 'company/county', 'county-year': 'company/county-year', 'user-stories': 'family/user-stories' };
     for (const [route, page] of pages) {
       const file = path.join(dir, `${as[route] ?? route}.html`);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, route === 'apps' ? named.reduce((html, n) => html.replaceAll(escaped(n), 'It'), page) : page);
     }
     const write = (file: string, value: unknown): void => { fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true }); fs.writeFileSync(path.join(dir, file), JSON.stringify(value)); };
-    write('content/houses/index.json', { houses: homes.map(h => ({ name: h.name })) });
+    write('content/houses/index.json', { houses: [...homes.map(h => ({ name: h.name })), ...regions.map(r => ({ name: r.name })), ...[...cast.values()].map(c => ({ name: c.displayName }))] });
     write('story/manifest.json', { families: 'story/families.json', byFamily: {} });
     write('story/families.json', { families: homes.map(({ family: f }) => ({ title: f.title, surname: f.surname, address: f.address, tagline: f.tagline, members: [...f.people.map(p => ({ name: p.name })), { name: 'Grandma' }], rooms: [], apps: [] })) });
     write('story/directory.json', JSON.parse(files()['story/directory.json']));
@@ -118,7 +120,7 @@ describe('the repository’s copy gate (scripts/story/lib/site-copy.mts)', () =>
 
   test('finds nothing to stop, on any page', () => {
     const found = siteCopy({ dir, root: ROOT, sources: [] });
-    expect(found.errors).toEqual([]);
+    expect(found.errors.join('\n')).toBe('');
     expect(found.pending).toEqual([]);
     expect(found.counts.pages).toBe(pages.size);
   });
@@ -183,7 +185,7 @@ describe('what a page never says', () => {
       const text = words.get(route)!;
       expect(text, route).not.toMatch(/\bundefined\b|\bnull\b|\bNaN\b|\[object |\$\{|&(?:amp|lt|gt|quot);|<\/?[a-z]+>|\bTODO\b|\blorem\b/i);
       // A link or a bold word does not part a sentence.
-      expect(wordsOf(page.replace(/<\/?(?:a|b|i|em|strong|span)\b[^>]*>/g, '')), route).not.toMatch(/ [,.;:](?: |$)|,,|(?<!\.)\.\.(?!\.)|…\./);
+      expect(wordsOf(page.replace(/<select[\s\S]*?<\/select>/g, 'this').replace(/<\/?(?:a|b|i|em|strong|span)\b[^>]*>/g, '')), route).not.toMatch(/ [,.;:](?: |$)|,,|(?<!\.)\.\.(?!\.)|…\./);
       for (const t of tagsOf(page)) for (const key of ['alt', 'aria-label', 'title', 'content']) expect(t.at[key] ?? '', `${route} ${key}`).not.toMatch(/undefined|null\b|NaN|\[object /);
     }
   });
@@ -207,7 +209,16 @@ describe('what a page never says', () => {
   });
 });
 
+test('a room of a life never has two articles', () => {
+  for (const l of lives.values()) for (const r of l.home.rooms) expect(inRoom(r.name), r.name).not.toMatch(/\bthe the\b|^in the (?:balcony|terrace|landing|dock|deck|stairs|veranda)\b/i);
+});
+test('nobody’s name is in small letters', () => {
+  // Names that are words of the language as well say nothing.
+  const names = [...lives.values()].flatMap(l => l.people.map(p => p.name.split(' ')[0].toLowerCase())).filter(n => n.length > 3 && !/^(?:will|june|iris|rose|mark|grace|hope|jean|sage|dawn|pearl|carol|lily|violet|olive|greet)$/.test(n)), any = new RegExp(`(?<![\\p{L}\\d/@.#=-])(?:${[...new Set(names)].join('|')})(?![\\p{L}\\d/=-])`, 'u');
+  for (const [route, text] of words) expect(any.exec(text)?.[0], `${route}: …${text.slice(Math.max(0, (any.exec(text)?.index ?? 0) - 40), (any.exec(text)?.index ?? 0) + 30)}`).toBeUndefined();
+});
 test('a room reads well inside a sentence', () => {
-  const said = { Library: 'in the library', "Steve's room": 'in Steve’s room', 'Kids’ room': 'in the kids’ room', 'Kids corner': 'in the kids’ corner', "Grandchild's bedroom": 'in the grandchild’s bedroom', 'Bedroom two': 'in bedroom two', 'TV room': 'in the TV room', Dining: 'in the dining room', 'Desk & workshop': 'at the desk & workshop', 'Upstairs desk': 'at the upstairs desk', 'Desk nook': 'in the desk nook' };
+  const said = { Library: 'in the library', "Steve's room": 'in Steve’s room', 'Sally and John’s bedroom': 'in Sally and John’s bedroom', 'Kids’ room': 'in the kids’ room', 'Kids corner': 'in the kids’ corner', "Grandchild's bedroom": 'in the grandchild’s bedroom', 'Bedroom two': 'in bedroom two', 'TV room': 'in the TV room', Dining: 'in the dining room', 'Desk & workshop': 'at the desk & workshop', 'Upstairs desk': 'at the upstairs desk', 'Desk nook': 'in the desk nook',
+    'The hall with the novel': 'in the hall with the novel', 'Balcony with the rope': 'on the balcony with the rope', Dock: 'on the dock', 'Studio floor': 'on the studio floor', 'Long table': 'at the long table', 'Grandma Bisi’s room': 'in Grandma Bisi’s room', 'Timber hall of 1931': 'in the timber hall of 1931', 'Gallery with the desk': 'in the gallery with the desk', 'Living room on the patio': 'in the living room on the patio', 'Desks for eight at the north window': 'at the desks for eight at the north window' };
   for (const [label, words] of Object.entries(said)) expect(inRoom(label)).toBe(words);
 });

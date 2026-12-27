@@ -4,10 +4,13 @@ import { METRIC } from '../../../core/units';
 import { WALL_OUT } from '../metric';
 import { isTerrace, roofsOf, within } from '../roofs/model';
 import { wallPoint, type WallHole } from '../walls';
+import { cornerWindow } from './cornerWindows';
 import { cased, hangDoor, hangGarage, leafOf } from './doors';
 import { DEEP, blind, casing, fitOf, inFrame, lineHole, sillInside, sillOutside, type Fit } from './holes';
+import { foldingWall } from './folding';
 import { bar, loopUnder, muntins, part, rim, small, type Grid, type Head } from './joinery';
 import { markOf, type Outside } from './outside';
+import { isRound, roundWindow } from './rounds';
 
 /** Glass darkens what lies behind it a little; a light color would lie on it like haze. */
 export const GLASS: Surface = { finish: 'gloss', color: '#131b18' };
@@ -55,32 +58,44 @@ function catchAt({ b, zone, house }: Fit, x: number, y: number, z: number): void
   });
 }
 
+/** Metres that sheets of glass come in: no wider, and no longer. */
+const SHEET = [3.21, 9] as const;
+/** How many sheets side by side an opening asks for, each in one piece from sill to head. */
+function panesOf({ house, w, h, hole }: Fit): number | undefined {
+  const panes = hole.opening?.panes;
+  if (panes === undefined) return undefined;
+  const count = Math.max(1, Math.round(panes)), wide = (w - 0.084 - 0.05 * (count - 1)) / count;
+  if (Math.min(wide, h) > SHEET[0] || Math.max(wide, h) > SHEET[1]) house.problem(`window at ${hole.run.side} ${hole.at}: a sheet of ${wide.toFixed(1)} by ${h.toFixed(1)} m is larger than glass is made, give it more panes`);
+  return count;
+}
 function window(fit: Fit): void {
   const { house, b, w, h, head, mid, hole } = fit, grid = hole.opening?.grid ?? 'none', key = house.palette.style.key, f = 0.042, post = 0.05, x0 = -w / 2 + f, x1 = w / 2 - f, top = head.inset(f);
   const sliding = key === 'cottage' || key === 'farmhouse' || key === 'craftsman', hung = sliding && head.rise === 0 && h > 0.85, plain = key === 'modern' || key === 'industrial';
-  const count = Math.max(1, hung ? Math.round(w / 0.95 - 0.15) : plain ? Math.round(w / 1.6 - 0.1) : Math.round(w / 0.95 - 0.2)), lights = span(count, x0, x1, post);
+  const told = panesOf(fit), count = told ?? Math.max(1, hung ? Math.round(w / 0.95 - 0.15) : plain ? Math.round(w / 1.6 - 0.1) : Math.round(w / 0.95 - 0.2)), lights = span(count, x0, x1, post);
+  // A pair of sashes shares the panes of the whole window.
+  const each = grid === '2x2' ? '2x1' : grid === '2x4' ? '2x2' : grid;
   frameHole(fit, f);
   lights.forEach(([a, z], i) => {
     if (i > 0) division(fit, a - post, a, f - 0.001, Math.min(top.at(a - post), top.at(a)) + 0.004, true);
-    if (hung && h > z - a) {
+    if (hung && !told && h > z - a) {
       const half = (f + h - f) / 2;
-      sash(fit, a, z, half - 0.02, top, { width: 0.042, z: mid + 0.017, deep: 0.016, grid: grid === '2x2' ? '2x1' : grid });
-      sash(fit, a, z, f, headLevel(half + 0.02), { width: 0.042, z: mid - 0.017, deep: 0.016, grid: grid === '2x2' ? '2x1' : grid, foot: 0.06 });
+      sash(fit, a, z, half - 0.02, top, { width: 0.042, z: mid + 0.017, deep: 0.016, grid: each });
+      sash(fit, a, z, f, headLevel(half + 0.02), { width: 0.042, z: mid - 0.017, deep: 0.016, grid: each, foot: 0.06 });
       small(b, b.batch(fit.zone, house.palette.metal), (metal) => part(b, metal, [(a + z) / 2 - 0.03, half + 0.02, mid - 0.033], [(a + z) / 2 + 0.03, half + 0.034, mid - 0.008], { bevel: 0.003 }));
       return;
     }
     const still = plain ? count > 1 && i < count - 1 || w > 1.5 && count === 1 || head.rise > 0 : count > 2 && i > 0 && i < count - 1;
-    if (still) { sash(fit, a, z, f, top, { width: 0.016, z: mid - 0.004, deep: 0.026, grid }); return; }
+    if (still || told) { sash(fit, a, z, f, top, { width: 0.016, z: mid - 0.004, deep: 0.026, grid }); return; }
     sash(fit, a, z, f, top, { width: plain ? 0.036 : 0.046, z: mid - 0.003, deep: 0.034, grid });
     const latch = i % 2 === 0 ? z - 0.02 : a + 0.02;
     catchAt(fit, latch, f + Math.min((h - 2 * f) * 0.45, Math.max(0.2, 1.25 - (hole.sill - hole.run.level.floor))), mid - 0.037);
   });
 }
-const headLevel = (y: number): Head => ({ rise: 0, at: () => y, inset: (by) => headLevel(y - by) });
+export const headLevel = (y: number): Head => ({ rise: 0, at: () => y, inset: (by) => headLevel(y - by) });
 
 /** Glass from the floor up, in a slim frame. */
 function glassWall(fit: Fit): void {
-  const { w, h, head, mid, hole } = fit, grid = hole.opening?.grid ?? 'none', f = 0.045, post = 0.05, lights = span(Math.max(1, Math.round(w / 1.3 - 0.08)), -w / 2 + f, w / 2 - f, post), split = METRIC.doorHeight - (hole.sill - hole.run.level.floor), divided = h > TALL - 0.06 && head.rise === 0 && w > 0.9;
+  const { w, h, head, mid, hole } = fit, grid = hole.opening?.grid ?? 'none', f = 0.045, post = 0.05, told = panesOf(fit), lights = span(told ?? Math.max(1, Math.round(w / 1.3 - 0.08)), -w / 2 + f, w / 2 - f, post), split = METRIC.doorHeight - (hole.sill - hole.run.level.floor), divided = !told && h > TALL - 0.06 && head.rise === 0 && w > 0.9;
   frameHole(fit, f, { deep: 0.055 });
   lights.forEach(([a, z], i) => {
     if (i > 0) division(fit, a - post, a, f, head.inset(f).at(a), true, 0.052);
@@ -112,10 +127,12 @@ function slider(fit: Fit): void {
 }
 
 const near = ({ sill }: WallHole, y: number): boolean => Math.abs(y - sill) < 0.6;
+/** A place on the ground just outside a hole. */
+const before = ({ run, at }: WallHole): [number, number] => { const [x, , z] = wallPoint(run, at, 0, WALL_OUT + 0.4); return [x, z]; };
 /** Whether a door high up has nothing to step out on: no deck, stairs or balcony at its foot, and no roof that is there to be out on. */
 export function overDrop(house: House, hole: WallHole): boolean {
   const { run, at, w, sill } = hole;
-  if (hole.beyond || hole.entry || sill < house.grade + 1 || (hole.kind !== 'slider' && (hole.kind !== 'door' || leafOf(hole) === 'none'))) return false;
+  if (hole.beyond || hole.entry || sill < house.landAt(...before(hole)) + 1 || (hole.kind !== 'slider' && (hole.kind !== 'door' || leafOf(hole) === 'none'))) return false;
   const decks = (house.spec.features ?? []).flatMap((f) => ((f.type === 'balcony' || f.type === 'terrace' || f.type === 'loggia') && f.level === run.level.id ? [f] : []));
   return [-0.3, 0, 0.3].every((u) => {
     const t = at + u * w, [x, , z] = wallPoint(run, t, 0, WALL_OUT + 0.4);
@@ -148,9 +165,11 @@ export function fillHole(house: House, outside: Outside, hole: WallHole): void {
 /** Everything in a hole that is no door. */
 function closeHole(fit: Fit, outside: Outside): void {
   const { house, hole } = fit, { kind } = hole;
+  if (isRound(hole)) { roundWindow(fit, outside); return; }
+  if (hole.turns) { cornerWindow(fit, outside); return; }
   lineHole(fit, outside, true);
   sillOutside(fit); sillInside(fit, true);
-  inFrame(fit, () => { if (kind === 'garage') hangGarage(fit); else if (kind === 'slider') slider(fit); else if (kind === 'glass') glassWall(fit); else window(fit); });
+  inFrame(fit, () => { if (kind === 'garage') hangGarage(fit); else if (kind === 'slider') (hole.opening?.folding ? foldingWall : slider)(fit); else if (kind === 'glass') glassWall(fit); else window(fit); });
   if (cased(house, hole)) casing(fit, 'in', kind === 'window' ? 0 : hole.sill - hole.run.level.floor);
   if (hole.beyond) casing(fit, 'out');
   blind(fit);

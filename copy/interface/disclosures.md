@@ -154,7 +154,7 @@
 
 ### hub-firstparty
 
-- **[Approved wording](../shared.md#hub-firstparty-text)** First-party apps on the Hub include Companion Memory, Hermes for messaging, OpenClaw for browser automation and Photo Time Machine.
+- **[Approved wording](../shared.md#hub-firstparty-text)** First-party apps on the Hub include Companion Memory, Hermes for messaging and OpenClaw for browser automation.
 
 ### hub-third-party-text-only
 

@@ -1,0 +1,424 @@
+{
+ "format": "act/v1",
+ "place": "modernhouse-nora",
+ "title": "Nearly",
+ "cast": {
+  "parisa": {
+   "name": "Parisa",
+   "role": {
+    "title": "Registrar of births, deaths and marriages",
+    "at": "The register office at Sandover, first floor, a room with two doors",
+    "since": "Fifteen years",
+    "week": "Monday to Thursday births from nine until half past ten, then deaths until lunch, by different doors, so that nobody has to meet anybody. In the afternoon people give notice that they want to marry: full names, please. On Fridays and Saturdays up to five weddings, twenty minutes each. For the large ones Eamon of Posy & Pail hangs the ceiling the evening before. On the last Monday of the month she fills the ink. Every third weekend she has the emergency telephone, for couples who cannot wait.",
+    "tools": [
+     "a fountain pen with a gold nib",
+     "ink that goes on blue and turns black",
+     "blotting paper",
+     "a spare ring on a ribbon",
+     "handkerchiefs in two sizes",
+     "a footstool for short witnesses"
+    ],
+    "people": "Above her there is a superintendent who likes totals. Since January she has been training Lionel, who has everything one needs for the work except colour in his face.",
+    "hard": "The minutes after half past ten. The last birth goes out by one door, the first death comes in by the other, and in between she washes her hands.",
+    "proud": "She has never spelt a name wrong. Once she drove back to the office at night because of an accent."
+   },
+   "about": "Writes down who has come, who has gone, and who is staying.",
+   "body": "f09"
+  },
+  "kian": {
+   "name": "Kian",
+   "role": {
+    "title": "Guitar maker, and mender of every school violin in the county",
+    "at": "The brick room behind the pavilion, which used to be a wash house",
+    "since": "Fifteen years, eighty-eight guitars out of the house",
+    "week": "Up at ten to six, read the dial, wet the sponge, warm the glue. Until one o’clock wood, in the afternoon repairs, on Mondays orders. On Tuesdays after five he thinks that nobody is at home, and plays on the deck. On Wednesdays he cuts the songs for Friday and Saturday. In August no guitars at all: for four weeks the violins of every school in the county hang on the washing line, sixty-three of them, and before the first of September each of them must be able to bear a child.",
+    "tools": [
+     "sixty clamps",
+     "hot glue in an egg cup",
+     "a bending iron",
+     "a knife made from a saw blade",
+     "a tuning fork",
+     "a wet sponge in a soap dish",
+     "felt slippers"
+    ],
+    "people": "Nobody is above him. Six people a year are waiting for a guitar, some of them for the second year, and he sends them pictures of wood.",
+    "hard": "Putting the strings on. Until then it could still have been the best one.",
+    "proud": "Number nineteen. Somebody has played it in a kitchen every evening for ten years, and there is a hole where the thumb goes."
+   },
+   "about": "Builds six guitars a year, and none of them is finished.",
+   "body": "m07"
+  },
+  "lionel": {
+   "name": "Lionel",
+   "role": "is learning to be Parisa's deputy",
+   "about": "Has married the two of them on many Thursdays, up to the last sentence.",
+   "body": "m01"
+  }
+ },
+ "scenes": [
+  {
+   "id": "somebody-is-in",
+   "title": "Somebody is in",
+   "when": "21:15",
+   "room": "Brick room",
+   "outcome": "The guitar hangs from the beam again. It is nearly finished, as it has been for six years.",
+   "start": {
+    "kian": {
+     "at": "workbench"
+    },
+    "parisa": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "parisa",
+       "does": "comes in",
+       "to": "chest",
+       "says": "It has been hanging from that beam for six years. It is finished, Kian."
+      },
+      {
+       "who": "kian",
+       "does": "looks at",
+       "at": "parisa"
+      }
+     ]
+    },
+    {
+     "who": "kian",
+     "says": "The varnish is missing. And the strings. And then it has to get used to it.",
+     "to": "parisa"
+    },
+    {
+     "who": "parisa",
+     "says": "To what?",
+     "to": "kian"
+    },
+    {
+     "who": "kian",
+     "says": "To being one.",
+     "to": "parisa"
+    },
+    {
+     "who": "parisa",
+     "does": "looks at",
+     "at": "old-beam",
+     "says": "The back of it was my grandmother’s front door. It still has the keyhole."
+    },
+    {
+     "wait": 1.4
+    },
+    {
+     "who": "kian",
+     "does": "goes to",
+     "to": "parisa",
+     "says": "What do you see?"
+    },
+    {
+     "who": "parisa",
+     "says": "An eye. There is somebody at home.",
+     "to": "kian"
+    },
+    {
+     "ask": "What does Parisa say next?",
+     "answers": [
+      {
+       "answer": "Full name, please",
+       "steps": [
+        {
+         "who": "parisa",
+         "says": "Full name, please."
+        },
+        {
+         "who": "kian",
+         "says": "Is that a question?"
+        },
+        {
+         "who": "parisa",
+         "says": "It is always the first one."
+        },
+        {
+         "who": "kian",
+         "does": "nods"
+        }
+       ],
+       "outcome": "He has given his full name. It is the first form in this house that he has finished."
+      },
+      {
+       "answer": "That it can hang there another year",
+       "steps": [
+        {
+         "who": "parisa",
+         "says": "Then it hangs there for another year."
+        },
+        {
+         "who": "kian",
+         "says": "You are not cross?"
+        },
+        {
+         "who": "parisa",
+         "says": "I am a registrar. I write down who is staying."
+        },
+        {
+         "who": "kian",
+         "says": "Nearly everybody."
+        }
+       ],
+       "outcome": "It hangs. But somebody has bought strings, and put them where he looks for his keys."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delivered-not-finished",
+   "title": "Delivered, not finished",
+   "when": "20:30",
+   "room": "Files",
+   "app": "invio",
+   "service": "FreshBooks",
+   "outcome": "Seven guitars have their invoices, and in one of the boxes there is an honest word.",
+   "things": {
+    "list": {
+     "is": "guitars that have left the house, by date",
+     "like": "tablet",
+     "with": "parisa"
+    }
+   },
+   "start": {
+    "parisa": {
+     "at": "desk",
+     "sits": true
+    },
+    "kian": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "parisa",
+       "says": "Seven guitars have left this house, and you have never sent an invoice for one of them."
+      },
+      {
+       "who": "kian",
+       "does": "comes in",
+       "to": "parisa"
+      }
+     ]
+    },
+    {
+     "who": "kian",
+     "says": "I wanted to see how they develop."
+    },
+    {
+     "who": "parisa",
+     "says": "One of them has been developing for four years. In Stonebeck."
+    },
+    {
+     "who": "kian",
+     "says": "How is it?"
+    },
+    {
+     "who": "parisa",
+     "does": "shows",
+     "what": "list",
+     "to": "kian",
+     "says": "He does not know that it is his. Look, there is a box: date of completion."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "kian",
+     "says": "I have to see to the glue."
+    },
+    {
+     "who": "parisa",
+     "says": "The glue can wait. What do I put in the box?"
+    },
+    {
+     "ask": "What goes in the box for completion?",
+     "answers": [
+      {
+       "answer": "Delivered",
+       "steps": [
+        {
+         "who": "kian",
+         "says": "Put: delivered."
+        },
+        {
+         "who": "parisa",
+         "says": "That is not what it asks."
+        },
+        {
+         "who": "kian",
+         "says": "It is as far as I can go."
+        },
+        {
+         "who": "parisa",
+         "does": "nods"
+        }
+       ],
+       "outcome": "In the box it says delivered. That is true, and nobody had to lie."
+      },
+      {
+       "answer": "The date, and he looks away",
+       "steps": [
+        {
+         "who": "parisa",
+         "says": "I will put the dates in. You look out of the window."
+        },
+        {
+         "who": "kian",
+         "says": "All seven?"
+        },
+        {
+         "who": "parisa",
+         "says": "They are playing on them, Kian. In front of people."
+        },
+        {
+         "who": "kian",
+         "says": "Then they must be nearly right."
+        }
+       ],
+       "outcome": "There are seven dates in seven boxes. At the last of them he went out of the room."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "he-stops-there",
+   "title": "The thirty-eighth time",
+   "when": "19:30",
+   "room": "Kitchen",
+   "outcome": "He has said everything but the last sentence. That one is for Monday.",
+   "things": {
+    "form": {
+     "is": "a form with two full names on it",
+     "like": "paper",
+     "with": "lionel"
+    }
+   },
+   "start": {
+    "lionel": {
+     "at": "table"
+    },
+    "parisa": {
+     "behind": "way in"
+    },
+    "kian": {
+     "behind": "way in"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "lionel",
+       "does": "looks at",
+       "at": "parisa",
+       "says": "From the front door, please. Twenty-two steps, and slowly."
+      },
+      {
+       "who": "parisa",
+       "does": "comes in",
+       "to": "table"
+      },
+      {
+       "who": "kian",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "kian",
+     "says": "It is the thirty-eighth time, Lionel. We know the way.",
+     "to": "lionel"
+    },
+    {
+     "who": "lionel",
+     "does": "reads",
+     "what": "form",
+     "says": "The names are right. The curtain ring is on the right finger. You have both said yes. Then I hereby"
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "who": "parisa",
+     "says": "You stopped.",
+     "to": "lionel"
+    },
+    {
+     "who": "lionel",
+     "says": "From habit. If I say the last one, it might count.",
+     "to": "parisa"
+    },
+    {
+     "who": "kian",
+     "says": "One can hear the stew.",
+     "to": "parisa"
+    },
+    {
+     "who": "parisa",
+     "says": "On Monday, Lionel. At twenty to nine.",
+     "to": "lionel"
+    },
+    {
+     "ask": "What does Lionel do with the last sentence?",
+     "answers": [
+      {
+       "answer": "He practises it in the car",
+       "steps": [
+        {
+         "who": "lionel",
+         "says": "May I practise it in the car? Alone?",
+         "to": "parisa"
+        },
+        {
+         "who": "parisa",
+         "says": "With the windows shut.",
+         "to": "lionel"
+        },
+        {
+         "who": "kian",
+         "does": "nods"
+        }
+       ],
+       "outcome": "Lionel says it all the way home. Nobody hears it, so nobody is married."
+      },
+      {
+       "answer": "He gives Parisa the form",
+       "steps": [
+        {
+         "who": "lionel",
+         "does": "hands over",
+         "what": "form",
+         "to": "parisa",
+         "says": "Then you keep it until Monday. I know where I stopped."
+        },
+        {
+         "who": "parisa",
+         "says": "There is a line free at the bottom.",
+         "to": "lionel"
+        },
+        {
+         "who": "lionel",
+         "says": "That one I leave free.",
+         "to": "parisa"
+        }
+       ],
+       "outcome": "The form lies on the kitchen table until Monday, and one line on it is free."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

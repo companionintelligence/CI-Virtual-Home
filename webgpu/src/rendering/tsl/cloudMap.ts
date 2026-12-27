@@ -2,11 +2,12 @@ import {
   ClampToEdgeWrapping, Color, CustomBlending, HalfFloatType, LinearFilter, NoBlending, NodeMaterial, OneFactor, QuadMesh, RenderTarget, RepeatWrapping, Vector2, Vector3,
   type Blending, type CubeTexture, type Node, type NodeFrame, type RenderTarget3D, type TextureNode, type WebGPURenderer,
 } from 'three/webgpu';
-import { Break, Fn, If, Loop, asin, atan, cos, cubeTexture, dot, exp, float, floor, fract, ivec2, max, min, mix, mod, pow, select, sin, smoothstep, sqrt, texture, textureLoad, texture3D, uniform, uv, vec2, vec3, vec4 } from 'three/tsl';
+import { Break, Fn, If, Loop, asin, atan, cos, cubeTexture, dot, exp, float, floor, fract, ivec2, max, min, mix, mod, pow, select, sin, smoothstep, sqrt, textureLoad, texture3D, uniform, uv, vec2, vec3, vec4 } from 'three/tsl';
 import type { Disposable } from '../../core/ResourceScope';
 import { FIELD_SIZE, FIELD_SPAN, arrangeClouds, cloudField } from './cloudField';
 import { createCloudNoise } from './cloudNoise';
 import { createCloudShapes, shapeDistance } from './cloudShapes';
+import { placed } from './placed';
 
 type F = Node<'float'>; type V2 = Node<'vec2'>; type V3 = Node<'vec3'>; type V4 = Node<'vec4'>;
 
@@ -113,8 +114,8 @@ export class CloudMap implements Disposable {
     this.fine = [sheet(width), sheet(width)];
     this.rough = sheet(width / 2);
     this.shown = this.next = this.fine[0];
-    this.shownMap = texture(this.shown.target.texture) as unknown as TextureNode;
-    this.nextMap = texture(this.next.target.texture) as unknown as TextureNode;
+    this.shownMap = placed(this.shown.target.texture);
+    this.nextMap = placed(this.next.target.texture);
     const picture = this.look(skyDirection(uv().add(this.inner) as unknown as V2)).mul(this.share), quad = (blending: Blending): QuadMesh => {
       const material = new NodeMaterial();
       material.name = 'clouds';

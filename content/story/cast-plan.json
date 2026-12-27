@@ -1,7 +1,7 @@
 {
  "v": 1,
  "generated": "2026-10-22",
- "note": "Authored casting for the persona homes: the 30 houses, and since 2026-10-22 the six apartments, cast in the story v3 rules (reference/story/personas.md). Names, places and companion names are invented and reserved here so the fleet's uniqueness rules hold by design; a writer may change one if it stays unique (cast-lint keeps the reservation). Everything derived from the house files (rooms, roles, Core room, anchors) is produced by scripts/story/build-casting.mts into content/story/casting.json: never edit that file by hand.",
+ "note": "Authored casting for the persona homes: the 30 houses, and since 2026-10-22 the six apartments, cast in the story v3 rules (reference/story/personas.md). Names, places and companion names are invented and reserved here so the fleet's uniqueness rules hold by design; a writer may change one if it stays unique (cast-lint keeps the reservation). Everything derived from the house files (rooms, roles, Core room, anchors) is produced by scripts/story/build-casting.mts into content/story/casting.json: never edit that file by hand. The list `apart` has the household whose home is designed in the WebGPU program (webgpu/src/scene/homes) and has no file in content/houses: its entry also says what the others read from their house file and from content/families, which are the rooms, the address, and the runtime and the voice of a companion.",
  "households": {"solo-or-couple": "Solo, couple, no children at home", "young-family": "Young family (children under 13)", "older-kids": "Teens or adult children at home", "grandparents": "Grandparents and grandchildren"},
  "retiredSlugs": ["lindqvist-abara", "vance-takahashi", "nowak-pillai", "dufresne", "oyelaran-brandt", "castellanos", "whitlock-mensah", "eriksen-bautista", "kowalczyk-ferreira", "ashworth", "nakamura-oduya", "ibarra-holm", "karimi-santos", "delgado-park", "chowdhury-osei", "aguirre-lund", "okonkwo-reid", "tran-mcallister", "papadakis-roy", "vasquez-nilsen", "bellamy-nwosu", "ferrante-oyelowo", "adeyemi-castro", "keane", "mbeki-fontaine", "lacroix-adebayo", "ramos-whitfield", "yilmaz-hartmann", "mahlangu-engstrom", "ochieng-sorensen"],
  "homesWithoutFamily": {},
@@ -95,7 +95,7 @@
    "signatureApps": ["ci-hermes", "akaunting", "paperless", "gitea", "steam-headless", "anything-llm", "wingfit"],
    "beatApps": {"iot": "frigate", "food": "homehub"},
    "members": [
-    {"id": "folake", "name": "Folake", "age": 47, "role": "parent", "archetype": "organiser", "work": "bookkeeper with her own practice", "room": "Living", "sleepsIn": "Primary Bedroom", "roomLabel": "Living room", "companion": "Marlow"},
+    {"id": "folake", "name": "Folake", "age": 47, "role": "parent", "archetype": "organiser", "work": "bookkeeper with her own practice", "room": "Living", "sleepsIn": "Primary Bedroom", "roomLabel": "Living room", "companion": "Quorum"},
     {"id": "kunle", "name": "Kunle", "age": 49, "role": "parent", "archetype": "builder", "work": "firmware contractor", "room": "Garage", "sleepsIn": "Primary Bedroom", "companion": "Tilly"},
     {"id": "tobi", "name": "Tobi", "age": 17, "role": "teen", "archetype": "gamer", "work": "sixth form", "room": "Loft Bedroom", "sleepsIn": "Loft Bedroom"},
     {"id": "ife", "name": "Ife", "age": 15, "role": "teen", "archetype": "learner", "work": "secondary school", "room": "Green Bedroom", "sleepsIn": "Green Bedroom"}
@@ -116,7 +116,7 @@
    "signatureApps": ["ci-hermes", "libreoffice", "yuvomi", "jupyterlab", "steam-headless", "obsidian", "pi-hole"],
    "members": [
     {"id": "eszter", "name": "Eszter", "age": 49, "role": "parent", "archetype": "organiser", "work": "school business manager", "room": "Salon", "sleepsIn": "Primary Suite", "companion": "Basil"},
-    {"id": "gabor", "name": "Gabor", "age": 51, "role": "parent", "archetype": "builder", "work": "embedded software engineer", "room": "Games Den", "sleepsIn": "Primary Suite", "companion": "Sorrel"},
+    {"id": "gabor", "name": "Gabor", "age": 51, "role": "parent", "archetype": "builder", "work": "embedded software engineer", "room": "Games Den", "sleepsIn": "Primary Suite", "companion": "Backstroke"},
     {"id": "bence", "name": "Bence", "age": 16, "role": "teen", "archetype": "gamer", "work": "secondary school", "room": "TV Room", "sleepsIn": "East Bedroom"},
     {"id": "reka", "name": "Reka", "age": 13, "role": "teen", "archetype": "learner", "work": "secondary school", "room": "West Bedroom", "sleepsIn": "West Bedroom"}
    ]
@@ -138,7 +138,7 @@
    "beatApps": {"iot": "uptime-kuma", "food": "homehub"},
    "members": [
     {"id": "dalia", "name": "Dalia", "age": 46, "role": "parent", "archetype": "organiser", "work": "runs a visualisation studio", "room": "Den", "sleepsIn": "Primary Suite", "companion": "Pippin"},
-    {"id": "samir", "name": "Samir", "age": 48, "role": "parent", "archetype": "builder", "work": "technical lead at the studio", "room": "Lounge", "sleepsIn": "Primary Suite", "companion": "Nutmeg"},
+    {"id": "samir", "name": "Samir", "age": 48, "role": "parent", "archetype": "builder", "work": "technical lead at the studio", "room": "Lounge", "sleepsIn": "Primary Suite", "companion": "Belfry"},
     {"id": "yasmin", "name": "Yasmin", "age": 20, "role": "adult-child", "archetype": "learner", "work": "university student", "room": "Bedroom Two", "sleepsIn": "Bedroom Two"}
    ]
   },
@@ -179,7 +179,7 @@
    "signatureApps": ["ci-memory", "vikunja", "cryptpad", "gitea", "jupyterlab", "photoprism", "home-assistant"],
    "beatApps": {"food": "kitchenowl"},
    "members": [
-    {"id": "hana", "name": "Hana", "age": 49, "role": "parent", "archetype": "organiser", "work": "hospital operations manager", "room": "Den", "sleepsIn": "Primary Bedroom", "companion": "Fennel"},
+    {"id": "hana", "name": "Hana", "age": 49, "role": "parent", "archetype": "organiser", "work": "hospital operations manager", "room": "Den", "sleepsIn": "Primary Bedroom", "companion": "Baton"},
     {"id": "dawit", "name": "Dawit", "age": 51, "role": "parent", "archetype": "builder", "work": "systems engineer", "room": "Kitchen", "sleepsIn": "Primary Bedroom", "companion": "Bramble"},
     {"id": "selam", "name": "Selam", "age": 15, "role": "teen", "archetype": "learner", "work": "secondary school", "room": "Reading Loft", "sleepsIn": "Reading Loft"},
     {"id": "bruk", "name": "Bruk", "age": 19, "role": "adult-child", "archetype": "maker", "work": "photography student", "room": "Living Salon", "sleepsIn": "Bedroom Two"}
@@ -241,7 +241,7 @@
    "signatureApps": ["ci-openclaw", "homehub", "vaultwarden", "gitea", "excalidraw", "libretranslate", "pairdrop"],
    "beatApps": {"iot": "ntfy"},
    "members": [
-    {"id": "linh", "name": "Linh", "age": 39, "role": "parent", "archetype": "organiser", "work": "hospital scheduler", "room": "Kitchen & Dining", "sleepsIn": "Primary Bedroom", "companion": "Cricket"},
+    {"id": "linh", "name": "Linh", "age": 39, "role": "parent", "archetype": "organiser", "work": "hospital scheduler", "room": "Kitchen & Dining", "sleepsIn": "Primary Bedroom", "companion": "Mitten"},
     {"id": "duc", "name": "Duc", "age": 41, "role": "parent", "archetype": "builder", "work": "cloud engineer", "room": "Garage & Utility", "sleepsIn": "Primary Bedroom", "companion": "Ember"},
     {"id": "mai", "name": "Mai", "age": 11, "role": "child", "archetype": "learner", "work": "primary school", "room": "Kids' Room", "sleepsIn": "Kids' Room"},
     {"id": "bao", "name": "Bao", "age": 8, "role": "child", "archetype": "maker", "work": "primary school", "room": "Kids' Room", "sleepsIn": "Kids' Room"}
@@ -382,8 +382,8 @@
    "signatureApps": ["ci-hermes", "kimai", "joplin", "forgejo", "jellyfin", "booklore", "frigate"],
    "beatApps": {"food": "yuvomi"},
    "members": [
-    {"id": "araxi", "name": "Araxi", "age": 67, "role": "grandparent", "archetype": "organiser", "work": "retired teacher, runs the parish newsletter", "room": "Study", "sleepsIn": "Primary Bedroom", "companion": "Saffron"},
-    {"id": "hagop", "name": "Hagop", "age": 70, "role": "grandparent", "archetype": "builder", "work": "retired developer, two consulting clients", "room": "Family Room", "sleepsIn": "Primary Bedroom", "companion": "Walnut"},
+    {"id": "araxi", "name": "Araxi", "age": 67, "role": "grandparent", "archetype": "organiser", "work": "retired teacher, runs the parish newsletter", "room": "Study", "sleepsIn": "Primary Bedroom", "companion": "Retort"},
+    {"id": "hagop", "name": "Hagop", "age": 70, "role": "grandparent", "archetype": "builder", "work": "retired developer, two consulting clients", "room": "Family Room", "sleepsIn": "Primary Bedroom", "companion": "Strop"},
     {"id": "nare", "name": "Nare", "age": 11, "role": "child", "archetype": "learner", "work": "primary school", "room": "Guest Bedroom", "sleepsIn": "Guest Bedroom"}
    ]
   },
@@ -441,9 +441,9 @@
    "care": "Three generations of family photographs stay on one Core.",
    "signatureApps": ["ci-hermes", "homehub", "navidrome", "gitea", "immich", "kokoro", "frigate"],
    "members": [
-    {"id": "yoshiko", "name": "Yoshiko", "age": 67, "role": "grandparent", "archetype": "host", "work": "cooks for the whole house", "room": "Kitchen", "sleepsIn": "Primary Suite", "companion": "Cinnamon"},
-    {"id": "haruo", "name": "Haruo", "age": 70, "role": "grandparent", "archetype": "maker", "work": "retired surveyor, keeps a record collection", "room": "Family Room", "sleepsIn": "Primary Suite", "companion": "Sesame"},
-    {"id": "emi", "name": "Emi", "age": 38, "role": "parent", "archetype": "builder", "work": "backend developer, remote", "room": "Bedroom Two", "sleepsIn": "Bedroom Two", "companion": "Chestnut"},
+    {"id": "yoshiko", "name": "Yoshiko", "age": 67, "role": "grandparent", "archetype": "host", "work": "cooks for the whole house", "room": "Kitchen", "sleepsIn": "Primary Suite", "companion": "Jumpseat"},
+    {"id": "haruo", "name": "Haruo", "age": 70, "role": "grandparent", "archetype": "maker", "work": "retired surveyor, keeps a record collection", "room": "Family Room", "sleepsIn": "Primary Suite", "companion": "Legend"},
+    {"id": "emi", "name": "Emi", "age": 38, "role": "parent", "archetype": "builder", "work": "backend developer, remote", "room": "Bedroom Two", "sleepsIn": "Bedroom Two", "companion": "Elbow"},
     {"id": "kenji", "name": "Kenji", "age": 9, "role": "child", "archetype": "learner", "work": "primary school", "room": "Bedroom Three", "sleepsIn": "Bedroom Three"},
     {"id": "sora", "name": "Sora", "age": 0, "role": "baby", "archetype": null, "room": "Nursery", "sleepsIn": "Nursery"}
    ]
@@ -484,8 +484,8 @@
    "signatureApps": ["ci-hermes", "ci-planning", "opnform", "navidrome", "audiomass", "baikal", "vaultwarden"],
    "beatApps": {"iot": "ntfy", "food": "homehub"},
    "members": [
-    {"id": "parisa", "name": "Parisa", "age": 41, "role": "partner", "archetype": "organiser", "work": "runs an online music school", "room": "Desk Hall", "sleepsIn": "Primary Bedroom", "companion": "Quince"},
-    {"id": "kian", "name": "Kian", "age": 43, "role": "partner", "archetype": "maker", "work": "guitarist and teacher", "room": "Primary Bedroom", "sleepsIn": "Primary Bedroom", "companion": "Plum"}
+    {"id": "parisa", "name": "Parisa", "age": 41, "role": "partner", "archetype": "organiser", "work": "runs an online music school", "room": "Desk Hall", "sleepsIn": "Primary Bedroom", "companion": "Witness"},
+    {"id": "kian", "name": "Kian", "age": 43, "role": "partner", "archetype": "maker", "work": "guitarist and teacher", "room": "Primary Bedroom", "sleepsIn": "Primary Bedroom", "companion": "Fret"}
    ]
   },
   {
@@ -544,7 +544,7 @@
    "signatureApps": ["ci-openclaw", "ci-planning", "planka", "forgejo", "open-webui", "tldraw", "jellyfin"],
    "beatApps": {"iot": "uptime-kuma", "food": "grocy"},
    "members": [
-    {"id": "ananya", "name": "Ananya", "age": 40, "role": "partner", "archetype": "organiser", "work": "runs a product design studio", "room": "Living Room", "sleepsIn": "Primary Bedroom", "companion": "Sorbet"},
+    {"id": "ananya", "name": "Ananya", "age": 40, "role": "partner", "archetype": "organiser", "work": "runs a product design studio", "room": "Living Room", "sleepsIn": "Primary Bedroom", "companion": "Spoilsport"},
     {"id": "rohan", "name": "Rohan", "age": 42, "role": "partner", "archetype": "builder", "work": "indie software developer", "room": "Stair Study", "sleepsIn": "Primary Bedroom", "companion": "Nibs"}
    ]
   },
@@ -586,7 +586,7 @@
    "beatApps": {"iot": "glasshome", "food": "grocy"},
    "members": [
     {"id": "malia", "name": "Malia", "age": 44, "role": "partner", "archetype": "maker", "work": "botanical illustrator", "room": "Sunroom", "sleepsIn": null, "companion": "Marigold"},
-    {"id": "sione", "name": "Sione", "age": 46, "role": "partner", "archetype": "builder", "work": "freelance web developer", "room": "Study", "sleepsIn": null, "companion": "Chai"}
+    {"id": "sione", "name": "Sione", "age": 46, "role": "partner", "archetype": "builder", "work": "freelance web developer", "room": "Study", "sleepsIn": null, "companion": "Canopy"}
    ]
   },
   {
@@ -604,8 +604,8 @@
    "signatureApps": ["ci-hermes", "immich", "jellyfin", "home-assistant", "hortusfox", "airtrail", "firefly-iii"],
    "beatApps": {"food": "kitchenowl", "privacy": "vaultwarden"},
    "members": [
-    {"id": "harpreet", "name": "Harpreet", "age": 61, "role": "partner", "archetype": "host", "work": "retired electrician, hosts and cooks for friends", "room": "Kitchen", "sleepsIn": "Primary Suite", "companion": "Cardamom"},
-    {"id": "jaswinder", "name": "Jaswinder", "age": 63, "role": "partner", "archetype": "organiser", "work": "retired pharmacist", "room": "Reading Lounge", "sleepsIn": "Primary Suite", "companion": "Cumin"}
+    {"id": "harpreet", "name": "Harpreet", "age": 61, "role": "partner", "archetype": "host", "work": "retired electrician, hosts and cooks for friends", "room": "Kitchen", "sleepsIn": "Primary Suite", "companion": "Dugout"},
+    {"id": "jaswinder", "name": "Jaswinder", "age": 63, "role": "partner", "archetype": "organiser", "work": "retired pharmacist", "room": "Reading Lounge", "sleepsIn": "Primary Suite", "companion": "Moraine"}
    ]
   },
   {
@@ -643,8 +643,8 @@
    "signatureApps": ["ci-memory", "penpot", "photoprism", "ghost", "baserow", "invoice-ninja", "postiz"],
    "beatApps": {"home": "jotty", "food": "grocy", "iot": "glasshome"},
    "members": [
-    {"id": "zaid", "name": "Zaid", "age": 34, "role": "partner", "archetype": "marketer", "work": "freelance marketing consultant", "room": "Living Loft", "sleepsIn": "Sleeping Platform", "companion": "Pomelo"},
-    {"id": "ximena", "name": "Ximena", "age": 37, "role": "partner", "archetype": "creative", "work": "photographer and printmaker", "room": "Desk & Workshop", "sleepsIn": "Sleeping Platform", "companion": "Cacao"}
+    {"id": "zaid", "name": "Zaid", "age": 34, "role": "partner", "archetype": "marketer", "work": "freelance marketing consultant", "room": "Living Loft", "sleepsIn": "Sleeping Platform", "companion": "Hyphen"},
+    {"id": "ximena", "name": "Ximena", "age": 37, "role": "partner", "archetype": "creative", "work": "photographer and printmaker", "room": "Desk & Workshop", "sleepsIn": "Sleeping Platform", "companion": "Squeegee"}
    ]
   },
   {
@@ -663,8 +663,8 @@
    "signatureApps": ["ci-hermes", "invoice-ninja", "obsidian", "umami", "hi-events", "twenty", "archivebox"],
    "beatApps": {"food": "homehub", "iot": "homarr", "privacy": "duplicati"},
    "members": [
-    {"id": "nasrin", "name": "Nasrin", "age": 41, "role": "partner", "archetype": "business-owner", "work": "runs a stationery shop in the building", "room": "Living Room", "sleepsIn": "Bedroom", "companion": "Sumac"},
-    {"id": "saeed", "name": "Saeed", "age": 37, "role": "partner", "archetype": "journalist", "work": "freelance reporter", "room": "Desk Nook", "sleepsIn": "Bedroom", "companion": "Barberry"}
+    {"id": "nasrin", "name": "Nasrin", "age": 41, "role": "partner", "archetype": "business-owner", "work": "runs a stationery shop in the building", "room": "Living Room", "sleepsIn": "Bedroom", "companion": "Margin"},
+    {"id": "saeed", "name": "Saeed", "age": 37, "role": "partner", "archetype": "journalist", "work": "freelance reporter", "room": "Desk Nook", "sleepsIn": "Bedroom", "companion": "Footnote"}
    ]
   },
   {
@@ -682,8 +682,8 @@
    "signatureApps": ["ci-openclaw", "linkwarden", "foldergram", "listmonk", "linkstack", "papra", "grist"],
    "beatApps": {"food": "homehub", "iot": "pi-hole"},
    "members": [
-    {"id": "lindiwe", "name": "Lindiwe", "age": 36, "role": "parent", "archetype": "marketer", "work": "marketing lead for a housing charity, remote", "room": "Study Alcove", "sleepsIn": "Primary Bedroom", "companion": "Rooibos"},
-    {"id": "matthias", "name": "Matthias", "age": 38, "role": "parent", "archetype": "journalist", "work": "feature writer", "room": "Dining Room", "sleepsIn": "Primary Bedroom", "companion": "Caraway"},
+    {"id": "lindiwe", "name": "Lindiwe", "age": 36, "role": "parent", "archetype": "marketer", "work": "marketing lead for a housing charity, remote", "room": "Study Alcove", "sleepsIn": "Primary Bedroom", "companion": "Soapbox"},
+    {"id": "matthias", "name": "Matthias", "age": 38, "role": "parent", "archetype": "journalist", "work": "feature writer", "room": "Dining Room", "sleepsIn": "Primary Bedroom", "companion": "Castor"},
     {"id": "tamsin", "name": "Tamsin", "age": 6, "role": "child", "archetype": "maker", "work": "primary school", "room": "Kids' Room", "sleepsIn": "Kids' Room"}
    ]
   },
@@ -703,8 +703,8 @@
    "signatureApps": ["ci-hermes", "nextcloud", "grist", "steam-headless", "libretranslate", "papra", "stirling-pdf"],
    "beatApps": {"home": "bookstack", "food": "kitchenowl", "iot": "uptime-kuma"},
    "members": [
-    {"id": "esperanza", "name": "Esperanza", "age": 47, "role": "parent", "archetype": "lawyer", "work": "family-law solicitor with her own practice", "room": "Office", "sleepsIn": "Primary Suite", "companion": "Paprika"},
-    {"id": "takumi", "name": "Takumi", "age": 45, "role": "parent", "archetype": "business-owner", "work": "runs the bike shop in the building", "room": "Library Nook", "sleepsIn": "Primary Suite", "companion": "Matcha"},
+    {"id": "esperanza", "name": "Esperanza", "age": 47, "role": "parent", "archetype": "lawyer", "work": "family-law solicitor with her own practice", "room": "Office", "sleepsIn": "Primary Suite", "companion": "Proviso"},
+    {"id": "takumi", "name": "Takumi", "age": 45, "role": "parent", "archetype": "business-owner", "work": "runs the bike shop in the building", "room": "Library Nook", "sleepsIn": "Primary Suite", "companion": "Mudguard"},
     {"id": "anouk", "name": "Anouk", "age": 16, "role": "teen", "archetype": "gamer", "work": "sixth form", "room": "Living Room", "sleepsIn": "Bedroom Two"},
     {"id": "yara", "name": "Yara", "age": 14, "role": "teen", "archetype": "learner", "work": "secondary school", "room": "Bedroom Three", "sleepsIn": "Bedroom Three"}
    ]
@@ -724,8 +724,8 @@
    "signatureApps": ["ci-memory", "nextcloud", "koodo-reader", "kitchenowl", "docuseal", "cryptgeon", "vaultwarden"],
    "beatApps": {"iot": "frigate"},
    "members": [
-    {"id": "wilfred", "name": "Wilfred", "age": 67, "role": "grandparent", "archetype": "lawyer", "work": "retired solicitor, still advises two clients", "room": "Study", "sleepsIn": "Primary Bedroom", "companion": "Tamarind"},
-    {"id": "anwen", "name": "Anwen", "age": 65, "role": "grandparent", "archetype": "host", "work": "cooks and keeps the terrace", "room": "Kitchen", "sleepsIn": "Primary Bedroom", "companion": "Fenugreek"},
+    {"id": "wilfred", "name": "Wilfred", "age": 67, "role": "grandparent", "archetype": "lawyer", "work": "retired solicitor, still advises two clients", "room": "Study", "sleepsIn": "Primary Bedroom", "companion": "Smudge"},
+    {"id": "anwen", "name": "Anwen", "age": 65, "role": "grandparent", "archetype": "host", "work": "cooks and keeps the terrace", "room": "Kitchen", "sleepsIn": "Primary Bedroom", "companion": "Ballast"},
     {"id": "petra", "name": "Petra", "age": 9, "role": "child", "archetype": "learner", "work": "primary school", "room": "Grandchild's Bedroom", "sleepsIn": "Grandchild's Bedroom"}
    ]
   },
@@ -744,10 +744,35 @@
    "signatureApps": ["ci-openclaw", "libretranslate", "n8n", "steam-headless", "forgejo", "libreoffice", "readeck"],
    "beatApps": {"home": "donetick", "food": "grocy", "iot": "pi-hole"},
    "members": [
-    {"id": "fernanda", "name": "Fernanda", "age": 44, "role": "parent", "archetype": "educator", "work": "secondary school teacher", "room": "Kitchen & Dining", "sleepsIn": "Primary Bedroom", "companion": "Clove"},
-    {"id": "chike", "name": "Chike", "age": 42, "role": "parent", "archetype": "builder", "work": "backend developer, remote", "room": "Study Landing", "sleepsIn": "Primary Bedroom", "companion": "Cassia"},
+    {"id": "fernanda", "name": "Fernanda", "age": 44, "role": "parent", "archetype": "educator", "work": "secondary school teacher", "room": "Kitchen & Dining", "sleepsIn": "Primary Bedroom", "companion": "Syllable"},
+    {"id": "chike", "name": "Chike", "age": 42, "role": "parent", "archetype": "builder", "work": "backend developer, remote", "room": "Study Landing", "sleepsIn": "Primary Bedroom", "companion": "Landmark"},
     {"id": "ayaan", "name": "Ayaan", "age": 13, "role": "teen", "archetype": "learner", "work": "secondary school", "room": "Bedroom Two", "sleepsIn": "Bedroom Two"},
     {"id": "dmitri", "name": "Dmitri", "age": 16, "role": "teen", "archetype": "gamer", "work": "sixth form", "room": "Living Room", "sleepsIn": "Bedroom Three"}
+   ]
+  }
+ ],
+ "apart": [
+  {
+   "slug": "sneath",
+   "house": "coastal-hillside",
+   "surname": "Sneath",
+   "place": "Kettle Head",
+   "address": {"line": "1 Lookout Lane", "place": "Kettle Head"},
+   "business": false,
+   "tenure": "owner",
+   "narrator": "v-storyteller-m",
+   "reason": "One bedroom, a study with a door that shuts, and a glass wall in front of which one person can be alone: a house that three grown siblings can only have in turns.",
+   "household_text": "Three grown siblings who inherited the house from their mother, its architect, and take turns in it, four months each. The ranger of the coast path lives in the storey below, all the year round.",
+   "care": "What they write in the house book stays on the Core, and nothing under it says who has read it.",
+   "fitNote": "The bedroom is for whoever has the house. Halima sleeps in the storey below, which the size counts and today's drawing does not show yet; until it does, she is found in the great room.",
+   "home": {"storeys": 2, "areaSqm": 264, "style": "modern", "core": {"room": "Study", "surface": "desk", "furniture": "office-desk"}, "door": "N"},
+   "signatureApps": ["ci-hermes", "ci-openclaw", "bookstack", "home-assistant", "jellyfin", "paperless", "docuseal"],
+   "beatApps": {"food": "mealie"},
+   "members": [
+    {"id": "corin", "name": "Corin", "age": 58, "role": "housemate", "archetype": "collector", "work": "demolition engineer with a firm of four", "room": "Living, dining and kitchen", "sleepsIn": "Bedroom", "companion": "Thrift", "runtime": "OpenClaw", "voice": "v-deep-m"},
+    {"id": "tilda", "name": "Tilda", "age": 54, "role": "housemate", "archetype": "housemate", "work": "ocularist, paints eyes", "room": "Living, dining and kitchen", "sleepsIn": "Bedroom"},
+    {"id": "ansel", "name": "Ansel", "age": 49, "role": "housemate", "archetype": "translator", "work": "sign-language interpreter", "room": "Living, dining and kitchen", "sleepsIn": "Bedroom"},
+    {"id": "halima", "name": "Halima", "age": 40, "role": "housemate", "archetype": "host", "work": "ranger of the coast path", "room": "Living, dining and kitchen", "sleepsIn": null, "companion": "Turnstone", "runtime": "Hermes", "voice": "v-clear-f"}
    ]
   }
  ]

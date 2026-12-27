@@ -19,14 +19,17 @@ export interface SunPosition { /** Unit vector toward the sun. +X east, +Z south
 
 const DEG = Math.PI / 180;
 /** A late-winter day at 36 degrees north: the sun sets over the ocean in the west-southwest, onto the glazed front. */
-const LATITUDE = 36 * DEG, DECLINATION = -12 * DEG;
+const LATITUDE = 36 * DEG;
+let declination = -12 * DEG;
+/** The sun of the middle of another month, 1 to 12, for whoever judges a design (scripts/look.mjs --month). The site always shows the same day. */
+export function setMonth(month: number): void { declination = -23.44 * DEG * Math.cos((30.4 * (month - 0.5) + 10) / 365 * 2 * Math.PI); }
 
 /** Where the sun stands at a local solar hour, 0-24. */
 export function sunAt(hour: number): SunPosition {
   const angle = (hour - 12) * 15 * DEG;
-  const up = Math.sin(LATITUDE) * Math.sin(DECLINATION) + Math.cos(LATITUDE) * Math.cos(DECLINATION) * Math.cos(angle);
-  const west = Math.cos(DECLINATION) * Math.sin(angle);
-  const south = Math.sin(LATITUDE) * Math.cos(DECLINATION) * Math.cos(angle) - Math.cos(LATITUDE) * Math.sin(DECLINATION);
+  const up = Math.sin(LATITUDE) * Math.sin(declination) + Math.cos(LATITUDE) * Math.cos(declination) * Math.cos(angle);
+  const west = Math.cos(declination) * Math.sin(angle);
+  const south = Math.sin(LATITUDE) * Math.cos(declination) * Math.cos(angle) - Math.cos(LATITUDE) * Math.sin(declination);
   return { direction: [-west, up, south], elevation: Math.asin(Math.min(1, Math.max(-1, up))) };
 }
 

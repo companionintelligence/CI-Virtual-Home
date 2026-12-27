@@ -1,0 +1,291 @@
+{
+ "format": "act/v1",
+ "place": "studio-loft",
+ "title": "Without measuring anything",
+ "cast": {
+  "zaid": {
+   "name": "Zaid",
+   "role": {
+    "title": "Copywriter for packets, by preference seven words",
+    "at": "The window end of the bench, a metre from the loading door",
+    "since": "Eight years, five of them on his own",
+    "week": "On Mondays he reads what the week wants: four teas, a glue, a paste against moths, Gutterfold’s packets, the disputed biscuits included. In the mornings he writes it long. In the afternoons he takes words out. On Tuesdays and Thursdays he telephones with clients, down in the yard, so that Ximena does not have to hear him being agreeable. On Fridays he writes invoices. At night, when she prints, he sits on the stairs of the platform and reads proofs with a red pencil. On Sundays he reads nothing but maps.",
+    "tools": [
+     "a red pencil",
+     "a steel ruler, because a packet has seven centimetres",
+     "scissors",
+     "a drawer of empty packets, sorted by how they open",
+     "his own thumb, for trying it out"
+    ],
+    "people": "Seven clients, of whom one rings on Sundays. And everybody who has ever stood in a kitchen in the evening with a packet and could not find the place.",
+    "hard": "Nobody notices him until it is wrong. Then they notice him very much.",
+    "proud": "The word gently. It is still on the packet."
+   },
+   "about": "Writes the words on packets, plans the job, finds the mistake.",
+   "body": "m07"
+  },
+  "ximena": {
+   "name": "Ximena",
+   "role": {
+    "title": "Screen printer for theatres, bands and strikes",
+    "at": "The glass court behind the loft, and since March the middle of the living room",
+    "since": "Sixteen years",
+    "week": "On Mondays she mixes inks. On Tuesdays she makes the screens, in the bath, with a blanket over the window. From Wednesday to Friday she prints, from ten at night until about three, when no lorries go by and the floor holds still. Theatres want two hundred, bands want eighty on credit, strikes want four hundred by tomorrow. On Saturdays she trims, packs, and lets everything down to the street on the hook. On Sundays she washes squeegees and plays records.",
+    "tools": [
+     "five squeegees, from soft to hard",
+     "a bath full of screens",
+     "an ink knife",
+     "a spirit level as long as a finger",
+     "a hair dryer",
+     "a cast iron press with a wheel"
+    ],
+    "people": "A theatre director who pays late and comes round to say so in person. Drummers. And a union secretary who rings at midnight and does not give her name, because Ximena knows her by the breathing.",
+    "hard": "A red that was right at three in the morning, and then the sun comes up.",
+    "proud": "She has never yet sent a strike away."
+   },
+   "about": "Screen printer, buyer of the press, keeper of the hook.",
+   "body": "f07"
+  },
+  "cacao": {
+   "name": "Squeegee",
+   "light": "ximena"
+  }
+ },
+ "scenes": [
+  {
+   "id": "about-a-wardrobe",
+   "title": "About the size of a wardrobe",
+   "when": "19:20",
+   "room": "Living Loft",
+   "outcome": "The press is larger than a wardrobe, and there is a tape measure in the house.",
+   "things": {
+    "photo": {
+     "is": "a picture of a man leaning on a printing press",
+     "like": "photo",
+     "with": "zaid"
+    }
+   },
+   "start": {
+    "ximena": {
+     "at": "sofa",
+     "sits": true
+    },
+    "zaid": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "ximena",
+       "says": "About the size of a wardrobe. That is what he wrote. I bought it because of the elbow."
+      },
+      {
+       "who": "zaid",
+       "does": "comes in",
+       "to": "ximena"
+      }
+     ]
+    },
+    {
+     "who": "zaid",
+     "says": "Which elbow?"
+    },
+    {
+     "who": "ximena",
+     "says": "In the picture. He leans on it with one elbow, quite relaxed."
+    },
+    {
+     "who": "zaid",
+     "does": "shows",
+     "what": "photo",
+     "to": "ximena",
+     "says": "I wrote and asked how tall the man is."
+    },
+    {
+     "who": "ximena",
+     "says": "And?"
+    },
+    {
+     "who": "zaid",
+     "says": "My grandfather was two metres four, he writes. People often ask."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "ximena",
+     "says": "It is level when I say so."
+    },
+    {
+     "who": "zaid",
+     "says": "It is not about level. It is about our door."
+    },
+    {
+     "ask": "What do they do about the door?",
+     "answers": [
+      {
+       "answer": "They measure the hoist door",
+       "steps": [
+        {
+         "who": "ximena",
+         "says": "Then it comes in where the grain came in. Through the hoist door."
+        },
+        {
+         "who": "zaid",
+         "says": "That is two metres ten."
+        },
+        {
+         "who": "ximena",
+         "says": "You see? He could even have worn a hat."
+        },
+        {
+         "who": "zaid",
+         "does": "nods"
+        }
+       ],
+       "outcome": "It fits, with a finger’s breadth on each side, and one person at the bottom who says push."
+      },
+      {
+       "answer": "They sell the wardrobe",
+       "steps": [
+        {
+         "who": "zaid",
+         "says": "If it is as large as a wardrobe, then a wardrobe has to go."
+        },
+        {
+         "who": "ximena",
+         "says": "We have only got one."
+        },
+        {
+         "who": "zaid",
+         "says": "Exactly. Your shirts have ink on them anyway."
+        },
+        {
+         "who": "ximena",
+         "says": "I will write the notice. Wardrobe, about the size of a press."
+        }
+       ],
+       "outcome": "The wardrobe is gone. Their clothes hang from a rail over the bed, and wait for March."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "three-hundred",
+   "title": "Three hundred of what?",
+   "when": "11:30",
+   "room": "Living Loft",
+   "app": "ci-openclaw",
+   "outcome": "The paper is ordered in sheets, and nobody is coming with a forklift.",
+   "things": {
+    "order": {
+     "is": "an order for paper, ready to be sent",
+     "like": "tablet",
+     "with": "zaid"
+    }
+   },
+   "start": {
+    "ximena": {
+     "at": "sofa",
+     "sits": true
+    },
+    "cacao": {
+     "at": "ximena"
+    },
+    "zaid": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "who": "zaid",
+     "does": "comes in",
+     "to": "ximena",
+     "says": "Why does it say that somebody has to be in for the forklift?"
+    },
+    {
+     "who": "ximena",
+     "says": "Which forklift? I ordered three hundred. For trying out."
+    },
+    {
+     "who": "cacao",
+     "says": "The basket is full, as arranged. I have not sent it. The page counts in reams."
+    },
+    {
+     "who": "zaid",
+     "does": "shows",
+     "what": "order",
+     "to": "ximena",
+     "says": "Three hundred reams. That is a hundred and fifty thousand sheets."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "ximena",
+     "says": "Would they fit?"
+    },
+    {
+     "who": "zaid",
+     "says": "Where?"
+    },
+    {
+     "who": "ximena",
+     "says": "I am only asking."
+    },
+    {
+     "ask": "What does Ximena order?",
+     "answers": [
+      {
+       "answer": "Sheets",
+       "steps": [
+        {
+         "who": "ximena",
+         "says": "Sheets. Three hundred sheets."
+        },
+        {
+         "who": "cacao",
+         "says": "I have changed it. It waits until you press."
+        },
+        {
+         "who": "zaid",
+         "says": "It says push. It does not say how much."
+        },
+        {
+         "who": "ximena",
+         "does": "nods"
+        }
+       ],
+       "outcome": "Three hundred sheets are on their way. She counts them herself, and there are three hundred and ten."
+      },
+      {
+       "answer": "One ream, and a very long poster",
+       "steps": [
+        {
+         "who": "ximena",
+         "says": "One ream. I make mistakes, but not so many."
+        },
+        {
+         "who": "cacao",
+         "says": "One. The forklift is no longer mentioned."
+        },
+        {
+         "who": "zaid",
+         "says": "I had already looked forward to the forklift."
+        },
+        {
+         "who": "ximena",
+         "says": "You may carry it."
+        }
+       ],
+       "outcome": "One ream is on its way. It is enough for the play, and for one mistake a day until summer."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 import type { MeshBuilder, Surface, Vec2, Vec3 } from '../../geometry/MeshBuilder';
 import { distanceToOutline } from '../../landscape/outline';
-import { buildBarrier, closes } from './barriers';
+import { raiseBarrier, closes } from './barriers';
 import type { Garden, Item } from './garden';
+import type { RiverBank } from '../parts';
 import { plainStyle } from './paving';
 import { along, gap, lengthOf, resample, toward, type Outline } from './shapes';
 import type { Site } from './neighbours';
@@ -29,9 +30,12 @@ function closure(g: Garden, { context }: World, random: Random): Partial<Item> &
 
 /** Closes the back garden along the lot line wherever nothing in the spec does, leaving gaps for ways out and the water. */
 export function closeLot(world: World): void {
+  if (world.g.house.spec.lot.open) return;
   const { g, half, front } = world, { house } = g, random = house.random('bounds'), near = Math.max(...house.levels[0]!.spec.footprint.flatMap((r) => [world.local([r.x, r.z])[1], world.local([r.x + r.w, r.z + r.d])[1]])) - 0.6;
   const walls = g.hard.filter((h) => h.kind === 'wall' && g.entries.some(({ item, i }) => i === h.i && closes(item))), ways = g.hard.filter((h) => h.kind === 'path' || h.kind === 'steps' || (h.kind === 'paving' && g.entries.some(({ item, i }) => i === h.i && item.type === 'driveway')));
   const open = (p: Vec2): boolean => !walls.some((h) => distanceToOutline(h.outline, p[0], p[1]) < 1.5) && !ways.some((h) => distanceToOutline(h.outline, p[0], p[1]) < 0.4) && !world.wet(p, 2.4 + world.strays) && !g.hard.some((h) => h.kind === 'house' && distanceToOutline(h.outline, p[0], p[1]) < 0.7);
+  // It ends at the shore of a lake that the country has.
+  const sea = house.land ? world.country?.level ?? null : null, dry = ([x, z]: Vec2): boolean => sea === null || house.landAt(x, z) > sea + 0.12;
   // Beside the house the fence starts at the front of its outermost wing and turns in to the wall there, but for a gateway.
   const rects = house.levels.filter((l) => l.floor - g.grade < 2.1).flatMap((l) => l.spec.footprint).map((r) => { const [a, c] = [world.local([r.x, r.z]), world.local([r.x + r.w, r.z + r.d])]; return { x0: Math.min(a[0], c[0]), x1: Math.max(a[0], c[0]), z0: Math.min(a[1], c[1]), z1: Math.max(a[1], c[1]) }; }).filter((r) => r.z1 - r.z0 > 1.5);
   const [west, east] = [-1, 1].map((s) => { const reach = (r: typeof rects[number]): number => (s > 0 ? r.x1 : -r.x0), wing = [...rects].sort((a, c) => reach(c) - reach(a) || c.z1 - a.z1)[0]; return { s, wall: wing ? reach(wing) : Infinity, from: wing ? Math.min(near, wing.z1 - 0.6) : near }; }) as [Flank, Flank];
@@ -40,17 +44,19 @@ export function closeLot(world: World): void {
     const line = resample([world.at(s * (wall + 0.6), from), world.at(s * x, from)], 0.3).slice(0, -2);
     return line.every((p) => !world.wet(p, 2.4 + world.strays) && !g.hard.some((h) => h.kind !== 'door' && distanceToOutline(h.outline, p[0], p[1]) < (h.kind === 'house' ? 0.15 : 0.35))) ? world.at(s * (wall + GATEWAY), from) : null;
   };
+  // Toward a view stands what one sees through.
+  const view = house.land && world.country && world.country.made.kind !== 'plain' ? world.country.to : null, toward = (side: number): boolean => { if (!view) return false; const [o, p] = [world.at(0, 0), world.at(side === 1 ? 0 : side === 0 ? -1 : 1, side === 1 ? -1 : 0)]; return (p[0] - o[0]) * view[0] + (p[1] - o[1]) * view[1] > 0.75; };
   for (const side of [0, 1, 2]) {
-    const kind = closure(g, world, random), off = kind.type === 'hedge' ? 0.3 : 0.14, x = half + off, z = -front - off, [from, to] = ([[[-x, west.from], [-x, z]], [[-x, z], [x, z]], [[x, z], [x, east.from]]] as const)[side]!;
+    const usual = closure(g, world, random), kind = toward(side) ? { type: 'fence', style: 'post-rail', h: 1.05, color: '#75624d' } as const : usual, off = kind.type === 'hedge' ? 0.3 : 0.14, x = half + off, z = -front - off, [from, to] = ([[[-x, west.from], [-x, z]], [[-x, z], [x, z]], [[x, z], [x, east.from]]] as const)[side]!;
     if (gap(from, to) < 1.5) continue;
     const points = resample([world.at(...from), world.at(...to)], 0.4);
     for (let k = 0, n = 0; k < points.length; k++) {
-      if (!open(points[k]!)) continue;
+      if (!open(points[k]!) || !dry(points[k]!)) continue;
       let end = k;
-      while (end + 1 < points.length && open(points[end + 1]!)) end++;
+      while (end + 1 < points.length && open(points[end + 1]!) && dry(points[end + 1]!)) end++;
       if (gap(points[k]!, points[end]!) > 1.4) {
         const turn = side === 1 || (side === 0 ? k > 0 : end < points.length - 1) ? null : gateway(side === 0 ? west : east, x), line = [points[k]!, points[end]!];
-        buildBarrier(g, { item: { ...kind, path: turn ? (side === 0 ? [turn, ...line] : [...line, turn]) : line } as unknown as Item, i: OWN + side * 100 + n++ });
+        raiseBarrier(g, { item: { ...kind, path: turn ? (side === 0 ? [turn, ...line] : [...line, turn]) : line } as unknown as Item, i: OWN + side * 100 + n++ });
       }
       k = end;
     }
@@ -72,6 +78,28 @@ function fringe({ g: { house }, half, front }: World, { line }: Shore): void {
   }
 }
 
+/** What is left of a line of masonry where the river has broken it: a `river-bank` lies there instead. */
+function unbroken(g: World['g'], path: readonly Vec3[]): Vec3[][] {
+  const banks = g.entries.flatMap(({ item }) => (item.type as string) === 'river-bank' ? [item as unknown as RiverBank] : []);
+  let left: Vec3[][] = [[...path]];
+  for (const { from, to } of banks) {
+    const long = gap(from, to), d: Vec2 = [(to[0] - from[0]) / long, (to[1] - from[1]) / long], along_ = (p: Vec3): number => (p[0] - from[0]) * d[0] + (p[2] - from[1]) * d[1], off = (p: Vec3): number => Math.abs((p[0] - from[0]) * -d[1] + (p[2] - from[1]) * d[0]), low = 0.6, high = long - 0.6;
+    left = left.flatMap((line) => {
+      const out: Vec3[][] = [];
+      let now: Vec3[] = [];
+      line.forEach((q, k) => {
+        const p = line[k - 1], a = p && along_(p), c = along_(q), near = off(q) < 2;
+        // Where a section crosses an end of the bank it stops there, or starts again.
+        if (p && near) for (const v of a! < c ? [low, high] : [high, low]) if ((a! - v) * (c - v) < 0) { const t = (v - a!) / (c - a!), m: Vec3 = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t], enters = (a! < c) === (v === low); if (enters) { now.push(m); out.push(now); now = []; } else now = [m]; }
+        if (!near || c <= low || c >= high) now.push(q);
+      });
+      out.push(now);
+      return out.filter((l) => l.length > 1);
+    });
+  }
+  return left;
+}
+
 /** Masonry along the banks of a canal or a walled river, with a coping, ladders down to the water and, in a town, bollards. */
 export function buildQuays(world: World): void {
   const { g, half } = world, { b, house } = g, stone: Surface = { finish: 'stoneWall', color: '#8f877a' }, cap: Surface = { finish: 'concrete', color: '#aaa296' };
@@ -87,14 +115,18 @@ export function buildQuays(world: World): void {
         const own = beside(points[k]!) && beside(points[k + 1]!);
         let end = k + 1;
         while (end + 1 < points.length && (beside(points[end]!) && beside(points[end + 1]!)) === own) end++;
-        const zone = own ? house.yardAt(...points[k]!) : SKY, path = points.slice(k, end + 1).map(([x, z], n): Vec3 => [x, tops[k + n]!, z]);
-        b.sweep(b.batch(zone, stone, 'surface', own), [[-0.36, level - world.g.grade - 1.4], [-0.33, -0.16]], path, { occlude: false });
-        b.sweep(b.batch(zone, cap, 'surface', own), [[-0.33, -0.2], [-0.43, -0.2], [-0.43, -0.025], [-0.405, 0], [0.17, 0], [0.19, -0.02], [0.19, -0.3]], path, { occlude: false });
+        const zone = own ? house.yardAt(...points[k]!) : SKY, whole = points.slice(k, end + 1).map(([x, z], n): Vec3 => [x, tops[k + n]!, z]);
+        for (const path of mine ? unbroken(g, whole) : [whole]) {
+          b.sweep(b.batch(zone, stone, 'surface', own), [[-0.36, level - world.g.grade - 1.4], [-0.33, -0.16]], path, { occlude: false });
+          b.sweep(b.batch(zone, cap, 'surface', own), [[-0.33, -0.2], [-0.43, -0.2], [-0.43, -0.025], [-0.405, 0], [0.17, 0], [0.19, -0.02], [0.19, -0.3]], path, { occlude: false });
+        }
         k = end;
       }
       const long = lengthOf(points), spots = mine ? [0.5 - half * 0.7 / long, 0.5 + half * 0.7 / long] : width < 40 ? [0.5 - 24 / long, 0.5 + 31 / long] : [];
       for (const t of spots) {
-        const { at, dir } = along(points, long * t), y = Math.max(level + 0.45, world.ground(at[0] - dir[1] * 0.7, at[1] + dir[0] * 0.7)) + 0.05, iron = b.batch(mine ? house.yardAt(...at) : SKY, { finish: 'blackMetal', color: '#2b2a28' }, 'surface', false);
+        const { at, dir } = along(points, long * t);
+        if (mine && unbroken(g, [[at[0] - dir[0] * 0.3, 0, at[1] - dir[1] * 0.3], [at[0] + dir[0] * 0.3, 0, at[1] + dir[1] * 0.3]]).length === 0) continue;
+        const y = Math.max(level + 0.45, world.ground(at[0] - dir[1] * 0.7, at[1] + dir[0] * 0.7)) + 0.05, iron = b.batch(mine ? house.yardAt(...at) : SKY, { finish: 'blackMetal', color: '#2b2a28' }, 'surface', false);
         // Local z points over the water.
         b.place([at[0], y, at[1]], Math.atan2(dir[1], -dir[0]) * 180 / Math.PI, () => {
           for (const s of [-1, 1]) b.tube(iron, [[s * 0.2, level - y - 0.7, 0.5], [s * 0.2, -0.12, 0.5], [s * 0.2, 0.04, 0.42], [s * 0.2, 0.05, 0.1]], 0.016, { segments: 6 });
@@ -116,6 +148,11 @@ export function fencePlots(world: World, sites: readonly Site[]): void {
     for (let k = 0; k + 1 < points.length; k++) {
       const p = points[k]!, q = points[k + 1]!, m = toward(p, q, 0.5), l = gap(p, q);
       if (world.wet(p, 1 + world.strays) || world.wet(q, 1 + world.strays) || !clear(m, l / 2)) continue;
+      if (g.house.land) {
+        // Posts stay upright on a slope, and what is between them follows it.
+        world.drape(() => b.place([p[0], 0, p[1]], Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI, () => draw(b, l)));
+        continue;
+      }
       const y0 = world.ground(...p), y1 = world.ground(...q);
       b.place([p[0], y0, p[1]], Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI, () => b.place([0, 0, 0], 0, () => draw(b, l), { roll: Math.atan2(y1 - y0, l) * 180 / Math.PI }));
     }

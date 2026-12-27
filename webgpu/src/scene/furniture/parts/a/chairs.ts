@@ -2,6 +2,7 @@ import { curve, length, subtract, unit, type Brush, type Vec2, type Vec3 } from 
 import { blend } from '../../../house/surfaces';
 import type { Piece, PieceSet } from '../../kit';
 import { shell } from './easyChairs';
+import { drape } from '../b/shapes';
 import { spun, squareLeg, timber } from './joinery';
 import { ease, level, made, oval, roundRect, spread, type Shop } from './shape';
 import { cloth, cord, corners, cushion, number, pad } from './upholstery';
@@ -50,7 +51,7 @@ const ladderback = made((k, p) => {
   const { h } = p, wood = k.paint(timber(p)), color = p.item.color ?? p.palette.wood.color ?? '#6b4a34', y = 0.465, xb = 0.176, xf = 0.203, zf = 0.19, zb = -0.17, lean = (a: number): number => zb - 0.09 * Math.max(0, a - y) + 0.03 * Math.max(0, y - a) / y * -1;
   for (const s of [-1, 1]) {
     k.rod(wood, [[s * xb, 0, lean(0)], [s * xb, y, lean(y)], [s * (xb + 0.006), 0.75, lean(0.75) + 0.004], [s * (xb + 0.012), h - 0.045, lean(h - 0.045)]], (t) => 0.0135 + 0.004 * Math.sin(t * Math.PI), { segments: 7, smooth: 1, ends: null });
-    k.at([s * (xb + 0.012), h - 0.05, lean(h - 0.05)], () => k.turned(wood, [0, 0, 0], [[0.0135, 0], [0.009, 0.008], [0.0165, 0.02], [0.0155, 0.034], [0.006, 0.047]], { segments: 7 }), { pitch: -7 });
+    k.at([s * (xb + 0.012), h - 0.05, lean(h - 0.05)], () => k.turned(wood, [0, 0, 0], [[0.0135, 0], [0.009, 0.008], [0.0165, 0.02], [0.0155, 0.034], [0.006, 0.047]], { segments: 10 }), { pitch: -7 });
     spun(k, wood, [s * xf, 0, zf], [s * xf, y - 0.004, zf], [[0.011, 0], [0.0155, 0.09], [0.018, 0.4], [0.0165, 0.8], [0.018, 0.99], [0.015, 1]], 7, 'soft');
   }
   const rung = (a: Vec3, c: Vec3, r = 0.009): void => k.rod(wood, [a, [(a[0] + c[0]) / 2, a[1], (a[2] + c[2]) / 2], c], (t) => r * (0.72 + 0.4 * Math.sin(t * Math.PI)), { segments: 5, ends: null });
@@ -58,6 +59,7 @@ const ladderback = made((k, p) => {
   rung([-xb, 0.24, lean(0.24)], [xb, 0.24, lean(0.24)]);
   [0.58, 0.7, 0.82, 0.935].forEach((a, i) => slat(k, wood, xb + 0.004, a * (h / 1.02) - 0.028, 0.044 + i * 0.004, lean(a) + 0.004, 0.015, { rise: 0.012, spans: 4 }));
   rush(k, k.paint({ finish: 'wicker', color: blend(color, '#d6b98c', 0.72) }), 0.43, 0.37, 0.39, y + 0.006);
+  wrap(k, p, [h - 0.03, lean(h - 0.06) + 0.004], 0.09, 0.17);
 });
 
 const shellChair = made((k, p) => {
@@ -66,7 +68,7 @@ const shellChair = made((k, p) => {
   const H = h - y, spine = curve(([[-0.022, 0.223], [0.004, 0.208], [0.012, 0.16], [0.002, 0.07], [-0.008, -0.02], [0.006, -0.1], [H * 0.13, -0.152], [H * 0.34, -0.178], [H * 0.66, -0.198], [H, -0.222]] as Vec2[]).map(([a, z]): Vec3 => [0, y + a, z]), 5);
   const run = [0]; spine.forEach((q, i) => { if (i > 0) run.push(run[i - 1]! + length(subtract(q, spine[i - 1]!))); });
   const total = run[run.length - 1]!, between = (a: number, e: number, t: number): number => a + (e - a) * t, corner = (c: number, n: number): number => 1 - Math.pow(1 - Math.pow(Math.abs(c * 0.985), n), 1 / n), rows = [0, 0.03, 0.075, 0.14, 0.23, 0.32, 0.4, 0.46, 0.51, 0.56, 0.61, 0.67, 0.75, 0.84, 0.93, 1];
-  shell(k, body, 10, rows.length - 1, (u, v) => {
+  shell(k, body, 14, rows.length - 1, (u, v) => {
     const c = Math.sin((u - 0.5) * Math.PI), j = Math.min(rows.length - 2, Math.floor(v * (rows.length - 1))), t = between(rows[j]!, rows[j + 1]!, v * (rows.length - 1) - j), from = 0.06 * corner(c, 4), s = from + (total - 0.13 * corner(c, 2.4) - from) * t, q = s / total;
     const on = (g: number): Vec3 => { let i = 0; while (i < spine.length - 2 && run[i + 1]! < g) i++; const a = spine[i]!, e = spine[i + 1]!, m = (g - run[i]!) / (run[i + 1]! - run[i]!); return [0, between(a[1], e[1], m), between(a[2], e[2], m)]; };
     // The curl leans over a stretch of the curve wider than itself, so the bend does not fold it.
@@ -167,6 +169,16 @@ const vanityStool = made((k, p) => {
   for (const [x, z] of corners(0.35, 0.35, 0)) k.rod(metal, [[x, 0, z], [x * 0.72, h - 0.105, z * 0.72]], (t) => 0.006 + 0.0035 * t, { segments: 7 });
   k.rod(metal, level(oval(0.2, 0.2, k.b.segments(28, 14)), 0.12), 0.0045, { segments: 5, closed: true });
 });
+
+/** Now and then somebody left a wrap over the back of a chair, whose top is at `[y, z]` and which leans by `lean` metres a metre. */
+function wrap(k: Shop, p: Piece, [y, z]: Vec2, lean: number, half: number): void {
+  const { b, random } = p, chance = random(), front = 0.2 + random() * 0.09, behind = 0.34 + random() * 0.12, width = half * (1.1 + random() * 0.35), color = [p.palette.accent, '#59636c', '#b9a88c', '#efe7d8'][Math.floor(random() * 4)]!, r = 0.019;
+  if (chance > 0.09 || !p.zone.startsWith('l') || b.quality < 0.75) return;
+  k.at([(random() - 0.5) * (half * 1.9 - width), 0, 0], () => drape(b, k.paint({ finish: random() < 0.5 ? 'wool' : 'knit', color }), {
+    path: [[y - front, z + lean * front + r + 0.014], [y - front * 0.5, z + lean * front * 0.5 + r + 0.007], [y - 0.012, z + r + 0.001], [y + r * 0.72, z + r * 0.7], [y + r, z], [y + r * 0.72, z - r * 0.7], [y - 0.014, z - r], [y - behind * 0.5, z - r - 0.012], [y - behind, z - r - 0.008]],
+    width, thickness: 0.01, folds: 0.015, waves: 1.9, phase: random() * 6, gather: 0.86, columns: 14, band: { brush: k.paint({ finish: 'linen', color: blend(color, '#2b2622', 0.35) }), up: 0.03, wide: 0.022 },
+  }), { roll: (random() - 0.5) * 7 });
+}
 
 export const chairs: PieceSet = {
   'bentwood-chair': { size: [0.42, 0.9, 0.47], build: bentwood },

@@ -1,5 +1,6 @@
 // The JSON Schema of a home, for language models and forms: node scripts/home-spec.mjs > home.schema.json
 // What is wrong with homes written to it (`default` is the built-in one): node scripts/home-spec.mjs <home.json>...
+import './help.mjs';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'vite';
 

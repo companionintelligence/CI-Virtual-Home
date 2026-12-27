@@ -122,7 +122,7 @@ export function roomView(ctx: Ctx, h: Home, o: Opened, p: Person): Html | null {
   // The window stays inside the picture, with the room a little under its middle: a person's disc stands over the floor.
   const from = at.map((n, i) => Math.min(1 - 1 / NEAR, Math.max(0, n - (i ? .54 : .5) / NEAR))), [x, y] = at.map((n, i) => `${Math.round((n - from[i]) * NEAR * 1000) / 10}%`), [left, top] = from.map(n => `${Math.round(-n * NEAR * 1000) / 10}%`);
   return html`<a class="room-view" href="${lookInto(ctx, h, p.place)}" data-campaign><span class="room-near" style="--near:${NEAR * 100}%;--left:${left};--top:${top}">${img(ctx, byDay(o).pictures[1], { sizes: toySizes(o) })}<i class="room-who" style="left:${x};top:${y}">${disc(p)}</i></span>
-    <span class="room-into">${icon('dollhouse')}Look ${inRoom(p.room).replace(/^(in|at) /, 'into ')}</span></a>`;
+    <span class="room-into">${icon('dollhouse')}Look ${inRoom(p.room).replace(/^(in|at|on) /, 'into ')}</span></a>`;
 }
 
 /** An opened home as it is by day, with marks in it and nothing to press. */

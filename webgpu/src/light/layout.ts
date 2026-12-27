@@ -2,7 +2,7 @@ import { lampsByDay } from '../scene/lamplit';
 import type { HomePlan } from '../scene/plan';
 
 /** The parts of a plan that its light lies on. */
-export type Lit = Pick<HomePlan, 'batches' | 'atlas' | 'luminaires' | 'rooms' | 'glazing'>;
+export type Lit = Pick<HomePlan, 'batches' | 'atlas' | 'luminaires' | 'rooms' | 'glazing' | 'ground'>;
 /** A level, evenly spaced field of points over the ground: the first one at `x`, `z`. */
 export interface Grid { x: number; z: number; step: number; columns: number; rows: number }
 /** A home's light has two such fields, the rows of the second after those of the first: on the land itself, and on top of what grows there. */

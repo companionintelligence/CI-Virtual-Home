@@ -175,7 +175,7 @@ export function trimRooms(house: House, interior: Interior, { slots, trays }: Ed
   for (const s of stretches(panels, (p) => (stands(p) ? p.y0 : null), (p, y) => gaps.in(p, y, y + style.base.h), jambs(house, interior))) run(s, low);
 
   // Where light comes from over the walls no moulding stands before it.
-  const lit = new Set(slots.map((s) => s.room)), lid = (p: Panel): number | null => (p.cell.lidded && p.behind.kind !== 'step' && Math.abs(p.y1 - p.cell.y1) < 1e-3 && p.y1 - p.y0 > 0.2 && !bare.get(p) && !lit.has(p.cell.room) && roomKind(p.cell.room.spec) !== 'service' ? p.y1 - (trays.get(p.cell.room)?.drop ?? 0) : null);
+  const lit = new Set(slots.map((s) => s.room)), lid = (p: Panel): number | null => (p.cell.lidded && p.behind.kind !== 'step' && Math.abs(p.y1 - p.cell.y1) < 1e-3 && p.y1 - p.y0 > 0.2 && !bare.get(p) && !lit.has(p.cell.room) && !p.cell.room.spec.ceiling?.plain && roomKind(p.cell.room.spec) !== 'service' ? p.y1 - (trays.get(p.cell.room)?.drop ?? 0) : null);
   if (trim.crown > 0) {
     const section = crownSection(trim.crown), { more, behind } = aroundBreasts(interior, panels, lid), all = stretches(panels, lid, (p, y) => [...gaps.in(p, y - trim.crown, y, trim.crown * 0.7), ...behind(p)], more);
     free(interior, all, 0.03);

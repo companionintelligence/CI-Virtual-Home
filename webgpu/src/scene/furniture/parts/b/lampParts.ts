@@ -35,7 +35,8 @@ export function candle(p: Piece, [x, y, z]: Vec3, r: number, h: number, color: s
   const { b } = p, wax = p.paint({ finish: 'wax', color }), flame = p.paint({ finish: 'paper', color: '#ffb45e' }, 'led'), pool = r > 0.02 ? 0.006 : 0.0015;
   b.lathe(wax, [x, y, z], [[r, 0], [r * 0.985, h - 0.004], [r * 0.93, h], [r * 0.8, h - 0.001], [r * 0.6, h - pool], [0, h - pool]], segments, 50);
   b.tube(p.paint({ finish: 'cotton', color: '#2a231d' }), [[x, y + h - pool, z], [x + 0.001, y + h - pool + 0.011, z]], 0.0011, { segments: 5 });
-  b.lathe(flame, [x + 0.001, y + h - pool + 0.006, z], [[0.0008, 0], [0.0052, 0.009], [0.0034, 0.02], [0, 0.033]], 6, 60);
+  const wick: Vec3 = [x + 0.001, y + h - pool + 0.006, z];
+  b.turning('flame', wick, [0, 1, 0], () => b.lathe(flame, wick, [[0.0008, 0], [0.0052, 0.009], [0.0034, 0.02], [0, 0.033]], 6, 60)); b.mark('flame', p.zone, [wick[0], wick[1] + 0.014, z], 0.033);
 }
 /** A slim dinner candle. */
 export const taper = (p: Piece, at: Vec3, h: number, color: string): void => candle(p, at, 0.0105, h, color, 9);

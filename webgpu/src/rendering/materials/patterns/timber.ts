@@ -114,7 +114,7 @@ function build(at: V2, u: Uniforms<Timber>, size: V2, depth: F): SurfaceNodes {
   height.subAssign(u.lap.mul(across.div(wide).add(0.5)));
   height.subAssign(eased.mul(eased.mul(0.4).add(0.6)).mul(u.bevel.y));
   If(u.cast.greaterThan(0), () => {
-    const l = floor(size.div(0.036)) as unknown as V2, bubble = max(ramp(0, 0.5, spots(at, l, 0.13, 35).x), ramp(0, 0.6, spots(at, l.mul(3) as unknown as V2, 0.14, 36).x).mul(0.4)).toVar();
+    const l = floor(size.div(0.021)) as unknown as V2, bubble = max(ramp(0, 0.5, spots(at, l, 0.09, 35).x), ramp(0, 0.6, spots(at, l.mul(3) as unknown as V2, 0.14, 36).x).mul(0.4)).toVar();
     height.subAssign(bubble.mul(0.003));
     const streak = fbm(at, floor(size.mul(vec2(2, 5))).max(1) as unknown as V2, 5, 37);
     color.mulAssign(streak.mul(0.16).add(1).mul(late.mul(0.06).oneMinus()).mul(bubble.mul(0.3).oneMinus()));

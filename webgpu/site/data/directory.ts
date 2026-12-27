@@ -7,6 +7,10 @@ import type { AppStory } from '../../../assets/story/app-stories.ts';
 import { appMedia, listings, privacyLabel } from './apps.ts';
 import { bans } from './claims.ts';
 import { homeById, homes } from './homes.ts';
+import { opening } from './lived.ts';
+import { fits, lifeAt, roomNameIn, shownLives } from './lives.ts';
+import type { Life, Scene } from './lives.ts';
+import published from './published-stories.json' with { type: 'json' };
 import { ROOT, readJson } from './repo.ts';
 import { OFFICES_PUBLIC } from './status.ts';
 
@@ -70,7 +74,7 @@ function films(): Map<string, Film & { id: string; family: string; beat: string 
     if (!home?.feature) continue;
     const shots = film.number === 1 ? [home.feature.beat] : film.shots.filter(s => s !== 'outro-street');
     const stops = shots.map(s => home.family.file.beats.find(b => b.id === s)).filter(b => b !== undefined);
-    const stop = stops.find(b => b.id === preferred[film.app]) ?? stops.find(b => b.app?.id === film.app) ?? stops[0];
+    const stop = stops.find(b => b.id === preferred[film.app]) ?? stops.find(b => b.app?.id === film.app) ?? stops[0] ?? (lifeAt(film.house) && (home.family.file.beats.find(b => b.app?.id === film.app) ?? home.family.file.beats.find(b => b.id === home.feature!.beat)));
     if (!stop) throw new Error(`The film for ${film.app} has no stop in ${film.house}`);
     out.set(film.app, { ...film, id: `${film.house}-${String(film.number).padStart(2, '0')}-${film.app}`, family: home.family.slug, beat: stop.id });
   }
@@ -79,7 +83,8 @@ function films(): Map<string, Film & { id: string; family: string; beat: string 
 /** Every room a tour can stop in to show an app, family by family. */
 function stopsOf(): Stop[] {
   return homes.flatMap((h) => {
-    const baked = readJson<{ poses: Record<string, unknown> }>(`content/families/${h.family.slug}.bake.json`).poses;
+    // The scenes of a life have their places in the design of its home, not a camera of their own.
+    const baked = lifeAt(h.id) ? Object.fromEntries(h.family.file.beats.map(b => [b.id, true])) : readJson<{ poses: Record<string, unknown> }>(`content/families/${h.family.slug}.bake.json`).poses;
     const chapters = new Map(h.family.file.chapters.map(c => [c.id, c]));
     return h.family.file.beats.flatMap((b): Stop[] => {
       const c = chapters.get(b.chapter);
@@ -89,6 +94,11 @@ function stopsOf(): Stop[] {
   });
 }
 
+/** Where the published site has the story of an app. Its short link is printed in the films and shared, so the story stays at that place, and at that moment as long as the place tells its old story. */
+const pinned = new Map(Object.entries(published as Record<string, string>).map(([id, at]) => [id, { place: at.slice(0, at.indexOf('/')), beat: at.slice(at.indexOf('/') + 1) }]));
+/** The scene in which a life has this app: one in which somebody approves what an agent prepared says most about it. */
+const sceneWith = (life: Life, app: string): Scene | undefined => { const own = life.scenes.filter(s => s.app === app); return own.find(s => s.agent && s.approval) ?? own[0]; };
+
 function build(): AppStory[] {
   const filmed = films(), written = scripts(), stops = stopsOf();
   const shown = new Set(homes.flatMap(h => (h.feature ? [`${h.id}/${h.feature.beat}`] : [])));
@@ -96,14 +106,21 @@ function build(): AppStory[] {
   const count = (key: string): number => used.get(key) ?? 0;
   const take = (place: string, beat: string): void => { for (const k of [place, `${place}/${beat}`]) used.set(k, count(k) + 1); };
   const out: AppStory[] = [];
+  for (const { place, beat } of pinned.values()) take(place, beat);
   for (const app of [...listings.values()].sort((a, b) => Number(filmed.has(b.id)) - Number(filmed.has(a.id)))) {
     const film = filmed.get(app.id);
-    const logo = appMedia(app.id)?.logo?.file;
+    const logo = appMedia(app.id)?.logo?.file, pin = pinned.get(app.id), home = pin && homeById.get(pin.place), life = home && lifeAt(home.id);
+    if (home && life) {
+      // The place shows its life now. The app is in one of its scenes, or its question belongs to nobody there.
+      const scene = sceneWith(life, app.id), copy = film ? { hook: film.hook, action: film.subject, outcome: film.payoff, tip: privacyLabel(app) } : written.get(app.id)!;
+      out.push({ ...app, hook: copy.hook, action: copy.action, outcome: copy.outcome, tip: copy.tip, ...(film && { film: film.id }), place: home.id, family: life.slug, room: roomNameIn(life, (scene ?? life.scenes[0]).room), beat: (scene ?? life.scenes[0]).id, ...(!scene && { loose: true as const }), logo });
+      continue;
+    }
     if (film) {
-      const stop = stops.find(s => s.place === film.house && s.beat === film.beat);
+      const stop = stops.find(s => s.place === film.house && s.beat === film.beat) ?? (lifeAt(film.house) && { place: film.house, room: homeById.get(film.house)!.family.file.chapters.find(c => c.id === homeById.get(film.house)!.family.file.beats.find(b => b.id === film.beat)!.chapter)!.title, beat: film.beat });
       if (!stop) throw new Error(`No camera for the film of ${app.id}`);
       out.push({ ...app, film: film.id, place: film.house, family: film.family, room: rooms[stop.room] ?? stop.room, beat: stop.beat, hook: film.hook, action: film.subject, outcome: film.payoff, tip: privacyLabel(app), logo });
-      take(film.house, stop.beat);
+      if (!pin) take(film.house, stop.beat);
       continue;
     }
     const script = written.get(app.id);
@@ -112,24 +129,39 @@ function build(): AppStory[] {
     const office = work[setting];
     if (office) {
       const beat = stationOf(app);
-      take(office[0], beat);
+      if (!pin) take(office[0], beat);
       out.push({ ...app, ...copy, place: office[0], room: stationNames[beat], beat, logo });
       continue;
     }
     // Prefer a stop that already shows the app, then a related subject at a stop fewer stories use.
     const cost = (s: Stop): number => count(s.place) + 4 * count(`${s.place}/${s.beat}`) - (s.app === app.id ? 24 : 0) - (app.categories.includes(s.category) ? 2 : 0);
-    const best = stops.filter(s => s.room === setting && !shown.has(`${s.place}/${s.beat}`)).sort((a, b) => cost(a) - cost(b))[0];
+    const best = stops.find(s => s.place === pin?.place && s.beat === pin.beat) ?? stops.filter(s => s.room === setting && !shown.has(`${s.place}/${s.beat}`)).sort((a, b) => cost(a) - cost(b))[0];
     if (!best) throw new Error(`No camera for ${setting}`);
-    take(best.place, best.beat);
+    if (!pin) take(best.place, best.beat);
     out.push({ ...app, ...copy, place: best.place, family: best.family, room: rooms[setting], beat: best.beat, logo });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }
 
 export const appStories: readonly AppStory[] = build();
-export const storiesIn = (place: string): AppStory[] => appStories.filter(s => s.place === place);
+const byApp = new Map(appStories.map(s => [s.id, s]));
+/** The apps of a life, each in the scene that shows it. The scene says more than the question that was written for the app alone. */
+const scenesOf = (life: Life): AppStory[] => [...new Set(life.scenes.flatMap(s => s.app ?? []))].flatMap((id): AppStory[] => {
+  const base = byApp.get(id), scene = sceneWith(life, id)!;
+  if (!base || !homeById.has(life.place)) return [];
+  const { loose, ...story } = base;
+  return [{ ...story, scene: true, hook: scene.title, outcome: opening(scene.happens), place: life.place, family: life.slug, room: roomNameIn(life, scene.room), beat: scene.id }];
+});
+/** One scene for each app that is in a life the site shows, first of all from a home that can be walked through as its life tells it. */
+export const sceneStories: ReadonlyMap<string, AppStory> = (() => {
+  const out = new Map<string, AppStory>(), lives = [...shownLives].sort((a, b) => Number(!!fits(b)) - Number(!!fits(a)));
+  for (const life of lives) for (const s of scenesOf(life)) if (!out.has(s.id)) out.set(s.id, s);
+  return out;
+})();
+/** What is told in a place: where it shows its life the scenes of that, and elsewhere the questions that were set there. */
+export const storiesIn = (place: string): AppStory[] => { const life = homeById.has(place) && lifeAt(place); return life ? scenesOf(life) : appStories.filter(s => s.place === place); };
 /** Does this story have a room that a page may name and lead to? A story set in an office has none while the offices are a draft. */
-export const hasRoom = (s: AppStory): boolean => OFFICES_PUBLIC || !!s.family;
+export const hasRoom = (s: AppStory): boolean => !s.loose && (OFFICES_PUBLIC || !!s.family);
 export const placeName = (id: string): string => homeById.get(id)?.name ?? (OFFICES_PUBLIC ? offices.find(o => o.id === id)?.name : undefined) ?? 'At work';
 
 // The story a home's card asks its question from. A home whose best question was reviewed by hand has it here (scripts/build-portal.mts keeps the same list);

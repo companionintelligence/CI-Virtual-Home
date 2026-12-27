@@ -291,7 +291,7 @@ applies only under `"defaults": 2`.
     //   leaf is still a cased opening; under defaults 2 a 1.2–1.8 m PERIMETER door gets a pair)
     // id: the door's name in anchors.doors, for S5 ("front"; a pair's leaves are "front:L" and "front:R")
     // transom: metres of glass over the leaf. frame: the colour of window frames, a slider's frames, a transom.
-    // grid: none | 2x2 | vertical | prairie muntins. lantern: a lantern each side (default: the entry and a garage).
+    // grid: none | 2x2 | 2x4 (webgpu) | vertical | prairie muntins; in a round window 2x2 is one cross, none clear, else a rose of nineteen panes. lantern: a lantern each side (default: the entry and a garage).
     // head: flat | arch | segmental — the wall hole's top follows the arc (windows and doors), with an arched
     //   frame, fanlight and casing (S2 dresses it). swing: which way an open leaf parks.
     { "type": "garage", "w": 2.4, "color": "#4f6b52" },   // a garage's leaf, a slider's frame: `color` is honoured
@@ -397,9 +397,19 @@ over its bounds inside the footprint, **less every hole of the slab** (`voids`, 
 height, a pit) — a floor never seals a stairwell. Under `defaults: 2` a room with no floor gets a seeded one for its program (kitchen
 and bath tile, living rooms warm wood, bedrooms wood or carpet) that its neighbours do not share.
 
+**More materials (first person renderer).** The kit draws the nearest of its own sets for these.
+Outside walls (`footprint[].material`, `levels[].material`, facade zones, `gableCladding`, plinths): `hand-brick` (uneven,
+pressed by hand; red `#8a4a38`, rose `#a8705a`, buff `#b59a74`, brown `#6b4a3c`, smoked `#4e4644`), `ashlar` (sawn limestone
+blocks, `#c4bba6`), `fieldstone`, `flint`, `rammed-earth` (`#ab9072`), `limewash`, `board-concrete`, `larch` (gone silver,
+`#8c8780`), `charred` (burnt boards), `zinc` (`#8d9496`) and `copper` (gone green), both in standing seams. `flint`, `charred`
+and `copper` keep their own color. Floors: `encaustic` (patterned cement tiles; leave out the color), `linoleum`, `cork`,
+`brick-paver`, `flagstone`. Inside walls: `limewash`, `plywood`, `cork`, `board-concrete`, `hand-brick`, `ashlar`,
+`rammed-earth`. Roofs (`finish`): `zinc`, `copper`, `thatch` (45 degrees or steeper, no gutters). Stone, concrete and burnt clay
+take on a color only as far as such matter does: a vivid one is held back.
+
 **Sections.** `footprint[i].h` gives a volume its own wall height (a tower, a low wing); `footprint[i].material` / `.color` its own
 cladding (these, the facade zones and `gableCladding` take nine kinds — the six palette kinds plus `board-and-batten`, `concrete` and
-`shingle`; a whole storey's `levels[].material` is the palette six, so use a volume or a facade zone for the other three). `levels[].knee` stops the perimeter walls at a knee height (the roof's underside is the ceiling above). `levels[].split:
+`shingle`, and in the first person renderer those of "More materials" above; elsewhere a whole storey's `levels[].material` is the palette six). `levels[].knee` stops the perimeter walls at a knee height (the roof's underside is the ceiling above). `levels[].split:
 true` marks a split-level storey: where it stands beside another storey (a half-level up or down) the storey listed first builds
 the shared wall over its own height and this one only the rest; bands with rooms on both sides are party walls (paint both faces).
 `levels[].plinth` is `{ h?, material?, color?, proud? }`: a base course round the walls, and — on a storey above grade with nothing
@@ -818,6 +828,53 @@ the front garden), `in-house`, `off-lot` (its centre, or any point of a path, he
 on the same ground), `straight-edge` (8 m of a path or bed running straight along an axis: a garden path bends — `meander`, or waypoints and `smooth`), `steep-stair`,
 `stair-end` (an exterior stair whose top ends where nothing stands at its height), `terrace-straddle`, `water-sides`. Scene QA:
 `site-dropped`, `site-in-house`, `site-buried`, `site-sunk` (a trunk buried in a terrace).
+
+### Land (slopes)
+
+`lot.land` gives a lot its ground; without it the lot is level and nothing changes. The format is `LandSpec` in
+`webgpu/src/scene/landscape/land.ts`; only the WebGPU renderer draws it. Eight finished examples stand in
+`webgpu/test/fixtures/slopes/`: `walkout`, `uphill`, `longhouse`, `lakecabin`, `farmhouse`, `climbstreet`, `splitlevel`, `knoll`.
+Copy the nearest one.
+How to design with it, with an example of every option, good numbers and what the checks say: `webgpu/docs/LAND.md`.
+
+```jsonc
+"land": {
+  "heights": [[-13, 20, 0.1], [13, 20, 0], [-13, -19, -4.2], [13, -19, -4.4]],   // [x, z, y]: nature's ground, from level 0 like the storeys
+  "uneven": 0.1,
+  "pads": [
+    { "rect": { "x": -8.6, "z": 3, "w": 17.2, "d": 6.5 }, "y": -0.12, "soft": 3 },               // level ground that eases into the hill
+    { "rect": { "x": -9.4, "z": -10.6, "w": 18.8, "d": 9.4 }, "y": -3.5, "wall": { "kind": "dry-stone" } }   // a terrace with its wall
+  ],
+  "street": { "y": 0.1, "climb": 0 },                                            // climb: metres up for each metre east (or south)
+  "country": { "kind": "rolling", "opens": 0 }
+}
+```
+
+- **The house** digs its own storeys into the hill, and its walls and plinths reach the lowest ground beside them. Draw a storey
+  below the hill as a level with a negative `y` (3.2 m or more from floor to floor) and put its openings on the side where the ground falls away.
+  `stands: "posts"` on a level leaves the ground under it open.
+- **Doors.** Give the ground before a door a pad 0.1 to 0.15 m below its floor. A door up to 2.4 m over the ground gets a
+  flight of steps by itself, a higher one needs a deck, a terrace or a bridge. That is a rescue and no design: more than
+  0.75 m of climb to the front door is a fault of the plan (`webgpu/docs/RULES.md`).
+- **Walls.** `wall.kind`: dry-stone, ashlar, brick, concrete, render, timber, gabion, corten; `color`, `cap`, `over` (a parapet), `rail`
+  (one comes by itself where a terrace ends more than about a metre up). Keep each to 1.2 m: two with a planted strip
+  between them look better than one of twice the height. Brick and ashlar step along a slope, the others follow it. The wall stands 0.3 m outside the pad: leave that much to the next one.
+- **Stairs.** `{ "type": "steps", "from": [x, z], "to": [x, z], "w", "style", "color", "rail" }` joins two places whatever their heights are
+  (a third number gives a height of its own). About 1.8 m of length for each metre of rise; landings come by themselves. A `path` turns into steps where it
+  is steeper than 1 in 8: draw it slantwise across the slope to keep it a path.
+- **Drives** are given a bed with soft changes of grade, and a drain; a pad with a `wall` around the end of a drive keeps its walls. Steeper than 1 in 5.4 is a problem of the home:
+  make the drive longer or put the garage at the height of the street. `surface`: concrete, strips, gravel, brick, setts, asphalt.
+- **Pools** at the edge of a terrace: `"spill": "N"` (or another side) lets the water run over that edge.
+- **Rockeries:** `"rocks": true` (or a color) on a `bed` lets stones crop out in rows along the slope, with low plants between.
+- **Decks** stand on posts with beams and braces; `"rails": "all"` puts a rail wherever one could fall, and none along the house.
+- **Split levels.** List the storey with the living room first (it builds the shared wall), then the upper, then the lower one, with
+  `"split": true` on the upper. Opened views and the little house show the halves apart, side by side. A half flight needs a `run` of its own, about 2.1 m for 1.6 m.
+- **Furniture, sheds, lamps, plants** stand on the ground where they are placed; what must be level gets a small base. Leave out
+  `y` unless the thing stands on a deck or a terrace of the house.
+
+Look at a draft with `node scripts/look.mjs draft.ts --from="x,z,1.6g>x,z,1g"` (a height with a `g` is over the ground at that point, one without is over the zero of the plan), and check it with
+`node scripts/check-rooms.mjs draft.ts` and `check-gaps.mjs`: they tell of earth in rooms, light under walls, things in the air or
+buried, and rooms and terraces nobody can walk to. Openings under ground and doors that end in the air are listed among the problems of the home.
 
 ### Shots (S5)
 

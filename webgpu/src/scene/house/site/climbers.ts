@@ -26,7 +26,7 @@ export function builtOf(g: Garden): Built {
   const { house } = g, boxes: { plan: Bounds; y0: number; y1: number }[] = [], roofs = roofsOf(house);
   // The box before a stretch of wall, `depth` metres deep from the footprint's edge.
   const before = (side: Side, line: number, from: number, to: number, depth: number, spare: number): Bounds => { const far = line + outward(side) * depth, lo = Math.min(line, far), hi = Math.max(line, far); return grown(lengthwise(side) === 'x' ? { x0: from, x1: to, z0: lo, z1: hi } : { x0: lo, x1: hi, z0: from, z1: to }, spare); };
-  for (const { bounds, floor, top } of volumesOf(house)) boxes.push({ plan: grown(bounds, WALL_OUT), y0: floor - g.grade < 0.9 ? -Infinity : floor - SLAB - 0.04, y1: top });
+  for (const { bounds, floor, top } of volumesOf(house)) boxes.push({ plan: grown(bounds, WALL_OUT), y0: g.above(floor, { x: bounds.x0, z: bounds.z0, w: bounds.x1 - bounds.x0, d: bounds.z1 - bounds.z0 }) < 0.9 ? -Infinity : floor - SLAB - 0.04, y1: top });
   for (const p of porchesOf(house)) if (p.roof) boxes.push({ plan: before(p.side, p.line, p.from, p.to, p.depth, 0.3), y0: p.under, y1: p.plate + 0.5 });
   for (const h of house.holes) if (h.bay) boxes.push({ plan: before(h.run.side, h.run.line, h.at - h.w / 2, h.at + h.w / 2, h.bay.depth + WALL_OUT, 0.05), y0: h.sill - 0.9, y1: h.head + 0.5 });
   for (const f of house.spec.features ?? []) if (f.type === 'balcony' || f.type === 'terrace' || f.type === 'loggia') {

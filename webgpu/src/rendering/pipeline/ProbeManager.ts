@@ -2,14 +2,15 @@ import {
   CubeCamera, CubeRenderTarget, DataUtils, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, NodeMaterial, QuadMesh, RenderTarget, Vector4, Color, type CubeTexture, type Node, type Object3D, type PerspectiveCamera, type Scene, type Texture, type TextureNode,
   type WebGPURenderer,
 } from 'three/webgpu';
-import { Fn, Loop, cos, cross, cubeTexture, dot, float, log2, max, normalize, sin, sqrt, texture, uniform, uniformArray, uv, vec3, vec4 } from 'three/tsl';
+import { Fn, Loop, cos, cross, cubeTexture, dot, float, log2, max, normalize, sin, sqrt, uniform, uniformArray, uv, vec3, vec4 } from 'three/tsl';
 import { LIGHT_SCALE } from '../../core/photometry';
 import type { Disposable } from '../../core/ResourceScope';
 import { luminance } from '../../scene/atmosphere';
 import { CLOSED_LAYER, DETAIL_LAYER, FLOOR_LAYER } from '../layers';
 import { roughnessOfMip, type ProbeMaps } from '../tsl/bpcemNode';
-import { openShade, roomsHeld, windowFilm } from '../toneMapping';
-import { mirrorsShown, prepareMirrors } from '../tsl/planarReflection';
+import { openShade, roomsHeld, withoutFilm } from '../toneMapping';
+import { placed } from '../tsl/placed';
+import { drawPlain, prepareMirrors } from '../tsl/planarReflection';
 import { SMALLEST_MIP, octaDirection, octaUv } from '../tsl/octahedral';
 import type { Aabb, Vec3 } from '../../scene/geometry/MeshBuilder';
 import { CELLS, GOLDEN, RoomMeter } from './roomMeter';
@@ -32,7 +33,7 @@ const GLINT = 100;
 /** What a room gets of the sky's light before its first capture. */
 const UNSEEN = 0.12;
 /** The share of its light that a room is taken to give back, with which white in it looks white by day and as dim as evenings are by lamplight. The most that is made up for is a white room with its windows. */
-const GIVEN_BACK = { day: 0.32, night: 0.75 } as const, MOST_GIVEN = 0.85;
+const GIVEN_BACK = { day: 0.44, night: 0.75 } as const, MOST_GIVEN = 0.85;
 /** Stops by which the camera is set darker toward the bright side of a room, and brighter away from it. */
 const TOWARD_LIGHT = 0.4, TOWARD_DARK = 1;
 /** Samples around each direction of a reading, how far off it they reach, and the most layers it covers at once. */
@@ -88,7 +89,7 @@ export class ProbeManager implements Disposable {
     this.size = face * 2;
     this.mips = Math.log2(this.size / SMALLEST_MIP) + 1;
     this.layers = this.allocate(2);
-    this.maps = { map: texture(this.layers.texture) as unknown as TextureNode, lastMip: uniform(this.mips - 1) as unknown as F, size: uniform(this.size) as unknown as F };
+    this.maps = { map: placed(this.layers.texture), lastMip: uniform(this.mips - 1) as unknown as F, size: uniform(this.size) as unknown as F };
     this.source = cubeTexture(this.target.texture as CubeTexture) as unknown as TextureNode;
     this.material.fragmentNode = Fn(() => {
       const n = octaDirection(uv() as unknown as V2).toVar(), helper = n.y.abs().lessThan(0.99).select(vec3(0, 1, 0), vec3(1, 0, 0)), t = normalize(cross(helper, n)).toVar(), b = cross(n, t).toVar(), sum = vec3(0).toVar();
@@ -186,7 +187,8 @@ export class ProbeManager implements Disposable {
     camera.updateMatrixWorld();
     renderer.setRenderTarget(target, 0);
     // What stands in the scene is listed at once, and only the shaders take their time.
-    const built = renderer.compileAsync(scene, camera.children[0] as PerspectiveCamera);
+    let built: Promise<unknown> | undefined;
+    drawPlain(renderer, () => { built = renderer.compileAsync(scene, camera.children[0] as PerspectiveCamera); });
     renderer.setRenderTarget(before);
     for (const object of hidden) object.visible = true;
     await built;
@@ -201,10 +203,8 @@ export class ProbeManager implements Disposable {
     }
     const probe = this.queue.shift();
     if (!probe) return false;
-    const hidden = [...this.excluded].filter((object) => object.visible), disc = this.light.sky.sunLuminance.value, seen = disc.clone(), film = windowFilm.value, shade = openShade.value.y, { indoors, brightest } = this.light.fog, inside = indoors.value, limit = brightest.value;
-    windowFilm.value = 1;
+    const hidden = [...this.excluded].filter((object) => object.visible), disc = this.light.sky.sunLuminance.value, seen = disc.clone(), restore = withoutFilm(), shade = openShade.value.y, { indoors, brightest } = this.light.fog, inside = indoors.value, limit = brightest.value;
     openShade.value.y = roomsHeld.value = 0;
-    mirrorsShown.value = 0;
     indoors.value = probe.indoor ? 1 : 0;
     brightest.value = GLINT;
     for (const object of hidden) object.visible = false;
@@ -212,14 +212,13 @@ export class ProbeManager implements Disposable {
     disc.setRGB(0, 0, 0);
     try {
       this.camera.position.set(...probe.capture);
-      this.camera.update(this.renderer, scene);
+      drawPlain(this.renderer, () => { this.camera.update(this.renderer, scene); });
     } finally {
       for (const object of hidden) object.visible = true;
       disc.copy(seen);
-      windowFilm.value = film;
+      restore();
       openShade.value.y = shade;
       roomsHeld.value = 1;
-      mirrorsShown.value = 1;
       indoors.value = inside;
       brightest.value = limit;
     }

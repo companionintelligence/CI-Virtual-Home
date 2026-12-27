@@ -7,7 +7,7 @@ import { Spot, hungFrom, type Listed } from '../furniture/parts/c/settle';
 import { placeItem } from '../furniture/registry';
 import type { PlanItem } from '../plan';
 import type { Rect } from '../schema/HomeSpec';
-import { contains, type House, type HouseRoom } from './context';
+import { contains, standsOn, type House, type HouseRoom } from './context';
 import { WALL_IN } from './metric';
 import { roomKind, type RoomKind } from './shell/scheme';
 import { floorHoles } from './stairs';
@@ -16,11 +16,13 @@ import { volumeAt, wallTop } from './walls';
 
 /** Downlights in a room, at the most. */
 export const MAX_CANS = 6;
+/** Metres under a ceiling from which on the boards of a slope are looked for. */
+const LINED = 0.3;
 const HUNG: ReadonlySet<string> = new Set(['pendant-lamp', 'chandelier', 'ceiling-light', 'ceiling-fan']);
 const ISLANDS: ReadonlySet<string> = new Set(['kitchen-island', 'breakfast-bar']), TABLES = /^(dining-set|farmhouse-table|trestle-table)$|dining-table$/, BEDS = /^(?!pet).*bed$/;
 /** What people stand at, and want light over its front edge. */
 const WORKTOPS: ReadonlySet<string> = new Set(['counter-run', 'sink-run', 'corner-run', 'range', 'dishwasher', 'washing-machine', 'dryer', 'vanity-sink', 'double-vanity', 'pedestal-sink', 'vanity-desk']);
-const WET: ReadonlySet<string> = new Set(['shower-cubicle', 'bathtub', 'soaking-tub', 'clawfoot-tub']);
+const WET: ReadonlySet<string> = new Set(['shower-cubicle', 'level-shower', 'walk-in-shower', 'bathtub', 'soaking-tub', 'clawfoot-tub']);
 /** What a room's own light is centered on. */
 const FOCUS = /coffee-table$|dining-table$|^(dining-set|farmhouse-table|trestle-table|pool-table|kitchen-island)$|^(?!pet).*bed$/;
 /** Lumens per square metre that all lamps of a room together aim for, so that rooms seen through each other's doors match. */
@@ -55,7 +57,7 @@ class Overhead {
     this.items = house.items.filter((i) => i.zone === room.zone);
     this.kind = roomKind(room.spec); this.area = bounds.w * bounds.d;
     this.hung = this.items.filter((i) => HUNG.has(i.type)).map(({ at, size }) => ({ at: [at[0], at[2]], r: size[0] / 2 }));
-    this.wells = house.levels.filter((o) => o !== level && Math.abs(o.floor - level.top) < 0.4).flatMap((o) => floorHoles(house, o));
+    this.wells = house.levels.filter((o) => standsOn(o, level)).flatMap((o) => floorHoles(house, o));
     this.screens = (level.spec.partitions ?? []).map(({ from: [ax, az], to: [bx, bz] }) => ({ x: Math.min(ax, bx), z: Math.min(az, bz), w: Math.abs(bx - ax), d: Math.abs(bz - az) }));
     this.stairs = planStairs(house).filter((p) => p.from === level || p.to === level).flatMap(({ flights, landings, winding: o }) => [...flights.map((f) => flightBox(f)), ...landings.map((l) => landingBox(l)), ...(o ? [{ x: o.at[0] - o.radius, z: o.at[1] - o.radius, w: 2 * o.radius, d: 2 * o.radius }] : [])]);
   }
@@ -71,9 +73,10 @@ class Overhead {
     const { level, ceiling, bounds } = this.room, volume = volumeAt(level, x, z);
     if (this.open || !volume || this.wells.some((r) => contains(r, x, z, 0.12))) return null;
     if (level.spec.knee === undefined) return Math.min(level.ceiling, wallTop(level, volume));
-    // Under a roof it is flat between the slopes only.
+    // Under a roof it is flat between the slopes only. Behind the boards of a slope the roof itself goes on up past the height of the ceiling.
     this.flat ??= within(soFar(this.house.b), { min: [bounds.x, ceiling - 0.01, bounds.z], max: [bounds.x + bounds.w, ceiling + 0.01, bounds.z + bounds.d] });
-    return cast(this.flat, [x, ceiling - 0.02, z], [0, 1, 0], 0.03).some((h) => h.front) ? ceiling : null;
+    const first = cast(this.flat, [x, ceiling - LINED, z], [0, 1, 0], LINED + 0.01).find((h) => h.front);
+    return first && Math.abs(first.away - LINED) < 0.004 ? ceiling : null;
   }
   /** Where a cord can be tied over a point: the flat ceiling, or in an open room the beam or the roof that spans it, less what a rose needs to fit under a ridge. Null at the edge of a beam. */
   tie(at: Vec2): number | null {
@@ -258,10 +261,14 @@ export function buildFixtures(house: House): void {
   for (const [over, at] of fansOf(house, rooms)) over.hang('ceiling-fan', at, {}, 'fan');
   for (const over of rooms) {
     const { room } = over;
+    // A room drawn by hand that wants no lamps of its own from above gets none, not on long cords either.
+    if (house.spec.asDrawn && room.spec.fixtures?.ceiling === 'none') continue;
     hangHigh(over);
     if (room.spec.fixtures?.ceiling !== 'none') setCans(over);
     if (house.luminaires.some((l) => l.zone === room.zone && l.kind !== 'fire')) continue;
     const at = over.near(over.middle, (p) => over.clear(p, 0.16, 0.3, 0.2)) ?? over.near(over.middle, (p) => over.airy(p, 0.2), 0.3) ?? over.middle;
+    // Under the slope of a roof nothing can hang where people walk; whoever draws the home puts a lamp on a wall.
+    if (house.spec.asDrawn && room.level.spec.knee !== undefined && over.tie(at) === null) { house.problem(`fixtures: ${room.name} has no lamp, and the roof is too low to hang one: put a wall-sconce on a wall`); continue; }
     if (over.lid(at) !== null) over.hang('ceiling-light', at, { w: limit(0.14 * Math.sqrt(over.area), 0.2, 0.38) }, 'light'); else over.hang('pendant-lamp', at, { w: 0.4, low: 2.2 }, 'light');
   }
 }

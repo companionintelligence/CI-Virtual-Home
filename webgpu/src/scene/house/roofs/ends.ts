@@ -5,12 +5,12 @@ import { BOARDED } from '../shell/outside';
 import { GLASS } from '../shell/windows';
 import { claddingSurface, lightnessOf } from '../surfaces';
 import type { Side } from '../types';
-import { FACING, volumeAt } from '../walls';
+import { FACING, intoGable, volumeAt } from '../walls';
 import { PARTITION, SLAB, WALL_IN, WALL_OUT } from '../metric';
 import { OPPOSITE, SIDES, edgeOf, grown, planOf, top as topOf, volumesOf, within, type EdgeKind, type RoofFace, type RoofModel } from './model';
 import { facingZone, metalOf, onSide, run, soffitOf, trimOf, wallUnder, type Kit } from './parts';
 import { pane } from './pane';
-import { livedIn, loftOf } from './placed';
+import { livedIn, loftOf, tallPanes } from './placed';
 import { at, inside, keep, overlap, rectangle, side, spans, without, type Convex, type Region } from './polygon';
 
 const across = (s: Side): boolean => s === 'N' || s === 'S';
@@ -64,7 +64,8 @@ export function buildEnds(kit: Kit, m: RoofModel): void {
     buildEnd(kit, m, s); setBack(kit, m, s);
     b.part = was;
     if (m.ends[s] !== 'abut') continue;
-    stepWall(kit, m, s, edgeOf(m.over, s), (f) => f.region);
+    // Under a window that stands up out of the taller roof there is no slope, but its own front closes the way in there.
+    stepWall(kit, m, s, edgeOf(m.over, s), m.type === 'glass' ? wholeOf : (f) => f.region);
     if (m.outside[s] && Math.abs(edgeOf(m.over, s) - edgeOf(m.walls, s)) > 0.05) stepWall(kit, m, s, edgeOf(m.walls, s), wholeOf);
   }
   b.part = PART.wall;
@@ -101,7 +102,9 @@ function setBack(kit: Kit, m: RoofModel, s: Side): void {
     if (u1 - u0 < 0.05) continue;
     // They keep the cladding they have right under it.
     const mid = (u0 + u1) / 2, [x, , z] = onSide(s, line, mid, 0, -0.1), volume = volumeAt(level, x, z);
-    stepWall(kit, m, s, edge + sign * 0.002, wholeOf, u0, u1, volume && m.ends[s] === 'eave' ? kit.outside.cladding({ level, volume }, s, line, mid, top) : undefined);
+    // A slope that meets this one in a valley ends there: over a wall on this side of it there is none of it.
+    const met = (f: RoofFace): Region<EdgeKind> => (f.region.edges.some((e) => e.tag.startsWith(`valley ${m.index} `)) ? f.region : wholeOf(f));
+    stepWall(kit, m, s, edge + sign * 0.002, met, u0, u1, volume && m.ends[s] === 'eave' ? kit.outside.cladding({ level, volume }, s, line, mid, top) : undefined);
   }
 }
 
@@ -157,11 +160,17 @@ function buildEnd(kit: Kit, m: RoofModel, s: Side): void {
   }
   // Walls of other storeys on the same line stand here already.
   const taken = house.levels.flatMap((l) => (m.carriers.some((c) => c.level === l) ? [] : house.runs.filter((r) => r.level === l && r.side === s && Math.abs(r.line - line) < 0.24 && l.top > m.plate + 0.1 && l.floor < m.plate + 6).map((r): Convex<string> => rectangle(r.from - 0.22, l.floor, r.to + 0.22, l.floor + (l.spec.knee ?? l.spec.height), ['', '', '', '']))));
+  // Windows of the storeys under this roof go up into the gable.
+  if (end === 'gable') for (const h of house.holes) if (h.run.side === s && Math.abs(h.run.line - line) < 0.24 && intoGable(house.spec.roofs ?? [], h)) taken.push(rectangle(h.at - h.w / 2, h.sill, h.at + h.w / 2, h.head, ['', '', '', '']));
   // So do the rooms and walls that go on past this end.
   const [px, , pz] = onSide(s, line, 0, 0, 0.03), past = volumesOf(house).filter((v) => { const r = grown(v.bounds, WALL_OUT - 0.02); return across(s) ? pz > r.z0 && pz < r.z1 : px > r.x0 && px < r.x1; }).map((v) => ({ v, from: (across(s) ? v.bounds.x0 : v.bounds.z0) - WALL_OUT + 0.01, to: (across(s) ? v.bounds.x1 : v.bounds.z1) + WALL_OUT - 0.01 }));
   for (const { v, from, to } of past) if (v.top > m.plate + 0.02) taken.push(rectangle(from, v.floor - SLAB, to, v.top, ['', '', '', '']));
+  // In a design a piece of the storey's own wall that stands higher than the rest, for a window in the gable, is drawn with it.
+  if (end === 'gable' && house.spec.asDrawn) for (const { level, rect, bounds: r, top } of volumesOf(house)) if (rect.h !== undefined && level.spec.knee !== undefined && top > m.plate + 0.02 && m.carriers.some((c) => c.level === level) && Math.abs(edgeOf(grown(r, WALL_OUT), s) - line) < 0.02) taken.push(rectangle(across(s) ? r.x0 : r.z0, m.plate - 1, across(s) ? r.x1 : r.z1, top, ['', '', '', '']));
   // The gable of another roof in the same plane stands in front of the strip under an eave.
   for (const o of kit.models) if (o !== m && !o.beam && o.type !== 'flat' && (o.ends[s] === 'gable' || o.ends[s] === 'high') && Math.abs(edgeOf(o.walls, s) - line) < 0.02 && (end === 'eave' || o.index < m.index)) { const other = endOutline(o, s, o.lift); if (other) taken.push(other); }
+  // A sheet of glass that is taller than the storey stands in both.
+  for (const h of tallPanes(house, s, line, m.plate)) taken.push(rectangle(h.at - h.w / 2, h.sill, h.at + h.w / 2, h.head, ['', '', '', '']));
   // And under the roof of a wing that runs into this end there is no outside.
   const [a0, a1] = feet(m, s), point = (u: number): Vec2 => { const [x, , z] = onSide(s, line, u, 0, 0.03); return [x, z]; };
   for (const o of kit.models) if (o !== m && !o.beam && o.carriers.length > 0) for (const f of o.faces) {

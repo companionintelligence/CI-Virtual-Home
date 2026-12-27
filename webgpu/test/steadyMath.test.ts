@@ -59,5 +59,6 @@ describe('a home', () => {
       expect(map.slots, name).toEqual(atlas.slots);
       expect(left.luminaires, name).toEqual(rest.luminaires);
     });
-  }, 60_000);
+    // As long as the whole suite allows: it plans four places twice, and beside the suite that takes many times as long as alone.
+  }, 120_000);
 });

@@ -140,6 +140,19 @@ const single = made((k, p) => {
   wall(p, w, -d / 2, d / 2, 0.56);
 });
 
+/** A bed of iron as dormitories and sick rooms had them: a hoop of tube at each end with five bars in it and a brass ball on every post, sides of angle iron, a thin mattress. `color` is that of the blanket. */
+const iron = made((k, p) => {
+  const { w, d, h } = p, { b } = k, black = k.paint({ finish: 'gloss', color: '#25282b' }), ball = k.paint({ finish: 'brass', color: '#9c854c' }), x = w / 2 - 0.02, z = d / 2 - 0.02;
+  for (const [at, top] of [[-z, h - 0.035], [z, Math.min(0.68, h - 0.035)]] as const) {
+    for (const s of [-1, 1]) { b.cylinder(black, [s * x, 0, at], [s * x, top, at], 0.0145, { segments: 10, caps: false }); b.lathe(ball, [s * x, top - 0.004, at], [[0.017, 0], [0.017, 0.005], [0.009, 0.008], [0.017, 0.017], [0.0185, 0.024], [0.014, 0.033], [0, 0.038]], 12, 60); b.lathe(black, [s * x, 0, at], [[0.021, 0], [0.021, 0.02], [0.0145, 0.024]], 10); }
+    for (const y of [0.34, top - 0.08]) b.cylinder(black, [-x, y, at], [x, y, at], 0.0105, { segments: 8, caps: false });
+    for (const a of spread(5, -x + w * 0.16, x - w * 0.16)) b.cylinder(black, [a, 0.34, at], [a, top - 0.08, at], 0.0065, { segments: 6, caps: false });
+  }
+  for (const s of [-1, 1]) k.board(black, [s * x - 0.005, 0.265, -z], [s * x + 0.005, 0.31, z], { bevel: 0.001, skip: ['N', 'S'], room: true });
+  makeBed(k, p, { w: w - 0.075, l: d - 0.09, y: 0.3, z: -z + 0.022, t: 0.16, cover: p.item.color ?? '#8c8e8d', quilt: p.item.quilt, side: 0.09, foot: 0, blanket: null });
+  wall(p, w, -d / 2, d / 2, 0.52);
+});
+
 /** An upright ladder in front of x or z = 0, its steps toward +Z, standing on the floor up to `h`. */
 function ladder(k: Shop, wood: Brush, h: number, wide: number, rungs: number): void {
   for (const s of [-1, 1]) k.brick(wood, [s * wide / 2 - 0.013, 0, 0], [s * wide / 2 + 0.013, h, 0.045], { bevel: 0.004, skip: 'B' });
@@ -282,7 +295,7 @@ export const beds: PieceSet = {
   'four-poster-bed': { size: [1.6, 2.1, 2.09], solid: NONE, build: fourPoster },
   'canopy-bed': { size: [1.7, 2.2, 2.2], solid: NONE, build: canopy },
   'platform-bed': { size: [3.18, 1.1, 2.3], solid: NONE, build: platform },
-  'single-bed': { size: [1, 0.9, 2], solid: NONE, build: single },
+  'single-bed': { size: [1, 0.9, 2], solid: NONE, build: (p) => (p.item.look === 'iron' ? iron : single)(p) },
   'bunk-bed': { size: [1.08, 1.7, 2], solid: NONE, build: bunk },
   'loft-bed': { size: [1, 1.75, 2.05], solid: NONE, build: loft },
   'toddler-bed': { size: [0.75, 0.55, 1.45], build: toddler },

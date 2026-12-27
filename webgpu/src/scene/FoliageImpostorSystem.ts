@@ -5,7 +5,8 @@ import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { beside } from './coast/shape';
 import type { Cutaway } from '../rendering/tsl/cutaway';
 import type { SkyUniforms } from '../rendering/tsl/skyNode';
-import { Aside, type Opened } from './foliage/aside';
+import type { WinterState } from '../rendering/tsl/winterNode';
+import { Aside, hostOf, type Opened } from './foliage/aside';
 import { linear } from './foliage/color';
 import { PICTURED, sharpUpTo, type Pictured } from './foliage/impostorAtlas';
 import { hasPicture, ImpostorField, type ImpostorAtlas, type Pictures } from './foliage/ImpostorField';
@@ -14,6 +15,7 @@ import { keyOf } from './foliage/models';
 import type { Needs } from './foliage/nursery';
 import { isLight, PlantField, seedOf, type Standing } from './foliage/PlantField';
 import { settled, speciesInfo, type SpeciesName } from './foliage/species';
+import type { LandLie } from './landscape/landLie';
 import { woodTrees } from './landscape/woods';
 import { PlaneNoise, seeded } from './noise';
 import { plotOf, type HomePlan } from './plan';
@@ -25,11 +27,13 @@ const WILD = ['olive', 'cypress', 'viburnum'] as const satisfies readonly Pictur
 /** What woods are made of, and how tall it grows there, in metres. */
 const WOODS = { broad: { kinds: ['oak', 'linden', 'birch'], least: 9, most: 14 }, needles: { kinds: ['pine', 'spruce'], least: 10.5, most: 17 } } as const satisfies Record<string, { kinds: readonly Pictured[]; least: number; most: number }>;
 /** The kinds in the woods around a lot: those that stand near the home as well, whose pictures are fetched anyway, and the first ones where those are too few. */
+/** Those of the woods in winter. */
+const SHED = { oak: 'bare-oak', linden: 'bare-linden', birch: 'bare-birch' } as const;
 function kindsOf({ plants, ground }: Pick<HomePlan, 'plants' | 'ground'>): { broad: readonly Pictured[]; needles: readonly Pictured[] } | null {
   if (ground.kind !== 'lot' || ground.context === 'city' || ground.context === 'desert') return null;
   const near = new Set(plants.map((plant) => settled(plant).species)), some = (kinds: readonly Pictured[], least: number): readonly Pictured[] => { const here = kinds.filter((species) => near.has(species)); return here.length >= least ? here : [...here, ...kinds.filter((species) => !near.has(species))].slice(0, least); };
   // Broadleaf woods are never of one kind.
-  return { broad: some(WOODS.broad.kinds, 2), needles: some(WOODS.needles.kinds, 1) };
+  return { broad: some(ground.winter ? WOODS.broad.kinds.map((kind) => SHED[kind]) : WOODS.broad.kinds, 2), needles: some(WOODS.needles.kinds, 1) };
 }
 /** The species that a home shows pictures of. */
 export function picturedIn({ plants, ground }: Pick<HomePlan, 'plants' | 'ground'>): Pictured[] {
@@ -88,7 +92,7 @@ class Library implements ImpostorAtlas {
 /** The pictures of plants, which come home by home, see `ImpostorAtlas.load`. */
 export const loadImpostorAtlas = (renderer: WebGPURenderer, base: string = import.meta.env.BASE_URL): ImpostorAtlas => new Library(() => new KTX2Loader().setTranscoderPath(`${base}basis/`).setWorkerLimit(2).detectSupport(renderer), `${base}impostors/`);
 
-export interface FoliageContext { plan: HomePlan; features: TierFeatures; ground(x: number, z: number): number; sky: SkyUniforms; sunLux: Node<'float'>; lights: LightsNode; atlas: ImpostorAtlas; cutaway: Cutaway }
+export interface FoliageContext { plan: HomePlan; features: TierFeatures; ground(x: number, z: number): number; sky: SkyUniforms; sunLux: Node<'float'>; lights: LightsNode; atlas: ImpostorAtlas; cutaway: Cutaway; winter?: WinterState | null; /** The hills around, which throw their shade on what stands far from the home. */ hills?: LandLie | null }
 
 /** Triangles that everything that grows around a home may take together, and how many of them the grass may, by whether the tier runs on phones and headsets. */
 export const PLANT_BUDGET = { light: { all: 118_000, grass: 22_000 }, full: { all: 340_000, grass: 140_000 } } as const;
@@ -100,24 +104,26 @@ const standing = (species: SpeciesName, at: { x: number; y: number; z: number },
   return { species, ...at, yaw, height, spread, tone, leaf: [leaves[0] * (1 + warm * 0.24), leaves[1], leaves[2] * (1 - warm * 0.3)], bloom: linear(bloom ?? info.bloom?.[0] ?? '#ffffff'), pick: random() };
 };
 
+/** How far the green of one stand goes toward olive or toward blue. */
+const GREENS = { red: 0.36, green: 0.08, blue: 0.3 };
 /** The woods around a lot, as pictures. Their lower half stands in the raised ground of the woods. */
-function woodsAround(plan: HomePlan, ground: (x: number, z: number) => number, count: number): Standing[] {
+function woodsAround(plan: HomePlan, ground: (x: number, z: number) => number, count: number, hills: LandLie | null): Standing[] {
   const kinds = kindsOf(plan), random = seeded(plan.seed + 131);
   if (!kinds || plan.ground.kind !== 'lot') return [];
-  return woodTrees(plan.ground, plan.seed, Math.min(1.4, Math.max(0.9, Math.sqrt(480 / count)))).map(({ x, z, needles, pick, share, green }) => {
+  return woodTrees(plan.ground, plan.seed, Math.min(1.4, Math.max(0.9, Math.sqrt(480 / count))), hills).map(({ x, z, needles, pick, share, green }) => {
     const kind = needles ? 'needles' : 'broad', { least, most } = WOODS[kind], of = kinds[kind], species = of[Math.min(of.length - 1, Math.floor(pick * of.length))]!, info = speciesInfo(species), height = least + (most - least) * share, young = share < 0;
     // Young trees at the edge are as wide as they are tall and hide their trunks in the growth around them.
-    const tree = standing(species, { x, y: ground(x, z) - (young ? height * 0.27 : 0.4), z }, random, { height, spread: height / info.height * (young ? 1.25 + random() * 0.5 : 0.84 + random() * 0.34), yaw: random() * 2 * Math.PI, tone: (young ? 0.68 : 0.7) + random() * 0.38 });
+    const tree = standing(species, { x, y: ground(x, z) - (young ? height * 0.27 : 0.4), z }, random, { height, spread: height / info.height * (young ? 1.25 + random() * 0.5 : 0.84 + random() * 0.34), yaw: random() * 2 * Math.PI, tone: (young ? 0.6 : 0.62) + random() * 0.32 });
     // Every stand has a green of its own, from olive to almost blue, and every tree in it a little of its own.
     const [r, g, b] = linear(info.leaf), warm = green - 0.46 + (random() - 0.5) * 0.4;
-    return { ...tree, leaf: [r * (1 + warm * 0.62) * (0.9 + random() * 0.2), g * (1 + warm * 0.12), b * (1 - warm * 0.5)] as typeof tree.leaf };
+    return { ...tree, leaf: [r * (1 + warm * GREENS.red) * (0.9 + random() * 0.2), g * (1 + warm * GREENS.green), b * (1 - warm * GREENS.blue)] as typeof tree.leaf };
   });
 }
 
 /** Hillside trees that are only ever pictures: scattered in groves, clear of the home, the sea and the view back to the house. */
-export function scatterDistant(plan: HomePlan, ground: (x: number, z: number) => number, count: number): Standing[] {
+export function scatterDistant(plan: HomePlan, ground: (x: number, z: number) => number, count: number, hills: LandLie | null = null): Standing[] {
   const random = seeded(plan.seed + 99), groves = new PlaneNoise(plan.seed + 3), out: Standing[] = [], { min, max } = plan.bounds, cx = (min[0] + max[0]) / 2, cz = (min[2] + max[2]) / 2, [ex, , ez] = plan.viewpoint.eye;
-  if (plan.ground.kind === 'lot') return woodsAround(plan, ground, count);
+  if (plan.ground.kind === 'lot') return woodsAround(plan, ground, count, hills);
   const { ways, seaLevel } = plan.ground, shore = seaLevel + 3;
   for (let tries = 0; out.length < count && tries < count * 40; tries++) {
     const a = random() * 2 * Math.PI, r = 30 + random() ** 1.35 * 430, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
@@ -134,12 +140,12 @@ export function scatterDistant(plan: HomePlan, ground: (x: number, z: number) =>
 }
 
 /** The plants a home asks for, set down on its ground. What stands more than `RAISED` metres above that is part of something built. */
-export function placeHeroes(plan: Pick<HomePlan, 'seed' | 'plants'>, ground: (x: number, z: number) => number): Standing[] {
+export function placeHeroes(plan: Pick<HomePlan, 'seed' | 'plants' | 'neighbours'>, ground: (x: number, z: number) => number): Standing[] {
   const random = seeded(plan.seed + 17);
   return plan.plants.map((plant) => {
     const { x, z, y, turn, tone, leaf, bloom } = plant, { species, height, spread } = settled(plant);
     const land = ground(x, z), { kind } = speciesInfo(species), foot = y ?? land - (kind === 'tree' ? 0.05 : 0.01);
-    return { ...standing(species, { x, y: foot, z }, random, { height, spread, yaw: turn * Math.PI / 180, tone, leaf, bloom }), hung: kind === 'climber' || foot - land > RAISED };
+    return { ...standing(species, { x, y: foot, z }, random, { height, spread, yaw: turn * Math.PI / 180, tone, leaf, bloom }), hung: kind === 'climber' || (foot - land > RAISED && hostOf(plan.neighbours ?? [], { x, y: foot, z }) < 0) };
   });
 }
 
@@ -165,9 +171,9 @@ export class FoliageImpostorSystem implements Disposable {
   private single = false;
 
   constructor(context: FoliageContext) {
-    const { plan, features, ground, sky, lights, atlas, cutaway: cut } = context;
+    const { plan, features, ground, sky, lights, atlas, cutaway: cut, winter = null, hills = null } = context;
     this.group.name = 'foliage';
-    const near = placeHeroes(plan, ground), all = [...near, ...scatterDistant(plan, ground, features.distantTrees)], budget = isLight(features) ? PLANT_BUDGET.light : PLANT_BUDGET.full;
+    const near = placeHeroes(plan, ground), all = [...near, ...scatterDistant(plan, ground, features.distantTrees, hills)], budget = isLight(features) ? PLANT_BUDGET.light : PLANT_BUDGET.full;
     this.near = near.length;
     const own = plotOf(plan.ground);
     this.beyond = new Set(all.flatMap(({ x, z }, i) => (x > own.x && x < own.x + own.w && z > own.z && z < own.z + own.d ? [] : [i])));
@@ -175,13 +181,13 @@ export class FoliageImpostorSystem implements Disposable {
     this.aside = new Aside(plan.ground.kind === 'lot' ? near : all, plan, cut);
     try {
       this.plants = this.scope.own(new PlantField(near, {
-        features, sky, lights, cut, solid: plan.occluders, budget: { most: budget.all, now: (camera, least) => budget.all - this.lawn.prepare(camera, Math.max(budget.grass / 5, (budget.all - least) / 2)) }, also: tuftsIn(plan),
+        features, sky, lights, cut, winter, solid: plan.occluders, budget: { most: budget.all, now: (camera, least) => budget.all - this.lawn.prepare(camera, Math.max(budget.grass / 5, (budget.all - least) / 2)) }, also: tuftsIn(plan),
         // Taller trees keep their leaves longer: the distances are meant for one of five metres. None keeps them once its picture is as sharp. A long lens has fewer trees in view and shows them larger.
         pictured: (species, height, lens, zoom) => (!hasPicture({ species }, false) ? Infinity : Math.min(features.impostorDistance * Math.max(0.7, height / 5) * (isLight(features) ? 1 : zoom), height * lens / sharpUpTo(species))),
       }));
-      const { detail } = this.plants, pictures = this.pictures = all.some((plant, i) => hasPicture(plant, i >= near.length)) ? this.scope.own(new ImpostorField(all, near.length, atlas, { detail, sky, lights, features })) : null;
+      const { detail } = this.plants, pictures = this.pictures = all.some((plant, i) => hasPicture(plant, i >= near.length)) ? this.scope.own(new ImpostorField(all, near.length, atlas, { detail, sky, lights, features, winter, hills })) : null;
       this.plants.onPictured = () => { pictures?.show(this.plants.pictured); };
-      this.lawn = this.scope.own(new LawnField({ plan, features, ground, sky, lights, budget: budget.grass, detail, cut }));
+      this.lawn = this.scope.own(new LawnField({ plan, features, ground, sky, lights, budget: budget.grass, detail, cut, winter }));
       this.group.add(...(pictures ? [pictures.mesh, pictures.shade] : []), this.plants.group, this.lawn.group);
     } catch (error) {
       this.scope.dispose();

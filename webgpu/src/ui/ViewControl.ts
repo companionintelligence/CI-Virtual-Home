@@ -9,10 +9,10 @@ import { LIGHTING_PRESETS, type LightingPreset } from '../scene/SkyAndLightingSy
 import { DAY, hourOf, onDome, shareAt, shareOf, type Dome } from './arc';
 import { button, choice, h, icon, tapOrClick } from './dom';
 import { cutAt, faceAt, littleFaces, littlePlan, placeOf, reachOf, skyAt, type Face, type LittlePlan, type LittlePose } from './littleHouse';
-import { clock, floorNames, ownRooms, roomName, type What } from './words';
+import { clock, floorNames, ownRooms, roomName, theFloor, type What } from './words';
 
 const LOOKS: readonly { id: Look; name: string }[] = [{ id: 'whole', name: 'Outside' }, { id: 'dollhouse', name: 'Dollhouse' }, { id: 'floors', name: 'Floors' }, { id: 'cut', name: 'Cut' }, { id: 'walk', name: 'Walk' }];
-const TICKS: readonly { id: LightingPreset; name: string }[] = [{ id: 'overcast-morning', name: 'Overcast morning' }, { id: 'bright-midday', name: 'Bright midday' }, { id: 'golden-hour', name: 'Golden hour' }, { id: 'blue-hour', name: 'Blue hour' }];
+const TICKS: readonly { id: LightingPreset; name: string }[] = [{ id: 'overcast-morning', name: 'Overcast morning' }, { id: 'bright-midday', name: 'Bright midday' }, { id: 'golden-hour', name: 'Golden hour' }, { id: 'blue-hour', name: 'Blue hour' }, { id: 'rainy-afternoon', name: 'Rainy afternoon' }];
 
 /** Metres between the parted floors of the little house, how much farther its roof goes, and how high it rises while it fades. */
 const APART = 2.9, LEAST_APART = 1.2, ROOF_APART = 0.8, AWAY = 5;
@@ -48,13 +48,13 @@ class Model {
   /** `room`: pixels the picture has to the sides, up and down. */
   send({ mode, storey, cut, room = null }: HomeView, space: { side: number; up: number; down: number }): void {
     const { house, parts } = this, n = house.storeys.length, last = n - 1, top = mode === 'dollhouse' ? Math.min(storey ?? house.home, last) : last, high = house.top - house.ground;
-    const flat = reachOf(house, house.top), scale = Math.min(space.side / flat.side, space.down / flat.down, space.up / flat.up), spare = (space.up / scale - flat.up) / 0.83, apart = Math.min(APART, Math.max(LEAST_APART, (spare - ROOF_APART) / n));
+    const flat = reachOf(house, house.top), scale = Math.min(space.side / flat.side, space.down / flat.down, space.up / flat.up), spare = (space.up / scale - flat.up) / 0.83, floors = house.storeys[last]!.lifted + 1, apart = Math.min(APART, Math.max(LEAST_APART, (spare - ROOF_APART) / floors));
     this.open = mode === 'dollhouse' || mode === 'floors';
-    this.scale.target = mode === 'floors' ? Math.min(scale, space.up / reachOf(house, house.ground + high + apart * n + ROOF_APART).up) : scale;
+    this.scale.target = mode === 'floors' ? Math.min(scale, space.up / reachOf(house, house.ground + high + apart * floors + ROOF_APART).up) : scale;
     if (this.scale.value === 1) this.scale.settle();
     parts.forEach(({ lift, shown }, i) => {
       const own = i >> 1, lid = i % 2 === 1, gone = mode === 'dollhouse' && (lid || own > top);
-      lift.target = mode === 'floors' ? (lid ? own + 1 : own) * apart + (lid && own === last ? ROOF_APART : 0) : gone ? AWAY + Math.max(0, own - top) : 0;
+      lift.target = mode === 'floors' ? (house.storeys[own]!.lifted + (lid ? 1 : 0)) * apart + (lid && house.storeys[own]!.next < 0 ? ROOF_APART : 0) : gone ? AWAY + Math.max(0, own - top) : 0;
       shown.target = gone ? 0 : 1;
     });
     if (mode === 'cut' && cut) {
@@ -357,7 +357,7 @@ export class ViewControl implements Disposable {
 
   /** What a tap on a part does, with the words for it. */
   private offer({ part, storey, room }: Face): { text: string; act(): void } | null {
-    const { views, plan } = this, { look } = views, storeys = plan!.storeys, open = storeys[storey] && !storeys[storey]!.empty, name = open && floorNames(storeys)[storey]!.name.toLowerCase();
+    const { views, plan } = this, { look } = views, storeys = plan!.storeys, open = storeys[storey] && !storeys[storey]!.empty, name = open && theFloor(floorNames(storeys)[storey]!.name);
     const show = (text: string, act: () => void): { text: string; act(): void } => ({ text, act });
     if (part === 'door') return look === 'walk' ? null : show('Walk in', () => views.walk());
     if (part === 'ground' || part === 'tree') return look === 'whole' ? null : show(look === 'walk' ? 'Go outside' : `Close the ${this.what}`, () => views.choose('whole'));
@@ -365,9 +365,9 @@ export class ViewControl implements Disposable {
     if (part === 'storey' && (look === 'dollhouse' || look === 'walk')) {
       const inside = room && this.own.has(room) && plan!.rooms.find((r) => r.id === room);
       if (inside) return show(`Go to: ${roomName(inside.name)}`, () => { views.enter(inside.id).catch(console.error); });
-      return look === 'dollhouse' && name && storey !== (this.session.view.storey ?? homeTop(storeys)) ? show(`Open the ${name}`, () => views.storey(storey)) : null;
+      return look === 'dollhouse' && name && storey !== (this.session.view.storey ?? homeTop(storeys)) ? show(`Open ${name}`, () => views.storey(storey)) : null;
     }
-    if (part === 'storey' && look === 'floors') return name ? show(`Open the ${name}`, () => views.storey(storey)) : null;
+    if (part === 'storey' && look === 'floors') return name ? show(`Open ${name}`, () => views.storey(storey)) : null;
     return part === 'storey' ? (storeys.length > 1 ? show('Lift the floors apart', () => views.choose('floors')) : show('Lift the roof', () => views.choose('dollhouse'))) : null;
   }
 
@@ -419,7 +419,7 @@ export class ViewControl implements Disposable {
     const roof = part === 'roof' || n === 1, full = roof ? AWAY : APART, share = Math.min(1, Math.max(0, look === 'whole' ? up / full : 1 + up / full));
     if (look === 'whole' && share > PULLED) { this.held = null; this.views.choose(roof ? 'dollhouse' : 'floors'); return; }
     if (look === 'floors' && share < 1 - PULLED) { this.held = null; this.views.choose('whole'); return; }
-    model.parts.forEach(({ lift }, i) => { const own = i >> 1, lid = i % 2 === 1; lift.value = roof && look === 'whole' ? (lid && own === n - 1 ? share * AWAY : 0) : ((lid ? own + 1 : own) * APART + (lid && own === n - 1 ? ROOF_APART : 0)) * share; });
+    model.parts.forEach(({ lift }, i) => { const own = i >> 1, lid = i % 2 === 1; lift.value = roof && look === 'whole' ? (lid && own === n - 1 ? share * AWAY : 0) : ((model.house.storeys[own]!.lifted + (lid ? 1 : 0)) * APART + (lid && model.house.storeys[own]!.next < 0 ? ROOF_APART : 0)) * share; });
     this.ask();
   }
 

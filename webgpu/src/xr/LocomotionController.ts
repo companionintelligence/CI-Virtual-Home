@@ -24,6 +24,12 @@ export interface LocomotionOptions {
   pulse(pointer: Pointer, strength: number, ms: number): void;
 }
 
+/** The ground of a bank that is too steep to be led to, under someone who walks up it on their own legs. Down one they stay as high as they were, as at the edge of a floor. */
+function bank({ space: { relief } }: Site, x: number, z: number, y: number): number | null {
+  const land = relief?.at(x, z);
+  return land !== undefined && land > y && land < y + 1 ? land : null;
+}
+
 /** Moves the wearer of a headset: by pointing at the floor, by turns of 30 degrees, and never in sight. Every move happens on a black frame. */
 export class LocomotionController implements Disposable {
   /** Off while the home is a model on the table. */
@@ -55,10 +61,10 @@ export class LocomotionController implements Disposable {
     if (this.enabled) for (const pointer of pointers) this.steer(pointer, now, taken(pointer));
     if (this.aiming) this.show(this.aim(this.aiming.pointer));
     if (!site || !this.enabled || passthrough) { this.shade = 0; return; }
-    const { head, feet } = rig, floor = site.space.floorAt(head.x, head.z, feet[1]);
+    const { head, feet } = rig, floor = site.space.floorAt(head.x, head.z, feet[1]) ?? bank(site, head.x, head.z, feet[1]);
     // Up a step by one's own legs. The floor follows the feet as it would.
     if (!this.move && floor !== null && Math.abs(floor - feet[1]) > 0.002) rig.level(approach(feet[1], floor, 9, delta));
-    this.shade = clamp(this.shade + (site.space.buried(head.x, head.y, head.z) ? delta / 0.4 : -delta / 0.25), 0, 1);
+    this.shade = clamp(this.shade + (site.space.buried(head.x, head.y, head.z) || site.under([head.x, head.y, head.z]) ? delta / 0.4 : -delta / 0.25), 0, 1);
     fade.shade = this.shade * 0.94;
   }
 
@@ -109,8 +115,8 @@ export class LocomotionController implements Disposable {
     if (valid !== (aiming!.aim.place !== null)) pulse(aiming!.pointer, 0.12, 10);
     aiming!.aim = now;
     this.beam.show(now.points.map(([x, y, z]) => rig.toRoom(new Vector3(x, y, z))), rig.local, { flows: true, valid });
-    if (now.place) this.marker.show(now.place, true, { heading: rig.heading });
-    else if (now.end) this.marker.show(now.end, false, { size: 0.45 });
+    if (now.place) this.marker.show(now.place, true, { heading: rig.heading, lies: this.site!.space.lie(now.place, 0.7) });
+    else if (now.end) this.marker.show(now.end, false, { size: 0.45, lies: Math.abs(now.end[1] - (this.site!.space.relief?.at(now.end[0], now.end[2]) ?? Infinity)) < 0.05 ? this.site!.space.lie(now.end, 0.45) : null });
     else this.marker.hide();
   }
 

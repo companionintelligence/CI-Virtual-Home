@@ -12,3 +12,6 @@ export const CLOSED_LAYER = 5;
 
 /** What throws the shadows of plants: in the sun's shadow maps only. */
 export const SHADE_LAYER = 6;
+
+/** Whoever moves about and throws a shadow is on this one as well, so that the shadows of all that stands need not be drawn again for him. */
+export const MOVING_LAYER = 7;

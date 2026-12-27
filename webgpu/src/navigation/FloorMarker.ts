@@ -1,8 +1,11 @@
-import { Mesh, MeshBasicNodeMaterial, PlaneGeometry, type Node } from 'three/webgpu';
+import { Mesh, MeshBasicNodeMaterial, PlaneGeometry, Quaternion, Vector3, type Node } from 'three/webgpu';
 import { float, fwidth, max, min, mix, smoothstep, toneMappingExposure, uniform, uv, vec2, vec3 } from 'three/tsl';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import type { Vec3 } from '../scene/geometry/MeshBuilder';
 
+/** Which way is up from the ground somewhere, and how far it bulges over a level disc that lies on it. */
+export interface Lie { up: Vec3; over: number }
+const UP: Vec3 = [0, 1, 0];
 type F = Node<'float'>; type V2 = Node<'vec2'>;
 
 /** The ring on the floor where someone is about to stand. When they cannot, it is red and crossed out, so color is not all that tells. */
@@ -32,9 +35,11 @@ export class FloorMarker implements Disposable {
     this.scope.defer(() => this.mesh.removeFromParent());
   }
 
-  /** Shows it on the floor at a point, `size` metres across. With a heading it also tells which way one will face. */
-  show([x, y, z]: Vec3, valid: boolean, { size = 0.7, heading = null as number | null, level = 1 } = {}): void {
-    this.mesh.position.set(x, y + 0.03 * size / 0.7, z); this.mesh.rotation.y = heading ?? 0; this.mesh.scale.setScalar(size);
+  /** Shows it on the floor at a point, `size` metres across. With a heading it also tells which way one will face. On a slope it lies as the ground does. */
+  show([x, y, z]: Vec3, valid: boolean, { size = 0.7, heading = null as number | null, level = 1, lies = null as Lie | null } = {}): void {
+    const { mesh } = this, up = lies?.up ?? UP, off = 0.03 * size / 0.7 + (lies?.over ?? 0);
+    mesh.position.set(x + up[0] * off, y + up[1] * off, z + up[2] * off); mesh.rotation.set(0, heading ?? 0, 0); mesh.scale.setScalar(size);
+    if (lies) mesh.quaternion.premultiply(new Quaternion().setFromUnitVectors(new Vector3(...UP), new Vector3(...up)));
     this.level.value = level; this.refused.value = valid ? 0 : 1; this.points.value = heading !== null && valid ? 1 : 0;
     this.mesh.visible = level > 0.01;
   }

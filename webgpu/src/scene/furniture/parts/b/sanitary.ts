@@ -91,7 +91,23 @@ function hungDrawers(j: Joinery, w: number, back: number, z: number, y0: number,
   for (let i = 0; i < bowls; i++) { const a = -x + w * i / bowls, c = -x + w * (i + 1) / bowls; drawer(j, [a, mid, c, top], z); drawer(j, [a, y0 - 0.002, c, mid - pull], z); }
 }
 
+/** A basin that hangs on the wall with nothing below it: its bowl is shallow in front and the trap lies back against the wall, so that the knees of somebody who sits go under it. Its mirror hangs low enough for both. */
+function hung(p: Piece): void {
+  const { b, w, d } = p, body = clay(p), back = -d / 2 - 0.01, front = d / 2, x = w / 2, rim = 0.8, mid = front - 0.178, pipe = p.paint({ finish: 'plastic', color: '#e7e6e1' }), chrome = p.paint({ finish: 'chrome' });
+  const bowl = (y: number, half: number, at: number, light = 1): Ring => ({ y: rim + y, x: half, z: (at - back) / 2, cz: (at + back) / 2, n: 3.4, back: 12, light }), inner = (y: number, half: number, z: number, light: number): Ring => ({ y: rim + y, x: half, z, cz: mid, n: 2.7, light });
+  loft(b, body, [shut(bowl(-0.132, 0.1, 0, 0.6)), bowl(-0.132, x * 0.46, mid + 0.02, 0.6), bowl(-0.118, x * 0.7, front - 0.1, 0.7), bowl(-0.075, x * 0.93, front - 0.024, 0.86), bowl(-0.05, x - 0.003, front - 0.002), bowl(-0.014, x, front), bowl(-0.004, x - 0.003, front - 0.003), bowl(0, x - 0.012, front - 0.012), inner(-0.0005, x * 0.76, 0.15, 0.98), inner(-0.007, x * 0.735, 0.143, 0.94), inner(-0.055, x * 0.67, 0.126, 0.84), inner(-0.088, x * 0.5, 0.092, 0.76), inner(-0.099, 0.07, 0.045, 0.72), shut(inner(-0.1015, 0, 0, 0.72))], 32);
+  drain(p, chrome, [0, rim - 0.1005, mid], 0.022); basinTap(p, p.paint(p.palette.metal), [0, rim - 0.001, back + 0.075], 0.15, 0.125, 0.09); soap(p, [x - 0.07, rim - 0.001, back + 0.075], blend(p.palette.accent, '#e8e2d4', 0.3), 0.14, 0.028);
+  // The waste runs straight back, and its bottle hangs at the wall between two stop valves.
+  b.tube(pipe, [[0, rim - 0.125, mid], [0, rim - 0.146, mid - 0.016], [0, rim - 0.153, mid - 0.06], [0, rim - 0.163, back + 0.12], [0, rim - 0.186, back + 0.064], [0, rim - 0.25, back + 0.058]], 0.016, { segments: 9, smooth: 3 });
+  b.lathe(pipe, [0, rim - 0.37, back + 0.058], [[0, 0], [0.024, 0], [0.03, 0.004], [0.03, 0.045], [0.027, 0.05], [0.027, 0.1], [0.03, 0.104], [0.03, 0.118], [0.018, 0.124]], 14); b.cylinder(pipe, [0, rim - 0.29, back + 0.058], [0, rim - 0.29, back], 0.016, { segments: 10, caps: false });
+  outward(b, [0, rim - 0.29, back], () => b.lathe(pipe, [0, 0, 0], [[0.032, 0], [0.03, 0.006], [0.017, 0.009]], 14));
+  for (const s of [-1, 1]) { outward(b, [s * 0.1, rim - 0.29, back], () => b.lathe(chrome, [0, 0, 0], [[0.022, 0], [0.02, 0.005], [0.009, 0.008], [0.009, 0.036]], 10)); b.tube(chrome, [[s * 0.1, rim - 0.29, back + 0.03], [s * 0.092, rim - 0.2, back + 0.035], [s * 0.03, rim - 0.125, back + 0.06]], 0.0055, { segments: 6, smooth: 2, caps: false }); }
+  if (p.item.mirror !== false) onWall(p, () => roundMirror(p, p.paint(p.palette.metal), 1.36, back, 0.27));
+  b.occluder([-x * 0.66, rim - 0.1, back + 0.1], [x * 0.66, rim - 0.02, front - 0.07]);
+}
+
 function pedestal(p: Piece): void {
+  if (p.item.look === 'hung') return hung(p);
   const { b, d } = p, body = clay(p), back = -d / 2 - 0.01, foot = (y: number, x: number, z = x * 0.88): Ring => ({ y, x, z, cz: -0.075, n: 2.5 });
   loft(b, body, [foot(0, 0.128), foot(0.006, 0.133), foot(0.03, 0.131), foot(0.06, 0.112), foot(0.14, 0.09), foot(0.34, 0.078), foot(0.56, 0.082), foot(0.68, 0.105)], 22);
   const bowl = (y: number, x: number, frontAt: number, light = 1): Ring => ({ y, x, z: (frontAt - back) / 2, cz: (frontAt + back) / 2, n: 2.9, back: 12, light }), inner = (y: number, x: number, z: number, light: number): Ring => ({ y, x, z, cz: 0.045, n: 2.5, light });

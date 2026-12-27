@@ -1,13 +1,15 @@
-import type { Surface, Vec2, Vec3, Zone } from '../../geometry/MeshBuilder';
+import type { Brush, Surface, Vec2, Vec3, Zone } from '../../geometry/MeshBuilder';
 import { distanceToOutline, insideOutline } from '../../landscape/outline';
 import type { Rect } from '../../schema/HomeSpec';
+import { carried as onStilts } from '../context';
 import { SLAB, WALL_OUT } from '../metric';
 import { blend, woodFinish } from '../surfaces';
 import { lengthwise, wallPoint } from '../walls';
 import { isRaised, num, outlineOf, placed, type Entry, type Garden, type Item, type Top } from './garden';
 import { course, flag, paveRegion, pavingOf, plainStyle, stand } from './paving';
 import { buildRail, railOf, type RailSpec } from './rails';
-import { bands, box, centroid, clamp, cornersOf, coverWithRects, difference, gap, grownRect, lengthOf, mix, offsetLoop, sizable, slab, touching, toward, turned, wound, type Outline } from './shapes';
+import { climbs } from './gardenStairs';
+import { overlapping, bands, box, centroid, clamp, cornersOf, coverWithRects, difference, gap, grownRect, lengthOf, mix, offsetLoop, sizable, slab, touching, toward, turned, wound, type Outline } from './shapes';
 
 /** Holes that pools and ponds need in whatever they are set into. */
 export interface Basin { outline: Outline; rim: number; floor: number }
@@ -16,6 +18,8 @@ const FLUSH = 0.015;
 /** Finds the height of every terrace, deck and raised slab, other than those in `but`. Ones a door opens onto lie flush with its floor. */
 export function planTops(g: Garden, but: (entry: Entry) => boolean): void {
   const mine: Top[] = [];
+  /** On a slope, the floor that boards were drawn level with. */
+  const level = (top: number): number | undefined => (g.house.land ? g.house.levels.map((l) => l.floor).find((f) => Math.abs(f - top) < 0.08) : undefined);
   for (const entry of g.entries) {
     const { item, i } = entry;
     if (item.type === 'terrace' && typeof item.y === 'number' && item.y > 0.1) {
@@ -27,7 +31,7 @@ export function planTops(g: Garden, but: (entry: Entry) => boolean): void {
   for (const entry of g.entries) {
     const { item } = entry;
     if (but(entry) || (item.type !== 'deck' && !isRaised(g, item))) continue;
-    const outline = outlineOf(item), [x, z] = centroid(outline), h = item.h ?? 0.12, y = item.type === 'patio' ? g.up(item.y!) : item.y !== undefined ? g.up(item.y) + h : g.groundAt(x, z) > g.grade ? g.groundAt(x, z) + h : g.up(h);
+    const outline = outlineOf(item), [x, z] = centroid(outline), h = item.h ?? 0.12, y = item.type === 'patio' ? g.up(item.y!) : item.y !== undefined ? level(item.y + h) ?? g.up(item.y) + h : g.house.land || g.groundAt(x, z) > g.grade ? g.groundAt(x, z) + h : g.up(h);
     const top: Top = { kind: 'deck', outline, y, entry };
     g.tops.push(top); mine.push(top);
   }
@@ -43,13 +47,25 @@ export function planTops(g: Garden, but: (entry: Entry) => boolean): void {
   for (const { floor, spec } of g.house.levels) for (const t of mine) if (Math.abs(t.y - floor) < FLUSH && spec.footprint.some((r) => touching(cornersOf(grownRect(r, WALL_OUT)), t.outline))) t.y = floor - FLUSH;
 }
 
-/** Nothing grows under a raised floor or its steps: an opened home shows bare earth there. */
+/** What is left of a rectangle around another one. */
+function around(r: Rect, o: Rect): Rect[] {
+  const x0 = Math.max(r.x, o.x), x1 = Math.min(r.x + r.w, o.x + o.w), z0 = Math.max(r.z, o.z), z1 = Math.min(r.z + r.d, o.z + o.d);
+  if (x0 >= x1 || z0 >= z1) return [r];
+  return [{ x: r.x, z: r.z, w: r.w, d: z0 - r.z }, { x: r.x, z: z1, w: r.w, d: r.z + r.d - z1 }, { x: r.x, z: z0, w: x0 - r.x, d: z1 - z0 }, { x: x1, z: z0, w: r.x + r.w - x1, d: z1 - z0 }].filter((p) => p.w > 0.05 && p.d > 0.05);
+}
+
+/** Nothing grows under a raised floor or its steps: an opened home shows bare earth there, but not over the rooms of a cellar. */
 export function layEarth(g: Garden): void {
-  const { b, house } = g, low = (y: number): boolean => y - g.grade > 0.2 && y - g.grade < 1.6, under = [...house.levels.filter((l) => low(l.floor)).flatMap((l) => l.spec.footprint.map((r) => grownRect(r, 0.12))), ...house.walkable.filter((w) => low(w.y)).map((w) => w.rect)], { stoop } = house.spec.entry, door = house.holes.find((h) => h.entry);
+  const { b, house } = g, low = (y: number, r?: Rect): boolean => { const over = r ? g.above(y, r) : y - g.grade; return over > 0.2 && over < 1.6; }, dug = (r: Rect): boolean => !house.land && house.levels.some((c) => c.spec.footprint.some((q) => g.above(c.floor, q) < -1 && overlapping(q, r, -0.2))), under = [...house.levels.filter((l) => !onStilts(house.spec, l.id)).flatMap((l) => l.spec.footprint.filter((r) => low(l.floor, r) && !dug(r)).map((r) => grownRect(r, 0.12))), ...house.walkable.filter((w) => low(w.y, w.rect)).map((w) => w.rect)], { stoop } = house.spec.entry, door = house.holes.find((h) => h.entry);
   if (stoop && door && low(door.sill)) {
     const deep = (stoop.depth ?? 1.2) + Math.max(0, (door.sill - g.grade) / 0.18 - 2) * 0.28, [x, , z] = wallPoint(door.run, door.at, 0, deep / 2), w = stoop.w ?? door.w + 0.9, [sx, sz] = lengthwise(door.run.side) === 'x' ? [w, deep] : [deep, w];
     under.push({ x: x - sx / 2, z: z - sz / 2, w: sx, d: sz });
   }
+  // On a slope there may be a cellar under a raised floor: nothing lies in the air of its rooms.
+  const rooms = house.levels.flatMap((l) => l.spec.footprint.map((r) => ({ ...grownRect(r, 0.12), floor: l.floor }))), open = (r: Rect): Rect[] => rooms.filter((o) => g.above(o.floor, o) < -0.4).reduce<Rect[]>((left, o) => left.flatMap((p) => around(p, o)), [r]);
+  // Under a house on posts it is dry and pale, and the light reaches in.
+  const posts = house.levels.some((l) => l.spec.stands === 'posts');
+  if (house.land) { g.over(() => { for (const { x, z, w, d } of under.flatMap(open)) b.quad(b.batch(house.yardAt(x + w / 2, z + d / 2), { finish: 'soil', color: posts ? '#94826a' : '#4b4035' }, 'surface', false), [x, 0.012, z + d], [w, 0, 0], [0, 0, -d], { bake: false }); }); return; }
   for (const { x, z, w, d } of under) b.quad(b.batch(house.yardAt(x + w / 2, z + d / 2), { finish: 'soil', color: '#4b4035' }, 'surface', false), [x, g.grade + 0.012, z + d], [w, 0, 0], [0, 0, -d], { bake: false });
 }
 
@@ -102,7 +118,7 @@ const at3 = (y: number) => ([x, z]: Vec2): Vec3 => [x, y, z];
 
 function terrace(g: Garden, top: Top, entry: Entry, basins: readonly Basin[]): void {
   const { b, house } = g, { item, i } = entry, { outline, y } = top, zone = g.zoneOf(outline), edge = edgeOf(item), cover = house.spec.lot.ground ?? 'lawn', laid = typeof item.surface === 'string', kind = laid ? item.surface! : cover === 'desert' ? 'sand' : cover === 'gravel' ? 'gravel' : cover === 'urban' ? 'concrete' : 'lawn';
-  const regions = difference(outline, [...basins.filter((w) => w.rim >= y - 0.35 && w.floor < y).map((w) => w.outline), ...g.indoors(y)]).filter((region) => sizable(region)), runs = openRuns(outline, wallsBelow(g, y)), base = (p: Vec2): number => g.groundAt(p[0], p[1], entry) < y - 0.01 ? g.groundAt(p[0], p[1], entry) : g.grade;
+  const regions = difference(outline, [...basins.filter((w) => w.rim >= y - 0.35 && w.floor < y).map((w) => w.outline), ...g.indoors(y)]).filter((region) => sizable(region)), runs = openRuns(outline, wallsBelow(g, y)), base = (p: Vec2): number => g.groundAt(p[0], p[1], entry) < y - 0.01 ? g.groundAt(p[0], p[1], entry) : house.land ? Math.min(y, house.landAt(p[0], p[1])) : g.grade;
   const surface = laid ? pavingOf(kind, item.color, plainStyle(g)) : pavingOf(kind, kind === 'lawn' ? undefined : item.color, false), coped = edge.kind === 'retaining' || edge.kind === 'rail';
   for (const region of regions) {
     paveRegion(g, zone, region, y, kind, surface, { rim: false });
@@ -166,7 +182,7 @@ function bank(g: Garden, zone: Zone, line: Outline, closed: boolean, y: number, 
 export function buildDecks(g: Garden, basins: readonly Basin[]): void {
   for (const top of g.tops) {
     if (top.kind !== 'deck' || !top.entry) continue;
-    const { item, i } = top.entry, { b, house } = g, { outline, y } = top, zone = g.zoneOf(outline), [cx, cz] = centroid(outline), ground = Math.min(y - 0.02, item.y !== undefined ? g.groundAt(cx, cz) : g.groundAt(cx, cz)), over = y - ground;
+    const { item, i } = top.entry, { b, house } = g, { outline, y } = top, zone = g.zoneOf(outline), [cx, cz] = centroid(outline), ground = Math.min(y - 0.02, g.groundAt(cx, cz), ...(house.land ? outline.map(([x, z]) => g.groundAt(x, z, top.entry)) : [])), over = y - ground;
     const wells = over < 1 ? [] : g.entries.filter(({ item: t }) => (t.type === 'tree' || t.type === 'palm') && t.at && t.y === undefined && distanceToOutline(outline, t.at[0], t.at[1]) < -0.5).map(({ item: t }) => slab(t.at!, 0.9, 0.9, item.rot ?? 0));
     const regions = difference(outline, [...basins.filter((w) => w.rim >= y - 0.2 && w.floor < y).map((w) => w.outline), ...wells]).filter((region) => sizable(region));
     if (item.type === 'patio') {
@@ -199,10 +215,13 @@ export function buildDecks(g: Garden, basins: readonly Basin[]): void {
       if (posts && over > 0.35) {
         const nx = Math.max(1, Math.ceil((w - 0.2) / 2.5)), nz = Math.max(1, Math.ceil((d - 0.2) / 2.5)), h = 0.07;
         for (let a = 0; a <= nx; a++) for (let c = 0; c <= nz; c++) {
-          if (a > 0 && a < nx && c > 0 && c < nz) continue;
+          if (!house.land && a > 0 && a < nx && c > 0 && c < nz) continue;
           const x = (a / nx - 0.5) * (w - 0.24), z = (c / nz - 0.5) * (d - 0.24), p = b.toWorld([x, 0, z]), low = g.groundAt(p[0], p[2], top.entry) - y;
           if (house.levels.some((l) => l.floor < y - 0.5 && l.spec.footprint.some((r) => p[0] > r.x && p[0] < r.x + r.w && p[2] > r.z && p[2] < r.z + r.d))) continue;
+          if (house.land && low > -skirt - 0.12) continue;
+          if ((item.posts as unknown) === 'piles') { b.place([x, 0, z], 0, () => driven(g, zone, 0.07, low - 0.4, -skirt - 0.02, y)); continue; }
           b.box(solid, [x - h, low + 0.06, z - h], [x + h, -skirt - 0.02, z + h], { bevel: 0.006, bake: false, collide: over > 1, skip: ['T', 'B'] });
+          if (house.land && low < -1.5) carried(b, solid, [x, z], -skirt - 0.02, long, long ? [a > 0, a < nx] : [c > 0, c < nz]);
           b.box(b.batch(zone, { finish: 'concrete', color: '#a5a29a' }), [x - 0.13, low - 0.1, z - 0.13], [x + 0.13, low + 0.07, z + 0.13], { bevel: 0.012, bake: false, occlude: false, skip: ['B'] });
         }
       }
@@ -218,15 +237,28 @@ export function buildDecks(g: Garden, basins: readonly Basin[]): void {
   }
 }
 
+/** The head of a post under a high deck: the beam that it carries, half way to its neighbours, and a brace toward each. */
+function carried(b: Garden['b'], wood: Brush, [x, z]: Vec2, top: number, long: boolean, sides: readonly [boolean, boolean]): void {
+  const reach = 1.32, at = (s: number, y: number): Vec3 => (long ? [x + s, y, z] : [x, y, z + s]);
+  sides.forEach((on, k) => {
+    if (!on) return;
+    const way = k === 0 ? -1 : 1, p = at(way * reach, top - 0.2), q = at(0, top);
+    b.box(wood, [Math.min(p[0], q[0]) - (long ? 0 : 0.045), top - 0.2, Math.min(p[2], q[2]) - (long ? 0.045 : 0)], [Math.max(p[0], q[0]) + (long ? 0 : 0.045), top, Math.max(p[2], q[2]) + (long ? 0.045 : 0)], { bake: false, occlude: false, skip: ['T'] });
+    b.along(at(way * 0.05, top - 0.85), at(way * 0.66, top - 0.19), (l) => b.box(wood, [-0.04, 0, -0.04], [0.04, l, 0.04], { bake: false, occlude: false, upright: true, skip: ['T', 'B'] }));
+  });
+}
+
 /** Nobody goes without a rail on a deck this high, whatever its spec says. */
 const STOREY = 2.2;
 function deckRails(g: Garden, { y }: Top, item: Item, zone: Zone, over: number): void {
   const r = item.rails, own = typeof r === 'object' && r !== null && !Array.isArray(r) ? r : null, all = ['N', 'E', 'S', 'W'] as const, sides = r === 'none' || r === false ? [] : r === 'all' ? all : Array.isArray(r) ? r : own?.sides ?? (r === undefined && over > 0.35 && item.posts !== false ? ['S', 'E'] : []);
-  if (sides.length === 0 && r !== undefined && over > STOREY && Math.min(item.w ?? 4, item.d ?? 3) > 2) {
+  // All around means where one could fall, not along the house, where a rail would stand before its windows.
+  const inset = r === 'all' ? 0.14 : 0;
+  if (r === 'all' || (sides.length === 0 && r !== undefined && over > STOREY && Math.min(item.w ?? 4, item.d ?? 3) > 2)) {
     const walls = g.house.levels.filter((l) => l.floor < y + 0.3 && l.ceiling > y + 0.3).flatMap((l) => l.spec.footprint.map((f) => ({ x: f.x - WALL_OUT - 0.1, z: f.z - WALL_OUT - 0.1, w: f.w + 2 * WALL_OUT + 0.2, d: f.d + 2 * WALL_OUT + 0.2 })));
-    for (const { line, closed } of openRuns(wound(slab(item.at ?? [0, 0], item.w ?? 4, item.d ?? 3, item.rot ?? 0)), walls)) for (const open of splitForSteps(g, line, closed, y)) if (lengthOf(open) > 0.3) buildRail(g, zone, open.map(at3(y)), { style: item.railStyle ?? (plainStyle(g) ? 'metal' : 'colonial'), color: item.railColor }, { height: 1.02 });
+    for (const { line, closed } of openRuns(wound(slab(item.at ?? [0, 0], (item.w ?? 4) - inset, (item.d ?? 3) - inset, item.rot ?? 0)), walls)) for (const open of splitForSteps(g, line, closed, y)) if (lengthOf(open) > 0.3) buildRail(g, zone, open.map(at3(y)), { style: item.railStyle ?? (plainStyle(g) ? 'metal' : 'colonial'), color: item.railColor }, { height: 1.02 });
   }
-  if (sides.length === 0) return;
+  if (sides.length === 0 || r === 'all') return;
   const w = (item.w ?? 4) / 2 - 0.07, d = (item.d ?? 3) / 2 - 0.07, spec: RailSpec = { style: own?.style ?? item.railStyle ?? 'colonial', color: own?.color ?? item.railColor }, corner: Record<string, [Vec2, Vec2]> = { N: [[w, -d], [-w, -d]], W: [[-w, -d], [-w, d]], S: [[-w, d], [w, d]], E: [[w, d], [w, -d]] }, order = ['N', 'W', 'S', 'E'];
   // Neighbouring sides share their corner post.
   const start = Math.max(0, order.findIndex((s, k) => sides.includes(s as 'N') && !sides.includes(order[(k + 3) % 4] as 'N'))), runs: Outline[] = [];
@@ -264,11 +296,11 @@ export function planFlights(g: Garden): Flight[] {
   for (const entry of g.entries) {
     const turned = entry.item.type === 'stair' ? turnedStair(g, entry.item) : null;
     if (turned) g.tops.push({ kind: 'deck', outline: turned.rest, y: g.up(turned.to[2]) });
-    if (entry.item.type === 'steps') { const f = flightOf(g, entry); if (f) flights.push(f); else g.problem(`steps ${entry.i} have no place`); }
+    if (entry.item.type === 'steps' && !climbs(g, entry.item)) { const f = flightOf(g, entry); if (f) flights.push(f); else g.problem(`steps ${entry.i} have no place`); }
     if (entry.item.type === 'stair' && entry.item.to) { const [x, z, y] = turned?.to ?? entry.item.to as number[]; g.landings.push({ at: [x!, z!], w: (entry.item.w ?? 1.2) + 0.05, y: g.standAt(x!, z!, y ?? 0) }); }
   }
   for (const f of flights) if (f.reaches) g.landings.push({ at: f.at, w: f.w, y: f.top });
-  for (const { at, up, w, n, tread, reaches, base } of flights) if (base - g.grade < 0.3) { const run = Math.max(1, reaches ? n - 1 : n) * tread; g.feet.push({ at: [at[0] - up[0] * run, at[1] - up[1] * run], up, w, deep: run }); }
+  for (const { at, up, w, n, tread, reaches, base } of flights) if (base - g.house.landAt(at[0] - up[0] * tread, at[1] - up[1] * tread) < 0.3) { const run = Math.max(1, reaches ? n - 1 : n) * tread; g.feet.push({ at: [at[0] - up[0] * run, at[1] - up[1] * run], up, w, deep: run }); }
   return flights;
 }
 
@@ -282,7 +314,7 @@ export function buildFlights(g: Garden, flights: readonly Flight[]): void {
     const low: Vec2 = [f.at[0] - f.up[0] * run, f.at[1] - f.up[1] * run], alongX = Math.abs(f.up[0]) > 0.5, x0 = Math.min(low[0], f.at[0]), z0 = Math.min(low[1], f.at[1]), rect: Rect = alongX ? { x: x0, z: f.at[1] - f.w / 2, w: run, d: f.w } : { x: f.at[0] - f.w / 2, z: z0, w: f.w, d: run }, upward = alongX ? f.up[0] > 0 : f.up[1] > 0;
     g.house.walkable.push(f.n === 1 ? { rect, y: f.top } : { rect, y: upward ? f.base : f.top, rise: { axis: alongX ? 'x' : 'z', y1: upward ? f.top : f.base } });
     const across: Vec2 = [-f.up[1], f.up[0]];
-    if (rail) for (const side of [-1, 1]) {
+    if (rail) for (const side of rail.side === 'left' ? [-1] : rail.side === 'right' ? [1] : [-1, 1]) {
       const s = side * (f.w / 2 - 0.06), foot: Vec3 = [low[0] + across[0] * s + f.up[0] * 0.1, f.base + rise, low[1] + across[1] * s + f.up[1] * 0.1], head: Vec3 = [f.at[0] + across[0] * s - f.up[0] * 0.06, f.top, f.at[1] + across[1] * s - f.up[1] * 0.06];
       buildRail(g, zone, [foot, head], rail, { height: 0.95 });
     }
@@ -290,8 +322,8 @@ export function buildFlights(g: Garden, flights: readonly Flight[]): void {
   }
 }
 
-/** Steps on solid ground, in their own frame: they rise toward -Z and their top edge lies on z = 0. */
-function solidFlight({ b }: Garden, zone: Zone, w: number, count: number, rise: number, tread: number, style: string, color: string): void {
+/** Steps on solid ground, in their own frame: they rise toward -Z and their top edge lies on z = 0. Where that end stands `free` it has a back. */
+function solidFlight({ b }: Garden, zone: Zone, w: number, count: number, rise: number, tread: number, style: string, color: string, free = false): void {
   const wood = style === 'timber', steel = style === 'steel', face: Surface = wood ? { finish: woodFinish(color), color } : style === 'brick' ? { finish: 'brick', color } : style === 'stone' ? { finish: 'stoneWall', color: blend(color, '#5c574f', 0.18) } : steel ? { finish: 'blackMetal', color } : { finish: 'concrete', color };
   const body = b.batch(zone, face), flank = wood ? b.batch(zone, facing('timber', color)) : body, top = b.batch(zone, wood ? { finish: 'decking', color } : style === 'brick' ? { finish: 'brickPaver', color } : style === 'stone' ? { finish: 'concrete', color } : { finish: 'concrete', color }), nose = wood ? 0.025 : 0.018, slab = wood ? 0.036 : style === 'concrete' ? 0 : 0.05, x = w / 2;
   const profile: Vec2[] = [[0, -0.12]];
@@ -308,6 +340,7 @@ function solidFlight({ b }: Garden, zone: Zone, w: number, count: number, rise: 
   const side = (at: number, east: boolean): void => { const points = profile.map(([z, y]): Vec3 => [at, y, z]); b.polygon(flank, east ? points : [...points].reverse(), { bake: false }); };
   // Listed from the top landing down to the foot: seen from the east that runs counter-clockwise.
   side(x, true); side(-x, false);
+  if (free) b.quad(flank, [x, -0.12, 0], [-w, 0, 0], [0, rise * count + 0.12, 0], { bake: false });
 }
 
 /** A stair drawn so long that its foot would stand on the sidewalk turns at its head instead and runs down along the front: from a landing, toward the side with more room. */
@@ -332,11 +365,11 @@ export function buildStairFlights(g: Garden): void {
     const upper = rest > 0 ? n - half : n, parts = [{ count: upper - 1, foot: top - upper * h, head: 0 }, ...(rest > 0 ? [{ count: half - 1, foot: base, head: (upper - 1) * tread + rest }] : [])];
     for (const part of parts) {
       const at = along(part.head), long = part.count * tread, foot = along(part.head + long);
-      b.place([at[0], part.foot, at[1]], rot, () => (open ? openFlight(g, zone, w, part.count, h, tread, style, color) : solidFlight(g, zone, w, part.count, h, tread, style, color)));
+      b.place([at[0], part.foot, at[1]], rot, () => (open ? openFlight(g, zone, w, part.count, h, tread, style, color) : solidFlight(g, zone, w, part.count, h, tread, style, color, true)));
       if (!open && part.foot - base > 0.05) { b.place([at[0], base, at[1]], rot, () => b.box(b.batch(zone, facing(style, color)), [-w / 2, -0.1, 0], [w / 2, part.foot - base - 0.1, long], { skip: ['T', 'B'], collide: false })); }
       const rect: Rect = Math.abs(up[0]) > 0.5 ? { x: Math.min(at[0], foot[0]), z: at[1] - w / 2, w: long, d: w } : { x: at[0] - w / 2, z: Math.min(at[1], foot[1]), w, d: long }, upward = Math.abs(up[0]) > 0.5 ? up[0] > 0 : up[1] > 0, y0 = part.foot, y1 = part.foot + (part.count + 1) * h;
       g.house.walkable.push({ rect, y: upward ? y0 : y1, rise: { axis: Math.abs(up[0]) > 0.5 ? 'x' : 'z', y1: upward ? y1 : y0 } });
-      if (rail) for (const side of [-1, 1]) { const s = side * (w / 2 - 0.05); buildRail(g, zone, [[foot[0] + sideways[0] * s + up[0] * 0.08, y0 + h, foot[1] + sideways[1] * s + up[1] * 0.08], [at[0] + sideways[0] * s - up[0] * 0.05, y1, at[1] + sideways[1] * s - up[1] * 0.05]], rail, { height: 0.95 }); }
+      if (rail) for (const side of rail.side === 'left' ? [-1] : rail.side === 'right' ? [1] : [-1, 1]) { const s = side * (w / 2 - 0.05); buildRail(g, zone, [[foot[0] + sideways[0] * s + up[0] * 0.08, y0 + h, foot[1] + sideways[1] * s + up[1] * 0.08], [at[0] + sideways[0] * s - up[0] * 0.05, y1, at[1] + sideways[1] * s - up[1] * 0.05]], rail, { height: 0.95 }); }
     }
     if (turned) headOf(g, zone, turned.rest, up, top, { style, color, rail });
     if (rest > 0) {
@@ -346,7 +379,7 @@ export function buildStairFlights(g: Garden): void {
         if (open) for (const x of [-w / 2 + 0.05, w / 2 - 0.05]) for (const z of [-rest / 2 + 0.05, rest / 2 - 0.05]) b.box(solid, [x - 0.045, base - y1, z - 0.045], [x + 0.045, -0.06, z + 0.045], { bevel: 0.005, bake: false, skip: ['T', 'B'] });
         else b.box(solid, [-w / 2, base - y1 - 0.1, -rest / 2], [w / 2, -0.06, rest / 2], { skip: ['T', 'B'] });
       });
-      if (rail) for (const side of [-1, 1]) { const s = side * (w / 2 - 0.05); buildRail(g, zone, [[q[0] + sideways[0] * s, y1, q[1] + sideways[1] * s], [p[0] + sideways[0] * s, y1, p[1] + sideways[1] * s]], rail, { height: 0.95, ends: false }); }
+      if (rail) for (const side of rail.side === 'left' ? [-1] : rail.side === 'right' ? [1] : [-1, 1]) { const s = side * (w / 2 - 0.05); buildRail(g, zone, [[q[0] + sideways[0] * s, y1, q[1] + sideways[1] * s], [p[0] + sideways[0] * s, y1, p[1] + sideways[1] * s]], rail, { height: 0.95, ends: false }); }
       const r = box([[p[0] - Math.abs(sideways[0]) * w / 2, p[1] - Math.abs(sideways[1]) * w / 2], [q[0] + Math.abs(sideways[0]) * w / 2, q[1] + Math.abs(sideways[1]) * w / 2], [q[0] - Math.abs(sideways[0]) * w / 2, q[1] - Math.abs(sideways[1]) * w / 2], [p[0] + Math.abs(sideways[0]) * w / 2, p[1] + Math.abs(sideways[1]) * w / 2]]);
       g.house.walkable.push({ rect: r, y: y1 });
     }
@@ -376,32 +409,76 @@ function openFlight({ b }: Garden, zone: Zone, w: number, count: number, rise: n
   for (const s of [-1, 1]) {
     const x0 = s * (x - 0.035) - (s < 0 ? thick : 0), top: Vec2 = [-0.02, rise * (count + 1) - 0.02], foot: Vec2 = [run + 0.02, rise - 0.02], drop = deep * Math.hypot(1, rise / tread) * 0.75, line: Vec2[] = [top, foot, [run + 0.02, 0], [run - Math.max(0, drop - rise) * tread / rise, 0], [-0.02, rise * (count + 1) - drop - 0.02]];
     const ring = line.map(([z, y]): Vec3 => [x0 + thick, y, z]), other = line.map(([z, y]): Vec3 => [x0, y, z]);
-    b.polygon(frame, [...ring].reverse(), { bake: false }); b.polygon(frame, other, { bake: false });
+    b.polygon(frame, ring, { bake: false }); b.polygon(frame, [...other].reverse(), { bake: false });
     line.forEach((_, k) => { const j = (k + 1) % line.length; b.polygon(frame, [other[k]!, ring[k]!, ring[j]!, other[j]!].reverse(), { bake: false }); });
   }
 }
 
-/** Posts, beams and braces under a house whose lowest floor stands clear of the ground. */
-export function buildStilts(g: Garden): void {
-  const { b, house } = g, low = house.levels[0]!, under = low.floor - SLAB - 0.1, high = under - g.grade;
-  if (low.spec.plinth || high < 1.4) return;
-  const color = '#4a382a', wood: Surface = { finish: woodFinish(color), color }, even = (from: number, to: number): number[] => { const n = Math.max(1, Math.ceil((to - from) / 3.6)); return Array.from({ length: n + 1 }, (_, k) => from + (to - from) * k / n); };
-  for (const r of low.spec.footprint) {
-    if (r.w * r.d < 8) continue;
-    const xs = even(r.x + 0.4, r.x + r.w - 0.4), zs = even(r.z + 0.4, r.z + r.d - 0.4), zone = house.yardAt(r.x + r.w / 2, r.z + r.d + 1), timber = b.batch(zone, wood), pier = b.batch(zone, { finish: 'concrete', color: '#a09c94' }), iron = b.batch(zone, { finish: 'blackMetal', color: '#2c2a28' }, 'surface', false);
-    for (const z of zs) {
-      b.box(timber, [r.x + 0.02, under - 0.3, z - 0.11], [r.x + r.w - 0.02, under, z + 0.11], { bevel: 0.008, occlude: false, skip: ['T'] });
-      for (const x of xs) {
-        b.place([x, g.grade, z], 0, () => {
-          b.box(pier, [-0.21, -0.3, -0.21], [0.21, 0.16, 0.21], { bevel: 0.014, skip: ['B'], bake: false });
-          b.box(iron, [-0.135, 0.16, -0.135], [0.135, 0.19, 0.135], { bevel: 0.003, skip: ['B'], bake: false, occlude: false });
-          b.box(timber, [-0.12, 0.19, -0.12], [0.12, high - 0.3, 0.12], { bevel: 0.01, upright: true, skip: ['T', 'B'], collide: true });
-          // Knee braces to the beam, and across under the floor.
-          for (const [dx, dz] of [[1, 0], [-1, 0]] as const) if ((dx < 0 ? x - r.x : r.x + r.w - x) > 0.9) b.along([dx * 0.1, high - 1.12, dz], [dx * 0.86, high - 0.28, dz], (l) => b.box(timber, [-0.06, 0, -0.06], [0.06, l, 0.06], { bevel: 0.006, upright: true, bake: false, occlude: false, skip: ['T', 'B'] }));
-        });
-        g.take('object', slab([x, z], 0.44, 0.44), -1);
-      }
+/** A driven steel tube at the middle of its place, galvanized above and dark where the lake keeps it wet; `base` is the height that `foot` and `top` are measured from. */
+function driven({ b, house }: Garden, zone: Zone, r: number, foot: number, top: number, base: number): void {
+  const water = house.spec.lot.water, level = typeof water === 'object' && 'y' in water && water.y !== undefined ? water.y + 0.14 - base : null, line = level !== null && level > foot + 0.4 ? Math.min(top - 0.04, level) : foot, segments = b.segments(16, 8);
+  b.cylinder(b.batch(zone, { finish: 'brushedSteel', color: '#8c9294' }), [0, line, 0], [0, top, 0], r, { segments, bevel: 0 });
+  if (line > foot) {
+    b.cylinder(b.batch(zone, { finish: 'blackMetal', color: '#5a3b2a' }, 'surface', false), [0, line - 0.05, 0], [0, line + 0.03, 0], r + 0.002, { segments, bevel: 0, caps: false });
+    b.cylinder(b.batch(zone, { finish: 'blackMetal', color: '#2b322c' }), [0, foot, 0], [0, line - 0.04, 0], r + 0.003, { segments, bevel: 0 });
+  }
+  b.collider([-r, foot, -r], [r, top, r]);
+}
+
+/** Two or three rows of driven steel tubes with girders on them: what stands in a lake. Zinc above, dark where the water keeps them wet. */
+function buildPiles(g: Garden, under: number, r: Rect): void {
+  const { b, house } = g, zone = house.yardAt(r.x + r.w / 2, r.z + r.d + 1), zinc = b.batch(zone, { finish: 'brushedSteel', color: '#8c9294' });
+  const even = (from: number, to: number, apart: number): number[] => { const n = Math.max(1, Math.round((to - from) / apart)); return Array.from({ length: n + 1 }, (_, k) => from + (to - from) * k / n); };
+  const xs = even(r.x + 0.55, r.x + r.w - 0.55, 3.4), zs = even(r.z + 0.5, r.z + r.d - 0.5, 3.2), H = 0.26, R = 0.11;
+  // Girders lie along the house, with flanges; lighter ones cross them over every row of piles.
+  for (const x of xs) {
+    b.box(zinc, [x - 0.018, under - H, r.z + 0.06], [x + 0.018, under, r.z + r.d - 0.06], { bake: false, occlude: false });
+    for (const y of [under - H, under - 0.02]) b.box(zinc, [x - 0.075, y, r.z + 0.06], [x + 0.075, y + 0.02, r.z + r.d - 0.06], { bake: false, occlude: false });
+  }
+  for (const z of zs) {
+    b.box(zinc, [r.x + 0.1, under - H - 0.12, z - 0.06], [r.x + r.w - 0.1, under - H, z + 0.06], { bevel: 0.006, bake: false, occlude: false });
+    for (const x of xs) {
+      const top = under - H - 0.12, foot = house.landAt(x, z) - 0.5;
+      if (top - foot < 0.55) continue;
+      b.place([x, 0, z], 0, () => driven(g, zone, R, foot, top, 0));
+      b.box(zinc, [x - 0.15, top - 0.02, z - 0.15], [x + 0.15, top, z + 0.15], { bevel: 0.003, bake: false, occlude: false });
     }
-    for (const x of xs) b.box(timber, [x - 0.08, under - 0.2, r.z + 0.02], [x + 0.08, under, r.z + r.d - 0.02], { bevel: 0.006, occlude: false, bake: false, skip: ['T'] });
+  }
+}
+
+/** Parts that carry the house themselves. */
+const HOLDS: ReadonlySet<string> = new Set(['gallery-block', 'stilts']);
+/** Posts, beams and braces under every storey that stands clear of the ground, or that is said to stand on posts. */
+export function buildStilts(g: Garden): void {
+  if (g.entries.some(({ item }) => HOLDS.has(item.type))) return;
+  const { b, house } = g, color = '#4a382a', wood: Surface = { finish: woodFinish(color), color }, even = (from: number, to: number): number[] => { const n = Math.max(1, Math.ceil((to - from) / 3.6)); return Array.from({ length: n + 1 }, (_, k) => from + (to - from) * k / n); };
+  for (const low of house.levels) {
+    if (low.spec.stands === 'piles') { for (const r of low.spec.footprint) buildPiles(g, low.floor - SLAB - 0.02, r); continue; }
+    const asked = low.spec.stands === 'posts', under = low.floor - SLAB - 0.1;
+    if (low !== house.levels[0] && !asked) continue;
+    for (const r of low.spec.footprint) {
+      if (low.spec.stands === 'walls' || (!asked && (low.spec.plinth || under - house.landAround(r, WALL_OUT + 0.1).high < 1.4)) || r.w * r.d < 8) continue;
+      const xs = even(r.x + 0.4, r.x + r.w - 0.4), zs = even(r.z + 0.4, r.z + r.d - 0.4), zone = house.yardAt(r.x + r.w / 2, r.z + r.d + 1), timber = b.batch(zone, wood), pier = b.batch(zone, { finish: 'concrete', color: '#a09c94' }), iron = b.batch(zone, { finish: 'blackMetal', color: '#2c2a28' }, 'surface', false);
+      const below = (x: number, z: number): boolean => house.levels.some((l) => l.floor < low.floor - 1 && l.spec.footprint.some((q) => x > q.x - 0.3 && x < q.x + q.w + 0.3 && z > q.z - 0.3 && z < q.z + q.d + 0.3));
+      for (const z of zs) {
+        b.box(timber, [r.x + 0.02, under - 0.3, z - 0.11], [r.x + r.w - 0.02, under, z + 0.11], { bevel: 0.008, occlude: false, skip: ['T'] });
+        const feet = xs.map((x) => ({ x, ground: house.landAt(x, z), high: under - house.landAt(x, z) })).filter(({ x, high }) => high > 0.5 && !(house.land && below(x, z)));
+        feet.forEach(({ x, ground, high }, k) => {
+          b.place([x, ground, z], 0, () => {
+            // On a slope the footing reaches down to where the ground lies lowest around it.
+            b.box(pier, [-0.21, -0.3, -0.21], [0.21, 0.16, 0.21], { bevel: 0.014, skip: ['B'], bake: false });
+            b.box(iron, [-0.135, 0.16, -0.135], [0.135, 0.19, 0.135], { bevel: 0.003, skip: ['B'], bake: false, occlude: false });
+            b.box(timber, [-0.12, 0.19, -0.12], [0.12, high - 0.3, 0.12], { bevel: 0.01, upright: true, skip: ['T', 'B'], collide: true });
+            // Knee braces to the beam, and across under the floor.
+            for (const [dx, dz] of [[1, 0], [-1, 0]] as const) if (high > 1.4 && (dx < 0 ? x - r.x : r.x + r.w - x) > 0.9) b.along([dx * 0.1, high - 1.12, dz], [dx * 0.86, high - 0.28, dz], (l) => b.box(timber, [-0.06, 0, -0.06], [0.06, l, 0.06], { bevel: 0.006, upright: true, bake: false, occlude: false, skip: ['T', 'B'] }));
+          });
+          // Long posts are tied to their neighbours by crossed rods.
+          const next = feet[k + 1];
+          if (house.land && next && Math.min(high, next.high) > 2.4 && (z === zs[0] || z === zs.at(-1))) for (const [p, q] of [[feet[k]!, next], [next, feet[k]!]] as const) b.cylinder(iron, [p.x, p.ground + 0.35, z], [q.x, under - 0.45, z], 0.012, { segments: 6, caps: false });
+          g.take('object', slab([x, z], 0.44, 0.44), -1);
+        });
+      }
+      for (const x of xs) b.box(timber, [x - 0.08, under - 0.2, r.z + 0.02], [x + 0.08, under, r.z + r.d - 0.02], { bevel: 0.006, occlude: false, bake: false, skip: ['T'] });
+    }
   }
 }

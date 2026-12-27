@@ -6,20 +6,22 @@ import { PARTITION } from '../metric';
 import { flightBox, landingBox, planStairs, storeyOf } from '../stairs/plan';
 import { blend, floorSurface } from '../surfaces';
 import { lengthwise } from '../walls';
-import { doorSurface, glazedLook, hang, solidLook, type LeafKind } from './doors';
+import { doorSurface, glazedLook, handleOf, hang, solidLook, type LeafKind } from './doors';
 import { sidesOf, skinOf } from './inside';
 import type { Doorway, Interior, Screen } from './interior';
+import { underRoofs } from './partitions';
 import { footing, headOf, headPoints, loopUnder, part, rim, surround, trimOf, trimSurface, type Head } from './joinery';
 import { alike, thresholdOf } from './meetings';
 import { face } from './regions';
 import { floorsOf, roomKind } from './scheme';
+import { slide } from './sliding';
 
 /** Thickness of the boards that line a doorway. */
 export const LINING = 0.018;
 /** What hangs in a doorway: what its partition says, or else a door in a narrow one and nothing in a wide one. */
-export function kindOf({ screen: { spec, style }, w }: Doorway): LeafKind {
+export function kindOf({ screen: { spec, style }, w }: Doorway): LeafKind | 'sliding' | 'pocket' {
   if (style !== 'solid' && style !== 'glass') return 'none';
-  return spec.doorStyle === 'cased' ? 'none' : spec.doorStyle ?? (w > 1.1 ? 'none' : 'single');
+  return spec.doorSlides ?? (spec.doorStyle === 'cased' ? 'none' : spec.doorStyle ?? (w > 1.1 ? 'none' : 'single'));
 }
 /** Whether a doorway is lined with boards, rather than left as plain plaster. */
 export const lined = (house: House, door: Doorway): boolean => door.screen.style === 'solid' && (kindOf(door) !== 'none' || !['modern', 'industrial', 'mediterranean'].includes(house.palette.style.key));
@@ -51,6 +53,8 @@ class Obstacles {
     if (!cell || cell.door || cell.over) return 100;
     return (cell.floored ? 0 : 40) + (this.thing(x, z) > 0.04 ? 12 : 0) + (this.stairs.some((r) => inside(r, x, z, 0)) ? 30 : 0) + (this.hung.some((h) => h.y0 < 2.1 && h.y1 > 0.05 && inside(h.rect, x, z, 0.02)) ? 5 : 0) + (cell.room === room ? 0 : 1);
   }
+  /** Whether the slope of a roof leaves a leaf no room there. */
+  low(x: number, z: number, head: number): boolean { const { house, level, attic } = this.interior; return Boolean(attic) && underRoofs(house, level, x, z) < head + 0.02; }
   solid(x: number, z: number): boolean { const cell = this.interior.cellAt(x, z); return !cell || cell.over !== null; }
   /** Whether a doorway or a window opens in the wall behind a point. */
   opening(x: number, z: number): number {
@@ -73,8 +77,9 @@ function park(house: House, obstacles: Obstacles, door: Doorway, w: number, hing
     for (const { angle, cost, flat } of turns) {
       let sum = cost + (roomKind(room.spec) === 'hall' ? 0.8 : 0) + (room.bounds.w * room.bounds.d > other.bounds.w * other.bounds.d ? 0.3 : 0) + (s.spec.doorSwing === 'out' ? -0.3 : 0) * (room.bounds.w * room.bounds.d > other.bounds.w * other.bounds.d ? 1 : 0);
       const reach = (t: number, turn: number): Vec2 => { const c = Math.cos(rad(turn)), n = Math.sin(rad(turn)); return point(foot - hinge * c * w * t - hinge * n * (pin + 0.022), face * (out + n * w * t - c * (pin + 0.022))); };
+      for (const t of [0.5, 0.98]) if (obstacles.low(...reach(t, angle), door.head)) sum += 100;
       for (let i = 1; i <= 7; i++) sum += obstacles.at(...reach(i / 7, angle), room) / (i === 7 ? 1 : 2);
-      for (let turn = 25; turn < angle - 12; turn += 25) for (const t of [0.5, 0.95]) { const cost2 = obstacles.at(...reach(t, turn), room); sum += cost2 >= 100 ? 20 : cost2 / 8; }
+      for (let turn = 25; turn < angle - 12; turn += 25) for (const t of [0.5, 0.95]) { const cost2 = obstacles.low(...reach(t, turn), door.head) ? 100 : obstacles.at(...reach(t, turn), room); sum += cost2 >= 100 ? 20 : cost2 / 8; }
       if (flat) for (const t of [0.15, 0.5, 0.95]) sum += obstacles.opening(...point(foot + hinge * w * t, 0)); else if (wall) for (const t of [0.3, 0.6, 0.9]) sum += obstacles.opening(...point(foot + hinge * (gap + 0.07), face * (out + w * t)));
       // Out in the room it must leave a way past its edge.
       if (!flat && !wall) for (const d of [0.25, 0.5, 0.75]) if (obstacles.solid(...point(foot, face * (out + w + d)))) sum += 6;
@@ -101,7 +106,7 @@ export function hangInside(house: House, interior: Interior): void {
       if (s.solid) saddle(house, door, boards ? half : w / 2, floorOf(back), floorOf(front));
     });
     if (s.solid && !boards && s.style !== 'half') returns(house, door);
-    if (kind !== 'none') hangLeaves(house, obstacles, door, kind);
+    if (kind === 'sliding' || kind === 'pocket') slide(house, obstacles, door, kind); else if (kind !== 'none') hangLeaves(house, obstacles, door, kind);
   }
 }
 
@@ -136,8 +141,8 @@ function saddle({ b }: House, { rooms: [back, front] }: Doorway, half: number, b
 
 function hangLeaves(house: House, obstacles: Obstacles, door: Doorway, kind: LeafKind): void {
   const { b, palette } = house, { screen: s, at, w, sill, head } = door, style = trimOf(house), pair = kind === 'double' || kind === 'french' || (kind === 'glazed' && w > 1.15), clear = w - 2 * LINING - 0.006, wide = pair ? clear / 2 - 0.002 : clear, tall = head - sill - LINING - 0.003 - 0.008;
-  const color = s.spec.doorColor ?? (style.stained ? palette.style.wood[0]! : blend(palette.interior, '#ffffff', 0.5)), glassy = kind === 'french' || kind === 'glazed' || s.style === 'glass', sleek = ['modern', 'scandi', 'mid-century', 'industrial'].includes(palette.style.key);
-  const wood = s.style === 'glass' ? { finish: 'paintedWood' as const, color: s.spec.color ?? '#1f2226' } : doorSurface(color), look = glassy ? glazedLook(wide, tall, wood, sleek ? 'none' : '2x2', sleek) : solidLook(style.doors, wide, tall, wood, false, 0), pin = Math.max(0.008, (style.casing.t + 0.005) / 2);
+  const color = s.spec.doorColor ?? (style.stained && !house.spec.joinery ? palette.style.wood[0]! : blend(palette.interior, '#ffffff', 0.5)), glassy = kind === 'french' || kind === 'glazed' || s.style === 'glass', sleek = ['modern', 'scandi', 'mid-century', 'industrial'].includes(palette.style.key);
+  const wood = s.style === 'glass' ? { finish: 'paintedWood' as const, color: s.spec.color ?? '#1f2226' } : doorSurface(color), look = s.spec.doorPadded ? { wood, fields: [], padded: color } : glassy ? glazedLook(wide, tall, wood, sleek ? 'none' : '2x2', sleek) : solidLook(style.doors, wide, tall, wood, false, 0), pin = Math.max(0.008, (style.casing.t + 0.005) / 2);
   const ends: (1 | -1)[][] = pair ? [[1], [-1]] : [[1, -1]], stands = ends.map((hinges) => (s.spec.doorShut ? closed(door, hinges[0]!) : park(house, obstacles, door, wide, hinges, pin)));
   // Both leaves of a pair open to the same side.
   if (pair && stands[0] && stands[1] && stands[0].face !== stands[1].face) stands[1] = { ...stands[0], hinge: -1 };
@@ -149,7 +154,7 @@ function hangLeaves(house: House, obstacles: Obstacles, door: Doorway, kind: Lea
     const [x, z] = s.axis === 'x' ? [u, s.line + v] : [s.line + v, u], [dx, dz] = s.axis === 'x' ? along : [along[1], along[0]], [ox, oz] = s.axis === 'x' ? out : [out[1], out[0]], facing = -dz * ox + dx * oz > 0;
     // Like the shut doors of the outer walls, a closed one lets everybody through.
     if (!s.spec.doorShut) house.leaves.push({ from: [x, z], to: [x + dx * wide, z + dz * wide], y: sill, high: tall });
-    b.place([x, sill + 0.008, z], Math.atan2(-dz, dx) * 180 / Math.PI, () => hang(house, { front: room.zone, back: room.zone, pane: room.zone }, wide, tall, look, { front: style.handle, back: style.handle, locked: false, pin: facing ? off : -off }));
+    b.place([x, sill + 0.008, z], Math.atan2(-dz, dx) * 180 / Math.PI, () => hang(house, { front: room.zone, back: room.zone, pane: room.zone }, wide, tall, look, { front: handleOf(house, style), back: handleOf(house, style), locked: false, pin: facing ? off : -off }));
   }
   const shown = stands.find((stand) => stand !== null);
   if (!shown || !lined(house, door)) return;

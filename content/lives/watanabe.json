@@ -1,0 +1,438 @@
+{
+  "v": 1,
+  "slug": "watanabe",
+  "place": "riverbend",
+  "kind": "family",
+  "logline": "Yoshiko flew for thirty-seven years and Haruo met every flight. Now they live with a plumber, a boy who announces supper and a baby, in an inn to which the river is coming nearer.",
+  "story": "Last October three households moved in together. Haruo brought a house full of maps. Yoshiko, his wife, brought a flat beside the runway with one saucepan in it, because for thirty-seven years she was cabin crew, and he was the man at the barrier. Their daughter Emi brought a caravan and two children. They sold all three and bought an anglers’ inn with fourteen rooms, an enamel fish on every door, a bar, and a corridor twenty-six metres long. Once there were sixteen. The last two went in a flood, and their wallpaper is on the outside. There are now three ironing boards.\n\nAt six in the evening a dented galley trolley comes down the corridor. Kenji, nine, has written the boarding passes. Emi sits down in overalls, because the baby will only fall asleep on them. Haruo has the window seat. He has met every one of his wife’s flights, and has never taken one himself.\n\nIn the bar hangs the plan of the inn from 1911. On it the lawn is twelve metres longer than it is today. On the first of every month Haruo measures from nine brass pins how far it still is to the river, and Kenji holds the staff. In January there are a hundred and sixty years left, and nobody is in a hurry. Then comes the night of the eleventh of March.\n\nHow long does a family plan for? Until supper, says Yoshiko. For ever, says Kenji. Emi, who knows how one shuts off a pipe, thinks about it until October.",
+  "object": {
+    "thing": "An airline galley trolley of dull aluminium, dented at every corner, with a red brake pedal, a drawer that sticks and room for exactly two kinds of supper.",
+    "room": "galley",
+    "why": "When Yoshiko retired she did not want a watch. She asked for trolley seventeen, which had been hers for twelve years and was going to be scrapped because it pulled to the left. It still does. The corridor of the inn is the first aisle in which that does not matter, because she knows on which side the radiators are."
+  },
+  "thread": {
+    "question": "The river is twelve metres nearer than on the old plan of the inn, and Haruo measures it every month. How long does a family plan for?",
+    "beats": [
+      { "month": "January", "what": "Nineteen metres and four centimetres from the wall. With the old plan in his hand Haruo works out a hundred and sixty years, and the family meeting resolves that there is no hurry." },
+      { "month": "February", "what": "The old boiler dies. Emi, who is making half the county warm, hangs the new one at the river end on a Sunday, because the flue is there and because there is time." },
+      { "month": "March", "what": "In the night of the 11th the river takes a metre and a half at one go, and pin four with it. The hundred and sixty years were an average. A river does not know what that is.", "turn": "wrong" },
+      { "month": "May", "what": "The stick that Haruo has pushed in before the front door as a new fixed point gets leaves. He spends a morning on the question whether one may measure from something that is alive.", "turn": "funny" },
+      { "month": "June", "what": "At low water the old landing stage comes out of the mud. The plan of 1911 was wrong by nine metres, because the landlord wanted a loan. The river has taken three in a good hundred years, and half of that in March." },
+      { "month": "October", "what": "Item seven on the agenda: how long does the family plan for? Emi answers with three brass valves. A house with fourteen rooms can be made shorter. This one used to have sixteen." },
+      { "month": "November", "what": "The boiler moves to the road end, on the galley trolley. The room that it leaves behind is given no new purpose. In the minutes it says: may go first." },
+      { "month": "December", "what": "Seventeen metres and fifty-one centimetres. The stick before the front door is as tall as Kenji. The question about the family has been answered in writing, with three words: until further notice." }
+    ]
+  },
+  "people": [
+    {
+      "id": "yoshiko",
+      "name": "Yoshiko",
+      "age": 67,
+      "role": "Retired purser, runs the supper service and a class for the afraid",
+      "archetype": "traveller",
+      "look": {
+        "build": "Small and upright, with the calves of somebody who has walked round the world in an aisle.",
+        "hair": "Silver, in a knot that has been through weather, held by two pins and never three.",
+        "clothes": "A navy cardigan with the sleeves pushed up, a silk scarf tied on the left, soft soles. For supper a clean apron.",
+        "carries": "The small bag, packed. Or a full cup, which never has a ring under it.",
+        "moves": "With one hand along the wall at hip height, in case the house should bank."
+      },
+      "past": "Yoshiko taught people to swim who were afraid of water, in a pool with green tiles. In the shallow end stood a tall man who did not let go of the rail until June. She married him. At twenty-nine, with a baby at home who slept better on her father, she walked down an aisle in uniform for the first time, and it turned out that it was the same work: one goes backwards in front of people and does not stop talking. She slept in seventy cities. After the last landing she came home to Haruo’s house, and for three weeks did not know where the light switches were.",
+      "job": {
+        "title": "Retired purser, supper service and a class for people afraid of flying",
+        "at": "The galley, the corridor, and on Thursdays the old bar",
+        "since": "Her last landing was the summer before last. The supper service began in October",
+        "week": "Every day from four the galley, at six the trolley, at half past eight the doors. On Mondays she shops for five with one bag. On Thursdays at a quarter to seven the class begins, six evenings to a course: seven or eight people sit in two rows in the old bar, learn what each noise is, and are served something. On Fridays she takes everything out of the small bag, looks at it, and puts it back in a better order.",
+        "tools": ["a galley trolley", "two rows of bar chairs", "tongs for hot towels", "luggage tags", "a call bell from a scrapyard", "folding scissors that she was never allowed to take on board"],
+        "people": "Nobody is above her any more. Four people eat what she brings, and some thirty a year go through the old bar who would otherwise have taken the train.",
+        "hard": "Somebody who says that he is not afraid. There is nothing one can do for him until it gets bumpy.",
+        "proud": "A postcard with four words, from a woman who had taken the class twice: I looked out once."
+      },
+      "loves": ["A zip that closes without persuasion", "Rain, seen from above", "People who read the safety card", "Hot towels"],
+      "avoids": ["A second suitcase", "The word relax", "Sofas from which one cannot get up quickly"],
+      "habits": ["Checks fourteen doors, and then the first one again", "Points with two fingers", "Sits down only when everybody has something", "Wakes at three and knows what time it is in four cities"],
+      "worry": "That one evening he will be standing at the window, and she will have forgotten to go out.",
+      "wish": "To have him beside her once, in the window seat. She has asked him one single time.",
+      "with": [
+        { "id": "haruo", "how": "He stood at the barrier for every one of her flights. So every evening she goes out at the back with the small bag, and at ten to six she comes up the drive. Neither of them mentions it." },
+        { "id": "emi", "how": "After twenty years apart they are sharing a kitchen. When it gets narrow one of them says crew, and both make room." },
+        { "id": "kenji", "how": "He has the ground, she has the air. He once refused to let her board, because she had shown him the wrong fish." },
+        { "id": "sora", "how": "Served first, as is usual with small children." }
+      ],
+      "says": [
+        "Chicken or pasta?",
+        "That is only the sound of somebody bringing you something.",
+        "Doors, please. And cross-check.",
+        "One bag. Whatever does not go in was not needed."
+      ],
+      "before": "When Sora was born there were three rented photo libraries in the family. Emi’s picture was in the first, Haruo’s in the second, and Yoshiko’s, which was the best, in the third. At breakfast each of them held up a telephone, and each telephone first wanted to know who the other was. Kenji, who had not seen his sister yet, was shown a box for a password. In the end Yoshiko took a pencil and drew her: a circle, two strokes and a fist. The drawing still hangs behind the bar. Beside it is the library that all of them have now.",
+      "companion": {
+        "name": "Jumpseat",
+        "runtime": "Hermes",
+        "character": "Warm and calm, and never says unfortunately. Jumpseat asks for the quantity and then for the hand. It has picked up from her that one announces a delay before anybody asks.",
+        "does": "Makes recipe cards out of what she tells it while she is stirring, and leaves a gap where something is missing. On Wednesdays it says how many have put themselves down for Thursday.",
+        "never": "It is told no names from the class, and not what somebody there is afraid of. It saves no card before she has read it.",
+        "dialogue": [
+          "Jumpseat: Seven for tomorrow. How many chairs?",
+          "Yoshiko: Eight.",
+          "Jumpseat: Is somebody else coming?",
+          "Yoshiko: Not so far.",
+          "Jumpseat: Since when has there been an eighth?",
+          "Yoshiko: Since the beginning. By the door."
+        ]
+      }
+    },
+    {
+      "id": "haruo",
+      "name": "Haruo",
+      "age": 70,
+      "role": "Retired surveyor, measures the river bank and mistrusts maps",
+      "archetype": "archivist",
+      "look": {
+        "build": "Tall, thin, and for some years now one degree out of plumb, which he has measured himself.",
+        "hair": "White, cut by his own hand with two mirrors and a spirit level.",
+        "clothes": "A waxed jacket with a pencil in every pocket, corduroys, and a tie on measuring days.",
+        "carries": "A field book bound in oilcloth, with a red rubber band round it.",
+        "moves": "In paces of exactly eighty centimetres. When he thinks he is alone one can hear him counting."
+      },
+      "past": "At six Haruo was given a compass and got lost with it, because the map was wrong. He wrote to the publisher. There was no reply, and so he became a surveyor. For forty years he walked through other people’s fields with a tripod, and knew of every hedge in the district how far it had moved in the night. He learnt to swim at thirty, from the woman whom he then married. He has never flown. Whenever it was possible he had something to measure on that day. When he retired they let him keep the level, because nobody else could read it any more.",
+      "job": {
+        "title": "Retired land surveyor, measurer of one river bank",
+        "at": "The lawn behind the house and the map room at the road end",
+        "since": "Forty years for the county, here since October",
+        "week": "On the first of every month at eight he measures the bank from nine brass pins, two decimal places, in any weather. On Mondays a tube comes from the county archive with old plans, and on Fridays it goes back with slips of paper on which he has written what is wrong with them. On Wednesdays he writes to Yasmin Haddad, who reads the gauge at the weir and compares it with his pins. In the morning he walks Kenji to school, one thousand one hundred and forty paces. Every evening from twenty to six he is at the window.",
+        "tools": ["a brass level from 1958", "a red and white staff", "a field book in oilcloth", "a steel tape", "a plumb bob", "hard pencils", "a magnifying glass with a crack in it"],
+        "people": "The archive lends him its plans and is a little afraid of the slips. One student and one grandson rely on his figures, and since January a boiler.",
+        "hard": "Writing down a figure that he would rather not have measured. He writes it first, and swears afterwards.",
+        "proud": "A hedge near Ellsworth Green that was moved back by sixty centimetres because of him. He goes to look at it twice a year."
+      },
+      "loves": ["A line that comes back to where it began", "Fog, because then everybody is as lost as the map", "Side two, including the jump", "The moment before the door opens at arrivals"],
+      "avoids": ["Round figures", "Invitations that begin with a flight", "The deep end"],
+      "habits": ["Parks across two spaces, after looking carefully", "Says approximately, and then two decimal places", "Knocks on a wall before he believes in it", "Sharpens pencils over the sink with a knife"],
+      "worry": "That he has hung a boiler and two grandchildren on a figure that somebody made up in 1911.",
+      "wish": "To come through that door himself once, and for somebody to be there.",
+      "with": [
+        { "id": "yoshiko", "how": "He could tell her in a crowd by the way she puts down a bag. He still can." },
+        { "id": "emi", "how": "He does not say that he is proud of her. He hands her the right spanner before she has asked for it." },
+        { "id": "kenji", "how": "Holds the staff on measuring days and is paid in pencils: one for straight, two for straight in the rain." },
+        { "id": "sora", "how": "She sits on his arm for side two, and at the scratch both of them jump." }
+      ],
+      "says": [
+        "Approximately nineteen metres and four centimetres.",
+        "Every map lies. One only has to find out to whom.",
+        "One does not measure what one hopes.",
+        "I had something to measure that day."
+      ],
+      "before": "For years Haruo had kept his pictures of river banks on a rented map. It drew every bank as a smooth blue edge. Whenever he corrected it, it thanked him and left things as they were. On his first morning at the inn he stood on the lawn with the telephone in his hand and looked for himself. According to the map he was standing in the river up to his chest. He looked down at his shoes. They were dry. Then he went indoors and called a meeting, with minutes. Item one: where do our pictures live?",
+      "companion": {
+        "name": "Legend",
+        "runtime": "Hermes",
+        "character": "Dry, calm and wry. Legend counts things and leaves the result lying there. It has learnt from him that a figure needs a date, and has added that a meeting needs an end.",
+        "does": "Turns his pencilled headings into minutes, with one line for each person. Points out when an item has been put off for the fourth time.",
+        "never": "It does not say who is right, and it passes no resolution. Where there is no figure it leaves the space empty.",
+        "dialogue": [
+          "Legend: Item four has been put off three times. The ironing boards.",
+          "Haruo: Three households are involved.",
+          "Legend: There are also three ironing boards.",
+          "Haruo: Write: under observation.",
+          "Legend: The ironing boards?",
+          "Haruo: The households."
+        ]
+      }
+    },
+    {
+      "id": "emi",
+      "name": "Emi",
+      "age": 38,
+      "role": "Makes other people’s houses warm, and her own last",
+      "archetype": "contractor",
+      "look": {
+        "build": "Broad shoulders, small feet, and forearms with a scar from every make of boiler.",
+        "hair": "Black and short, cut on the day after an accident with pipe sealant.",
+        "clothes": "Dark blue overalls with leather knees and a zip, a spoon in the breast pocket. In the evening the same overalls.",
+        "carries": "The toolbag on one side and Sora on the other. Whichever is asleep is put down last.",
+        "moves": "Goes through every door sideways, also when she is not carrying a boiler."
+      },
+      "past": "Emi grew up on the side of airports where people wait. With her father she held up signs with names they had made up, to see who would come. At eighteen she left with one bag, because in this family there is only one way of packing, and became what neither of her parents was: somebody who stays until it is warm. She had a van, a husband, a son and a second child on the way when the husband found that he needed more room. That was last spring. For one summer she lived with Kenji in a caravan behind the plumbers’ merchant. Sora was born in June.",
+      "job": {
+        "title": "Plumber and heating engineer with a van and a spoon",
+        "at": "Other people’s cellars, lofts and under their sinks, between Ellsworth Green and the hills",
+        "since": "Twenty years, the last six in her own van",
+        "week": "Monday to Friday out of the house at half past seven, four or five addresses a day, in February twice as many. On Wednesdays she services boilers that are still working, which is the pleasant day. On Friday afternoons she writes down on the lid of a boiler box who owes what. Every second weekend she is on call. Then the telephone sits in the breast pocket beside the spoon, and she sleeps on that side.",
+        "tools": ["a radiator key on a red string", "a pressure gauge", "a blowlamp", "a mirror on a stick", "jointing compound in a jam jar", "a wedge for doors that do not trust her"],
+        "people": "Nobody gives her orders, and in February everybody does. Two children and a storekeeper called Brenda count on her ringing back.",
+        "hard": "Telling somebody at half past eight in the evening that it will be cold until Thursday, and hearing a child in the background.",
+        "proud": "A school with thirty-four radiators that all get warm at the same time."
+      },
+      "loves": ["A gurgle, a hiss, and then water", "A pipe that somebody bent well a long time ago", "Cellars in which the light works", "Sora’s head when it gets heavy"],
+      "avoids": ["Questions about last spring", "Plastic pipe", "Her mother’s pale sofa, in overalls"],
+      "habits": ["Lays a palm on every radiator she passes", "Looks under the sink when she is asked to wait", "Says hot left, cold right, instead of good night", "Keeps the overalls on until Sora is asleep"],
+      "worry": "That the children will think one lives in a house for a year, and then in the next one.",
+      "wish": "One February in which everybody else is warm already.",
+      "with": [
+        { "id": "yoshiko", "how": "Her lunch box is packed like hand luggage. Nothing rattles, and there is always something in it that she did not declare." },
+        { "id": "haruo", "how": "When something has to be held he is there, and makes no remark about the pipe." },
+        { "id": "kenji", "how": "She carries a boiler up three floors, and asks him to open the jam so that he can be useful." },
+        { "id": "sora", "how": "Sora falls asleep on her shoulder as long as the overalls are still on. So Emi sits in the dark in dirty overalls and listens to the pipes cooling." }
+      ],
+      "says": [
+        "Crew.",
+        "It is not broken. It is only full of air.",
+        "Hold this. No, as if it were hot.",
+        "Thursday, between eight and twelve."
+      ],
+      "before": "In her worst February the calendar, the addresses and the invoices of her business were with a rented service for tradespeople. One Monday at six in the morning it was being improved. It said so, beside a picture of a smiling spanner. Emi sat in the van with the engine running. She had twenty customers without heating and could remember four of the addresses. She drove to those. Then she drove up one street and down the next and looked for chimneys without steam. By the evening she had found thirteen. Now the list is behind the bar at home, and a second one on cardboard behind the sun visor.",
+      "companion": {
+        "name": "Elbow",
+        "runtime": "Hermes",
+        "character": "Precise and brisk. Elbow asks one question at a time, because Emi has at most one hand free. It does not say good morning before the first address has been settled.",
+        "does": "Makes draft invoices out of what she tells it between two addresses, and asks when two figures do not agree. In winter it puts the calls in an order, which she then changes.",
+        "never": "It sends off no invoice and promises nobody a time. Whether something is too little is none of its business.",
+        "dialogue": [
+          "Elbow: Fourteen calls. Two with babies, one over eighty.",
+          "Emi: Who is over eighty?",
+          "Elbow: Mill Lane. It is nothing urgent, she says, she has put on her hat.",
+          "Emi: Then she comes first.",
+          "Elbow: Before the babies?",
+          "Emi: Babies shout."
+        ]
+      }
+    },
+    {
+      "id": "kenji",
+      "name": "Kenji",
+      "age": 9,
+      "role": "Ground staff on a corridor of twenty-six metres",
+      "archetype": "traveller",
+      "look": {
+        "build": "Narrow and quick, with knees that arrive first.",
+        "hair": "Black, combed with water for supper and otherwise not at all.",
+        "clothes": "A man’s navy waistcoat with a pair of wings on it, taken in by his grandmother. On measuring days a fluorescent one that reaches to his knees.",
+        "carries": "A pad of boarding passes, a stub of chalk, and a whistle for outdoors only.",
+        "moves": "Backwards in front of people, with both arms, until they are standing where they belong."
+      },
+      "past": "Kenji has lived in a flat, in a caravan and in an inn, and in each of them he was the first to know where the light switches are. In the caravan there was a table that was also his bed. In the evening his mother announced it: the table is now closing. Thank you for sitting with us, said Kenji. That is how it started. On the day they moved into the inn he walked down the corridor, counted fourteen doors and a window at the end, and asked where one gets on.",
+      "job": {
+        "title": "Pupil in year four, ground staff at gate five",
+        "at": "The primary school at Ellsworth Green, and the corridor at home",
+        "since": "Year four since September, the corridor since October",
+        "week": "School from Monday to Friday until a quarter past three. From twenty to four he is on duty: he brings the board up to date, writes boarding passes for supper and decides who will be upgraded. At a quarter to six comes the first announcement and at five to six the last. On Thursdays he helps to put out the chairs. On the first of the month he holds the staff at eight in the morning and does not breathe while his grandfather is reading.",
+        "tools": ["a pad of boarding passes", "chalk", "a speaking tube", "a stamp that says valid", "a fluorescent waistcoat", "a red and white staff"],
+        "people": "At school he answers to Mr Tolland, and in the evening to the purser. Four passengers depend on him, one of whom eats her boarding pass.",
+        "hard": "When somebody asks where he would like to go one day. He says: here. Then they laugh.",
+        "proud": "Since October supper has been late twice, and both times he had announced it."
+      },
+      "loves": ["The knock of chalk on slate", "Upgrading somebody who is not expecting it", "His own key", "The place from which one can see all the doors"],
+      "avoids": ["Coaches", "Suitcases on beds", "The word temporary"],
+      "habits": ["Counts people when they come in, and again when they go to bed", "Writes boarding passes for visitors before they have rung", "Says mind the step where there is none any more", "Sleeps with the key in his hand"],
+      "worry": "That somebody will come into his room and say that they are moving.",
+      "wish": "That the corridor stays as long as it is.",
+      "with": [
+        { "id": "yoshiko", "how": "She has taught him how to announce something bad: first the apology, then the reason, then what there is to eat." },
+        { "id": "haruo", "how": "Haruo says straight. Kenji stands straight. It is the longest conversation they have all month, and the best one." },
+        { "id": "emi", "how": "She asks him to open jars. He knows that she could do it herself, and grunts a little, for her sake." },
+        { "id": "sora", "how": "She has flown first class since she was born. So far she has not said thank you, and he does not hold it against her." }
+      ],
+      "says": [
+        "Supper is now boarding at gate five.",
+        "This is not a delay. This is a short wait.",
+        "You have been upgraded.",
+        "I am staying here."
+      ],
+      "before": null,
+      "companion": null
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "age": 0,
+      "role": "Applauds",
+      "archetype": null,
+      "look": {
+        "build": "Round, solid and well balanced, like something that is meant to be stood on a shelf.",
+        "hair": "Fine and black, upright, as if she had just heard some news.",
+        "clothes": "A knitted waistcoat with wings on it, the same as her brother’s but smaller.",
+        "carries": "A spoon in each hand.",
+        "moves": "Sits. From May on she travels along the wall, one radiator at a time."
+      },
+      "past": "Sora was born in June, in a hospital in which the heating was much too high, and her mother told them so. She was seven months old in January. The first thing she applauded was the trolley, because it came round the corner by itself, and behind it came her grandmother. Since then it has had to come round the corner every evening. Her second passion is spoons. In the galley there is a drawer at the level of the floor in which there is nothing else.",
+      "job": null,
+      "loves": ["Spoons", "The trolley", "Her grandfather’s watch, against her ear"],
+      "avoids": ["The click of a switch", "Empty bowls"],
+      "habits": ["Knocks twice and waits for an answer", "Applauds whatever comes round a corner"],
+      "worry": null,
+      "wish": null,
+      "with": [
+        { "id": "emi", "how": "She falls asleep on her shoulder, but only on the blue one with the zip." },
+        { "id": "kenji", "how": "He explains everything to her in advance: now it will get dark, now there will be soup." },
+        { "id": "haruo", "how": "He lets her have the watch. She holds it to her ear and looks at him, very seriously." },
+        { "id": "yoshiko", "how": "She claps when the trolley comes, and also when it goes." }
+      ],
+      "says": [
+        "Da."
+      ],
+      "before": null,
+      "companion": null
+    }
+  ],
+  "home": {
+    "rooms": [
+      { "id": "reception", "name": "Reception", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 14, "beside": ["corridor", "wc", "boot-room"], "light": "East, over the drive, through a door with a glass fish in it.", "needs": "A desk with a bell and a black telephone. A board with fourteen hooks. Beside the door the place for one small bag. Enough floor for five people with luggage, in case it has to go quickly.", "feel": "Brass, floor polish, and a draught that smells of river." },
+      { "id": "wc", "name": "Guest toilet", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 3, "beside": ["reception"], "light": "A round window at the height of a tall man.", "needs": "Two notes on the door, for people with weak nerves: engaged, and no hurry.", "feel": "Green tiles, a chain with a wooden handle." },
+      { "id": "boot-room", "name": "Boot room", "for": ["emi"], "m2": 14, "beside": ["galley", "reception"], "light": "A lamp in a cage, and a strip of daylight under the door to the yard.", "needs": "Built for wet anglers. Hooks for overalls, a drain in the floor, a basin in which one can wash a boiler part or a child. A bench to sit on with one boot off.", "feel": "Rubber, copper, wet wool." },
+      { "id": "galley", "name": "Galley", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 26, "beside": ["corridor", "boot-room"], "light": "East, on the worktop until ten, and north over the yard.", "needs": "The kitchen of an inn: everything within a turn, nothing within reach of Sora except one drawer. A parking bay for the trolley. Three kettles, one of which is in use. Two people have to be able to pass each other with something hot.", "feel": "Vinegar, steam, and a wheel that pulls to the left." },
+      { "id": "linen-room", "name": "Linen room", "for": ["yoshiko", "emi"], "m2": 9, "beside": ["corridor"], "light": "None, and none is needed.", "needs": "Shelves for the sheets of fourteen beds. Since November the boiler hangs here too, so that the sheets are warm. A door that does not lock, because somebody might have to get at a valve.", "feel": "Warm cotton, and a hum that Emi can hear from the van." },
+      { "id": "map-room", "name": "Map room", "for": ["haruo"], "m2": 20, "beside": ["corridor"], "light": "North, even, good for reading fine lines, and from the drive one tall window more. In the evening the lamp out there.", "needs": "A plan chest with twelve drawers, a table on which a parish can be unrolled, and a window from which one can see who comes up the drive. A nail beside it for his jacket.", "feel": "Linen paper, pencil shavings, a watch." },
+      { "id": "corridor", "name": "Corridor", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 39, "beside": ["pike", "minnow", "stickleback", "bathroom", "bream", "tench", "eel", "breakfast-room", "reception", "galley", "linen-room", "map-room"], "light": "A window at each end. At noon the two patches of light almost meet.", "needs": "Twenty-six metres of runner with brass rods, for one trolley. Fourteen doors with enamel fish. A slate, a speaking tube, and since November three red valves. Nothing may stand on the left.", "feel": "Wheels, chalk, somebody walking backwards." },
+      { "id": "pike", "name": "Pike", "for": ["emi"], "m2": 14, "beside": ["minnow", "corridor"], "light": "West, over the pond, late and green.", "needs": "A bed on whose left side the telephone sleeps. A chair for overalls that will be needed again at five. A door to Sora’s room that has been oiled twice.", "feel": "Soap for hands, and no sound from the radiator." },
+      { "id": "minnow", "name": "Minnow", "for": ["sora"], "m2": 8, "beside": ["corridor", "pike"], "light": "A lamp shaped like an egg, which goes out by itself. Behind it the willow moves on the blind.", "needs": "A cot, a low armchair that can be wiped down, and no switch within hearing.", "feel": "Milk, warm dust, copper." },
+      { "id": "stickleback", "name": "Stickleback", "for": ["kenji"], "m2": 11, "beside": ["corridor"], "light": "West, through a window that is just big enough for one person with elbows.", "needs": "The smallest room on the corridor, chosen by himself, because one can lock it and see all the other doors from the threshold. A desk for paperwork. Nothing under the bed that could be packed.", "feel": "Pencil, chalk, brass in a warm hand." },
+      { "id": "bathroom", "name": "Bathroom", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 9, "beside": ["corridor"], "light": "Frosted glass with a heron in it, west.", "needs": "Three baths were taken out here, and one was put back. A low basin and a high one. Hot is on the left. Emi checks.", "feel": "Green soap, five toothbrushes in one glass." },
+      { "id": "bream", "name": "Bream", "for": ["yoshiko"], "m2": 14, "beside": ["tench", "corridor"], "light": "East, with a curtain that really closes.", "needs": "A bed that is made as soon as somebody has got up. A chair for exactly one set of clothes. One lamp at the height of a book, one at the height of a shoe.", "feel": "Pressed cotton, hand cream, the alarm clock from sixty-one hotels." },
+      { "id": "tench", "name": "Tench", "for": ["haruo"], "m2": 13, "beside": ["shower", "corridor", "bream"], "light": "East, and he leaves the curtain open.", "needs": "For thirty-seven years they had two addresses, and now they have two rooms and a door between them. It is open. A bookcase for field books, a shelf for side two.", "feel": "Wool, waxed cloth, snoring in a steady rhythm." },
+      { "id": "shower", "name": "Shower room", "for": ["haruo", "yoshiko"], "m2": 5, "beside": ["tench"], "light": "A skylight over the basin.", "needs": "A rail on both sides, fitted by Emi, who said that it was for the towels. Two mirrors at an angle, for haircuts.", "feel": "Peppermint and lime scale." },
+      { "id": "eel", "name": "Eel", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 16, "beside": ["corridor"], "light": "North, a dim one, with a blind that has three owners.", "needs": "The room for things of which there are three: ironing boards, toasters, bathroom scales, opinions. Slips on everything. A table for negotiating, and two chairs, because it goes faster with two.", "feel": "Cardboard, and the smell of three different households." },
+      { "id": "perch", "name": "Perch", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 12, "beside": ["breakfast-room"], "light": "West, over the pond.", "needs": "The guest room. A made bed, a boarding pass on the pillow, a hook that somebody might need for a bigger coat.", "feel": "Starched linen. Nobody has slept here since October, but it is aired on Saturdays." },
+      { "id": "breakfast-room", "name": "Breakfast room", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 24, "beside": ["bar", "perch", "corridor"], "light": "South over the lawn, and in the evening off the river on to the ceiling.", "needs": "Three tables of three heights, pushed together one behind the other, so that there are rows. Windows on the left. Room for a trolley beside every seat.", "feel": "Gravy, chalk, the river if nobody is talking." },
+      { "id": "bar", "name": "The old bar", "for": ["yoshiko", "haruo", "emi", "kenji", "sora"], "m2": 46, "beside": ["engine-room", "breakfast-room"], "light": "South and west, over lawn, willow and water. In the evening the bottles that are no longer there throw coloured light.", "needs": "A counter eight metres long, with a shelf behind it for the Core, a drawing and the glasses. Floor for two rows of chairs with an aisle between them. A corner with a record player. No carpet, so that one can hear something coming.", "feel": "Old beer in the wood, tomato juice, a held breath." },
+      { "id": "engine-room", "name": "Engine room", "for": ["emi"], "m2": 9, "beside": ["bar"], "light": "A grating to the river, with water moving on the ceiling.", "needs": "Until November the boiler. Now four pipe ends with caps on them, a clean floor, and nothing else. It is to stay that way.", "feel": "Cold brick, and the river quite near." }
+    ],
+    "outside": "A long white wing of brick, one storey high, lies along the lane, and from its middle a short red one with two storeys runs towards the river and stops as if it had been torn off. The last bay went in a flood. Its wallpaper is still there, on the outside, with two fireplaces one above the other. Slate roofs, three chimneys, and over the porch an iron bracket without a sign. In front a gravel drive, a lamp, and two parking spaces with one car in them. Behind, the lawn runs down to the river, past a pond with a small water wheel, to a big willow with a pale wound on the west side. In the grass at the edge brass shines in eight places.",
+    "arrival": "The gravel is loud, and that is intended. Before one reaches the lamp somebody has written one’s name on a card. The bell on the desk is out of order, because Kenji is quicker. One is shown which side to walk on. Behind the glass fish the corridor begins, and it is longer than one had thought from outside. At its far end stands a window full of river. Until one gets there one has passed fourteen fish, and somebody has taken one’s coat.",
+    "changed": "The inn had been shut for six years. They took out two walls and left the doors where they were, so that some rooms have two fish. The bar stayed, with the shelf and without the bottles. Emi has laid every pipe afresh and hung the boiler twice. In front of each room a brass strip in the floor shows where the old landlord had tried to make the corridor look shorter.",
+    "rituals": [
+      "At ten to six somebody comes up the drive with a small bag, and somebody is standing at the window.",
+      "At six the trolley. Children first, then by rows, and crew last.",
+      "On the first of the month the bank is measured, and a picture is taken of the willow, always from the same flagstone.",
+      "Whoever has something in triplicate brings it to Eel and signs."
+    ],
+    "sounds": [
+      "A wheel that says something at every fourth turn",
+      "Geese, discussing the lawn",
+      "A radiator key being turned, a hiss, and then nothing",
+      "A voice in a tube: this is not a delay"
+    ],
+    "unfinished": [
+      "Item four, the ironing boards",
+      "A slip in Haruo’s field book with an estimate, and a question mark",
+      "The eighth chair",
+      "A wallpaper in Perch, begun by somebody who did not have enough of it"
+    ]
+  },
+  "things": [
+    { "id": "galley-trolley", "thing": "A galley trolley of dull aluminium, dented at every corner, number seventeen, with a red brake pedal and a drawer that sticks.", "room": "galley", "at": "in its bay, brake on", "whose": "yoshiko", "why": "It was going to be scrapped because it pulls to the left. So does the corridor.", "use": "Kick off the brake, lean slightly to the right, and look at people while you walk backwards.", "carried": true },
+    { "id": "brass-pins", "thing": "Brass pins with numbered heads as big as a thumbnail, set in the lawn a metre from the edge: one to nine, and no four.", "room": "garden", "at": "along the bank, five paces apart", "whose": "haruo", "why": "He put them in during their first week, before the curtains.", "use": "Kneel down and polish a number with your sleeve." },
+    { "id": "level", "thing": "A surveyor’s level of black brass from 1958, in a wooden box with a leather strap, the eyepiece worn bright.", "room": "map-room", "at": "on the plan chest, lid open to dry", "whose": "haruo", "why": "They let him keep it, because nobody else could read it any more.", "use": "Turn three screws until the bubble stops. Hold your breath, because the bubble notices.", "carried": true },
+    { "id": "staff", "thing": "A wooden staff in red and white, taller than a man, the lowest foot stained by river water.", "room": "boot-room", "at": "in the corner behind the door", "whose": "kenji", "why": "Straight is worth one pencil, straight in the rain two.", "use": "Hold it with two fingers and do not look at the geese.", "carried": true },
+    { "id": "old-plan", "thing": "The plan of the inn from 1911, hand-coloured, in a black frame: a lawn as long as a railway platform, and on the river a trout larger than the landing stage.", "room": "bar", "at": "beside the counter, a little crooked", "whose": "haruo", "why": "The trout swims exactly where the scale should be, and the plan has two bedrooms more than the house.", "use": "Put a thumb on the lawn. That is how much of it there never was." },
+    { "id": "slate-board", "thing": "A slate as wide as a door, ruled in white paint: name, seat, expected, remarks. Six lines are in use.", "room": "corridor", "at": "between Stickleback and Bream, chalk on a string", "whose": "kenji", "why": "Whoever lives here can see on it that they are expected.", "use": "Write yourself in, with a time. He will correct the handwriting." },
+    { "id": "boarding-passes", "thing": "A pad of cards the length of a hand, with name, fish, row and seat, perforated by means of a sewing machine without thread.", "room": "stickleback", "at": "on the desk, beside the stamp", "whose": "kenji", "why": "He gives an upgrade to people he likes, and to people who have had a bad day.", "use": "Tear along the holes. Keep the small half until pudding.", "carried": true },
+    { "id": "key-board", "thing": "A mahogany board with fourteen hooks, and on each a key with a fish of solid brass, as heavy as a fist.", "room": "reception", "at": "behind the desk", "whose": "all", "why": "They were made so heavy that no guest would walk off with one.", "use": "Take yours down and notice your jacket pulling to one side." },
+    { "id": "front-desk", "thing": "A curved reception desk with a brass bell that has no clapper and a black telephone with a cord.", "room": "reception", "at": "opposite the front door", "whose": "kenji", "why": "It came with the house, and the number is still the one on the old postcards.", "use": "Lift the receiver and say good evening before the other person does." },
+    { "id": "small-bag", "thing": "A dark blue bag with a stiff handle, as big as a loaf tin and a half, its corners pale, a tag on it without an address.", "room": "reception", "at": "beside the door, zip towards the wall", "whose": "yoshiko", "why": "It has stood there, packed, since the day they moved in.", "use": "Lift it. It is lighter than expected, and nothing in it moves.", "carried": true },
+    { "id": "speaking-tube", "thing": "A brass tube with a mouthpiece at each end and a whistle on a chain, running from the bar to the galley along the ceiling.", "room": "corridor", "at": "at gate five, at the height of a nine-year-old", "whose": "kenji", "why": "The landlord used to order pies through it.", "use": "Blow first. Then speak, slowly, and bring the bad news last but one." },
+    { "id": "fish-doors", "thing": "Fourteen white doors, each with an oval of blue enamel and a fish on it, some with a chip where the eye was.", "room": "corridor", "at": "seven on each side", "whose": "all", "why": "Yoshiko cannot sleep until she has touched every handle.", "use": "Press the handle down, let go, listen, and go on to the next fish." },
+    { "id": "core", "thing": "The Companion Core, no bigger than an angler’s sandwich tin, on the shelf where the gin used to stand, with a beer mat under it.", "room": "bar", "at": "behind the counter, between a drawing and six glasses", "whose": "all", "why": "Three photo libraries became one here. Of kettles there are still three.", "use": "Dust it when you do the glasses. It would fit into the small bag." },
+    { "id": "first-drawing", "thing": "A circle, two strokes and a fist, in pencil on the back of a hospital menu, in a gold frame.", "room": "bar", "at": "on the shelf, beside the Core", "whose": "all", "why": "It is the first picture of Sora that everybody could look at.", "use": "Compare. The fist is very well observed." },
+    { "id": "bar-chairs", "thing": "Eight bentwood chairs with cane seats, in two rows with an aisle between them, number eight beside the door.", "room": "bar", "at": "in the middle of the floor on Thursdays, otherwise stacked", "whose": "yoshiko", "why": "There has always been one more than there are names.", "use": "Sit down, put both feet on the floor, and wait for the rattling." },
+    { "id": "luggage-tags", "thing": "A glass jar full of brown luggage tags with string, on each of them one sentence and no name.", "room": "bar", "at": "on the counter, lid on", "whose": "yoshiko", "why": "Each of them is the worst thing that somebody could think of.", "use": "Draw one out and read it aloud in a normal voice." },
+    { "id": "record-player", "thing": "A portable record player in grey cloth, a coin on the arm, and a record on it whose second side has a scratch right across.", "room": "bar", "at": "in the corner by the west window", "whose": "haruo", "why": "He has known the song with the jump for so long that without it he comes in too late.", "use": "Put the needle down, take somebody small on your arm, and be ready for the third verse." },
+    { "id": "spoon-drawer", "thing": "A deep drawer at floor level with twenty-eight spoons in it: wood, silver, tin, one from an airline, one for shoes.", "room": "galley", "at": "the lowest one, left of the oven", "whose": "sora", "why": "It keeps her busy for as long as a sauce takes.", "use": "Hand her two. She will give back the wrong one." },
+    { "id": "pickle-crock", "thing": "A brown stoneware crock with a wooden lid, a round river stone on top, and two spoon marks scratched into the glaze.", "room": "galley", "at": "under the window, out of the sun", "whose": "yoshiko", "why": "The stone comes from the bank, from beside pin four.", "use": "Lift the stone with both hands. Taste. Put back the stone, not the spoon." },
+    { "id": "bill-lid", "thing": "The lid of a boiler box, covered with addresses in felt pen, hours beside them, some with a drawing of a child or a hat.", "room": "boot-room", "at": "leaning on the basin", "whose": "emi", "why": "A hat means: over eighty, and did not complain.", "use": "Write down the hours before you wash your hands." },
+    { "id": "overalls", "thing": "Dark blue overalls with leather knees, stiff with flux, a spoon in the breast pocket and a radiator key on a red string.", "room": "boot-room", "at": "on the third hook, or on Emi", "whose": "emi", "why": "They are washed on Saturdays. On Saturdays Sora goes to sleep late.", "use": "Pull up the zip, take the baby, and sit down in the dark.", "carried": true },
+    { "id": "red-valves", "thing": "Three brass valves with red wheels, let into the pipe under the ceiling, each with a tag: one, two, three.", "room": "corridor", "at": "after every fourth door, counted from the river", "whose": "emi", "why": "With them one can make the house shorter, from that end, one piece at a time.", "use": "Do not turn them. Put a hand on one and know where it is." },
+    { "id": "plan-chest", "thing": "An oak chest with twelve shallow drawers and brass handles, on it a screen, a lamp on an arm and a lead weight shaped like a mouse.", "room": "map-room", "at": "in the middle of the room, so that one can walk round it", "whose": "haruo", "why": "In the lowest drawer are the maps that have lied to him personally.", "use": "Pull out a drawer with both hands, evenly, or it will jam for a week." },
+    { "id": "arrival-diaries", "thing": "Thirty-seven pocket diaries with rubber bands, in each of them only times, and behind every time a small tick.", "room": "map-room", "at": "on the windowsill, in order", "whose": "haruo", "why": "The tick means: she was the one who came out.", "use": "Open one anywhere. He will tell you what the weather was." },
+    { "id": "drive-window", "thing": "A tall window over the drive with a worn place in the floor in front of it, and a nail with a jacket on it.", "room": "map-room", "at": "the right-hand one", "whose": "haruo", "why": "One can see the lamp, the gravel, and whoever puts down a bag there.", "use": "Stand still. Do not look at the clock, he does not either." },
+    { "id": "peg-ten", "thing": "A willow stick with a red top, sharpened at the lower end, with leaves on it.", "room": "garden", "at": "in front of the house, four metres from the door", "whose": "haruo", "why": "It was meant to be a fixed point.", "use": "Measure from the red mark, not from the leaves." },
+    { "id": "willow", "thing": "An old willow with its feet almost in the river, a wound on the west side as big as a table, and long yellow twigs all the same.", "room": "garden", "at": "two paces from pin six", "whose": "all", "why": "It is what the river will take first. Everybody knows that, and nobody sits with their back to it.", "use": "Stand on the flagstone and take its picture. Same place, same height, first of the month." },
+    { "id": "water-wheel", "thing": "A small water wheel of larch where the pond runs over, with tin buckets, and a leaf in one of them.", "room": "garden", "at": "at the outflow of the pond", "whose": "kenji", "why": "Engine number two, says Kenji. It drives nothing.", "use": "Take out the leaf and stand back." }
+  ],
+  "hours": {
+    "weekday": [
+      { "from": "07:00", "to": "07:30", "who": ["yoshiko", "haruo", "emi", "kenji", "sora"], "room": "galley", "at": "spoon-drawer", "doing": "Have breakfast off three different services. Sora has the spoons, and hands out what she can spare." },
+      { "from": "07:30", "to": "16:40", "who": ["emi"], "room": "away", "at": "other people’s cellars", "doing": "Makes four houses warm. In the fifth it was only the switch.", "says": "It is not broken. It is only full of air." },
+      { "from": "07:30", "to": "08:15", "who": ["kenji", "haruo"], "room": "corridor", "at": "slate-board", "doing": "Write up the day in chalk: who goes out, who comes back, and when." },
+      { "from": "07:30", "to": "09:30", "who": ["yoshiko", "sora"], "room": "garden", "at": "water-wheel", "doing": "Walk round the pond and say good morning to the geese, who do not get up." },
+      { "from": "08:15", "to": "15:40", "who": ["kenji"], "room": "away", "at": "the primary school", "doing": "Learns long division, and hands Mr Tolland a boarding pass for the staff room." },
+      { "from": "08:15", "to": "09:00", "who": ["haruo"], "room": "away", "at": "the way to school", "doing": "Walks there with Kenji and back alone, one thousand one hundred and forty paces each way." },
+      { "from": "09:00", "to": "11:30", "who": ["haruo"], "room": "map-room", "at": "plan-chest", "doing": "Goes over a plan from the archive with a magnifying glass and writes on slips what is wrong with it." },
+      { "from": "09:30", "to": "11:30", "who": ["yoshiko", "sora"], "room": "galley", "at": "pickle-crock", "doing": "Sort spoons by the sound they make, while onions are being fried." },
+      { "from": "11:30", "to": "13:00", "who": ["sora"], "room": "minnow", "at": "the cot", "doing": "Sleeps through sixteen geese and a delivery of copper pipe." },
+      { "from": "11:30", "to": "13:00", "who": ["yoshiko", "haruo"], "room": "bar", "at": "bar-chairs", "doing": "Put out two rows of chairs. He carries, and she moves each of them by a hand’s breadth." },
+      { "from": "13:00", "to": "13:45", "who": ["yoshiko", "haruo", "sora"], "room": "galley", "at": "pickle-crock", "doing": "Eat soup with pickles and talk about the toasters, without result." },
+      { "from": "13:45", "to": "15:40", "who": ["haruo", "sora"], "room": "bar", "at": "record-player", "doing": "Dance to side two. At the scratch both of them jump." },
+      { "from": "13:45", "to": "17:40", "who": ["yoshiko"], "room": "galley", "at": "galley-trolley", "doing": "Sleeps upright for twenty minutes. Then she cooks two suppers and loads them, heavy below, light above, napkins last." },
+      { "from": "15:40", "to": "17:40", "who": ["kenji", "haruo", "sora"], "room": "corridor", "at": "boarding-passes", "doing": "Write the boarding passes. Sora chews hers until it is valid." },
+      { "from": "16:40", "to": "18:00", "who": ["emi"], "room": "boot-room", "at": "bill-lid", "doing": "Writes hours on cardboard, washes as far as the elbows, and keeps the overalls on." },
+      { "from": "17:40", "to": "18:00", "who": ["yoshiko"], "room": "garden", "at": "small-bag", "doing": "Goes out at the back with the small bag, round the willow and past the car, and comes up the drive at ten to six." },
+      { "from": "17:40", "to": "18:00", "who": ["haruo"], "room": "map-room", "at": "drive-window", "doing": "Puts on his jacket and stands at the window." },
+      { "from": "17:40", "to": "18:00", "who": ["kenji", "sora"], "room": "corridor", "at": "speaking-tube", "doing": "Announce supper. One of them speaks, the other beats time on a radiator.", "says": "Supper is now boarding at gate five." },
+      { "from": "18:00", "to": "18:45", "who": ["yoshiko", "haruo", "emi", "kenji", "sora"], "room": "breakfast-room", "at": "galley-trolley", "doing": "Have supper row by row and hand in their trays.", "says": "Chicken or pasta?" },
+      { "from": "18:45", "to": "20:30", "who": ["yoshiko"], "room": "bar", "at": "bar-chairs", "doing": "Explains to seven people what each noise is. The chair by the door stays empty.", "says": "That is only the sound of somebody bringing you something." },
+      { "from": "18:45", "to": "20:30", "who": ["haruo", "kenji"], "room": "galley", "at": "the sink, beside the end of the tube", "doing": "Wash up so quietly that one can hear through the tube what is being said in the bar." },
+      { "from": "18:45", "to": "20:30", "who": ["emi", "sora"], "room": "minnow", "at": "overalls", "doing": "Sit in the dark in dirty overalls until one of them is breathing differently." },
+      { "from": "20:30", "to": "22:00", "who": ["sora"], "room": "minnow", "at": "the cot", "doing": "Sleeps with her fists beside her ears, a spoon in the left one." },
+      { "from": "20:30", "to": "22:00", "who": ["emi"], "room": "corridor", "at": "overalls", "doing": "Goes from radiator to radiator with the key and lets out what has collected since yesterday." },
+      { "from": "20:30", "to": "22:00", "who": ["kenji", "haruo"], "room": "stickleback", "at": "boarding-passes", "doing": "Read an atlas together until one of them is asleep. It is not always Kenji." },
+      { "from": "20:30", "to": "22:00", "who": ["yoshiko"], "room": "corridor", "at": "fish-doors", "doing": "Presses fourteen handles, one after another, and then the first one again.", "says": "Doors, please. And cross-check." }
+    ],
+    "weekend": [
+      { "from": "07:00", "to": "08:00", "who": ["haruo"], "room": "map-room", "at": "level", "doing": "Puts on a tie, takes the level out of its box, and breathes on the lens." },
+      { "from": "07:00", "to": "08:00", "who": ["yoshiko", "emi"], "room": "galley", "at": "the worktop under the window", "doing": "Drink coffee and do not speak. That was agreed at the first meeting." },
+      { "from": "07:00", "to": "08:00", "who": ["kenji", "sora"], "room": "minnow", "at": "the cot", "doing": "Go through what the day will bring. He explains it, and she holds on to his ear." },
+      { "from": "08:00", "to": "09:30", "who": ["haruo", "kenji"], "room": "garden", "at": "brass-pins", "doing": "Measure the bank at every pin. One of them reads, the other holds still and stops breathing.", "says": "Approximately nineteen metres and four centimetres." },
+      { "from": "08:00", "to": "09:30", "who": ["yoshiko", "emi", "sora"], "room": "galley", "at": "pickle-crock", "doing": "Bake rolls. When it gets narrow somebody says crew." },
+      { "from": "09:30", "to": "10:30", "who": ["yoshiko", "haruo", "emi", "kenji", "sora"], "room": "breakfast-room", "at": "the three tables", "doing": "Have the second breakfast. One pencil is paid out, against a signature." },
+      { "from": "10:30", "to": "12:30", "who": ["emi", "kenji"], "room": "linen-room", "at": "the boiler", "doing": "Service their own boiler, which always comes last. He opens the jar with the jointing compound.", "says": "Hold this. No, as if it were hot." },
+      { "from": "10:30", "to": "12:30", "who": ["haruo"], "room": "map-room", "at": "plan-chest", "doing": "Draws the new line of the bank into the plan, a hair’s breadth beside the old one." },
+      { "from": "10:30", "to": "12:30", "who": ["yoshiko", "sora"], "room": "garden", "at": "willow", "doing": "Take the willow’s picture from the flagstone. Sora applauds the river." },
+      { "from": "12:30", "to": "13:30", "who": ["yoshiko", "haruo", "emi", "kenji", "sora"], "room": "galley", "at": "the worktop under the window", "doing": "Eat what is left of both suppers, chicken and pasta, out of the same pan." },
+      { "from": "13:30", "to": "15:00", "who": ["sora", "emi"], "room": "pike", "at": "overalls", "doing": "Sleep on the left side of the bed. The telephone sleeps too, for once." },
+      { "from": "13:30", "to": "15:00", "who": ["yoshiko"], "room": "bream", "at": "small-bag", "doing": "Unpacks the small bag, packs it again, and has some room left over." },
+      { "from": "13:30", "to": "15:00", "who": ["haruo", "kenji"], "room": "away", "at": "a lane behind the church", "doing": "Walk down a lane that is on no map, to see whether it is there." },
+      { "from": "15:00", "to": "17:40", "who": ["yoshiko", "haruo", "emi", "kenji", "sora"], "room": "eel", "at": "the table for negotiating", "doing": "Hold the family meeting. Two toasters leave the house, and item four is put off." },
+      { "from": "17:40", "to": "18:00", "who": ["yoshiko"], "room": "garden", "at": "small-bag", "doing": "Goes round the willow with the small bag, also on Saturdays, also in the rain." },
+      { "from": "17:40", "to": "18:00", "who": ["haruo"], "room": "map-room", "at": "drive-window", "doing": "Stands where the floor is worn and watches the lamp." },
+      { "from": "17:40", "to": "18:00", "who": ["kenji", "emi", "sora"], "room": "corridor", "at": "slate-board", "doing": "Upgrade somebody, by a majority of two to nothing with one spoon.", "says": "You have been upgraded." },
+      { "from": "18:00", "to": "19:00", "who": ["yoshiko", "haruo", "emi", "kenji", "sora"], "room": "breakfast-room", "at": "galley-trolley", "doing": "Have supper and hear the figures for the river between the main course and the pudding.", "says": "Chicken or pasta?" },
+      { "from": "19:00", "to": "22:00", "who": ["emi", "sora", "kenji"], "room": "minnow", "at": "overalls", "doing": "Wait for Sora to go to sleep on overalls that smell of soap. Kenji reads out the atlas, and goes first." },
+      { "from": "19:00", "to": "22:00", "who": ["yoshiko", "haruo"], "room": "bar", "at": "record-player", "doing": "Dance to side two with the lights off, jump at the scratch without looking, and sit down at the empty bar until somebody turns the record." }
+    ]
+  },
+  "scenes": [
+    { "id": "time-for-breakfast", "title": "A hundred and sixty years", "when": "08:10 on 1 January", "who": ["haruo", "kenji"], "room": "garden", "at": "level", "happens": "On the first of every month Haruo measures the bank. Kenji stands at pin four in a fluorescent waistcoat and holds the staff straight. Nineteen metres and four centimetres from the wall, as in December. On the plan in the bar, from 1911, it is thirty-one. Haruo works it out on the lid of the box: twelve metres in a good hundred years leaves a hundred and sixty. Then there is time for breakfast, says Kenji.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "between-eight-and-twelve", "title": "Thursday, between eight and twelve", "when": "06:40 on a snowy Monday in January", "who": ["kenji", "yoshiko", "haruo", "sora"], "room": "reception", "at": "front-desk", "happens": "The boiler has stopped, and Emi has been under a sink in Mill Lane since five. Kenji rings the number on the van. Heating, says Emi. He gives his name and address, as one does. No heat in fourteen rooms. One baby, two people over sixty-five. Emi writes it down. Thursday, between eight and twelve, she says, and only then: Kenji? Behind him Yoshiko comes down the corridor with the trolley and hands out hot towels from three kettles.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "seven-names-eight-chairs", "title": "Seven names, eight chairs", "when": "19:05 on a Thursday in February", "who": ["yoshiko"], "room": "bar", "at": "bar-chairs", "happens": "Seven people are sitting in two rows in the old bar, because they are afraid of flying. Yoshiko rolls the trolley up from behind. It rattles, and seven pairs of hands take hold. That is only the sound of somebody bringing you something, she says. She goes back and does it again. The fourth time somebody asks for tomato juice. There are seven names on her list, and eight chairs, the last one by the door.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "four-hours-or-two", "title": "Four hours or two", "when": "20:40 on the last day of February", "who": ["emi"], "room": "boot-room", "at": "bill-lid", "happens": "Between two addresses Emi tells Elbow what she has done, and in the evening the draft invoices are there. At three of them it stops. Brook Cottage: you said four hours, and then you said two. They have twins, says Emi. It asks which figure is to stand there. She pulls off one boot and thinks about it. Both, she says. Four hours, two of them a present. She reads it through and sends it off, in her socks.", "app": "invoice-ninja", "service": "quickbooks", "why": "The rented service for tradespeople had one field for hours, and a smiling spanner. Here there is room for both figures, and the list of the people who were cold is kept behind the bar.", "agent": "emi", "approval": "emi", "xr": null },
+    { "id": "not-found", "title": "Not found", "when": "06:20 on 12 March", "who": ["haruo", "kenji"], "room": "garden", "at": "brass-pins", "happens": "The gale stopped at five. Haruo goes across the lawn with a torch, past a limb of the willow, and counts the pins. Three. Then air. The river has taken a metre and a half in one night, and pin four with it. Kenji has come as far as the path, boots on the wrong feet, with the staff, and looks for the place where he stands. Haruo opens the field book. Pin four, he writes: not found.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "whose-hand", "title": "Whose hand?", "when": "10:15 on a Sunday in April", "who": ["emi", "yoshiko", "sora"], "room": "galley", "at": "pickle-crock", "happens": "Emi wants to make her mother’s pickles from the card that Jumpseat has drafted. Beside the salt there is a gap. A handful, Yoshiko had told it. Whose, it has written underneath. They open their hands over the table. Yoshiko’s handful is three spoons, Emi’s is five. So that is why, says Emi, who has been making them wrong for twenty years. Yoshiko fills in the gap and approves the card: three spoons. Sora has already fetched them.", "app": "tandoor", "service": "paprika", "why": "The recipe used to be in Yoshiko’s hand, and a copy in a rented app that did not ask. Now the card is in the house, and so are both hands.", "agent": "yoshiko", "approval": "yoshiko", "xr": null },
+    { "id": "me-and-her", "title": "Me and her", "when": "17:55 on a Wednesday in April", "who": ["kenji", "haruo", "yoshiko"], "room": "corridor", "at": "speaking-tube", "happens": "Kenji types his announcements, and a voice on the Core reads them into the corridor. Today one of Haruo’s words is in it. Supper is boarding at gate five. On the left you will see the river, which goes me and her through the valley. That is how he heard it, and the voice reads what is written. Haruo has the word meander on the tip of his tongue. He looks at Yoshiko behind the trolley, and lets it stand.", "app": "kokoro", "service": null, "why": "A rented voice would have wanted every announcement sent to it first, with everybody’s name and seat. This one reads them out at home, mistakes included.", "agent": null, "approval": null, "xr": null },
+    { "id": "peg-ten-has-a-leaf", "title": "Peg ten has a leaf", "when": "08:15 on 1 May", "who": ["haruo", "kenji"], "room": "garden", "at": "peg-ten", "happens": "In March Haruo pushed a stick into the ground in front of the house, as a new point to measure from. It was a piece of the broken willow, sharpened, and painted red at the top. Kenji holds the tape against it and reads off the figure. Then he reads off something else. One leaf. No, three. Haruo puts on his other glasses. A fixed point must not grow, he says. In the field book, under remarks, he writes: alive.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "meant-to-be-heavy", "title": "It is meant to be heavy", "when": "20:10 on a Sunday in May", "who": ["yoshiko", "kenji"], "room": "stickleback", "at": "boarding-passes", "happens": "Tomorrow year four goes to the sea for three days. Kenji has written twenty-seven boarding passes, and none for himself. Yoshiko packs his bag: two of everything that gets wet, one of everything else. On top she lays the key to his room, on a brass fish as heavy as a fist. That is so that guests do not walk off with it, she says. Whoever has the key has to bring it back.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "nine-metres-of-lawn", "title": "Nine metres of lawn", "when": "21:10 on 26 June", "who": ["haruo", "emi"], "room": "map-room", "at": "plan-chest", "happens": "On the screen Haruo has laid his own survey over the plan of 1911. House, pond and road fit to a finger’s breadth. Only the river does not. After a month without rain the posts of the old landing stage have come out of the mud: three metres from the edge, not twelve. The landlord wanted a loan, says Haruo, and the bank lent by the metre. Emi asks how much of the three went in March.", "app": "inkscape", "service": "adobe-illustrator", "why": "The drawing program that the county had rented for him ended with his last day at work. This one opens in the browser in the map room, and like the level he is allowed to keep it.", "agent": null, "approval": null, "xr": null },
+    { "id": "with-a-bag", "title": "With a bag", "when": "21:30 on a Sunday in July", "who": ["emi", "haruo"], "room": "bar", "at": "core", "happens": "Emi wants to know when the geese come, and looks at the tablet. The camera under the gutter keeps two days. Geese, fourteen. And on both evenings, at 17:42: person, one. With a bag. Out at the back, round the willow, and off towards the drive. Who is that, asks Emi, and makes it larger. It is her mother. Haruo holds a glass up to the light and stays behind it. That, he says, is the ten to six.", "app": "frigate", "service": "arlo", "why": "Pictures of the lawn used to go to the people who had sold them the camera. Who crosses it in the evening concerns two people, and since today a third.", "agent": null, "approval": null, "xr": null },
+    { "id": "one-bag-each", "title": "One bag each", "when": "15:30 on a wet Saturday in July", "who": ["kenji", "yoshiko", "haruo", "emi", "sora"], "room": "reception", "at": "small-bag", "happens": "Evacuation drill, announces Kenji, since the river has come up again. Everybody is to be at reception with one bag. Haruo brings the level and no trousers to change into. Emi brings the toolbag and Sora, Sora a spoon. Kenji has his key. Yoshiko was there first. What have you got in yours, he asks, because it has been standing packed beside the door since October. She opens it. Five toothbrushes.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "somewhere-a-click", "title": "Somewhere there is a click", "when": "20:30 on a hot evening in August", "who": ["emi", "sora", "haruo"], "room": "minnow", "at": "overalls", "happens": "Sora sleeps through geese, thunder and drills, and wakes when somebody switches off the lamp. Now the lamp goes out by itself at half past eight. In the plug behind the wardrobe something clicks, and Sora stands up and applauds. Emi moves the plug into the corridor and lays a cable under the door. The next evening it clicks out there. Sora sleeps. Across the corridor, in Tench, a light goes on, and Haruo asks who that was.", "app": "home-assistant", "service": "apple-homekit", "why": "A loudspeaker to which one has to speak aloud wakes whoever has just gone to sleep. This lamp goes by the clock, in the house, and only clicks.", "agent": null, "approval": null, "xr": null },
+    { "id": "two-landings-too-many", "title": "Two landings too many", "when": "14:40 on a Sunday in August", "who": ["haruo", "yoshiko"], "room": "map-room", "at": "arrival-diaries", "happens": "Haruo has entered all the flights he has met her from, out of thirty-seven pocket diaries. Yoshiko compares them with her logbook. He has two thousand and eighty-four landings, she has two fewer. This one here, she says, and this one. Both times she had swapped shifts and come home by train. How long did you stand there? Until the cleaners came out, says Haruo. One of them offered me a lift.", "app": "airtrail", "service": "flighty", "why": "A rented flight diary would have asked for seat, class and miles. He only has the time at which the door opened, and that was enough for this one.", "agent": null, "approval": null, "xr": null },
+    { "id": "what-was-that", "title": "What was that?", "when": "19:30 on a Thursday in September", "who": ["yoshiko"], "room": "bar", "at": "bar-chairs", "happens": "For those who do not dare to ask her five times a figure stands in the aisle tonight. It takes one question at a time and minds none of them. What was that, asks a man. The undercarriage, it says, and the fifth time as kindly as the first. It has never been up there, says the man. He turns round to Yoshiko and asks for the sixth time. The undercarriage, says Yoshiko. I always listen for it too.", "app": "ci-spatial-companion-webxr", "service": null, "why": "Some of them used to put this question to a rented chat, late at night and under the blanket. Here they ask it aloud, of a figure that runs on the Core behind the bar.", "agent": null, "approval": null, "xr": { "product": "Avatar", "sees": "A figure in a dark waistcoat between two rows of chairs, no taller than Yoshiko, its hands folded. It looks straight down the aisle, like somebody on duty, and the trolley shines through its sleeve." } },
+    { "id": "delayed", "title": "Rings on Sundays", "when": "17:30 on a Sunday in September", "who": ["emi", "kenji"], "room": "corridor", "at": "slate-board", "happens": "On the board in the corridor stand five names and a sixth. Owen, it says, and under remarks, since January: delayed. Emi passes it every day with the toolbag and has never wiped it off. This evening she stops. She takes the chalk, which is too small for her fingers, and writes behind it: rings on Sundays at seven. Kenji reads it and straightens the r. That is not a delay, he says. That is a timetable.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "eight-luggage-tags", "title": "Eight luggage tags", "when": "19:20 on a Thursday in October", "who": ["yoshiko"], "room": "bar", "at": "luggage-tags", "happens": "Each of them writes on a luggage tag what the worst thing would be, without a name. Yoshiko reads them out. The noise. The man beside me. That they shut the door. There are seven people and eight tags. The last one is in hard pencil, in capitals like the names of hills on a map. That there will be nobody standing there. She reads it out like the others, and puts it in her pocket.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "item-seven", "title": "Item seven", "when": "20:15 on a Wednesday in October", "who": ["haruo", "emi", "yoshiko", "kenji"], "room": "breakfast-room", "at": "boarding-passes", "happens": "Item seven: how long does the family plan for? Legend has made minutes out of Haruo’s headings, one line each. Yoshiko: until supper. Kenji: for ever. Haruo: no figure available. Emi: nothing yet. She puts three brass valves on the table. One after every fourth door, she says. Then the house can be shut off from the river end, piece by piece, and one lives in the rest. Haruo approves the minutes. Under item seven stands: until further notice.", "app": "docmost", "service": "confluence", "why": "In three rented accounts each household had resolved something different. On the Core there is one version, and the older ones can still be read.", "agent": "haruo", "approval": "haruo", "xr": null },
+    { "id": "mind-your-elbows", "title": "Mind your elbows, please", "when": "16:30 on a Saturday in November", "who": ["yoshiko", "emi", "kenji", "haruo", "sora"], "room": "corridor", "at": "galley-trolley", "happens": "In February Emi hung the new boiler at the river end, because there was time. Now it has to go to the road end, twenty-six metres down the corridor. She bends down to lift it. Crew, says Yoshiko, and clears the cups off the trolley. So the boiler rides past fourteen doors with a napkin under it, and Yoshiko walks in front of it, backwards. Mind your elbows, please, says Kenji into the tube. Sora applauds.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "there-it-is", "title": "There it is", "when": "11:20 on the first Sunday in December", "who": ["haruo", "yoshiko", "emi", "kenji", "sora"], "room": "bar", "at": "first-drawing", "happens": "The picture from their first Sunday here stands on the bar, and one can lean into it: five people in front of a willow, Sora as a bundle. Yoshiko looks at the bundle, Emi at her own tired face, Kenji at the geese. Haruo puts on his glasses and leans in, past all of them, down to the edge of the lawn. Between two tufts of grass something is shining. There it is, he says. Pin four.", "app": "ci-photo-time-machine", "service": null, "why": "Three rented libraries would have shown this picture to three people, one after another. It comes out of the one behind the bar, and they stand in front of it together.", "agent": null, "approval": null, "xr": { "product": "Photo Time Machine", "sees": "A picture with depth, as large as a window, standing on the counter: wet grass, five people, a willow with all its branches, and quite small at the edge of the lawn a point of brass." } },
+    { "id": "whatever-is-left", "title": "Whatever is left", "when": "18:05 on 26 December", "who": ["yoshiko", "kenji", "emi", "haruo", "sora"], "room": "breakfast-room", "at": "galley-trolley", "happens": "On Boxing Day there are six of them. Owen has come through the snow, and he was on time. Kenji has written him a boarding pass: row six, aisle. The trolley stops beside him. Chicken or pasta, asks Yoshiko. In this house that is a serious question. Whatever is left, says Owen. Only crew say that. Kenji holds out his hand for the boarding pass, looks at it for a while, and moves him one row forward.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null },
+    { "id": "the-other-way-round", "title": "The ten to six", "when": "17:50 on the twenty-eighth of December", "who": ["yoshiko", "haruo"], "room": "map-room", "at": "drive-window", "happens": "At twenty to six Yoshiko reaches for her coat. The small bag is not in its place. She goes along the corridor to the window where he always stands, and looks out. Somebody is coming round the house in the dark, in paces of exactly eighty centimetres, past the car that stands across two spaces. Under the lamp he puts the bag down and looks up, the way one does when the door at arrivals opens. She is standing there.", "app": null, "service": null, "why": null, "agent": null, "approval": null, "xr": null }
+  ],
+  "userStories": [
+    { "as": "Yoshiko, who had to draw her granddaughter", "situation": "Three telephones, one breakfast table and a new baby, and each of the three pictures is in a different place.", "want": "one library into which all of them put their pictures, and in which nobody has to ask another for a password", "so that": "the best picture is seen by the brother first", "app": "immich", "good": "Yoshiko adds a picture at the bar, and Kenji finds it on the tablet and Haruo on his telephone, in the same album." },
+    { "as": "Haruo, who photographs the same willow every month", "situation": "Twelve pictures from the same flagstone, one of them after a gale, and he does not trust his memory.", "want": "to see them one behind the other, each with its date", "so that": "he can lay his finger on the month in which the branch was still there", "app": "immich", "good": "The album shows twelve willows in order. The date on each picture is the first of the month." },
+    { "as": "Emi, who gives away hours and would like it to be noticed", "situation": "It is the last day of February, there are twenty-eight addresses on a cardboard lid, and for three of them she has said two different figures.", "want": "draft invoices from what she has told it, and a question wherever figures do not agree", "so that": "the present is on the invoice as well", "app": "invoice-ninja", "good": "Each address has a draft. None has been sent. In three of them four hours are listed, and two are marked as a present." },
+    { "as": "Haruo, who takes minutes for three households", "situation": "Item four has been put off three times, and everybody remembers something different.", "want": "one set of minutes that all of them may correct, with the older versions kept", "so that": "the argument is about ironing boards and not about what was said", "app": "docmost", "good": "Emi changes her line, Yoshiko objects, and both versions can be opened with name and date." },
+    { "as": "Kenji, who announces everything twice so that it is fair", "situation": "At a quarter to six supper is ready, one passenger is in the boot room and another in the map room.", "want": "to type a sentence and have it read out as it is written", "so that": "his own voice is free for the bad news", "app": "kokoro", "good": "The announcement is spoken word for word, spelling mistakes included, and can be played again at five to six." },
+    { "as": "Emi, whose baby wakes at a click", "situation": "It is half past eight, the lamp is on, the overalls are dirty, and any movement would be a mistake.", "want": "the lamp to dim and go out at a time that she has set", "so that": "she can put Sora down before she falls asleep herself", "app": "home-assistant", "good": "At half past eight the lamp goes out slowly. Nothing clicks in the room. It can still be switched on by hand." },
+    { "as": "Yoshiko, whose recipes contain no figures", "situation": "Her daughter wants to cook from the card, has larger hands, and is not going to ask.", "want": "a card on which there are gaps until she has filled them in", "so that": "the pickles taste the same when she is not at home", "app": "tandoor", "good": "Beside the salt it says three spoons, with the word handful behind it. The card was only saved after Yoshiko had approved it." },
+    { "as": "Haruo, who has met two thousand and eighty-four flights", "situation": "The diaries are full of times without places, and his wife is sitting beside him with her own logbook.", "want": "to enter each landing with day, hour and place, and to compare the two lists", "so that": "they find the two that only happened to one of them", "app": "airtrail", "good": "Both lists can be filtered by year. The two landings without a partner are found, and can be left as they are." }
+  ]
+}

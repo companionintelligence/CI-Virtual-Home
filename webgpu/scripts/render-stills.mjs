@@ -9,6 +9,7 @@
 // Every picture gets a page of its own from one bundle of the sources, so it depends on nothing but the tree. GPU_SLOTS names a folder of lock files by which
 // programs on this machine take turns with the GPU: one is held for every picture in the making. Meanwhile test/framing.test.ts looks through the cameras: a tree
 // may have been planted before one of them since it was chosen. Needs ffmpeg with libwebp.
+import './help.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -38,7 +39,10 @@ const ASTRAY = 1;
 /** Cameras to propose. */
 const OFFERS = 12;
 
-const stills = JSON.parse(readFileSync(join(app, 'scripts/stills.json'), 'utf8')), unknown = ids.filter((id) => !stills[id]);
+const stills = JSON.parse(readFileSync(join(app, 'scripts/stills.json'), 'utf8'));
+// A new design has no cameras yet: they are proposed from its plan.
+if (propose) for (const id of ids) if (['public/homes', 'src/scene/homes'].some((dir, n) => existsSync(join(app, dir, `${id}.${n ? 'ts' : 'json'}`)))) stills[id] ??= {};
+const unknown = ids.filter((id) => !stills[id]);
 if (unknown.length > 0) throw new Error(`No stills are chosen for ${unknown.join(', ')}`);
 /** What is taken of a home from above, and the lights some are taken in besides their own: the presets of src/scene/SkyAndLightingSystem.ts. */
 const STATES = { above: ['closed', 'dollhouse'], apart: ['closed', 'dollhouse', 'floors'] }, LIGHTS = ['overcast-morning', 'bright-midday', 'golden-hour', 'blue-hour'];

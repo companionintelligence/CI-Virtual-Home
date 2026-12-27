@@ -12,6 +12,9 @@ import { Sheet, type Context, type Surface2D } from './sheet';
 import { STORIES } from './stories';
 import { STYLES } from './styles';
 import { WALLPAPERS } from './wallpaper';
+import { comb, earth } from './comb';
+import { faces } from './faces';
+import { canWrite, writeWords, written } from './words';
 
 export type Painter = (sheet: Sheet) => void;
 
@@ -24,11 +27,17 @@ const PAINTERS: Record<string, Painter> = { ...STYLES, ...MOTIFS, ...STORIES, ..
 
 /** Splits `tidal-lines@2/3` into the painter and the panel it asks for, the second of three that share one picture, and `rug-border-round` into the painter and its outline. */
 function parsed(name: string): { base: string; part: number; of: number; disc: boolean } {
+  if (name.startsWith('words:')) return { base: name, part: 0, of: 1, disc: false };
   const [, base, disc, part, of] = /^(.*?)(-round)?(?:@(\d+)\/(\d+))?$/.exec(name)!;
   return { base: base!, part: part ? Number(part) - 1 : 0, of: of ? Number(of) : 1, disc: disc !== undefined };
 }
-/** `pages:letter/bread`: a layout and the drawing it carries; `drawing:bread`: the drawing alone. */
+/** `words:chalk|Tonight`: a text, see `words.ts`. `pages:letter/bread`: a layout and the drawing it carries; `drawing:bread`: the drawing alone. */
 function page(name: string): Painter | null {
+  const words = written(name), sitters = faces(name);
+  if (sitters) return sitters;
+  if (name === 'comb') return comb;
+  if (name === 'earth') return earth;
+  if (words) return words.cells.every(canWrite) ? writeWords(words) : null;
   const [, group, layout, drawing] = /^(\w+):([^/]+)(?:\/(.+))?$/.exec(name) ?? [], drawn = (key: string): Drawing | undefined => DRAWN[key as DrawingName];
   if (group === undefined || layout === undefined) return null;
   if (group === 'drawing') return drawn(layout) ?? null;

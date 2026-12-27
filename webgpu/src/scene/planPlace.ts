@@ -8,9 +8,12 @@ import { officeOf, planOffice } from './office';
 import { answered, isHouse, planSite, type PlanAnswer, type Planned, type PlanRequest } from './planSite';
 import { HomeSpecError, modelList, parseHomeSpec } from './schema/HomeSpec';
 
+/** The file a request is about, an office's as well. */
+export const sourceOf = ({ kind, source }: PlanRequest): unknown => (kind === 'office' ? officeOf(String(source))?.spec : source);
+
 export { openLight, type Job, type PlanAnswer, type Planned, type PlanRequest } from './planSite';
 
-function plan({ kind, source, options }: PlanRequest, sown?: (sown: Sown) => void): Planned {
+function plan({ kind, source, options, land }: PlanRequest, sown?: (sown: Sown) => void): Planned {
   if (kind === 'coastal' || (kind === 'custom' && !isHouse(source))) {
     const own = planHome(parseHomeSpec(kind === 'coastal' ? coastalHillside : source), options.texelsPerMetre);
     return { plan: own, places: namedPlaces(own), skyline: skylineOf(own), problems: [] };
@@ -20,7 +23,7 @@ function plan({ kind, source, options }: PlanRequest, sown?: (sown: Sown) => voi
     return { plan: office, places: namedPlaces(office), skyline: skylineOf(office), problems };
   }
   if (kind === 'custom') checkHouse(source as HouseSpec);
-  return planSite(source, options, sown);
+  return planSite(source, options, sown, land);
 }
 
 /** The least a house file needs to be read at all; what it asks for beyond that is reported by the planner. */
@@ -31,7 +34,7 @@ function checkHouse(source: HouseSpec): void {
   source.levels.forEach((level, i) => { if (!(level?.height > 0)) problems.push(`levels.${i}: height is missing`); if (!Array.isArray(level?.footprint) || level.footprint.length === 0) problems.push(`levels.${i}: footprint needs at least one rectangle`); });
   if (source.levels.length === 0) problems.push('levels: a home needs at least one storey');
   if (!source.entry) problems.push('entry: where the front door is, is missing');
-  if (!source.hero) problems.push('hero: where the Companion Core stands, is missing');
+  if (!source.hero && !source.levels.some((l) => l.rooms?.some((r) => r.items?.some((i) => i.type === 'companion-core')))) problems.push('hero: where the Companion Core stands, is missing');
   if (source.models !== undefined) problems.push(...modelList.safeParse(source.models).error?.issues.map((i) => `${['models', ...i.path].join('.')}: ${i.message}`) ?? []);
   if (problems.length > 0) throw new HomeSpecError(problems);
 }

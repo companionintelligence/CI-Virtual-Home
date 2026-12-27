@@ -37,7 +37,7 @@ export class Journey {
     const { from, to, way } = this;
     if (this.done) return { ...to };
     const covered = smooth(this.past / this.seconds) * way[STEPS]!, next = Math.max(1, way.findIndex((w) => w >= covered));
-    const on = (next - 1 + (covered - way[next - 1]!) / (way[next]! - way[next - 1]!)) / STEPS, between = (name: keyof Weather): number => from[name] + (to[name] - from[name]) * on;
-    return { hour: between('hour'), overcast: between('overcast'), cloudCover: between('cloudCover'), cirrus: between('cirrus'), haze: between('haze'), compensation: between('compensation') };
+    const on = (next - 1 + (covered - way[next - 1]!) / (way[next]! - way[next - 1]!)) / STEPS, between = (name: keyof Weather): number => (from[name] ?? 0) + ((to[name] ?? 0) - (from[name] ?? 0)) * on;
+    return { hour: between('hour'), overcast: between('overcast'), cloudCover: between('cloudCover'), cirrus: between('cirrus'), haze: between('haze'), rain: between('rain'), compensation: between('compensation') };
   }
 }

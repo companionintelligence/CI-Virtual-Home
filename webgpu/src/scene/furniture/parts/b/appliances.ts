@@ -89,7 +89,7 @@ function range(p: Piece): void {
 }
 
 function hood(p: Piece): void {
-  const { b, w, d, palette } = p, back = -d / 2, own = p.item.color !== undefined && p.item.finish === undefined, plaster = own || (classic(p) && p.item.finish === undefined), top = Math.max(p.h, p.ceiling), dark = p.paint({ finish: 'steel', color: '#3b3d40' });
+  const { b, w, d, palette } = p, back = -d / 2, own = p.item.color !== undefined && p.item.finish === undefined, plaster = own || (classic(p) && p.item.finish === undefined), top = typeof p.item.flue === 'number' ? p.item.flue : Math.max(p.h, p.ceiling), dark = p.paint({ finish: 'steel', color: '#3b3d40' });
   const under = (y: number, x: number, z0: number, z1: number, metal: Brush): void => {
     const n = 2, wide = (2 * x - 0.09) / n;
     b.quad(metal, [-x, y, z0], [2 * x, 0, 0], [0, 0, z1 - z0]);
@@ -230,6 +230,8 @@ export const appliances: PieceSet = {
     for (const s of [-1, 1]) b.box(dark, [-w / 2 + 0.045, h - 0.004, s * 0.036 - 0.014], [w / 2 - 0.045, h + 0.0012, s * 0.036 + 0.014], { bevel: 0.001, skip: ['B'], occlude: false, bake: false });
     b.box(dark, [w / 2 - 0.002, 0.05, -0.005], [w / 2 + 0.001, h - 0.045, 0.005], { bake: false, occlude: false }); b.box(chrome, [w / 2, h - 0.075, -0.024], [w / 2 + 0.026, h - 0.058, 0.024], { bevel: 0.005, bake: false, occlude: false });
     b.place([w / 2 - 0.001, 0.055, 0.045], 90, () => dial(p, chrome, [0, 0, 0], 0.012, 30, dark));
+    // `label`: the color of a round sticker on its side, as somebody leaves it who has tested the thing.
+    if (typeof p.item.label === 'string') { const seal = p.paint({ finish: 'paper', color: p.item.label }), pale = p.paint({ finish: 'paper', color: '#eceadf' }); outward(b, [-w * 0.2, h * 0.54, d / 2 - 0.0004], () => { b.lathe(seal, [0, 0, 0], [[0.027, 0], [0.027, 0.0009], [0, 0.0009]], 22); for (const [z, half] of [[-0.008, 0.013], [0, 0.017], [0.008, 0.01]] as const) b.box(pale, [-half, 0.0008, z - 0.0014], [half, 0.0013, z + 0.0014], { bake: false, occlude: false }); }); }
   } },
   'washing-machine': { size: [0.6, 0.85, 0.62], build: (p) => laundryMachine(p, false) },
   dryer: { size: [0.6, 0.85, 0.62], build: (p) => laundryMachine(p, true) },

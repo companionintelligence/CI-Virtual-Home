@@ -6,9 +6,9 @@ import { FLOOR_LAYER } from '../../rendering/layers';
 import type { MaterialLibrary } from '../../rendering/materials/ArchitecturalMaterials';
 import { finishIndex, type Finish } from '../../rendering/materials/finishes';
 import type { V4 } from '../../rendering/materials/finishSurface';
-import { windowFilm } from '../../rendering/toneMapping';
+import { windowLight } from '../../rendering/toneMapping';
 import { HORIZON, openWaterMaterial } from '../../rendering/tsl/waterNode';
-import { CLUMPS } from '../landscape/clumps';
+import { CLUMPS, type Clumps } from '../landscape/landPictures';
 import { grow, landView, TREETOPS, type F, type Ground, type V2, type V3 } from '../landscape/landNodes';
 import type { HillsidePlan } from '../plan';
 import type { SkyAndLightingSystem } from '../SkyAndLightingSystem';
@@ -16,7 +16,7 @@ import { stretch } from './compass';
 import { coastMesh, LOW, seaMesh, type CoastVertices } from './mesh';
 import { BERM } from './shape';
 
-export interface CoastContext { ground: HillsidePlan; features: TierFeatures; library: MaterialLibrary; lighting: SkyAndLightingSystem; /** Sun and open sky. */ lights: LightsNode; /** Scrolling water normals. */ ripples: DataTexture; clumps: DataTexture }
+export interface CoastContext { ground: HillsidePlan; features: TierFeatures; library: MaterialLibrary; lighting: SkyAndLightingSystem; /** Sun and open sky. */ lights: LightsNode; /** Scrolling water normals. */ ripples: DataTexture; clumps: Clumps }
 
 /** The finishes that give the land its grain up close. */
 const GRAINS = ['ground', 'gravel', 'rock', 'sand'] as const satisfies readonly Finish[];
@@ -69,7 +69,7 @@ function landMaterial({ ground: { seaLevel }, library, lights, clumps }: CoastCo
   const look = Fn(() => {
     const p = positionWorld, up = normalWorldGeometry.toVar(), rocky = kinds.x.toVar(), sandy = kinds.y.toVar(), tone = kinds.z.toVar(), open = kinds.w.toVar(), color = vec3(0).toVar(), normal = vec3(0).toVar(), detail = grain.color.clamp(0, 2.4).toVar();
     /** The slopes of rounded lumps of `size` metres along the surface, and their height. */
-    const lumps = (size: number, place: V2 = at): V3 => { const read = texture(clumps, place.div(size * CLUMPS)); return vec3(read.xy.sub(0.5), read.z) as unknown as V3; };
+    const lumps = (size: number, place: V2 = at): V3 => { const read = clumps(place.div(size * CLUMPS)); return vec3(read.xy.sub(0.5), read.z) as unknown as V3; };
     const leaning = (slope: V2): V3 => normalize(up.sub(along.mul(slope.x)).sub(cross(up, along).mul(slope.y))) as unknown as V3;
     If(tone.greaterThan(0.02), () => {
       const bush = vec2(p.x.add(p.y.mul(0.7)), p.z.sub(p.y.mul(0.7))) as unknown as V2, twigs = lumps(0.2, bush).toVar(), bunch = lumps(0.55, bush).toVar(), near = smoothstep(110, 45, far).toVar(), dry = smoothstep(0.62, 0.9, tone).toVar();
@@ -136,7 +136,7 @@ function seaMaterial({ ground: { seaLevel }, features, lighting: { sky, skyCube,
       const clear = exp(depth.mul(vec3(-0.92, -0.2, -0.25))), weed = smoothstep(0.02, 0.2, wander.x.add(texture(ripples, at.div(11)).y.sub(0.5).mul(0.6))).mul(smoothstep(0.6, 2.4, depth)), bed = mix(vec3(0.4, 0.345, 0.25), vec3(0.035, 0.05, 0.03), weed.mul(0.85));
       const added = bed.sub(vec3(0.007, 0.034, 0.05)).mul(clear).add(vec3(0.0, 0.035, 0.034).mul(exp(depth.mul(-0.22)))).mul(seen).toVar();
       const lace = texture(ripples, at.div(2.3).add(time.mul(0.02))).x.add(texture(ripples, at.div(0.9).sub(time.mul(0.03))).y).mul(0.5), swell = depth.mul(1.9).add(time.mul(0.34)).add(wander.y.mul(3.4)), crest = smoothstep(0.8, 1, sin(swell.mul(2 * Math.PI)).mul(0.5).add(0.5)).mul(smoothstep(1.7, 0.3, depth)), wash = smoothstep(0.34, 0.02, depth);
-      const foam = max(crest.mul(smoothstep(-0.12, 0.14, wander.x.add(0.06))), wash).mul(smoothstep(0.36, 0.56, lace.add(max(crest, wash).mul(0.16)))).clamp(0, 0.92).toVar(), kept = exp(distance.mul(fog.density).mul(-1.5)).mul(windowFilm);
+      const foam = max(crest.mul(smoothstep(-0.12, 0.14, wander.x.add(0.06))), wash).mul(smoothstep(0.36, 0.56, lace.add(max(crest, wash).mul(0.16)))).clamp(0, 0.92).toVar(), kept = exp(distance.mul(fog.density).mul(-1.5)).mul(windowLight);
       surface.assign(vec4(mix(surface.rgb.add(vec3(added).mul(light).mul(kept)), vec3(0.76, 0.79, 0.79).mul(light).mul(kept), foam), 1));
     });
     return surface;

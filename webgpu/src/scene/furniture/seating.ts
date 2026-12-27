@@ -20,13 +20,13 @@ function sofa(k: Shop, p: Piece, look: SofaLook): void {
   const width = inner / n, seatD = zf - zb + 0.012;
   for (let i = 0; i < n; i++) {
     const x = -inner / 2 + width * (i + 0.5);
-    k.at([x, deck, zb + seatD / 2], () => cushion(k, body, width - 0.006, seatD, seatT, { random, welt, sag: 0.014, crown: 0.034 }));
-    if (loose) { const high = backH + 0.05 - seatH; k.at([x, seatH + high / 2 - 0.004, zb - 0.012], () => cushion(k, body, width - 0.012, high, 0.13, { random, welt, crown: 0.055, r: 0.06, bottom: true }), { pitch: 77, turn: (random() - 0.5) * 2 }); }
+    k.at([x, deck, zb + seatD / 2 + (random() - 0.5) * 0.012], () => cushion(k, body, width - 0.006, seatD, seatT, { random, welt, sag: 0.012 + random() * 0.01, crown: 0.034 }), { turn: (random() - 0.5) * 1.2 });
+    if (loose) { const high = backH + 0.05 - seatH; k.at([x, seatH + high / 2 - 0.004, zb - 0.012], () => cushion(k, body, width - 0.012, high, 0.13, { random, welt, crown: 0.05 + random() * 0.012, worn: 0.014, r: 0.085, bottom: true }), { pitch: 77 - random() * 3, turn: (random() - 0.5) * 4 }); }
   }
   if (look.legs === 'skirt') skirt(k, body, w / 2 - 0.039, -d / 2 + 0.03, d / 2 + 0.002);
   else { const wood = k.paint(look.legs === 'metal' ? palette.metal : palette.wood); for (const [x, z] of corners(w, d, look.legs === 'taper' ? 0.13 : 0.075, 0.08)) foot(k, wood, look.legs, x, z, legH + 0.012, look.legs === 'taper' ? 0.035 : 0); }
   const count = look.pillows ?? (n === 1 ? 1 : w > 1.9 ? 3 : 2), edge = inner / 2 - 0.25;
-  if (count > 0) scatter(k, p, seatH + 0.005, zb + (loose ? 0.29 : 0.1), count === 1 ? [0] : count === 2 ? [-edge, edge] : [-edge, edge - 0.3, edge], n === 1 ? 0.4 : 0.45);
+  if (count > 0) scatter(k, p, seatH + 0.005, zb + (loose ? 0.29 : 0.1), count === 1 ? [0] : count === 2 ? [-edge, edge] : [-edge, edge - 0.3, edge], n === 1 ? 0.4 : 0.45, undefined, look.arm !== 'none' && look.arm !== 'thin');
 }
 
 function arm(k: Shop, body: Brush, { arm: kind, armW, armH, backD = 0.19, legs }: SofaLook, s: 1 | -1, w: number, d: number, low: number, welt: Brush | null): void {
@@ -79,7 +79,7 @@ const chesterfield = made((k, p) => {
     k.at([q.at[0] + q.out[0] * o, y, q.at[1] + q.out[1] * o], () => k.turned(hide, [0, 0, 0], [[0.012, 0], [0.009, 0.006]], { segments: 6 }), { turn: Math.atan2(-q.out[0], -q.out[1]) * 180 / Math.PI, pitch: 90 });
   });
   pad(k, hide, [-x - 0.135, low, back - 0.03], [x + 0.135, seatH - 0.15, front - 0.01], { r: 0.012, edge: 0.012, crown: 0, room: true });
-  k.block([-w / 2, low, -d / 2], [w / 2, top - 0.02, back], true);
+  k.block([-w / 2, low, -d / 2], [w / 2, top - 0.12, back - 0.01], true);
   const n = inner < 0.9 ? 1 : inner < 1.5 ? 2 : 3, width = inner / n;
   for (let i = 0; i < n; i++) k.at([-inner / 2 + width * (i + 0.5), seatH - 0.15, (back + front) / 2 + 0.006], () => cushion(k, hide, width - 0.005, front - back + 0.01, 0.15, { random, welt: hide, sag: 0.012, crown: 0.03 }));
   const wood = k.paint(lightnessOf(palette.wood.color ?? '#ffffff') > 0.5 ? { finish: 'walnut', color: '#5a3e2b' } : palette.wood); for (const s of [-1, 1]) { foot(k, wood, 'bun', s * (x + t / 2 - 0.005), front - 0.075, low + 0.01); foot(k, wood, 'bun', s * (x + 0.035), back - 0.035, low + 0.01); if (w > 1.7) foot(k, wood, 'bun', 0, s > 0 ? front - 0.08 : back - 0.07, low + 0.01); }
@@ -91,11 +91,11 @@ const sectional = (modules: boolean) => made((k, p) => {
   const deep = modules ? 0.92 : 0.96, low = modules ? 0.1 : 0.11, seatH = modules ? 0.41 : 0.45, backH = Math.min(h - 0.06, modules ? 0.72 : 0.8), armW = 0.17, seatT = modules ? 0.2 : 0.17, chaise = modules ? w / 3 : Math.min(1.02, w * 0.38), zb = -l / 2, backD = 0.2, deck = seatH - seatT;
   const sx = (x: number): number => x * side, box = (x0: number, x1: number): readonly [number, number] => [Math.min(sx(x0), sx(x1)), Math.max(sx(x0), sx(x1))];
   // x runs from the arm end (-w/2) to the chaise end (w/2) before the hand is applied.
-  const arms = modules ? 0 : armW, run = w - chaise - arms, n = modules ? 2 : Math.max(2, Math.round(run / 0.72)), step = n > 2 ? 0.23 : 0.17;
+  const arms = modules ? 0 : armW, run = w - chaise - arms, n = modules ? 2 : Math.max(2, Math.round(run / 0.72)), step = k.b.quality < 0.75 ? (n > 2 ? 0.23 : 0.17) : n > 2 ? 0.14 : 0.115;
   const seat = (x0: number, x1: number, depth: number): void => {
     const [a, c] = box(x0, x1), z0 = zb + backD + 0.05, z1 = zb + depth;
     k.at([(a + c) / 2, deck, (z0 + z1) / 2 + 0.006], () => cushion(k, body, c - a - 0.006, z1 - z0 + 0.012, seatT, { random, sag: 0.015, crown: 0.036, r: modules ? 0.07 : 0.045, step }));
-    k.at([(a + c) / 2, seatH + (backH + 0.06 - seatH) / 2, z0 - 0.01], () => cushion(k, body, c - a - 0.014, backH + 0.06 - seatH, 0.14, { random, crown: 0.06, r: 0.06, bottom: true, step }), { pitch: 77, turn: (random() - 0.5) * 2.5 });
+    k.at([(a + c) / 2, seatH + (backH + 0.06 - seatH) / 2, z0 - 0.01], () => cushion(k, body, c - a - 0.014, backH + 0.06 - seatH, 0.14, { random, crown: 0.06, worn: 0.018, r: 0.06, bottom: true, step }), { pitch: 77, turn: (random() - 0.5) * 2.5 });
   };
   const frame = (x0: number, x1: number, depth: number, gap = 0): void => {
     const [a, c] = box(x0 + gap, x1 - gap);

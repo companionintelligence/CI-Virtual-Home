@@ -1,7 +1,7 @@
 import type { Brush, MeshBuilder, Surface, Vec2, Vec3 } from '../../geometry/MeshBuilder';
 import type { House, HouseRoom } from '../context';
 import { PARTITION } from '../metric';
-import { woodFinish } from '../surfaces';
+import { blend, lightnessOf, woodFinish } from '../surfaces';
 import { LINING } from './doorways';
 import { skinOf } from './inside';
 import type { Interior, Screen } from './interior';
@@ -67,7 +67,7 @@ const timber = (color: string): Surface => ({ finish: woodFinish(color), color }
 
 /** A board on a low wall, standing a little over its sides and free ends. */
 function capHalf({ b, palette }: House, { screen: { spec }, top, stretches, room }: Layout): void {
-  const over = 0.024, wood = timber(palette.style.wood[0] ?? spec.color ?? '#6b5440');
+  const over = 0.024, wood: Surface = spec.cap ? { finish: 'paintedWood', color: spec.cap } : timber(palette.style.wood[0] ?? spec.color ?? '#6b5440');
   for (const { x0, x1, free0, free1 } of stretches) b.box(b.batch(room((x0 + x1) / 2, true).zone, wood), [x0 - (free0 ? over : 0), top, -PARTITION - over], [x1 + (free1 ? over : 0), top + 0.036, PARTITION + over], { bevel: 0.006, occlude: false, skip: [...(free0 ? [] : ['W'] as const), ...(free1 ? [] : ['E'] as const)] });
 }
 
@@ -153,16 +153,24 @@ function fillShelf(b: MeshBuilder, zone: string, random: () => number, x0: numbe
   if (mood > 0.9) { jar(x0 + width * between(0.25, 0.4)); if (width > 0.5) pile(x0 + width * between(0.68, 0.76)); return; }
   if (mood > 0.8 && width > 0.4) { chest(x0 + width * 0.06, x0 + width * 0.48); if (random() < 0.6) jar(x0 + width * between(0.7, 0.82)); else chest(x0 + width * 0.53, x0 + width * 0.95); return; }
   const run = width * (mood < 0.45 ? between(0.86, 1) : between(0.45, 0.72)), start = random() < 0.5 ? x0 : x1 - run, tall = Math.min(room, between(0.21, 0.29));
-  let x = start, color: string = pick(SPINES), left = 0;
+  let x = start, color: string = pick(SPINES), left = 0, height = 0;
   while (x < start + run - 0.014) {
     if (left-- <= 0) { color = pick(SPINES); left = Math.floor(random() * 4); }
     const t = Math.min(start + run - x, between(0.018, 0.044) / (0.55 + 0.45 * b.quality)), h = tall * between(0.76, 1), back = front - Math.min(CASE - 0.03, h * 0.72), z = front - random() * 0.014, cover = b.batch(zone, { finish: random() < 0.3 ? 'leather' : 'cotton', color });
-    const at: Vec3[] = [[x, y, z], [x + t, y, z], [x + t, y + h, z], [x, y + h, z], [x, y, back], [x + t, y, back], [x + t, y + h, back], [x, y + h, back]], faces: [number, number, number][] = [[0, 1, 2], [0, 2, 3], [4, 0, 3], [4, 3, 7], [1, 5, 6], [1, 6, 2]];
-    // Each stands a little further out or in than its neighbors, so both its sides show.
-    b.mesh(cover, at, faces);
-    if (!out) b.quad(b.batch(zone, { finish: 'paper', color: '#e6dfce' }), [x + 0.002, y + h - 0.002, z - 0.003], [t - 0.004, 0, 0], [0, 0, back - z + 0.004], { bake: false });
-    if (t > 0.026 && random() < 0.4) b.quad(b.batch(zone, { finish: 'brass' }), [x + t * 0.14, y + h * 0.76, z + 7e-4], [t * 0.72, 0, 0], [0, 0.005, 0], { bake: false });
-    x += t + 7e-4;
+    // The last one of a row that ends in the open leans on the others.
+    const tilt = !out && height > 0 && start === x0 && run < width * 0.8 && x + t > start + run - 0.014 && random() < 0.7 ? between(8, 16) : 0, slope = tilt * Math.PI / 180, aside = Math.min(h, height / Math.cos(slope)) * Math.sin(slope);
+    b.place([x + aside, y, 0], 0, () => {
+      const at: Vec3[] = [[0, 0, z], [t, 0, z], [t, h, z], [0, h, z], [0, 0, back], [t, 0, back], [t, h, back], [0, h, back]], faces: [number, number, number][] = [[0, 1, 2], [0, 2, 3], [4, 0, 3], [4, 3, 7], [1, 5, 6], [1, 6, 2]];
+      // Each stands a little further out or in than its neighbors, so both its sides show.
+      b.mesh(cover, at, faces);
+      if (!out) b.quad(b.batch(zone, { finish: 'paper', color: '#e6dfce' }), [0.002, h - 0.002, z - 0.003], [t - 0.004, 0, 0], [0, 0, back - z + 0.004], { bake: false });
+      const mark = random();
+      if (t > 0.026 && mark < 0.34) b.quad(b.batch(zone, { finish: 'brass' }), [t * 0.14, h * 0.76, z + 7e-4], [t * 0.72, 0, 0], [0, 0.004, 0], { bake: false });
+      else if (!out && mark < 0.8) { const ink = b.batch(zone, { finish: 'paper', color: blend(color, lightnessOf(color) > 0.5 ? '#3b342d' : '#e9dfc8', 0.62) }), broad = Math.min(0.0062, t * 0.24); for (let from = 0.9, words = 1 + Math.floor(random() * 3); words > 0; words--) { const long = between(0.09, 0.2); b.quad(ink, [t / 2 - broad / 2, h * (from - long), z + 6e-4], [broad, 0, 0], [0, h * long, 0], { bake: false }); from -= long + 0.03; } }
+    }, { roll: tilt });
+    height = h; x += aside + t;
+    if (tilt > 0) break;
+    x += 7e-4;
   }
   if (width - run > 0.3 && random() < 0.75) { const middle = start > x0 ? x0 + (width - run) / 2 : x1 - (width - run) / 2; if (random() < 0.5) jar(middle); else pile(middle); }
 }

@@ -1,5 +1,6 @@
 // Works out from where a place is seen first, and where somebody stands who comes into one of its rooms and which way they look, against what is really built: pnpm aim:rooms [place]... (homes, offices and the coastal residence; all of them without one).
 // Run it again after a change to a home, its garden or its furniture. It writes scripts/landings.json, from which build-homes.mjs takes them, and src/scene/homes/landings.json; with --check it only says whether that is up to date.
+import './help.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

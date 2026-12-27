@@ -2,8 +2,11 @@
 import { loadLight, type LightField } from '../src/light/LightField';
 import type { HousePlan } from '../src/scene/house/planHouse';
 import type { HomePlan } from '../src/scene/plan';
+import { bring } from '../src/scene/furniture/things';
 import { planPlace } from '../src/scene/planPlace';
 import { query, stage, type View } from './stage';
+
+await bring('all');
 
 /** Planned as the site does it, so that light computed beforehand fits. */
 async function fetchPlan(id: string | null): Promise<HousePlan> {

@@ -1,0 +1,304 @@
+{
+ "bgfamily": {
+  "name": "Stone Gable House",
+  "style": "A plain village house of 1978 with five equal windows upstairs, one for each child it was built for, and one gable all of stone",
+  "areaSqm": 267,
+  "storeys": 3,
+  "people": [
+   {
+    "id": "sally",
+    "room": "Sally and John’s bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "john",
+    "room": "Sally and John’s bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "steve",
+    "room": "Steve’s room",
+    "level": "l2"
+   },
+   {
+    "id": "jean",
+    "room": "Jean’s room",
+    "level": "l2"
+   }
+  ],
+  "core": {
+   "room": "Front study",
+   "level": "l1"
+  }
+ },
+ "epiphany": {
+  "name": "Epiphany",
+  "style": "A brick parish hall with a round hole where its clock had been, and the sun walks through it across a white wall",
+  "areaSqm": 298,
+  "storeys": 2,
+  "people": [
+   {
+    "id": "dalia",
+    "room": "Quiet bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "samir",
+    "room": "Quiet bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "yasmin",
+    "room": "Yasmin's room",
+    "level": "l1"
+   }
+  ],
+  "core": {
+   "room": "Gallery with the desk",
+   "level": "l2"
+  }
+ },
+ "flowerycottage": {
+  "name": "Flowery Cottage",
+  "style": "A thatched cottage as low as its hollyhocks, with a whole second floor behind it on the lake",
+  "areaSqm": 154,
+  "storeys": 2,
+  "people": [
+   {
+    "id": "malia",
+    "room": "Bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "sione",
+    "room": "Bedroom",
+    "level": "l1"
+   }
+  ],
+  "core": {
+   "room": "Study",
+   "level": "l2"
+  }
+ },
+ "garden-flat": {
+  "name": "Garden Flat",
+  "style": "A low doorway in a long quay, and through it, without one step, a straight line to the crane across the water",
+  "areaSqm": 728,
+  "storeys": 3,
+  "people": [
+   {
+    "id": "wilfred",
+    "room": "Bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "anwen",
+    "room": "Bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "petra",
+    "room": "Petra's room",
+    "level": "l1"
+   }
+  ],
+  "core": {
+   "room": "Study",
+   "level": "l1"
+  }
+ },
+ "lakecabin": {
+  "name": "Lake Cabin",
+  "style": "A red measuring station of 1961 that stands with its feet in the lake, at the end of its own footbridge",
+  "areaSqm": 136,
+  "storeys": 1,
+  "people": [
+   {
+    "id": "noor",
+    "room": "Bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "imran",
+    "room": "Bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "zara",
+    "room": "Zara’s room",
+    "level": "l1"
+   }
+  ],
+  "core": {
+   "room": "Laboratory",
+   "level": "l1"
+  }
+ },
+ "mesamariposa": {
+  "name": "Villa Mesa Mariposa",
+  "style": "A butterfly: two wings of banded earth under a roof that lifts at both ends, with a second front door for a tortoise",
+  "areaSqm": 213,
+  "storeys": 1,
+  "people": [
+   {
+    "id": "meenakshi",
+    "room": "Dark bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "ravi",
+    "room": "Dark bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "arjun",
+    "room": "Arjun's room",
+    "level": "l1"
+   },
+   {
+    "id": "kavya",
+    "room": "Kavya's room, editorial office below",
+    "level": "l1"
+   }
+  ],
+  "core": {
+   "room": "Living room with the records",
+   "level": "l1"
+  }
+ },
+ "mirage": {
+  "name": "The Mirage",
+  "style": "A stair of concrete terraces, one for every good spell of summers, that stands on its head in the lake on calm mornings",
+  "areaSqm": 251,
+  "storeys": 4,
+  "people": [
+   {
+    "id": "hana",
+    "room": "Bedroom",
+    "level": "l3"
+   },
+   {
+    "id": "dawit",
+    "room": "Bedroom",
+    "level": "l3"
+   },
+   {
+    "id": "selam",
+    "room": "Selam’s room",
+    "level": "l2"
+   },
+   {
+    "id": "bruk",
+    "room": "Bruk’s room",
+    "level": "l3"
+   }
+  ],
+  "core": {
+   "room": "Chart room",
+   "level": "l4"
+  }
+ },
+ "modernhouse-nora": {
+  "name": "Modern Pavilion",
+  "style": "A garden show pavilion of 1964 under a white roof folded five times, set down between two old brick walls for one summer that never ended",
+  "areaSqm": 176,
+  "storeys": 3,
+  "people": [
+   {
+    "id": "parisa",
+    "room": "Bedroom",
+    "level": "l2"
+   },
+   {
+    "id": "kian",
+    "room": "Bedroom",
+    "level": "l2"
+   }
+  ],
+  "core": {
+   "room": "Hall",
+   "level": "l1"
+  }
+ },
+ "newcrest": {
+  "name": "Newcrest House",
+  "style": "A small stone bakery wearing the steepest roof in the county",
+  "areaSqm": 241,
+  "storeys": 4,
+  "people": [
+   {
+    "id": "elena",
+    "room": "Bedroom to the north",
+    "level": "l3"
+   },
+   {
+    "id": "nikolai",
+    "room": "Bedroom to the north",
+    "level": "l3"
+   },
+   {
+    "id": "mila",
+    "room": "Mila’s room",
+    "level": "l3"
+   }
+  ],
+  "core": {
+   "room": "Stove and grey sofa",
+   "level": "l2"
+  }
+ },
+ "onestory": {
+  "name": "Blue Dormer Cottage",
+  "style": "A low tarred house under a roof of red pantiles far too big for it, with one blue dormer that looks over the flood bank at the river",
+  "areaSqm": 205,
+  "storeys": 2,
+  "people": [
+   {
+    "id": "willem",
+    "room": "Bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "greet",
+    "room": "Bedroom",
+    "level": "l1"
+   },
+   {
+    "id": "joris",
+    "room": "Dormer cabin",
+    "level": "l2"
+   }
+  ],
+  "core": {
+   "room": "Fireside",
+   "level": "l1"
+  }
+ },
+ "starter18k": {
+  "name": "Grey Starter Cottage",
+  "style": "The top house of a climbing row of four grey cottages: one room down, one room up, and one yellow door",
+  "areaSqm": 83,
+  "storeys": 2,
+  "people": [
+   {
+    "id": "beatriz",
+    "room": "Bedroom under the roof",
+    "level": "l2"
+   },
+   {
+    "id": "tiago",
+    "room": "Bedroom under the roof",
+    "level": "l2"
+   },
+   {
+    "id": "leo",
+    "room": "Bedroom under the roof",
+    "level": "l2"
+   }
+  ],
+  "core": {
+   "room": "Bedroom under the roof",
+   "level": "l2"
+  }
+ }
+}

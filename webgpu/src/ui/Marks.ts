@@ -6,7 +6,7 @@ import type { Vec3 } from '../scene/geometry/MeshBuilder';
 import type { HomeCut, HomeView, OpenHome } from '../scene/OpenHome';
 import type { HomePlan } from '../scene/plan';
 import { choice, fill, h } from './dom';
-import { arrange, type Box, type Form, type Label } from './labels';
+import { arrange, once, type Box, type Form, type Label } from './labels';
 import { ownRooms, roomName } from './words';
 
 /** Something a story tells at a place in the home. */
@@ -141,8 +141,7 @@ export class Marks implements Disposable {
   private follow(anew = false): void {
     const { open, root } = this, was = root.hasAttribute('data-on');
     root.toggleAttribute('data-on', open !== null);
-    // After a press by hand the keys stay with the page: Space goes on with the tour.
-    if (!open) { if (was && root.contains(document.activeElement) && document.activeElement!.matches(':focus-visible')) this.options.left(); return; }
+    if (!open) { if (was && root.contains(document.activeElement)) this.options.left(); return; }
     this.place(open);
     const wait = EVERY - (performance.now() - this.sorted);
     if (anew || !was || wait <= 0) this.sort(open);
@@ -184,7 +183,8 @@ export class Marks implements Disposable {
     for (const m of marks) if (m.w === 0 && !m.element.hidden) { m.w = m.element.offsetWidth; m.h = m.element.offsetHeight; }
     const led = this.led?.mark, labels = marks.filter((m) => m.at && (m === held || m === led || ((person === '' || !m.moment || m.moment.person === person) && this.seen(open, m)))).map((m): Label => ({ id: m.id, x: m.x, y: m.y, w: m.w, h: m.h, dot: m.moment ? dot : 0, rank: m.rank + (m === held ? 10 : m === led ? 5 : m.moment && person !== '' ? 2 : 0) }));
     this.forms = arrange(labels, { x0: 4, y0: 4, x1: picture.clientWidth - 4, y1: picture.clientHeight - 4 }, taken, this.forms);
-    for (const m of marks) m.element.dataset.form = this.forms.get(m.id) ?? 'off';
+    const said = once(marks.flatMap((m) => (m.moment ? [{ id: m.id, name: m.moment.name, rank: m.rank }] : [])), this.forms, held?.id);
+    for (const m of marks) m.element.dataset.form = said.get(m.id) ?? 'off';
   }
   /** Whether nothing of the home is in front of it. Behind another room it could not be tapped either. */
   private seen(open: OpenHome, { room, at }: Mark): boolean {

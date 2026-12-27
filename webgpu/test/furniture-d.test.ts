@@ -15,6 +15,8 @@ import { flaws } from './support/flaws';
 const pieces: PieceSet = { ...greenery, ...kids, ...hobby, ...outdoor }, types = Object.keys(pieces), plants = new Set(Object.keys(greenery));
 /** How far a piece reaches past the size its list gives: chairs round a table, a tub's steps, a car's mirrors. */
 const BEYOND: Readonly<Record<string, number>> = { 'patio-set': 0.66, hottub: 0.66, car: 0.2 };
+/** Triangles of a car, and what a rack over its roof may add to them as long as nothing rides on it. */
+const CAR = 12900, RACK = 750;
 /** What gardens hold, under the names the site places it by. A plain `bench` in a garden list is the garden bench. */
 const GARDEN = ['car', 'mailbox', 'garden-bench', 'loungers', 'umbrella-table', 'picnic-table', 'swing-set', 'monkeybars', 'hammock', 'turtle-pool', 'bird-bath', 'garden-fountain', 'sandbox', 'hottub', 'firepit', 'bicycle', 'wheelbarrow', 'patio-set', 'lounger-set', 'outdoor-sofa', 'bbq-grill', 'fire-bowl', 'street-lamp', 'bin'];
 const STYLES: readonly StyleKey[] = ['modern', 'farmhouse', 'cottage', 'mediterranean', 'mid-century', 'industrial', 'scandi', 'tropical', 'craftsman'];
@@ -67,7 +69,7 @@ describe('plants, children\'s rooms, hobbies and gardens', () => {
   it('are sound, stand on the ground, and keep to their sizes and budgets in every home', () => {
     const found: string[] = [];
     for (const { item, palette, seed } of listed) {
-      const got = built(item, { palette, seed }), { min, max } = bounds(got), { size: [w, h, d], type } = got.items[0]!, name = `${type} of ${seed}`, count = triangles(got), hung = pieces[type]!.mount === 'ceiling', most = plants.has(type) ? 5000 : type === 'car' ? 12500 : 6000;
+      const got = built(item, { palette, seed }), { min, max } = bounds(got), { size: [w, h, d], type } = got.items[0]!, name = `${type} of ${seed}`, count = triangles(got), hung = pieces[type]!.mount === 'ceiling', most = plants.has(type) ? 5000 : type === 'car' ? CAR + (item.rack === 'empty' ? RACK : 0) : 6600;
       if (wrong(got).length > 0) found.push(`${name}: ${wrong(got).join()}`);
       if (count > most) found.push(`${name}: ${count} triangles`);
       if (min[1] < -0.012 && type !== 'turtle-pool' && type !== 'hottub') found.push(`${name}: ${min[1].toFixed(3)} below the ground`);

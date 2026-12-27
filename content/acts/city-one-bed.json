@@ -1,0 +1,276 @@
+{
+ "format": "act/v1",
+ "place": "city-one-bed",
+ "title": "A sentence in green",
+ "cast": {
+  "nasrin": {
+   "name": "Nasrin",
+   "role": {
+    "title": "Stationer, and mender of fountain pens",
+    "at": "Her own shop, 12 Chandler Row, on the corner of Linton Square",
+    "since": "Two years, after sixty-six of Mr Vellacott’s",
+    "week": "The mornings belong to people who need one envelope and would like to talk about it. The bride wants a paper that looks like nothing, which exists in seven sorts. On Tuesdays Mr Maddox, the undertaker, fetches his cards with the black edge, so by noon she knows more than the newspaper. Every evening she washes the pen on the counter and fills it for the next day: blue for Tuesday, brown for Wednesday, Thursday is green. On Mondays the shop is shut, and she sits at the kitchen table with other people’s pens. Most of them are not broken. They have only been left lying full.",
+    "tools": [
+     "a bone folder",
+     "long shears, for paper only",
+     "a lens for one eye",
+     "a pipette and a saucer of water",
+     "a tray with twelve compartments",
+     "a hand mirror for blotting paper",
+     "a brush for the edges"
+    ],
+    "people": "Mr Maddox, who strokes the cards before he pays. A school secretary who orders six hundred of everything. Mr Inskip, who buys one single sheet of blotting paper every Thursday and says good day twice.",
+    "hard": "Somebody who has found the right paper at last, and then remembers that there is nobody to write to.",
+    "proud": "A pen that had been lying full since 1971. After three days in the saucer it wrote at once, as if it had only been interrupted."
+   },
+   "about": "Sells paper by the sheet and mends pens that were left lying full.",
+   "body": "f07"
+  },
+  "saeed": {
+   "name": "Saeed",
+   "role": {
+    "title": "Writer of obituaries for a county paper",
+    "at": "The county paper, freelance, paid by the line. Desk: a glass bay above the shop",
+    "since": "Eight years",
+    "week": "On Mondays he gets the list from Mr Maddox and picks out three who would have been surprised. In the mornings he cycles to them, whistles as far as the gate, and stops. He eats what is put in front of him. He does not ask about the work first, he asks for the coat. In the afternoons he listens to the tape, fast where they talk, and at the proper speed where they do not. Three hundred and twenty words. He rings up twice about every name. On Wednesday at five the page goes off, and on Thursday he does not read it.",
+    "tools": [
+     "a small tape recorder",
+     "a soft pencil",
+     "a bicycle with a cake tin on the carrier",
+     "a telephone directory from 1994",
+     "a list of words that he does not use",
+     "one black tie, rolled up like a snail"
+    ],
+    "people": "Mrs Orme at the desk, who measures grief in lines. Beside his column stands the crossword, set by one Litmus. They have never met.",
+    "hard": "Standing at a door with a face that has never learned to look sorry.",
+    "proud": "Two corrections in eight years, and one of them concerned a dog."
+   },
+   "about": "Rings at doors, asks for the coat and writes down who somebody was.",
+   "body": "m07"
+  }
+ },
+ "scenes": [
+  {
+   "id": "smelled-of-quinces",
+   "title": "It smelled of quinces",
+   "when": "18:02",
+   "room": "Living Room",
+   "outcome": "Chapter three hangs above the desk, and there is still no body.",
+   "things": {
+    "page": {
+     "is": "a page from the pad beside the till, with one line in green",
+     "like": "paper",
+     "with": "nasrin"
+    }
+   },
+   "start": {
+    "saeed": {
+     "at": "sofa",
+     "sits": true
+    },
+    "nasrin": {
+     "behind": "front door"
+    }
+   },
+   "steps": [
+    {
+     "who": "nasrin",
+     "does": "comes in",
+     "to": "saeed",
+     "says": "Loops, a cat, the name Neville four times. And in the corner, in green: chapter three."
+    },
+    {
+     "who": "saeed",
+     "says": "Read it to me. Slowly."
+    },
+    {
+     "who": "nasrin",
+     "says": "In the cupboard it smelled of quinces."
+    },
+    {
+     "who": "nasrin",
+     "does": "hands over",
+     "what": "page",
+     "to": "saeed"
+    },
+    {
+     "who": "saeed",
+     "does": "reads"
+    },
+    {
+     "who": "nasrin",
+     "says": "Somebody is keeping something for somebody. I think it is kind."
+    },
+    {
+     "who": "saeed",
+     "says": "Nobody keeps quinces in a cupboard, unless there is another smell."
+    },
+    {
+     "who": "nasrin",
+     "says": "For two years you have been waiting for that body."
+    },
+    {
+     "who": "saeed",
+     "says": "I write obituaries. I can wait."
+    },
+    {
+     "ask": "What do they leave on the pad for next Thursday?",
+     "answers": [
+      {
+       "answer": "A question, in black",
+       "steps": [
+        {
+         "who": "nasrin",
+         "says": "We ask. In black, very small. For whom?"
+        },
+        {
+         "who": "saeed",
+         "says": "And if he is offended, and stops?"
+        },
+        {
+         "who": "nasrin",
+         "says": "One does not stop at chapter three."
+        }
+       ],
+       "outcome": "On the pad it says: for whom? By Friday somebody has answered, in green."
+      },
+      {
+       "answer": "Nothing, only a full bottle of green",
+       "steps": [
+        {
+         "who": "saeed",
+         "says": "Nothing. He must not know that we read it."
+        },
+        {
+         "who": "nasrin",
+         "says": "He leaves it beside my till."
+        },
+        {
+         "who": "saeed",
+         "says": "Then at least let him find his ink. It was nearly empty."
+        },
+        {
+         "who": "nasrin",
+         "does": "nods",
+         "says": "I had seen that, too."
+        }
+       ],
+       "outcome": "Nothing is on the pad. But the green ink has been filled up, and it stands closer to the edge."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "see-list",
+   "title": "See list",
+   "when": "18:50",
+   "room": "Living Room",
+   "app": "kitchenowl",
+   "outcome": "There is one shopping list for both of them, and it is not on anybody’s hand.",
+   "things": {
+    "list": {
+     "is": "the new shopping list for both of them",
+     "like": "phone",
+     "with": "saeed"
+    }
+   },
+   "start": {
+    "saeed": {
+     "at": "sofa",
+     "sits": true
+    },
+    "nasrin": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "saeed",
+       "says": "What is that on your hand?"
+      },
+      {
+       "who": "nasrin",
+       "does": "comes in",
+       "to": "saeed"
+      }
+     ]
+    },
+    {
+     "who": "nasrin",
+     "says": "The new ink. It is for parish registers. It ought to last five hundred years."
+    },
+    {
+     "who": "saeed",
+     "says": "Beetroot, sister, nibs. That was eight days ago, Nasrin."
+    },
+    {
+     "who": "nasrin",
+     "says": "Everybody in the street has brought me beetroot. People can read."
+    },
+    {
+     "who": "saeed",
+     "does": "shows",
+     "what": "list",
+     "to": "nasrin",
+     "says": "Here. One list, for both of us. Your hand can have a rest."
+    },
+    {
+     "who": "nasrin",
+     "says": "That is very practical."
+    },
+    {
+     "who": "saeed",
+     "says": "You say that as if I had died."
+    },
+    {
+     "ask": "How long does her hand stay empty?",
+     "answers": [
+      {
+       "answer": "Until tomorrow",
+       "steps": [
+        {
+         "who": "nasrin",
+         "says": "I will only write two words on it. In washable blue."
+        },
+        {
+         "who": "saeed",
+         "says": "Which two?"
+        },
+        {
+         "who": "nasrin",
+         "says": "See list."
+        }
+       ],
+       "outcome": "On the back of her hand it says, in washable blue: see list."
+      },
+      {
+       "answer": "For good, but he has to write on paper",
+       "steps": [
+        {
+         "who": "nasrin",
+         "says": "Then you write your notes on paper again. A stationer cannot live with that."
+        },
+        {
+         "who": "saeed",
+         "says": "That is not a condition. That is a shop."
+        },
+        {
+         "who": "nasrin",
+         "says": "It is by the sheet. For you, two."
+        },
+        {
+         "who": "saeed",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The list is on the telephone. On the kitchen door hangs a second one, in five hundred year ink."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

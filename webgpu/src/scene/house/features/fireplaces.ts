@@ -20,7 +20,7 @@ export interface Fireplace {
   /** The outside wall behind it. */ wall: { side: Side; line: number } | null;
   style: HearthStyle; w: number; color: string | undefined; /** Depth of its chimney breast, 0 for none. */ breast: number;
   /** The chimney it needs, and whether that stands outside. */ chimney: Chimney | null; outside: boolean;
-  /** It is one of the objects of its room. */ item: RoomItem | null; /** A round hood that hangs over it, itself an object of the room. */ hood: RoomItem | null;
+  /** It is one of the objects of its room. */ item: RoomItem | null; /** A round hood that hangs over it, itself an object of the room. */ hood: RoomItem | null; /** A stove stands before it instead of a fire in it. */ cold: boolean;
 }
 type Placed = RoomItem & PlacedItem;
 const DEPTH = 0.42, wrap = (v: number): number => ((v % 360) + 540) % 360 - 180;
@@ -29,13 +29,13 @@ const known = new WeakMap<House, Fireplace[]>();
 export function fireplacesOf(house: House): Fireplace[] {
   let list = known.get(house);
   if (list) return list;
-  const plan = (level: HouseLevel, f: Pick<FireplaceFeature, 'at' | 'rot' | 'style' | 'w' | 'color' | 'chimney' | 'stack'>, item: RoomItem | null, own: HouseRoom | null): Fireplace[] => {
+  const plan = (level: HouseLevel, f: Pick<FireplaceFeature, 'at' | 'rot' | 'style' | 'w' | 'color' | 'chimney' | 'stack' | 'fire'>, item: RoomItem | null, own: HouseRoom | null): Fireplace[] => {
     const turn = f.rot ?? 0, a = turn * Math.PI / 180, way: Vec2 = [Math.round(Math.sin(a) * 1e6) / 1e6, Math.round(Math.cos(a) * 1e6) / 1e6], side: Side = Math.abs(way[0]) > Math.abs(way[1]) ? (way[0] > 0 ? 'W' : 'E') : way[1] > 0 ? 'N' : 'S', style = f.style ?? (item ? 'modern' : 'mantel');
     const behind = wallBehind(house, level, f.at, side), gap = behind?.gap ?? (item ? 0.17 : 0.2), back: Vec2 = [f.at[0] - way[0] * gap, f.at[1] - way[1] * gap], room = own ?? house.roomAt(level.id, f.at[0] + way[0] * 0.6, f.at[1] + way[1] * 0.6);
     if (!room) { house.problem(`fireplace at ${f.at}: no room in front of it`); return []; }
     const chimney = (f.chimney ?? item === null) === false ? null : typeof f.chimney === 'object' ? f.chimney : {}, hood = item && style === 'modern' ? (room.spec.items ?? []).find((o) => o.type === 'column' && Math.hypot(o.at[0] - f.at[0], o.at[1] - f.at[1]) < 0.6 && typeof o.r === 'number' && o.r > 0.3) ?? null : null;
     return [{
-      level, room, turn, way, side, back, wall: behind?.wall ?? null, style, w: f.w ?? (item ? (style === 'modern' || style === 'mantel' ? 1.6 : 1.9) : 1.8), color: f.color, breast: item && (style === 'modern' || style === 'mantel') ? 0 : DEPTH, chimney, outside: behind?.wall != null && f.stack !== 'inside', item, hood,
+      level, room, turn, way, side, back, wall: behind?.wall ?? null, style, w: f.w ?? (item ? (style === 'modern' || style === 'mantel' ? 1.6 : 1.9) : 1.8), color: f.color, breast: item && (style === 'modern' || style === 'mantel') ? 0 : DEPTH, chimney, outside: behind?.wall != null && f.stack !== 'inside', item, hood, cold: f.fire === false,
     }];
   };
   list = [
@@ -49,14 +49,14 @@ export function fireplacesOf(house: House): Fireplace[] {
 export function buildFireplaces(house: House): void {
   for (const f of fireplacesOf(house)) {
     const { b } = house, { room, back, way, turn, side } = f, built = f.hood ? drum(house, f, f.hood) : stand(house, f);
-    b.place([back[0], room.floor, back[1]], turn, () => { house.luminaires.push({ zone: room.zone, kind: 'fire', position: b.toWorld(built.fire), lumens: built.lumens, facing: [way[0], 0, way[1]] }); });
+    if (!f.cold) b.place([back[0], room.floor, back[1]], turn, () => { house.luminaires.push({ zone: room.zone, kind: 'fire', position: b.toWorld(built.fire), lumens: built.lumens, facing: [way[0], 0, way[1]] }); });
     if (f.item) (f.item as Placed).built = true;
     if (f.breast > 0 || !f.item) makeRoom(house, f, built);
     if (f.chimney) buildFlue(house, { level: f.level, floor: room.floor, back, way, side, wall: f.wall, spec: f.chimney, outside: f.outside });
   }
 }
 
-function stand(house: House, { room, back, way, turn, side, wall, style, w, color, breast: d, item }: Fireplace): Built {
+function stand(house: House, { room, back, way, turn, side, wall, style, w, color, breast: d, item, cold }: Fireplace): Built {
   const { b } = house, right: Vec2 = [way[1], -way[0]], top = (x: number, z: number): number => ceilingOver(house, room, back[0] + right[0] * x + way[0] * z, back[1] + right[1] * x + way[1] * z) - room.floor, breast: Breast | null = d > 0 ? { d, top } : null;
   const plaster = skinOf(house, room, side, side === 'N' || side === 'S' ? back[1] : back[0]), name = `hearth ${room.zone} ${back.map((v) => v.toFixed(2))}`, piece = pieceIn(house, room, name, { w, h: 2.4, d: 0.4 }, item ?? { type: 'fireplace' }, top(0, 0.2));
   let built!: Built;
@@ -64,7 +64,7 @@ function stand(house: House, { room, back, way, turn, side, wall, style, w, colo
   const { part } = b, u = side === 'N' || side === 'S' ? back[0] : back[1];
   b.part = wall ? markOf(house, wall.side, wall.line, [u - w / 2, u + w / 2], room.floor, room.floor + 2) : fixedTo(WALL_SIDE.partition);
   b.place([back[0], room.floor, back[1]], turn, () => {
-    built = buildHearth(piece, { style, w, breast, plaster, color });
+    built = buildHearth(piece, { style, w, breast, plaster, color, cold });
     if (breast && (style === 'mantel' || style === 'modern' || style === 'tv-breast')) {
       // The skirting goes around its sides.
       const x = w / 2;
@@ -90,7 +90,7 @@ function makeRoom(house: House, { room, level, back, way, turn, w, breast: d, st
   const right: Vec2 = [way[1], -way[0]], ledge = style === 'stone' || style === 'painted-brick' ? 0.44 : style === 'mantel' ? 0.12 : 0.3, size = (v: unknown, usual: number): number => (typeof v === 'number' && v > 0 ? v : usual);
   for (const r of level.rooms) for (const item of r.spec.items ?? []) {
     const def = PIECES[item.type];
-    if (!def || item.type === 'fireplace' || (item as Placed).built === true) continue;
+    if (!def || item.type === 'fireplace' || (item as Placed).built === true || (item as { kept?: boolean }).kept === true) continue;
     const dx = item.at[0] - back[0], dz = item.at[1] - back[1], along = dx * right[0] + dz * right[1], out = dx * way[0] + dz * way[1], round = typeof item.r === 'number' ? item.r * 2 : undefined, iw = size(item.w, round ?? def.size[0]), id = size(item.d, round ?? def.size[2]), ih = size(item.h, round ?? def.size[1]);
     const put = (u: number, v: number): void => { (item as { at: Vec2 }).at = [back[0] + right[0] * u + way[0] * v, back[1] + right[1] * u + way[1] * v]; };
     if (item.type in wallArt && item.type !== 'wall-hanging') {

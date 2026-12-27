@@ -1,6 +1,6 @@
-// Finishes up close and from afar. ?set=brick,oak (all when left out) &view=0.5,3,20,ball,floor,wall &color=%23c9bfae &preset=overcast-morning &size=512 &steps=0-6 &from=0&count=6 &all (bakes every finish) &webgl
+// Finishes up close and from afar. ?set=brick,oak (all when left out) &view=0.5,3,20,ball,floor,wall &color=%23c9bfae &preset=overcast-morning &size=512 &steps=0-6 &lamp (by one warm lamp) &from=0&count=6 &all (bakes every finish) &webgl
 // One row per finish, one column per view, each at the pixel density of a 1080p screen. A number is a wall seen from that many metres.
-import { BufferAttribute, BufferGeometry, Color, Mesh, MeshStandardNodeMaterial, PerspectiveCamera, PlaneGeometry, Scene, SphereGeometry, Vector3, WebGPURenderer } from 'three/webgpu';
+import { BufferAttribute, BufferGeometry, Color, Mesh, MeshStandardNodeMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SphereGeometry, Vector3, WebGPURenderer } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { textureLimits } from '../src/core/detect';
 import { ExposureController } from '../src/core/ExposureController';
@@ -38,7 +38,9 @@ const scene = new Scene(), exposure = new ExposureController({ outdoorLux: 1000,
 if (query.has('hour')) { lighting.setHour(Number(query.get('hour'))); lighting.update(9); }
 lighting.update(0.016);
 lighting.sun.castShadow = false;
-renderer.toneMappingExposure = exposure.settle();
+const lamp = query.has('lamp');
+if (lamp) { const bulb = new PointLight(new Color(1, 0.62, 0.3), 40); bulb.position.set(1.6, 2.4, 3.2); lighting.sun.visible = false; scene.add(bulb); scene.environment = null; scene.environmentIntensity = 0; }
+renderer.toneMappingExposure = lamp ? 0.35 : exposure.settle();
 
 /** One material shows every finish: each vertex names its own in the fourth part of its normal, as a home's batches do. */
 const material = new MeshStandardNodeMaterial(), surface = library.finishSurface({ finish: attribute<'vec4'>('normal', 'vec4').w.mul(32767).round().toInt() as never, ...(query.has('color') ? { paint: attribute<'vec4'>('paint', 'vec4') as unknown as V4 } : {}) });

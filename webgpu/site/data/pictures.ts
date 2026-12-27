@@ -18,6 +18,11 @@ const index = path.join(RENDERS, 'index.json');
 /** The renders of each place: the names of files in RENDERS. */
 export const stills = fs.existsSync(index) ? (JSON.parse(fs.readFileSync(index, 'utf8')) as { homes: Record<string, Partial<Record<View, string>>> }).homes : {};
 
+const cameras = path.join(APP, 'scripts/stills.json');
+const chosen = JSON.parse(fs.readFileSync(cameras, 'utf8')) as Record<string, unknown>;
+/** The renders show the place as it is built now. A new design takes the cameras out of scripts/stills.json (scripts/adopt-design.mjs), and until new ones are chosen the files in RENDERS show the old one. */
+export const isCurrent = (id: string): boolean => id in chosen;
+
 /** Width and height from the header of a WebP or a JPEG file. */
 export function measure(file: string): { width: number; height: number } {
   const b = Buffer.alloc(64 * 1024);

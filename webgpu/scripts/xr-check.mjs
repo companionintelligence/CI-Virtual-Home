@@ -1,5 +1,6 @@
 // Spends a few minutes in an emulated headset, in the test house and on the WebGL2 backend, and checks what a stay there may and may not do:
 // node scripts/xr-check.mjs [framebuffer, webgpu, computer, device=quest2, ...] [--out=folder]. Its pictures go to ~/.cache/nav. BREAK=<code> runs in the page first, to see a check fail.
+import './help.mjs';
 import { mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';

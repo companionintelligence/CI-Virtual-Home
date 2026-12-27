@@ -2,7 +2,7 @@ import { BackSide, Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedB
 import { Fn, If, Loop, attribute, cameraPosition, cameraProjectionMatrixInverse, dot, exp, float, getViewPosition, max, min, modelViewProjection, positionWorld, pow, screenUV, smoothstep, uniform, varying, vec3, vec4 } from 'three/tsl';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { DETAIL_LAYER } from '../rendering/layers';
-import { windowFilm } from '../rendering/toneMapping';
+import { windowLight } from '../rendering/toneMapping';
 import type { Aabb, Vec3 } from './geometry/MeshBuilder';
 import type { Glazing, HomePlan, PlanRoom } from './plan';
 
@@ -112,6 +112,8 @@ export class Sunbeams implements Disposable {
   private readonly shown = uniform(1);
   /** What a metre adds to the scene, before the camera. */
   private dust = 0;
+  /** The same clipped shafts also constrain any visible airborne particles. */
+  lit: readonly Beam[] = [];
 
   constructor(private readonly plan: HomePlan, private readonly limit: number) {
     const geometry = this.geometry = this.scope.own(new InstancedBufferGeometry()), corners: number[] = [];
@@ -138,6 +140,7 @@ export class Sunbeams implements Disposable {
   /** The sun moved or changed. `level` is its illuminance in scene units; the light through the pane has its color. */
   update(toSun: Vector3, color: Color, level: number): void {
     const beams = level > 0 ? findBeams(this.plan, [toSun.x, toSun.y, toSun.z], this.limit) : [];
+    this.lit = beams;
     beams.forEach(({ center, right, halfWidth, halfHeight, floor, strength, rows, columns }, i) => {
       this.place.setXYZW(i, ...center, floor);
       this.span.setXYZW(i, right[0] * halfWidth, right[2] * halfWidth, halfHeight, strength);
@@ -201,7 +204,7 @@ export class Sunbeams implements Disposable {
       });
       // Dust throws light mostly onward: beams are brightest against the sun.
       const cosine = dot(dir, this.toSun), g = 0.55, phase = float(1 - g * g).div(pow(float(1 + g * g).sub(cosine.mul(2 * g)), 1.5));
-      return vec4(this.light.mul(this.shown).mul(windowFilm).mul(sum.mul(way).div(STEPS).mul(phase).mul(extent.w)), 0);
+      return vec4(this.light.mul(this.shown).mul(windowLight).mul(sum.mul(way).div(STEPS).mul(phase).mul(extent.w)), 0);
     })() as unknown as V4;
     return material;
   }

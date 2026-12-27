@@ -1,0 +1,26 @@
+/* Find somebody like you (pages/people.ts): the sentence, the nearest, the others. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.people-open { padding-block: clamp(30px, 3.6vw, 56px) clamp(24px, 3vw, 40px); background: radial-gradient(60% 90% at 100% 0, #dceee8, transparent 70%), var(--vh-ivory); }
+.people-title { font-size: 1.05rem; font-weight: 600; color: var(--vh-label); margin-bottom: clamp(16px, 2vw, 28px); }
+html:not(.js) .people-title { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.3rem); font-weight: 300; color: var(--vh-umber); }
+/* No line may be wider than the screen when the text is set large, and a choice cannot be broken into two lines. */
+.sentence p { max-width: 25em; font-size: min(clamp(1.62rem, 1.1rem + 2.5vw, 3.2rem), 6.7vw); line-height: 1.42; font-weight: 280; letter-spacing: -.032em; color: var(--vh-umber); }
+.sentence select { field-sizing: content; max-width: 100%; min-height: 44px; padding: 0 .75em 0 0; margin: 0; border: 0; border-bottom: 2px solid var(--vh-gilt); border-radius: 0; appearance: none; background: linear-gradient(45deg, transparent 50%, var(--vh-ember) 50%) calc(100% - .32em) 58% / .24em .24em no-repeat, linear-gradient(-45deg, transparent 50%, var(--vh-ember) 50%) calc(100% - .09em) 58% / .24em .24em no-repeat; color: var(--vh-soft); font: inherit; letter-spacing: inherit; line-height: 1.25; text-overflow: ellipsis; cursor: pointer; }
+.sentence select[data-set] { color: var(--vh-ember); border-color: var(--vh-ember); font-weight: 400; } .sentence option { font-size: 1rem; letter-spacing: 0; color: var(--vh-ink); background: #fff; }
+.people-open .fiction { margin-top: 22px; } .people-open .fiction { margin-right: 26px; } .people-open .again { display: inline-block; }
+.alone { margin-bottom: 18px; font-weight: 600; color: var(--vh-ember); }
+.crowd { padding-block: clamp(26px, 3vw, 44px) clamp(54px, 5.8vw, 88px); }
+.somebody-list { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 26px clamp(24px, 3vw, 48px); }
+.somebody-list li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; line-height: 1.4; }
+.somebody-list h3 { font-size: 1.06rem; font-weight: 600; } .somebody-list h3 a { color: var(--vh-ink); text-decoration: none; } .somebody-list h3 a::after { content: ''; position: absolute; inset: -8px 0; } .somebody-list li:hover h3 a { color: var(--vh-action); text-decoration: underline; } .somebody-list h3 span { font-weight: 400; font-size: .86em; color: var(--vh-soft); }
+.somebody-list .lives { font-size: .9rem; font-weight: 600; color: var(--vh-label); } .somebody-list q { display: none; } .somebody-list q::before { content: '“'; } .somebody-list q::after { content: '”'; }
+.same { position: relative; z-index: 1; margin-top: 8px; font-size: .94rem; color: var(--vh-ember); font-weight: 500; } .same a { display: inline-block; padding-block: 4px; font-weight: 600; }
+.sorted .first { grid-column: 1 / -1; grid-template-columns: clamp(64px, 11vw, 168px) minmax(0, 1fr); gap: clamp(18px, 4vw, 64px); padding-block: clamp(12px, 2vw, 30px) clamp(26px, 3.4vw, 50px); }
+.sorted .first .disc { width: 100%; height: auto; aspect-ratio: 1; font-size: clamp(1.9rem, 5vw, 4.6rem); font-weight: 250; }
+.sorted .first q { display: block; max-width: 22em; margin-bottom: 20px; font-size: clamp(1.7rem, 1.1rem + 2.4vw, 3.1rem); line-height: 1.14; font-weight: 280; letter-spacing: -.035em; color: var(--vh-umber); text-wrap: balance; }
+.sorted .first h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.9rem); font-weight: 500; letter-spacing: -.02em; } .sorted .first .job { font-size: 1.12rem; } .sorted .first .same { margin-top: 12px; font-size: 1.05rem; }
+.sorted .near { grid-template-columns: 52px minmax(0, 1fr); gap: 18px; padding-block: 18px 26px; border-top: 1px solid var(--vh-gilt); } .sorted .near .disc { width: 52px; height: 52px; font-size: 1.3rem; } .sorted .near q { display: block; margin-bottom: 8px; font-size: 1.16rem; line-height: 1.32; color: var(--vh-umber); }
+@media (min-width: 900px) { .sorted { grid-template-columns: repeat(12, minmax(0, 1fr)); } .sorted li { grid-column: span 3; } .sorted .near { grid-column: span 4; } .sorted .near:nth-child(n + 5) { grid-column: span 6; } }
+@media (min-width: 600px) and (max-width: 899px) { .sorted { grid-template-columns: 1fr 1fr; } }
+::view-transition-group(root) { animation-duration: .25s; }
+@media (max-width: 599px) { .somebody-list { gap: 22px; } .sorted .near { padding-block: 18px 4px; } .sorted .first { padding-bottom: 14px; } .sorted .near + li:not(.near) { margin-top: 16px; } }

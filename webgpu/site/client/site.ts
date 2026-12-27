@@ -47,3 +47,4 @@ import.meta.hot?.on('site:changed', () => location.reload());
 // An address with a moment in it (#b-…) opens what is folded away there.
 const reveal = (): void => { const id = decodeURIComponent(location.hash.slice(1)); const at = id && document.getElementById(id); if (at) for (const d of all<HTMLDetailsElement>('details', at)) d.open = true; };
 if (location.hash.startsWith('#b-')) reveal();
+addEventListener('hashchange', () => { if (location.hash.startsWith('#b-')) reveal(); });

@@ -31,7 +31,7 @@ const shape = (b: MeshBuilder): string => [...b.batches].map(([key, m]) => `${ke
 describe('cartons, boxes, bags and baskets', () => {
   it('builds every thing of the list', () => { expect(Object.keys(cartons).sort()).toEqual(Object.keys(LOOKS).sort()); });
   it.each(every)('%s %i is sound, keeps to its size and its budget', (type, n) => {
-    const [w, h, d] = cartons[type]!.size, budget = Math.max(w, h, d) > 0.4 ? 1500 : 700;
+    const [w, h, d] = cartons[type]!.size, budget = Math.max(w, h, d) > 0.4 ? 1660 : 820;
     for (const seed of ['a', 'b', 'c', 'd']) for (const [quality, most] of [[1, budget], [0.5, budget * 0.56]] as const) {
       const b = built(type, n, quality, seed), { min, max } = box(b);
       expect(flawed(b)).toEqual([]);

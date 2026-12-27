@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
+import { shares } from './scripts/shares/plugin.ts';
 import { site } from './site/plugin';
 
 /**
@@ -28,7 +29,7 @@ export default defineConfig({
     { find: /^\.\.\/libs\/zstddec\.module\.js$/, replacement: fileURLToPath(new URL('./src/rendering/noZstd.ts', import.meta.url)) },
   ] },
   build: { target: 'es2023', chunkSizeWarningLimit: 1600 },
-  // Workers load what few visits need only when it is asked for.
-  worker: { format: 'es' },
+  // Workers load what few visits need only when it is asked for, and of the rest what the place itself takes.
+  worker: { format: 'es', plugins: shares },
   server: { port: 5199, strictPort: true },
 });

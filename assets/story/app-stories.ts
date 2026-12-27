@@ -11,8 +11,10 @@ export type Place = { id: string; name: string; work: boolean; family?: string }
 export type AppStory = Listing & {
   place: string; room: string; beat: string; family?: string; film?: string; logo?: string;
   hook: string; action: string; outcome: string; tip: string;
+  /** It is a scene of somebody's year (content/lives): its title is the hook, and what happens is the outcome. */ scene?: true;
+  /** The home it was written for shows another life now, in which nobody has this app: the story has no room to lead to. */ loose?: true;
 };
-export type Directory = { checked: string; places: Place[]; stories: AppStory[] };
+export type Directory = { checked: string; places: Place[]; stories: AppStory[]; /** The same apps where a scene tells them: the list of apps shows these first. */ scenes?: AppStory[] };
 export const listing = (id: string) => 'https://hub.ci.computer/store/' + encodeURIComponent(id);
 export const shortPath = (id: string) => './s/' + encodeURIComponent(id);
 export const priceLine = 'Free on Hub';

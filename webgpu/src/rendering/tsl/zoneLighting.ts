@@ -1,4 +1,4 @@
-import { DataTexture, FloatType, LightsNode, NearestFilter, NodeUtils, RGBAFormat, type Color, type DirectionalLight, type LightingNode, type Node, type NodeBuilder, type Texture } from 'three/webgpu';
+import { Color, DataTexture, FloatType, LightsNode, NearestFilter, NodeUtils, RGBAFormat, Vector3, Vector4, type DirectionalLight, type LightingNode, type Node, type NodeBuilder, type Texture } from 'three/webgpu';
 import {
   Fn, If, Loop, attribute, cameraPosition, cameraViewMatrix, cameraWorldMatrix, cross, dot, exp, faceDirection, float, int, ivec2, ivec3, length, luminance as luminanceOf, max, metalness, mix, normalView, normalViewGeometry, normalWorld, normalize, positionViewDirection, positionWorld, reflect, roughness, smoothstep, sqrt, textureLoad,
   toneMappingExposure, uniform, varying, vec3, vec4,
@@ -6,7 +6,10 @@ import {
 import { LIGHT_SCALE } from '../../core/photometry';
 import type { Disposable } from '../../core/ResourceScope';
 import { MOST_MADE_UP } from '../../core/shade';
-import { openShade, roomsHeld, whiteBalance } from '../toneMapping';
+import { finishIndex } from '../materials/finishes';
+import type { Finish } from '../../scene/geometry/MeshBuilder';
+import { FINISH_BITS } from '../../scene/walls';
+import { openShade, roomDepth, roomsHeld, whiteBalance } from '../toneMapping';
 import { asShown, boxProjected, readProbe, type ProbeBox, type ProbeMaps, type RoomProbe } from './bpcemNode';
 
 type F = Node<'float'>; type I = Node<'int'>; type V3 = Node<'vec3'>; type V4 = Node<'vec4'>;
@@ -34,8 +37,18 @@ const BLEND_METRES = 0.9;
 const LEAST_LIGHT = 0.08;
 /** How a mirrored window loses its blue: the share it loses at most, from how many times white on, how much faster than its blue outgrows its red, and how bright the gray is that takes its place. */
 const PALE = { share: 0.85, white: 0.3, cold: 3, level: 0.75 } as const;
+/** How far colored light in a room is taken for white by day. Walls, lawns and the sky stain everything near them; eyes see the thing and not the stain, and photographers take it out. */
+const CALMED = 0.3;
+/** Bits of the number that vertices pass on beside the zone: in the open, in a room lit by day, under clear lacquer, brushed one way. */
+const NATURE = { open: OPEN_SKY + 1, lamplit: (OPEN_SKY + 1) * 2, coated: (OPEN_SKY + 1) * 4, brushed: (OPEN_SKY + 1) * 8 } as const;
+/** Lacquer is polished: the paint under it scatters, and over it lies one clear mirror image. Where that is too much to work out, the paint is a little smoother instead. */
+const COAT = { roughness: 0.05, alone: 0.45 };
+/** Steel is brushed level, so what it mirrors is drawn out up and down. Three images along that way, each sharper than the metal is rough, stand for the streak: how far they tilt, how sharp they are and what they weigh. */
+const BRUSH = { tilt: 0.2, sharp: 0.62, side: 0.29 };
 /** From where on the light on what is in a room is eased, and what it never passes. A white sheet in the light that the camera is set for is at 0.66. */
 const GLARE = { from: 1.15, most: 1.85 };
+/** From where on the light in a room by day falls off more than it does, how much more, and what is left of it at least: never so little that a corner looks dirty. */
+const DEPTH = { from: 0.9, share: 0.6, least: 0.62 };
 /** Metres before a house at which what its windows mirror is a picture of the sky as well as of the street. */
 const BEFORE = 10;
 /** Metres around a room within which a pane is in one of its walls, and past the middle of a doorway within which it is still that doorway. */
@@ -43,6 +56,8 @@ const WALL = 0.5;
 const KIND: Record<LampKind, number> = { round: 0, down: 1, fire: 2 };
 /** Radius of the glowing bed of a fire, squared: close by it lights like an area, not a point. */
 const FIRE_SPREAD = 0.3;
+/** Radius squared within which the light of something that floats by does not grow any more, and how soft a rough surface mirrors it. */
+const FLOATER = { near: 0.035, blur: 0.55 };
 
 /** Weights and directions around the normal (y) that cover its hemisphere in cones, and the roughness whose lobe is as wide as one cone. */
 const CONES: Record<3 | 6, { roughness: number; cones: readonly (readonly [number, number, number, number])[] }> = {
@@ -70,7 +85,7 @@ export interface ZoneLightOptions {
   /** Share of the lamplight that furniture and walls let through to the surface. */ reached?: F | null;
   /** Light computed beforehand, which takes the place of the lamps and of the soft light read from the probes. */ baked?: BakedLight | null;
   /** Where the surface stands in the closed home, when it is drawn elsewhere: its light is that of its own place. */ place?: V3 | null;
-  /** The share of the sun's own rays that count. */ sunshine?: F | null;
+  /** The share of the sun's own rays that count, or how each color of them does. */ sunshine?: F | V3 | null;
   /** How bright daylight is shown (see `windowFilm`), for the image of it that a surface mirrors. */ film?: F | null;
 }
 
@@ -108,7 +123,7 @@ class ZoneLightsNode extends LightsNode {
   }
 }
 
-interface LightContext { radiance: V3; irradiance: V3; reflectedLight: { directDiffuse: V3; directSpecular: V3 } }
+interface LightContext { radiance: V3; irradiance: V3; reflectedLight: { directDiffuse: V3; directSpecular: V3; indirectSpecular: V3 } }
 
 /**
  * What a home's surfaces need to know about their surroundings, as one small texture: a row per zone with its box, its probe, its doorways and its lamps.
@@ -117,6 +132,11 @@ interface LightContext { radiance: V3; irradiance: V3; reflectedLight: { directD
 export class ZoneLighting implements Disposable {
   /** Level of everything that burns, 1 at rest. */
   readonly fireLevel = uniform(1);
+  /**
+   * One small light that floats through the rooms: a companion's. `light` is as bright as the picture shows it, whatever the camera is set to, so that a hand beside it takes on its color at noon as well
+   * as at night. It lights its own room and, in a doorway, the next: `rooms` holds the two zones and how much of it each gets. A `reach` of 0 turns it off.
+   */
+  readonly floater = { place: uniform(new Vector3()), light: uniform(new Color(0, 0, 0)), shine: uniform(new Color(0, 0, 0)), reach: uniform(0), size: uniform(0.07), rooms: uniform(new Vector4(OPEN_SKY, OPEN_SKY, 1, 0)) };
   private readonly data = new Float32Array(COLUMNS * ROWS * 4);
   private readonly table: DataTexture;
   /** 1 on surfaces of the zones outdoors. */
@@ -127,6 +147,8 @@ export class ZoneLighting implements Disposable {
   readonly own: I;
   /** Level of the lamps in the surface's room. */
   readonly lamps: F;
+  private readonly coated: Node<'bool'>;
+  private readonly brushed: Node<'bool'>;
   /** What a camera in the surface's room would be set to: its white balance (rgb) against the one in use, and its exposure value (a), 0 outdoors and until it was measured. */
   readonly metered: V4;
 
@@ -138,11 +160,14 @@ export class ZoneLighting implements Disposable {
     const surface = varying(Fn(() => {
       const zone = attribute<'vec4'>('paint', 'vec4').w.mul(255).add(0.5).toInt().bitAnd(OPEN_SKY).toVar() as unknown as I;
       const nature = this.read(zone, 3).w.toVar();
-      return zone.add(nature.greaterThan(0.5).select(int(OPEN_SKY + 1), nature.lessThan(-0.5).select(int((OPEN_SKY + 1) * 2), int(0))));
+      const finish = attribute<'vec4'>('normal', 'vec4').w.mul(32767).round().toInt().bitAnd((1 << FINISH_BITS) - 1).toVar(), one = (name: Finish, bit: number): I => finish.equal(finishIndex(name)).select(int(bit), int(0)) as unknown as I;
+      return zone.add(nature.greaterThan(0.5).select(int(NATURE.open), nature.lessThan(-0.5).select(int(NATURE.lamplit), int(0)))).add(one('lacquer', NATURE.coated)).add(one('brushedSteel', NATURE.brushed));
     })()) as unknown as I;
     this.own = surface.bitAnd(OPEN_SKY) as unknown as I;
-    this.outdoors = surface.bitAnd(OPEN_SKY + 1).greaterThan(0).select(float(1), float(0)) as unknown as F;
-    this.lamps = surface.bitAnd((OPEN_SKY + 1) * 2).greaterThan(0).select(float(1), lampLevel) as unknown as F;
+    this.outdoors = surface.bitAnd(NATURE.open).greaterThan(0).select(float(1), float(0)) as unknown as F;
+    this.coated = surface.bitAnd(NATURE.coated).greaterThan(0) as unknown as Node<'bool'>;
+    this.brushed = surface.bitAnd(NATURE.brushed).greaterThan(0) as unknown as Node<'bool'>;
+    this.lamps = surface.bitAnd(NATURE.lamplit).greaterThan(0).select(float(1), lampLevel) as unknown as F;
     this.metered = this.read(this.own, SETTINGS_AT) as unknown as V4;
     this.load([], [], []);
   }
@@ -220,7 +245,7 @@ export class ZoneLighting implements Disposable {
   shade(builder: NodeBuilder, lights: LightsNode, { mirror = null, glass = false, pane = false, even = false, reached = null, baked = null, place = null, film = null }: ZoneLightOptions): void {
     const { radiance, irradiance, reflectedLight } = builder.context as unknown as LightContext;
     // Declared here, or their first use would put them inside a loop.
-    for (const total of [radiance, irradiance, reflectedLight.directDiffuse, reflectedLight.directSpecular]) (total as unknown as { toStack(): void }).toStack();
+    for (const total of [radiance, irradiance, reflectedLight.directDiffuse, reflectedLight.directSpecular, reflectedLight.indirectSpecular]) (total as unknown as { toStack(): void }).toStack();
     const shaded = Fn(() => {
       const position = (place ? place.toVar() : positionWorld) as unknown as V3, own = pane ? this.mirroredRoom(position).toVar() as unknown as I : this.own;
       const zones = ivec3(own, 0, 0).toVar() as unknown as Indexed<I>, shares = vec3(1, 0, 0).toVar() as unknown as Indexed<F>, count = int(1).toVar(), total = float(1).toVar(), kept = this.read(own, HELD_AT).x.toVar(), shown = kept.toVar();
@@ -243,13 +268,25 @@ export class ZoneLighting implements Disposable {
       });
       const holding = mix(float(1), kept.greaterThan(0).select(shown.div(total), float(1)), roomsHeld).toVar();
       const normal = normalize(normalWorld).toVar(), plane = normalize((normalViewGeometry as unknown as V3).transformDirection(cameraWorldMatrix).mul(faceDirection)).toVar(), across = tangentOf(plane as unknown as V3).toVar(), along = cross(plane, across).toVar(), unshaded = (reached ?? float(1)).toVar();
-      const bounced = reflect(pane && !place ? this.fromStreet(own) : positionViewDirection.negate(), normalView), rough = roughness as unknown as F;
+      const bounced = reflect(pane && !place ? this.fromStreet(own) : positionViewDirection.negate(), normalView), solid = !glass && !pane, fine = solid && this.cones > 1, rough = (solid && !fine ? this.coated.select(roughness.mul(COAT.alone), roughness) : roughness) as unknown as F;
       // Rough lobes lean toward the normal.
       const mirrored = normalize(rough.mul(rough).mul(rough).mul(rough).mix(bounced, normalView)).transformDirection(cameraWorldMatrix).toVar();
-      const around = vec3(0).toVar();
+      const around = vec3(0).toVar(), clear = vec3(0).toVar();
+      /** The way the brushing draws an image out: up along the surface, or away from the viewer where it lies level. */
+      const drawn = (): V3 => normalize(vec3(0, 1, 0).sub(plane.mul(plane.y)).add(mirrored.mul(vec3(1, 0, 1)).mul(plane.y.abs().mul(0.5))).add(1e-4)).mul(BRUSH.tilt).toVar() as unknown as V3;
+      const blur = (fine ? rough.mul(this.brushed.select(float(BRUSH.sharp), float(1))).toVar() : rough) as unknown as F, middle = fine ? this.brushed.select(float(1 - 2 * BRUSH.side), float(1)) : float(1);
+      const way = vec3(0).toVar(), images = this.brushed.select(int(3), this.coated.select(int(2), int(1)));
+      if (fine) If(this.brushed, () => { way.assign(drawn()); });
       each('near', count as unknown as I, (near) => {
         const zone = zones.element(near).toVar() as unknown as I, share = shares.element(near).div(total).toVar(), box = this.box(zone), nature = this.read(zone, 3).toVar(), gain = nature.xyz.mul(share).toVar();
-        radiance.addAssign(boxProjected(this.maps, box, position, mirrored as unknown as V3, rough, { glass: glass || pane }).mul(gain));
+        const image = (toward: V3, blur: F): V3 => boxProjected(this.maps, box, position, toward, blur, { glass: glass || pane }).mul(gain) as unknown as V3;
+        if (!fine) radiance.addAssign(image(mirrored as unknown as V3, blur));
+        // One image for nearly everything, three for what is brushed and two for what is lacquered, all by the same few lines: written out one after another they would make every surface dearer.
+        else each('lobe', images as unknown as I, (lobe) => {
+          const first = lobe.equal(int(0)).toVar(), lacquer = first.not().and(this.brushed.not()).toVar(), side = first.select(float(0), lobe.equal(int(1)).select(float(-1), float(1)));
+          const found = image(lacquer.select(bounced.transformDirection(cameraWorldMatrix), normalize(mirrored.add(way.mul(side)))) as unknown as V3, lacquer.select(float(COAT.roughness), blur) as unknown as F).toVar();
+          If(lacquer, () => { clear.addAssign(found); }).Else(() => { radiance.addAssign(found.mul(first.select(middle, float(BRUSH.side)))); });
+        });
         if (baked) { around.addAssign(readProbe(this.maps, box.min.w as unknown as F, normal as unknown as V3, float(1) as unknown as F).mul(gain)); return; }
         const lifted = position.add(plane.mul(0.08)).toVar() as unknown as V3, soft = vec3(0).toVar();
         if (this.cones === 1 || even) soft.assign(readProbe(this.maps, box.min.w as unknown as F, normal as unknown as V3, float(1) as unknown as F));
@@ -292,6 +329,15 @@ export class ZoneLighting implements Disposable {
       } else if (!pane) irradiance.assign(seen(irradiance));
       irradiance.mulAssign(holding);
       radiance.mulAssign(holding);
+      if (film && !pane) {
+        const balanced = irradiance.mul(whiteBalance as unknown as V3).toVar();
+        irradiance.assign(mix(balanced, vec3(luminance(balanced as unknown as V3)), openShade.y.mul(CALMED).mul(this.outdoors.oneMinus())).div(whiteBalance as unknown as V3));
+      }
+      // Between pale walls light is thrown back and forth until all of them look alike. Eyes and photographs still tell the end of a room from its window.
+      if (film && !pane) {
+        const level = luminance(irradiance).mul(toneMappingExposure as unknown as F).div(Math.PI);
+        irradiance.mulAssign(mix(float(1), level.div(DEPTH.from).max(1e-4).pow(DEPTH.share).clamp(DEPTH.least, 1), roomDepth.mul(this.outdoors.oneMinus())));
+      }
       // Around a window and in the shaft of one in the roof there is many times the light that a camera is set for. Eyes still make out the shapes there.
       if (film && !pane) {
         const level = luminance(irradiance).mul(toneMappingExposure as unknown as F).div(Math.PI).toVar(), over = level.sub(GLARE.from).max(0).toVar();
@@ -299,7 +345,10 @@ export class ZoneLighting implements Disposable {
       }
       // A probe holds windows and patches of sun as bright as they are. What outshines the white of the picture is mirrored as it is shown.
       if (film) radiance.assign(asShown(radiance, film, glass || pane));
+      // Under a film as thin as lacquer all of this stays in place, and the clear image comes on top.
+      if (fine) If(this.coated, () => { reflectedLight.indirectSpecular.addAssign((film ? asShown(clear as unknown as V3, film) : clear).mul(normalView.dot(positionViewDirection).abs().clamp(0, 1).oneMinus().pow(5).mul(0.96).add(0.04))); });
       if (mirror) radiance.assign(mirror.over(radiance, rough, this.box(own)));
+      if (!place) this.float(position, normal as unknown as V3, mirrored as unknown as V3, rough, pane ? own : this.own, { radiance, irradiance: glass || pane ? null : irradiance });
       // That whitens what is burnt out. A window at dusk is not, and yet its blue would stain a floor or a table violet in a picture that has its white from lamps.
       if (film && !glass && !pane) {
         const balanced = radiance.mul(whiteBalance as unknown as V3).toVar(), level = max(max(balanced.x, balanced.y), balanced.z).toVar(), cold = balanced.z.sub(balanced.x).div(level.max(1e-6)).mul(PALE.cold).clamp(0, 1), bright = level.mul(toneMappingExposure as unknown as F).div(PALE.white).clamp(0, 1);
@@ -310,6 +359,21 @@ export class ZoneLighting implements Disposable {
   }
 
   dispose(): void { this.table.dispose(); }
+
+  /** What one room looks like from `position` along `direction`, for a thing that hangs in it and is no surface of its own. */
+  seen(zone: I, position: V3, direction: V3, rough: number): V3 { return boxProjected(this.maps, this.box(zone), position, direction, float(rough) as unknown as F).mul(this.read(zone, 3).xyz) as unknown as V3; }
+
+  /** The light of what floats by, and its image in whatever is polished: a ball that the mirrored ray meets, passes close by or misses. */
+  private float(position: V3, normal: V3, mirrored: V3, rough: F, own: I, { radiance, irradiance }: { radiance: V3; irradiance: V3 | null }): void {
+    const { place, light, shine, reach, size, rooms } = this.floater;
+    If(reach.greaterThan(0), () => {
+      const ray = place.sub(position).toVar(), squared = dot(ray, ray).toVar(), at = float(own).toVar(), share = at.sub(rooms.x).abs().lessThan(0.5).select(rooms.z, at.sub(rooms.y).abs().lessThan(0.5).select(rooms.w, float(0))).mul(roomsHeld).toVar();
+      const shown = share.div((toneMappingExposure as unknown as F).max(1e-9)).toVar(), end = squared.div(reach.mul(reach)).oneMinus().clamp(0, 1);
+      if (irradiance) irradiance.addAssign((light as unknown as V3).div(whiteBalance as unknown as V3).mul((dot(normal, ray) as unknown as F).div(sqrt(squared.max(1e-6))).add(0.12).max(0).div(squared.add(FLOATER.near)).mul(end).mul(end).mul(shown)));
+      const along = dot(ray, mirrored).toVar(), ball = size.mul(size).toVar(), soft = ball.add(rough.mul(rough).mul(FLOATER.blur).mul(along.max(0)).pow(2)).toVar();
+      radiance.addAssign((shine as unknown as V3).div(whiteBalance as unknown as V3).mul((exp(squared.sub(along.mul(along)).max(0).div(soft).negate()) as unknown as F).mul(ball.div(soft)).mul(along.greaterThan(0).select(shown, float(0)))));
+    });
+  }
 
   /**
    * How the eye meets a window, in view space. From across the street or from above, a window would mirror little but the road and the foot of the houses over there. So it

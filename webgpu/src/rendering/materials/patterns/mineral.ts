@@ -19,7 +19,8 @@ export interface Mineral {
   /** Thickness of a unit's lower edge over the course below. */
   lap: number;
   /** Tones the units are picked from; `accent` replaces a share of them. */
-  low: Tone; high: Tone; accent: Tone; accents: number; /** 1 lays `low` and `high` like a chessboard. */ alternate: number;
+  low: Tone; high: Tone; accent: Tone; accents: number; /** How far units lean to red or to blue, as the fire or the bed they come from left them. */ hued: number; /** 1 lays `low` and `high` like a chessboard. */ alternate: number;
+  /** 1 presses `accent` into every unit as rings about its corners and a star in its middle. */ motif: number;
   /** Large soft patches: size, and their effect on tone and roughness. */
   cloud: Pair; cloudTone: number; cloudRough: number;
   /** A second tone that shows in patches of `stainSize`. */
@@ -39,7 +40,7 @@ export interface Mineral {
 
 const defaults: Mineral = {
   layout: 0, units: [1, 1], uneven: [0, 0], band: [1, 1], joint: 0, sunk: 0, mortar: [0.4, 0.38, 0.35], filled: 0.93, covered: 0.3, corner: 0, ragged: 0, chipped: 0, arris: 0, pillow: [1, 0], proud: 0, tilt: 0, lap: 0,
-  low: [0.5, 0.5, 0.5], high: [0.5, 0.5, 0.5], accent: [0.5, 0.5, 0.5], accents: 0, alternate: 0, cloud: [0.5, 0.5], cloudTone: 0.05, cloudRough: 0.05, stain: [0.5, 0.5, 0.5], stainSize: [0.6, 0.6], stained: 0,
+  low: [0.5, 0.5, 0.5], high: [0.5, 0.5, 0.5], accent: [0.5, 0.5, 0.5], accents: 0, hued: 0, alternate: 0, motif: 0, cloud: [0.5, 0.5], cloudTone: 0.05, cloudRough: 0.05, stain: [0.5, 0.5, 0.5], stainSize: [0.6, 0.6], stained: 0,
   relief: [0.05, 0.05], reliefDepth: 0, reliefTone: 0.12, cleft: 0, grain: [0.002, 0.002], grainTone: 0, grainRough: 0, grainDepth: 0, vein: [0.3, 0.3, 0.3], veins: [1, 3], veinWidth: 0.004, veinBend: 0.6, veined: 0, smoke: 0.4,
   speck: [0.2, 0.2, 0.2], specks: [0.01, 0.01], specked: 0, pits: [0.02, 0.02], pitted: 0, pitDepth: 0, roughness: 0.6, grime: 0,
 };
@@ -82,7 +83,13 @@ function build(at: V2, u: Uniforms<Mineral>, size: V2, depth: F): SurfaceNodes {
 
   const cloud = fbm(body, u.cloud as unknown as V2, 5, 61).toVar(), grain = noise(at, u.grain as unknown as V2, 62).toVar();
   const take = float(1).toVar(), height = float(0).toVar(), color = vec3(mix(u.low, u.high, mix(more.x, wrap(id.x.add(id.y), 2), u.alternate))).toVar(), rough = u.roughness.add(cloud.mul(u.cloudRough)).toVar();
+  If(u.motif.greaterThan(0), () => {
+    // Quarter rings of four tiles close into a circle, and the star between them has its points on the edges.
+    const p = abs(local).div(half).toVar(), corner = p.oneMinus().length().toVar(), ink = ramp(0.012, -0.012, abs(corner.sub(0.62)).sub(0.09)).max(ramp(0.012, -0.012, corner.sub(0.3))), star = ramp(0.012, -0.012, p.x.sqrt().add(p.y.sqrt()).sub(0.86) as unknown as F).mul(ramp(0.1, 0.13, p.length() as unknown as F));
+    color.assign(mix(color, u.accent, ink.max(star)));
+  });
   If(more.y.lessThan(u.accents), () => { color.assign(mix(color, u.accent, more.z.mul(0.6).add(0.4))); });
+  If(u.hued.greaterThan(0), () => { const lean = dice.x.add(more.z).sub(1).mul(u.hued).toVar(); color.mulAssign(vec3(lean.add(1), lean.mul(-0.12).add(1), lean.mul(-1.1).add(1))); });
   color.mulAssign(cloud.mul(u.cloudTone).add(1));
   If(u.stained.greaterThan(0), () => { color.assign(mix(color, u.stain, ramp(-0.1, 0.55, fbm(body, u.stainSize as unknown as V2, 5, 63)).mul(u.stained))); });
   If(u.veined.greaterThan(0), () => {
@@ -133,13 +140,14 @@ function build(at: V2, u: Uniforms<Mineral>, size: V2, depth: F): SurfaceNodes {
   });
   // The filling lies at its own level and a unit shows wherever it stands above it.
   const sand = noise(at, floor(size.div(0.0016)) as unknown as V2, 95).mul(u.joint.div(0.008).min(1)).toVar();
-  const hollow = ramp(0, 1, rim.negate().div(u.joint.mul(0.5).max(1e-5)) as unknown as F).mul(0.14).add(0.86);
+  // A trowel leaves it hollow by a millimetre or so, however deep it lies.
+  const struck = float(0.0014).div(u.sunk.max(1e-5)).min(0.14).toVar(), hollow = ramp(0, 1, rim.negate().div(u.joint.mul(0.5).max(1e-5)) as unknown as F).mul(struck).add(struck.oneMinus());
   // It never reaches over a face, however low that lies.
   const bed = u.sunk.negate().mul(hollow).add(sand.mul(0.0004)).sub(u.lap.mul(up)).sub(ramp(0, 0.005, rim as unknown as F).mul(depth)).toVar();
   const inside = select(jointed, ramp(-0.0006, 0.0006, height.sub(bed) as unknown as F), float(1)).toVar();
   color.mulAssign(mix(float(1), height.sub(bed).div(0.003).max(0).negate().exp().oneMinus(), u.grime.mul(select(jointed, 1, 0))));
   // Under the edge of the course above it is dark, whatever the light, the further down the thicker that edge is.
-  color.mulAssign(select(u.lap.greaterThan(0), mix(float(0.2), float(1), ramp(0, u.lap.mul(2).add(0.003), up.oneMinus().mul(half.y).mul(2) as unknown as F)), float(1)));
+  color.mulAssign(select(u.lap.greaterThan(0), mix(float(0.04), float(1), ramp(0, u.lap.mul(2.6).add(0.005), up.oneMinus().mul(half.y).mul(2) as unknown as F)), float(1)));
   const filling = u.mortar.mul(sand.mul(0.16).add(1)).mul(cloud.mul(0.12).add(1)).mul(u.grime.mul(0.4).oneMinus());
   return { height: select(jointed, max(bed, height), height).div(depth).add(1).clamp(0, 1), albedo: mix(filling, color, inside).max(0.002) as unknown as V3, roughness: mix(u.filled, rough.clamp(0.04, 1), inside) as unknown as F, take: mix(u.covered, take, inside) as unknown as F };
 }

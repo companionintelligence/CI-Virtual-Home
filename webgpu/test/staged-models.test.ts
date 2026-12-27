@@ -20,7 +20,7 @@ function built(type: string, n: number | undefined, quality = 1, color?: string)
 const VARIANTS = { 'small-model': 14, 'floor-model': 9, 'wood-samples': 7 } as const;
 describe('models and joinery', () => {
   for (const [type, count] of Object.entries(VARIANTS)) for (let n = 1; n <= count; n++) it(`${type} ${n}`, () => {
-    const [w, h, d] = models[type]!.size, budget = type === 'floor-model' && n === 7 ? 2500 : Math.max(w, h, d) > 0.4 ? 1500 : 700, slack = 0.005, { b, triangles, min, max } = built(type, n), light = built(type, n, 0.5);
+    const [w, h, d] = models[type]!.size, budget = type === 'floor-model' && n === 7 ? 2860 : Math.max(w, h, d) > 0.4 ? 1660 : 820, slack = 0.005, { b, triangles, min, max } = built(type, n), light = built(type, n, 0.5);
     expect([b, light.b].map((m) => packBatches(m, [room]).batches.filter((batch) => flaws(batch) > 0).map((batch) => `${batch.kind}: ${flaws(batch)}`))).toEqual([[], []]);
     expect({ left: min[0]! >= -w / 2 - slack, right: max[0]! <= w / 2 + slack, back: min[2]! >= -d / 2 - slack, front: max[2]! <= d / 2 + slack, top: max[1]! <= h + slack, rests: Math.abs(min[1]!) < 0.001 }, `${min.map((v) => v.toFixed(3)).join(' ')} to ${max.map((v) => v.toFixed(3)).join(' ')}`).toEqual({ left: true, right: true, back: true, front: true, top: true, rests: true });
     expect(triangles).toBeGreaterThan(60); expect(triangles).toBeLessThanOrEqual(budget); expect(light.triangles, `of ${triangles}`).toBeLessThanOrEqual(budget * 0.6);

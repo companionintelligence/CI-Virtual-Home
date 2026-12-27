@@ -27,6 +27,21 @@ The player is `../tour.html` and `../src/`, and is not part of this folder. The 
 - `portal/campaign.js` is sent as it is. Its address ends in the start of its hash (`CAMPAIGN` in `data/repo.ts`), because the host keeps a script for four hours.
 - `client/` is the browser's part. `client/story.ts` and `text.ts` are the only code both sides share.
 
+## The lives
+
+`content/lives/` (its README is the format and the voice) tells who lives and works in the 45 places. `data/lives.ts` reads it and is the only file that does.
+
+- A place shows its new life once it has a design whose places cover every scene of that life (`data/designs.json`). Until then its page, its card and its apps tell the old story from `content/families/`. `LIVES=all` in the environment shows every life that exists, whatever its home: `LIVES=all pnpm dev`. The tests of the lives set it before they load anything.
+- A life may be missing, and a place may have nobody yet. Neither stops a page.
+- `pages/life.ts` is the page of a household (`/family/<slug>`) and of a company (`/company/<slug>`). Addresses in it: `#<person>`, `#b-<scene>`, `#m-<month>`.
+- `day.ts`, `components/day.ts` and `client/day.ts` are the day in the house: who is where at an hour. Without a script it is a table. `data/scheme.ts` lays out the rooms of a home that has no new plan, from their sizes and what lies beside what, and the page says that it is a scheme.
+- `data/county.ts` holds the geography, `components/county.ts` draws it: `/county` is the map, `/county-year` the calendar. The calendar exists once more than three lives are shown.
+- `pages/wants.ts` is `/user-stories`: every user story of the shown lives under its app, each with the scene that shows it. `client/wants.ts` filters by app and keeps the choice in the address (`?app=immich`).
+- `components/answers.ts` says why the Brennans live in three homes, on every page where two of them stand together. `/people` offers each of them once.
+- A film was made with the people of the old story. Once its home shows its life, the front page says that the film has an earlier cast and names nobody from it.
+- `data/people.ts` sorts people by what they do, when they work, whom they live with and what they rented, for `/people`. The title of a job decides first; a title no rule knows falls back to the role of the person.
+- `data/lived.ts` puts a life into the form of an old story, so that the front page, a home and the apps need to know only one form.
+
 ## Pictures of the homes
 
 `public/renders/index.json` (written by `scripts/render-stills.mjs`) names every render by home and view, and says what is where in it. `data/pictures.ts` and `data/opened.ts` read the names there and nowhere else, so a new render needs no change in code. Run `pnpm site:pictures` after adding some. `SITE_RENDERS=<folder>` reads another folder, to look at renders before they are in place.
@@ -36,6 +51,8 @@ The player is `../tour.html` and `../src/`, and is not part of this folder. The 
 | `wide`, `tall`, `inside` | From the street, the same for a phone, and a room | The picture from `portal/showcase` or `portal/previews`; an office gets a drawing |
 | `above` | The home closed and without its roof, from one camera | Its card and its page show one picture, and nothing moves |
 | `apart` | Closed, without its roof and with its floors apart; `lights` has all three in four lights | No "Floors"; no sun to move |
+
+A home whose design has changed has no pictures of the new one until `node scripts/render-stills.mjs <id>` has run and `scripts/stills.json` names it. Until then `isCurrent` in `data/pictures.ts` keeps the old pictures off the pages of its household, which show the drawn house instead. The page of the home itself and `/homes` still show the old ones.
 
 A set counts only when all of its files are there and of one size: they lie exactly over each other.
 
@@ -65,7 +82,8 @@ They are public, as they were on the site before. The owner decided so on 25 Dec
 - A sentence from `content/story/claims.json` is printed by its id (`claim('hub-what')`), never retyped. A claim on hold throws.
 - claims.json says nothing of Companion Scan, Compass, Capture or the server on a stick. Those sentences are ci.computer's (`apps/site/app/page.tsx` in CI-Public-Website, without its prices and sizes), with its note that Scan and Capture are in pre-release. Change them here when they change there.
 - `hub-what` says that everything stays local. claims.json asks for `internet-steps` with it, so every page that prints the first has the second once: under the agents, under "How the Core starts", or in the footer (`fine`).
-- A family's page owes two lines about names. `names-logos-owners` is in every footer. `names-owners` says why an app is named beside a service, so it stands under the family's comparisons (`pages/family.ts`). In the footer the two read as one thing said twice.
+- `names-logos-owners` is in every footer. It supersedes `names-owners`, which explains the word "replaces" and stands on no page here: a pair is written "<app>, alternative to <service>".
+- The scene of a life never names a service beside its app. Why somebody has the app is often a made-up fault of what they rented before, and claims.json (`f-incumbent-claims`) forbids that beside a company's name. The pair stands once, in the list of apps. `test/life.test.ts` checks every scene.
 - No price, date or Core specification is written here. Each band links to ci.computer.
 - The pictures of Scan and Compass are simulations. ci.computer says so beside them, and so do their cards. A new picture from there keeps the label that it has there.
 - `content/story/lander.json` puts seven comparisons on hold (`hold`). `mayCompare()` in `data/pairs.ts` keeps them, and any pair a copy rule stops, off the pages. The list of apps prints the store's own comparisons, as the published one does.
@@ -73,7 +91,7 @@ They are public, as they were on the site before. The owner decided so on 25 Dec
 
 ## Addresses that must not change
 
-- `/s/<app>` is printed in the films. `test/published-stories.json` is where the published site sent each one.
+- `/s/<app>` is printed in the films. `data/published-stories.json` is where the published site sent each one, and `data/directory.ts` keeps every story there. Where the place shows its life now, the link leads to the scene with the app, or in at the door of the same home. The list of apps shows the scene of a life (`sceneStories`) wherever there is one, and the old question only for the rest.
 - `room-creator?mode=view&house=…&family=…`, `/?home=…`, `/?office=…` and `/homes/<id>?beat=…` still open the right place (`pages/door.ts`, `pages/forward.ts`).
 
 ## Copied brand files

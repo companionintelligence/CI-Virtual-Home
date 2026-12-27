@@ -233,6 +233,16 @@ export class NavigationController implements Disposable {
     return this.travel(view, { seconds });
   }
 
+  /** Another view at once and without the veil, as between two pictures of one scene. */
+  cutTo(eye: Vec3, target: Vec3): void {
+    const view = lookingAt(eye, target);
+    if (this.vehicle || !this.modes) return;
+    this.switchTo('guided');
+    this.modes.guided.enter(view);
+    this.halt(); this.lifted = null;
+    this.jump(view);
+  }
+
   /** The home was opened, or with null closed again. Around an opened one the camera turns about what is on show, whichever part that is by now. */
   setOpened(open: Opened | null): void {
     const { modes } = this;
@@ -288,6 +298,17 @@ export class NavigationController implements Disposable {
   /** The same way back, to the view around the home. Open the home first, with the storey the visitor is on. */
   flyOut(): Promise<boolean> { return this.frame(); }
 
+  /** Sets off on foot to a place on the floor, as after a tap on it, and turns to `look` there. False when there is no way, or nobody is on foot. Whoever steers goes their own way. */
+  walkTo(place: Vec3, look: Vec3 | null = null): boolean { return this.led = this.current === 'walk' && !this.vehicle && !this.journey && (this.modes?.walk.walkTo(place, look) ?? false); }
+
+  /** On the way to where `walkTo` sent them. */
+  get walking(): boolean { return this.current === 'walk' && this.modes?.walk.walking === true; }
+  /** Keeps a visitor's eyes on something that moves, standing or walking, until they look or steer elsewhere. */
+  regard(what: (() => Vec3 | null) | null): void { if (this.modes) this.modes.walk.watch = this.current === 'walk' ? what : null; }
+
+  /** Nobody has steered, looked about or gone elsewhere since `walkTo`. */
+  led = false;
+
   /** Puts the visitor on their feet at a place at once. */
   stand({ feet, yaw, pitch }: Place): void {
     if (!this.modes) return;
@@ -339,6 +360,7 @@ export class NavigationController implements Disposable {
     const before = this.pose, picture = lens.state, steering = steer.right !== 0 || steer.forward !== 0;
     if (delta > 0) this.fresh = false;
     // Walking off is how one leaves a story.
+    if (steering) this.led = false;
     if (steering && this.current === 'guided') this.setMode('walk');
     modes.orbit.calm = this.calm.matches;
     this.choose();
@@ -370,7 +392,7 @@ export class NavigationController implements Disposable {
   /** The mode that gestures go to: none while the camera is on its way, except to look about in a story. */
   private get active(): Mode | null { return !this.modes || this.vehicle || (this.journey && this.current !== 'guided') ? null : this.modes[this.current]; }
   /** Looks about, also on the way down into a room. */
-  private look(yaw: number, pitch: number): void { const way = this.journey?.way; if (way instanceof Dive && !way.out) way.look(yaw, pitch); else this.active?.turn(yaw, pitch); }
+  private look(yaw: number, pitch: number): void { this.led = false; const way = this.journey?.way; if (way instanceof Dive && !way.out) way.look(yaw, pitch); else this.active?.turn(yaw, pitch); }
 
   private choose(): void {
     const { modes, current, lens } = this;
@@ -396,7 +418,7 @@ export class NavigationController implements Disposable {
   /** Everything that moves the visitor, taken together. A gamepad is read for as long as there is something to move. */
   private steer(delta: number): Steering {
     const { stick, keys: { steering: keys } } = this, pad = delta > 0 ? this.pads.read() : null, k = LOOK * delta * clamp(this.lens.now.tan / 0.6, 0.5, 1);
-    if (pad && (pad.lookRight !== 0 || pad.lookUp !== 0)) this.active?.turn(-pad.lookRight * k, pad.lookUp * k);
+    if (pad && (pad.lookRight !== 0 || pad.lookUp !== 0)) this.led = false, this.active?.turn(-pad.lookRight * k, pad.lookUp * k);
     return { right: clamp(keys.right + stick.right + (pad?.right ?? 0), -1, 1), up: clamp(keys.up + (pad?.up ?? 0), -1, 1), forward: clamp(keys.forward + stick.forward + (pad?.forward ?? 0), -1, 1), fast: keys.fast || pad?.fast === true };
   }
 
@@ -562,18 +584,19 @@ export class NavigationController implements Disposable {
   private walkToward(x: number, y: number): void {
     const { here: site, modes } = this;
     if (!site || !modes || this.current !== 'walk') return;
+    this.led = false;
     this.raycaster.setFromCamera(new Vector2(x, y), this.camera);
     const origin = numbers(this.raycaster.ray.origin), d = numbers(this.raycaster.ray.direction), hit = site.space.raycast(origin, d, 60);
     if (!hit) return;
     const [hx, hy, hz] = hit.point;
     let place = hit.floor ? site.space.landing(hit.point) : null, look: Vec3 | null = null;
     if (!place) {
-      const before: Vec3 = [hx - d[0] * 0.3, hy - d[1] * 0.3, hz - d[2] * 0.3], floor = site.space.floorBelow(before[0], before[2], before[1] + 0.3) ?? modes.walk.feet?.[1] ?? 0;
+      const before: Vec3 = [hx - d[0] * 0.3, hy - d[1] * 0.3, hz - d[2] * 0.3], floor = site.space.floorBelow(before[0], before[2], before[1] + 0.3) ?? site.space.relief?.at(before[0], before[2]) ?? modes.walk.feet?.[1] ?? 0;
       place = site.space.grid.nearest([before[0], floor, before[2]], 2.4, modes.walk.feet ?? undefined);
       look = hit.point;
     }
     const goes = place !== null && modes.walk.walkTo(place, look);
-    this.marker.show(goes ? place! : hit.point, goes, { size: 0.6 });
+    this.marker.show(goes ? place! : hit.point, goes, { size: 0.6, lies: site.space.lie(goes ? place! : hit.point, 0.6) });
     this.markerLeft = goes ? 0 : 0.9;
     if (!goes && !hit.floor) this.marker.hide();
   }

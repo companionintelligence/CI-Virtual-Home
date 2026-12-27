@@ -49,7 +49,7 @@ function blind({ space }: Site, head: Vec3, hand: Vec3): boolean {
 
 /** The floor in front of a wall or a piece of furniture. */
 function foot(space: Site['space'], [x, y, z]: Vec3): Vec3 | null {
-  const floor = space.floorBelow(x, z, y);
+  const floor = space.floorBelow(x, z, y) ?? space.relief?.at(x, z) ?? null;
   return floor === null || y - floor > FOOT ? null : [x, floor, z];
 }
 

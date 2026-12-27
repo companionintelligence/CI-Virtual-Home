@@ -1,0 +1,327 @@
+{
+ "format": "act/v1",
+ "place": "palnknoll",
+ "title": "A contract with class three",
+ "cast": {
+  "minjung": {
+   "name": "Minjung",
+   "role": {
+    "title": "Harbour pilot for ships over ninety metres",
+    "at": "The port of Sorrelby, and the bridges of other people’s ships",
+    "since": "Six years, after fifteen at sea",
+    "week": "A week on, a week off, and in the week on there are no days, only tides. The telephone rings two hours before high water, at twenty to three or at noon. The pilot boat takes her out past the wall. She climbs up on the side away from the wind, shakes hands with a captain she has never seen, and asks for tea. Then come two hours of small words: a little to port, dead slow, stop. Afterwards there is a form in three colours, and the way home, sometimes by taxi from the wrong quay. In her free week she is on time everywhere, which upsets people.",
+    "tools": [
+     "a tablet with the chart on it",
+     "a radio",
+     "gloves with rubber palms",
+     "a jacket with a lamp on its collar",
+     "a tide table with rings from cups",
+     "a throwing line"
+    ],
+    "people": "Esme Farrow, who steers the pilot boat and says: now. And a captain, a different one every time, whose ship it is all the same.",
+    "hard": "The step across. It is not wide, but its two sides never move together.",
+    "proud": "Twelve hundred ships, and not a captain among them who could tell you her name."
+   },
+   "about": "Harbour pilot, climbs on to moving ships, holds the rail at home.",
+   "body": "f07"
+  },
+  "jiho": {
+   "name": "Jiho",
+   "role": {
+    "title": "Trainee teacher with class two",
+    "at": "Room four of the primary school in Sorrelby, and on Fridays the college",
+    "since": "This January, after fifteen years of apps",
+    "week": "From Monday to Thursday he is in room four at a quarter to eight, with twenty-seven children, a hamster, and Mrs Abernethy, who only has to put down her cup and it is quiet. He teaches three lessons a day and talks too much in two of them. After lunch there is arithmetic, and that is when things fall off tables. On Fridays he sits in the college among people half his age and has to say how it made him feel. In the evenings he cuts out fish. On Sundays he explains Monday to the gallery until somebody up there says that they have got it.",
+    "tools": [
+     "scissors that do not cut",
+     "a box of odd gym shoes",
+     "squared paper",
+     "a whistle that he is not allowed to use",
+     "lesson plans with the physics crossed out"
+    ],
+    "people": "Mrs Abernethy, who has had class two for twenty-nine years. And Dr Stubbs from the college, who sits at the back and brings a cup of her own.",
+    "hard": "Knowing an answer and keeping it to himself until somebody finds it.",
+    "proud": "A boy who learned to do up his laces in March and has been doing up everybody’s since."
+   },
+   "about": "Learning to teach class two, knows nobody in year three.",
+   "body": "m09"
+  },
+  "yuna": {
+   "name": "Yuna",
+   "age": 8,
+   "role": {
+    "title": "Pupil in year three, and the other party to a contract",
+    "at": "Room six of the primary school in Sorrelby, two doors from room four",
+    "since": "September; the contract since January",
+    "week": "At half past seven she checks what he has got on. At the gate she says good morning, Mr Hwang, and walks past. At break she can see him through the glass, and looks at the hamster instead. At a quarter past three she waits on the wall until the others have gone, and only then does she get into the car, at the back. From then on there is a lot to tell him about his teaching. Piano is on Thursdays, or when the tide allows. In the evening she puts a drawing into his bag, right at the bottom. On Saturdays she practises her flags.",
+    "tools": [
+     "a ruler",
+     "two signal flags, red and yellow",
+     "a magnifying glass for small print",
+     "a folder with a rubber band"
+    ],
+    "people": "Her friend Bo, who knows about it, but only as a witness. And Mrs Abernethy, who noticed on the second day that they both fold their napkins.",
+    "hard": "He is quite good. It would be easier if he were not.",
+    "proud": "A clause that not even Mrs Abernethy has found a hole in."
+   },
+   "about": "Year three, reads small print, has a contract with her father.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "eight-points",
+   "title": "Eight points and a line for the date",
+   "when": "18:30",
+   "room": "Dining",
+   "app": "docuseal",
+   "service": "DocuSign",
+   "outcome": "The contract is signed, by a father, by a witness, and by the other party, who has read the small print.",
+   "things": {
+    "contract": {
+     "is": "a contract in eight points, by Yuna",
+     "like": "tablet",
+     "with": "jiho"
+    }
+   },
+   "start": {
+    "jiho": {
+     "at": "table",
+     "sits": true
+    },
+    "minjung": {
+     "behind": "front door"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "jiho",
+       "says": "One: you do not know me. Two: you do not wave. She has written me a contract."
+      },
+      {
+       "who": "minjung",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "minjung",
+     "says": "Because you start at her school tomorrow. What is six?"
+    },
+    {
+     "who": "jiho",
+     "says": "If I fall over, somebody else goes."
+    },
+    {
+     "who": "minjung",
+     "says": "Who?"
+    },
+    {
+     "who": "yuna",
+     "says": "Somebody."
+    },
+    {
+     "who": "jiho",
+     "does": "shows",
+     "what": "contract",
+     "to": "minjung",
+     "says": "And here is a yellow field with my name on it. It is waiting."
+    },
+    {
+     "who": "minjung",
+     "says": "I bring in ships over ninety metres. This is stricter."
+    },
+    {
+     "who": "jiho",
+     "says": "What do I call you, Yuna, if I have to call you something?"
+    },
+    {
+     "who": "yuna",
+     "says": "That is seven. You don’t."
+    },
+    {
+     "ask": "Does he sign?",
+     "answers": [
+      {
+       "answer": "He signs, all eight points",
+       "steps": [
+        {
+         "who": "jiho",
+         "says": "All eight. Without a word."
+        },
+        {
+         "who": "minjung",
+         "says": "And I am the witness. Dead slow, please, with point six."
+        },
+        {
+         "who": "jiho",
+         "says": "If she falls over, I count to three."
+        },
+        {
+         "who": "yuna",
+         "says": "It says so nowhere."
+        }
+       ],
+       "outcome": "From tomorrow he does not know her. He practises it at supper, and is bad at it."
+      },
+      {
+       "answer": "First he asks for a ninth",
+       "steps": [
+        {
+         "who": "jiho",
+         "says": "I want a ninth. On Fridays I may know you."
+        },
+        {
+         "wait": 1.0
+        },
+        {
+         "who": "yuna",
+         "says": "Only after four."
+        },
+        {
+         "who": "minjung",
+         "says": "Take it. You will not get anything better in this harbour."
+        },
+        {
+         "who": "jiho",
+         "does": "nods"
+        }
+       ],
+       "outcome": "There is a ninth point now: on Fridays he may know her."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quay-two",
+   "title": "Car park, quay two",
+   "when": "20:50",
+   "room": "Living Room",
+   "app": "firefly-iii",
+   "service": "YNAB",
+   "outcome": "One line in the book of the house is not going to be cut.",
+   "things": {
+    "list": {
+     "is": "what went out since the autumn",
+     "like": "tablet",
+     "with": "minjung"
+    }
+   },
+   "start": {
+    "minjung": {
+     "at": "sofa",
+     "sits": true
+    },
+    "jiho": {
+     "behind": "dining"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "minjung",
+       "says": "Bread, piano, roof. Then this: car park, quay two. Every other week since the autumn."
+      },
+      {
+       "who": "jiho",
+       "does": "comes in",
+       "to": "minjung"
+      }
+     ]
+    },
+    {
+     "who": "jiho",
+     "says": "Is there tea? I could make tea."
+    },
+    {
+     "who": "minjung",
+     "says": "You have just made tea. You do not know anybody at quay two."
+    },
+    {
+     "who": "jiho",
+     "says": "No."
+    },
+    {
+     "who": "minjung",
+     "does": "shows",
+     "what": "list",
+     "to": "jiho",
+     "says": "The dates are in my own book. On every one of them I had a long ship."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "jiho",
+     "says": "Only the long ones. The crane looks well from there."
+    },
+    {
+     "who": "minjung",
+     "says": "You were on the quay. In the rain."
+    },
+    {
+     "who": "jiho",
+     "says": "You look very small, on the ladder."
+    },
+    {
+     "ask": "What do they do with the line?",
+     "answers": [
+      {
+       "answer": "It stays in the book",
+       "steps": [
+        {
+         "who": "minjung",
+         "says": "Then it stays. We cut something else."
+        },
+        {
+         "who": "jiho",
+         "says": "The piano?"
+        },
+        {
+         "who": "minjung",
+         "says": "Not the piano. Wave, the next time."
+        },
+        {
+         "who": "jiho",
+         "says": "Point two, I do not wave."
+        },
+        {
+         "who": "minjung",
+         "says": "That is her contract. Not mine."
+        }
+       ],
+       "outcome": "The car park stays in the book, between bread and piano."
+      },
+      {
+       "answer": "She takes him along instead",
+       "steps": [
+        {
+         "who": "minjung",
+         "says": "The next long one comes on Sunday. The harbour master owes me something."
+        },
+        {
+         "who": "jiho",
+         "says": "On the ladder?"
+        },
+        {
+         "who": "minjung",
+         "says": "On the tug. With a life jacket. One hand for you, and one for the boat."
+        },
+        {
+         "who": "jiho",
+         "does": "nods"
+        }
+       ],
+       "outcome": "On Sunday he sees a ship from the other side, and holds the rail with both hands."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

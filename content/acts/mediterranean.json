@@ -1,0 +1,317 @@
+{
+ "format": "act/v1",
+ "place": "mediterranean",
+ "title": "A hotel that closed long ago",
+ "cast": {
+  "eszter": {
+   "name": "Eszter",
+   "role": {
+    "title": "Driving examiner",
+    "at": "The test centre in Ashby Dene, a low building between the tyre depot and the cemetery",
+    "since": "Twenty-two years",
+    "week": "Seven tests a day from Monday to Thursday, the first at ten past eight, the last at twenty to four, and not one word about the weather. She writes each sheet in the car, engine off, and after every pass she stays sitting there a minute longer than she has to. Friday mornings are for reports, and for complaints, which she reads standing up. On Friday afternoons she does the accounts of the house. When a colleague is ill she is lent to another town, and then she sees the list of names only on the morning itself.",
+    "tools": [
+     "a second brake pedal",
+     "an aluminium clipboard",
+     "two extra mirrors",
+     "a sheet with three columns: minor, serious, dangerous",
+     "a number plate on a post, for eyesight",
+     "a box of paper handkerchiefs, for them"
+    ],
+    "people": "A regional manager called Doreen, who rings up when too few people pass and when too many do. Seven candidates a day, in May one of them is Hugo Moreau, and behind each of them somebody waiting on a wall.",
+    "hard": "Some of them need the licence for a job that starts on Monday, and tell her so in the first minute. She looks into the mirror and marks what she sees.",
+    "proud": "As far as she knows, nobody she passed has ever hurt anybody. She does not ask often."
+   },
+   "about": "Examines half the town, keeps the books like a test sheet, brakes at supper.",
+   "body": "f13"
+  },
+  "gabor": {
+   "name": "Gabor",
+   "role": {
+    "title": "Swimming teacher for frightened adults",
+    "at": "The pool of the former Hotel Cypress from April to October, the school baths in winter",
+    "since": "Seventeen years, the last six of them at home",
+    "week": "Four people at a time, for eight weeks. There is a group at half past nine for those who have told somebody, and one at seven in the evening for those who have not. The first lesson is a bench beside the water. The second is feet. Once a week he swims himself, two kilometres at dusk with nobody watching. In winter he has the school baths from eight at night, when the children have gone and half the lights are off. In between he mends the pool, which is older than most of his pupils and less sure of itself.",
+    "tools": [
+     "a long pole with a padded loop",
+     "a stopwatch",
+     "a washing-up bowl",
+     "orange floats",
+     "a floating thermometer",
+     "an exercise book without names"
+    ],
+    "people": "Nobody is above him but the woman who inspects pools, and she once sat on the bench herself. Eight people a week depend on his not being surprised.",
+    "hard": "In the fifth week somebody stays away, and he knows that they have turned round at the gate. He leaves it open for another hour.",
+    "proud": "An exercise book with the first seconds of two hundred and six people. The longest entry is four minutes, and beside it stands: fell asleep."
+   },
+   "about": "Teaches frightened adults to float, and loses his temper with jars.",
+   "body": "m05"
+  },
+  "bence": {
+   "name": "Bence",
+   "age": 16,
+   "role": {
+    "title": "Pupil in year eleven, and car washer on Saturdays",
+    "at": "The secondary school in Ashby Dene; on Saturdays a garage on the Dunmere road",
+    "since": "At the garage since he was fourteen",
+    "week": "School from twenty to nine until ten past three. Physics is on Mondays and Wednesdays, and is the only subject in which braking distances come up. Exams begin in June, seven of them. On Saturdays he washes cars from eight until one, inside and out, and turns them round in the yard, one length forward and one length back. At night, when the big screen is free, he drives: forest, gravel, fog, always alone, because on the screen nobody sits on the left with a pen.",
+    "tools": [
+     "a chamois leather",
+     "a toothbrush for the vents",
+     "a wheel and three pedals on a plank",
+     "an exercise book full of bends",
+     "a school calculator"
+    ],
+    "people": "Otis, who owns the garage and pretends not to look when Bence turns a car round. A physics teacher who passed with his mother at the third attempt, and is still a little stiff with him.",
+    "hard": "Everybody at school has a story about his mother. He listens to each of them until the end, and says that at home she is quite different.",
+    "proud": "One forest stage in thick fog without touching a single tree, on a Tuesday, with nobody there to see it."
+   },
+   "about": "Drives perfectly through fog on a screen, and washes other people’s cars.",
+   "child": true
+  },
+  "reka": {
+   "name": "Reka",
+   "age": 13,
+   "role": {
+    "title": "Pupil in year eight, and receptionist from four o’clock",
+    "at": "The same school as her brother, one corridor away; after that the counter in the hall",
+    "since": "At the counter for six years",
+    "week": "School until ten past three. At four the counter opens: she tears yesterday off the calendar, rings the bell once to hear whether it is in order, and decides who is going to arrive. On Mondays she has choir, on Fridays the piano. Guests check in on Saturdays from two and check out on Sundays by ten, and there are no exceptions, not even for dukes. In the drawer for complaints she keeps what people really said, word for word and with the date. It is fuller than you would think.",
+    "tools": [
+     "purple ink",
+     "a rubber stamp with a cypress",
+     "a brass bell",
+     "a pad with carbon paper",
+     "a master key"
+    ],
+    "people": "The guests. At school a form teacher called Mr Obi, who has been invited to stay in number five and says that he is thinking about it.",
+    "hard": "She hears everything that is said in the hall, because people forget that the counter is occupied.",
+    "proud": "In six years nobody has left without paying. Some have paid with a button."
+   },
+   "about": "Receptionist of a hotel that had closed before she got the job.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "who-teaches",
+   "title": "Who teaches the examiner’s son?",
+   "when": "18:40",
+   "room": "Dining Room",
+   "outcome": "The lamp over the door is off, and somebody is going to teach Bence to drive.",
+   "start": {
+    "eszter": {
+     "at": "table",
+     "sits": true
+    },
+    "gabor": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "eszter",
+       "says": "He asked it with his mouth empty. Who is going to teach me to drive? Then nobody chewed."
+      },
+      {
+       "who": "gabor",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "gabor",
+     "says": "I could do it."
+    },
+    {
+     "who": "eszter",
+     "says": "You shouted at a jar of gherkins on Sunday."
+    },
+    {
+     "who": "gabor",
+     "says": "The jar had started it."
+    },
+    {
+     "who": "eszter",
+     "says": "I may not test my own son. And I would rather not know who teaches him."
+    },
+    {
+     "who": "reka",
+     "says": "The hotel has a shuttle bus."
+    },
+    {
+     "who": "gabor",
+     "says": "The hotel has no shuttle bus, Reka."
+    },
+    {
+     "who": "reka",
+     "says": "It says so in the brochure."
+    },
+    {
+     "ask": "Who teaches Bence?",
+     "answers": [
+      {
+       "answer": "Gabor, without a word about jars",
+       "steps": [
+        {
+         "who": "gabor",
+         "says": "I teach grown men to lie on water. A clutch is the same. It is only there."
+        },
+        {
+         "who": "eszter",
+         "says": "If you shout, he writes it down, and I read it."
+        },
+        {
+         "who": "bence",
+         "says": "I am not going to write it down."
+        },
+        {
+         "who": "eszter",
+         "says": "In your own time."
+        }
+       ],
+       "outcome": "Gabor teaches him in the car park of the pool. He says float, and means the clutch."
+      },
+      {
+       "answer": "Somebody she has failed twice",
+       "steps": [
+        {
+         "who": "eszter",
+         "says": "Mr Doyle. I failed him twice. Nobody in town knows more about mistakes."
+        },
+        {
+         "who": "gabor",
+         "says": "He still crosses the road when he sees you."
+        },
+        {
+         "who": "eszter",
+         "says": "He looks both ways when he does it. That was me."
+        },
+        {
+         "who": "gabor",
+         "does": "nods"
+        }
+       ],
+       "outcome": "A baker teaches him, who failed twice and knows every mistake by name."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sixty-one-bottles",
+   "title": "Sixty-two bottles, says the lease",
+   "when": "10:00",
+   "room": "Salon",
+   "app": "firefly-iii",
+   "service": "YNAB",
+   "outcome": "The accounts are right, except for one bottle, and everybody knows where it is.",
+   "things": {
+    "book": {
+     "is": "the accounts of the house, for July",
+     "like": "tablet",
+     "with": "eszter"
+    }
+   },
+   "start": {
+    "eszter": {
+     "at": "sofa",
+     "sits": true
+    },
+    "gabor": {
+     "behind": "dining room"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "eszter",
+       "says": "Minor: string. Serious: the pool. Dangerous: the pool, heated."
+      },
+      {
+       "who": "gabor",
+       "does": "comes in",
+       "to": "eszter"
+      }
+     ]
+    },
+    {
+     "who": "gabor",
+     "says": "The water has to be warm. They are frightened enough."
+    },
+    {
+     "who": "eszter",
+     "says": "And here is the rent for the vines. Sixty-two bottles, says the lease. The column wants a figure."
+    },
+    {
+     "who": "gabor",
+     "says": "Then taste one. How else would one value it?"
+    },
+    {
+     "who": "eszter",
+     "does": "shows",
+     "what": "book",
+     "to": "gabor",
+     "says": "Before breakfast?"
+    },
+    {
+     "who": "gabor",
+     "says": "I am thinking of the column."
+    },
+    {
+     "who": "reka",
+     "says": "Reception has already put out two glasses."
+    },
+    {
+     "ask": "What does Eszter enter?",
+     "answers": [
+      {
+       "answer": "Sixty-one",
+       "steps": [
+        {
+         "who": "eszter",
+         "says": "Sixty-one. And in the remarks: tested."
+        },
+        {
+         "who": "gabor",
+         "says": "You are marking it down like a driver."
+        },
+        {
+         "who": "eszter",
+         "says": "It pulled a little to the left. Otherwise it passed."
+        }
+       ],
+       "outcome": "The book says sixty-one, and in the column for remarks it says: tested."
+      },
+      {
+       "answer": "Sixty-two, and the cork stays in",
+       "steps": [
+        {
+         "who": "eszter",
+         "says": "Sixty-two. An examiner does not drink on duty."
+        },
+        {
+         "who": "gabor",
+         "says": "And when are you off duty?"
+        },
+        {
+         "who": "eszter",
+         "says": "At six. Ask me again at six."
+        },
+        {
+         "who": "gabor",
+         "says": "It is only there. It is not doing anything."
+        }
+       ],
+       "outcome": "The bottles stay full until the evening. Then the book is wrong all the same."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

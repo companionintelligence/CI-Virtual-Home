@@ -1,4 +1,5 @@
 // The eight offices. Everything is on the page; the script shows one office and one desk at a time and keeps ?space=…&app=… links working.
+import { actOf } from '../data/acts.ts';
 import { html, raw } from '../html.ts';
 import { at, tour } from '../context.ts';
 import type { Ctx } from '../context.ts';
@@ -16,6 +17,7 @@ import type { Page } from '../components/layout.ts';
 import { officeAt, officePicture } from '../components/office.ts';
 import { coreBand, softwareBand, startBand, toolsBand } from '../components/products.ts';
 import { deskAt } from '../components/stories.ts';
+import { calledOf, lifeAt, pathOf } from '../data/lives.ts';
 import { against } from '../text.ts';
 import { badge, button, fictional, orbit, section } from '../components/ui.ts';
 import type { Html } from '../html.ts';
@@ -43,7 +45,8 @@ function room(ctx: Ctx, o: Office, first: boolean): Html {
   return html`<article class="workroom" id="${o.id}" data-space="${o.id}"${!first && raw(' data-later')} aria-labelledby="${o.id}-name">
   <div class="workroom-pic">${officePicture(ctx, o, '(max-width: 900px) 100vw, 60vw', first)}
     <p class="actions">${button(tour(ctx, { office: o.id }), 'Open in 3D', { icon: 'cube', label: `Open ${o.name} in 3D` })}</p></div>
-  <div class="workroom-text"><h2 class="title" id="${o.id}-name">${o.name}</h2><p>${o.look}.</p></div>
+  <div class="workroom-text"><h2 class="title" id="${o.id}-name">${o.name}</h2><p>${lifeAt(o.id)?.logline ?? `${o.look}.`}</p>
+    <p class="actions">${lifeAt(o.id) && button(at(ctx, pathOf(lifeAt(o.id)!.slug)), `Meet ${calledOf(lifeAt(o.id)!.slug)}`, { small: true })}${button(tour(ctx, { office: o.id, scene: actOf(o.id).scenes[0]!.id }), `Watch a scene: ${actOf(o.id).scenes[0]!.title}`, { look: 'secondary', small: true })}</p></div>
   <div class="desks" data-desk="${at0}">${stations.map((s) => {
     const own = here.filter(x => x.beat === s);
     return html`<section class="desk" data-station="${s}" aria-labelledby="${o.id}-${s}"><h3 id="${o.id}-${s}">${icon(s)}${stationNames[s]}</h3>${own.length ? html`<ul>${own.map(x => row(ctx, x))}</ul>` : html`<p class="small">No story at this one yet.</p>`}</section>`;

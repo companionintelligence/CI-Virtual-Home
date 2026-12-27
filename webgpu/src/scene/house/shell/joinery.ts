@@ -1,6 +1,6 @@
-import type { Brush, Face, MeshBuilder, Surface, Vec2, Vec3 } from '../../geometry/MeshBuilder';
+import type { Brush, Face, MeshBuilder, Surface, Vec2, Vec3, Zone } from '../../geometry/MeshBuilder';
 import type { House } from '../context';
-import { blend, woodFinish } from '../surfaces';
+import { blend, framing, woodFinish } from '../surfaces';
 import type { StyleKey } from '../types';
 
 /** Joinery shared by windows and doors. Local frames have +X to the right, +Y up and +Z toward the viewer; loops run counter-clockwise. */
@@ -49,27 +49,60 @@ export function slopes(b: MeshBuilder, brush: Brush, box: Box2, z0: number, inse
   for (let k = 0; k < 4; k++) b.polygon(brush, [o[k]!, o[(k + 1) % 4]!, i[(k + 1) % 4]!, i[k]!], { bake: false });
 }
 
-export type Grid = 'none' | '2x2' | '2x1' | 'vertical' | 'prairie';
+/** `rose` is for round windows, which divide themselves. */
+export type Grid = 'none' | 'rose' | '2x2' | '2x1' | '2x4' | 'vertical' | 'prairie';
 /** Where muntins cross a light: distances from its left and bottom edges. */
 export function muntins(grid: Grid, w: number, h: number): { xs: number[]; ys: number[] } {
   const even = (size: number, n: number): number[] => Array.from({ length: Math.max(0, n - 1) }, (_, i) => size * (i + 1) / n);
   if (grid === '2x2' || grid === '2x1') return { xs: even(w, w < 0.34 ? 1 : 2), ys: even(h, h < 0.4 || grid === '2x1' ? 1 : 2) };
+  if (grid === '2x4') return { xs: even(w, w < 0.34 ? 1 : 2), ys: even(h, 4) };
   if (grid === 'vertical') return { xs: even(w, Math.max(2, Math.round(w / 0.3))), ys: [] };
   if (grid === 'prairie') return { xs: [0.13, w - 0.13], ys: [0.13, h - 0.13] };
   return { xs: [], ys: [] };
 }
 
 /** A panel or a pane in a door leaf. */
-export interface Field { box: Box2; glass?: { grid: Grid; frosted?: boolean }; /** Its middle stands forward again. */ raised?: boolean; /** Upright boards instead of a panel. */ boards?: boolean }
-export interface LeafLook { fields: Field[]; wood: Surface; /** Joints between boards across the whole face. */ lines?: { upright: boolean; every: number } }
+export interface Field { box: Box2; glass?: { grid: Grid; frosted?: boolean }; /** Its middle stands forward again. */ raised?: boolean; /** Upright boards instead of a panel. */ boards?: boolean; /** A round light in a brass ring, as wide as the box. */ round?: true }
+export interface LeafLook { fields: Field[]; wood: Surface; /** Joints between boards across the whole face. */ lines?: { upright: boolean; every: number }; /** The color of the felt it is padded with. */ padded?: string }
+
+/** Felt over wadding on one face of a leaf, held in lozenges by brass studs, with a row of them along its edge. */
+export function padding(b: MeshBuilder, felt: Brush, brass: Brush, w: number, h: number, t: number): void {
+  const m = 0.035, columns = Math.max(2, Math.round((w - 2 * m) / 0.22)), rows = Math.round((h - 2 * m) / 0.27), dx = (w - 2 * m) / columns, dy = (h - 2 * m) / rows, stud = (x: number, y: number, z: number, r: number): void => { b.place([x, y, z], 0, () => b.lathe(brass, [0, 0, 0], [[r, 0], [r * 0.72, r * 0.5], [0, r * 0.68]], 7), { pitch: 90 }); };
+  b.box(felt, [0.006, 0.006, t], [w - 0.006, h - 0.006, t + 0.009], { bevel: 0.006, bake: false, occlude: false, skip: ['N'] });
+  const cushion = (corners: readonly (readonly [number, number])[]): void => {
+    const n = corners.length, cx = corners.reduce((s, [x]) => s + x, 0) / n, cy = corners.reduce((s, [, y]) => s + y, 0) / n, rim = corners.flatMap(([x, y], i) => { const [x1, y1] = corners[(i + 1) % n]!; return [[x, y], [(x + x1) / 2, (y + y1) / 2]] as const; }), k = rim.length, ring = (r: number, z: number): Vec3[] => rim.map(([x, y]): Vec3 => [cx + (x - cx) * r, cy + (y - cy) * r, z]);
+    b.mesh(felt, [...ring(1, t + 0.0085), ...ring(0.62, t + 0.0195), [cx, cy, t + 0.023]], Array.from({ length: k }, (_, i): [number, number, number][] => { const j = (i + 1) % k; return [[i, j, k + j], [i, k + j, k + i], [k + i, k + j, 2 * k]]; }).flat(), 75, { bake: false });
+  };
+  const inside = ([x, y]: readonly [number, number]): readonly [number, number] => [Math.min(w - m, Math.max(m, x)), Math.min(h - m, Math.max(m, y))];
+  for (let j = 0; j <= 2 * rows; j++) for (let i = 0; i <= 2 * columns; i++) {
+    if ((i + j) % 2 === 0) continue;
+    // Lozenges stand on every other point of the grid; those at the edge are cut in half.
+    const x = m + i * dx / 2, y = m + j * dy / 2, own = ([[0, -dy / 2], [dx / 2, 0], [0, dy / 2], [-dx / 2, 0]] as const).map(([a, c]) => inside([x + a, y + c])), all = own.filter(([a, c], q) => { const [a1, c1] = own[(q + 3) % 4]!; return Math.abs(a - a1) + Math.abs(c - c1) > 1e-6; });
+    if (all.length > 2) cushion(all);
+  }
+  for (let j = 0; j <= 2 * rows; j++) for (let i = 0; i <= 2 * columns; i++) if ((i + j) % 2 === 0) stud(m + i * dx / 2, m + j * dy / 2, t + 0.009, 0.0085);
+  for (const [x0, y0, x1, y1] of [[0.017, 0.017, w - 0.017, 0.017], [0.017, h - 0.017, w - 0.017, h - 0.017], [0.017, 0.017, 0.017, h - 0.017], [w - 0.017, 0.017, w - 0.017, h - 0.017]] as const) { const n = Math.round(Math.hypot(x1 - x0, y1 - y0) / 0.1); for (let i = 0; i < n; i++) stud(x0 + (x1 - x0) * (i + 0.5) / n, y0 + (y1 - y0) * (i + 0.5) / n, t + 0.009, 0.006); }
+}
+
+/** The largest circle in a box, at depth `z`. */
+const circleIn = ([x0, y0, x1, y1]: Box2, z: number): Vec3[] => Array.from({ length: 28 }, (_, i): Vec3 => { const a = i / 28 * Math.PI * 2, r = (x1 - x0) / 2; return [(x0 + x1) / 2 + r * Math.cos(a), (y0 + y1) / 2 + r * Math.sin(a), z]; });
+/** The brass ring of a round light on one face of a leaf at depth `t`: a flange with eight nuts, and its inner side back to the glass. */
+function porthole(b: MeshBuilder, [x0, y0, x1, y1]: Box2, t: number, zone: Zone): void {
+  const r = (x1 - x0) / 2, brass = b.batch(zone, { finish: 'brass', color: '#a98a4e' });
+  b.place([(x0 + x1) / 2, (y0 + y1) / 2, t], 0, () => {
+    b.lathe(brass, [0, 0, 0], [[r * 1.2, 0], [r * 1.19, 0.008], [r * 1.01, 0.011], [r * 0.95, -t + 0.004]], 24);
+    for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; b.lathe(brass, [Math.cos(a) * r * 1.1, 0.009, Math.sin(a) * r * 1.1], [[r * 0.05, 0], [r * 0.045, 0.006], [0, 0.007]], 4); }
+  }, { pitch: 90 });
+}
 
 /** A door leaf from its hinge at x = 0 to `w`, centered on z = 0. Its two faces may lie in different zones. */
 export function leaf(b: MeshBuilder, front: Brush, back: Brush, glass: Brush, frosted: Brush, w: number, h: number, { fields, lines }: LeafLook, thick = 0.044): void {
   const t = thick / 2, grain = { upright: true };
   const side = (brush: Brush, mirrored: boolean): void => {
     const own = mirrored ? fields.map((f): Field => ({ ...f, box: [w - f.box[2], f.box[1], w - f.box[0], f.box[3]] })) : fields;
-    b.polygon(brush, at(t)([0, 0, w, h]), { ...grain, holes: own.map((f) => at(t)(f.box)) });
-    for (const { box, glass: pane, raised, boards } of own) {
+    b.polygon(brush, at(t)([0, 0, w, h]), { ...grain, holes: own.map((f) => (f.round ? circleIn(f.box, t) : at(t)(f.box))) });
+    for (const { box, glass: pane, raised, boards, round } of own) {
+      if (round) { porthole(b, box, t, brush.batch.zone); continue; }
       if (pane) {
         const inner = shrink(box, 0.012), m = 0.011, { xs, ys } = muntins(pane.grid, inner[2] - inner[0], inner[3] - inner[1]);
         slopes(b, brush, box, t, 0.012, 0.004);
@@ -91,7 +124,7 @@ export function leaf(b: MeshBuilder, front: Brush, back: Brush, glass: Brush, fr
   side(front, false);
   b.place([w, 0, 0], 180, () => side(back, true));
   for (const [o, u, v] of [[[0, 0, -t], [0, 0, 2 * t], [0, h, 0]], [[w, 0, t], [0, 0, -2 * t], [0, h, 0]], [[0, h, t], [w, 0, 0], [0, 0, -2 * t]], [[0, 0, -t], [w, 0, 0], [0, 0, 2 * t]]] as const) b.quad(front, o, u, v, { bake: false });
-  for (const { box: [x0, y0, x1, y1], glass: pane } of fields) if (pane) b.quad(pane.frosted ? frosted : glass, [x0, y0, 0], [x1 - x0, 0, 0], [0, y1 - y0, 0], { bake: false });
+  for (const { box: [x0, y0, x1, y1], glass: pane, round } of fields) if (pane && round) b.polygon(glass, circleIn([x0, y0, x1, y1], 0), { bake: false }); else if (pane) b.quad(pane.frosted ? frosted : glass, [x0, y0, 0], [x1 - x0, 0, 0], [0, y1 - y0, 0], { bake: false });
 }
 /** A joint between boards: a dark line two and a half millimetres wide on a face at depth `z`. */
 export function groove(b: MeshBuilder, brush: Brush, from: number, start: number, end: number, z: number, upright: boolean): void {
@@ -114,6 +147,11 @@ export const lever = (b: MeshBuilder, metal: Brush, way: 1 | -1): void => small(
 });
 /** A round knob on a rose. */
 export const knob = (b: MeshBuilder, metal: Brush): void => small(b, metal, (brush) => turned(b, brush, [[0.028, 0], [0.027, 0.006], [0.011, 0.009], [0.01, 0.031], [0.026, 0.04], [0.028, 0.054], [0, 0.066]], 11));
+/** A knob as old houses have it, an egg rather than a ball, of china or paint or dull brass, on a rose with a rim that two screws hold. */
+export const worn = (b: MeshBuilder, rose: Brush, grip: Brush): void => {
+  small(b, rose, (brush) => { turned(b, brush, [[0.0265, 0], [0.0265, 0.003], [0.021, 0.0065], [0.013, 0.0075], [0.0115, 0.013], [0.0095, 0.015], [0.0095, 0.03]], 14); for (const s of [-1, 1]) b.place([s * 0.0205, 0, 0.004], 0, () => turned(b, brush, [[0.0032, 0], [0.003, 0.0032], [0, 0.0038]], 6)); });
+  small(b, grip, (brush) => turned(b, brush, [[0.0105, 0.026], [0.014, 0.0275], [0.0235, 0.034], [0.028, 0.043], [0.0275, 0.05], [0.021, 0.0575], [0.011, 0.0615], [0, 0.0625]], 16));
+};
 /** The plate of a lock with its cylinder. */
 export const lock = (b: MeshBuilder, metal: Brush): void => small(b, metal, (brush) => turned(b, brush, [[0.024, 0], [0.023, 0.008], [0.011, 0.0082], [0.0105, 0.014], [0, 0.014]], 10));
 /** An upright bar handle from y0 to y1, standing off the face on two posts. */
@@ -143,10 +181,12 @@ export const TRIMS: Record<StyleKey, TrimStyle> = {
   cottage: { base: { h: 0.16, t: 0.018, shape: 'moulded' }, casing: { w: 0.085, t: 0.02, shape: 'moulded', head: false }, windows: true, stained: false, handle: 'knob', doors: 'six' },
   craftsman: { base: { h: 0.15, t: 0.018, shape: 'cap' }, casing: { w: 0.11, t: 0.02, shape: 'square', head: true }, windows: true, stained: true, handle: 'knob', doors: 'two' },
 };
-export const trimOf = (house: House): TrimStyle => TRIMS[house.palette.style.key];
+const PLAIN: Pick<TrimStyle, 'base' | 'casing'> = { base: { h: 0.1, t: 0.014, shape: 'eased' }, casing: { w: 0.06, t: 0.014, shape: 'eased', head: false } };
+export const trimOf = (house: House): TrimStyle => { const own = TRIMS[house.palette.style.key]; return house.spec.mouldings === 'plain' ? { ...own, ...PLAIN } : own; };
 /** The paint or wood of skirtings, casings and window boards indoors. */
 export function trimSurface(house: House): Surface {
   const { palette } = house, wood = palette.style.wood[0]!;
+  if (house.spec.joinery) return framing(house.spec.joinery, false);
   return trimOf(house).stained ? { finish: woodFinish(wood), color: wood } : { finish: 'paintedWood', color: palette.style.key === 'industrial' ? '#4b4d50' : blend(palette.interior, '#ffffff', 0.62) };
 }
 /** The section of a casing board: x outward from its inner edge, y out of the wall, clockwise. */

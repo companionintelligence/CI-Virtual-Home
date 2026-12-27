@@ -1,16 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MeshBuilder } from '../src/scene/geometry/MeshBuilder';
-import { createHouse, type House } from '../src/scene/house/context';
-import { buildFacade } from '../src/scene/house/facade';
-import { buildFeatures } from '../src/scene/house/features';
-import { fitToMetric } from '../src/scene/house/metric';
-import { buildRoofs } from '../src/scene/house/roofs';
-import { buildShell } from '../src/scene/house/shell';
-import { buildStairs } from '../src/scene/house/stairs';
 import type { HouseSpec } from '../src/scene/house/types';
 import { OFFICES, officeOf } from '../src/scene/office/index';
-import { holesOf, type Hole } from './support/holes';
+import { holesOf, shellOf, type Hole } from './support/holes';
 
 const homes = readdirSync('public/homes').filter((f) => f.endsWith('.json') && f !== 'index.json').map((f) => f.slice(0, -5));
 const places: [string, () => HouseSpec][] = [
@@ -18,21 +10,16 @@ const places: [string, () => HouseSpec][] = [
   ...OFFICES.map(({ id }): [string, () => HouseSpec] => [id, () => officeOf(id)!.spec as HouseSpec]),
 ];
 
-/** The building alone: no garden, no furniture. */
-function shellOf(spec: HouseSpec): House {
-  const house = createHouse(fitToMetric(spec), new MeshBuilder(0.5));
-  for (const build of [buildShell, buildStairs, buildFacade, buildRoofs, buildFeatures]) build(house);
-  return house;
-}
+/** Designs that are not published yet: a home is adopted only without holes. */
+const designs = Object.values(import.meta.glob<Record<string, unknown>>('../src/scene/homes/*.ts', { eager: true })).flatMap((m) => Object.values(m)).filter((v): v is { spec: HouseSpec } => Array.isArray((v as { spec?: Partial<HouseSpec> } | null)?.spec?.levels)).map(({ spec }) => spec);
+const published = new Set(homes.map((id) => JSON.stringify(JSON.parse(readFileSync(`public/homes/${id}.json`, 'utf8')))));
+places.push(...designs.filter((spec) => !published.has(JSON.stringify(spec))).map((spec): [string, () => HouseSpec] => [`the design of ${spec.id}`, () => spec]));
 
 /** Places left as they are, each within half a metre of a point, and why nobody minds them. */
 const LEFT: Readonly<Record<string, readonly (readonly [x: number, y: number, z: number, why: string])[]>> = {
   asymmetry: [[5.45, 3.43, 0.24, 'a casing 2.5 mm off the wall, seen along it through the glass']],
-  lakecabin: [[1.54, 0.85, -3.56, 'a casing 2.5 mm off the wall, seen along it through the glass']],
-  mediterranean: [[1.45, 6.75, 8.07, 'tiles cut along a hip, under its caps'], [5.89, 3.69, 8.94, 'tiles cut along a hip, under its caps'], [3.31, 6.84, -6.05, 'tiles cut along a hip, under its caps']],
-  mesamariposa: [[-10.89, 3.38, 3.51, 'the end of a glass roof, against a wall'], [-5.61, 7.35, 3.98, 'tiles at the corner of two roofs, against a wall']],
+  mediterranean: [[1.33, 6.69, 8.37, 'tiles cut along a hip, under its caps']],
   neweco: [[4.22, 7.13, 6.49, 'the foot of a board, 2 cm below the boards it closes']],
-  onestory: [[-0.99, 2.57, 4.4, 'the end of a gutter in a corner, against a wall']],
   riverbend: ([[-10.99, 6.45, 5.49], [-6, 6.43, 5.51], [-1.99, 6.43, 5.51], [1.95, 6.46, 5.47], [5.69, 6.44, 5.51]] as const).map((at) => [...at, 'boards at the foot of a gable, against a wall'] as const),
 };
 

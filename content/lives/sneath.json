@@ -1,0 +1,1856 @@
+{
+  "v": 1,
+  "slug": "sneath",
+  "place": "coastal-hillside",
+  "kind": "family",
+  "logline": "Three siblings share their mother’s house on the cliff, four months each and never together, and for six years each of them has known which of the other two keeps turning her armchair away from the sea.",
+  "story": "Rhoda Sneath built a car park when she was thirty-two and this house when she was seventy-eight. In between came schools, a crematorium and a good deal of weather. The house lies on Kettle Head, two long lines of concrete above the sea, one of them held out over the rocks. It has a hundred square metres to sit in, and one bedroom. She lived here for five years. Then she left it to her three children in equal parts, by age: January to April, May to August, September to December. Out by twelve, in from two.\n\nThey have kept to it for six years, and have not met here once. They know one another by what has been left behind: a wet towel, a third jar of mustard, a sentence in the house book. Corin takes buildings down. Tilda makes eyes. Ansel lends his voice to people who talk with their hands. On two points they are agreed. None of them goes into their mother’s study, and everything stays where it is. Only the armchair does not. Whoever arrives turns it to face the sea, and whoever comes next finds it with its back to it.\n\nBelow, where the house hangs over, one window is lit all the year round. Halima keeps the coast path, and lives in the storey under the bedroom. What she pays for it is not in the papers. Each of the three supposes that one of the others gets it, and that it would be small to ask.",
+  "object": {
+    "thing": "An armchair of oak and ox-blood leather, the left arm worn pale, and under it two sets of marks in the stone floor: one for facing the sea, and one for not.",
+    "room": "great-room",
+    "why": "It was Rhoda’s. On the day she died it stood with its back to the sea. The funeral director’s men had to move it, and she made them put it back as it had stood, because that is how she does things. None of the three had ever seen it like that. When they came to visit, it faced the sea."
+  },
+  "thread": {
+    "question": "Who keeps turning the armchair away from the sea, and what does Halima pay for the storey below? Three people have wondered for six years, and none of them has asked.",
+    "beats": [
+      {
+        "month": "January",
+        "what": "Corin arrives at two, finds the chair with its back to the sea and turns it round. The same week he is given a contract: in September the car park on Marl Street is to come down. It was his mother’s first building, and the drawings are in the study that none of them enters. He tells nobody but Halima."
+      },
+      {
+        "month": "March",
+        "what": "In the night of the eleventh the gale takes thirty paces of the cliff path, and the lookout bench with them. The only way left leads in at one door of Halima’s hall and out at the other. She screws a yellow arrow to her own doorpost, for a week, she thinks.",
+        "turn": "wrong"
+      },
+      {
+        "month": "April",
+        "what": "There is another way, through the walled court, if all three owners say yes. Halima writes three letters and gets three answers. Corin agrees if Tilda agrees. Tilda agrees if Ansel agrees. Ansel agrees if Corin agrees. She lays them on her table, and they make a circle.",
+        "turn": "funny"
+      },
+      {
+        "month": "July",
+        "what": "On a Thursday evening Tilda hides behind the kitchen counter to catch her brother. It is Halima who comes. She turns the chair, sits down opposite it and tells it what has happened on the path this week. It takes an hour. Tilda gets cramp, and keeps what she has seen to herself.",
+        "turn": "funny"
+      },
+      {
+        "month": "August",
+        "what": "During the second thunderstorm Corin stands at the study door. All three or none, that is the rule, so Ansel is carried in on a telephone. On the drawing table lies the car park, unrolled. Beside column D4 their mother has written: Corin, here first. And mind the tram."
+      },
+      {
+        "month": "September",
+        "what": "On the last Sunday the car park sits down, within its own four walls and beside the tram. The three of them stand behind one rope, for the first time since the funeral. In the evening they are all at the house, and nobody says whose months these are."
+      },
+      {
+        "month": "October",
+        "what": "Three signatures are needed, at one table. Halima comes up in a clean shirt, because she thinks that she is being given notice. What do you actually pay here? asks Ansel. One hour on Thursdays, it says in her rent book, and for six years nobody has signed for it."
+      },
+      {
+        "month": "December",
+        "what": "The last day of the year is a Thursday. Nobody is out by twelve. At ten past seven Halima comes up with her cup, to pay, and finds three people on the sofa in the order of their ages. The only free seat is the armchair."
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "corin",
+      "name": "Corin",
+      "age": 58,
+      "role": "The eldest, has January to April, and takes buildings down for a living",
+      "archetype": "collector",
+      "look": {
+        "build": "Broad and low, like something that was designed to stay up. Small hands. He turns his right ear forward, because the left one has heard too many sirens.",
+        "hair": "Grey, cropped close, with a line round it where the helmet sits. There is dust in his eyebrows even after a bath.",
+        "clothes": "At work an orange jacket with the cuffs taped shut. Here corduroy trousers, darned at both knees by himself, and felt slippers.",
+        "carries": "A stub of red wax crayon, and in his coat pocket a lump of something, wrapped in a duster.",
+        "moves": "Shuts every door with both hands, the handle first. Before he goes round a corner he stops and looks up."
+      },
+      "past": "At seven he knocked over the model of a theatre on his mother’s table with a marble. She did not scold him. She asked where he had hit it, and whether he could do it again, more slowly. He studied engineering and built one thing, a footbridge, which was in the way of a road four years later. He went to see it go. They did it with a ball, badly, and it took until dark. Nobody had asked it how it was standing, he said at supper. Rhoda put down her fork. Then you ask them, she said.",
+      "job": {
+        "title": "Demolition engineer",
+        "at": "His own firm of four in a yard behind the goods station in Dunmere, and wherever something tall has to go",
+        "since": "Thirty years",
+        "week": "On Mondays and Tuesdays he reckons in the yard. On Wednesdays and Thursdays he is inside whatever is next, drilling holes as thick as a thumb, always too many for the insurers and too few for him. From January to April he takes the Friday evening train to Kettle Head and goes back on Monday morning. A week before something goes, he rings at every door around it himself. On the day he is up at four, and at the end he presses two buttons for about as long as one holds a lift.",
+        "tools": [
+          "a hammer with a long handle, for listening",
+          "a detector that finds steel in concrete",
+          "red wax crayon",
+          "felt mats and chain-link, to wrap up columns",
+          "a siren with a crank",
+          "a firing box with two buttons",
+          "a whistle that he has never had to use twice"
+        ],
+        "people": "He answers to councils, insurers and a man from the railway who always says no first. Three people depend on him: Bev, who drills, Lomax, who films, and a bookkeeper who wishes he would build something.",
+        "hard": "The evening before, when it is still standing there with all its doors open, and he is the last person who knows his way round in it.",
+        "proud": "A chimney that came down between two greenhouses. The owner complained about dust on her tomatoes."
+      },
+      "loves": [
+        "The minute before the siren, when the birds leave of their own accord",
+        "Darning, with the lamp on the left",
+        "Films of chimneys getting up again",
+        "January, when nobody else wants the sea",
+        "A wall with nothing on it"
+      ],
+      "avoids": [
+        "Balloons",
+        "The word explosion",
+        "Corks",
+        "The study door, which he passes on the far side of the gallery"
+      ],
+      "habits": [
+        "Raps on columns with a knuckle and waits for the answer",
+        "Takes home one piece of everything he has brought down, with the date on it",
+        "Counts backwards under his breath before he sneezes",
+        "Puts a finger under a lid so that it closes without a sound"
+      ],
+      "worry": "That Tilda or Ansel will read in the paper whose car park it is, before he has found the sentence for it.",
+      "wish": "To build something. It need not be large. It ought to be still there in the spring.",
+      "with": [
+        {
+          "id": "tilda",
+          "how": "She decides when something is over. As a child she ended his quarrels by switching off the light, and when she clears her throat he still looks for the switch."
+        },
+        {
+          "id": "ansel",
+          "how": "Taught him to ride a bicycle, and let go without mentioning it. Writes him long sentences in the house book, and finds the short answers a year later."
+        },
+        {
+          "id": "halima",
+          "how": "Tells her more than anybody, over the counter, with the good biscuits. When she tells him something, he nods."
+        }
+      ],
+      "says": [
+        "Nothing falls. It sits down, if one asks it properly.",
+        "I do not do bangs. The bang is only so that people look up.",
+        "Somebody has been here.",
+        "After you with the door. Gently."
+      ],
+      "before": "Lomax has filmed every building for thirty years: chimneys, silos, a cooling tower in fog. The films lay on a rented video page that only Corin could see. One morning half of them were grey. The content might be upsetting, it said, and he could object, film by film. He pressed on the first. It was a grain silo. The form wanted to know who was being harmed. He looked at the silo for a long time, and could not think of anybody. That week he fetched them all back, and they travelled to Kettle Head on a disk inside a slipper.",
+      "companion": {
+        "name": "Thrift",
+        "runtime": "OpenClaw",
+        "character": "Dry and exact, like somebody who has stood at a good many cordons. When a form has no word for what he does, it looks for the nearest one and says why. It gives reasons without being asked, and opinions never. After a question it waits, which nobody else in this house has learned.",
+        "does": "In its browser it looks through the pages of councils, trams and railways for closures and dates and lays them side by side. It fills in the forms as far as he has answered, and sorts the letters for the neighbours of a chimney by street and by floor.",
+        "never": "It sends no form, promises no date and writes to no neighbour. Whatever goes out, Corin reads aloud first, because then he hears the word explosion.",
+        "dialogue": [
+          "Thrift: The form asks for the kind of event. It offers concert, market and procession.",
+          "Corin: It is a car park.",
+          "Thrift: Then procession is nearest. Something large moves slowly, in one direction, and people stand behind a rope.",
+          "Corin: And afterwards?",
+          "Thrift: Afterwards the street is swept. That is also the same."
+        ]
+      }
+    },
+    {
+      "id": "tilda",
+      "name": "Tilda",
+      "age": 54,
+      "role": "The middle one, has May to August, and makes eyes for people",
+      "archetype": "housemate",
+      "look": {
+        "build": "Tall and narrow, a long neck, the shoulders of somebody who swims before breakfast. Fine lines round the eyes from looking closely, not from laughing, she says.",
+        "hair": "Dark grey, wet until ten, then in a knot with a paintbrush through it.",
+        "clothes": "At work a grey overall buttoned up to the neck, so that no colour comes from her. Here a man’s shirt and bare feet.",
+        "carries": "A magnifying glass on a ribbon, and on her sleeve a red silk thread that she is always looking for.",
+        "moves": "Comes closer than other people do, stops, and tilts her head. When she has something to say, she goes to the sink."
+      },
+      "past": "At ten she painted an eye on the inside of the bathroom door, so good that her father knocked before he went in. At art school she wanted to learn portraits, and never got any further than one part of them. A surgeon saw the drawings at the summer show and asked whether she could do that so that it would fit. She learned it in two years from an old man in a basement, who wore one himself and scratched a star into the back of every one he made. For a while she was married, to somebody who found it tiring to be looked at.",
+      "job": {
+        "title": "Ocularist, who paints and fits artificial eyes",
+        "at": "Two rooms behind the eye clinic in Dunmere, and from May to August a stool beside the washing machine on Kettle Head",
+        "since": "Twenty-six years",
+        "week": "An eye takes two days. On the first she makes the mould, and sends the person for a walk with a patch. On the second they sit knee to knee, and she paints the ring, the spokes, the brown fleck at seven o’clock, and lays red silk for the veins. From May to August she does Mondays and Tuesdays in Dunmere, and people who do not mind the journey come to the cliff on a Friday, because the light over the washing machine is better. Once a year everybody comes to have theirs polished, and tells her the rest.",
+        "tools": [
+          "a brush with three hairs",
+          "sixty painted discs in a wooden case",
+          "red silk, split into single threads",
+          "a white that is never white",
+          "a small pressure pot",
+          "a polishing wheel",
+          "a hand mirror, for the end"
+        ],
+        "people": "She answers to a consultant who likes to say that he does the rest. Three hundred and fifty people depend on her, among them a judge, a bell-ringer and a boy who would like a spare one with a star in it.",
+        "hard": "Children. Every spring the new one has to be a size larger, and she has last year’s in her hand.",
+        "proud": "A bride who told her husband after the second year. He had noticed the car, the hairdresser and the new curtains."
+      },
+      "loves": [
+        "The first length, while the pool still has a skin on it",
+        "North light, even over a washing machine",
+        "Brown eyes, because people think that it is one colour",
+        "Toast with salt",
+        "A whole house in which nobody is looking"
+      ],
+      "avoids": [
+        "Saying anything important to a face",
+        "Sunglasses",
+        "The letters addressed to the family",
+        "Flash"
+      ],
+      "habits": [
+        "Swims at seven, and has got out of the way of wearing anything for it",
+        "Buys mustard when she is not sure",
+        "Answers questions with the tap running",
+        "Turns the armchair to the sea before she puts down her bag"
+      ],
+      "worry": "That she has been given a third of a house for two brothers, and that everybody thinks it a fair exchange.",
+      "wish": "That one of them would come a day too early.",
+      "with": [
+        {
+          "id": "corin",
+          "how": "Knows when he is frightened, because he gets quieter. He thinks that nobody notices, and she lets him keep that."
+        },
+        {
+          "id": "ansel",
+          "how": "Cut his hair until he was twelve, and can still tell from the back of his head what kind of day it was."
+        },
+        {
+          "id": "halima",
+          "how": "Used to leave towels on her line and a note. Since July she goes out on Thursdays at seven, and puts the clean cup where it can be reached."
+        }
+      ],
+      "says": [
+        "Look at me. No, not like that. As if I owed you something.",
+        "It is not supposed to be beautiful. It is supposed not to be noticed.",
+        "I am only washing up.",
+        "Ask Ansel. He has the voice for it."
+      ],
+      "before": "She photographs the healthy eye of everybody who comes, so as to have it beside her when she paints. The pictures lay in a rented photo library, which learned something new one spring, and meant well: it made the whites whiter and took the red out of the corners. She did not notice. Mr Lovatt did, in the hand mirror. On the left he looked as if he had slept for a week. The setting was called natural. She painted him another, with every vein, and did not send a bill. By the evening the pictures were at home, as tired as they had been taken.",
+      "companion": null
+    },
+    {
+      "id": "ansel",
+      "name": "Ansel",
+      "age": 49,
+      "role": "The youngest, has September to December, and is other people’s voice",
+      "archetype": "translator",
+      "look": {
+        "build": "Thin, all elbows, with hands that seem to have been meant for somebody taller.",
+        "hair": "Fair and getting less, with one tuft that he flattens with his palm before he goes in anywhere, and before he telephones.",
+        "clothes": "Black shirts, seven of them, all alike. No watch, no ring, nothing with a pattern, because people have to be able to see his hands.",
+        "carries": "A folder with somebody else’s words in it, and throat sweets for the days when he has to speak.",
+        "moves": "Stands a little to one side of wherever people are looking. Goes on talking with his hands while his mouth is full."
+      },
+      "past": "When he was eight a boy called Piet moved in across the road, who could not hear. They talked from window to window until the lamps were put out, first with drawings and later with their hands. For two years his mother thought that they were waving. At thirteen he stood beside a hospital bed and told Piet’s family what the doctor was saying, and saw how a sentence arrives in a face. Later he learned it properly, with examinations. He has been a burglar, a bishop and a woman in labour, and has said I for all of them.",
+      "job": {
+        "title": "Sign-language interpreter",
+        "at": "Courts, clinics, parents’ evenings, and four times a year the edge of the stage at the playhouse in Dunmere",
+        "since": "Twenty-four years with a certificate",
+        "week": "Mondays and Tuesdays are court, twenty minutes on and twenty off, in turns with a colleague, because after that the hands begin to make things up. Wednesdays are clinics, Thursdays an evening class for shop assistants and one policeman. On Fridays he takes the train to the cliff and sleeps. Before each play he has a week to himself on Kettle Head and learns it in front of the glass wall, all the parts at once, stepping to the left for the queen and to the right for the fool.",
+        "tools": [
+          "two hands",
+          "plain black shirts",
+          "a script with arrows in four colours",
+          "hand cream",
+          "a colleague for the other twenty minutes",
+          "throat sweets"
+        ],
+        "people": "He answers to a code: add nothing, leave nothing out, change nothing. The deaf people of four towns depend on him, and so do the judges, who take longer to notice it.",
+        "hard": "The doctor says it to the wall, the patient is looking at him, and it is in his hands that the word arrives.",
+        "proud": "A trial of two weeks, after which the judge thanked everybody in the room and had forgotten that he was there."
+      },
+      "loves": [
+        "A joke that still works half a second late",
+        "The glass wall after dark, when it turns into a mirror",
+        "Quarrels at other people’s tables, with the sound off",
+        "Fennel, raw",
+        "Being the only one in a room who knows what both sides have said"
+      ],
+      "avoids": [
+        "Saying what he thinks before somebody else has said it",
+        "Mittens",
+        "Candles, because one cannot talk by them",
+        "Being thanked on the stage"
+      ],
+      "habits": [
+        "Says I and means somebody else",
+        "Agrees, and then goes for a walk",
+        "Writes long entries in the house book and crosses out the last sentence",
+        "Reads the lips of people on passing boats"
+      ],
+      "worry": "That he has an opinion about this house, and that it will come out one day in somebody else’s voice.",
+      "wish": "To be asked something, and to have to answer in the first person.",
+      "with": [
+        {
+          "id": "corin",
+          "how": "Agrees with him in advance, so that it is over. Corin takes this for peace."
+        },
+        {
+          "id": "tilda",
+          "how": "She says the important things with her back to him, and for him of all people that is the wrong side."
+        },
+        {
+          "id": "halima",
+          "how": "They talk through the glass, by hand, he in socks and she in boots. She has learned kettle, closed and dog from him, and visitor from somebody else."
+        }
+      ],
+      "says": [
+        "I am not angry. That was the defendant.",
+        "When I say I, it is usually somebody else.",
+        "Whatever you two want.",
+        "Could you say that again, to my face? I work with faces."
+      ],
+      "before": "The house book was a page in a rented notebook, so that all three could write in it from wherever they were. It was very practical. Under every entry it said who had seen it, and when. Seen by Corin, 06:12. Seen by Tilda, 06:40. For five years Ansel wrote down what was broken, and watched it being seen. One night in November he wrote that the heating had stopped, and that he was sitting in front of the open oven in his coat. Seen by both. In the morning Halima came up with a spanner. She had only looked out of the window.",
+      "companion": null
+    },
+    {
+      "id": "halima",
+      "name": "Halima",
+      "age": 40,
+      "role": "Keeps the coast path open and lives below, all the year round",
+      "archetype": "host",
+      "look": {
+        "build": "Of middle height, made of calves and forearms, brown as far as the sleeves. A gate has left a scar through one eyebrow.",
+        "hair": "Black and curly under a band, with something in it from the last hedge.",
+        "clothes": "Green trousers with a saw in the long pocket, boots that have been soled four times, a county jacket whose badge she has sewn back on with fishing line. At home thick socks.",
+        "carries": "A yellow arrow, two screws and a screwdriver, always, and a biscuit for dogs that have lost somebody.",
+        "moves": "Puts her feet down flat, one after the other, as if each of them was going to stay. Never stands at the edge, and always knows where it is."
+      },
+      "past": "Halima grew up in a town with a ring road, sorted letters at night, and walked the coast path in her holidays, a piece each year, in the wrong direction. At mile twelve a stile was broken. She mended it with her belt and wrote to the county. There was nobody to mend stiles, it replied. There is now, she wrote back, and enclosed a drawing. The next summer an old lady who was having a hole dug in the cliff saw her carry a gatepost past, and asked where she lived. In a caravan. In January too? In January too. Rhoda Sneath had the plans changed that week.",
+      "job": {
+        "title": "Ranger of the coast path",
+        "at": "Twenty-three miles of cliff, from Kettle Head to the slip at Oakenholt, and a tool rack under the terrace steps",
+        "since": "Twelve years",
+        "week": "Monday westward with the saw, Tuesday back with the bucket. She cuts gorse until the end of February and then leaves it alone, because of the nests. On Wednesdays five pensioners come with loppers, all of whom used to be in charge of something. On Thursdays she does the far end, and has to be home by seven. Fridays are for letters to the county, in which she asks for posts and is sent forms. At weekends she walks without tools, so that people dare to ask her the way.",
+        "tools": [
+          "a bow saw",
+          "a mattock",
+          "a post rammer that takes two",
+          "yellow arrows",
+          "a bucket",
+          "a lead for a dog that is not hers",
+          "a head torch"
+        ],
+        "people": "She answers to Mrs Garrod at the county, who has the path on her wall and has yet to set foot on it. Some thirty thousand people a year depend on her, and it does not occur to them.",
+        "hard": "Telling people that the path is somewhere else now. They hold up the map, as if the cliff had made a mistake.",
+        "proud": "In twelve years the path has not been closed for a day, although it has not been in the same place for two."
+      },
+      "loves": [
+        "The sound of a post when it is deep enough",
+        "People who say good morning in the afternoon",
+        "Fog, because then everybody asks",
+        "Boots off, back against a wall",
+        "The first person after a storm"
+      ],
+      "avoids": [
+        "The edge below the old quarry when anybody is looking, because of the seals",
+        "Looking in at the big window when it is lit",
+        "The word landslip",
+        "Asking the county for two things in one letter"
+      ],
+      "habits": [
+        "Counts in posts and not in miles",
+        "Picks up a stone every day and puts it back the day after",
+        "Carries her boots up the terrace steps in her hand",
+        "Leaves her lamp on until the last torch has gone by"
+      ],
+      "worry": "That one day all three of them will be here at once, because that is how one is given notice.",
+      "wish": "A bench on the lookout that is still there in ten years’ time, and on it somebody who is not taking a picture.",
+      "with": [
+        {
+          "id": "corin",
+          "how": "He tells her everything. She has told him something too, in February, across the counter, and is still waiting for it to arrive."
+        },
+        {
+          "id": "tilda",
+          "how": "They used to talk by towel. Since July Tilda has asked her three questions, and Halima has counted them."
+        },
+        {
+          "id": "ansel",
+          "how": "Talks to him through the glass with her hands, and finds that he listens better that way."
+        }
+      ],
+      "says": [
+        "The path is open. It is only somewhere else.",
+        "Dogs on the lead, hats in the pocket, and good morning.",
+        "I look at the sea all day. Somebody has to.",
+        "I pay on Thursdays."
+      ],
+      "before": "Her rounds were recorded by a sports service that she rented, because it added up the climbs, and she liked to hold them up to her knees. One Sunday in October twelve people stood at the edge below the old quarry, where the seals have their young. They had followed a line on a map, a very thin one. Hardly anybody ever went there, they said. The line was hers. The switch for who may see it had been on from the beginning, and she had never looked for a switch. She sent them back and said that there was nothing there. Behind her something barked.",
+      "companion": {
+        "name": "Turnstone",
+        "runtime": "Hermes",
+        "character": "Speaks like a colleague from the next section: first the wind, then what is broken, then good morning. It is fond of lists with three points. When nothing has been decided it says so, and does not call it an outcome.",
+        "does": "It sorts what people have written about the path into fallen post, lost dog and closed gate. It drafts letters to the county and to the owners along the cliff, and tells her in one line what an answer of two pages says.",
+        "never": "It closes no path, opens no gate and sends nothing in her name. She reads every letter, and takes out one sorry.",
+        "dialogue": [
+          "Turnstone: South-west, seven by the evening. Post sixteen is loose. Good morning.",
+          "Halima: Which way is it leaning?",
+          "Turnstone: A walker writes: towards me.",
+          "Halima: Then he was standing on the wrong side of it.",
+          "Turnstone: I have put down: seaward. Shall I answer him?",
+          "Halima: Write that I am on my way, and that he should go home."
+        ]
+      }
+    }
+  ],
+  "home": {
+    "rooms": [
+      {
+        "id": "court",
+        "name": "The walled court",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel",
+          "halima"
+        ],
+        "m2": 60,
+        "beside": [
+          "gallery",
+          "pantry"
+        ],
+        "light": "Morning sun along the wall, then leaf shadow that wanders over the gravel until evening.",
+        "needs": "A wide cedar door with a pull on both sides and no lock, a trough that runs, three olives, and room for a stranger to stand still.",
+        "feel": "The inside of a cup. The wind is somewhere else."
+      },
+      {
+        "id": "gallery",
+        "name": "Entry gallery",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "m2": 26,
+        "beside": [
+          "court",
+          "guest-toilet",
+          "great-room",
+          "study",
+          "bedroom"
+        ],
+        "light": "From both ends: leaves in the north, the sea in the south.",
+        "needs": "A wall of oak with three tall cupboards for three people’s coats, suitcases and opinions, a study door that can be passed on the far side, and nothing on the floor.",
+        "feel": "One lowers one’s voice here and does not know for whom."
+      },
+      {
+        "id": "guest-toilet",
+        "name": "Guest toilet",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "m2": 3,
+        "beside": [
+          "gallery"
+        ],
+        "light": "From above, through a round hole in the roof with sea pinks round its rim.",
+        "needs": "A basin, a hook, and a framed letter from a jury that regrets it was unable to find the entrance.",
+        "feel": "Small and exact, and the only place where Rhoda hung anything up."
+      },
+      {
+        "id": "great-room",
+        "name": "Great room with kitchen",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel",
+          "halima"
+        ],
+        "m2": 104,
+        "beside": [
+          "gallery",
+          "pantry",
+          "terrace"
+        ],
+        "light": "The whole south, all day long, and towards evening a low sun that walks along the north wall, board by board.",
+        "needs": "A glass wall twelve metres long that one person can push open, a table for ten, a stove, a sofa for three, an armchair that can be turned round, and a wall with nothing on it.",
+        "feel": "One goes round the edge of it, as one does with a frozen pond."
+      },
+      {
+        "id": "pantry",
+        "name": "Pantry and laundry",
+        "for": [
+          "tilda",
+          "corin",
+          "ansel"
+        ],
+        "m2": 9,
+        "beside": [
+          "great-room",
+          "court"
+        ],
+        "light": "High up from the north, even and cool, the best light in the house.",
+        "needs": "Three shelves for three people, a washing machine with a stool beside it, a tap, and a window that nobody can look in at.",
+        "feel": "Soap, onions, and somebody looking you straight in the eye."
+      },
+      {
+        "id": "study",
+        "name": "Rhoda’s study",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "m2": 18,
+        "beside": [
+          "gallery"
+        ],
+        "light": "Green, through the leaves of an olive tree.",
+        "needs": "A drawing table that nobody has cleared, a chest for plans, a door that shuts, and the cable, which comes into the house here and nowhere else.",
+        "feel": "As if somebody had just gone to see who was at the door."
+      },
+      {
+        "id": "bedroom",
+        "name": "The bedroom",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "m2": 34,
+        "beside": [
+          "gallery",
+          "dressing-room"
+        ],
+        "light": "South and west, over the rocks, and on clear evenings right across the bed.",
+        "needs": "One very large bed, glass down to the floor, a shutter against the evening sun, and no trace of whoever slept here last.",
+        "feel": "A ship’s cabin, on a day when the ship is not going anywhere."
+      },
+      {
+        "id": "dressing-room",
+        "name": "Dressing room",
+        "for": [
+          "ansel",
+          "corin",
+          "tilda"
+        ],
+        "m2": 8,
+        "beside": [
+          "bedroom",
+          "bathroom"
+        ],
+        "light": "None by day, a lamp in each rail.",
+        "needs": "Rails for one wardrobe at a time, and enough floor for a mattress if there should ever be more than one of them.",
+        "feel": "Cedar, wool, and the sea a long way off."
+      },
+      {
+        "id": "bathroom",
+        "name": "Bathroom",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "m2": 15,
+        "beside": [
+          "dressing-room"
+        ],
+        "light": "West, through a narrow pane, golden from five o’clock.",
+        "needs": "A tub in which one can learn a part by heart, a shower without a step, and a shelf with three glasses, two of them upside down.",
+        "feel": "Warm stone, with an echo that is kind to one voice."
+      },
+      {
+        "id": "terrace",
+        "name": "The terrace",
+        "for": [
+          "corin",
+          "tilda",
+          "ansel",
+          "halima"
+        ],
+        "m2": 45,
+        "beside": [
+          "great-room",
+          "rangers-hall"
+        ],
+        "light": "All day, until the sun goes into the water.",
+        "needs": "A pool that has no edge on the far side, a table under a cedar frame, steps down to the storey below, and a place outside the glass where somebody in boots can talk by hand to somebody in socks.",
+        "feel": "The end of something, with chairs."
+      },
+      {
+        "id": "rangers-hall",
+        "name": "Halima’s hall",
+        "for": [
+          "halima"
+        ],
+        "m2": 5,
+        "beside": [
+          "terrace",
+          "rangers-room",
+          "rangers-shower"
+        ],
+        "light": "Through two glass doors, one opposite the other, so that one can see the weather go through.",
+        "needs": "Two doors in one line, five hooks, a shelf for stones, a floor that can be hosed down, and a third door that shuts.",
+        "feel": "A room in which people say thank you on the way out."
+      },
+      {
+        "id": "rangers-room",
+        "name": "Halima’s room",
+        "for": [
+          "halima"
+        ],
+        "m2": 25,
+        "beside": [
+          "rangers-hall",
+          "rangers-bedroom"
+        ],
+        "light": "The sea in its whole width, low, with the house above it like the brim of a hat.",
+        "needs": "A small kitchen with one good ring, a table for two, a lamp that can be seen from the path, and a warm place for boots.",
+        "feel": "Salt, strap oil, and a kettle that has just gone off."
+      },
+      {
+        "id": "rangers-bedroom",
+        "name": "Halima’s bedroom",
+        "for": [
+          "halima"
+        ],
+        "m2": 12,
+        "beside": [
+          "rangers-room"
+        ],
+        "light": "South-west and late, and on bright days from below, off the water.",
+        "needs": "A bed against the rock side, a window that can be shut with one foot, and a shelf for stones from this coast only.",
+        "feel": "One sleeps in the cliff here, not on it."
+      },
+      {
+        "id": "rangers-shower",
+        "name": "Halima’s shower",
+        "for": [
+          "halima"
+        ],
+        "m2": 4.5,
+        "beside": [
+          "rangers-hall"
+        ],
+        "light": "A ship’s lamp behind a grille.",
+        "needs": "Hot water at once, a hook for a saw, and a drain that can cope with gorse.",
+        "feel": "As narrow as on a boat, and as much used."
+      }
+    ],
+    "outside": "From the cliff path one sees two long edges of concrete over the sea, and glass between them. On the flat roof grow sea pinks, samphire and whatever the wind has brought. Under the wing that is held out over the rocks there is a low window, and in January it is the only one with a light in it. The pool has no edge on the far side. Below it, beds of lavender and agave go down in steps to the path, which since March has come to an end before it gets there. When a gale blows from the south-west, the cave under the Head begins to whistle like a kettle, softly at first, and after midnight as if nobody were at home.",
+    "arrival": "One comes from the station with the wind behind one and sees a wall. In the wall is a cedar door with a bronze pull, no bell and no lock. Behind it there are olives, gravel and running water, and one believes that one has arrived. Then one looks up, and at the far end of the gallery, right through the house, is the sea, as if somebody had forgotten to turn it off.",
+    "changed": "Since Rhoda’s death, officially nothing. In fact three cupboards have labels, the pantry has three shelves, and every January the bed moves a hand’s breadth to the left, and every May it moves back. Since March a yellow arrow has been screwed to Halima’s doorpost. Since November there have been four small holes in the court wall where a camera was, and a row of lavender tubs shows strangers the way past the study window. Since December there is a bench on the lookout again, and in the pantry one jar of mustard.",
+    "rituals": [
+      "Out by twelve, in from two. In the two hours in between the house has itself to itself.",
+      "Whoever leaves puts a clean cup upside down beside the kettle for whoever comes. Nobody has ever thanked anybody for it.",
+      "On the first day the armchair is turned to face the sea, before the bag is put down.",
+      "On Thursday evenings, when the house is empty, the shutters of the great room go up for one hour.",
+      "A year is hung up on the inside of the first cupboard door in three colours. Halima is in it too, in pencil."
+    ],
+    "sounds": [
+      "The cave under the Head, whistling like a kettle that nobody takes off",
+      "The glass wall being pushed open: one long breath, and then the sea",
+      "The trough in the court, day and night",
+      "Boots on stone, below, at six",
+      "Somebody going down the gallery and slowing down at the study door"
+    ],
+    "unfinished": [
+      "Rhoda’s twenty-fourth rule. It says: When all three of you are here, and there the typewriter stops.",
+      "The shutter at the west end, which goes up by itself and has to be talked into coming down",
+      "The row of lavender tubs, which is one tub short",
+      "Whose turn it is to write to the pool man"
+    ]
+  },
+  "things": [
+    {
+      "id": "armchair",
+      "thing": "An armchair of oak and ox-blood leather, the left arm worn pale, on four felt pads, and under it two sets of marks in the stone floor, one for each opinion.",
+      "room": "great-room",
+      "at": "beside the glass wall, opposite the sofa",
+      "whose": "all",
+      "why": "Rhoda sat in it every evening for five years. Three people know how she did it, and one has seen it.",
+      "use": "Take it by both arms and turn it. It is heavier than it looks."
+    },
+    {
+      "id": "long-sofa",
+      "thing": "A low sofa in undyed wool, three places long, with three cushions that have never touched one another.",
+      "room": "great-room",
+      "at": "opposite the armchair, looking out to sea",
+      "whose": "all",
+      "why": "It was ordered for three children who were going to come at the same time.",
+      "use": "Sit down at one end and look along it to the other."
+    },
+    {
+      "id": "long-table",
+      "thing": "An oak table for ten, pale, without a single ring on it, and four chairs pushed in as if with a ruler.",
+      "room": "great-room",
+      "at": "between the counter and the glass wall",
+      "whose": "all",
+      "why": "For six years there has been one plate on it at a time.",
+      "use": "Put down a cup, and look round for something to put under it."
+    },
+    {
+      "id": "long-counter",
+      "thing": "A kitchen island of travertine and oak, as long as a rowing boat, with a tap at one end, and behind it a stone floor.",
+      "room": "great-room",
+      "at": "between the stove and the table",
+      "whose": "all",
+      "why": "Rhoda wanted to see who was coming while she peeled. From the sofa one cannot see who is peeling.",
+      "use": "Crouch down behind it. After ten minutes one notices the floor."
+    },
+    {
+      "id": "rhodas-wall",
+      "thing": "A wall of concrete opposite the sea, cast against boards, one grain running from end to end, and at eye level a knot that looks like a fish.",
+      "room": "great-room",
+      "at": "the whole north side, over the shelf",
+      "whose": "all",
+      "why": "She had it poured three times, until the grain ran through. It is the only thing in the house that she called hers.",
+      "use": "Put a finger on one board and follow it as far as it goes."
+    },
+    {
+      "id": "small-projector",
+      "thing": "A small grey projector standing on three library books, with a sock pulled over its lens.",
+      "room": "great-room",
+      "at": "on the low table beside the sofa",
+      "whose": "corin",
+      "why": "Rule eight says that nothing is to be hung on the wall. Light is not mentioned.",
+      "use": "Pull off the sock and let a chimney get up."
+    },
+    {
+      "id": "script-stand",
+      "thing": "A black music stand holding a script with arrows in four colours, weighed down by a tin of throat sweets.",
+      "room": "great-room",
+      "at": "in front of the glass wall, near the gallery",
+      "whose": "ansel",
+      "why": "After dark the glass is the only mirror he knows that is large enough for a whole play.",
+      "use": "Read a line, look up, and say it with your hands."
+    },
+    {
+      "id": "soup-pot",
+      "thing": "A white enamel pot for ten with a blue rim, burnt black on the inside in the shape of an island.",
+      "room": "great-room",
+      "at": "on the back ring of the stove",
+      "whose": "all",
+      "why": "It has made one soup for fifty years, and none of the three can get it to do so again.",
+      "use": "Scratch at the island with a wooden spoon."
+    },
+    {
+      "id": "other-cup",
+      "thing": "A stoneware cup, grey as the sea in March, without a handle, standing upside down on a cloth.",
+      "room": "great-room",
+      "at": "beside the kettle",
+      "whose": "all",
+      "why": "Whoever leaves puts it out for whoever comes. It has a twin, and none of the three has wondered where.",
+      "use": "Turn it over. Look underneath as well."
+    },
+    {
+      "id": "house-rules",
+      "thing": "Twenty-three typed rules for living here and the beginning of another, on a steel ring, with a coffee stain on number twelve.",
+      "room": "great-room",
+      "at": "in the drawer under the kettle, on top of the post",
+      "whose": "all",
+      "why": "Rhoda typed them for guests, and gave each of her children a copy.",
+      "use": "Look up chairs. They may be moved, it says, and must be able to find their way back."
+    },
+    {
+      "id": "three-cupboards",
+      "thing": "Three oak cupboards as high as the ceiling with brass frames and typed labels, C., T. and A. One smells of dust, one of chlorine and one of nothing.",
+      "room": "gallery",
+      "at": "along the oak wall, from the court to the sea",
+      "whose": "all",
+      "why": "They hold what one needs for four months and would rather the others did not wear.",
+      "use": "Open one, and shut it exactly as it was."
+    },
+    {
+      "id": "year-calendar",
+      "thing": "A whole year printed on one sheet, four months washed in red, four in blue and four in green, and across all of them small entries in pencil.",
+      "room": "gallery",
+      "at": "on the inside of the first cupboard door",
+      "whose": "all",
+      "why": "It says who is here. Halima is always here, so she was given the pencil.",
+      "use": "Find today, and then read what is in pencil."
+    },
+    {
+      "id": "last-pieces",
+      "thing": "A wine crate of brick and concrete lumps, each wrapped in a yellow duster, each with a date on it in red wax crayon.",
+      "room": "gallery",
+      "at": "at the bottom of the first cupboard, under the coats",
+      "whose": "corin",
+      "why": "One piece of everything he has brought down. He keeps it where he can shut the door on it.",
+      "use": "Unwrap one, weigh it in your hand and guess what it was."
+    },
+    {
+      "id": "court-door",
+      "thing": "A cedar door gone silver, wide enough for two people, with a bronze pull on the outside, the same pull on the inside, and no keyhole.",
+      "room": "court",
+      "at": "in the street wall, under a thin concrete roof",
+      "whose": "all",
+      "why": "A locksmith has been here twice. There is no place for a lock in it, he said. Somebody had drawn it like that.",
+      "use": "Pull, take one step, stand still."
+    },
+    {
+      "id": "spring-trough",
+      "thing": "A sandstone trough as long as a bath, moss along one side, fed by a pipe as thick as a thumb.",
+      "room": "court",
+      "at": "under the middle olive tree",
+      "whose": "all",
+      "why": "The spring was here first. For its sake the house was moved two metres to the east.",
+      "use": "Fill a bottle, or let a dog drink."
+    },
+    {
+      "id": "court-camera",
+      "thing": "A small white camera on a bracket, aimed at the inside of its own wall, with a bird’s opinion on top.",
+      "room": "court",
+      "at": "over the cedar door, until November",
+      "whose": "corin",
+      "why": "He put it up after a towel had disappeared. It was Tilda’s, and it was in the wash.",
+      "use": "Undo four screws and hold it like an egg."
+    },
+    {
+      "id": "three-mustards",
+      "thing": "Three open jars of the same mustard with a red, a blue and a green sticker, and one very small spoon.",
+      "room": "pantry",
+      "at": "on the middle shelf, a hand’s breadth apart",
+      "whose": "all",
+      "why": "Each of them buys one on arrival, because there can hardly be any left.",
+      "use": "Choose one. It makes no difference, and it will be noticed."
+    },
+    {
+      "id": "case-of-irises",
+      "thing": "A flat wooden case with sixty painted discs in rows, from rain grey to almost black, and a card wound with red silk.",
+      "room": "pantry",
+      "at": "open on the washing machine, under the high window",
+      "whose": "tilda",
+      "why": "It is the only north light in a house that was built for the south.",
+      "use": "Hold a disc beside somebody’s eye and shake your head."
+    },
+    {
+      "id": "plan-table",
+      "thing": "A drawing table of pale beech, as wide as two arms, with a sheet unrolled on it under four lead weights and six years of dust.",
+      "room": "study",
+      "at": "in the middle, turned a little towards the tree",
+      "whose": "all",
+      "why": "It is as she left it. Whoever rolled it up would have been in here.",
+      "use": "Blow very gently on one corner."
+    },
+    {
+      "id": "companion-core",
+      "thing": "The Companion Core, no larger than the tin of model trees beside it, in a clean square in the dust.",
+      "room": "study",
+      "at": "on the plan chest, as near to the door as the cable allows",
+      "whose": "all",
+      "why": "The line comes in here. None of the three wanted to be the one who had gone in, so Halima carried it.",
+      "use": "Read the label on the tin: olives, one to a hundred."
+    },
+    {
+      "id": "site-plan",
+      "thing": "A site plan of Kettle Head in ink, gone yellow at the edges, with a dotted line as fine as a hair that goes in at the court door.",
+      "room": "study",
+      "at": "on the wall behind the door",
+      "whose": "all",
+      "why": "One only sees it after shutting the door from the inside, and none of them had ever done that.",
+      "use": "Follow the dots with a finger, from the lane to the lookout."
+    },
+    {
+      "id": "black-shirts",
+      "thing": "Seven black shirts, all alike, on seven hangers, each a hand’s breadth from the next.",
+      "room": "dressing-room",
+      "at": "on the long rail, on the left",
+      "whose": "ansel",
+      "why": "A pattern would talk while he is talking.",
+      "use": "Take one, and move the others up so that nobody can tell."
+    },
+    {
+      "id": "rent-book",
+      "thing": "A thin red rent book, its corners taped, four columns to a page: date, hours, paid, received. From the middle on the last column is empty.",
+      "room": "rangers-hall",
+      "at": "on a nail beside the inner door",
+      "whose": "halima",
+      "why": "It was agreed at the edge of a hole in the cliff, by handshake, and she wanted it in writing.",
+      "use": "Go down the last column until it stops.",
+      "carried": true
+    },
+    {
+      "id": "yellow-arrow",
+      "thing": "A round white disc with a yellow arrow on it and two brass screws, pointing into the hall.",
+      "room": "rangers-hall",
+      "at": "on the post of the glass door, at walking height",
+      "whose": "halima",
+      "why": "From March to November the coast path leads through here. Afterwards she left it up, because it also points to the kettle.",
+      "use": "Follow it. Mind the wet coat."
+    },
+    {
+      "id": "boot-notice",
+      "thing": "A sheet in a plastic sleeve that asks for the same thing in four languages, one of them with a pencil mark beside it.",
+      "room": "rangers-hall",
+      "at": "on the inner door, at the height of a tired person",
+      "whose": "halima",
+      "why": "In July one can see from the floor how many people have been to the sea.",
+      "use": "Read it in the language you know least."
+    },
+    {
+      "id": "pebble-shelf",
+      "thing": "A driftwood shelf with some two hundred pebbles on it, striped, white, green, and none of them from this coast.",
+      "room": "rangers-hall",
+      "at": "over the five hooks",
+      "whose": "guest",
+      "why": "Walkers empty their pockets here. Nobody asked them to, it began by itself in April.",
+      "use": "Put one down. If you have none, take one along."
+    },
+    {
+      "id": "chipped-cup",
+      "thing": "The twin of the cup upstairs, grey stoneware, no handle, with a chip in the rim that has been drunk smooth.",
+      "room": "rangers-room",
+      "at": "on the draining board, the right way up",
+      "whose": "halima",
+      "why": "Rhoda gave it to her on the first Thursday, so that she need not bring one up. She brings it all the same.",
+      "use": "Drink from the other side.",
+      "carried": true
+    },
+    {
+      "id": "window-lamp",
+      "thing": "A brass clip lamp with a yellow bulb, clamped to the frame of the long window and turned towards the path.",
+      "room": "rangers-room",
+      "at": "at the western end of the window",
+      "whose": "halima",
+      "why": "It stays on until the last torch has gone by. In winter it is the only light on the Head.",
+      "use": "Count the torches, and switch it off after the last."
+    },
+    {
+      "id": "last-post",
+      "thing": "A square oak post at the edge of the cliff, grey, a little crooked, with a yellow arrow that points into the air.",
+      "room": "garden",
+      "at": "below the pool, where the path breaks off",
+      "whose": "halima",
+      "why": "It has stood like this since the gale. She has left it, because the direction is right.",
+      "use": "Stand behind it, and not beside it."
+    },
+    {
+      "id": "lookout-bench",
+      "thing": "A bench of old pine planks, white with cement in the cracks, with the same grain as the wall in the great room, on two lumps of concrete with dates in red.",
+      "room": "garden",
+      "at": "on the lookout, since December, three steps further inland than the old one",
+      "whose": "all",
+      "why": "The planks are the ones the house was cast in, and had been lying under the carport. It is the second thing that Corin has built.",
+      "use": "Sit down, and move up."
+    }
+  ],
+  "hours": {
+    "weekday": [
+      {
+        "from": "06:00",
+        "to": "06:45",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-room",
+        "at": "window-lamp",
+        "doing": "Switches off the lamp, holds her cup in both hands and looks to see what the night has left of the edge."
+      },
+      {
+        "from": "06:45",
+        "to": "07:30",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-hall",
+        "at": "the two glass doors",
+        "doing": "Sweeps yesterday’s sand out at one door and props the other open with a bucket."
+      },
+      {
+        "from": "07:00",
+        "to": "22:00",
+        "who": [
+          "corin",
+          "tilda"
+        ],
+        "room": "away",
+        "at": "a silo at Ashby Dene, and two rooms behind the eye clinic",
+        "doing": "Knocks on a column and listens, while she paints a brown fleck at seven o’clock."
+      },
+      {
+        "from": "07:00",
+        "to": "07:50",
+        "who": [
+          "ansel"
+        ],
+        "room": "bedroom",
+        "at": "the left half of a very large bed",
+        "doing": "Lies on his back with his eyes shut and goes through the second act with both hands on the blanket."
+      },
+      {
+        "from": "07:30",
+        "to": "09:00",
+        "who": [
+          "halima"
+        ],
+        "room": "garden",
+        "at": "last-post",
+        "doing": "Walks along the edge, three steps back, raps on every post and writes two numbers on her wrist."
+      },
+      {
+        "from": "07:50",
+        "to": "08:40",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "other-cup",
+        "doing": "Turns over the clean cup, fills it and drinks it standing, so as not to leave a mark anywhere."
+      },
+      {
+        "from": "08:40",
+        "to": "10:30",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "script-stand",
+        "doing": "Learns five parts at once, steps to the left for the queen and to the right for the fool, and bows to the sofa."
+      },
+      {
+        "from": "09:00",
+        "to": "12:00",
+        "who": [
+          "halima"
+        ],
+        "room": "away",
+        "at": "mile six, with five pensioners and their loppers",
+        "doing": "Rams in a post, with five people standing round it who all used to be in charge of something."
+      },
+      {
+        "from": "10:30",
+        "to": "11:15",
+        "who": [
+          "ansel"
+        ],
+        "room": "court",
+        "at": "spring-trough",
+        "doing": "Sits on the rim, rubs cream into his hands and watches the blackbird look into the camera."
+      },
+      {
+        "from": "11:15",
+        "to": "12:00",
+        "who": [
+          "ansel"
+        ],
+        "room": "dressing-room",
+        "at": "black-shirts",
+        "doing": "Irons the sleeves of a black shirt and hangs it a hand’s breadth from the next."
+      },
+      {
+        "from": "12:00",
+        "to": "13:00",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-hall",
+        "at": "the doorstep, beside her wet coat",
+        "doing": "Eats bread and cheese in her own hall and lifts her elbow for every rucksack that comes through.",
+        "says": "Good morning. Straight on, and mind the coat."
+      },
+      {
+        "from": "12:00",
+        "to": "13:00",
+        "who": [
+          "ansel"
+        ],
+        "room": "pantry",
+        "at": "three-mustards",
+        "doing": "Slices a raw fennel, looks from jar to jar for some time and opens the green one."
+      },
+      {
+        "from": "13:00",
+        "to": "15:30",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "rhodas-wall",
+        "doing": "Walks along the wall with the script behind his back and tells the whole third act to the concrete."
+      },
+      {
+        "from": "13:00",
+        "to": "16:00",
+        "who": [
+          "halima"
+        ],
+        "room": "away",
+        "at": "the stretch below the old quarry",
+        "doing": "Lifts litter out of the gorse with two fingers and puts yesterday’s stone back where it was."
+      },
+      {
+        "from": "15:30",
+        "to": "16:00",
+        "who": [
+          "ansel"
+        ],
+        "room": "terrace",
+        "at": "the edge of the pool",
+        "doing": "Stands at the water in his socks, shakes out both hands and lets them hang."
+      },
+      {
+        "from": "16:00",
+        "to": "16:40",
+        "who": [
+          "halima"
+        ],
+        "room": "terrace",
+        "at": "the glass wall, from outside",
+        "doing": "Asks through the glass, in boots and with both hands, whether there is any tea."
+      },
+      {
+        "from": "16:00",
+        "to": "16:40",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "the glass wall, from inside",
+        "doing": "Answers with his hands that there is, and that she has just asked for a goat."
+      },
+      {
+        "from": "16:40",
+        "to": "17:30",
+        "who": [
+          "halima",
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "long-counter",
+        "doing": "Drinks tea in her socks at the counter and practises goat until it is tea."
+      },
+      {
+        "from": "17:30",
+        "to": "19:00",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-room",
+        "at": "her table, with the lamp pulled down",
+        "doing": "Writes to the county for two posts, reads it through and takes out one sorry."
+      },
+      {
+        "from": "17:30",
+        "to": "18:30",
+        "who": [
+          "ansel"
+        ],
+        "room": "bathroom",
+        "at": "the tub, up to the chin",
+        "doing": "Lets the messenger’s long speech run over the water with ten fingers."
+      },
+      {
+        "from": "18:30",
+        "to": "20:00",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "soup-pot",
+        "doing": "Warms up soup, tastes it, shakes his head and puts a second question mark in the recipe."
+      },
+      {
+        "from": "19:00",
+        "to": "20:00",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-shower",
+        "at": "under the hot water",
+        "doing": "Combs the gorse out of her hair and finds a whole twig with a flower on it."
+      },
+      {
+        "from": "20:00",
+        "to": "22:00",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "script-stand",
+        "doing": "Plays it from the beginning into the dark glass, where he has the stage to himself."
+      },
+      {
+        "from": "20:00",
+        "to": "22:00",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-room",
+        "at": "window-lamp",
+        "doing": "Mends a strap and looks up until the last torch has gone by in the west."
+      }
+    ],
+    "weekend": [
+      {
+        "from": "06:30",
+        "to": "07:30",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-room",
+        "at": "an ironing board from upstairs",
+        "doing": "Irons a shirt, which she never does, and burns a finger."
+      },
+      {
+        "from": "07:00",
+        "to": "08:00",
+        "who": [
+          "tilda"
+        ],
+        "room": "terrace",
+        "at": "the pool, at the far edge",
+        "doing": "Swims with steam round her neck and rests her chin on the horizon."
+      },
+      {
+        "from": "07:00",
+        "to": "08:00",
+        "who": [
+          "corin"
+        ],
+        "room": "great-room",
+        "at": "long-sofa",
+        "doing": "Folds up his blanket without a sound and puts the three cushions back where they were."
+      },
+      {
+        "from": "07:00",
+        "to": "08:30",
+        "who": [
+          "ansel"
+        ],
+        "room": "dressing-room",
+        "at": "black-shirts",
+        "doing": "Wakes on a mattress under his own shirts and for a moment does not know who they are."
+      },
+      {
+        "from": "07:30",
+        "to": "09:30",
+        "who": [
+          "halima"
+        ],
+        "room": "garden",
+        "at": "last-post",
+        "doing": "Walks the whole edge, for once without a tool, and counts the posts twice."
+      },
+      {
+        "from": "08:00",
+        "to": "09:30",
+        "who": [
+          "corin",
+          "tilda"
+        ],
+        "room": "great-room",
+        "at": "long-counter",
+        "doing": "Passes her the salt for her toast before she has begun to look for it.",
+        "says": "After you with the lid. Gently."
+      },
+      {
+        "from": "08:30",
+        "to": "09:30",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "long-table",
+        "doing": "Comes in with his hair flat, sees both of them in one kitchen and goes round the table the long way."
+      },
+      {
+        "from": "09:30",
+        "to": "11:30",
+        "who": [
+          "tilda",
+          "corin"
+        ],
+        "room": "great-room",
+        "at": "soup-pot",
+        "doing": "Slices fennel, and lets him put in his lemon peel without saying a word."
+      },
+      {
+        "from": "09:30",
+        "to": "11:30",
+        "who": [
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "long-table",
+        "doing": "Reads the agreement aloud, twice, and his hands go along with it."
+      },
+      {
+        "from": "09:30",
+        "to": "11:30",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-hall",
+        "at": "rent-book",
+        "doing": "Lets twenty walkers through, and in between takes the red book off its nail and hangs it up again."
+      },
+      {
+        "from": "11:30",
+        "to": "12:30",
+        "who": [
+          "halima",
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "long-table",
+        "doing": "Stands at the table in her clean shirt until somebody pulls out a chair for her."
+      },
+      {
+        "from": "12:30",
+        "to": "13:10",
+        "who": [
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "long-table",
+        "doing": "Signs one Thursday after another, only those of his own months, and passes the pen on."
+      },
+      {
+        "from": "12:30",
+        "to": "13:10",
+        "who": [
+          "halima"
+        ],
+        "room": "great-room",
+        "at": "long-sofa",
+        "doing": "Sits on the very edge of the sofa and does not know what to do with her hands."
+      },
+      {
+        "from": "13:10",
+        "to": "14:30",
+        "who": [
+          "tilda",
+          "corin",
+          "ansel",
+          "halima"
+        ],
+        "room": "great-room",
+        "at": "long-table",
+        "doing": "Ladles out burnt soup, and nobody at the table puts salt in it."
+      },
+      {
+        "from": "14:30",
+        "to": "16:30",
+        "who": [
+          "corin",
+          "halima"
+        ],
+        "room": "garden",
+        "at": "the lookout, three steps back from the edge",
+        "doing": "Paces out the length of a bench, knocks on the ground and moves everything one step inland."
+      },
+      {
+        "from": "14:30",
+        "to": "16:30",
+        "who": [
+          "tilda",
+          "ansel"
+        ],
+        "room": "court",
+        "at": "court-door",
+        "doing": "Pulls the cedar door from the inside while he pulls it from the lane, and finds the second handle."
+      },
+      {
+        "from": "16:30",
+        "to": "18:00",
+        "who": [
+          "ansel",
+          "tilda",
+          "corin"
+        ],
+        "room": "great-room",
+        "at": "armchair",
+        "doing": "Takes his turn in the armchair, a quarter of an hour each, and nobody says what he has seen."
+      },
+      {
+        "from": "16:30",
+        "to": "19:00",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-hall",
+        "at": "yellow-arrow",
+        "doing": "Sees the last walkers through by hand, an old couple and a very small dog."
+      },
+      {
+        "from": "18:00",
+        "to": "22:00",
+        "who": [
+          "corin",
+          "tilda",
+          "ansel"
+        ],
+        "room": "great-room",
+        "at": "small-projector",
+        "doing": "Shows them thirty years of chimneys, and all of them get up again."
+      },
+      {
+        "from": "19:00",
+        "to": "22:00",
+        "who": [
+          "halima"
+        ],
+        "room": "rangers-room",
+        "at": "window-lamp",
+        "doing": "Leaves the lamp on and hears three people laughing through the ceiling."
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "whoever-comes-next",
+      "title": "Would whoever comes next kindly",
+      "when": "14:00 on the first of January",
+      "who": [
+        "corin"
+      ],
+      "room": "great-room",
+      "at": "armchair",
+      "happens": "Corin puts down his bag. There it stands, with its back to the sea. He takes it by both arms and turns it until the feet find their other marks. Then he opens the house book, in order to remain factual. Yesterday’s entry is from Ansel. Would whoever comes next kindly leave the chair facing the sea? Corin reads the sentence. He looks at the chair. For once in his life he shuts something hard.",
+      "app": "bookstack",
+      "service": "notion",
+      "why": "What one of them writes in the house book waits in the house for the next one, and underneath it does not say who has seen it.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "there-was-nobody",
+      "title": "There was nobody up here",
+      "when": "08:20 on the first Monday in February",
+      "who": [
+        "corin",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "long-counter",
+      "happens": "The shutters keep a list of when they go up and down. Corin holds it out to Halima across the counter, with his thumb under one line. Thursday, ten past seven in the evening: up. Ten past eight: down. He was in Dunmere until Friday. Somebody was in here, he says. No, says Halima, I was up here the whole time, there was nobody. Corin breathes out. One does worry, he says, and pours her a coffee.",
+      "app": "home-assistant",
+      "service": "google-home",
+      "why": "The shutters and two lamps are on the house network, and it is the house itself that keeps the list.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "the-band-stops-at-noon",
+      "title": "The band must stop at noon",
+      "when": "20:15 on the third Sunday in February",
+      "who": [
+        "corin"
+      ],
+      "room": "great-room",
+      "at": "long-table",
+      "happens": "The council has replied, and Thrift lays the permit beside the application. Under kind of event the form had offered concert, market and procession, and procession was nearest. The closure of Marl Street on the last Sunday in September is granted, it says, on condition that the band stops at noon. Thrift has marked the line. Have we got a band? it asks. Corin takes off his glasses and cleans them. Not yet, he says, and presses accept.",
+      "app": "ci-openclaw",
+      "service": null,
+      "why": "Thrift reads the council’s page in its own browser on the Core, over the home internet, and leaves every button to him.",
+      "agent": "corin",
+      "approval": "corin",
+      "xr": null
+    },
+    {
+      "id": "a-chimney-gets-up",
+      "title": "A chimney gets up again",
+      "when": "20:40 on the last Friday in February",
+      "who": [
+        "corin",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "small-projector",
+      "happens": "Lomax films every building for him, and then he copies the film the wrong way round. On the bare wall the dust draws together. The rubble shrugs, and out of it a chimney gets up, course by course, and stands there a little surprised. Halima has forgotten her biscuit. And what happens then? she asks. Nothing, says Corin. It is five to ten on a Sunday, and it has no idea.",
+      "app": "jellyfin",
+      "service": "plex",
+      "why": "They are his own films, copied on to the Core, and nobody asks him any more who is being harmed.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "thirty-paces",
+      "title": "Thirty paces",
+      "when": "07:20 on the Saturday after the gale in March",
+      "who": [
+        "halima",
+        "corin"
+      ],
+      "room": "garden",
+      "at": "last-post",
+      "happens": "In the night of the gale the Head whistled until five. Since then the last post has stood with its arrow pointing into the air. Thirty paces of path are gone, and the lookout, and the bench. Corin comes out in coat and pyjamas with the long hammer. He knocks on the rock, kneels and listens. This stays, he says. That is next. He draws a red line between them, and Halima steps back over it.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "is-this-the-coast-path",
+      "title": "Is this the coast path?",
+      "when": "10:15 on the Monday after the gale",
+      "who": [
+        "halima"
+      ],
+      "room": "rangers-hall",
+      "at": "yellow-arrow",
+      "happens": "In Halima’s hall stands a man in a cape, with a map round his neck. He came in at the glass door, because that is where the path stops. Is this the coast path? he asks. She looks at her wet coat, at the bucket, at the other door, beyond which it goes on. Behind him somebody is wiping his feet. She takes a yellow arrow and two screws out of her pocket. Yes, she says. Straight on.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "three-times-yes",
+      "title": "Three times yes",
+      "when": "19:30 on the fourth Wednesday in April",
+      "who": [
+        "halima"
+      ],
+      "room": "rangers-room",
+      "at": "chipped-cup",
+      "happens": "All three owners have replied: the path may go through the court. Turnstone has put it in one line and added a second. Corin agrees if Tilda agrees. Tilda agrees if Ansel agrees. Ansel agrees if Corin agrees. It could draft the thanks. Halima lays the letters on the table so that each of them points to the next. It makes a circle. She puts her cup in the middle. No, she says. Not yet.",
+      "app": "ci-hermes",
+      "service": null,
+      "why": "Turnstone reads the letters on the Core, and what the two of them write to each other goes through the chat service she has chosen.",
+      "agent": "halima",
+      "approval": "halima",
+      "xr": null
+    },
+    {
+      "id": "paid-for",
+      "title": "The pool is paid for",
+      "when": "11:20 on the second Saturday in May",
+      "who": [
+        "tilda"
+      ],
+      "room": "great-room",
+      "at": "house-rules",
+      "happens": "Under the house rules lie letters to the family, which each of them has left for the others. Tilda puts them through the scanner and sorts them by sender. Six are from the pool man. Every spring, he writes, three Sneaths pay him for the same pool. He writes this every spring. Outside he is fishing a leaf off the water. It is paid for twelve years ahead, and he hopes that they are all well.",
+      "app": "paperless",
+      "service": "google-drive",
+      "why": "Typed letters that were nobody’s business are read on the Core and can be found by the name of whoever sent them.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "here-i-am-seven",
+      "title": "Here I am seven",
+      "when": "10:30 on the second Friday in June",
+      "who": [
+        "tilda"
+      ],
+      "room": "pantry",
+      "at": "case-of-irises",
+      "happens": "Mr Lovatt sits beside the washing machine, in the best light. He has brought his old ones in a chocolate box, each in its paper cup, from small to large. Here I am seven, he says. That was the summer with the bicycle. Tilda holds the smallest up to the window. On the back is a scratched star, and she knows that star. She puts it back, the right way up, and washes her brush for a long time.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "please-dry-your-boats",
+      "title": "Please dry your boats",
+      "when": "17:10 on the second Saturday in July",
+      "who": [
+        "halima",
+        "tilda"
+      ],
+      "room": "rangers-hall",
+      "at": "boot-notice",
+      "happens": "It has rained for ten days, and all of it comes through Halima’s hall on boots. She has written a notice, please wipe your boots, and had it put into three languages. A woman from Rotterdam reads it twice. It is a beautiful sentence, she says. It asks people to dry their boats. Halima gets out her pencil. The woman looks at the rain, at the sea, at the man dripping behind her. She would leave it, she says.",
+      "app": "libretranslate",
+      "service": "deepl",
+      "why": "The notice is translated on the Core, and whoever comes from there can put it right with a pencil.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "two-in-the-dark",
+      "title": "Only one of them knows it",
+      "when": "19:10 on the third Thursday in July",
+      "who": [
+        "tilda",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "long-counter",
+      "happens": "Officially Tilda is in Dunmere. She is sitting behind the counter with a torch, because the shutters’ list says Thursday, and she wants to catch a brother at it. The shutters go up. Bare feet. Halima puts down her cup, turns the chair round and sits down opposite it. Post sixteen is new, she tells it. Two dogs. The middle one still asks nothing. Behind the counter Tilda gets cramp in her calf, and bites on the torch.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "paper-paper-tree",
+      "title": "Paper, paper, tree",
+      "when": "20:30 on the last Sunday in July",
+      "who": [
+        "tilda",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "long-table",
+      "happens": "None of the three goes into the study, so Tilda has asked the one who dusts there. Halima has walked round with the telephone, and now the room stands on the table, as small as Rhoda liked rooms best, with names in it. Chair. Paper. Paper. Paper. Tree: that is the olive outside. On the drawing table lies a sheet, unrolled. What is it? asks Tilda. One cannot read it from here, says Halima. One would have to go in.",
+      "app": "ci-web-xr-scan",
+      "service": null,
+      "why": "The walk through the study was opened from the Core, so that they can look into the room without standing in it.",
+      "agent": null,
+      "approval": null,
+      "xr": {
+        "product": "Companion Scan",
+        "sees": "A small pale room on the table top: a chair pushed back, a lamp, a drawing table with a sheet unrolled on it, and thin names over everything, most of them paper. Through its window leans half a tree."
+      }
+    },
+    {
+      "id": "does-a-telephone-count",
+      "title": "Does a telephone count?",
+      "when": "17:50 on the third Saturday in August",
+      "who": [
+        "corin",
+        "tilda"
+      ],
+      "room": "study",
+      "at": "plan-table",
+      "happens": "He has said it on the doorstep, between two claps of thunder: the car park, September, the drawings. Tilda gives him a towel. All three or none, she says. So Ansel is carried in on a telephone, at the height of his head. There it lies, under six years of dust. Tilda blows. Beside column D4 it says: Corin, here first. And mind the tram. What does it say? asks Ansel. I can only see the ceiling.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "before-you-write-anything",
+      "title": "Before you write anything",
+      "when": "14:00 on the first of September",
+      "who": [
+        "ansel"
+      ],
+      "room": "great-room",
+      "at": "armchair",
+      "happens": "The chair has its back to the sea, and Ansel has the sentence ready before he has put down his bag. Under the clean cup lies a slip of paper in his sister’s hand. Sit down in it before you write anything. So he sits down. In front of him is a wall, one long grain from end to end, and the light is walking along it towards the kettle. He had never noticed that there was a wall.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "the-other-way-round",
+      "title": "Once more, the other way round",
+      "when": "20:10 on the last Sunday in September",
+      "who": [
+        "corin",
+        "tilda",
+        "ansel"
+      ],
+      "room": "great-room",
+      "at": "rhodas-wall",
+      "happens": "All three have dust in their hair. The sofa is full for the first time, and none of them mentions it. On the wall stands the car park. It sits down, it is a cloud, and behind the cloud a brass band is playing, until noon, as required. Once more, says Tilda, the other way round. The cloud goes in. Ramp by ramp their mother’s building gets up. Stop, says Ansel. On the fourth deck a light is on.",
+      "app": "jellyfin",
+      "service": "plex",
+      "why": "Lomax brought both films along, and they lie on the Core beside the chimneys.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "four-corners",
+      "title": "Four corners",
+      "when": "11:40 on the third Sunday in October",
+      "who": [
+        "ansel",
+        "corin",
+        "tilda",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "long-table",
+      "happens": "The wind gets in, and the plan will not lie flat. Corin feels in his coat and puts a lump of car park on one corner. Tilda looks at it. Then she takes one out of her bag. Ansel has his in a sock. The fourth corner gets Halima’s cup. On the screen three boxes wait for three names, and each of them for the next. I agree, says Ansel. The other two look up, to see for whom.",
+      "app": "docuseal",
+      "service": "docusign",
+      "why": "The agreement for the path lies on the Core, and all of them sign it at one table.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "what-do-you-pay",
+      "title": "What do you actually pay here?",
+      "when": "12:05 on the same Sunday in October",
+      "who": [
+        "corin",
+        "tilda",
+        "ansel",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "rent-book",
+      "happens": "Halima has put on a clean shirt, because all three at once is how one is given notice. What do you actually pay here? asks Ansel. She lays a red book on the table. One hour, Thursdays, and for six years nobody has signed for it. She sat with her back to the sea, says Halima. The sea is not by me, she said, the wall is. For you she turned it round. I did tell Corin, in February.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "it-has-caught",
+      "title": "It has caught",
+      "when": "13:10 on the same Sunday in October",
+      "who": [
+        "corin",
+        "tilda",
+        "ansel",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "soup-pot",
+      "happens": "There are three recipes for Rhoda’s soup, side by side on the screen: one with lemon peel, one with fennel, one with a question mark. It was never right. Now it is alone on the stove, because at the table three people are signing Thursdays. Something smells. Tilda gets there first, tastes it, and stands with her back to them for a while. Then she holds the spoon out behind her. Try it, she says.",
+      "app": "mealie",
+      "service": "paprika",
+      "why": "Three versions of one soup stand side by side on the Core, and there is room for a fourth.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "since-this-morning-a-path",
+      "title": "Since this morning it is a path",
+      "when": "08:40 on the twenty-first of November",
+      "who": [
+        "halima",
+        "ansel"
+      ],
+      "room": "court",
+      "at": "court-camera",
+      "happens": "The first frost lies on the gravel. Halima stands on the ladder and unscrews the camera. It was allowed to look at this wall and nothing else, and in four winters it has recorded one blackbird. Since this morning this is a path, and on a path nobody is filmed. She hands it down to Ansel. Behind them somebody pulls open the cedar door, takes one step, sees the sea, and stops. The next one walks into him.",
+      "app": "frigate",
+      "service": "ring",
+      "why": "The camera was their own, on their own ground, and its pictures lay on the Core. Now strangers walk here.",
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "too-fast",
+      "title": "Too fast",
+      "when": "21:20 on the last Wednesday in November",
+      "who": [
+        "ansel"
+      ],
+      "room": "great-room",
+      "at": "script-stand",
+      "happens": "At night the glass wall is a mirror. Ansel plays the fifth act into it, the queen on the left, the fool on the right, and is just dying, with both hands, when something moves behind his own face. Down on the cliff path stands somebody with a lamp. He stops. The lamp is put down on a post, so that it shines on two hands. Too fast, say the hands. And who was the one in the middle?",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    },
+    {
+      "id": "a-day-too-early",
+      "title": "A day too early",
+      "when": "16:00 on the second Sunday in December",
+      "who": [
+        "ansel",
+        "halima"
+      ],
+      "room": "great-room",
+      "at": "other-cup",
+      "happens": "Ansel has put everybody’s pictures together and searched them for an armchair. In two hundred of them it faces the sea, and their mother is standing beside it like an estate agent. In one it does not. He took that one himself, because he had come a day too early. He gives it depth and leans in, past the leather arm, to the low table. Two grey cups. Halima turns hers round, until the chip is in front.",
+      "app": "immich",
+      "service": "google-photos",
+      "why": "The pictures of all three lie together for the first time, on the Core, and can be searched for a piece of furniture.",
+      "agent": null,
+      "approval": null,
+      "xr": {
+        "product": "Photo Time Machine",
+        "sees": "An old photograph that has opened like a stage: in front the back of an armchair, behind its arm a low table with two grey cups, and far off, at the stove, a woman who has just heard the door."
+      }
+    },
+    {
+      "id": "the-only-free-seat",
+      "title": "The only free seat",
+      "when": "19:10 on the thirty-first of December",
+      "who": [
+        "halima",
+        "corin",
+        "tilda",
+        "ansel"
+      ],
+      "room": "great-room",
+      "at": "armchair",
+      "happens": "Nobody was out by twelve, and Corin came at half past eleven. At ten past seven Halima comes up in her socks, with her cup and the red book, because it is Thursday. On the sofa sit three people, in the order of their ages. Opposite them stands the chair, with its back to the sea. Halima looks at it, and at them. She sits down and pulls one leg up. Well, she says. One bench, new. Two dogs.",
+      "app": null,
+      "service": null,
+      "why": null,
+      "agent": null,
+      "approval": null,
+      "xr": null
+    }
+  ],
+  "userStories": [
+    {
+      "as": "Halima, who has to know what has really been granted",
+      "situation": "An owner’s answer is two pages long and very friendly, and in the last paragraph it hangs on something that somebody else has yet to say.",
+      "want": "one line that says what has been agreed, and one that says what it depends on",
+      "so that": "she does not open a way that nobody has given her",
+      "app": "ci-hermes",
+      "good": "With the three letters from April it names all three conditions, quotes the sentence each rests on, and drafts no thanks until she has asked for them."
+    },
+    {
+      "as": "Corin, who lets a building sit down on a Sunday morning",
+      "situation": "The council, the trams and a half marathon each have a page of their own, and each of them has plans for Marl Street.",
+      "want": "the dates side by side, with the page that each of them comes from",
+      "so that": "he rings the right person before the letters to the neighbours are printed",
+      "app": "ci-openclaw",
+      "good": "Every date carries its page and the time at which it was read, two that clash are marked, and nothing has been sent or accepted."
+    },
+    {
+      "as": "Tilda, who takes over a house from a brother she does not meet",
+      "situation": "On the first of May she stands in the great room at two o’clock and does not know what has broken since August.",
+      "want": "what he has written about the house, room by room, the newest first",
+      "so that": "the first evening belongs to the pool and not to the boiler",
+      "app": "bookstack",
+      "good": "In three steps she finds the shutter, the boiler and the key to the pump, and nowhere on the page does it say who has read it."
+    },
+    {
+      "as": "Tilda, who paints from photographs",
+      "situation": "She photographs the healthy eye of everybody who comes, and every improvement to the picture ends up in somebody’s face.",
+      "want": "each picture kept exactly as the camera made it",
+      "so that": "a tired eye is given a tired neighbour",
+      "app": "immich",
+      "good": "A file that is taken out again is the same as the one that went in, and in the corner the small red vein is still there."
+    },
+    {
+      "as": "Halima, whose rounds are nobody’s business",
+      "situation": "She likes to see how much she has climbed, but her line runs past a cave where the seals have their young.",
+      "want": "the climbs added up, from files that she puts in herself",
+      "so that": "nobody can follow her there",
+      "app": "endurain",
+      "good": "After her files from one week have gone in she reads the climb as one figure, and no link to any outside service has been switched on."
+    },
+    {
+      "as": "Ansel, who shares a year with two people",
+      "situation": "Corin would like to have Easter, Tilda would like a week in September, and both have said it to the calendar and not to each other.",
+      "want": "both wishes in the year, in their own colours, beside the weeks as they are now",
+      "so that": "there is something to talk about on the telephone",
+      "app": "radicale",
+      "good": "In the house both telephones show the two weeks in the right colour, the old weeks are still there, and Halima’s pencil entries have not moved."
+    },
+    {
+      "as": "Ansel, with the pictures of three people who never came together",
+      "situation": "He is not looking for a face, he is looking for a chair, and for what stood around it.",
+      "want": "to search all the pictures for an armchair, whoever took them",
+      "so that": "he finds the one day on which nobody was expected",
+      "app": "immich",
+      "good": "The search for armchair brings up the picture with the two cups among the first fifty, with the day on which it was taken."
+    },
+    {
+      "as": "Corin, Tilda and Ansel, one signature each",
+      "situation": "The agreement for the path needs three names, and for once all three are sitting at one table.",
+      "want": "one sheet on which each of them signs in turn, on the same screen",
+      "so that": "none of them can wait for the other two any longer",
+      "app": "docuseal",
+      "good": "The finished sheet carries three names and three times on the same day, and a copy of it can be printed for Halima’s wall."
+    }
+  ]
+}

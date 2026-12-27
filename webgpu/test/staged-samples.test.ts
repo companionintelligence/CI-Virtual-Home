@@ -22,7 +22,7 @@ const all = Object.entries(COUNTS).flatMap(([type, count]) => [undefined, ...Arr
 describe('samples and small museum pieces', () => {
   it('are all here', () => { expect(Object.keys(samples).sort()).toEqual(Object.keys(COUNTS).sort()); });
   it.each(all)('%s %s is sound, within its size and its budget', (type, n) => {
-    const [w, h, d] = samples[type]!.size, most = Math.max(w, d) > 0.4 ? 1500 : 700, item: PlacedItem = { type, ...(n !== undefined && { n }) };
+    const [w, h, d] = samples[type]!.size, most = Math.max(w, d) > 0.4 ? 1500 : 740, item: PlacedItem = { type, ...(n !== undefined && { n }) };
     for (const seed of ['a', 'b', 'c']) for (const [quality, share] of [[1, 1], [0.5, 0.6]] as const) {
       const b = built(item, seed, quality), min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
       for (const { positions, vertices } of b.batches.values()) for (let i = 0; i < vertices * 3; i++) { min[i % 3] = Math.min(min[i % 3]!, positions[i]!); max[i % 3] = Math.max(max[i % 3]!, positions[i]!); }

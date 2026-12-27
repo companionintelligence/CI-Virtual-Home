@@ -1,4 +1,5 @@
 // Goes from home to home and back, and fails if the GPU holds more after the second round than after the first: node scripts/check-leaks.mjs [home]... [--tier=2] [--webgl]
+import './help.mjs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';

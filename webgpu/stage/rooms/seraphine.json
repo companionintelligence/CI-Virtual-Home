@@ -1,0 +1,13 @@
+{
+  "l2/Photo Archive": [
+    {"type":"writing-desk","at":[-7.5,5.05],"rot":180,"w":1.66,"color":"#926246"},
+    {"type":"wood-stool","at":[-7.53,4.27],"h":0.46},
+    {"type":"low-bookshelf","at":[-8.04,3.17],"w":1.42,"color":"#7a5440"},
+    {"type":"canvas-art","at":[-8.03,2.995],"w":1.28,"h":0.73,"y":1.5,"motif":"mountains"},
+    {"type":"cube-storage","at":[-5.44,5.18],"rot":180,"w":1.52},
+    {"type":"canvas-art","at":[-5.91,5.405],"rot":180,"w":0.69,"h":0.56,"y":1.57,"motif":"landscape"},
+    {"type":"canvas-art","at":[-5.06,5.405],"rot":180,"w":0.69,"h":0.56,"y":1.57,"motif":"sunset"},
+    {"type":"pendant-lamp","at":[-7.5,4.74],"y":2.53,"drop":0.55,"color":"#b87748"},
+    {"type":"runner-rug","at":[-5.23,4.13],"rot":90,"w":0.88,"d":2.2,"color":"#71847f"}
+  ]
+}

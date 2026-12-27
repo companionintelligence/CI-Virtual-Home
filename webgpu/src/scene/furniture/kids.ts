@@ -62,7 +62,11 @@ function bear(p: Piece, color: string): void {
   b.ellipsoid(p.paint({ finish: 'cotton', color: p.palette.accent }), [0, 0.261, 0.068], [0.011, 0.01, 0.008], { segments: 6 });
 }
 const FURS = ['#a06c3c', '#7d5332', '#c9a27c', '#d9c3a0'] as const;
-const teddy = (p: Piece): void => bear(p, p.item.color ?? varied(p, pick(p, FURS), 0.08));
+/** Listed with a size of its own it is that much smaller or bigger, all of it. */
+const teddy = (p: Piece): void => {
+  const { w, h, d } = p.item, k = Math.min(...[[w, 0.35], [h, 0.45], [d, 0.28]].map(([own, usual]) => (own ?? Infinity) / usual!)), sit = (): void => bear(p, p.item.color ?? varied(p, pick(p, FURS), 0.08));
+  if (k === Infinity) sit(); else p.b.place([0, 0, 0], 0, sit, { scale: k });
+};
 
 /** A plush rabbit from the chest up, looking out over the edge of a box; the origin is under its chin. */
 function rabbit(p: Piece): void {

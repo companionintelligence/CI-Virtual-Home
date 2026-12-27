@@ -6,7 +6,7 @@ import { roofTopAt } from '../roofs';
 import { OUTWARD, wallPoint } from '../walls';
 import { lineOf, num, outlineOf, type Entry, type Garden, type Hard, type Item } from './garden';
 import { Nursery, type Growth } from './nursery';
-import { area, box, centroid, clamp, cornersOf, difference, disc, gap, grownRect, knotted, lengthOf, lineDistance, mix, noisyLoop, offsetLine, offsetLoop, resample, scatter, segmentDistance, smoothLine, smoothLoop, tensionOf, toward, unlooped, wobble, wound, type Outline } from './shapes';
+import { area, box, centroid, clamp, cornersOf, difference, disc, gap, grownRect, knotted, lengthOf, lineDistance, mix, nearer, noisyLoop, offsetLine, offsetLoop, resample, scatter, segmentDistance, smoothLine, smoothLoop, tensionOf, toward, unlooped, wobble, wound, type Outline } from './shapes';
 import { beddingOf, Field, heap, pot, potFinish, rim, type Rim } from './soil';
 import { boulder } from './water';
 import type { World } from './world';
@@ -20,11 +20,11 @@ interface Kind { species: SpeciesName | 'rock'; weight: number; size?: Growth }
 interface Blend { back: readonly Kind[]; mid: readonly Kind[]; front: readonly Kind[]; fill: readonly Kind[]; trees: readonly Kind[]; bloom?: readonly string[] | undefined }
 /** A bed to fill. `tall` runs from 0 where its plants are lowest to 1 where they are tallest. */
 interface Plot {
-  i: number; outline: Outline; /** Top of the soil, and the ground around it. */ y: number; ground: number; tall: (x: number, z: number) => number; blend: Blend; layers: number; density: number; bloom: readonly string[] | null;
+  i: number; outline: Outline; /** Top of the soil, and the ground around it. */ y: number; ground: number; /** It follows the ground of a slope, and both are heights over that. */ lies: boolean; tall: (x: number, z: number) => number; blend: Blend; layers: number; density: number; bloom: readonly string[] | null;
   /** Color of what covers the soil, or null for none. */ tone: string | null; rim: Rim | null; on: 'ground' | 'paving'; kind: 'bed' | 'meadow' | 'grove'; item: Item; random: Random;
 }
 /** Dug or covered ground that joins up where plantings meet. */
-interface Patch { y: number; tone: string; on: 'ground' | 'paving'; rim: Rim | null; ground: number; shapes: Outline[] }
+interface Patch { /** Over the ground of a slope. */ lies: boolean; y: number; tone: string; on: 'ground' | 'paving'; rim: Rim | null; ground: number; shapes: Outline[] }
 
 type Style = keyof typeof MIXES;
 const MULCH: Readonly<Record<Style, string>> = { cottage: '#42372e', modern: '#2f2b28', formal: '#2f2b28', mediterranean: '#b9ad98', desert: '#c2b39a', woodland: '#3a3028', tropical: '#3a3028', meadow: '#4a3f33' };
@@ -50,6 +50,8 @@ function grate(b: MeshBuilder, zone: Zone, [x, z]: Vec2, y: number): void {
 }
 
 const kindsOf = (layer: readonly (readonly [SpeciesName, number])[]): Kind[] => layer.map(([species, weight]) => ({ species, weight }));
+/** What stays low enough to leave the stones of a rockery in sight. */
+const lowOf = (kinds: readonly Kind[]): readonly Kind[] => { const low = kinds.filter((k) => heightOf(k) < 0.75); return low.length > 0 ? low : kinds; };
 const widthOf = ({ species, size }: Kind): number => (species === 'rock' ? 0.3 : size?.radius ?? speciesInfo(species).spread / 2);
 const heightOf = ({ species, size }: Kind): number => (species === 'rock' ? 0.25 : size?.height ?? speciesInfo(species).height);
 /** Seeded points of a circle, spread evenly. */
@@ -128,7 +130,7 @@ export class Planting {
     for (const plot of this.plots) this.fill(plot);
     for (const t of this.troughs) if (!t.planted) t.fill?.(this.nursery);
     this.slopes();
-    for (const { outline, y, tone } of g.beds) this.patch(y, 'ground', tone ?? MULCH[this.style]).shapes.push(outline);
+    for (const { outline, y, tone, lies } of g.beds) this.patch(y, 'ground', tone ?? MULCH[this.style], undefined, lies).shapes.push(outline);
     this.dig();
     this.strew();
     this.sow();
@@ -150,19 +152,19 @@ export class Planting {
 
   /** Shrubs of differing heights before a tall hedge that fills the view from a window. */
   private screens(): void {
-    const { g, nursery } = this, windows = g.house.holes.filter((h) => h.kind !== 'garage' && !h.beyond && h.run.level.floor - g.grade < 1.5).map((h) => ({ half: h.w / 2, at: wallPoint(h.run, h.at, 0, WALL_OUT), out: OUTWARD[h.run.side] }));
+    const { g, nursery } = this, windows = g.house.holes.filter((h) => { if (h.kind === 'garage' || h.beyond) return false; const [x, , z] = wallPoint(h.run, h.at, 0, 1); return g.aboveAt(h.run.level.floor, x, z) < 1.5; }).map((h) => ({ half: h.w / 2, at: wallPoint(h.run, h.at, 0, WALL_OUT), out: OUTWARD[h.run.side] }));
     for (const { item, i } of g.entries) {
       const h = item.h ?? 1, half = (item.w ?? 0.6) / 2;
       if (item.type !== 'hedge' || h < 1.5) continue;
-      const random = g.random(i, ':screen'), line = resample(lineOf(item), 0.7), kinds = kindsOf([['viburnum', 3], ['laurel', 3], ['hydrangea', 2], ['rhododendron', 2]]), bed = this.patch(g.groundAt(...line[0]!), 'ground', MULCH[this.style]);
+      const random = g.random(i, ':screen'), line = resample(lineOf(item), 0.7), kinds = kindsOf([['viburnum', 3], ['laurel', 3], ['hydrangea', 2], ['rhododendron', 2]]), bed = this.ground(...line[0]!, g.groundAt(...line[0]!));
       let before: Vec2 | null = null;
       line.forEach((p, k) => {
         const q = line[k + 1] ?? p, o = k + 1 < line.length ? p : line[k - 1] ?? p, l = gap(o, q) || 1, left: Vec2 = [-(q[1] - o[1]) / l, (q[0] - o[0]) / l];
         const pane = windows.find(({ at, out, half: w }) => { const dx = p[0] - at[0], dz = p[1] - at[2], ahead = dx * out[0] + dz * out[2]; return ahead > 1 && ahead < 7 && Math.abs(dx * out[2] - dz * out[0]) < w + ahead * 0.6; }), side = pane && Math.sign((pane.at[0] - p[0]) * left[0] + (pane.at[2] - p[1]) * left[1]);
-        const spot = !side ? undefined : [0.42, 0.34, 0.26].map((off): Vec2 => [p[0] + left[0] * side * (half + off), p[1] + left[1] * side * (half + off)]).find(([x, z]) => g.room(x, z, 0.22, (hard) => hard.i === i) >= 0.22 && Math.abs(g.groundAt(x, z) - bed.y) < 0.02 && !nursery.shaded(x, z, 0.5) && !this.plots.some((plot) => insideOutline(plot.outline, x, z)));
+        const spot = !side ? undefined : [0.42, 0.34, 0.26].map((off): Vec2 => [p[0] + left[0] * side * (half + off), p[1] + left[1] * side * (half + off)]).find(([x, z]) => g.room(x, z, 0.22, (hard) => hard.i === i) >= 0.22 && (bed.lies ? g.slopes(x, z, g.groundAt(x, z)) : Math.abs(g.groundAt(x, z) - bed.y) < 0.02) && !nursery.shaded(x, z, 0.5) && !this.plots.some((plot) => insideOutline(plot.outline, x, z)));
         if (!spot) { before = null; return; }
         const kind = pick(kinds, random());
-        if (kind.species === 'rock' || !nursery.grow(kind.species, ...spot, bed.y, random, { height: h * (0.34 + random() * 0.36), radius: 0.4 + random() * 0.16 })) return;
+        if (kind.species === 'rock' || !nursery.grow(kind.species, ...spot, this.rise(bed, ...spot), random, { height: h * (0.34 + random() * 0.36), radius: 0.4 + random() * 0.16 })) return;
         bed.shapes.push(before ? hull([...disc(before, 0.36, 0.36, 10), ...disc(spot, 0.36, 0.36, 10)]) : disc(spot, 0.36, 0.36, 12));
         before = spot;
       });
@@ -170,22 +172,27 @@ export class Planting {
   }
 
   /** The bed that soil of one kind at one height belongs to. */
-  private patch(y: number, on: 'ground' | 'paving', tone: string, own?: { key: string; rim: Rim | null; ground: number }): Patch {
-    const key = own ? own.key : `${y.toFixed(2)} ${on} ${tone}`, known = this.patches.get(key);
+  private patch(y: number, on: 'ground' | 'paving', tone: string, own?: { key: string; rim: Rim | null; ground: number }, lies = false): Patch {
+    const key = `${own ? own.key : `${y.toFixed(2)} ${on} ${tone}`}${lies ? ' lies' : ''}`, known = this.patches.get(key);
     if (known) return known;
-    const made: Patch = { y, tone, on, rim: own?.rim ?? (on === 'paving' ? { color: '#8f887c', h: 0.03, w: 0.07 } : null), ground: own?.ground ?? y, shapes: [] };
+    const made: Patch = { lies, y, tone, on, rim: own?.rim ?? (on === 'paving' ? { color: '#8f887c', h: 0.03, w: 0.07 } : null), ground: own?.ground ?? y, shapes: [] };
     this.patches.set(key, made);
     return made;
   }
+
+  /** The bed that the usual soil at a place on the ground belongs to: on a slope one for all of it, which follows the ground. */
+  private ground(x: number, z: number, y: number): Patch { const lies = this.g.slopes(x, z, y); return this.patch(lies ? 0 : y, 'ground', MULCH[this.style], undefined, lies); }
+  /** Height of the soil of a bed at a point. */
+  private rise({ y, lies }: Pick<Plot, 'y' | 'lies'>, x: number, z: number): number { return lies ? y + this.g.house.landAt(x, z) : y; }
 
   /** What a spot is made of, and its height. */
   private footing(x: number, z: number, want: number | undefined): { y: number; on: Footing; trough?: Trough } {
     const { g } = this, height = want === undefined ? undefined : g.up(want), trough = this.troughs.find((t) => insideOutline(t.outline, x, z) && (height === undefined ? t.y - g.standAt(x, z) < 1.2 : Math.abs(height - t.y) < 0.62));
     if (trough) return { y: trough.y, on: 'soil', trough };
-    const plot = this.plots.find((p) => p.kind !== 'meadow' && insideOutline(p.outline, x, z) && (height === undefined || Math.abs(height - p.y) < 0.45));
-    if (plot) return { y: plot.y, on: 'soil' };
-    const y = g.standAt(x, z, want), floor = g.tops.some((t) => t.kind !== 'terrace' && Math.abs(t.y - y) < 0.03 && insideOutline(t.outline, x, z)), laid = g.paved.some((p) => Math.abs(p.y - y) < 0.02 && insideOutline(p.outline, x, z));
-    const flat = floor || laid || want !== undefined || y > g.grade + 0.02 || g.hard.some((h) => h.kind === 'water' && insideOutline(h.outline, x, z));
+    const plot = this.plots.find((p) => p.kind !== 'meadow' && insideOutline(p.outline, x, z) && (height === undefined || Math.abs(height - this.rise(p, x, z)) < 0.45));
+    if (plot) return { y: this.rise(plot, x, z), on: 'soil' };
+    const y = g.standAt(x, z, want), floor = g.tops.some((t) => t.kind !== 'terrace' && Math.abs(t.y - y) < 0.03 && insideOutline(t.outline, x, z)), laid = g.paved.some((p) => Math.abs(p.y + (p.lies ? g.house.landAt(x, z) : 0) - y) < 0.02 && insideOutline(p.outline, x, z));
+    const flat = floor || laid || want !== undefined || y > g.house.landAt(x, z) + 0.02 || g.hard.some((h) => h.kind === 'water' && insideOutline(h.outline, x, z));
     return { y: flat ? y : this.world.ground(x, z), on: floor ? 'floor' : laid ? 'paving' : 'ground' };
   }
   /** Ground that keeps a plant with this footing out. */
@@ -194,14 +201,14 @@ export class Planting {
   /** The nearest spot to a point where a plant has room for its foot, with the same thing under it. */
   private spot(x: number, z: number, need: number, want: number | undefined): { x: number; z: number; y: number; on: Footing; trough?: Trough } | null {
     const { g, world } = this, here = this.footing(x, z, want);
-    if (here.on === 'soil' || here.y - g.grade > 1.3) return { x, z, ...here };
+    if (here.on === 'soil' || g.aboveAt(here.y, x, z) > 1.3) return { x, z, ...here };
     const skip = this.barring(here.on), fits = (px: number, pz: number, r: number, kerbs = true): boolean => g.room(px, pz, r, skip) >= r && !world.wet([px, pz], 0.1) && !(kerbs && this.plots.some((p) => p.rim && distanceToOutline(p.outline, px, pz) < p.rim.w + r));
     if (fits(x, z, need)) return { x, z, ...here };
     for (const share of [1, 0.5]) for (let d = 0.12; d < 3.2; d += 0.14) for (let k = 0, n = Math.round(8 + d * 8); k < n; k++) {
       const a = (k + (Math.round(d / 0.14) % 2) / 2) / n * 2 * Math.PI, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
       if (!g.onLot(px, pz, 0.15) || !fits(px, pz, need * share, share === 1)) continue;
       const there = this.footing(px, pz, want);
-      if (Math.abs(there.y - here.y) < 0.3) return { x: px, z: pz, ...there };
+      if (Math.abs(g.aboveAt(there.y, px, pz) - g.aboveAt(here.y, x, z)) < 0.3 && (!g.house.land || Math.abs(there.y - here.y) < 0.3 + d * 0.6)) return { x: px, z: pz, ...there };
     }
     return null;
   }
@@ -210,7 +217,7 @@ export class Planting {
     const { g } = this, r = item.r ?? 0.4, at = item.at ?? [0, 0], [x, z] = this.beside([at[0], at[1]], 0.9, (px, pz) => Math.min(0, ...this.troughs.map((t) => distanceToOutline(t.outline, px, pz) - r * 0.85))), y = item.y === undefined ? this.footing(x, z, undefined).y : g.standAt(x, z, item.y);
     boulder(g.b, g.house.yardAt(x, z), [x, z], y, r, g.random(i), item.color);
     this.nursery.claim(x, z, r * 0.9);
-    if (y - g.grade < 0.3) g.bare.push(disc([x, z], r * 0.8, r * 0.8, 10));
+    if (g.aboveAt(y, x, z) < 0.3) g.bare.push(disc([x, z], r * 0.8, r * 0.8, 10));
   }
 
   /** The nearest place to a point, at most `reach` metres away, where `room` is largest. */
@@ -229,21 +236,21 @@ export class Planting {
   private singles(): void {
     const { g, nursery } = this, placed: { x: number; z: number; r: number; y: number; on: Footing; tree: boolean; bowl: Item | undefined; grow: (x: number, z: number, y: number, inPot: number) => void; random: Random }[] = [];
     for (const entry of g.entries) {
-      const { item, i } = entry, random = g.random(i), [x, z] = this.carried(item), bowl = this.bowlFor(entry)?.item, wide = item.r ?? 0.5, by = bowl ? this.beside([x, z], 0.3, (px, pz) => Math.min(wide, nursery.wallGap(px, pz, g.grade, g.grade + 1.5))) : null, own = by ? { x: by[0], z: by[1], y: this.footing(by[0], by[1], undefined).y, on: 'floor' as const } : null;
+      const { item, i } = entry, random = g.random(i), [x, z] = this.carried(item), bowl = this.bowlFor(entry)?.item, wide = item.r ?? 0.5, by = bowl ? this.beside([x, z], 0.3, (px, pz) => Math.min(wide, nursery.wallGap(px, pz, g.house.landAt(px, pz), g.house.landAt(px, pz) + 1.5))) : null, own = by ? { x: by[0], z: by[1], y: this.footing(by[0], by[1], undefined).y, on: 'floor' as const } : null;
       const one = (species: SpeciesName, tree: boolean, r: number, growth: Growth): void => {
         const at: ReturnType<Planting['spot']> = own ?? this.spot(...(tree && item.y === undefined ? this.world.aside([x, z], r) : [x, z] as const), tree ? 0.28 : Math.min(0.3, r * 0.6), item.y);
         if (!at) { g.problem(`${item.type} ${i} has nowhere to grow`); return; }
         if (at.trough) at.trough.planted = true;
-        // A tree set close to a wall stands off it as far as its crown needs, when the garden has the room.
-        const base = tree && !this.welled(x, z) ? this.offStone(this.stoodOff(at, r, growth.height ?? speciesInfo(species).height), at.on) : at;
+        // A tree set close to a wall stands off it as far as its crown needs, when the garden has the room. An old oak stays: the house was built around it, and a limb of it may go in.
+        const base = species === 'old-oak' ? at : tree && !this.welled(x, z) ? this.offStone(this.stoodOff(at, r, growth.height ?? speciesInfo(species).height), at.on) : at;
         placed.push({ ...base, r: tree ? clamp(0.32 + (growth.height ?? 5) * 0.035, 0.4, 0.72) : Math.min(r + 0.1, 1.1), y: at.y, on: at.on, tree, bowl, random, grow: (px, pz, y) => { if (!nursery.grow(species, px, pz, y, random, growth, true)) g.problem(`${item.type} ${i} has no room`); } });
       };
       if (item.type === 'tree' || item.type === 'cypress' || item.type === 'palm') {
         const name = item.type === 'tree' ? (item.species as string | undefined) ?? 'shade' : item.type, known = speciesFor(name, 'tree');
         if (!known) { g.problem(`no tree is called ${name}`); continue; }
         // Where a tree comes up through a deck beside the house, only one that carries its crown above the roof has room.
-        const { species, ...paint } = colored(this.welled(x, z) ? 'pine' : known, item.color), info = speciesInfo(species), usual = item.type === 'cypress' ? 4.2 : item.type === 'palm' ? 6 : info.height, h = Math.max((item.h ?? usual) * (item.jitter === false || item.h !== undefined ? 1 : 0.9 + random() * 0.2), this.welled(x, z) ? nursery.overRoof(x, z) : 0), spread = num(item.spread) ?? 1;
-        one(species, true, info.spread / 2 * h / info.height * spread, { height: h, spread, ...paint });
+        const { species, ...paint } = colored(this.welled(x, z) && known !== 'old-oak' ? 'pine' : known, item.color), info = speciesInfo(species), usual = item.type === 'cypress' ? 4.2 : item.type === 'palm' ? 6 : info.height, h = Math.max((item.h ?? usual) * (item.jitter === false || item.h !== undefined ? 1 : 0.9 + random() * 0.2), this.welled(x, z) && known !== 'old-oak' ? nursery.overRoof(x, z) : 0), spread = num(item.spread) ?? 1;
+        one(species, true, info.spread / 2 * h / info.height * spread, { height: h, spread, ...(species === 'wind-palm' ? { lean: (item.rot ?? 90) + (random() - 0.5) * 16 } : {}), ...paint });
       } else if (item.type === 'shrub' || item.type === 'cactus') {
         const name = item.type === 'cactus' ? 'cactus' : item.form ?? 'mound', known = speciesFor(name, 'shrub');
         if (!known) { g.problem(`no shrub is called ${name}`); continue; }
@@ -265,7 +272,7 @@ export class Planting {
     }
     for (const s of placed) {
       if (s.on === 'soil') { s.grow(s.x, s.z, s.y, 0); continue; }
-      const beside = placed.filter((o) => o !== s && o.on === s.on && Math.abs(o.y - s.y) < 0.05 && gap([o.x, o.z], [s.x, s.z]) < o.r + s.r + (s.on === 'paving' ? 0.3 : 0.55));
+      const beside = placed.filter((o) => o !== s && o.on === s.on && (Math.abs(o.y - s.y) < 0.05 || (g.slopes(o.x, o.z, o.y) && g.slopes(s.x, s.z, s.y))) && gap([o.x, o.z], [s.x, s.z]) < o.r + s.r + (s.on === 'paving' ? 0.3 : 0.55));
       if (s.on === 'floor' || (s.on === 'paving' && !s.tree && beside.length === 0)) {
         // Off the ground, and alone on a terrace, plants stand in pots.
         const r = s.bowl ? (s.bowl.r ?? 0.4) * 1.08 : clamp(s.tree ? 0.36 : s.r * 0.62, 0.13, 0.42), h = r * (s.bowl ? 1.1 : s.tree ? 1.5 : 1.25 + s.random() * 0.35), made = s.bowl ? { finish: 'concrete' as const, color: s.bowl.color ?? '#a39b8d' } : this.pots[Math.floor(s.random() * this.pots.length)]!;
@@ -276,7 +283,7 @@ export class Planting {
       s.grow(s.x, s.z, s.y, 0);
       if (this.wild && s.on === 'ground') continue;
       if (s.on === 'paving' && s.tree && beside.length === 0) { grate(g.b, g.house.yardAt(s.x, s.z), [s.x, s.z], s.y); continue; }
-      const bed = this.patch(s.y, s.on === 'paving' ? 'paving' : 'ground', MULCH[this.style]);
+      const bed = s.on === 'paving' ? this.patch(s.y, 'paving', MULCH[this.style]) : this.ground(s.x, s.z, s.y);
       bed.shapes.push(disc([s.x, s.z], s.r, s.r, 18));
       for (const o of beside) if (o.x > s.x || (o.x === s.x && o.z > s.z)) bed.shapes.push(hull([...disc([s.x, s.z], s.r * 0.85, s.r * 0.85, 14), ...disc([o.x, o.z], o.r * 0.85, o.r * 0.85, 14)]));
     }
@@ -296,7 +303,7 @@ export class Planting {
     if (room >= r || at.on === 'soil' || at.on === 'floor') return best;
     for (let d = 0.2; d <= 1.4 && room < r; d += 0.2) for (let k = 0; k < 16; k++) {
       const x = at.x + Math.cos(k / 8 * Math.PI) * d, z = at.z + Math.sin(k / 8 * Math.PI) * d, wide = clear(x, z);
-      if (wide > room + 0.12 && g.onLot(x, z, 0.4) && g.room(x, z, 0.3, skip) >= 0.3 && !world.wet([x, z], 0.3) && Math.abs(this.footing(x, z, undefined).y - at.y) < 0.05) { best = { x, z }; room = wide; }
+      if (wide > room + 0.12 && g.onLot(x, z, 0.4) && g.room(x, z, 0.3, skip) >= 0.3 && !world.wet([x, z], 0.3) && Math.abs(g.aboveAt(this.footing(x, z, undefined).y, x, z) - g.aboveAt(at.y, at.x, at.z)) < 0.05) { best = { x, z }; room = wide; }
     }
     return best;
   }
@@ -332,14 +339,14 @@ export class Planting {
   private bed(entry: Entry): void {
     const { g } = this, { item, i } = entry, whole = wound(outlineOf(item)), [cx, cz] = centroid(whole), ground = g.standAt(cx, cz, item.y), random = g.random(i), plants = typeof item.plants === 'string' ? item.plants : 'mixed', { tone } = this.blendOf(undefined, i), context = this.blendOf(undefined, i).blend;
     // Up on a roof the soil needs a box of its own.
-    const high = ground - g.grade > 1.3, edge = item.edge as { color?: string; h?: number; w?: number } | string | undefined, own = typeof edge === 'object' ? edge : {}, kerb: Rim | null = high ? { color: own.color ?? '#77736b', h: 0.36, w: 0.07 } : edge === 'none' || edge === false as unknown ? null : { color: own.color ?? '#9b958a', h: own.h ?? 0.02, w: own.w ?? 0.1 };
+    const lies = g.slopes(cx, cz, ground), high = g.aboveAt(ground, cx, cz) > 1.3, edge = item.edge as { color?: string; h?: number; w?: number } | string | undefined, own = typeof edge === 'object' ? edge : {}, kerb: Rim | null = high ? { color: own.color ?? '#77736b', h: 0.36, w: 0.07 } : edge === 'none' || edge === false as unknown ? null : { color: own.color ?? '#9b958a', h: own.h ?? 0.02, w: own.w ?? 0.1 };
     const floors = kindsOf([['zinnia', 2], ['daisy', 2], ['lavender', 1], ['tulip', 1]]), shrubs = context.back.concat(context.mid).filter((k) => k.species !== 'rock' && speciesInfo(k.species).kind === 'shrub');
     const blooms: Kind[] = [0, 1].map(() => pick(floors, random())), grasses = kindsOf([['fountain-grass', 2], ['miscanthus', 1], ['fescue', 1]]), low = context.fill;
     const blend: Blend = plants === 'flowers' ? { ...context, back: blooms, mid: blooms, front: blooms, fill: blooms } : plants === 'shrubs' ? { ...context, back: shrubs, mid: [...shrubs, { species: 'fountain-grass', weight: 1 }], front: [...shrubs.filter((k) => heightOf(k) < 1), ...low], fill: low }
       : plants === 'grass' ? { ...context, back: grasses, mid: grasses, front: kindsOf([['fescue', 3], ['daisy', 1]]), fill: kindsOf([['fescue', 2], ['sedum', 1]]) } : context;
     const regions = difference(whole, high ? this.rooms(ground) : g.hard.filter((h) => h.kind === 'house' || h.kind === 'path' || h.kind === 'steps' || h.kind === 'water').map((h) => h.outline)).filter((r) => area(r.outline) > 0.08), raised = kerb && kerb.h > 0.16 ? kerb.h - 0.05 : 0;
     if (regions.length === 0) { g.problem(`bed ${i} lies under something else`); return; }
-    for (const { outline } of regions) this.plots.push({ i, outline, y: ground + raised, ground, tall: this.rising(outline), blend, layers: Math.min(box(outline).w, box(outline).d) < 0.9 ? 1 : 3, density: (num(item.density) ?? 1.2) / 1.2, bloom: item.color ? [item.color] : null, tone: item.mulch === 'none' ? EARTH : tone, rim: kerb, on: 'ground', kind: 'bed', item, random });
+    for (const { outline } of regions) this.plots.push({ i, outline, y: (lies ? 0 : ground) + raised, ground: lies ? 0 : ground, lies, tall: this.rising(outline), blend, layers: Math.min(box(outline).w, box(outline).d) < 0.9 ? 1 : 3, density: (num(item.density) ?? 1.2) / 1.2, bloom: item.color ? [item.color] : null, tone: item.mulch === 'none' ? EARTH : tone, rim: kerb, on: 'ground', kind: 'bed', item, random });
   }
 
   /** The outlines of the rooms that stand at some height above the ground. */
@@ -349,7 +356,7 @@ export class Planting {
   private rising(outline: Outline): (x: number, z: number) => number {
     const { g } = this, open: [Vec2, Vec2][] = [], closed: [Vec2, Vec2][] = [], n = outline.length;
     outline.forEach((a, k) => { const c = outline[(k + 1) % n]!, m = toward(a, c, 0.5); (g.room(m[0], m[1], 0.5, (h) => h.kind !== 'house' && h.kind !== 'wall') < 0.5 || !g.onLot(m[0], m[1], 0.4) ? closed : open).push([a, c]); });
-    const near = (edges: readonly [Vec2, Vec2][], x: number, z: number): number => edges.reduce((d, [a, c]) => Math.min(d, segmentDistance(x, z, a, c)), 99), half = Math.max(0.3, 0.85 * Math.abs(area(outline)) / lengthOf(outline, true) * 2);
+    const near = (edges: readonly [Vec2, Vec2][], x: number, z: number): number => edges.reduce((d, [a, c]) => nearer(d, x, z, a, c), 99), half = Math.max(0.3, 0.85 * Math.abs(area(outline)) / lengthOf(outline, true) * 2);
     if (open.length === 0) return () => 0.6;
     return closed.length === 0 ? (x, z) => clamp(near(open, x, z) / half) : (x, z) => { const a = near(open, x, z), c = near(closed, x, z); return a / (a + c + 1e-6); };
   }
@@ -358,7 +365,7 @@ export class Planting {
     const { g } = this, { item, i } = entry, kind = item.kind ?? 'border', random = g.random(i, `:planting${item.seed ?? ''}`), shape = g.random(i, ':outline'), { blend, tone } = this.blendOf(item.mix, i), layers = clamp(Math.round(num(item.layers) ?? 3), 1, 3), density = clamp(num(item.density) ?? 1, 0.3, 3);
     const edge = item.edge as { color?: string; h?: number; w?: number } | string | undefined, kerb: Rim | null = typeof edge === 'object' ? { color: edge.color ?? '#9b958a', h: edge.h ?? 0.08, w: edge.w ?? 0.1 } : null, raised = kerb && kerb.h > 0.16 ? kerb.h - 0.05 : 0;
     const bloom = Array.isArray(item.bloom) && item.bloom.length > 0 ? item.bloom as string[] : null, soil = item.mulch === 'none' ? EARTH : typeof item.mulch === 'string' && item.mulch.startsWith('#') ? item.mulch : tone;
-    const add = (outline: Outline, tall: Plot['tall'], what: Plot['kind'], y: number, on: Plot['on'], deep: number): void => { this.plots.push({ i, outline, y: y + raised, ground: y, tall, blend, layers: deep < 0.75 ? Math.min(layers, 2) : layers, density, bloom, tone: what === 'meadow' || (item.mulch === 'none' && this.wild) ? null : soil, rim: kerb, on, kind: what, item, random }); };
+    const add = (outline: Outline, tall: Plot['tall'], what: Plot['kind'], y: number, on: Plot['on'], deep: number): void => { const [cx, cz] = centroid(outline), lies = on === 'ground' && g.slopes(cx, cz, g.groundAt(cx, cz)) && Math.abs(y - g.groundAt(cx, cz)) < 1.5, base = lies ? 0 : y; this.plots.push({ i, outline, y: base + raised, ground: base, lies, tall, blend, layers: deep < 0.75 ? Math.min(layers, 2) : layers, density, bloom, tone: what === 'meadow' || (item.mulch === 'none' && this.wild) ? null : soil, rim: kerb, on, kind: what, item, random }); };
     if (item.poly && item.poly.length > 2 && (kind === 'meadow' || kind === 'grove' || !item.along)) {
       const tension = tensionOf(item.smooth ?? true), whole = wound(tension === null ? outlineOf(item) : noisyLoop(smoothLoop(item.poly.map(([x, z]): Vec2 => [x, z]), tension, 0.3), shape, kind === 'meadow' ? 0.18 : 0.25, 3.5, 0.3)), { x, z, w, d } = g.lot;
       const inside = [[x + 0.06, z + 0.06], [x + w - 0.06, z + 0.06], [x + w - 0.06, z + d - 0.06], [x + 0.06, z + d - 0.06]] as Outline, clipped = whole.map(([px, pz]): Vec2 => [clamp(px, inside[0]![0], inside[2]![0]), clamp(pz, inside[0]![1], inside[2]![1])]);
@@ -376,7 +383,7 @@ export class Planting {
       // A wall or fence that the line runs along stands at the bed's back.
       const behind = new Set(g.hard.filter((h) => h.kind === 'wall' && base.filter((p) => distanceToOutline(h.outline, p[0], p[1]) < 0.12).length * 0.25 > Math.min(base.length * 0.08, Math.max(h.around.w, h.around.d) * 0.5)));
       const skip = (h: Hard): boolean => h === own || h.kind === 'object' || behind.has(h) || (laid && (h.kind === 'paving' || h.kind === 'terrace'));
-      const blocked = (x: number, z: number): boolean => !g.onLot(x, z, 0.05) || g.room(x, z, 0.06, (h) => skip(h) || h.kind === 'wall') < 0.05 || !g.free(x, z, 0, skip) || this.world.wet([x, z], 0.1) || Math.abs(g.groundAt(x, z) - (laid ? g.groundAt(mid[0], mid[1]) : y)) > 0.06;
+      const blocked = (x: number, z: number): boolean => !g.onLot(x, z, 0.05) || g.room(x, z, 0.06, (h) => skip(h) || h.kind === 'wall') < 0.05 || !g.free(x, z, 0, skip) || this.world.wet([x, z], 0.1) || (!laid && g.slopes(...mid, y) ? !g.slopes(x, z, g.groundAt(x, z)) : Math.abs(g.groundAt(x, z) - (laid ? g.groundAt(mid[0], mid[1]) : y)) > 0.06);
       for (const s of strips(base, into, (along) => depth * (0.82 + swing * sway(along + base[0]![0] + base[0]![1])), tall, wall ? 0.42 : behind.size > 0 ? 0.25 : 0, blocked, least * share)) { add(s.outline, s.tall, 'bed', y, laid ? 'paving' : 'ground', depth); planted++; }
     }
     if (planted === 0) g.problem(`planting ${i} has no open ground`);
@@ -398,7 +405,7 @@ export class Planting {
     const beside = (line: Outline, away: number, side: 1 | -1, tall: 'base' | 'far', own?: Hard): ReturnType<Planting['lines']>[number] => { const base = away === 0 ? line : offsetLine(line, away * side), next = offsetLine(line, away * side + side); return { base, into: base.map((p, k): Vec2 => { const q = next[k]!, l = gap(p, q) || 1; return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }), tall, wall: false, own, least: 1.2 }; };
     if (kind === 'foundation' || where.startsWith('facade')) {
       const sides = !where || ref === 'all' ? (where ? ['S', 'N', 'E', 'W'] : ['S']) : ref.split(',').map((s) => s.trim().toUpperCase());
-      return g.house.runs.filter((r) => sides.includes(r.side) && r.level.floor - g.grade < 1.5 && r.level.floor - g.grade > -0.6).flatMap((r) => {
+      return g.house.runs.filter((r) => sides.includes(r.side) && ((over) => over < 1.5 && over > -0.6)(g.aboveAt(r.level.floor, ...((p): [number, number] => [p[0], p[2]])(wallPoint(r, (r.from + r.to) / 2, 0, 0.6))))).flatMap((r) => {
         const [ox, , oz] = OUTWARD[r.side], out: Vec2 = [ox, oz], level = r.side === 'N' || r.side === 'S', line = r.line + (out[0] + out[1]) * 0.18, ends: [Vec2, Vec2] = level ? [[r.from, line], [r.to, line]] : [[line, r.from], [line, r.to]], base = resample(ends, 0.25);
         return base.length < 3 ? [] : [{ base, into: base.map((): Vec2 => [out[0], out[1]]), tall: 'base' as const, wall: true, least: 0.9 }];
       });
@@ -424,17 +431,18 @@ export class Planting {
 
   /** Plants a bed: its tallest first, then the ground between them. */
   private fill(plot: Plot): void {
-    const { g, nursery } = this, { outline, y, blend, random, kind, density } = plot, around = grownRect(box(outline), 0.1), blooms = new Map<string, string | undefined>(), size = Math.abs(area(outline));
+    const { g, nursery } = this, { outline, blend, random, kind, density } = plot, around = grownRect(box(outline), 0.1), blooms = new Map<string, string | undefined>(), size = Math.abs(area(outline));
     const palette = plot.bloom ?? blend.bloom ?? [], kin = (s: SpeciesName): SpeciesName => (palette.length > 0 && !palette.some((c) => bears(s, c)) ? flowering(s, palette[0]!) : s);
     // Each species flowers in one of the bed's colors, if it has any of them.
     const bloomOf = (s: SpeciesName): string | undefined => { if (!blooms.has(s)) { const usual = speciesInfo(s).bloom, own = palette.filter((c) => bears(s, c)), list = own.length > 0 ? own : usual; blooms.set(s, list && usual ? list[(Math.floor(random() * list.length) + blooms.size) % list.length] : undefined); } return blooms.get(s); };
     const put = (k: Kind, x: number, z: number, low = 1): void => {
+      const y = this.rise(plot, x, z);
       if (k.species === 'rock') { const r = 0.16 + random() * 0.2; boulder(g.b, g.house.yardAt(x, z), [x, z], y, r, random, undefined, 0.8); nursery.claim(x, z, r); return; }
       const species = kin(k.species), info = speciesInfo(species), own = k.size, edge = lineDistance(x, z, outline, true) + 0.16, height = (own?.height ?? info.height) * (0.86 + random() * 0.28) * low, r = Math.min(edge, (own?.radius ?? info.spread / 2) * (0.88 + random() * 0.24) * (0.4 + low * 0.6));
       nursery.grow(species, x, z, y, random, { height: Math.min(height, r * 6 + 0.3), radius: r, bloom: bloomOf(species) });
     };
     // Where a path, a wall or the frame of another bed cuts into a bed, its rim lies inside the bed.
-    const kerb = plot.rim ? plot.rim.w + 0.06 : 0, frames = this.plots.filter((o) => o.i !== plot.i && o.rim && o.on === 'ground' && Math.abs(o.ground - plot.ground) < 0.06), clear = (x: number, z: number): boolean => !frames.some((o) => distanceToOutline(o.outline, x, z) < o.rim!.w + 0.03) && (kerb === 0 || g.room(x, z, kerb, (h) => h.kind === 'object' || h.kind === 'wall' || h.kind === 'door' || h.kind === 'edge' || h.kind === 'terrace' || h.kind === 'deck') >= kerb);
+    const kerb = plot.rim ? plot.rim.w + 0.06 : 0, frames = this.plots.filter((o) => o.i !== plot.i && o.rim && o.on === 'ground' && o.lies === plot.lies && Math.abs(o.ground - plot.ground) < 0.06), clear = (x: number, z: number): boolean => !frames.some((o) => distanceToOutline(o.outline, x, z) < o.rim!.w + 0.03) && (kerb === 0 || g.room(x, z, kerb, (h) => h.kind === 'object' || h.kind === 'wall' || h.kind === 'door' || h.kind === 'edge' || h.kind === 'terrace' || h.kind === 'deck') >= kerb);
     const open = (margin: number) => (x: number, z: number): boolean => insideOutline(outline, x, z) && lineDistance(x, z, outline, true) > margin && (kind === 'bed' ? clear(x, z) : g.free(x, z, 0.05, (h) => h.kind === 'object'));
     if (kind === 'meadow') {
       const all = [...blend.back, ...blend.mid, ...blend.front], drift = drifts(random, 5.5), apart = all.reduce((sum, k) => sum + widthOf(k) * k.weight, 0) / all.reduce((sum, k) => sum + k.weight, 0) * 1.5 / Math.sqrt(density);
@@ -442,16 +450,29 @@ export class Planting {
       this.swards.push(outline);
       return;
     }
+    if (plot.item.rocks) this.outcrops(plot, open(0.3));
     if (kind === 'grove') this.trees(plot, open(0.35));
-    const bands = BANDS[plot.layers]!, sway = wobble(random, 4.5, 2), layers = (['back', 'mid', 'front'] as const).filter((l) => bands[l] && blend[l].length > 0);
+    const rocky = Boolean(plot.item.rocks), bands: (typeof BANDS)[number] = rocky ? { mid: [-1, 2], front: [-1, 2] } : BANDS[plot.layers]!, sway = wobble(random, 4.5, 2), layers = (['back', 'mid', 'front'] as const).filter((l) => bands[l] && blend[l].length > 0);
     for (const layer of layers) {
-      const list = blend[layer], [from, to] = bands[layer]!, apart = list.reduce((sum, k) => sum + widthOf(k) * k.weight, 0) / list.reduce((sum, k) => sum + k.weight, 0) * (kind === 'grove' ? 1.9 : 1.45) / Math.sqrt(density), drift = drifts(random, layer === 'back' ? 5 : layer === 'mid' ? 3.8 : 3), inside = open(layer === 'back' ? Math.min(0.32, apart * 0.45) : 0.1);
+      const list = rocky ? lowOf(blend[layer]) : blend[layer], [from, to] = bands[layer]!, apart = list.reduce((sum, k) => sum + widthOf(k) * k.weight, 0) / list.reduce((sum, k) => sum + k.weight, 0) * (kind === 'grove' ? 1.9 : rocky ? (layer === 'mid' ? 3.4 : 2.2) : 1.45) / Math.sqrt(density), drift = drifts(random, layer === 'back' ? 5 : layer === 'mid' ? 3.8 : 3), inside = open(layer === 'back' ? Math.min(0.32, apart * 0.45) : 0.1);
       const fits = (x: number, z: number): boolean => { const t = plot.tall(x, z) + sway(x + z * 0.7) * 0.08; return t >= from && t < to && inside(x, z); };
       for (const [x, z] of scatter(random, around, apart, fits, { blockers: nursery.around(around, apart / 1.45), max: Math.ceil(size * 9) })) put(pick(list, clamp(drift(x, z) + (random() - 0.5) * 0.24)), x, z);
     }
-    if (density < 0.55 || blend.fill.length === 0) return;
+    if (density < 0.55 || rocky || blend.fill.length === 0) return;
     const drift = drifts(random, 2.2), apart = 0.4 / Math.sqrt(Math.min(1.6, density)), inside = open(0.09);
     for (const [x, z] of scatter(random, around, apart, (px, pz) => !nursery.shaded(px, pz, 0.85) && inside(px, pz), { max: Math.ceil(size * 6) })) put(pick(blend.fill, clamp(drift(x, z) + (random() - 0.5) * 0.4)), x, z, 0.8);
+  }
+
+  /** Stones of a rockery. They break out of a slope in rows, as the edges of the layers that lie in the hill, and sit deep in the soil. */
+  private outcrops(plot: Plot, open: (x: number, z: number) => boolean): void {
+    const { g, nursery } = this, { outline, random, item } = plot, [mx, mz] = centroid(outline), e = 0.8, land = g.house.landAt, fall: Vec2 = [land(mx + e, mz) - land(mx - e, mz), land(mx, mz + e) - land(mx, mz - e)], steep = Math.hypot(...fall), [ux, uz] = steep > 0.05 ? [fall[0] / steep, fall[1] / steep] : [0.26, 0.97], r = Math.hypot(...outline.reduce(([x, z], p): Vec2 => [Math.max(x, Math.abs(p[0] - mx)), Math.max(z, Math.abs(p[1] - mz))], [0, 0] as Vec2));
+    for (let row = -r + 0.4; row < r; row += 1.15 + random() * 0.5) for (let s = -r, gap = 0; s < r;) {
+      const size = 0.26 + Math.pow(random(), 1.5) * 0.46, off = (random() - 0.5) * 0.3, x = mx + ux * (row + off) - uz * (s + size), z = mz + uz * (row + off) + ux * (s + size);
+      s += size * 1.9;
+      // A few stones lie close together, then the earth covers the layer for a while.
+      if (random() < 0.24) gap = 0.7 + random() * 1.2; else if (open(x, z)) { boulder(g.b, g.house.yardAt(x, z), [x, z], this.rise(plot, x, z) - size * 0.2, size, random, typeof item.rocks === 'string' ? item.rocks : undefined, 0.8); nursery.claim(x, z, size * 0.9); }
+      s += gap; gap = 0;
+    }
   }
 
   /** The trees of a planted grove, by their crowns. */
@@ -460,7 +481,7 @@ export class Planting {
     const spread = num(item.spread) ?? 1, tall = (k: Kind): number => (item.h ?? 6.2) * (heightOf(k) > 7 ? 1.12 : heightOf(k) < 5 ? 0.86 : 1), crown = (k: Kind): number => widthOf(k) * tall(k) / heightOf(k) * spread, mean = list.reduce((sum, k) => sum + crown(k) * k.weight, 0) / list.reduce((sum, k) => sum + k.weight, 0), size = Math.abs(area(plot.outline)), most = num(item.n) ?? 99, apart = Math.min(mean * 1.35, item.n ? Math.sqrt(size / most) * 0.92 : 99);
     const sown = (roomy: boolean): Vec2[] => scatter(random, box(plot.outline), Math.max(1.1, apart), (x, z) => open(x, z) && nursery.wallGap(x, z, 0, 99) > Math.min(1.6, mean * 0.6) && !(roomy && nursery.crowded(x, z, mean)), { max: most }), clear = sown(true), stand = clear.length > 0 ? clear : sown(false);
     if (stand.length === 0) g.problem(`planting ${i} has no room for trees`);
-    for (const [x, z] of stand) { const k = pick(list, random()); if (k.species !== 'rock') nursery.grow(k.species, x, z, plot.y, random, { height: tall(k) * (0.84 + random() * 0.32), spread: spread * Math.min(1, apart / mean * 0.9) }); }
+    for (const [x, z] of stand) { const k = pick(list, random()); if (k.species !== 'rock') nursery.grow(k.species, x, z, this.rise(plot, x, z), random, { height: tall(k) * (0.84 + random() * 0.32), spread: spread * Math.min(1, apart / mean * 0.9) }); }
   }
 
   private grove({ item, i }: Entry): void {
@@ -477,7 +498,7 @@ export class Planting {
     if (grown.length === 0) return;
     // Under the trees grows what likes their shade.
     const floor = wound(noisyLoop(smoothLoop(hull(grown.flatMap((p) => disc(p, 0.95, 0.95, 10))), 0, 0.3), random, 0.14, 2.4, 0.3)), { blend, tone } = this.blendOf(this.wild ? undefined : 'woodland', i);
-    for (const { outline } of difference(floor, g.hard.filter((h) => h.kind !== 'object').map((h) => h.outline)).filter((q) => area(q.outline) > 0.6 && q.outline.every(([x, z]) => g.onLot(x, z, -0.3)))) this.plots.push({ i, outline, y, ground: y, tall: this.rising(outline), blend, layers: 2, density: 0.75, bloom: null, tone: this.wild ? null : tone, rim: null, on: 'ground', kind: 'bed', item, random });
+    for (const { outline } of difference(floor, g.hard.filter((h) => h.kind !== 'object').map((h) => h.outline)).filter((q) => area(q.outline) > 0.6 && q.outline.every(([x, z]) => g.onLot(x, z, -0.3)))) { const lies = g.slopes(at[0], at[1], y) || (g.house.land !== undefined && Math.abs(g.aboveAt(y, at[0], at[1])) < 0.1), base = lies ? 0 : y; this.plots.push({ i, outline, y: base, ground: base, lies, tall: this.rising(outline), blend, layers: 2, density: 0.75, bloom: null, tone: this.wild ? null : tone, rim: null, on: 'ground', kind: 'bed', item, random }); }
   }
 
   /** A loose group of stones, shrubs and flowers. */
@@ -497,9 +518,9 @@ export class Planting {
     }
     if (this.wild) return;
     beds.forEach((s, k) => {
-      const bed = this.patch(s.y, 'ground', MULCH[this.style]);
+      const bed = this.ground(s.x, s.z, s.y);
       bed.shapes.push(disc([s.x, s.z], s.r, s.r, 16));
-      for (const o of beds.slice(k + 1)) if (Math.abs(o.y - s.y) < 0.02 && gap([o.x, o.z], [s.x, s.z]) < o.r + s.r + 0.7) bed.shapes.push(hull([...disc([s.x, s.z], s.r * 0.8, s.r * 0.8, 12), ...disc([o.x, o.z], o.r * 0.8, o.r * 0.8, 12)]));
+      for (const o of beds.slice(k + 1)) if ((Math.abs(o.y - s.y) < 0.02 || (bed.lies && g.slopes(o.x, o.z, o.y))) && gap([o.x, o.z], [s.x, s.z]) < o.r + s.r + 0.7) bed.shapes.push(hull([...disc([s.x, s.z], s.r * 0.8, s.r * 0.8, 12), ...disc([o.x, o.z], o.r * 0.8, o.r * 0.8, 12)]));
     });
   }
 
@@ -507,12 +528,12 @@ export class Planting {
   private slopes(): void {
     const { g, nursery } = this;
     for (const { outline, y, mix: name, i } of g.banks) {
-      const random = g.random(i, ':slope'), dry = name === 'desert' || this.style === 'desert', list: Kind[] = kindsOf(dry ? [['echeveria', 3], ['agave', 1], ['fescue', 2], ['sedum', 2]] : [['vinca', 3], ['juniper', 1], ['fescue', 2], ['lavender', 2], ['sedum', 1]]), drift = drifts(random, 2.8), ring = wound(outline), low = g.grade, wide = (y - low) * 1.7;
+      const random = g.random(i, ':slope'), dry = name === 'desert' || this.style === 'desert', list: Kind[] = kindsOf(dry ? [['echeveria', 3], ['agave', 1], ['fescue', 2], ['sedum', 2]] : [['vinca', 3], ['juniper', 1], ['fescue', 2], ['lavender', 2], ['sedum', 1]]), drift = drifts(random, 2.8), ring = wound(outline), low = g.house.land ? Math.min(...outline.map(([x, z]) => g.house.landAt(x, z))) : g.grade, wide = (y - low) * 1.7;
       if (wide < 0.15) continue;
       const outer = offsetLoop(ring, wide * 0.94);
       for (const [x, z] of scatter(random, box(outer), 0.42, (px, pz) => insideOutline(outer, px, pz) && !insideOutline(ring, px, pz) && g.room(px, pz, 0.12) >= 0.12 && g.onLot(px, pz), { blockers: nursery.around(box(outer), 0.2) })) {
         const k = pick(list, clamp(drift(x, z) + (random() - 0.5) * 0.3)), t = clamp(lineDistance(x, z, ring, true) / wide), s = t * t * (3 - 2 * t);
-        if (k.species !== 'rock') nursery.grow(k.species, x, z, mix(y, low, s) - 0.02, random, { ...k.size, height: Math.min(0.55, heightOf(k)) * (0.85 + random() * 0.3) });
+        if (k.species !== 'rock') nursery.grow(k.species, x, z, Math.max(mix(y, low, s), g.house.land ? g.house.landAt(x, z) : -99) - 0.02, random, { ...k.size, height: Math.min(0.55, heightOf(k)) * (0.85 + random() * 0.3) });
       }
       g.bare.push(offsetLoop(ring, wide));
     }
@@ -523,25 +544,28 @@ export class Planting {
   /** Lays soil under all beds. Those that meet at one height become one. */
   private dig(): void {
     const { g } = this, { b, house } = g;
-    for (const p of this.plots) if (p.tone && p.kind !== 'meadow') this.patch(p.y, p.on, p.tone, p.rim || p.item.type === 'bed' ? { key: `${p.i} ${p.y.toFixed(2)}`, rim: p.rim, ground: p.ground } : undefined).shapes.push(p.outline);
+    for (const p of this.plots) if (p.tone && p.kind !== 'meadow') this.patch(p.y, p.on, p.tone, p.rim || p.item.type === 'bed' ? { key: `${p.i} ${p.y.toFixed(2)}`, rim: p.rim, ground: p.ground } : undefined, p.lies).shapes.push(p.outline);
     const own = [...this.patches.values()].filter((p) => p.shapes.length > 0), framed = own.filter((p) => p.rim && p.on === 'ground');
     for (const patch of own) {
-      const { shapes, y, ground, tone, on } = patch, around = shapes.map(box), x = Math.min(...around.map((r) => r.x)), z = Math.min(...around.map((r) => r.z)), field = new Field({ x, z, w: Math.max(...around.map((r) => r.x + r.w)) - x, d: Math.max(...around.map((r) => r.z + r.d)) - z }, 0.12);
+      const { shapes, y, ground, tone, on, lies } = patch, around = shapes.map(box), x = Math.min(...around.map((r) => r.x)), z = Math.min(...around.map((r) => r.z)), field = new Field({ x, z, w: Math.max(...around.map((r) => r.x + r.w)) - x, d: Math.max(...around.map((r) => r.z + r.d)) - z }, 0.12);
       for (const s of shapes) field.add(s);
       const { lot } = g;
       field.keep([[lot.x - 0.02, lot.z - 0.02], [lot.x + lot.w + 0.02, lot.z - 0.02], [lot.x + lot.w + 0.02, lot.z + lot.d + 0.02], [lot.x - 0.02, lot.z + lot.d + 0.02]]);
-      const high = ground - g.grade > 1.3, decks = g.tops.filter((t) => t.kind === 'deck' && Math.abs(t.y - ground) < 0.08).map((t) => t.outline);
+      const over = lies ? 0 : g.aboveAt(ground, ...centroid(shapes[0]!)), high = over > 1.3, decks = g.tops.filter((t) => t.kind === 'deck' && !lies && Math.abs(t.y - ground) < 0.08).map((t) => t.outline);
       if (high) for (const room of this.rooms(ground)) field.cut(room, 0.02);
       for (const h of high ? [] : g.hard) {
-        if (h.kind === 'wall' || h.kind === 'object' || h.kind === 'edge' || decks.includes(h.outline) || (on === 'paving' && (h.kind === 'paving' || h.kind === 'terrace')) || (ground - g.grade > 0.5 && (h.kind === 'paving' || h.kind === 'path'))) continue;
+        if (h.kind === 'wall' || h.kind === 'object' || h.kind === 'edge' || decks.includes(h.outline) || (on === 'paving' && (h.kind === 'paving' || h.kind === 'terrace')) || (over > 0.5 && (h.kind === 'paving' || h.kind === 'path'))) continue;
         field.cut(h.outline, h.kind === 'water' ? -0.02 : h.kind === 'house' ? 0.06 : patch.rim ? -patch.rim.w : 0.035);
       }
-      for (const t of g.tops) if (t.kind === 'terrace') { if (t.y > ground + 0.05) field.cut(t.outline, 0.04); else if (Math.abs(t.y - ground) < 0.06 && t.y > g.grade + 0.03 && insideOutline(t.outline, ...centroid(shapes[0]!))) field.keep(t.outline, 0.1); }
-      for (const f of framed) if (f !== patch && Math.abs(f.ground - ground) < 0.06) for (const s of f.shapes) field.cut(offsetLoop(s, f.rim!.w), 0.01);
+      for (const t of g.tops) if (t.kind === 'terrace') { if (lies || t.y > ground + 0.05) field.cut(t.outline, 0.04); else if (Math.abs(t.y - ground) < 0.06 && t.y > g.house.landAt(...centroid(t.outline)) + 0.03 && insideOutline(t.outline, ...centroid(shapes[0]!))) field.keep(t.outline, 0.1); }
+      for (const f of framed) if (f !== patch && f.lies === lies && Math.abs(f.ground - ground) < 0.06) for (const s of f.shapes) field.cut(offsetLoop(s, f.rim!.w), 0.01);
       for (const region of field.regions()) {
         const zone = house.yardAt(...centroid(region.outline)), raised = y - ground;
-        heap(b, zone, beddingOf(tone), region, raised > 0 ? y - 0.05 : ground, raised > 0 ? 0.05 : on === 'paving' ? 0.035 : 0.05, on === 'paving' ? 0.012 : 0.006);
-        if (patch.rim) for (const loop of [region.outline, ...region.holes]) rim(b, zone, loop, ground, patch.rim, house.random(`rim ${loop[0]![0].toFixed(2)}`), (px, pz) => this.nursery.wallGap(px, pz, ground, ground + 0.6) < 0.16);
+        const lay = (): void => {
+          heap(b, zone, beddingOf(tone), region, raised > 0 ? y - 0.05 : ground, raised > 0 ? 0.05 : on === 'paving' ? 0.035 : 0.05, on === 'paving' ? 0.012 : 0.006);
+          if (patch.rim) for (const loop of [region.outline, ...region.holes]) rim(b, zone, loop, ground, patch.rim, house.random(`rim ${loop[0]![0].toFixed(2)}`), (px, pz) => this.nursery.wallGap(px, pz, this.rise({ y: ground, lies }, px, pz), this.rise({ y: ground, lies }, px, pz) + 0.6) < 0.16);
+        };
+        if (lies) g.over(lay); else lay();
         if (on === 'ground' && !high) g.bare.push(joined(patch.rim ? offsetLoop(region.outline, patch.rim.w) : region.outline, region.holes));
       }
     }
@@ -551,7 +575,7 @@ export class Planting {
   private strew(): void {
     const { g, nursery, world } = this, random = g.house.random('stones');
     if (g.house.spec.lot.ground !== 'desert') return;
-    const walls = (x: number, z: number): number => nursery.wallGap(x, z, g.grade, g.grade + 1);
+    const walls = (x: number, z: number): number => nursery.wallGap(x, z, g.house.landAt(x, z), g.house.landAt(x, z) + 1);
     const open = (x: number, z: number, need: number): boolean => g.onLot(x, z, 0.4) && g.room(x, z, need) >= need && walls(x, z) >= need && !nursery.shaded(x, z, 1) && !world.wet([x, z], 0.3) && !this.plots.some((plot) => insideOutline(plot.outline, x, z)) && !g.bare.some((outline) => insideOutline(outline, x, z));
     const lay = (x: number, z: number, r: number, detail: number): void => boulder(g.b, g.house.yardAt(x, z), [x, z], world.ground(x, z) - r * 0.18, r, random, DESERT_ROCK[Math.floor(random() * DESERT_ROCK.length)]!, detail);
     for (const [apart, from, to] of [[1.15, 0, 5], [2.4, 5, Infinity]] as const) for (const [x, z] of scatter(random, g.lot, apart, (px, pz) => { const d = walls(px, pz); return d >= from && d < to && open(px, pz, 0.3); })) {

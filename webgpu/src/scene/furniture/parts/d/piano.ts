@@ -55,7 +55,7 @@ const CASE: readonly Vec2[] = [
 const inset = (k: number): Vec2[] => CASE.map((c, i) => { const a = CASE[Math.max(0, i - 1)]!, d = CASE[Math.min(CASE.length - 1, i + 1)]!, l = Math.hypot(d[0] - a[0], d[1] - a[1]) || 1; return [c[0] + (d[1] - a[1]) / l * k, c[1] - (d[0] - a[0]) / l * k]; });
 
 export function grandPiano(p: Piece): void {
-  const { b } = p, lacquer: Surface = { finish: 'gloss', color: p.item.color ?? '#141414' }, black = p.paint(lacquer), brass = p.paint({ finish: 'brass' }), gold = p.paint({ finish: 'bronze', color: '#b3904f' }), steel = p.paint({ finish: 'chrome', color: '#c9c5bb' }), copper = p.paint({ finish: 'chrome', color: '#a5663f' });
+  const { b } = p, lacquer: Surface = { finish: 'lacquer', color: p.item.color ?? '#141414' }, black = p.paint(lacquer), brass = p.paint({ finish: 'brass' }), gold = p.paint({ finish: 'bronze', color: '#b3904f' }), steel = p.paint({ finish: 'chrome', color: '#c9c5bb' }), copper = p.paint({ finish: 'chrome', color: '#a5663f' });
   b.place([0, 0, -0.2], 0, () => {
     const wall: Vec2[] = [[0.014, 0.6], [0, 0.613], [0, 0.926], [0.004, 0.935], [0.046, 0.935], [0.05, 0.93], [0.05, 0.605]], n = CASE.length - 1, m = wall.length - 1, rings = wall.map(([k]) => inset(k));
     // The arms sweep down toward the keys.

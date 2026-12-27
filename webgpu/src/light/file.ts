@@ -1,3 +1,4 @@
+import { lotHeight } from '../scene/landscape/lotGround';
 import type { Grid, Lit } from './layout';
 import type { Fineness } from './planes';
 
@@ -20,8 +21,11 @@ export interface LightHeader {
   planes: Fineness[]; /** Follows each plane, to tell that it was read as it was written. */ mark: number;
 }
 
+/** Metres from the middle of a lot at which the lie of the land is measured: closely where it is walked on, and farther apart where only hills count. */
+const MEASURED = Array.from({ length: 31 }, (_, i) => Math.sign(i - 15) * (Math.abs(i - 15) * 1.7 + Math.pow(Math.max(0, Math.abs(i - 15) - 9), 3) * 0.9));
+
 /** Numbers that tell one plan from another, steady against the last digits of a curve that browsers work out differently. */
-export function fingerprint({ atlas, batches, luminaires }: Lit): number[] {
+export function fingerprint({ atlas, batches, luminaires, ground }: Lit): number[] {
   const weight = (i: number): number => 1 + (Math.imul(i, 0x9e3779b1) >>> 24) / 256;
   let slots = 0;
   for (const v of atlas.slots) slots = Math.imul(slots ^ v, 0x01000193) >>> 0;
@@ -34,6 +38,11 @@ export function fingerprint({ atlas, batches, luminaires }: Lit): number[] {
     out.push(positions.length / 3, indices.length, joined, place, tint / 256);
   }
   for (const { position: [x, y, z], lumens } of luminaires) out.push(x + y * 1.7 + z * 2.3, lumens);
+  // Level lots are told apart by what stands on them. On a slope the ground throws light into the rooms, or keeps it out.
+  if (ground.kind === 'lot' && ground.land) {
+    const height = lotHeight(ground);
+    for (const z of MEASURED) { let sum = 0; MEASURED.forEach((x, i) => { sum += height(x, z) * weight(i); }); out.push(sum); }
+  }
   return out;
 }
 

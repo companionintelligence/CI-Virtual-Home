@@ -1,0 +1,330 @@
+{
+ "format": "act/v1",
+ "place": "modernhome-nora",
+ "title": "Two hundred and fourteen holes",
+ "cast": {
+  "linh": {
+   "name": "Linh",
+   "role": {
+    "title": "Tram driver on line three",
+    "at": "Dunmere Tramways, from the depot behind the fish market: harbour to hospital and back, twenty-two stops",
+    "since": "Fourteen years",
+    "week": "One week she drives the first tram, at ten to five, full of nurses who do not speak. The next week she drives the last one home, full of people who do. In between lie bends, wet leaves, a school class with a kayak. At every second stop somebody tells her what the ticket machine has just done to him. In the small print on the machines it says J. Brennan, and she sometimes wonders how he sleeps. When a glove is lying beside the track she stops, climbs down and picks it up. There has been a letter about that. She has it in her locker, under the gloves.",
+    "tools": [
+     "a brass key for the points",
+     "sand, for leaves",
+     "a bell with two tones, one of them polite",
+     "sunglasses for the harbour bend at six",
+     "a grabber on a stick",
+     "a cloth bag marked gloves"
+    ],
+    "people": "A controller called Purvis, who talks to her out of a loudspeaker and is mostly eating. Two hundred and ten passengers when it is full, and in the first tram the same twenty every morning.",
+    "hard": "People who run. In the mirror she has to decide for them, while two hundred others look at their watches.",
+    "proud": "In fourteen years she has never shut the door on anybody who was running. It is in her file, as a complaint."
+   },
+   "about": "Drives line three, boxes on the roof, stops for gloves.",
+   "body": "f07"
+  },
+  "duc": {
+   "name": "Duc",
+   "role": {
+    "title": "Head of a tram company’s lost property office",
+    "at": "Dunmere Tramways, lost property: a counter under the arches of the harbour terminus, open from ten to four",
+    "since": "Seventeen years, the last six without a superior, because nobody has applied",
+    "week": "Mondays are the worst, when the weekend comes in: eighty umbrellas, one shoe, a cake. Umbrellas are sorted by colour and then by handle. Teeth go into a drawer. Telephones lie in a tray until Wednesday and then in a cupboard, where they go on ringing. He never opens a diary further than the name. From Tuesday to Thursday people come and describe, and he lets them finish. On Friday he writes to everybody whose name is sewn into something. After three years a thing belongs to nobody. Then he signs a form, puts it into his bag and takes it home as if he had stolen it.",
+    "tools": [
+     "a label printer with a wheel",
+     "cotton gloves",
+     "a hook on a pole for the high shelves",
+     "a register in three colours of ink",
+     "a bell, which should be rung only once",
+     "a magnifying glass for name tapes"
+    ],
+    "people": "Tove, his apprentice, who can tell a hospital umbrella from a harbour umbrella by the smell. A lady who comes on the first of every month and asks for an umbrella that she has never owned.",
+    "hard": "A single child’s shoe. Nobody comes for it. They buy a new pair, and the other one waits at home.",
+    "proud": "A man got his wedding ring back after seven years. It was in the finger of a glove, and Duc had been through four hundred of them."
+   },
+   "about": "Finds the owners of everything except his own passport.",
+   "body": "m09"
+  },
+  "mai": {
+   "name": "Mai",
+   "age": 11,
+   "role": {
+    "title": "Year six, and approval of all changes to the run",
+    "at": "Canal Street School, third row; after four the foot of the stairs, beside the plate",
+    "since": "The first report was three years ago, on the back of a menu",
+    "week": "At school she is good at everything that can be checked. After four she tests: ten runs for every change, the same marble, the roof door shut, brother quiet. Then she writes the report: question, method, result, what I had expected, although she does not like that part. The report has a number, and there are a hundred and eighteen of them. On Fridays she reads it aloud at supper. Her mother asks what it means in stops. On Sundays she works out why a second is missing, and that is the best day.",
+    "tools": [
+     "a stopwatch with a scratched back",
+     "one green glass marble, the official one",
+     "a thermometer",
+     "clear folders",
+     "a pencil on the wrong side of worn out"
+    ],
+    "people": "A maths teacher who writes “and why?” under everything that is right. A brother who changes the thing while she is measuring it.",
+    "hard": "Writing down a result that she had been hoping for. She always measures those twice.",
+    "proud": "She was wrong in report seventy-one, noticed it in ninety, and left both of them in the folder."
+   },
+   "about": "Head of testing, with a stopwatch and no opinion beforehand.",
+   "child": true
+  },
+  "bao": {
+   "name": "Bao",
+   "age": 8,
+   "role": {
+    "title": "Year three, and construction",
+    "at": "Canal Street School, beside the window; after four the scaffold on the second floor, which is a ladder and a drawer",
+    "since": "The first screw was when he was four. It is still there and holds nothing",
+    "week": "At school he is waiting for four o’clock. Then he looks at what his father has brought, turns it round until it is something else, and holds it against the wall. If the marble likes it he screws it on. The drill is only for when somebody is standing underneath, so Duc stands underneath, with a book. On Wednesdays he takes something away again, because the loop needs space. The loop is as wide as a bicycle wheel, it is a bicycle wheel, and the marble has fallen out of it a hundred and six times. Mai has that in a table.",
+    "tools": [
+     "a drill with a green handle, on loan from his mother",
+     "a screwdriver on a string",
+     "swimming goggles",
+     "kitchen clips",
+     "three bunches of keys, as weights"
+    ],
+    "people": "Duc, who stands underneath. A friend called Sami, who holds the other end and wants to go home.",
+    "hard": "Waiting for ten measurements while the next idea is getting cold.",
+    "proud": "The crutches. They meet in the middle like a railway bridge, and nobody thinks of a leg any more."
+   },
+   "about": "Builds first and asks when it is holding.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "looking-forward-to-the-wall",
+   "title": "He is looking forward to his wall",
+   "when": "16:45",
+   "room": "Kitchen & Dining",
+   "outcome": "The architect has been told something about his wall. It took them the whole evening.",
+   "things": {
+    "postcard": {
+     "is": "a postcard with a bare harbour wall on it",
+     "like": "card",
+     "with": "linh"
+    }
+   },
+   "start": {
+    "duc": {
+     "at": "table",
+     "sits": true
+    },
+    "linh": {
+     "behind": "front door"
+    }
+   },
+   "steps": [
+    {
+     "who": "linh",
+     "does": "comes in",
+     "to": "table",
+     "says": "Home for Christmas, writes the architect. After six years he is looking forward to the light."
+    },
+    {
+     "who": "duc",
+     "says": "That is nice of him. We have not touched the light."
+    },
+    {
+     "who": "linh",
+     "says": "And the stairs. And above all, his wall."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "duc",
+     "says": "Which wall?"
+    },
+    {
+     "who": "linh",
+     "does": "hands over",
+     "what": "postcard",
+     "to": "duc",
+     "says": "The one with the trombone on it. And the crutches. And the ladle."
+    },
+    {
+     "who": "duc",
+     "says": "There was a list, when we moved in. Things not to do."
+    },
+    {
+     "who": "linh",
+     "says": "Point four was holes."
+    },
+    {
+     "who": "bao",
+     "says": "It is holding. Can I let it go?"
+    },
+    {
+     "ask": "What do they write back?",
+     "answers": [
+      {
+       "answer": "The number, and an invitation",
+       "steps": [
+        {
+         "who": "duc",
+         "says": "Two hundred and fourteen. One should be exact with owners."
+        },
+        {
+         "who": "linh",
+         "says": "And then: please come when it is running."
+        },
+        {
+         "who": "duc",
+         "says": "He will sit down on the stairs."
+        },
+        {
+         "who": "linh",
+         "says": "Everybody does."
+        }
+       ],
+       "outcome": "The card says: two hundred and fourteen, come and see. The children have drawn the marble on it."
+      },
+      {
+       "answer": "That the light is lovely",
+       "steps": [
+        {
+         "who": "linh",
+         "says": "The light is lovely. That is not a lie."
+        },
+        {
+         "who": "duc",
+         "says": "It falls through some of the holes."
+        },
+        {
+         "who": "linh",
+         "says": "Leave that out."
+        },
+        {
+         "who": "mai",
+         "says": "That is not a reason. That is a feeling."
+        }
+       ],
+       "outcome": "The card says that the light is lovely. It is true, and it is not everything."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-first-hole",
+   "title": "Who drilled the first one?",
+   "when": "15:30",
+   "room": "Living Room",
+   "app": "immich",
+   "service": "Google Photos",
+   "outcome": "The pictures of six years are in one album, and the first hole in the wall is not theirs.",
+   "things": {
+    "album": {
+     "is": "the stairs in the pictures of six years",
+     "like": "tablet",
+     "with": "duc"
+    }
+   },
+   "start": {
+    "duc": {
+     "at": "sofa",
+     "sits": true
+    },
+    "linh": {
+     "behind": "kitchen & dining"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "duc",
+       "says": "I am going backwards. The loop is gone. The crutches are gone. Bao gets shorter."
+      },
+      {
+       "who": "linh",
+       "does": "comes in",
+       "to": "duc"
+      }
+     ]
+    },
+    {
+     "who": "linh",
+     "says": "How white was it, on the first day?"
+    },
+    {
+     "who": "duc",
+     "says": "White. With one hook. Very high up."
+    },
+    {
+     "who": "duc",
+     "does": "shows",
+     "what": "album",
+     "to": "linh",
+     "says": "And there you stand, with the drill, and your jacket over your arm."
+    },
+    {
+     "who": "linh",
+     "says": "That is not a drill. That is my lunch box."
+    },
+    {
+     "who": "duc",
+     "says": "Then who put up the hook?"
+    },
+    {
+     "who": "linh",
+     "says": "It was there when we moved in, Duc."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "duc",
+     "says": "He drilled the first one himself."
+    },
+    {
+     "ask": "What do they do with that picture?",
+     "answers": [
+      {
+       "answer": "They hang it on that very hook",
+       "steps": [
+        {
+         "who": "linh",
+         "says": "Then we hang it there. On his hook."
+        },
+        {
+         "who": "duc",
+         "says": "Without a word?"
+        },
+        {
+         "who": "linh",
+         "says": "He is an architect. He will see it from the door."
+        }
+       ],
+       "outcome": "The picture hangs on the first hole. It is the only thing on the wall that needed no drill."
+      },
+      {
+       "answer": "They keep it for Christmas Eve",
+       "steps": [
+        {
+         "who": "duc",
+         "says": "Not yet. That goes into the drawer until he starts to count."
+        },
+        {
+         "who": "linh",
+         "says": "You run a lost property office. You would have to tell him."
+        },
+        {
+         "who": "duc",
+         "says": "I will. As soon as he asks where he had it last."
+        },
+        {
+         "who": "linh",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The picture is in a drawer until December, in case he counts."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

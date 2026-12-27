@@ -6,6 +6,9 @@ const same = (a: Vec2, b: Vec2): boolean => Math.abs(a[0] - b[0]) < 1e-9 && Math
 const within = (p: Vec2, a: Vec2, b: Vec2, c: Vec2): boolean => turn(a, b, p) >= -1e-12 && turn(b, c, p) >= -1e-12 && turn(c, a, p) >= -1e-12;
 const crosses = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean => turn(a, b, c) * turn(a, b, d) < -1e-18 && turn(c, d, a) * turn(c, d, b) < -1e-18;
 
+/** Whether a point lies on the line between two others, short of its ends. */
+const between = (p: Vec2, a: Vec2, b: Vec2): boolean => !same(p, a) && !same(p, b) && Math.abs(turn(a, b, p)) < 1e-9 && (p[0] - a[0]) * (p[0] - b[0]) + (p[1] - a[1]) * (p[1] - b[1]) < 0;
+
 /** Triangles, counter-clockwise, over an outline with holes: ear clipping, for outlines of up to a few hundred points. Indices count the outline first, then each hole in turn. */
 export function triangulate(outline: readonly Vec2[], holes: readonly (readonly Vec2[])[] = []): [number, number, number][] {
   const points = [...outline, ...holes.flat()], out: [number, number, number][] = [];
@@ -22,7 +25,8 @@ export function triangulate(outline: readonly Vec2[], holes: readonly (readonly 
       if (d >= nearest) return;
       const before = points[ring[(n - 1 + ring.length) % ring.length]!]!, after = points[ring[(n + 1) % ring.length]!]!, convex = turn(before, p, after) > 0;
       const opensTo = convex ? turn(before, p, q) >= -1e-12 && turn(p, after, q) >= -1e-12 : !(turn(before, p, q) < 0 && turn(p, after, q) < 0);
-      if (opensTo && !edges.some(([a, b]) => crosses(p, q, points[a]!, points[b]!))) { nearest = d; best = [n, m]; }
+      // A cut along the edge of another hole, as where windows line up with a door, would close the way to that one.
+      if (opensTo && !edges.some(([a, b]) => crosses(p, q, points[a]!, points[b]!) || between(points[a]!, p, q))) { nearest = d; best = [n, m]; }
     }));
     const [n, m] = best;
     ring = [...ring.slice(0, n + 1), ...loop.slice(m), ...loop.slice(0, m + 1), ...ring.slice(n)];

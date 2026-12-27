@@ -654,18 +654,6 @@ Alternatives include Google Search, Bing.
 - **[Privacy label](../shared.md#data-categories-on-the-hub-label-inclu-429b8fff)** Data categories on the Hub label include identifiers, user content.
 - **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
 
-### Runtipi · Home office
-
-[Open scene](https://codex-five-home-showcase.ci-virtual-home.pages.dev/s/runtipi) · [Hub listing](https://hub.ci.computer/store/runtipi) · Stop `gardenroom-repos`
-
-- **Question** ✎ Can we find a place for our recipe collection?
-- **Action** ✎ Find an app for your recipes
-- **Result** ✎ A recipe organizer catches my eye. Its listing shows a shopping list beside a stack of recipe cards.
-- **Tip** ✎ Each app has its own data practices. Check where it stores recipes before importing.
-- **[Hub price](../shared.md#free-on-hub-182c36f7)** Free on Hub
-- **[Privacy label](../shared.md#no-privacy-label-was-supplied-check-th-63bc3e8e)** No privacy label was supplied. Check the listing before connecting your data.
-- **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
-
 ### SimpleMindMap · Kids’ room
 
 [Open scene](https://codex-five-home-showcase.ci-virtual-home.pages.dev/s/mindmap) · [Hub listing](https://hub.ci.computer/store/mindmap) · Stop `lea-saved-article`

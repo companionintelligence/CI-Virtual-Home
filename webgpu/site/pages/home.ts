@@ -12,7 +12,7 @@ import { highlights } from '../data/moments.ts';
 import { besides, familyPairs } from '../data/pairs.ts';
 import { picture, previewOf, render } from '../data/pictures.ts';
 import { capital, inRoom, numberWord } from '../data/words.ts';
-import { factList, facts, familyLedger, familyShots, floorPlan, invitation, momentCard, pager, pairLine } from '../components/cards.ts';
+import { appIn, factList, facts, familyLedger, familyShots, floorPlan, invitation, momentCard, pager, pairLine } from '../components/cards.ts';
 import { icon } from '../components/icons.ts';
 import { closing, pageLd } from '../components/layout.ts';
 import type { Page } from '../components/layout.ts';
@@ -27,7 +27,7 @@ const people = (ctx: Ctx, h: Home): Html => section({
   id: 'family', eyebrow: 'Who lives here', title: h.family.label, cls: 'people-band', lede: h.family.tagline,
   aside: html`<p class="actions">${button(at(ctx, `family/${h.family.slug}`), 'Meet the family')}</p>`,
 }, html`<div class="people-in"><div class="tale-street"><p class="story">${h.family.story}</p>${openedOf(h) && html`<div class="street-pic">${homePicture(ctx, h, { sizes: '(max-width: 1080px) 92vw, 40vw', alt: homeAlt(h) })}</div>`}</div>
-  <ul class="people">${h.family.people.map(p => html`<li>${disc(p)}<div><h3><a class="cover" href="${at(ctx, `family/${h.family.slug}#${p.id}`)}" data-campaign>${p.name}</a></h3><p class="person-facts">${[p.archetype ? capital(p.role) : p.role, `Age ${p.age}`, p.room].filter(Boolean).join(', ')}</p>${p.work && html`<p>${capital(p.work.replace(/\.$/, ''))}.</p>`}</div></li>`)}</ul></div>`);
+  <ul class="people">${h.family.people.map(p => html`<li>${disc(p)}<div><h3><a class="cover" href="${at(ctx, `family/${h.family.slug}#${p.id}`)}" data-campaign>${p.name}</a></h3><p class="person-facts">${[capital(p.role), `Age ${p.age}`, p.room].filter(Boolean).join(', ')}</p>${p.work && html`<p>${capital(p.work.replace(/\.$/, ''))}.</p>`}</div></li>`)}</ul></div>`);
 
 /** What a search result says of a home, in the 160 characters it has. */
 function describe(h: Home): string {
@@ -58,7 +58,7 @@ export function homePage(ctx: Ctx, h: Home): Page {
 </div></section>
 <section class="ask" aria-labelledby="ask-title"><div class="wrap ask-in">${inside && html`<div class="ask-pic">${homePicture(ctx, h, { sizes: '(max-width: 900px) 92vw, 34vw', view: 'inside', alt: `Inside ${h.name}.` })}</div>`}
   <div><p class="eyebrow">Start here</p><h2 class="title" id="ask-title">${i.hook}</h2>${i.line && html`<p class="lede">${i.line}</p>`}${i.app && pairLine(ctx, i.app.id, i.app.name, i.app.service)}
-  <p class="actions">${button(tour(ctx, { home: h.id, family: f.slug, beat: i.beat, app: h.feature ? undefined : i.app?.id }), 'Try it in the room', { icon: 'cube' })}</p></div></div></section>
+  <p class="actions">${button(tour(ctx, { home: h.id, family: f.slug, beat: i.beat, app: appIn(h, i.app?.id) }), 'Try it in the room', { icon: 'cube' })}</p></div></div></section>
 ${people(ctx, h)}
 ${pairs.length > 0 && section({ id: 'rent', eyebrow: 'Rented, then kept', title: 'What this family stopped renting', cls: 'rent', lede: 'Each service on the left, and the app that does the job on their Core now. The last column opens the moment in 3D.' }, familyLedger(ctx, h, 8))}
 ${plan && section({ id: 'plan', eyebrow: 'The rooms', title: 'Where everyone is', cls: 'plan-band', lede: 'Choose a person to read their part of the story, or a room to look into it.' }, plan)}

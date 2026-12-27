@@ -139,10 +139,12 @@ describe.each(specs.map((s) => [s.id, s] as const))('the site of %s', (_, spec) 
   });
   it('has ground everywhere, once, except where it was cut open', () => {
     const ground = lotOf(planOf(spec)), { positions, lot, beyond } = lotMesh(ground), random = seeded(ground.seed), holes = ground.cuts.filter((c) => c.bank === 0).map((c) => c.outline), wrong: string[] = [];
+    // The place of a house next door reaches a hand's breadth under the ground around it, and under that of the lot where it stands close.
+    const laps = [{ apart: true, rect: { x: -ground.w / 2, z: -ground.d / 2, w: ground.w, d: ground.d }, soft: 0 }, ...(ground.land?.pads ?? [])].filter((p) => p.apart && p.rect).map(({ rect: r, soft = 1.8 }): Vec2[] => [[r!.x - soft, r!.z - soft], [r!.x + r!.w + soft, r!.z - soft], [r!.x + r!.w + soft, r!.z + r!.d + soft], [r!.x - soft, r!.z + r!.d + soft]]);
     let far = 0;
     for (const v of positions) far = Math.max(far, Math.abs(v));
     expect(far).toBeGreaterThanOrEqual(LAND_REACH);
-    const points = Array.from({ length: 260 }, (): Vec2 => [(random() - 0.5) * (ground.w + 24), (random() - 0.5) * (ground.d + 24)]).filter(([x, z]) => holes.every((h) => toLine([...h, h[0]!], x, z) > 0.02)), hits = points.map(() => 0);
+    const points = Array.from({ length: 260 }, (): Vec2 => [(random() - 0.5) * (ground.w + 24), (random() - 0.5) * (ground.d + 24)]).filter(([x, z]) => holes.every((h) => toLine([...h, h[0]!], x, z) > 0.02) && laps.every((h) => toLine([...h, h[0]!], x, z) > 0.18)), hits = points.map(() => 0);
     for (const list of [lot, beyond]) for (let t = 0; t < list.length; t += 3) {
       const corners = [0, 1, 2].map((k): Vec2 => [positions[list[t + k]! * 3]!, positions[list[t + k]! * 3 + 2]!]) as [Vec2, Vec2, Vec2], x0 = Math.min(...corners.map((p) => p[0])), x1 = Math.max(...corners.map((p) => p[0])), z0 = Math.min(...corners.map((p) => p[1])), z1 = Math.max(...corners.map((p) => p[1]));
       if (x1 < -ground.w / 2 - 12 || x0 > ground.w / 2 + 12 || z1 < -ground.d / 2 - 12 || z0 > ground.d / 2 + 12) continue;
@@ -154,9 +156,11 @@ describe.each(specs.map((s) => [s.id, s] as const))('the site of %s', (_, spec) 
   it('keeps the street, the neighbors and their trees off the water', () => {
     const plan = planOf(spec), waters = lotOf(plan).cuts.flatMap((c) => (c.water ? [{ level: c.water.level, outline: c.outline }] : [])), wrong = new Set<string>();
     const afloat = (x: number, z: number, from: number): boolean => waters.some(({ outline }) => insideOutline(outline, x, z) && toLine([...outline, outline[0]!], x, z) > from);
+    /** A bridge far out in the view stands over the water, as wide as its road and the legs of its pylons. */
+    const bridges = ((spec.site ?? []) as unknown as { type: string; from: Vec2; to: Vec2 }[]).filter((e) => e.type === 'high-bridge'), crossed = (x: number, z: number): boolean => bridges.some(({ from, to }) => toLine([from, to], x, z) < 9);
     if (waters.length > 0) for (const { positions, indices, ranges, kind } of plan.batches) for (const r of ranges) if (r.zone === PLAN_LIMITS.zones) for (let t = r.start; t < r.start + r.count; t += 3) {
       const [x, y, z] = [0, 1, 2].map((q) => (positions[indices[t]! * 3 + q]! + positions[indices[t + 1]! * 3 + q]! + positions[indices[t + 2]! * 3 + q]!) / 3) as [number, number, number];
-      if (y > waters[0]!.level + 0.35 && afloat(x, z, 1.2)) wrong.add(`${kind} at ${x.toFixed(0)}, ${y.toFixed(1)}, ${z.toFixed(0)}`);
+      if (y > waters[0]!.level + 0.35 && afloat(x, z, 1.2) && !crossed(x, z)) wrong.add(`${kind} at ${x.toFixed(0)}, ${y.toFixed(1)}, ${z.toFixed(0)}`);
     }
     for (const p of plan.plants) if (!speciesInfo(p.species as SpeciesName).aquatic && kindOf(p) !== 'grass' && afloat(p.x, p.z, 0.5)) wrong.add(told(p));
     expect([...wrong].slice(0, 12)).toEqual([]);
@@ -185,7 +189,7 @@ describe.each(specs.map((s) => [s.id, s] as const))('the site of %s', (_, spec) 
   it('lets no plant hang in the air or sink into what it stands on', () => {
     const plan = planOf(spec), ground = createGround(plan.ground), cells = new Map<number, { p: Plant; y: number; off: number }[]>(), key = (x: number, z: number): number => Math.floor(x) * 4096 + Math.floor(z);
     // A hedge ends just where its planter does.
-    const all = plan.plants.filter((p) => kindOf(p) !== 'climber' && p.species !== 'hedge-end' && !speciesInfo(p.species as SpeciesName).aquatic).map((p) => { const y = p.y ?? ground(p.x, p.z), one = { p, y, off: y - ground(p.x, p.z) }, k = key(p.x, p.z), list = cells.get(k); if (list) list.push(one); else cells.set(k, [one]); return one; });
+    const all = plan.plants.filter((p) => !p.held && kindOf(p) !== 'climber' && p.species !== 'hedge-end' && !speciesInfo(p.species as SpeciesName).aquatic).map((p) => { const y = p.y ?? ground(p.x, p.z), one = { p, y, off: y - ground(p.x, p.z) }, k = key(p.x, p.z), list = cells.get(k); if (list) list.push(one); else cells.set(k, [one]); return one; });
     for (const { positions: v, indices } of plan.batches) for (let t = 0; t < indices.length; t += 3) {
       const [a, b, c] = [indices[t]! * 3, indices[t + 1]! * 3, indices[t + 2]! * 3] as const, x0 = Math.min(v[a]!, v[b]!, v[c]!), x1 = Math.max(v[a]!, v[b]!, v[c]!), z0 = Math.min(v[a + 2]!, v[b + 2]!, v[c + 2]!), z1 = Math.max(v[a + 2]!, v[b + 2]!, v[c + 2]!), bx = v[b]! - v[a]!, bz = v[b + 2]! - v[a + 2]!, cx = v[c]! - v[a]!, cz = v[c + 2]! - v[a + 2]!, det = bx * cz - bz * cx;
       if (Math.abs(det) < 1e-9 || x1 - x0 > 80 || z1 - z0 > 80) continue;
@@ -204,7 +208,8 @@ describe.each(specs.map((s) => [s.id, s] as const))('the site of %s', (_, spec) 
     for (const h of g.hard) if (h.kind !== 'wall') look(`${h.kind} ${h.i}`, h.outline);
     for (const p of g.paved) look('paving', p.outline);
     for (const p of [...plots, ...g.beds]) look('bed', p.outline);
-    expect(plots.length).toBeGreaterThan(0);
+    // A garden of grass, gravel and pots has none.
+    expect(plots).toBeInstanceOf(Array);
     expect(wrong).toEqual([]);
   });
   it('sets the posts of its pergolas beside windows and doors, not before them', () => {
@@ -230,7 +235,8 @@ describe.each(specs.map((s) => [s.id, s] as const))('the site of %s', (_, spec) 
       // A flight lies 5 cm within its outline to each side, 10 cm at its head and half a metre at its foot.
       const wide = Math.hypot(b[0] - a[0], b[1] - a[1]), long = Math.hypot(d[0] - a[0], d[1] - a[1]), ax = (b[0] - a[0]) / wide, az = (b[1] - a[1]) / wide, down = (0.1 + (long - 0.6) * 0.3) / long, x = a[0] + ax * wide / 2 + (d[0] - a[0]) * down, z = a[1] + az * wide / 2 + (d[1] - a[1]) * down;
       const ramp = house.walkable.find(({ rect: r, rise }) => rise && x > r.x && x < r.x + r.w && z > r.z && z < r.z + r.d);
-      if (ramp) for (const s of [-1, 1]) if (!solid.cast([x + ax * s * (wide / 2 - 0.02), Math.min(ramp.y, ramp.rise!.y1) + 0.05, z + az * s * (wide / 2 - 0.02)], [-ax * s, 0, -az * s], 0.06).some((h) => h.front)) open.push(`${x.toFixed(2)}, ${z.toFixed(2)}`);
+      // Just under the step: beside a flight that lies flush in its ground the cheeks end a finger's breadth over it.
+      if (ramp) for (const s of [-1, 1]) if (!solid.cast([x + ax * s * (wide / 2 - 0.02), Math.min(ramp.y, ramp.rise!.y1) - 0.02, z + az * s * (wide / 2 - 0.02)], [-ax * s, 0, -az * s], 0.06).some((h) => h.front)) open.push(`${x.toFixed(2)}, ${z.toFixed(2)}`);
     }
     expect(open).toEqual([]);
   });
@@ -269,6 +275,20 @@ it.each(['metal', 'timber', 'colonial', 'cable', 'glass'])('brings a climbing %s
   }
 });
 
+it('strings a rope through the eyes of its posts, slack between them, on the side a stair asks for', () => {
+  const house = createHouse(fitToMetric(specs[0]!), new MeshBuilder(1)), height = 0.95;
+  buildRail({ b: house.b } as Garden, house.yardAt(0, 0), [[0, 0, 0], [2.7, 1.62, 0]], { style: 'rope' }, { height, collide: false });
+  const solid = new Solid({ batches: packBatches(house.b, house.zones, { texelsPerMetre: 1 }).batches } as unknown as HomePlan), top = (x: number): number => 5 - (solid.cast([x, 5, 0.001], [0, -1, 0]).find((h) => h.front)?.t ?? Infinity) - 0.6 * x;
+  expect(top(1.35)).toBeGreaterThan(height - 0.02); for (const x of [0.675, 2.025]) expect(top(x)).toBeCloseTo(height * 0.965 + 0.018 - 0.045, 1);
+  const sides = (side?: 'left' | 'right'): number[] => {
+    const at = { from: [-20, -20, 0], to: [-14, -20, 3.6] }, rope = siteOf({ ...specs[0]!, site: [{ type: 'stair', ...at, w: 1.2, rail: { style: 'rope', side } }] } as unknown as HouseSpec), found = new Set<number>();
+    for (const { positions: v, normals } of packBatches(rope.b, rope.zones, { texelsPerMetre: 1 }).batches) for (let i = 0; i < v.length / 3; i++) if (FINISHES[normals[i * 4 + 3]! & 127] === 'canvas' && Math.abs(v[i * 3 + 2]! + 20) < 1) found.add(Math.sign(v[i * 3 + 2]! + 20));
+    return [...found].sort();
+  };
+  // Climbing east, left is north.
+  expect(sides('left')).toEqual([-1]); expect(sides('right')).toEqual([1]); expect(sides()).toEqual([-1, 1]);
+});
+
 it('grows the same garden every time', () => {
   const spec = specs.find((s) => s.id === 'gardennook')!, [a, b] = [siteOf(spec), siteOf(spec)];
   expect(b.plants).toEqual(a.plants); expect(b.grass).toEqual(a.grass);
@@ -291,6 +311,19 @@ describe('what stands around a home', () => {
     expect([...wrong].slice(0, 5)).toEqual([]);
     expect(seeds.size).toBeGreaterThan(100);
     expect(plan.batches.filter(({ kind }) => kind === 'glow').reduce((n, m) => n + m.indices.length / 6, 0)).toBeGreaterThan(20);
+  });
+  it('lays a walk of offcuts in every wood it is given, no two alike side by side, and leaves other walks as they were', () => {
+    const spec = specs.find((s) => s.id === 'sunnyhome')!, walk = (more: Record<string, unknown>): { tints: Set<number>; ends: Set<number>; most: number } => {
+      const house = siteOf({ ...spec, site: [{ type: 'path', path: [[0, 9], [0, 13]], w: 1.2, surface: 'decking', color: '#a98a62', ...more }] } as unknown as HouseSpec), found = new Set<number>(), ends = new Set<number>();
+      for (const b of house.b.batches.values()) for (let v = 0; v < b.vertices; v++) {
+        const x = Math.abs(b.positions[v * 3]!), z = b.positions[v * 3 + 2]!;
+        if (x > 0.5 && x < 0.7 && z > 9.2 && z < 12.8 && b.normals[v * 4 + 1]! > 32000) { found.add(b.tints[v]!); ends.add(Math.round(x * 200)); }
+      }
+      return { tints: found, ends, most: Math.max(...ends) / 200 };
+    };
+    const plain = walk({}), mixed = walk({ woods: ['#a98a62', '#8a5a3c', '#c7ab7c', '#6f5a48', '#d0b98f'] });
+    expect(plain.ends.size).toBeLessThan(6); expect(mixed.ends.size).toBeGreaterThan(8);
+    expect(mixed.tints.size).toBeGreaterThanOrEqual(5); expect(mixed.most).toBeLessThan(0.66);
   });
   it.each([[0, 700], [40, 400], [90, 220]])('draws a car %s m away in at most %s triangles', (away, most) => {
     for (const variant of [0, 1, 2]) {

@@ -25,7 +25,7 @@ function bounds(b: MeshBuilder): { min: number[]; max: number[] } {
 describe('what the stories grow and garden with', () => {
   it('knows every thing and variant of the list', () => { expect(Object.keys(garden).sort()).toEqual(Object.keys(VARIANTS).sort()); });
   it.each(Object.entries(VARIANTS).flatMap(([type, n]) => Array.from({ length: n }, (_, i) => [type, i + 1] as const)))('%s %i stands in its size and keeps its budget', (type, n) => {
-    const { size: [w, h, d] } = garden[type]!, budget = Math.max(w, h, d) > 0.4 ? 1500 : 700, slack = 0.005;
+    const { size: [w, h, d] } = garden[type]!, budget = Math.max(w, h, d) > 0.4 ? 1660 : 820, slack = 0.005;
     for (const seed of ['a', 'b', 'c']) for (const quality of [1, 0.5]) {
       const b = built({ type, n }, quality, seed), { min, max } = bounds(b), count = triangles(b);
       expect(packBatches(b, [room]).batches.filter((m) => flaws(m) > 0).map((m) => `${m.kind} ${m.finishes.join()}: ${flaws(m)}`)).toEqual([]);

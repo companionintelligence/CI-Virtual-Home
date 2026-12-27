@@ -1,6 +1,7 @@
 // A family's page: every moment of their week, person by person, and what runs on the Core behind it.
 import { compareLabel, hubAlternatives } from '../../../assets/story/uncloud.ts';
 import { roomLabel } from '../../../scripts/story/lib/plan-map.mts';
+import { sceneOf } from '../data/acts.ts';
 import { html, raw } from '../html.ts';
 import type { Html } from '../html.ts';
 import { at, tour } from '../context.ts';
@@ -31,17 +32,20 @@ const sentence = (text: string): string => `${capital(oneSpace(text).replace(/\.
 
 function person(ctx: Ctx, h: Home, o: Opened | null, p: Person, told: Moment[]): Html {
   const f = h.family, mine = told.filter(m => m.person === p), own = ownRoom(f, p);
+  const scene = sceneOf(h.id, p.id);
   const swap = swapCard(ctx, `${p.id}-swap`, swapOf(f, p));
   const shots = shotsOf(ctx, [...new Set(mine.flatMap(m => (m.appId ? [m.appId] : [])))], 3);
   return html`<section class="who" id="${p.id}" aria-labelledby="${p.id}-name"><div class="wrap who-in">
   <div class="who-side"><div class="who-stick">
-    <header>${disc(p)}<div><h2 class="title" id="${p.id}-name">${p.name}</h2><p class="person-facts">${[p.archetype ? capital(p.role) : p.role, `Age ${p.age}`, p.room || own].filter(Boolean).join(', ')}</p></div></header>
+    <header>${disc(p)}<div><h2 class="title" id="${p.id}-name">${p.name}</h2><p class="person-facts">${[capital(p.role), `Age ${p.age}`, p.room || own].filter(Boolean).join(', ')}</p></div></header>
     ${o && roomView(ctx, h, o, p)}
-    ${(p.bio || p.work) && html`<p class="who-bio">${sentence(p.bio || p.work)}</p>`}
+    ${p.work && html`<p class="who-bio">${sentence(p.work)}</p>`}
     ${p.agent && html`<div class="who-agent"><p><b>${p.agent.runtime} agent</b> ${sentence(p.agent.job)}</p><p class="limit"><b>Where it stops</b> ${sentence(p.agent.limits)}</p></div>`}
     ${mine.length > 0 && html`<p class="actions">${button(tour(ctx, { home: h.id, family: f.slug, beat: mine[0].id }), `Start with ${p.name}`, { icon: 'cube', look: 'secondary', small: true })}</p>`}
   </div></div>
-  <div class="who-main">${swap}${mine.length > 0 && html`<ol class="moments">${mine.map(m => momentCard(ctx, h, m, { room: m.room === own ? '' : m.room, anchor: true, full: true }))}</ol>`}
+  <div class="who-main">${p.bio && html`<p class="who-bio">${sentence(p.bio)}</p>`}
+    ${scene && html`<div class="who-agent who-scene"><h3>${scene.title}</h3><p>${scene.outcome}</p>
+    <p>${button(tour(ctx, { home: h.id, family: f.slug, scene: scene.id }), 'Watch the scene', { icon: 'cube', label: `Watch the scene: ${scene.title}`, look: 'secondary', small: true })}</p></div>`}${swap}${mine.length > 0 && html`<ol class="moments">${mine.map(m => momentCard(ctx, h, m, { room: m.room === own ? '' : m.room, anchor: true, full: true }))}</ol>`}
     ${shots.length > 0 && html`<div class="who-shots" role="group" aria-labelledby="${p.id}-shots"><h3 id="${p.id}-shots">Real screenshots of ${p.name}’s apps</h3><div class="shots shots-${shots.length} rail">${shots}</div></div>`}</div>
 </div></section>`;
 }
@@ -84,8 +88,7 @@ function runs(ctx: Ctx, f: Family): Html {
     const l = listings.get(id), others = swaps.get(id) ?? [];
     const note = [others.length > 0 && `Alternative to ${either(others)}`, makerNote(id)].filter(Boolean).join('. ');
     return html`<li>${appLink(ctx, id, appName(id), 'swap-app', true)}${note && html`<p>${note}</p>`}${l && html`<details class="more"><summary>Privacy label${icon('down')}</summary><p>${privacyLabel(l).replace('diagnostics', 'app performance and error data')}</p></details>`}</li>`;
-  })}</ul><p class="small">Companion Hub lists these apps at no charge. ${costNote} Listings checked ${checkedOn}.</p>
-  <p class="small" data-fine="names-owners">${disclosure('names-owners')}</p>`);
+  })}</ul><p class="small">Companion Hub lists these apps at no charge. ${costNote} Listings checked ${checkedOn}.</p>`);
 }
 
 export function familyPage(ctx: Ctx, h: Home): Page {

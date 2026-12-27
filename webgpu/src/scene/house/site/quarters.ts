@@ -1,6 +1,8 @@
 import type { Brush, Surface, Vec2, Vec3 } from '../../geometry/MeshBuilder';
+import type { SquareBlock } from './square';
 import { LAWN_COLOR, plantOf, type SpeciesName } from '../../foliage/species';
 import { CAR_COLORS, distantCar } from '../../furniture/parts/d/car';
+import { DOCK_ROW } from './docks';
 import { planBlock, planTown, type Dwelling } from './dwelling';
 import type { Site } from './neighbours';
 import { along, gap, lengthOf } from './shapes';
@@ -15,7 +17,8 @@ export interface Quarter { x0: number; x1: number; z0: number; z1: number; use: 
 export const BACK_ROW = 26.8, FAR_ROW = 22.8, PAVEMENT = 2.6;
 /** The same for the houses on the far bank of a walled river: a promenade, the houses, their yards. */
 const SHORE_ROW = 28, PROMENADE = 3.4;
-const LANE = 8.6, WIDE = 52, DEEP = 37;
+export const LANE = 8.6, DEEP = 37;
+const WIDE = 52;
 /** Past this the land itself shows the city, metres from the middle of the lot. */
 const LAID = 124;
 /** Houses line the home's street this far, and a little more. */
@@ -24,7 +27,7 @@ const ROW_END = 118;
 const RAISED = 0.11;
 
 /** Lays the blocks of the city out: a grid behind the houses at the home's back, and another behind those across its street. */
-export function planQuarters(world: World, random: Random): Quarter[] {
+export function planQuarters(world: World, random: Random, square: SquareBlock | null = null): Quarter[] {
   const { front, street, shores } = world, out: Quarter[] = [], across = front + (street?.end ?? 0);
   const lay = (x0: number, x1: number, z0: number, z1: number, side: 1 | -1): void => {
     if (Math.hypot(Math.max(x0, -x1, 0), Math.max(z0, -z1, 0)) > LAID) return;
@@ -34,14 +37,18 @@ export function planQuarters(world: World, random: Random): Quarter[] {
     for (let i = 0; i <= n; i++) { if (!dry[i]) { from = i + 1; continue; } if (i - from > best[1] - best[0]) best = [from, i]; }
     const a = x0 + (x1 - x0) * best[0] / n, c = x0 + (x1 - x0) * best[1] / n;
     if (c - a < 20) return;
-    const r = random(), middle = Math.hypot((a + c) / 2, (z0 + z1) / 2), use = r < 0.14 ? 'park' : z1 - z0 < 30 || c - a < 30 || r < (middle > 95 ? 0.66 : 0.42) ? 'towers' : 'terraces';
+    const r = random(), middle = Math.hypot((a + c) / 2, (z0 + z1) / 2), /** Behind a dock the town is as low as its sheds. */ low = side > 0 && shores.some((s) => s.farBank === 'docks'), use = low ? 'terraces' : r < 0.14 ? 'park' : z1 - z0 < 30 || c - a < 30 || r < (middle > 95 ? 0.66 : 0.42) ? 'towers' : 'terraces';
     const court = use === 'towers' && c - a > 36 && random() < 0.55 ? 16.4 : 0;
     out.push({ x0: a, x1: c, z0, z1, use, side, court: court === 0 ? null : random() < 0.5 ? { x0: a + PAVEMENT, x1: a + PAVEMENT + court } : { x0: c - PAVEMENT - court, x1: c - PAVEMENT } });
   };
   const row = (z0: number, z1: number, side: 1 | -1, phase: number): void => { for (let x = -3 * (WIDE + LANE) + phase; x < LAID; x += WIDE + LANE) lay(x, x + WIDE, z0, z1, side); };
   const back = backLine(world), phases = [0, 1].map(() => (random() - 0.5) * WIDE) as [number, number];
   if (back !== null) for (let z = back - LANE; z > -LAID; z -= DEEP + LANE) row(z - DEEP, z, 1, phases[0]);
-  for (let z = across + FAR_ROW + LANE; z < LAID; z += DEEP + LANE) row(z, z + DEEP, -1, phases[1]);
+  for (let z = across + FAR_ROW + LANE; z < LAID; z += DEEP + LANE) {
+    if (!square || z > square.z1 - 1) { row(z, z + DEEP, -1, phases[1]); continue; }
+    // What a square leaves of the blocks beside it.
+    for (let x = -3 * (WIDE + LANE) + phases[1]; x < LAID; x += WIDE + LANE) for (const [x0, x1] of [[x, Math.min(x + WIDE, square.x0 - LANE)], [Math.max(x, square.x1 + LANE), x + WIDE]] as const) if (x1 - x0 > 20) lay(x0, x1, z, z + DEEP, -1);
+  }
   // Beyond the last houses of the home's own street.
   for (const s of [-1, 1]) for (const [z0, z1] of [[-front - BACK_ROW, front], [across, across + FAR_ROW]] as const) lay(Math.min(s * ROW_END, s * (ROW_END + WIDE)), Math.max(s * ROW_END, s * (ROW_END + WIDE)), z0, z1, 1);
   return out;
@@ -54,7 +61,7 @@ function backLine(world: World): number | null {
   let z = -world.front - 8;
   while (at(z) && z > -LAID) z -= 0.5;
   if (z <= -LAID) return null;
-  return z - (world.shores.some((s) => s.farBank === 'houses') ? SHORE_ROW : 17);
+  return z - (world.shores.some((s) => s.farBank === 'houses') ? SHORE_ROW : world.shores.some((s) => s.farBank === 'docks') ? DOCK_ROW : 17);
 }
 
 /** Metres from a point of the street's frame to a bank. */

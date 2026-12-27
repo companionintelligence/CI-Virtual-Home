@@ -1,12 +1,15 @@
 import { Vector3 } from 'three/webgpu';
 import type { Cutaway, Slice } from '../../rendering/tsl/cutaway';
 import type { HomeViewMode, Piece } from '../OpenHome';
+import type { Aabb } from '../geometry/MeshBuilder';
 import type { HomePlan } from '../plan';
 import type { Standing } from './PlantField';
 import { speciesInfo } from './species';
 
 /** A home that opens, as far as its plants are concerned. */
-export interface Opened { readonly mode: HomeViewMode; /** The piece of the home that something at a place goes with. */ partAt(at: { x: number; y: number; z: number }): Readonly<Piece> }
+export interface Opened { readonly mode: HomeViewMode; /** The piece of the home that something at a place goes with. */ partAt(at: { x: number; y: number; z: number }): Readonly<Piece>;
+  /** Whether a plant at a place has lost its ground, where the hill before the rooms is cut away, and how many cuts there have been. */ uprooted?(x: number, z: number): boolean; readonly cuts?: number;
+  /** Buildings around the lot that are out of the way, by their place in the plan. */ readonly cleared?: readonly number[] }
 
 /** What is left of a tree that stands before an open room. */
 export const THINNED = 0;
@@ -18,6 +21,11 @@ const WHOLE = 0.6, ASIDE = 0.85;
 const AT_WALL = 0.45, IN_BOX = 0.5;
 /** Metres over which something fades as the plane passes it. */
 const EDGE = 0.2;
+/** Metres over the foot of a building beside the lot from which on a plant stands on it, and how far it may stand out from it. */
+const ON_IT = 1, BESIDE = 0.4;
+
+/** The building beside the lot on whose gallery or roof something stands, by its place in the plan, or -1. */
+export const hostOf = (neighbours: readonly Aabb[], { x, y, z }: { x: number; y: number; z: number }): number => neighbours.findIndex(({ min, max }) => y > min[1] + ON_IT && y < max[1] && x > min[0] - BESIDE && x < max[0] + BESIDE && z > min[2] - BESIDE && z < max[2] + BESIDE);
 
 interface Rider { plant: number; at: Vector3; height: number; piece: Readonly<Piece>; /** The outside wall it hangs on, as `Cutaway.walls` counts them, or -1. */ wall: number; /** Goes with what a plane cuts off. */ hung: boolean }
 interface Tree { plant: number; middle: Vector3; radius: number; aside: boolean; /** How far it has made way, 0 to 1. */ now: number }
@@ -47,13 +55,20 @@ export class Aside {
   /** Metres each plant is lifted, and how much of it is there, 0 to 1. */
   readonly lift: Float32Array;
   readonly there: Float32Array;
+  /** The same as if no ground were gone. */
+  private readonly wanted: Float32Array;
   /** Plants whose numbers changed in the last update. */
   readonly changed: number[] = [];
   /** Some trees are still on their way. */
   moving = false;
   private home: Opened | null = null;
   private riders: Rider[] = [];
+  /** Plants on the galleries and roofs of buildings around the lot, each with its building. */
+  private lodgers: { plant: number; host: number }[] = [];
   private rooms: Room[] = [];
+  /** Which plants have no ground under them now. */
+  private readonly dug = new Set<number>();
+  private cuts = 0;
   private roof: { above: number; piece: Room['piece'] } | null = null;
   private readonly trees: Tree[];
   private readonly seen = { min: new Vector3(), max: new Vector3() };
@@ -63,9 +78,10 @@ export class Aside {
   private slices: Slice[] = [];
   private known: number[] = [];
 
-  constructor(private readonly plants: readonly Standing[], private readonly plan: Pick<HomePlan, 'storeys' | 'grass'>, private readonly cut: Pick<Cutaway, 'walls' | 'region' | 'plane' | 'cutting'>) {
+  constructor(private readonly plants: readonly Standing[], private readonly plan: Pick<HomePlan, 'storeys' | 'grass' | 'neighbours'>, private readonly cut: Pick<Cutaway, 'walls' | 'region' | 'plane' | 'cutting'>) {
     this.lift = new Float32Array(plants.length);
     this.there = new Float32Array(plants.length).fill(1);
+    this.wanted = new Float32Array(plants.length).fill(1);
     this.trees = plants.flatMap(({ species, x, y, z, height, spread }, plant) => (speciesInfo(species).kind === 'tree' ? [{ plant, middle: new Vector3(x, y + height * 0.6, z), radius: speciesInfo(species).spread * spread / 2, aside: false, now: 0 }] : []));
   }
 
@@ -80,16 +96,18 @@ export class Aside {
     this.changed.length = 0;
     if (!home && !this.home) return;
     if (home && home !== this.home) this.sort(home);
-    const { cut: { walls: { value: walls }, plane: { value: plane }, cutting } } = this, reach = [walls.x, walls.y, walls.z, walls.w];
-    const now = home ? [eye?.x ?? NaN, eye?.y ?? 0, eye?.z ?? 0, home.mode === 'whole' ? 0 : 1, cutting.value, plane.x, plane.y, plane.z, plane.w, ...reach, ...this.slices.flatMap(({ lift, shown }) => [lift, shown])] : [];
+    const { cut: { walls: { value: walls }, plane: { value: plane }, cutting } } = this, reach = [walls.x, walls.y, walls.z, walls.w], cleared = home?.cleared ?? [];
+    const now = home ? [eye?.x ?? NaN, eye?.y ?? 0, eye?.z ?? 0, home.mode === 'whole' ? 0 : 1, cutting.value, plane.x, plane.y, plane.z, plane.w, home.cuts ?? 0, ...reach, ...this.slices.flatMap(({ lift, shown }) => [lift, shown]), ...cleared] : [];
     if (!this.moving && home && now.length === this.known.length && now.every((v, i) => v === this.known[i])) return;
     this.known = now;
+    this.uproot(home);
     for (const { plant, at, height, piece: { slice }, wall, hung } of this.riders) {
       let there = home ? slice.shown : 1;
       if (home && wall >= 0) there *= smooth(((slice.floor + reach[wall]! - at.y) / height - 0.25) / 0.35);
       if (home && hung && cutting.value > 0.5) there *= clamp((plane.w - (plane.x * at.x + plane.y * at.y + plane.z * at.z)) / EDGE + 0.5);
       this.set(plant, home ? slice.lift : 0, there);
     }
+    for (const { plant, host } of this.lodgers) this.set(plant, 0, cleared.includes(host) ? 0 : 1);
     const open = home !== null && home.mode !== 'whole' && eye !== null, step = atOnce ? 1 : seconds / EASE, { min, max } = this.all;
     min.setScalar(Infinity); max.setScalar(-Infinity);
     for (const { min: a, max: b, piece: { slice: { lift, shown } } } of this.rooms) if (shown >= 0.5) { min.set(Math.min(min.x, a.x), Math.min(min.y, a.y + lift), Math.min(min.z, a.z)); max.set(Math.max(max.x, b.x), Math.max(max.y, b.y + lift), Math.max(max.z, b.z)); }
@@ -103,6 +121,19 @@ export class Aside {
     if (!home && !this.moving) this.home = null;
   }
 
+  /** Takes away what grew on the earth that is gone, and puts back what has its ground again. */
+  private uproot(home: Opened | null): void {
+    const cuts = home?.cuts ?? 0;
+    if (cuts === this.cuts && (home || this.dug.size === 0)) return;
+    this.cuts = cuts;
+    this.plants.forEach(({ x, z }, plant) => {
+      const gone = home?.uprooted?.(x, z) ?? false;
+      if (gone === this.dug.has(plant)) return;
+      if (gone) this.dug.add(plant); else this.dug.delete(plant);
+      this.set(plant, this.lift[plant]!, this.wanted[plant]!);
+    });
+  }
+
   /** Finds out what every plant on or at the home goes with. */
   private sort(home: Opened): void {
     const { x: x0, y: z0, z: x1, w: z1 } = this.cut.region.value, { storeys, grass } = this.plan;
@@ -113,6 +144,12 @@ export class Aside {
       if (x < x0 || x > x1 || z < z0 || z > z1) return [];
       const at = new Vector3(x, y, z), piece = home.partAt(at), wall = piece.lid ? -1 : this.wallAt(piece.storey, at, speciesInfo(species).kind === 'climber' ? yaw : null);
       return piece.storey > 0 || piece.lid || wall >= 0 || hung ? [{ plant, at, height, piece, wall, hung }] : [];
+    });
+    const { neighbours = [] } = this.plan;
+    this.lodgers = this.plants.flatMap(({ species, x, y, z }, plant) => {
+      if (speciesInfo(species).kind === 'tree') return [];
+      const host = hostOf(neighbours, { x, y, z });
+      return host >= 0 && !this.riders.some((r) => r.plant === plant) ? [{ plant, host }] : [];
     });
     this.rooms = storeys.flatMap(({ outline, floor, ceiling, empty }) => (empty ? [] : outline.map((r) => { const min = new Vector3(r.x, floor, r.z), max = new Vector3(r.x + r.w, ceiling, r.z + r.d); return { min, max, piece: home.partAt(min.clone().add(max).divideScalar(2)) }; })));
     this.slices = [...new Set([...this.riders, ...this.rooms, ...(this.roof ? [this.roof] : [])].map(({ piece }) => piece.slice))];
@@ -142,7 +179,9 @@ export class Aside {
     return hides(eye, middle, radius * (aside ? ASIDE : WHOLE), seen.min, seen.max);
   }
 
-  private set(plant: number, lift: number, there: number): void {
+  private set(plant: number, lift: number, share: number): void {
+    this.wanted[plant] = share;
+    const there = this.dug.has(plant) ? 0 : share;
     if (this.lift[plant] === Math.fround(lift) && this.there[plant] === Math.fround(there)) return;
     this.lift[plant] = lift; this.there[plant] = there;
     this.changed.push(plant);

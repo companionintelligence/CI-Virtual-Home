@@ -29,7 +29,7 @@ function start(full = true, session: object = {}) {
   page.body.append(ui, root);
   const cover = new Cover(element(root), { aurora: { name: 'Aurora Villa', src: null, story: 'family/halvorsen' }, seraphine: { name: 'Winthrop Farmhouse', src: null, story: 'family/brennan' } });
   cover.show('aurora', null, 'home');
-  const hud = new StudioHUD({ parent: element(ui), engine: anything(), session: but(session), views: anything(), tone: 'agx', goToRoom: () => {}, share: () => {}, openFiles: () => {}, tour: () => {} });
+  const hud = new StudioHUD({ parent: element(ui), engine: anything(), session: but(session), views: anything(), tone: 'agx', goToRoom: () => {}, share: () => {}, openFiles: () => {}, tour: () => {}, scene: () => {} });
   cover.over(hud);
   const find = (selector: string, words?: string): Piece => ui.querySelectorAll(selector).find((p) => words === undefined || p.textContent.startsWith(words) || p.getAttribute('aria-label') === words)!;
   /** A key goes down, with the keyboard on `target`. */
@@ -295,9 +295,9 @@ describe('a picture that was taken', () => {
 });
 
 describe('the caption of the camera to try', () => {
-  it('is left out where the card is a sheet along the bottom: it would lie behind the card, or over what the camera has seen', () => {
+  it('is not behind the card where that is a sheet along the bottom', () => {
     const phone = css.slice(css.indexOf('@media (max-width: 767px) and (min-height: 501px)'), css.indexOf('@media (max-width: 359px)'));
-    expect(/\.demo-stamp \{([^}]*)\}/.exec(phone)?.[1]).toMatch(/display: none/);
+    expect(/\.demo-stamp \{([^}]*)\}/.exec(phone)?.[1]).toMatch(/top: calc\(.*--head.*bottom: auto/);
   });
 });
 

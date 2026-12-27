@@ -1,10 +1,10 @@
 {
  "meta": {
   "generatedFor": "r-catalog",
-  "generated": "2026-10-15",
+  "generated": "2026-12-24",
   "sources": {
-   "liveStore": "https://hub.ci.computer/api/store fetched 2026-10-15: 579 published apps. This is what a customer sees. (First snapshot 2026-10-01: 579; nothing a story relies on left the store in between.)",
-   "manifests": "HUB/CI-Marketplace origin/main e9477219 (2026-10-13), read with git, not the working tree. The entries the 2026-10-01 pass wrote keep their 1a04cc2e manifest string; the five first-party apps and every entry added or changed on 2026-10-15 cite e9477219. 1388 manifests there; only available and non-dev_only ones reach production.",
+   "liveStore": "CI-Marketplace origin/main cc4c1bd9 (2026-12-24), read with git: the apps that it offers are what a customer sees. The snapshot before was https://hub.ci.computer/api/store of 2026-10-15; since then Aider, Companion Earth, Companion Spatial and Runtipi have left the store, Companion Atlas and Companion Compass have come, and Photo Time Machine is not offered at present.",
+   "manifests": "HUB/CI-Marketplace origin/main e9477219 (2026-10-13), read with git, not the working tree. The entries the 2026-10-01 pass wrote keep their 1a04cc2e manifest string; the five first-party apps and every entry added or changed on 2026-10-15 cite e9477219. The two entries of 2026-12-24 cite cc4c1bd9. Only available manifests that are not dev_only reach production.",
    "factSheet": "CI-Common generated/infographics/companion-core/CAMPAIGN.md and COPY.md",
    "docs": "CI-Docs src/content/docs/getting-started and apps-available/first-party-apps @ d80aeb7",
    "alternatives": "CI-Portal apps/hono-app/src/domains/store/handlers/alternatives.json @ origin/main 5d7875c0 (2026-07-27): the store's own replace table. A `replaces` name is allowed only if the manifest or this table says so."
@@ -44,12 +44,12 @@
    "tags": "consumer, small-business, kids, IoT, productivity, food, home-life, privacy, money, health-adjacent, creative, learning, pets, garden, energy, security, plus: elders, travel, hobby, remote-work, communication, media, gaming"
   },
   "counts": {
-   "catalog": 216,
+   "catalog": 215,
    "firstParty": 12,
    "mcp": 4,
-   "excluded": 146,
-   "notInStore": 85,
-   "addedForPersonas": 8
+   "excluded": 145,
+   "notInStore": 88,
+   "addedForPersonas": 7
   },
   "firstPartyCore": {
    "note": "What the fact sheet and the catalog each say about the three products every story leans on. Where they differ, the sheet wins for marketing copy and the manifest wins for what the install does.",
@@ -228,7 +228,7 @@
    {
     "id": "T1",
     "title": "The repo is not the store",
-    "text": "794 manifests in CI-Marketplace are dev_only or unavailable and never reach hub.ci.computer. A repo grep finds apps (Actual Budget, Baby Buddy, MotionEye, openHAB, Wger, Kavita, Ente, Lychee, Dolibarr, ERPNext) a customer cannot install. The live store has 579."
+    "text": "More than half of the manifests in CI-Marketplace are dev_only or unavailable and never reach hub.ci.computer. A repo grep finds apps (Actual Budget, Baby Buddy, MotionEye, openHAB, Wger, Kavita, Ente, Lychee, Dolibarr, ERPNext) a customer cannot install. content/story/store-now.json says what is offered."
    },
    {
     "id": "T2",
@@ -238,7 +238,7 @@
    {
     "id": "T3",
     "title": "Hermes and OpenClaw each have two listings",
-    "text": "First-party: ci-hermes (\"Hermes\", Nous Research build, messaging gateway) and ci-openclaw (\"OpenClaw WebCLI\", sandboxed, QR pairing, Memory-wired). Third-party: hermes-agent (\"Hermes Agent\") and openclaw (\"OpenClaw\", an Umbrel package, messaging control plane). The Alternatives page lists the generic openclaw as the ChatGPT and Claude replacement. Stories and any on-screen store row should use the first-party pair."
+    "text": "First-party: ci-hermes (\"Hermes\", Nous Research build, messaging gateway) and ci-openclaw (\"OpenClaw WebCLI\", sandboxed, QR pairing, Memory-wired). Third-party: hermes-agent (\"Hermes Agent\"). The generic openclaw package (\"OpenClaw\") has left the store, though the Alternatives page may still list it as the ChatGPT and Claude replacement. Stories and any on-screen store row should use the first-party pair."
    },
    {
     "id": "T4",
@@ -258,7 +258,7 @@
    {
     "id": "T7",
     "title": "Listed is not tested",
-    "text": "Of the 216 apps in this catalog, 48 lack screenshot evidence, Code Server has only a reviewed upstream capture, and 11 say in their own notes they were not boot-tested on a live Hub device (MediKeep, SparkyFitness, Surmai, PS5-MQTT, ebusd, Paperless-GPT, Zerobyte, OpenReader, DVinyl, Snipe-IT, osTicket). Across the whole live store 275 of 579 have no screenshot (e2e/screenshots on origin/main e9477219). The sheet bans simulated capability."
+    "text": "The `qa` of each app says what is known. \"no-screenshot\" lacks evidence, Code Server has only a reviewed upstream capture, and \"not-boot-tested\" are those that say in their own notes they were not boot-tested on a live Hub device (MediKeep, SparkyFitness, Surmai, PS5-MQTT, ebusd, Paperless-GPT, Zerobyte, OpenReader, DVinyl, Snipe-IT, osTicket). Nearly half of the whole store had no screenshot in October 2026 (e2e/screenshots on origin/main). The sheet bans simulated capability."
    },
    {
     "id": "T8",
@@ -277,8 +277,8 @@
    },
    {
     "id": "T11",
-    "title": "Store rows with no manifest",
-    "text": "file-browser and runtipi appear in the live store but have no manifest in either local clone or on origin/main. The Alternatives table row \"Filebrowser\" is ambiguous between file-browser and filebrowser-quantum. Do not name either."
+    "title": "Two file browsers",
+    "text": "The store has file-browser (\"File Browser\") and filebrowser-quantum (\"FileBrowser Quantum\"), and the Alternatives table row \"Filebrowser\" may mean either. Do not name either."
    },
    {
     "id": "T12",
@@ -313,19 +313,19 @@
    {
     "id": "T18",
     "title": "Local coding agent versus cloud model keys",
-    "text": "Code Server, Forgejo, Gitea and JupyterLab ask for no cloud key; the code lives on the Core. A coding agent is private only when it uses the Core's local model. OpenCode and Aider are wired to the Hub's local model by default and can be pointed at cloud providers; say \"the model on your Core\" and never mention a key. OpenClaw also receives any cloud provider keys the household saved in Hub, Settings, AI. Code Server extensions (and a coding agent extension) can reach outside services. Claude Code is dev_only on main (it lingers in the live store) and needs an Anthropic key: never name it. No parity with a hosted coding model, no tokens-per-second."
+    "text": "Code Server, Forgejo, Gitea and JupyterLab ask for no cloud key; the code lives on the Core. A coding agent is private only when it uses the Core's local model. OpenCode is wired to the Hub's local model by default and can be pointed at cloud providers; say \"the model on your Core\" and never mention a key. OpenClaw also receives any cloud provider keys the household saved in Hub, Settings, AI. Code Server extensions (and a coding agent extension) can reach outside services. Claude Code is not in the store and needs an Anthropic key: never name it. Aider has left the store. No parity with a hosted coding model, no tokens-per-second."
    }
   ],
   "revisedFor": "catalog (persona model, 2026-10-15)",
   "recheck": {
-   "date": "2026-10-15",
-   "liveStoreApps": 579,
-   "note": "inLiveStore re-read against the live store on 2026-10-15 (nothing left; no manifest dropped a replaces name); curated fields (storySafe, caveats, agent, qa) are changed only where this file says so."
+   "date": "2026-12-24",
+   "liveStoreApps": 576,
+   "note": "inLiveStore and the counts were refreshed by a script (pnpm run story:store, or scripts/story/build-catalog-snapshot.mts); it changes no curated field (storySafe, caveats, agent, qa)."
   },
   "readmitted": {
    "date": "2026-10-15",
    "by": "Liam Broza (owner), persona model: reference/story/personas.md",
-   "note": "The 2026-10-01 pass excluded these. The owner wants them as persona apps, so they are listed with the caveats the validator and the copy must carry. EmulatorJS and RomM stay excluded (ROM files). Claude Code stays excluded (dev_only on main, needs an Anthropic key).",
+   "note": "The 2026-10-01 pass excluded these. The owner wants them as persona apps, so they are listed with the caveats the validator and the copy must carry. EmulatorJS and RomM stay excluded (ROM files). Claude Code stays excluded (dev_only on main, needs an Anthropic key). Aider has left the store since (2026-12-24), so it is in this catalog no longer.",
    "items": [
     {
      "id": "steam-headless",
@@ -605,19 +605,19 @@
    "storeUrl": "https://hub.ci.computer/store/ci-planning"
   },
   {
-   "id": "ci-earth",
-   "name": "Companion Earth",
+   "id": "ci-atlas",
+   "name": "Companion Atlas",
    "kind": "first-party",
    "storeCategories": [
     "companion-intelligence",
     "media"
    ],
    "replaces": [],
-   "description": "Pin your photos and videos to places on an interactive 3D globe.",
+   "description": "Turn a 3D globe to the places where your photos and videos were taken, and move through the years.",
    "tags": [
     "consumer",
     "home-life",
-    "creative"
+    "travel"
    ],
    "agent": {
     "link": "ui",
@@ -626,6 +626,18 @@
    },
    "storySafe": "with-caveat",
    "caveats": [
+    {
+     "kind": "note",
+     "text": "It shows the photos and videos in Companion Memory that have a place, so Memory comes first. A sample story can be opened without it."
+    },
+    {
+     "kind": "cloud-link",
+     "text": "The imagery of the map comes from outside until somebody has saved an area on the Hub. Never say that it works without the internet."
+    },
+    {
+     "kind": "note",
+     "text": "Everyone who can open Atlas can see the saved areas."
+    },
     {
      "kind": "qa",
      "text": "No QA screenshot on origin/main (e2e/screenshots). It is listed and installable, but nobody has recorded a verified run."
@@ -638,12 +650,61 @@
     "amd64",
     "arm64"
    ],
-   "version": "latest",
+   "version": "0.3.4",
    "author": "Companion Intelligence",
-   "upstream": "https://github.com/companionintelligence/CI-Earth",
-   "manifest": "HUB/CI-Marketplace apps/ci-earth/config.json @ origin/main 1a04cc2e",
+   "upstream": "https://github.com/companionintelligence/CI-Spatial-Atlas",
+   "manifest": "HUB/CI-Marketplace apps/ci-atlas/config.json @ origin/main cc4c1bd9",
    "inLiveStore": true,
-   "storeUrl": "https://hub.ci.computer/store/ci-earth"
+   "storeUrl": "https://hub.ci.computer/store/ci-atlas"
+  },
+  {
+   "id": "ci-compass",
+   "name": "Companion Compass",
+   "kind": "first-party",
+   "storeCategories": [
+    "companion-intelligence",
+    "utilities"
+   ],
+   "replaces": [],
+   "description": "Hold your phone up to the horizon and read the names and distances of what stands there.",
+   "tags": [
+    "consumer",
+    "hobby",
+    "travel"
+   ],
+   "agent": {
+    "link": "ui",
+    "mcpEntry": null,
+    "hubWiring": []
+   },
+   "storySafe": "with-caveat",
+   "caveats": [
+    {
+     "kind": "hardware",
+     "text": "Needs a phone with a camera and a compass."
+    },
+    {
+     "kind": "cloud-link",
+     "text": "Names of places, aircraft and the weather come from outside services. Never say that it works without the internet."
+    },
+    {
+     "kind": "claims",
+     "text": "It can keep the trail of the person who holds it. Never show it as a way to know where somebody else is or was."
+    }
+   ],
+   "qa": "screenshot",
+   "needsGpu": null,
+   "noGui": false,
+   "archs": [
+    "amd64",
+    "arm64"
+   ],
+   "version": "sha-77cd907",
+   "author": "Companion Intelligence",
+   "upstream": "https://github.com/companionintelligence/Companion-Compass",
+   "manifest": "HUB/CI-Marketplace apps/ci-compass/config.json @ origin/main cc4c1bd9",
+   "inLiveStore": true,
+   "storeUrl": "https://hub.ci.computer/store/ci-compass"
   },
   {
    "id": "ci-photo-time-machine",
@@ -668,6 +729,10 @@
    "storySafe": "with-caveat",
    "caveats": [
     {
+     "kind": "note",
+     "text": "The store does not offer it at present. What is written about it stays and waits: nothing with it is shown (assets/story/store-now.mjs)."
+    },
+    {
      "kind": "heavy",
      "text": "4D Gaussian Splat rendering. No speed or hardware claim is allowed."
     },
@@ -687,7 +752,7 @@
    "author": "Companion Intelligence",
    "upstream": "https://github.com/companionintelligence/CI-Photo-Time-Machine",
    "manifest": "HUB/CI-Marketplace apps/ci-photo-time-machine/config.json @ origin/main 1a04cc2e",
-   "inLiveStore": true,
+   "inLiveStore": false,
    "storeUrl": "https://hub.ci.computer/store/ci-photo-time-machine"
   },
   {
@@ -788,46 +853,6 @@
    "manifest": "HUB/CI-Marketplace apps/ci-web-xr-scan/config.json @ origin/main 1a04cc2e",
    "inLiveStore": true,
    "storeUrl": "https://hub.ci.computer/store/ci-web-xr-scan"
-  },
-  {
-   "id": "ci-webxr-time-machine",
-   "name": "Companion Spatial",
-   "kind": "first-party",
-   "storeCategories": [
-    "companion-intelligence",
-    "media"
-   ],
-   "replaces": [],
-   "description": "Walk through the places and moments of your own history in virtual reality.",
-   "tags": [
-    "consumer",
-    "home-life"
-   ],
-   "agent": {
-    "link": "ui",
-    "mcpEntry": null,
-    "hubWiring": []
-   },
-   "storySafe": "with-caveat",
-   "caveats": [
-    {
-     "kind": "hardware",
-     "text": "VR use implies a headset; the manifest is three sentences long."
-    }
-   ],
-   "qa": "screenshot",
-   "needsGpu": null,
-   "noGui": false,
-   "archs": [
-    "amd64",
-    "arm64"
-   ],
-   "version": "latest",
-   "author": "Companion Intelligence",
-   "upstream": "https://github.com/companionintelligence/CI-WebXR-Time-Machine",
-   "manifest": "HUB/CI-Marketplace apps/ci-webxr-time-machine/config.json @ origin/main 1a04cc2e",
-   "inLiveStore": true,
-   "storeUrl": "https://hub.ci.computer/store/ci-webxr-time-machine"
   },
   {
    "id": "ci-ha-voice",
@@ -7211,71 +7236,6 @@
    "storeUrl": "https://hub.ci.computer/store/opencode"
   },
   {
-   "id": "aider",
-   "name": "Aider",
-   "kind": "third-party",
-   "ai": "chat",
-   "storeCategories": [
-    "development",
-    "agents",
-    "ai"
-   ],
-   "replaces": [
-    "GitHub Copilot",
-    "Cursor"
-   ],
-   "description": "Ask an agent to edit your code and commit each change to git, using the model on your Core.",
-   "tags": [
-    "productivity",
-    "privacy",
-    "small-business"
-   ],
-   "agent": {
-    "link": "wired",
-    "mcpEntry": null,
-    "hubWiring": [
-     "inference",
-     "edge_auth"
-    ]
-   },
-   "storySafe": "with-caveat",
-   "caveats": [
-    {
-     "kind": "cloud-link",
-     "text": "The Hub injects its own model endpoint, so it needs no cloud key. A model override field can point it at another OpenAI-compatible endpoint; leave it on the Hub model. A coding agent is private only on the Core's local model."
-    },
-    {
-     "kind": "claims",
-     "text": "Never claim parity with a hosted coding model and never a speed figure. Every edit is a git commit, which is the approval step: the person reviews and can undo it with git."
-    },
-    {
-     "kind": "note",
-     "text": "The browser interface is marked experimental upstream. Do not call it finished."
-    },
-    {
-     "kind": "note",
-     "text": "Added 2026-10-15 for the builder archetype: the old cloud-or-developer exclusion lumped it with apps that need cloud keys; this one is wired to the local model."
-    },
-    {
-     "kind": "qa",
-     "text": "No QA screenshot on origin/main (e2e/screenshots). It is listed and installable, but nobody has recorded a verified run."
-    }
-   ],
-   "qa": "no-screenshot",
-   "needsGpu": null,
-   "noGui": false,
-   "archs": [
-    "amd64",
-    "arm64"
-   ],
-   "version": "0.86.2",
-   "author": "Aider AI",
-   "upstream": "https://github.com/Aider-AI/aider",
-   "manifest": "HUB/CI-Marketplace apps/aider/config.json @ origin/main e9477219",
-   "inLiveStore": true,
-   "storeUrl": "https://hub.ci.computer/store/aider"
-  },
-  {
    "id": "ollama",
    "name": "Ollama",
    "kind": "third-party",
@@ -10046,7 +10006,7 @@
    "kind": "cuda-only",
    "reason": "Manifest gpu_requirements is type cuda, not optional. The Core is an AMD Ryzen AI Max; the sheet says CUDA is NVIDIA only and does not apply. Image generation: use ComfyUI (ROCm). There is no AMD-ready music generator, voice cloner, avatar video or OCR-with-LLM in the store.",
    "name": "Stable Diffusion WebUI Forge",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "ace-step",
@@ -10074,7 +10034,7 @@
    "kind": "cuda-only",
    "reason": "Manifest gpu_requirements is type cuda, not optional. The Core is an AMD Ryzen AI Max; the sheet says CUDA is NVIDIA only and does not apply. Image generation: use ComfyUI (ROCm). There is no AMD-ready music generator, voice cloner, avatar video or OCR-with-LLM in the store.",
    "name": "EchoMimicV2",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "deepseek-ocr-webui",
@@ -10522,7 +10482,7 @@
    "kind": "vm",
    "reason": "Whole-OS VMs. The sheet says the supported path for Windows applications in a VM is not settled. A macOS VM has licensing questions.",
    "name": "macOS",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "windows",
@@ -10583,126 +10543,126 @@
   {
    "id": "claude-code",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Claude Code",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "openshell-base",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "OpenShell Sandbox",
    "inLiveStore": true
   },
   {
    "id": "openshell-droid",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "OpenShell Droid",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "openshell-gemini",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "OpenShell Gemini CLI",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "openshell-pi",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "OpenShell Pi",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "openshell-ollama",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "OpenShell + Ollama",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "cmproxy",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "ChatGPT Web Midjourney Proxy",
    "inLiveStore": true
   },
   {
    "id": "librechat",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "LibreChat",
    "inLiveStore": true
   },
   {
    "id": "bifrost",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Bifrost",
    "inLiveStore": true
   },
   {
    "id": "litellm",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "LiteLLM",
    "inLiveStore": true
   },
   {
    "id": "louter",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Louter",
    "inLiveStore": true
   },
   {
    "id": "paperclip",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Paperclip",
    "inLiveStore": true
   },
   {
    "id": "deerflow",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "DeerFlow",
    "inLiveStore": true
   },
   {
    "id": "opencode-web",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "OpenCode Web",
    "inLiveStore": true
   },
   {
    "id": "pi-web",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Pi Web",
    "inLiveStore": true
   },
   {
    "id": "arkanum",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Arkanum",
    "inLiveStore": true
   },
   {
    "id": "mobilerun",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Mobilerun",
    "inLiveStore": true
   },
   {
    "id": "docker-android",
    "kind": "cloud-or-developer",
-   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are dev_only in the repo and linger in the live store until the next production prune.",
+   "reason": "Coding agents, cloud model gateways and developer tools. Several need Anthropic, OpenAI, Google or other API keys (claude-code, openshell-*, paperclip, deerflow, cmproxy, librechat). opencode-web is deprecated and superseded by opencode. claude-code, dub and llmfit are not in the store any more.",
    "name": "Docker-Android",
    "inLiveStore": true
   },
@@ -10872,7 +10832,7 @@
    "kind": "ops",
    "reason": "Infrastructure and monitoring tools. Not a family or small-business story hero.",
    "name": "Nagios",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "prometheus",
@@ -10939,16 +10899,9 @@
   },
   {
    "id": "file-browser",
-   "kind": "no-manifest",
-   "reason": "Rows in the live store with NO manifest in either local CI-Marketplace clone or on origin/main. The task asks for manifest-verified apps only. Do not name them.",
-   "name": null,
-   "inLiveStore": true
-  },
-  {
-   "id": "runtipi",
-   "kind": "no-manifest",
-   "reason": "Rows in the live store with NO manifest in either local CI-Marketplace clone or on origin/main. The task asks for manifest-verified apps only. Do not name them.",
-   "name": null,
+   "kind": "duplicate",
+   "reason": "Its name is nearly that of FileBrowser Quantum, and the row \"Filebrowser\" of the Alternatives table may mean either. Do not name it.",
+   "name": "File Browser",
    "inLiveStore": true
   },
   {
@@ -10956,14 +10909,14 @@
    "kind": "unavailable",
    "reason": "available:false and dev_only in the manifest (quarantined). Still visible in the live store; will be pruned.",
    "name": "Dub",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "llmfit",
    "kind": "dev-only",
    "reason": "dev_only on origin/main though still listed in the live store.",
    "name": "LLMFit",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "ci-local-bench",
@@ -10984,7 +10937,7 @@
    "kind": "first-party-dev",
    "reason": "First-party developer or infrastructure tools. Local Bench would invite performance numbers the sheet forbids.",
    "name": "Static Container Builder",
-   "inLiveStore": true
+   "inLiveStore": false
   },
   {
    "id": "ci-capture",
@@ -10995,7 +10948,7 @@
   }
  ],
  "notInStore": {
-  "note": "These manifests exist in HUB/CI-Marketplace (origin/main) but are visibility dev_only (or unavailable), so they are NOT in the production store at hub.ci.computer. A story that names them names an app a customer cannot install today. 794 manifests are in this state.",
+  "note": "These manifests exist in HUB/CI-Marketplace (origin/main) but are visibility dev_only (or unavailable), so they are NOT in the production store at hub.ci.computer. A story that names them names an app a customer cannot install today. The three that left the store since October 2026 are here too: Aider, Companion Earth (Companion Atlas took its place) and Companion Spatial.",
   "apps": [
    {
     "id": "actual",
@@ -11590,6 +11543,27 @@
     "name": "GonoPBX",
     "replaces": "RingCentral/8x8",
     "visibility": "dev_only",
+    "available": false
+   },
+   {
+    "id": "aider",
+    "name": "Aider",
+    "replaces": "GitHub Copilot/Cursor",
+    "visibility": "dev_only",
+    "available": true
+   },
+   {
+    "id": "ci-earth",
+    "name": "Companion Earth",
+    "replaces": "",
+    "visibility": "dev_only",
+    "available": false
+   },
+   {
+    "id": "ci-webxr-time-machine",
+    "name": "Companion Spatial",
+    "replaces": "",
+    "visibility": "removed",
     "available": false
    }
   ]

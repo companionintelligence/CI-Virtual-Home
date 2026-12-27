@@ -2,6 +2,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { DataUtils } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bakeLight, type Baked } from '../scripts/light/bake';
+import { fitCorners, placesWithin, type Within } from '../scripts/light/fit';
 import { packLight } from '../scripts/light/pack';
 import { DAY, DECK, FIRE, LAMPS, PARTS, SUN } from '../scripts/light/scene';
 import { CELLS, cellOf, deckAt, skiesAt } from '../scripts/light/sky';
@@ -15,7 +16,7 @@ import type { Rgb } from '../src/scene/atmosphere';
 import { mixLight, NOT_COMPUTED } from '../src/scene/HomeMaterials';
 import { mixerFast, readPlanesFast } from '../src/wasm/fastLight';
 import { cross, MeshBuilder, unit, type Surface, type Vec3 } from '../src/scene/geometry/MeshBuilder';
-import { packBatches, type Glazing, type HomePlan, type Luminaire, type LuminaireKind, type PlanRoom } from '../src/scene/plan';
+import { packBatches, type Glazing, type PackedBatch, type HomePlan, type Luminaire, type LuminaireKind, type PlanRoom } from '../src/scene/plan';
 
 /** An absolute paint of half white gives back half of all light. */
 const half: Surface = { finish: 'plaster', color: '#bcbcbc' }, black: Surface = { finish: 'plaster', color: '#000000' };
@@ -172,7 +173,7 @@ describe('a red floor', () => {
   // The sun stands high enough at that hour to stop on the floor, 2.7 m into a room that is open to the south.
   const hour = 12.8, sky: Rgb = [1e4, 1e4, 1e4], sun: Rgb = [8e4, 8e4, 8e4], none: Rgb = [0, 0, 0], NORTH = 3;
   it.each([['daylight', { sky, sun: none }], ['what the sun throws around', { sky: none, sun }]])('reddens a wall that the sun does not reach, by %s', async (_, shining) => {
-    const [gray, red] = await Promise.all([half, { ...half, color: '#c81e14' }].map(async (floor) => {
+    const [gray, red] = await Promise.all([half, { finish: 'paint', color: '#c81e14' } satisfies Surface].map(async (floor) => {
       const home = plan((b) => { hollow(b, 'room', half, [-1.5, 0, -2], [1.5, 2.4, 2], { open: true, floor }); }), field = readLight(packLight(home, await bakeLight(home, { kept: 32, bounces: 5, last: 128 })), home)!;
       field.mix({ ...shining, hour, lamps: 0 });
       return colorOf(field, home.atlas, NORTH);
@@ -208,6 +209,46 @@ it('keeps light on its own side of a wall', async () => {
   expect(lit).toBeGreaterThan(500);
   expect(dark).toBeLessThan(lit / 5000);
 }, 60_000);
+
+describe('light at the corners of large faces', () => {
+  // A square of four faces around a middle: 0 to 3 are its corners, 4 is the middle, and 5 on are places within, three a face.
+  const faces = [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]], places = [[2 / 3, 1 / 6, 1 / 6], [1 / 6, 2 / 3, 1 / 6], [1 / 6, 1 / 6, 2 / 3]], up = Float32Array.from({ length: 15 }, (_, i) => (i % 3 === 1 ? 1 : 0));
+  const within: Within = { from: 5, count: 12, corners: Int32Array.from(faces.flatMap((f) => places.flatMap(() => f))), shares: Float32Array.from(faces.flatMap(() => places.flat())), areas: new Float32Array(12).fill(0.01) };
+  const near = [[1, 3, 4], [0, 2, 4], [1, 3, 4], [0, 2, 4], [0, 1, 2, 3]], meshes = { starts: Uint32Array.from(near.reduce((all, n) => [...all, all.at(-1)! + n.length], [0])), near: Uint32Array.from(near.flat()) };
+  const shown = (light: Float32Array): number => { let sum = 0; for (let s = 0; s < 36; s++) sum += light[within.corners[s]!]! * within.shares[s]! / 12; return sum; };
+
+  it('leaves alone what is right already', () => {
+    const light = Float32Array.from([1, 2, 3, 2, 2, ...faces.flatMap((f) => places.map((p) => p.reduce((sum, share, i) => sum + share * [1, 2, 3, 2, 2][f[i]!]!, 0)))]), before = light.slice();
+    fitCorners(within, meshes, light, 1, () => 1, up);
+    light.forEach((v, i) => expect(Math.abs(v - before[i]!)).toBeLessThan(0.12));
+  });
+
+  it('keeps a dark seam from lying across the whole face, and nothing gets darker or brighter than what is around it', () => {
+    const light = Float32Array.from([0, 0, 0, 0, 1, ...new Array<number>(12).fill(1)]);
+    expect(shown(light)).toBeLessThan(0.4);
+    fitCorners(within, meshes, light, 1, () => 1, up);
+    expect(shown(light)).toBeGreaterThan(0.85);
+    light.forEach((v) => { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); });
+  });
+
+  it('carries on evenly from face to face, so that none of them shows as a wedge', () => {
+    // A fan of 16 faces around a middle, as on a plate, with a shadow across it whose noise differs from face to face.
+    const n = 16, turn = (i: number): [number, number] => [Math.cos(i / n * 2 * Math.PI) * 0.12, Math.sin(i / n * 2 * Math.PI) * 0.12], rim = Array.from({ length: n }, (_, i) => turn(i)), points = [[0, 0] as [number, number], ...rim];
+    const positions = Float32Array.from(points.flatMap(([x, z]) => [x, 0, z])), normals = Int16Array.from(points.flatMap(() => [0, 32767, 0, 0])), indices = Uint32Array.from(rim.flatMap((_, i) => [0, 1 + (i + 1) % n, 1 + i])), at: Vec3[] = [];
+    const found = placesWithin([{ kind: 'surface', positions, normals, indices } as unknown as PackedBatch], [Int32Array.from(points, (_, i) => i)], (_b, _v, p) => { at.push(p); return n + at.length; });
+    expect(found.weights).toHaveLength(n);
+    const true_ = (x: number): number => 1 + x * 4, light = Float32Array.from([...points.map(([x]) => true_(x)), ...at.map(([x], i) => true_(x) + (Math.floor(i / 3) % 2 ? 0.2 : -0.2))]), next = Array.from({ length: n + 1 }, (_, i) => (i === 0 ? rim.map((__, k) => k + 1) : [0, 1 + i % n, 1 + (i + n - 2) % n]));
+    const joined = { starts: Uint32Array.from(next.reduce((all, list) => [...all, all.at(-1)! + list.length], [0])), near: Uint32Array.from(next.flat()) }, level = Float32Array.from({ length: (n + 1) * 3 }, (_, i) => (i % 3 === 1 ? 1 : 0));
+    fitCorners(found, joined, light, 1, () => 1, level);
+    rim.forEach(([x], i) => expect(Math.abs(light[i + 1]! - true_(x)), `${i}`).toBeLessThan(0.08));
+  });
+
+  it('does not let what nobody sees darken what is seen', () => {
+    const light = Float32Array.from([1, 1, 1, 1, 1, 0, 0, 0, ...new Array<number>(9).fill(1)]);
+    fitCorners(within, meshes, light, 1, (p) => (p >= 5 && p < 8 ? 0 : 1), up);
+    for (let p = 0; p < 5; p++) expect(light[p]).toBeCloseTo(1, 5);
+  });
+});
 
 describe('the coder', () => {
   it('gives back numbers of every size', () => {

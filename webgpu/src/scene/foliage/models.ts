@@ -1,5 +1,6 @@
 import { CLUSTER_QUADS, SPACE, SPACE_MIN, type Clusters, type QuadMesh } from './meshlets';
 import type { Picture } from './detail';
+import * as cottagers from './cottagers';
 import * as flowers from './flowers';
 import * as grasses from './grasses';
 import * as shrubs from './shrubs';
@@ -9,13 +10,16 @@ import * as trees from './trees';
 
 const GROW: Record<SpeciesName, (s: Sprout, variant: number) => void> = {
   oak: trees.oak, linden: trees.linden, maple: trees.maple, birch: trees.birch, willow: trees.willow, cherry: trees.cherry, apple: trees.apple, citrus: trees.citrus, olive: trees.olive, spruce: trees.spruce, pine: trees.pine, cypress: trees.cypress,
-  palm: trees.palm, 'fan-palm': trees.fanPalm,
+  palm: trees.palm, 'wind-palm': trees.windPalm, 'old-oak': trees.oldOak, 'oak-bough': trees.oakBough, 'fan-palm': trees.fanPalm,
   hydrangea: shrubs.hydrangea, viburnum: shrubs.viburnum, rhododendron: shrubs.rhododendron, laurel: shrubs.laurel, juniper: shrubs.juniper, yew: shrubs.yew, boxwood: shrubs.boxwood, 'topiary-ball': shrubs.topiaryBall, 'topiary-cone': shrubs.topiaryCone,
   rosemary: shrubs.rosemary, rose: shrubs.rose, agave: shrubs.agave, yucca: shrubs.yucca, saguaro: shrubs.saguaro, 'prickly-pear': shrubs.pricklyPear, hedge: shrubs.hedge, 'hedge-end': shrubs.hedgeEnd,
   lavender: flowers.lavender, delphinium: flowers.delphinium, salvia: flowers.salvia, allium: flowers.allium, daisy: flowers.daisy, tulip: flowers.tulip, zinnia: flowers.zinnia, iris: flowers.iris, 'water-lily': flowers.waterLily,
   fern: flowers.fern, hosta: flowers.hosta, vinca: flowers.vinca, sedum: flowers.sedum, echeveria: flowers.echeveria, artemisia: flowers.artemisia, lettuce: flowers.lettuce, tomato: flowers.tomato,
   miscanthus: grasses.miscanthus, 'fountain-grass': grasses.fountainGrass, 'dry-grass': grasses.dryGrass, fescue: grasses.fescue, reed: grasses.reed, ivy: grasses.ivy, wisteria: grasses.wisteria, 'climbing-rose': grasses.climbingRose, vine: grasses.vine,
   'weeping-cherry': trees.weepingCherry, 'vine-row': grasses.vineRow,
+  'bare-oak': trees.bareOak, 'bare-linden': trees.bareLinden, 'bare-birch': trees.bareBirch, 'bare-apple': trees.bareApple, 'bare-viburnum': trees.bareShrub,
+  hollyhock: cottagers.hollyhock, elder: cottagers.elder, honeysuckle: cottagers.honeysuckle, fig: cottagers.fig, pear: cottagers.pear, 'runner-bean': cottagers.runnerBean, 'cane-tomato': cottagers.caneTomato, dahlia: cottagers.dahlia,
+  'agave-bloom': cottagers.agaveBloom, 'dry-reed': cottagers.dryReed, 'old-pine': cottagers.oldPine, leek: cottagers.leek, spur: cottagers.spur, 'fig-spur': cottagers.figSpur,
 };
 
 export type Level = 0 | 1 | 2 | 3;

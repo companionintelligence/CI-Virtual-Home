@@ -20,6 +20,8 @@ export const FINISHES = [
   'porcelain', 'plastic', 'gloss', 'rubber', 'paper', 'wax',
   'leaf', 'bark', 'soil', 'lawn', 'meadow', 'forestFloor', 'sand', 'desertGround', 'gravel', 'mulch', 'rock', 'moss', 'asphalt', 'sidewalk', 'flagstone', 'cobble', 'brickPaver', 'travertinePaver', 'clay', 'paintedBrick', 'terry',
   'lacquer',
+  'weather',
+  'handBrick', 'ashlar', 'flint', 'rammedEarth', 'larch', 'charredWood', 'zinc', 'patina', 'thatch', 'encaustic', 'linoleum',
 ] as const;
 
 export type Finish = (typeof FINISHES)[number];
@@ -72,9 +74,38 @@ export type FinishSpec = Look & {
   far?: number;
 };
 
-/** Light a thin sheet of a finish lets through, tinted with its color. */
+/**
+ * What rain, dust and hands leave on a finish, from 0 to 1: `rain` out of doors, `hands` on what shines. A color stays a color of its matter: no burnt clay, stone or
+ * concrete is as vivid as a paint, and `vivid` is the most that the strongest channel may stand over the weakest, as a share of it.
+ */
+export interface Wear { rain: number; hands: number; vivid: number }
+const FIRED: Wear = { rain: 1, hands: 0, vivid: 0.7 }, STONY: Wear = { rain: 1, hands: 0, vivid: 0.42 }, WOODEN: Wear = { rain: 0.7, hands: 0.3, vivid: 0.8 }, SHEET: Wear = { rain: 0.6, hands: 0.2, vivid: 1 }, SHINY: Wear = { rain: 0.3, hands: 0.8, vivid: 1 }, GROWN: Wear = { rain: 0, hands: 0, vivid: 1 }, PLAIN: Wear = { rain: 0.5, hands: 0, vivid: 1 };
+const WEAR: { readonly [name in Finish]?: Wear } = {
+  ...Object.fromEntries((['brick', 'handBrick', 'roofTile', 'terracotta', 'brickPaver', 'clay'] as const).map((name) => [name, FIRED])),
+  ...Object.fromEntries((['boardConcrete', 'ashlar', 'flint', 'rammedEarth', 'zinc', 'patina', 'honedStone', 'travertine', 'stoneWall', 'fieldstone', 'concrete', 'roofShingle', 'roofSlate', 'membrane', 'stoneFloor', 'slate', 'pavers', 'sidewalk', 'flagstone', 'cobble', 'travertinePaver', 'asphalt', 'gravel', 'rock'] as const).map((name) => [name, STONY])),
+  ...Object.fromEntries((['cedar', 'larch', 'charredWood', 'thatch', 'shingle', 'shake', 'decking', 'bamboo', 'plywood', 'pine', 'oak', 'walnut', 'cherry', 'whiteOak'] as const).map((name) => [name, WOODEN])),
+  ...Object.fromEntries((['hardwood', 'herringbone', 'chevron', 'linoleum', 'encaustic', 'marble', 'terrazzo', 'checker', 'squareTile', 'hexTile'] as const).map((name) => [name, { ...WOODEN, hands: 0.55, vivid: 0.78 }])),
+  ...Object.fromEntries((['siding', 'boardAndBatten', 'seamMetal', 'corrugated', 'aluminium', 'steel', 'blackMetal', 'copper', 'bronze', 'gloss', 'paintedWood', 'plastic'] as const).map((name) => [name, SHEET])),
+  ...Object.fromEntries((['brushedSteel', 'chrome', 'brass', 'lacquer', 'porcelain', 'tile'] as const).map((name) => [name, SHINY])),
+  ...Object.fromEntries((['leaf', 'bark', 'soil', 'lawn', 'meadow', 'forestFloor', 'ground', 'moss', 'mulch', 'fur', 'poolTile', 'weather'] as const).map((name) => [name, GROWN])),
+  stucco: { rain: 1, hands: 0, vivid: 0.7 }, limewash: { rain: 1, hands: 0, vivid: 0.7 }, plaster: { rain: 1, hands: 0, vivid: 0.75 }, paintedBrick: { rain: 0.9, hands: 0, vivid: 0.8 },
+};
+export const wearOf = (name: Finish): Wear => WEAR[name] ?? PLAIN;
+
+/** Past its limit a color still grows more vivid, by this share, so that no two paints become one. */
+export const YIELD = 0.3;
+/** Fresh white paint, and how much of what lies above is left: nothing in a home gives back more light than paper. */
+export const WHITE = { from: 0.62, most: 0.8 } as const;
+/** The color that a finish takes on when it is given one, in linear light. The shader does the same (see `kept` in finishSurface.ts). */
+export function kept(color: Tone, name: Finish): Tone {
+  const { vivid } = wearOf(name), [r, g, b] = color, light = 0.2126 * r + 0.7152 * g + 0.0722 * b, high = Math.max(r, g, b), low = Math.min(r, g, b), own = high > 0 ? (high - low) / high : 0, least = own > vivid ? vivid + (own - vivid) * YIELD : own;
+  const k = own > vivid ? least * light / (high - low - least * (high - light)) : 1, over = Math.max(0, light - WHITE.from), room = WHITE.most - WHITE.from, dim = over > 0 ? (WHITE.from + room * over / (over + room)) / light : 1;
+  return color.map((c) => (light + (c - light) * k) * dim) as unknown as Tone;
+}
+
+/** Light a thin sheet of a finish lets through, tinted with its color. Below 0 for a leaf, which hangs in no folds. */
 export const through = (name: Finish): number => THROUGH[name] ?? 0;
-const THROUGH: { readonly [name in Finish]?: number } = { sheer: 0.42, linen: 0.17, cotton: 0.14, canvas: 0.1, knit: 0.12, paper: 0.24, leaf: 0.3, wool: 0.04 };
+const THROUGH: { readonly [name in Finish]?: number } = { sheer: 0.42, linen: 0.17, cotton: 0.14, canvas: 0.1, knit: 0.12, paper: 0.24, leaf: -0.3, wool: 0.04 };
 
 /**
  * `swap` and `tone` as one whole number that a 32-bit float holds exactly: units across in bits 0 to 4, up in 5 to 9, the shift in 64ths of a unit in
@@ -85,6 +116,11 @@ export function packSwap({ swap, tone = 0 }: FinishSpec): number {
   const [across, up, shift] = swap;
   return across + up * 2 ** 5 + (shift < 0 ? 63 : shift * 64) * 2 ** 10 + Math.round(tone * 1000) * 2 ** 16;
 }
+
+/** Two constants as one number, so that they take one place on the way to the pixel: `a` in 200ths before the point, `b` behind it. */
+export const packPair = (a: number, b: number): number => Math.round(a * 200) + 0.25 + b;
+/** The same for the drift of tone behind the point and, before it, 15ths of what rain and, times 16, of what hands leave. */
+export const packWear = (name: Finish, drift: number): number => { const { rain, hands } = wearOf(name); return Math.round(rain * 15) + 16 * Math.round(hands * 15) + 0.25 + drift; };
 
 const grey = (v: number): Tone => [v, v, v];
 const times = ([r, g, b]: Tone, k: number): Tone => [r * k, g * k, b * k];
@@ -136,17 +172,17 @@ export const SPECS: Record<Finish, FinishSpec> = {
   brick: brick([0.58, 0.52, 0.44], [0.46, 0.44, 0.4]),
   boardConcrete: {
     color: [0.34, 0.33, 0.31], size: [2.4, 1.2], depth: 0.007, relief: true, steep: 1, swap: [1, 8, -1], tone: 0.1, drift: 0.1,
-    family: 'timber', look: { boards: [1, 8], ends: 2, gap: 0.0016, groove: 0.003, light: [0.34, 0.33, 0.31], dark: [0.29, 0.28, 0.265], covered: 1, cast: 1, tone: 0.18, relief: 0.0009, proud: 0.0026, tilt: 0.006, rings: 0.004, knots: 0.5, knot: 0.011, roughness: 0.78 },
+    family: 'timber', look: { boards: [1, 8], ends: 2, gap: 0.0016, groove: 0.003, light: [0.34, 0.33, 0.31], dark: [0.29, 0.28, 0.265], covered: 1, cast: 1, tone: 0.18, relief: 0.0009, proud: 0.0026, tilt: 0.006, rings: 0.004, knots: 0.3, knot: 0.005, roughness: 0.78 },
   },
   concrete: even([0.42, 0.41, 0.39], 0.76, {
-    cloud: [0.35, 0.3], cloudTone: 0.1, cloudRough: 0.06, stain: [0.35, 0.345, 0.33], stainSize: [0.2, 0.23], stained: 0.22, relief: [0.1, 0.1], reliefDepth: 0.0005, grain: [0.0045, 0.0045], grainTone: 0.05, grainDepth: 0.0002, pits: [0.045, 0.045], pitted: 0.26, pitDepth: 0.0018,
+    cloud: [0.46, 0.35], cloudTone: 0.17, cloudRough: 0.09, stain: [0.31, 0.3, 0.28], stainSize: [0.23, 0.35], stained: 0.42, relief: [0.1, 0.1], reliefDepth: 0.0005, grain: [0.0045, 0.0045], grainTone: 0.07, grainDepth: 0.0002, specks: [0.009, 0.009], specked: 0.14, speck: [0.3, 0.29, 0.27], pits: [0.0125, 0.0125], pitted: 0.34, pitDepth: 0.0012,
   }, { size: [1.4, 1.4], depth: 0.003, steep: 0.6, drift: 0.1, fine: 5.3 }),
   stucco: even([0.74, 0.72, 0.68], 0.9, {
-    cloud: [0.22, 0.16], cloudTone: 0.04, cloudRough: 0.03, relief: [0.05, 0.035], reliefDepth: 0.0009, grain: [0.0042, 0.0042], grainTone: 0.05, grainDepth: 0.0013, pits: [0.02, 0.012], pitted: 0.3, pitDepth: 0.0008,
+    cloud: [0.22, 0.16], cloudTone: 0.04, cloudRough: 0.03, relief: [0.05, 0.035], reliefDepth: 0.0009, grain: [0.0042, 0.0042], grainTone: 0.05, grainDepth: 0.0013, stain: [0.66, 0.635, 0.59], stainSize: [0.48, 0.32], stained: 0.22,
   }, { size: [0.96, 0.96], depth: 0.003, steep: 1, drift: 0.045, fine: 2.7 }),
   plaster: even([0.78, 0.76, 0.72], 0.82, { cloud: [0.3, 0.24], cloudTone: 0.008, cloudRough: 0.04, relief: [0.2, 0.15], reliefDepth: 0.0002, reliefTone: 0.015, grain: [0.004, 0.004], grainTone: 0.015, grainDepth: 0.00006 }, { size: [1.2, 1.2], depth: 0.001, steep: 0.08, drift: 0.01, fine: 4.7 }),
-  limewash: even([0.74, 0.72, 0.68], 0.94, { cloud: [0.2, 0.27], cloudTone: 0.09, stain: [0.9, 0.89, 0.87], stainSize: [0.16, 0.4], stained: 0.4, relief: [0.09, 0.14], reliefDepth: 0.0004, reliefTone: 0.05, grain: [0.004, 0.012], grainTone: 0.05, grainDepth: 0.0001 }, { size: [1.6, 1.6], depth: 0.0008, steep: 0.15, drift: 0.06, fine: 4.7 }),
-  paint: even([0.8, 0.79, 0.76], 0.62, { cloud: [0.2, 0.2], cloudTone: 0.006, cloudRough: 0.04, relief: [0.0065, 0.009], reliefDepth: 0.00006, reliefTone: 0.05, grain: [0.0024, 0.003], grainTone: 0.006, grainDepth: 0.00002 }, { size: [0.6, 0.6], depth: 0.0002, steep: 0.05, drift: 0.008, fine: 1.9 }),
+  limewash: even([0.74, 0.72, 0.68], 0.94, { cloud: [0.12, 0.16], cloudTone: 0.075, stain: [0.84, 0.825, 0.795], stainSize: [0.11, 0.2], stained: 0.3, relief: [0.09, 0.14], reliefDepth: 0.0004, reliefTone: 0.05, grain: [0.004, 0.012], grainTone: 0.05, grainDepth: 0.0001 }, { size: [2.4, 2.4], depth: 0.0008, steep: 0.15, drift: 0.09, fine: 4.7 }),
+  paint: even([0.8, 0.79, 0.76], 0.62, { cloud: [0.2, 0.2], cloudTone: 0.006, cloudRough: 0.04, relief: [0.0065, 0.009], reliefDepth: 0.0001, reliefTone: 0.05, grain: [0.0024, 0.003], grainTone: 0.006, grainDepth: 0.00002 }, { size: [0.6, 0.6], depth: 0.0002, steep: 0.05, drift: 0.022, fine: 1.9 }),
   siding: {
     color: [0.62, 0.6, 0.56], size: [2.4, 1.2], depth: 0.011, relief: true, steep: 1, swap: [1, 8, -1], tone: 0.03, drift: 0.03,
     family: 'timber', look: { boards: [1, 8], ends: 2, gap: 0, bevel: [0.0015, 0.0006], lap: 0.0095, light: [0.62, 0.6, 0.56], dark: [0.58, 0.56, 0.52], covered: 1, tone: 0.03, relief: 0.0005, tilt: 0.004, rings: 0.0045, fiber: 0.1, roughness: 0.62 },
@@ -156,7 +192,7 @@ export const SPECS: Record<Finish, FinishSpec> = {
     family: 'timber', look: { boards: [1, 8], ends: 0, gap: 0.0032, groove: 0.0055, bevel: [0.0014, 0.0008], light: [0.78, 0.76, 0.72], dark: [0.72, 0.7, 0.66], covered: 1, tone: 0.025, relief: 0.0002, tilt: 0.003, rings: 0.004, knots: 0.3, knot: 0.008, roughness: 0.52 },
   },
   cedar: {
-    color: [0.36, 0.18, 0.085], size: [2.4, 1.19], depth: 0.0075, relief: true, steep: 1, swap: [1, 9, -1], tone: 0.1, drift: 0.04,
+    color: [0.33, 0.185, 0.1], size: [2.4, 1.19], depth: 0.0075, relief: true, steep: 1, swap: [1, 9, -1], tone: 0.1, drift: 0.04,
     family: 'timber', look: { boards: [1, 9], ends: 2, gap: 0.004, groove: 0.0065, bevel: [0.0016, 0.0011], light: [0.46, 0.25, 0.125], dark: [0.24, 0.1, 0.045], contrast: 0.75, tone: 0.24, rings: 0.0021, figure: 0.4, fiber: 0.14, knots: 0.22, knot: 0.007, relief: 0.0004, proud: 0.0006, tilt: 0.006, roughness: 0.6 },
   },
   boardAndBatten: {
@@ -181,8 +217,8 @@ export const SPECS: Record<Finish, FinishSpec> = {
   fieldstone: {
     color: [0.33, 0.31, 0.27], size: [2.4, 2.4], depth: 0.05, relief: true, steep: 2, drift: 0.1,
     family: 'mineral', look: {
-      layout: 2, units: [10, 12], joint: 0.02, corner: 0.017, sunk: 0.04, mortar: [0.36, 0.34, 0.31], ragged: 0.01, arris: 0.012, pillow: [0.1, 0.026], proud: 0.01, tilt: 0.06, low: [0.18, 0.18, 0.175], high: [0.45, 0.42, 0.37], accent: [0.34, 0.22, 0.14], accents: 0.16, cloud: [0.2, 0.2], cloudTone: 0.25, stain: [0.42, 0.33, 0.22], stainSize: [0.15, 0.15], stained: 0.35,
-      relief: [0.1, 0.1], reliefDepth: 0.009, grain: [0.005, 0.005], grainTone: 0.12, grainDepth: 0.0008, specks: [0.03, 0.03], specked: 0.25, speck: [0.13, 0.13, 0.13], roughness: 0.86, grime: 0.3,
+      layout: 2, units: [10, 12], uneven: [0.12, 0], joint: 0.016, corner: 0.011, sunk: 0.021, mortar: [0.4, 0.37, 0.32], covered: 0.3, ragged: 0.007, arris: 0.007, pillow: [0.07, 0.012], proud: 0.012, tilt: 0.05, hued: 0.06, low: [0.18, 0.18, 0.175], high: [0.45, 0.42, 0.37], accent: [0.34, 0.22, 0.14], accents: 0.16, cloud: [0.2, 0.2], cloudTone: 0.25, stain: [0.42, 0.33, 0.22], stainSize: [0.15, 0.15], stained: 0.35,
+      relief: [0.1, 0.1], reliefDepth: 0.009, grain: [0.005, 0.005], grainTone: 0.12, grainDepth: 0.0008, specks: [0.03, 0.03], specked: 0.25, speck: [0.13, 0.13, 0.13], roughness: 0.86, grime: 0.16,
     },
   },
   travertine: { color: [0.6, 0.52, 0.41], size: [3.2, 1.6], depth: 0.004, relief: true, steep: 1.2, swap: [0, 1, -1], drift: 0.03, family: 'mineral', look: TRAVERTINE },
@@ -198,8 +234,8 @@ export const SPECS: Record<Finish, FinishSpec> = {
     family: 'mineral', look: { units: [6, 6], uneven: [0, 0.05], joint: 0.004, sunk: 0.007, mortar: [0.025, 0.025, 0.03], ragged: 0.0018, arris: 0.0012, lap: 0.0065, proud: 0.0015, tilt: 0.012, low: [0.1, 0.107, 0.12], high: [0.165, 0.175, 0.19], accent: [0.15, 0.13, 0.14], accents: 0.25, cloud: [0.15, 0.1], cloudTone: 0.12, cloudRough: 0.06, relief: [0.07, 0.1], reliefDepth: 0.0022, cleft: 0.75, grain: [0.003, 0.004], grainTone: 0.05, grainDepth: 0.0001, roughness: 0.6, grime: 0.3 },
   },
   roofTile: {
-    color: [0.44, 0.19, 0.1], size: [1.2, 1.32], depth: 0.06, relief: true, steep: 2.5, swap: [5, 4, 0], tone: 0.24, drift: 0.08, far: 0.1,
-    family: 'profile', look: { shape: 2, count: [5, 4], rib: [0.2, 0.05], lip: 0.009, low: [0.37, 0.15, 0.08], high: [0.52, 0.24, 0.13], cloud: [0.09, 0.13], clouded: 0.22, streaked: 0.12, grain: [0.004, 0.004], grainTone: 0.08, grainDepth: 0.0004, roughness: 0.82 },
+    color: [0.38, 0.175, 0.098], size: [1.2, 1.32], depth: 0.064, relief: true, steep: 2.5, swap: [5, 4, 0], tone: 0.24, drift: 0.08, far: 0.1,
+    family: 'profile', look: { shape: 2, count: [5, 4], rib: [0.2, 0.046], lip: 0.018, low: [0.28, 0.118, 0.07], high: [0.48, 0.24, 0.14], cloud: [0.09, 0.13], clouded: 0.3, streaked: 0.16, grain: [0.004, 0.004], grainTone: 0.08, grainDepth: 0.0004, roughness: 0.82 },
   },
   seamMetal: {
     color: [0.2, 0.21, 0.22], size: [0.9, 0.9], depth: 0.027, small: true, steep: 2.5, drift: 0.05, far: 0.08,
@@ -228,7 +264,7 @@ export const SPECS: Record<Finish, FinishSpec> = {
   checker: { ...tile([0.42, 0.41, 0.39], 4, 4, 0.0015, 0.14, { alternate: 1, low: [0.05, 0.05, 0.052], high: [0.8, 0.78, 0.74], mortar: [0.3, 0.29, 0.28], cloud: [0.2, 0.2], cloudTone: 0.05, vein: [0.45, 0.45, 0.46], veins: [3, 5], veinWidth: 0.0006, veinBend: 0.7, veined: 0.42, smoke: 0.06, tilt: 0.0015 }), size: [1.2, 1.2], depth: 0.0015, steep: 0.8, drift: 0.02 },
   terracotta: {
     color: [0.51, 0.24, 0.13], size: [1.2, 1.2], depth: 0.005, relief: true, steep: 1.2, swap: [4, 4, 0], tone: 0.18, drift: 0.04,
-    family: 'mineral', look: { units: [4, 4], joint: 0.008, sunk: 0.0035, mortar: [0.45, 0.4, 0.33], corner: 0.014, ragged: 0.003, chipped: 0.003, arris: 0.0035, pillow: [0.05, 0.0012], proud: 0.0008, tilt: 0.005, low: [0.44, 0.19, 0.1], high: [0.58, 0.29, 0.17], accent: [0.36, 0.15, 0.09], accents: 0.2, cloud: [0.12, 0.12], cloudTone: 0.16, cloudRough: 0.08, stain: [0.62, 0.36, 0.22], stainSize: [0.14, 0.14], stained: 0.4, relief: [0.05, 0.05], reliefDepth: 0.0007, grain: [0.004, 0.004], grainTone: 0.05, grainDepth: 0.0001, pits: [0.05, 0.05], pitted: 0.4, pitDepth: 0.001, roughness: 0.62, grime: 0.3 },
+    family: 'mineral', look: { units: [4, 4], joint: 0.008, sunk: 0.0035, mortar: [0.45, 0.4, 0.33], corner: 0.014, ragged: 0.003, chipped: 0.003, arris: 0.0035, pillow: [0.05, 0.0012], proud: 0.0008, tilt: 0.005, low: [0.44, 0.19, 0.1], high: [0.58, 0.29, 0.17], accent: [0.36, 0.15, 0.09], accents: 0.2, hued: 0.06, cloud: [0.12, 0.12], cloudTone: 0.16, cloudRough: 0.08, stain: [0.62, 0.36, 0.22], stainSize: [0.14, 0.14], stained: 0.4, relief: [0.05, 0.05], reliefDepth: 0.0007, grain: [0.004, 0.004], grainTone: 0.05, grainDepth: 0.0001, pits: [0.05, 0.05], pitted: 0.4, pitDepth: 0.001, roughness: 0.62, grime: 0.3 },
   },
   stoneFloor: {
     color: [0.54, 0.505, 0.45], size: [1.6, 1.2], depth: 0.003, small: true, steep: 0.8, swap: [2, 3, 0.5], tone: 0.09, drift: 0.03,
@@ -236,7 +272,7 @@ export const SPECS: Record<Finish, FinishSpec> = {
   },
   slate: {
     color: [0.14, 0.145, 0.15], size: [1.2, 1.2], depth: 0.006, small: true, steep: 0.8, swap: [2, 4, 0.5], tone: 0.2, drift: 0.03,
-    family: 'mineral', look: { units: [2, 4], joint: 0.005, sunk: 0.003, mortar: [0.2, 0.2, 0.19], ragged: 0.002, arris: 0.002, proud: 0.0008, low: [0.1, 0.108, 0.118], high: [0.175, 0.18, 0.185], accent: [0.2, 0.16, 0.12], accents: 0.18, cloud: [0.24, 0.16], cloudTone: 0.16, cloudRough: 0.08, stain: [0.2, 0.17, 0.13], stainSize: [0.3, 0.16], stained: 0.25, relief: [0.2, 0.12], reliefDepth: 0.0028, cleft: 0.8, grain: [0.007, 0.007], grainTone: 0.05, grainDepth: 0.0001, roughness: 0.52, grime: 0.2 },
+    family: 'mineral', look: { units: [2, 4], joint: 0.005, sunk: 0.003, mortar: [0.2, 0.2, 0.19], ragged: 0.002, arris: 0.002, proud: 0.0008, low: [0.1, 0.108, 0.118], high: [0.175, 0.18, 0.185], accent: [0.2, 0.16, 0.12], accents: 0.18, hued: 0.04, cloud: [0.24, 0.16], cloudTone: 0.16, cloudRough: 0.08, stain: [0.2, 0.17, 0.13], stainSize: [0.3, 0.16], stained: 0.25, relief: [0.2, 0.12], reliefDepth: 0.0028, cleft: 0.8, grain: [0.007, 0.007], grainTone: 0.05, grainDepth: 0.0001, roughness: 0.52, grime: 0.2 },
   },
   terrazzo: {
     color: [0.68, 0.66, 0.62], size: [0.9, 0.9], depth: 0.0002, steep: 0.05, drift: 0.02,
@@ -257,7 +293,7 @@ export const SPECS: Record<Finish, FinishSpec> = {
   },
   pavers: {
     color: [0.47, 0.45, 0.41], size: [1.6, 1.6], depth: 0.008, relief: true, steep: 1.5, swap: [4, 8, 0.5], tone: 0.14, drift: 0.08,
-    family: 'mineral', look: { units: [4, 8], joint: 0.005, sunk: 0.006, mortar: [0.27, 0.24, 0.19], corner: 0.003, ragged: 0.001, arris: 0.004, proud: 0.0015, tilt: 0.005, low: [0.42, 0.4, 0.365], high: [0.53, 0.505, 0.46], cloud: [0.12, 0.12], cloudTone: 0.12, grain: [0.0065, 0.0065], grainTone: 0.13, grainDepth: 0.0007, pits: [0.04, 0.04], pitted: 0.3, pitDepth: 0.002, roughness: 0.88, grime: 0.35 },
+    family: 'mineral', look: { units: [4, 8], joint: 0.005, sunk: 0.006, mortar: [0.27, 0.24, 0.19], corner: 0.003, ragged: 0.001, arris: 0.004, proud: 0.0015, tilt: 0.005, low: [0.42, 0.4, 0.365], high: [0.53, 0.505, 0.46], hued: 0.035, cloud: [0.12, 0.12], cloudTone: 0.16, stain: [0.32, 0.3, 0.26], stainSize: [0.2, 0.2], stained: 0.3, grain: [0.0065, 0.0065], grainTone: 0.13, grainDepth: 0.0007, pits: [0.015, 0.015], pitted: 0.3, pitDepth: 0.0015, roughness: 0.88, grime: 0.35 },
   },
   // Joinery
   oak: joinery([0.4, 0.26, 0.145], 0.68, { streaks: 0.3, contrast: 0.5, fiber: 0.1, pores: 0.5, figure: 0.35 }),
@@ -308,7 +344,7 @@ export const SPECS: Record<Finish, FinishSpec> = {
     color: [0.2, 0.155, 0.115], size: [0.8, 0.8], depth: 0.024, small: true, steep: 2, drift: 0.05,
     family: 'profile', look: { shape: 5, count: [14, 4], rib: [0.02, 0.018], low: [0.2, 0.155, 0.115], high: [0.2, 0.155, 0.115], cloud: [0.1, 0.2], clouded: 0.2, streaked: 0.1, grain: [0.0032, 0.008], grainTone: 0.16, grainDepth: 0.0014, roughness: 0.93 },
   },
-  soil: ground([0.085, 0.061, 0.043], 0.8, 0.016, { piece: [0.0125, 0.0105], spread: [0.0095, 0.0095], layers: 6, share: 0.8, differ: 0.85, facets: 0.75, dome: 0.9, stack: 0.4, tip: 0.3, patchy: 0.5, streak: 0.05, bed: [0.055, 0.04, 0.028], bedHigh: [0.1, 0.073, 0.05], grain: [0.004, 0.004], patch: [0.3, 0.3], roughness: 0.96 }, { small: true }),
+  soil: ground([0.085, 0.061, 0.043], 0.8, 0.016, { piece: [0.0135, 0.0068], spread: [0.0082, 0.0082], layers: 7, share: 0.72, differ: 0.94, facets: 1, dome: 0.4, stack: 0.3, tip: 0.42, patchy: 0.75, streak: 0.14, accent: [0.2, 0.16, 0.11], accents: 0.05, bed: [0.055, 0.04, 0.028], bedHigh: [0.1, 0.073, 0.05], grain: [0.004, 0.004], patch: [0.3, 0.3], roughness: 0.96 }, { small: true }),
   ground: ground([0.15, 0.14, 0.07], 2.4, 0.03, { piece: [0.05, 0.0055], spread: [0.027, 0.027], layers: 6, curl: 3, share: 0.85, differ: 0.6, pointed: 1, dome: 0.4, stack: 0.5, tip: 0.3, rib: 0.2, low: [0.1, 0.12, 0.045], high: [0.2, 0.18, 0.085], accent: [0.27, 0.215, 0.12], accents: 0.35, bed: [0.09, 0.07, 0.045], bedHigh: [0.16, 0.125, 0.08], grain: [0.01, 0.01], patch: [0.5, 0.5], patchy: 0.7, roughness: 0.95 }),
   lawn: ground([0.085, 0.145, 0.038], 1.2, 0.024, { piece: [0.042, 0.0042], spread: [0.019, 0.019], layers: 10, curl: 2.4, differ: 0.5, pointed: 1, dome: 0.35, stack: 0.62, tip: 0.35, rib: 0.35, low: [0.055, 0.105, 0.025], high: [0.115, 0.18, 0.048], accent: [0.17, 0.17, 0.07], accents: 0.09, bed: [0.034, 0.056, 0.016], bedHigh: [0.056, 0.082, 0.026], grain: [0.006, 0.006], patch: [0.25, 0.25], patchy: 0.35, roughness: 0.72 }, { sheen: 0.2 }),
   meadow: ground([0.17, 0.175, 0.07], 2, 0.04, { piece: [0.09, 0.006], spread: [0.04, 0.04], layers: 8, curl: 4, differ: 0.5, pointed: 1, dome: 0.35, stack: 0.62, tip: 0.35, rib: 0.3, low: [0.1, 0.13, 0.04], high: [0.24, 0.22, 0.095], accent: [0.34, 0.28, 0.14], accents: 0.3, bed: [0.05, 0.05, 0.022], bedHigh: [0.09, 0.08, 0.035], grain: [0.01, 0.01], patch: [0.5, 0.5], patchy: 0.6, roughness: 0.8 }, { sheen: 0.2 }),
@@ -322,10 +358,10 @@ export const SPECS: Record<Finish, FinishSpec> = {
     family: 'mineral', look: { low: [0.38, 0.355, 0.32], high: [0.38, 0.355, 0.32], cloud: [0.4, 0.3], cloudTone: 0.24, stain: [0.27, 0.24, 0.2], stainSize: [0.35, 0.2], stained: 0.5, relief: [0.6, 0.4], reliefDepth: 0.045, cleft: 0.4, grain: [0.006, 0.006], grainTone: 0.12, grainDepth: 0.0012, specks: [0.03, 0.03], specked: 0.2, speck: [0.16, 0.15, 0.14], roughness: 0.9 },
   },
   moss: pile([0.085, 0.125, 0.036], 0.5, 0.012, { piece: [0.009, 0.0032], spread: [0.0052, 0.0052], layers: 7, differ: 0.5, pointed: 1, stack: 0.6, tip: 0.6, rib: 0.3, grain: [0.0025, 0.0025], patch: [0.12, 0.12], patchy: 0.5, low: [0.055, 0.09, 0.022], high: [0.12, 0.165, 0.05], bed: [0.03, 0.045, 0.014], bedHigh: [0.05, 0.07, 0.022] }, { steep: 1.6 }),
-  asphalt: ground([0.062, 0.061, 0.06], 1, 0.005, { piece: [0.0105, 0.0088], spread: [0.0088, 0.0088], layers: 4, share: 0.9, differ: 0.65, facets: 0.9, dome: 0.35, stack: 0.22, tip: 0.3, low: [0.043, 0.043, 0.044], high: [0.085, 0.083, 0.08], accent: [0.14, 0.13, 0.12], accents: 0.06, bed: [0.034, 0.034, 0.035], bedHigh: [0.054, 0.054, 0.055], grain: [0.0042, 0.0042], patch: [0.3, 0.3], patchy: 0.15, roughness: 0.9 }, { small: true }),
+  asphalt: ground([0.092, 0.091, 0.087], 1, 0.005, { piece: [0.0105, 0.0088], spread: [0.0088, 0.0088], layers: 4, share: 0.9, differ: 0.65, facets: 0.9, dome: 0.35, stack: 0.22, tip: 0.3, low: [0.07, 0.07, 0.069], high: [0.13, 0.127, 0.119], accent: [0.21, 0.195, 0.17], accents: 0.1, bed: [0.04, 0.04, 0.04], bedHigh: [0.066, 0.066, 0.065], grain: [0.0042, 0.0042], patch: [0.33, 0.33], patchy: 0.3, roughness: 0.9 }, { small: true }),
   sidewalk: {
-    color: [0.47, 0.455, 0.42], size: [1.5, 1.5], depth: 0.008, small: true, steep: 1.2, swap: [1, 1, 0], tone: 0.08, drift: 0.09,
-    family: 'mineral', look: { units: [1, 1], joint: 0.008, sunk: 0.007, mortar: [0.2, 0.19, 0.17], arris: 0.008, low: [0.47, 0.455, 0.42], high: [0.47, 0.455, 0.42], cloud: [0.35, 0.3], cloudTone: 0.1, stain: [0.37, 0.35, 0.31], stainSize: [0.24, 0.3], stained: 0.35, grain: [0.0062, 0.05], grainTone: 0.05, grainDepth: 0.0009, pits: [0.045, 0.045], pitted: 0.16, pitDepth: 0.002, roughness: 0.9, grime: 0.3 },
+    color: [0.41, 0.395, 0.36], size: [1.5, 1.5], depth: 0.008, small: true, steep: 1.2, swap: [1, 1, 0], tone: 0.08, drift: 0.09,
+    family: 'mineral', look: { units: [1, 1], joint: 0.008, sunk: 0.007, mortar: [0.2, 0.19, 0.17], arris: 0.008, low: [0.41, 0.395, 0.36], high: [0.41, 0.395, 0.36], cloud: [0.35, 0.3], cloudTone: 0.16, stain: [0.29, 0.27, 0.235], stainSize: [0.24, 0.3], stained: 0.42, specks: [0.01, 0.01], specked: 0.16, speck: [0.27, 0.255, 0.225], grain: [0.0062, 0.05], grainTone: 0.08, grainDepth: 0.0009, pits: [0.016, 0.016], pitted: 0.2, pitDepth: 0.0015, roughness: 0.9, grime: 0.3 },
   },
   flagstone: {
     color: [0.42, 0.39, 0.34], size: [2.4, 2.4], depth: 0.016, relief: true, steep: 1.5, drift: 0.1,
@@ -333,11 +369,11 @@ export const SPECS: Record<Finish, FinishSpec> = {
   },
   cobble: {
     color: [0.3, 0.285, 0.265], size: [1.2, 1.2], depth: 0.026, relief: true, steep: 2, swap: [5, 10, -1], tone: 0.2, drift: 0.08,
-    family: 'mineral', look: { units: [10, 10], uneven: [0.4, 0.1], band: [2, 1], joint: 0.013, sunk: 0.02, mortar: [0.14, 0.13, 0.11], corner: 0.022, ragged: 0.004, arris: 0.012, pillow: [0.045, 0.007], proud: 0.003, tilt: 0.05, low: [0.21, 0.205, 0.2], high: [0.4, 0.375, 0.345], accent: [0.34, 0.26, 0.2], accents: 0.18, cloud: [0.06, 0.06], cloudTone: 0.16, relief: [0.05, 0.05], reliefDepth: 0.003, grain: [0.004, 0.004], grainTone: 0.16, grainDepth: 0.0005, roughness: 0.78, grime: 0.35 },
+    family: 'mineral', look: { units: [10, 10], uneven: [0.4, 0.1], band: [2, 1], joint: 0.013, sunk: 0.02, mortar: [0.14, 0.13, 0.11], corner: 0.022, ragged: 0.004, arris: 0.012, pillow: [0.045, 0.007], proud: 0.003, tilt: 0.05, low: [0.21, 0.205, 0.2], high: [0.4, 0.375, 0.345], accent: [0.34, 0.26, 0.2], accents: 0.18, hued: 0.05, cloud: [0.06, 0.06], cloudTone: 0.16, relief: [0.05, 0.05], reliefDepth: 0.003, grain: [0.004, 0.004], grainTone: 0.16, grainDepth: 0.0005, roughness: 0.78, grime: 0.35 },
   },
   brickPaver: {
-    color: [0.38, 0.19, 0.125], size: [0.8, 0.8], depth: 0.007, relief: true, steep: 1.8, swap: [4, 8, 0.5], tone: 0.24, drift: 0.08,
-    family: 'mineral', look: { units: [4, 8], joint: 0.004, sunk: 0.0055, mortar: [0.3, 0.26, 0.2], corner: 0.003, ragged: 0.0012, chipped: 0.004, arris: 0.0035, pillow: [0.02, 0.0006], proud: 0.0018, tilt: 0.014, low: [0.31, 0.145, 0.095], high: [0.45, 0.235, 0.155], accent: [0.25, 0.13, 0.1], accents: 0.2, cloud: [0.06, 0.05], cloudTone: 0.16, relief: [0.03, 0.03], reliefDepth: 0.001, grain: [0.0024, 0.0024], grainTone: 0.12, grainDepth: 0.0005, specks: [0.014, 0.014], specked: 0.2, speck: [0.17, 0.1, 0.08], pits: [0.03, 0.03], pitted: 0.3, pitDepth: 0.002, roughness: 0.88, grime: 0.4 },
+    color: [0.29, 0.15, 0.105], size: [0.8, 0.8], depth: 0.007, relief: true, steep: 1.8, swap: [4, 8, 0.5], tone: 0.24, drift: 0.08,
+    family: 'mineral', look: { units: [4, 8], joint: 0.004, sunk: 0.0055, mortar: [0.3, 0.26, 0.2], corner: 0.003, ragged: 0.0012, chipped: 0.004, arris: 0.0035, pillow: [0.02, 0.0006], proud: 0.0018, tilt: 0.014, low: [0.23, 0.11, 0.078], high: [0.36, 0.195, 0.135], accent: [0.16, 0.105, 0.095], accents: 0.24, hued: 0.07, cloud: [0.06, 0.05], cloudTone: 0.16, relief: [0.03, 0.03], reliefDepth: 0.001, grain: [0.0024, 0.0024], grainTone: 0.12, grainDepth: 0.0005, specks: [0.014, 0.014], specked: 0.2, speck: [0.17, 0.1, 0.08], pits: [0.03, 0.03], pitted: 0.3, pitDepth: 0.002, roughness: 0.88, grime: 0.4 },
   },
   travertinePaver: {
     color: [0.6, 0.52, 0.41], size: [2.4, 2.4], depth: 0.004, relief: true, steep: 1.2, swap: [2, 4, 0.5], tone: 0.07, drift: 0.02,
@@ -349,4 +385,52 @@ export const SPECS: Record<Finish, FinishSpec> = {
     const color: Tone = [0.76, 0.75, 0.71], bare = brick(color, color);
     return { ...bare, tone: 0.02, drift: 0.02, look: { ...bare.look, covered: 1, filled: 0.6, roughness: 0.55, low: color, high: color, accents: 0, cloudTone: 0.02, grainTone: 0.02, grainDepth: 0.00015, specked: 0, pitDepth: 0.0012, arris: 0.004, grime: 0.12 } } as FinishSpec;
   })(),
+  // Pressed by hand into sanded molds: no two of one size, folded and creased, with wide joints struck flush.
+  handBrick: (() => {
+    const bare = brick([0.4, 0.2, 0.13], [0.42, 0.385, 0.32]);
+    return { ...bare, size: [0.92, 0.544], depth: 0.013, tone: 0.2, look: { ...bare.look, uneven: [0.14, 0.12], band: [1, 1], joint: 0.013, sunk: 0.006, covered: 0.1, corner: 0.006, ragged: 0.0034, chipped: 0.002, arris: 0.0045, pillow: [0.026, 0.0016], proud: 0.0034, tilt: 0.026, low: [0.3, 0.14, 0.092], high: [0.5, 0.265, 0.175], accent: [0.15, 0.105, 0.095], accents: 0.22, hued: 0.13,
+      cloud: [0.09, 0.03], cloudTone: 0.22, stain: [0.52, 0.36, 0.26], stainSize: [0.09, 0.04], stained: 0.36, relief: [0.05, 0.014], reliefDepth: 0.0034, reliefTone: 0.2, specks: [0.009, 0.009], pits: [0.014, 0.011], pitted: 0.3, grime: 0.34 } } as FinishSpec;
+  })(),
+  // Limestone sawn into blocks of 60 by 30 centimetres, laid with thin joints.
+  ashlar: {
+    color: [0.53, 0.475, 0.38], size: [2.4, 1.2], depth: 0.006, relief: true, steep: 1.2, swap: [4, 4, 0.5], tone: 0.1, drift: 0.08,
+    family: 'mineral', look: { units: [4, 4], joint: 0.0045, sunk: 0.003, mortar: [0.48, 0.44, 0.36], covered: 0.5, corner: 0.002, ragged: 0.001, chipped: 0.0025, arris: 0.003, proud: 0.001, tilt: 0.002, low: [0.48, 0.43, 0.34], high: [0.58, 0.525, 0.43], hued: 0.035, cloud: [0.3, 0.12], cloudTone: 0.12, cloudRough: 0.05, stain: [0.44, 0.35, 0.23], stainSize: [0.4, 0.07], stained: 0.34, relief: [0.06, 0.03], reliefDepth: 0.0008, grain: [0.003, 0.003], grainTone: 0.08, grainDepth: 0.0003, specks: [0.016, 0.011], specked: 0.3, speck: [0.42, 0.375, 0.29], pits: [0.02, 0.014], pitted: 0.3, pitDepth: 0.0012, roughness: 0.86, grime: 0.3 },
+  },
+  // Nodules split to show their black glass, in a wide bed of lime, with the white rind left on some.
+  flint: {
+    color: [0.155, 0.156, 0.16], size: [1.6, 1.6], depth: 0.026, relief: true, steep: 2, drift: 0.08,
+    family: 'mineral', look: { layout: 2, units: [15, 18], uneven: [0.06, 0], joint: 0.007, corner: 0.004, sunk: 0.012, mortar: [0.5, 0.465, 0.395], covered: 0.2, ragged: 0.006, arris: 0.005, pillow: [0.03, 0.007], proud: 0.007, tilt: 0.12, low: [0.075, 0.082, 0.095], high: [0.2, 0.2, 0.2], accent: [0.52, 0.5, 0.45], accents: 0.14, hued: 0.05, cloud: [0.05, 0.04], cloudTone: 0.35, cloudRough: 0.18, stain: [0.42, 0.4, 0.36], stainSize: [0.07, 0.05], stained: 0.26, relief: [0.05, 0.04], reliefDepth: 0.003, cleft: 0.35, grain: [0.003, 0.003], grainTone: 0.06, roughness: 0.52, grime: 0.2 },
+  },
+  // Damp earth stamped down in layers of a hand's breadth, each a little other in tone, with gravel in it.
+  rammedEarth: even([0.41, 0.285, 0.18], 0.94, {
+    low: [0.4, 0.275, 0.17], high: [0.4, 0.275, 0.17], cloud: [2.4, 0.13], cloudTone: 0.24, stain: [0.54, 0.42, 0.3], stainSize: [1.2, 0.1], stained: 0.6, relief: [0.3, 0.05], reliefDepth: 0.0035, reliefTone: 0.12, grain: [0.004, 0.003], grainTone: 0.16, grainDepth: 0.0006, specks: [0.018, 0.013], specked: 0.36, speck: [0.35, 0.3, 0.235], pits: [0.02, 0.013], pitted: 0.42, pitDepth: 0.002,
+  }, { size: [2.4, 2.4], depth: 0.008, steep: 0.9, drift: 0.09, fine: 4.7 }),
+  // Left to the rain: silver where it gets wet, brown where it does not.
+  larch: {
+    color: [0.27, 0.247, 0.217], size: [2.4, 1.19], depth: 0.0075, relief: true, steep: 1, swap: [1, 9, -1], tone: 0.18, drift: 0.09,
+    family: 'timber', look: { boards: [1, 9], ends: 2, gap: 0.005, groove: 0.0068, bevel: [0.0016, 0.0011], light: [0.4, 0.375, 0.335], dark: [0.23, 0.18, 0.13], contrast: 0.62, streaks: 0.6, tone: 0.3, rings: 0.0024, figure: 0.55, fiber: 0.2, knots: 0.5, knot: 0.009, relief: 0.0008, proud: 0.0012, tilt: 0.009, roughness: 0.86 },
+  },
+  // Burnt on one face until it cracks, then brushed.
+  charredWood: {
+    color: [0.036, 0.035, 0.035], size: [2.4, 1.19], depth: 0.0075, relief: true, steep: 1.2, swap: [1, 9, -1], tone: 0.16, drift: 0.05,
+    family: 'timber', look: { boards: [1, 9], ends: 2, gap: 0.004, groove: 0.0068, bevel: [0.0016, 0.0011], light: [0.052, 0.05, 0.049], dark: [0.022, 0.021, 0.021], contrast: 0.8, tone: 0.24, rings: 0.0026, figure: 0.5, fiber: 0.3, knots: 0.3, knot: 0.009, relief: 0.0015, proud: 0.0008, tilt: 0.006, roughness: 0.58 },
+  },
+  // Rolled zinc that has gone dull, folded into standing seams.
+  zinc: {
+    color: [0.3, 0.315, 0.325], size: [0.9, 0.9], depth: 0.027, small: true, steep: 2.5, drift: 0.07, far: 0.08, metalness: 0.35, coated: true,
+    family: 'profile', look: { shape: 1, count: [2, 1], rib: [0.012, 0.025], dent: 0.0009, low: grey(0.32), high: grey(0.32), cloud: [0.2, 0.42], clouded: 0.14, streaked: 0.12, grain: [0.012, 0.03], grainTone: 0.05, grainRough: 0.07, roughness: 0.5 },
+  },
+  // Copper after thirty years of rain: green, run through with the brown it was before.
+  patina: {
+    color: [0.2, 0.305, 0.262], size: [0.9, 0.9], depth: 0.027, small: true, steep: 2.5, drift: 0.1, far: 0.05,
+    family: 'profile', look: { shape: 1, count: [2, 1], rib: [0.012, 0.025], dent: 0.0009, low: [0.2, 0.305, 0.262], high: [0.2, 0.305, 0.262], cloud: [0.15, 0.42], clouded: 0.26, streaked: 0.42, grain: [0.008, 0.02], grainTone: 0.09, grainRough: 0.04, roughness: 0.82 },
+  },
+  // Water reed, its butts laid down the slope and combed level.
+  thatch: ground([0.27, 0.215, 0.14], 1.2, 0.03, { piece: [0.0066, 0.17], spread: [0.0125, 0.085], layers: 8, turn: 0.035, curl: 0, differ: 0.5, facets: 0.15, dome: 0.9, stack: 0.5, tip: 0.55, streak: 0.12, low: [0.17, 0.135, 0.09], high: [0.39, 0.32, 0.215], accent: [0.13, 0.125, 0.105], accents: 0.2, bed: [0.11, 0.087, 0.057], bedHigh: [0.17, 0.135, 0.09], grain: [0.004, 0.02], patch: [0.3, 0.2], patchy: 0.35, roughness: 0.93 }),
+  // Cement tiles of 20 centimetres with a pressed pattern in two pigments; a paint colors all of it, so leave them their own.
+  encaustic: { ...tile([0.42, 0.42, 0.4], 6, 6, 0.0016, 0.5, { motif: 1, low: [0.62, 0.59, 0.52], high: [0.66, 0.63, 0.56], accent: [0.115, 0.165, 0.2], mortar: [0.44, 0.42, 0.38], cloud: [0.09, 0.09], cloudTone: 0.12, cloudRough: 0.08, stain: [0.5, 0.46, 0.39], stainSize: [0.2, 0.2], stained: 0.2, grain: [0.003, 0.003], grainTone: 0.05, tilt: 0.003 }), size: [1.2, 1.2], depth: 0.0018, steep: 0.8, swap: [6, 6, 0], tone: 0.09, drift: 0.03 },
+  // Linseed oil and cork flour rolled out in one sheet, marbled along its length.
+  linoleum: even([0.36, 0.35, 0.29], 0.44, { cloud: [0.24, 0.07], cloudTone: 0.13, cloudRough: 0.04, stain: [0.45, 0.435, 0.36], stainSize: [0.14, 0.03], stained: 0.5, grain: [0.014, 0.006], grainTone: 0.07, specks: [0.014, 0.008], specked: 0.2, speck: [0.27, 0.26, 0.21] }, { size: [1.6, 1.6], depth: 0.0003, steep: 0.05, drift: 0.02 }),
+  // What the weather leaves on a wall, read by all others: soft patches as roughness, streaks along v as height.
+  weather: { color: grey(0.5), size: [2.4, 2.4], depth: 1, small: true, family: 'profile', look: { shape: 6, count: [40, 1], cloud: [0.42, 0.42] } },
 };

@@ -84,7 +84,7 @@ const mission = made((k, p) => {
   k.at([0, 0.44, zb + 0.004], () => { for (const y of [0, h - 0.56]) k.brick(oak, [-x + 0.02, y, -0.011], [x - 0.02, y + 0.075, 0.011], { bevel: 0.003 }); for (const a of spread(7, -x + 0.1, x - 0.1)) k.brick(oak, [a - 0.021, 0.07, -0.006], [a + 0.021, h - 0.55, 0.006], { bevel: 0.0015, skip: 'TB' }); }, { pitch: -10 });
   const inner = 2 * x - post - 0.01;
   k.at([0, 0.315, (zb + zf) / 2 + 0.045], () => cushion(k, hide, inner, zf - zb - 0.02, 0.12, { random, welt: hide, crown: 0.034, sag: 0.014 }), { pitch: -3 });
-  k.at([0, 0.684, zb + 0.008], () => cushion(k, hide, inner - 0.02, 0.53, 0.09, { random, welt: hide, crown: 0.05, bottom: true }), { pitch: 78 });
+  k.at([0, 0.684, zb + 0.008], () => cushion(k, hide, inner - 0.02, 0.53, 0.09, { random, welt: hide, crown: 0.05, worn: 0.014, bottom: true }), { pitch: 78 });
   k.block([-x, 0.24, zb], [x, 0.42, zf], true);
 });
 
@@ -164,7 +164,7 @@ const lounge = made((k, p) => {
   const shellAt = (y0: number, z0: number, height: number, tilt: number, curl: number, hollow: number): ((x: number, y: number, off?: number) => Vec3) => {
     const lift = (x: number, y: number): number => curl * Math.pow(Math.abs(x / sw * 2), 2.6) + hollow * Math.pow(y / height * 2, 2), lean = -tilt * Math.PI / 180, c = Math.cos(lean), s = Math.sin(lean);
     k.at([0, y0, z0], () => {
-      shell(k, ply, 10, height > 0.4 ? 7 : height > 0.2 ? 5 : 4, (u, v) => { const a = Math.sin((u - 0.5) * Math.PI), q = Math.sin((v - 0.5) * Math.PI), round = 1 - 0.11 * Math.pow(a * q, 4), x = sw / 2 * a * round, y = height / 2 * q * round; return [x, y, lift(x, y)]; }, t, ply, 0.33);
+      shell(k, ply, 14, height > 0.4 ? 7 : height > 0.2 ? 5 : 4, (u, v) => { const a = Math.sin((u - 0.5) * Math.PI), q = Math.sin((v - 0.5) * Math.PI), round = 1 - 0.11 * Math.pow(a * q, 4), x = sw / 2 * a * round, y = height / 2 * q * round; return [x, y, lift(x, y)]; }, t, ply, 0.33);
       k.at([0, 0, 0.02], () => cushion(k, hide, sw * 0.88, height * 0.87, 0.045, { random, welt: hide, crown: 0.035, r: 0.07, warp: ([x, y, z]) => [x, y + curl * 0.8 * Math.pow(Math.abs(x / sw * 2), 2.4) + hollow * Math.pow(z / height * 2, 2), z] }), { pitch: 90 });
     }, { pitch: tilt });
     return (x, y, off = 0.003) => { const z = lift(x, y) - t - off; return [x, y0 + y * c + z * s, z0 - y * s + z * c]; };

@@ -1,0 +1,443 @@
+{
+ "format": "act/v1",
+ "place": "shop-backoffice",
+ "title": "Flowers for people who are sorry",
+ "cast": {
+  "rosa": {
+   "name": "Rosa",
+   "role": {
+    "title": "Owner and head florist",
+    "at": "Posy & Pail, 14 Market Parade, second bench from the door",
+    "since": "Twenty-eight years, since a Friday when it rained",
+    "week": "From seven she stands at her bench and binds whatever Olu has brought, before anybody can say what they would like. At nine the orders come. Mondays are funerals, because people die at weekends too and somebody has to be ready. On Wednesdays she draws ceilings on the backs of envelopes. On Thursdays and Fridays it is weddings until it gets dark. On Saturdays she stands in front, because she wants to see who comes in. She sweeps four times a day. On Sundays she goes for a walk and will not look at gardens.",
+    "tools": [
+     "a knife with a curved blade",
+     "string",
+     "wire in four thicknesses",
+     "a bucket of handkerchiefs",
+     "the backs of envelopes"
+    ],
+    "people": "Nine people who have to be paid on the last day of the month. And everybody who comes in and says: something nice.",
+    "hard": "Every evening she decides what will still be beautiful tomorrow, and is wrong about a tenth of it.",
+    "proud": "She has never sold a flower without saying how long it would last."
+   },
+   "about": "Owner, binds from seven, cannot smell anything until July.",
+   "body": "f13"
+  },
+  "katya": {
+   "name": "Katya",
+   "role": {
+    "title": "Writer of cards, and of a letter every month",
+    "at": "The back office, between the shop and the workroom",
+    "since": "Four years",
+    "week": "First thing she reads the orders and sorts them, not by time but by how difficult they are. By noon the cards are done, sixty on a Friday, three hundred in the week of the fourteenth of February. In the afternoon she talks to people who say on the telephone that it is nothing much. On Tuesdays she looks after the Core, which usually means dusting it. On the twentieth she begins the letter that goes to eight hundred people on the first. There is never anything on offer in it. She writes until five, and at home she writes nothing at all.",
+    "tools": [
+     "a black fountain pen",
+     "white cards with room for a dozen words",
+     "a long wooden drawer full of names",
+     "a telephone with a very soft bell"
+    ],
+    "people": "People who have been standing in front of an empty card for ten minutes. And eight hundred readers, a few of whom write back.",
+    "hard": "Knowing who sent what to whom, and greeting both of them in the same way.",
+    "proud": "A card with two words on it. It is hanging over somebody’s sink, and has been for three years."
+   },
+   "about": "Writes cards for people who have no words, keeps the Core.",
+   "body": "f07"
+  },
+  "olu": {
+   "name": "Olu",
+   "role": {
+    "title": "Flower buyer and shop manager",
+    "at": "The market hall by the harbour, gate three, and then behind the counter",
+    "since": "Thirteen years",
+    "week": "He gets up at three. From four until five he walks through the hall, says very little, and touches stems. At five he backs into the passage and rolls the buckets into the cold window. At six he tells Maren what is missing. From nine until two he sells, and most of that consists of waiting. At three he is asleep. On Fridays he goes to the market twice. On Mondays he is off, since July. In the evenings his family have supper, and he has breakfast in his head. He has slept through two of his own birthday parties, one of them in a paper hat.",
+    "tools": [
+     "a torch",
+     "buckets with holes for fingers",
+     "a knife",
+     "a roll of notes with a rubber band",
+     "a list that he does not look at"
+    ],
+    "people": "Bernard at gate three, who puts the good ones aside for him. And a wife who hands him over to the day at three in the afternoon like a watchman.",
+    "hard": "Buying for people who will only know on Friday what they needed on Tuesday.",
+    "proud": "In thirteen years not one box of tulips that did not squeak."
+   },
+   "about": "Buys at four in the morning, sells until two, is asleep by three.",
+   "body": "m04"
+  },
+  "eamon": {
+   "name": "Eamon",
+   "role": {
+    "title": "Hanger of ceilings, arches and marquees",
+    "at": "The workroom, under the oak beam, and other people’s halls",
+    "since": "Seven years, after twenty in the flies",
+    "week": "Mondays he takes down what has been hanging since Saturday. On Tuesdays couples come up to the bay room, sit on the shell chairs, and say what they do not want. On Wednesdays he drives to barns and knocks on beams. On Thursdays everything is hung on trial from the oak beam in the workroom, at the height of a hand. On Fridays he builds, often until midnight. Saturdays he stands at the back in the dark, with a rope in his hand, although there is nothing left to pull. Now and then it is one of Parisa Rahimi’s larger weddings, and he hangs the ceiling for it.",
+    "tools": [
+     "three ladders",
+     "chains and shackles",
+     "a plumb line",
+     "black gloves",
+     "a torch with a red filter"
+    ],
+    "people": "Couples, two of each. And every caretaker in the county who has the key to the roof.",
+    "hard": "Lying awake on a Saturday night, although everything is holding.",
+    "proud": "Two hundred ceilings, and not one petal has come down before the speeches."
+   },
+   "about": "Hangs weddings from ceilings, whistles the wrong thing.",
+   "body": "m13"
+  },
+  "maren": {
+   "name": "Maren",
+   "role": {
+    "title": "Delivery driver until noon, bookkeeper after it",
+    "at": "The van, and a desk under the roof of number six",
+    "since": "Eight years, after twenty-nine in pumps",
+    "week": "At six she is at the back door. By noon she has rung thirty bells and used at least four short cuts, one of which is a car park. She waits until the door has closed again, and writes one word beside the address. After lunch she sits up in the loft among the dried roses and enters it all, the figures on the left, the faces on the right. On Thursdays she sends out bills. On the last day of the month she pays everybody and then goes for a swim. The fuel gauge she regards as an opinion.",
+    "tools": [
+     "a white van",
+     "a clipboard on a string",
+     "a ledger with an extra column",
+     "a pencil behind the sun visor",
+     "a map with lines drawn on it by hand"
+    ],
+    "people": "Whoever opens the door. And Rosa, who only ever wants to know whether it is enough.",
+    "hard": "Ringing again, because the first time somebody looked through the curtain and did not come.",
+    "proud": "From the cemetery to the hospital in six minutes, without breaking a single rule that is written down."
+   },
+   "about": "Delivers until noon, keeps the books until four.",
+   "body": "f04"
+  }
+ },
+ "scenes": [
+  {
+   "id": "third-leg",
+   "title": "The third leg",
+   "when": "16:00",
+   "room": "Consultation Room",
+   "app": "grist",
+   "service": "Airtable",
+   "outcome": "The year of the shop is in one table, and it stands on three legs.",
+   "things": {
+    "table": {
+     "is": "the year of the shop, by reason",
+     "like": "tablet",
+     "with": "maren"
+    }
+   },
+   "start": {
+    "rosa": {
+     "at": "table",
+     "sits": true
+    },
+    "maren": {
+     "behind": "back office"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "rosa",
+       "says": "What does the year look like, Maren? Say it as if I were sitting down."
+      },
+      {
+       "who": "maren",
+       "does": "comes in",
+       "to": "table"
+      }
+     ]
+    },
+    {
+     "who": "maren",
+     "says": "It stands on three legs. Weddings. Funerals. And a third one, and that is the longest."
+    },
+    {
+     "who": "maren",
+     "does": "shows",
+     "what": "table",
+     "to": "rosa",
+     "says": "People who are sorry."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "rosa",
+     "says": "I had always thought that was love."
+    },
+    {
+     "who": "maren",
+     "says": "In February it is. For two days."
+    },
+    {
+     "who": "rosa",
+     "says": "There goes one, with his collar up. He comes round the corner twice before he comes in."
+    },
+    {
+     "who": "maren",
+     "says": "What do we do if they start behaving better?"
+    },
+    {
+     "ask": "What does Rosa give the man with the collar?",
+     "answers": [
+      {
+       "answer": "Something that lasts until Thursday",
+       "steps": [
+        {
+         "who": "rosa",
+         "says": "Something that lasts until Thursday. By then he has to have said it himself."
+        },
+        {
+         "who": "maren",
+         "says": "And if he has not?"
+        },
+        {
+         "who": "rosa",
+         "says": "Then he comes back. That is the third leg."
+        },
+        {
+         "who": "maren",
+         "does": "nods"
+        }
+       ],
+       "outcome": "He has bought something that lasts until Thursday. On Wednesday he is to look at it once more."
+      },
+      {
+       "answer": "One from the pail, for nothing",
+       "steps": [
+        {
+         "who": "rosa",
+         "says": "From the pail. That one is free, but he has to say whom it is for."
+        },
+        {
+         "who": "maren",
+         "says": "That is not good for the third leg."
+        },
+        {
+         "who": "rosa",
+         "says": "No. But it is good for the collar."
+        },
+        {
+         "who": "maren",
+         "says": "This shop is not a greenhouse, Rosa."
+        }
+       ],
+       "outcome": "He took one from the pail, and said whom it was for. He was in there for twenty minutes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turned-key",
+   "title": "The key is turned",
+   "when": "11:15",
+   "room": "Back Office",
+   "outcome": "A man has asked a question here, and got a better one back.",
+   "things": {
+    "folder": {
+     "is": "the order book, closed",
+     "like": "folder",
+     "with": "katya"
+    }
+   },
+   "start": {
+    "katya": {
+     "at": "desk",
+     "sits": true
+    },
+    "olu": {
+     "behind": "shop floor"
+    }
+   },
+   "steps": [
+    {
+     "who": "olu",
+     "does": "comes in",
+     "to": "katya",
+     "says": "There is a man at the front, in a good coat. He wants to know whether his wife orders flowers here, and for whom."
+    },
+    {
+     "who": "katya",
+     "says": "Did he ask politely?"
+    },
+    {
+     "who": "olu",
+     "says": "Very."
+    },
+    {
+     "who": "katya",
+     "says": "The key is turned. I am not allowed to know that. And neither are you."
+    },
+    {
+     "who": "olu",
+     "says": "I told him so. He nodded, and he does not go."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "who": "katya",
+     "says": "What would he say if she were standing here?"
+    },
+    {
+     "ask": "What does Olu ask the man?",
+     "answers": [
+      {
+       "answer": "What does she like?",
+       "steps": [
+        {
+         "who": "katya",
+         "says": "Ask him what she likes."
+        },
+        {
+         "who": "olu",
+         "says": "That is all?"
+        },
+        {
+         "who": "katya",
+         "says": "He will not know. And then he has something to do."
+        },
+        {
+         "who": "olu",
+         "does": "nods"
+        }
+       ],
+       "outcome": "He thought for three minutes. Then he rang her up and asked her."
+      },
+      {
+       "answer": "Whether he wants to sit down",
+       "steps": [
+        {
+         "who": "olu",
+         "says": "I will ask him whether he wants to sit down. Beside the fern."
+        },
+        {
+         "who": "katya",
+         "says": "Not the lilies."
+        },
+        {
+         "who": "olu",
+         "says": "No lilies. Nobody can think beside lilies."
+        },
+        {
+         "who": "katya",
+         "does": "puts down",
+         "what": "folder"
+        }
+       ],
+       "outcome": "He sat beside the fern for a while. Then he bought a small one, and asked nothing more."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chandelier",
+   "title": "A metre lower",
+   "when": "17:00",
+   "room": "Consultation Room",
+   "app": "ci-web-xr-scan",
+   "outcome": "The ceiling of flowers hangs a metre lower, and nobody at the wedding knows why.",
+   "things": {
+    "model": {
+     "is": "a barn, made by walking through it with a telephone",
+     "like": "tablet",
+     "with": "eamon"
+    }
+   },
+   "start": {
+    "rosa": {
+     "at": "table",
+     "sits": true
+    },
+    "eamon": {
+     "behind": "workroom"
+    }
+   },
+   "steps": [
+    {
+     "who": "eamon",
+     "does": "comes in",
+     "to": "table",
+     "says": "I have walked through the barn. Beam, beam, ladder. It puts the names on by itself."
+    },
+    {
+     "who": "eamon",
+     "does": "shows",
+     "what": "model",
+     "to": "rosa",
+     "says": "And up in the hay, behind the last beam, it says: lamp. Blanket. Shoes."
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "who": "rosa",
+     "says": "Were you up there?"
+    },
+    {
+     "who": "eamon",
+     "says": "No. I had not even noticed it."
+    },
+    {
+     "who": "rosa",
+     "says": "Those are good shoes. Somebody has put them side by side."
+    },
+    {
+     "who": "eamon",
+     "says": "The bride’s father said that nobody ever goes up there. He said it twice."
+    },
+    {
+     "ask": "What do they do about the last beam?",
+     "answers": [
+      {
+       "answer": "They hang the ceiling lower",
+       "steps": [
+        {
+         "who": "rosa",
+         "says": "We hang the ceiling a metre lower. Then nobody looks up that far."
+        },
+        {
+         "who": "eamon",
+         "says": "And if he asks why?"
+        },
+        {
+         "who": "rosa",
+         "says": "Because of the light."
+        },
+        {
+         "who": "eamon",
+         "says": "That is where the light falls. I always say that."
+        }
+       ],
+       "outcome": "The flowers hang a metre lower. From up in the hay one has a very good view of them."
+      },
+      {
+       "answer": "They leave an envelope by the ladder",
+       "steps": [
+        {
+         "who": "rosa",
+         "says": "We put an invitation at the foot of the ladder. Without a name."
+        },
+        {
+         "who": "eamon",
+         "says": "Break a leg."
+        },
+        {
+         "who": "rosa",
+         "says": "Eamon. There is a ladder."
+        },
+        {
+         "who": "eamon",
+         "does": "nods"
+        }
+       ],
+       "outcome": "By the ladder lies an invitation without a name. On Saturday there was one guest more, in good shoes."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

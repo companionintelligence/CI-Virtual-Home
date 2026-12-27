@@ -76,7 +76,12 @@ function missing(house: House): string[] {
     const level = house.level(f.level), { side, from = 0, to = 0, depth = 1.2, rect } = f, lines = house.runs.filter((r) => r.level === level && r.side === side && r.to > from && r.from < to).map((r) => r.line);
     if (rect) lie(f.type, 'S', rect.z, rect.x + rect.w / 2, rect.d / 2, level.floor, 0.03); else lie(f.type, side!, side === 'S' || side === 'E' ? Math.max(...lines) : Math.min(...lines), (from + to) / 2, depth * 0.7, level.floor, 0.03);
   }
-  for (const f of fireplacesOf(house)) if (!house.luminaires.some((l) => l.kind === 'fire' && Math.hypot(l.position[0] - f.back[0], l.position[2] - f.back[1]) < 1.2 && Math.abs(l.position[1] - f.room.floor) < 1.2)) out.push(`no fire at ${at(...f.back)}`);
+  for (const f of fireplacesOf(house)) {
+    const near = (x: number, z: number): boolean => Math.hypot(x - f.back[0], z - f.back[1]) < 1.2, burns = house.luminaires.some((l) => l.kind === 'fire' && near(l.position[0], l.position[2]) && Math.abs(l.position[1] - f.room.floor) < 1.2);
+    // A breast may be there for the pipe of a stove, which then stands before it. It has no fire of its own.
+    if (!f.cold && !burns) out.push(`no fire at ${at(...f.back)}`);
+    if (f.cold && (burns || !(f.room.spec.items ?? []).some((i) => /stove$/.test(i.type) && near(...i.at)))) out.push(`${burns ? 'a fire behind the stove' : 'no stove before the breast'} at ${at(...f.back)}`);
+  }
   for (const { hole: { run, at: t }, half, deep, floor, lid } of bays) { const [ox, , oz] = OUTWARD[run.side], [x, z] = run.side === 'N' || run.side === 'S' ? [t, run.line] : [run.line, t]; if (!house.glazing.some((g) => Math.hypot(g.center[0] - x - ox * deep, g.center[2] - z - oz * deep) < half + 0.5 && g.center[1] > floor && g.center[1] < lid)) out.push(`no window in the bay at ${at(x, z)}`); }
   for (const { back, room, spec } of builtinsOf(house)) if (!house.b.occluders.some(({ min, max }) => holds({ x: min[0], z: min[2], w: max[0] - min[0], d: max[2] - min[2] }, ...back, 0.3) && max[1] > room.floor + 0.3 && min[1] < room.floor + 2)) out.push(`no ${spec.kind} at ${at(...back)}`);
   return out;
@@ -158,6 +163,17 @@ describe('every option a house file may use', () => {
   it.each(['modern', 'mantel', 'stone', 'painted-brick', 'tv-breast'] as const)('%s hearths', (style) => {
     const hearth = (level: string, x: number, more: Partial<FireplaceFeature>): FireplaceFeature => ({ type: 'fireplace', level, at: [x, -4.8], rot: 0, style, ...more });
     for (const look of ['farmhouse', 'modern'] as const) right(made(look, [hearth('l1', -3, { stack: 'outside' }), hearth('l1', 4, { stack: 'inside', w: 1.5, color: '#8b3f2e' }), hearth('l2', -5.4, { chimney: false }), hearth('l2', 6, { w: 1.4, stack: 'inside', chimney: { color: '#c9b79c' } as FireplaceFeature['chimney'] & object })]));
+  });
+
+  it('a chimney that shows its bricks in the storey that asks for them, and one lamp over a hatch', () => {
+    const wears = (bare?: readonly string[], lantern?: 'gooseneck'): { asked: Set<string>; lamps: number } => {
+      const spec = made('cottage', [{ type: 'fireplace', level: 'l1', at: [-3, -4.8], rot: 0, style: 'mantel', stack: 'inside', chimney: { color: '#94503a', material: 'brick', ...(bare && { bare }) } }]), hatch = { side: 'N' as const, at: 4, type: 'window' as const, w: 0.6, h: 0.45, sill: 1, ...(lantern && { lantern }) };
+      spec.levels[0]!.openings!.push(hatch); const house = createHouse(fitToMetric(spec), new MeshBuilder()), asked = new Set<string>(), batch = house.b.batch.bind(house.b), upper = new Set(house.levels[1]!.rooms.map((r) => r.zone));
+      house.b.batch = ((zone, surface, ...rest) => { if (upper.has(zone as never)) asked.add(`${surface.finish} ${surface.color}`); return batch(zone, surface, ...rest); }) as typeof batch;
+      buildFacade(house); const lamps = house.luminaires.length; buildFeatures(house); expect(house.problems).toEqual([]); return { asked, lamps };
+    };
+    expect([...wears().asked]).not.toContain('brick #94503a'); expect([...wears(['l2']).asked]).toContain('brick #94503a');
+    expect(wears(undefined, 'gooseneck').lamps).toBe(wears().lamps + 1);
   });
 
   it('bays of both forms, under every roof, on every foot', () => {

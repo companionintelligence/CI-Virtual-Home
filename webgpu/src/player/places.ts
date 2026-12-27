@@ -1,9 +1,11 @@
 import type { Aabb, Vec2, Vec3, Zone } from '../scene/geometry/MeshBuilder';
 import type { FittedSpec } from '../scene/house/metric';
 import type { SiteItem } from '../scene/house/types';
+import { landHeight } from '../scene/landscape/land';
 import { speciesFor, speciesInfo } from '../scene/foliage/species';
 import type { HomePlan, PlanItem, Staged } from '../scene/plan';
 import type { Side } from '../scene/schema/HomeSpec';
+import { HomeSpecError } from '../scene/schema/HomeSpecError';
 import type { AnchorLeaf, AnchorRef, Beat } from './story';
 
 /** A piece of a home that a story can be told at. */
@@ -33,9 +35,13 @@ const REACH = 6, STRETCH = 4.2;
 const FLAT = /^(deck|patio|terrace|porch|driveway|drive|pool|pond|turf)$/;
 /** What stands in the open but tells nothing of a place. */
 const PLAIN = /column|sconce|lamp|lantern|curtain|mailbox/;
+/** The parts of the lot around a home, as zones. */
+const YARD = /^yard-/;
 /** What is looked at together with the Core, in metres: wide enough for the edge of its screen, and no more of the desk. */
 const CORE_LOOK: Vec3 = [0.46, 0.3, 0.3];
 
+/** Height of the ground at a point of the lot. */
+type Land = (x: number, z: number) => number;
 const facingOf = (turn: number): readonly [number, number] => [Math.sin(turn * Math.PI / 180), Math.cos(turn * Math.PI / 180)];
 const box = (x: number, z: number, w: number, d: number, y: number, h: number): Aabb => ({ min: [x - w / 2, y, z - d / 2], max: [x + w / 2, y + h, z + d / 2] });
 /** The upright box around a piece that is turned. */
@@ -44,9 +50,9 @@ function turned([x, y, z]: Vec3, [w, h, d]: Vec3, turn: number): Aabb {
   return box(x, z, w * c + d * s, w * s + d * c, y, h);
 }
 
-/** Every place of a house that a story may name. */
-export function storyPlaces(spec: FittedSpec, plan: HomePlan): StoryPlace[] {
-  const rooms = new Map(plan.rooms.map((r) => [r.id, r])), grade = plan.ground.kind === 'lot' ? plan.ground.grade : 0, out: StoryPlace[] = [];
+/** Every place of a house that a story may name. `problems`: what could not be built, for whoever has to find out why the Core is missing. */
+export function storyPlaces(spec: FittedSpec, plan: HomePlan, problems: readonly string[] = []): StoryPlace[] {
+  const rooms = new Map(plan.rooms.map((r) => [r.id, r])), lot = plan.ground.kind === 'lot' ? plan.ground : null, land: Land = lot ? landHeight(lot) : () => 0, out: StoryPlace[] = [];
   // What a story brings along does not change what stood there before.
   const brought = Object.values(plan.staged ?? {}).flat(), isBrought = (p: PlanItem): boolean => brought.some((s) => s.type === p.type && within(s.box, p.at[0], p.at[2]));
   for (const r of plan.rooms) if (r.indoor) out.push({ type: 'room', zone: r.id, room: r.name, level: r.level, outdoors: false, box: { min: r.box.min, max: [r.box.max[0], Math.min(r.box.max[1], r.box.min[1] + 1.4), r.box.max[2]] }, facing: null });
@@ -64,8 +70,16 @@ export function storyPlaces(spec: FittedSpec, plan: HomePlan): StoryPlace[] {
       out.push({ type, zone, room: room.name, level: at.level, outdoors: !at.indoor, box: own ? turned(own.at, own.size, turn) : turned([x, at.box.min[1], z], [1.2, 0.9, 0.9], turn), facing: facingOf(turn) });
     }
   });
+  // The points a design names for its stories. One that lies in the garden belongs to no room, as everything else out there.
+  for (const [i, { id }] of (spec.places ?? []).entries()) {
+    // One id may name a point in several rooms: what it stands for is carried about.
+    const nth = spec.places!.slice(0, i).filter((p) => p.id === id).length, a = plan.anchors.filter((p) => p.id === id)[nth], at = a && rooms.get(a.zone), room = at && !YARD.test(at.id) ? at : null;
+    if (a && at) out.push({ type: id, named: true, zone: room?.id ?? null, room: room?.name ?? null, level: room?.level ?? 0, outdoors: !at.indoor, box: box(a.at[0], a.at[2], 1.2, 1.2, a.at[1] - 0.3, 0.8), facing: [a.facing[0], a.facing[2]], body: { min: a.at, max: a.at } });
+  }
   const { hero, entry } = spec, core = coreOf(plan);
   if (core) out.push({ type: 'core', ...core });
+  // A designed home gives the Core no second place.
+  else if (hero === undefined) throw new HomeSpecError(['core: the Companion Core could not be set up anywhere in this home', ...problems]);
   else {
     // It could not be set up: the place the file gives it.
     const base = spec.levels.find((l) => l.id === hero.level) ?? spec.levels[0]!, [cx, cz] = hero.at as [number, number], home = plan.rooms.find((r) => r.indoor && r.id.startsWith(`${base.id}.`) && within(r.box, cx, cz));
@@ -75,17 +89,23 @@ export function storyPlaces(spec: FittedSpec, plan: HomePlan): StoryPlace[] {
   out.push({ type: 'front-door', zone: null, room: null, level: 0, outdoors: true, box: box(door[0], door[1], 1.2 * Math.abs(oz) + 0.3, 1.2 * Math.abs(ox) + 0.3, floor, 2.4), facing: [ox, oz] });
   // The street is where the walk to the door leaves the lot, and one stands there to look at the home.
   const edge = ox !== 0 ? spec.lot.w / 2 - door[0] * ox : spec.lot.d / 2 - door[1] * oz, far = Math.max(2, edge);
-  out.push({ type: 'street', zone: null, room: null, level: 0, outdoors: true, box: box(door[0] + ox * far, door[1] + oz * far, 5, 5, grade, 1.2), facing: [ox, oz] });
+  const street = [door[0] + ox * far, door[1] + oz * far] as const;
+  out.push({ type: 'street', zone: null, room: null, level: 0, outdoors: true, box: box(...street, 5, 5, land(...street), 1.2), facing: [ox, oz] });
   const open = plan.items.filter((p) => rooms.get(p.zone)?.indoor === false && !PLAIN.test(p.type) && !isBrought(p)), { w, d } = spec.lot, plants = plan.plants.filter((p) => Math.abs(p.x) < w / 2 && Math.abs(p.z) < d / 2);
   for (const item of spec.site ?? []) {
     const area = ground(item);
     if (!area) continue;
     // A pool may stand on a wall of its own, with its water high over the lawn.
-    const water = plan.waters.find((q) => Math.hypot((area[0] + area[2]) / 2 - middleOf(q.outline)[0], (area[1] + area[3]) / 2 - middleOf(q.outline)[1]) < 0.5), y = Math.max(grade + (item.y ?? 0), water ? water.surface + COPING : -Infinity);
-    const at: Aabb = { min: [area[0], y, area[1]], max: [area[2], y + (typeof item.h === 'number' ? item.h : TALL[item.type] ?? 0.5), area[3]] }, own = open.filter((p) => p.type === item.type || p.type === `garden-${item.type}`), it = nearest(own, (area[0] + area[2]) / 2, (area[1] + area[3]) / 2);
-    out.push({ type: item.type, zone: null, room: null, level: 0, outdoors: true, box: it ? turned(it.at, it.size, it.turn) : at, facing: it ? facingOf(it.turn) : typeof item.rot === 'number' ? facingOf(item.rot) : null, ...(it ? {} : { look: lookOf(item.type, at, open, plants, grade) }) });
+    const mx = (area[0] + area[2]) / 2, mz = (area[1] + area[3]) / 2, water = plan.waters.find((q) => Math.hypot(mx - middleOf(q.outline)[0], mz - middleOf(q.outline)[1]) < 0.5);
+    // Where the land has heights of its own, one that is written down is meant as it is.
+    const y = Math.max(lot?.land ? item.y ?? land(mx, mz) : land(mx, mz) + (item.y ?? 0), water ? water.surface + COPING : -Infinity);
+    const at: Aabb = { min: [area[0], y, area[1]], max: [area[2], y + (typeof item.h === 'number' ? item.h : TALL[item.type] ?? 0.5), area[3]] }, own = open.filter((p) => p.type === item.type || p.type === `garden-${item.type}`), it = nearest(own, mx, mz);
+    out.push({ type: item.type, zone: null, room: null, level: 0, outdoors: true, box: it ? turned(it.at, it.size, it.turn) : at, facing: it ? facingOf(it.turn) : typeof item.rot === 'number' ? facingOf(item.rot) : null, ...(it ? {} : { look: lookOf(item.type, at, open, plants, land) }) });
+    // One that carries the id of a life is a place its stories can go to, as indoors.
+    const { id } = item as { id?: unknown };
+    if (typeof id === 'string' && !out.some((p) => p.named && p.type === id)) out.push({ ...out[out.length - 1]!, type: id, named: true });
   }
-  return [...out, ...together(plants, grade)];
+  return [...out, ...together(plants, land)];
 }
 
 /** The Core that stands nearest to one of a plan's own places: with the desk around it, and by itself. */
@@ -97,14 +117,14 @@ function coreOf(plan: HomePlan, near = plan.anchors.find((a) => a.id === 'core')
 }
 
 /** What one looks at in a part of the garden: the furniture on it, what grows there, or a stretch of it. */
-function lookOf(type: string, { min, max }: Aabb, open: readonly PlanItem[], plants: HomePlan['plants'], grade: number): Aabb {
+function lookOf(type: string, { min, max }: Aabb, open: readonly PlanItem[], plants: HomePlan['plants'], land: Land): Aabb {
   const on = (x: number, z: number, more: number): boolean => x > min[0] - more && x < max[0] + more && z > min[2] - more && z < max[2] + more, flat = FLAT.test(type);
   const pieces = flat ? open.filter((p) => on(p.at[0], p.at[2], 0.1) && Math.abs(p.at[1] - min[1]) < 0.8).map((p) => turned(p.at, p.size, p.turn)).sort((a, b) => bulk(b) - bulk(a)) : [];
   if (pieces.length > 0) return pieces.reduce((all, p) => { const both = union(all, p); return both.max[0] - both.min[0] > STRETCH || both.max[2] - both.min[2] > STRETCH ? all : both; });
   const x = (min[0] + max[0]) / 2, z = (min[2] + max[2]) / 2, w = Math.min(max[0] - min[0], STRETCH) / 2, d = Math.min(max[2] - min[2], STRETCH) / 2, here: Aabb = { min: [x - w, min[1], z - d], max: [x + w, max[1], z + d] };
   if (flat) return { min: here.min, max: [here.max[0], min[1] + 0.5, here.max[2]] };
   // Nobody looks at a bed without what grows in it.
-  return { min: here.min, max: [here.max[0], plants.reduce((top, p) => (p.height < 2 && p.x > here.min[0] && p.x < here.max[0] && p.z > here.min[2] && p.z < here.max[2] && Math.abs((p.y ?? grade) - min[1]) < 1.2 ? Math.max(top, (p.y ?? grade) + p.height * 0.9) : top), max[1]), here.max[2]] };
+  return { min: here.min, max: [here.max[0], plants.reduce((top, p) => (p.height < 2 && p.x > here.min[0] && p.x < here.max[0] && p.z > here.min[2] && p.z < here.max[2] && Math.abs((p.y ?? land(p.x, p.z)) - min[1]) < 1.2 ? Math.max(top, (p.y ?? land(p.x, p.z)) + p.height * 0.9) : top), max[1]), here.max[2]] };
 }
 /** Metres from the water of a pool up to its rim. */
 const COPING = 0.06;
@@ -115,13 +135,13 @@ const union = (a: Aabb, b: Aabb): Aabb => ({ min: [Math.min(a.min[0], b.min[0]),
 /** Metres within which plants of a kind are seen as one group, and the most groups of a kind that are kept. */
 const GROUP = 0.95, GROUPS = 8;
 /** The plants that the stories name, each kind where most of it stands together. */
-function together(plants: HomePlan['plants'], grade: number): StoryPlace[] {
+function together(plants: HomePlan['plants'], land: Land): StoryPlace[] {
   return [...PLANTS].flatMap((kind): StoryPlace[] => {
     const groups: { box: Aabb; count: number }[] = [];
     let left = plants.filter((p) => speciesFor(p.species) === kind);
     while (left.length > 0 && groups.length < GROUPS) {
       const near = (p: HomePlan['plants'][number]): typeof left => left.filter((q) => Math.hypot(q.x - p.x, q.z - p.z) < GROUP), group = left.map(near).reduce((most, g) => (g.length > most.length ? g : most)), { height, spread } = speciesInfo(kind);
-      groups.push({ count: group.length, box: group.map((p): Aabb => { const r = spread * (p.spread ?? p.height / height) / 2, y = p.y ?? grade; return { min: [p.x - r, y, p.z - r], max: [p.x + r, y + p.height, p.z + r] }; }).reduce(union) });
+      groups.push({ count: group.length, box: group.map((p): Aabb => { const r = spread * (p.spread ?? p.height / height) / 2, y = p.y ?? land(p.x, p.z); return { min: [p.x - r, y, p.z - r], max: [p.x + r, y + p.height, p.z + r] }; }).reduce(union) });
       left = left.filter((p) => !group.includes(p));
     }
     // A single one at the edge of a bed is nothing to show when there are drifts of it.

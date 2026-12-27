@@ -7,6 +7,8 @@ export interface PanelContent {
   rows: readonly PanelRow[];
   /** Words to read along, such as those of a story. */
   caption?: string;
+  /** Something is played before the wearer: the strip hangs lower and to the side of it. */
+  aside?: boolean;
   /** Kept at hand while the panel is closed, next to the button that opens it. */
   dock?: readonly PanelItem[];
 }

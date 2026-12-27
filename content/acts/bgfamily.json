@@ -1,0 +1,312 @@
+{
+ "format": "act/v1",
+ "place": "bgfamily",
+ "title": "Two studies with glass doors",
+ "cast": {
+  "sally": {
+   "name": "Sally",
+   "role": {
+    "title": "Reopener of closed pools, halls and small theatres",
+    "at": "Open Again: the front study, a wall map, and a helper called Lotte on Tuesdays and Thursdays",
+    "since": "Twelve years. Eleven places are open again, two are not, and she always says both figures",
+    "week": "On Mondays she rings round: who has the key, who has the money, who has fallen out with whom. Tuesdays and Thursdays belong to Lotte, who opens the post and reads her the parts that Sally would skip. On Wednesdays she stands in some cold building with a torch and a dessert spoon. In the evenings there are committees, at which she teaches seven people round a trestle table to say no: to the bar, to the brass plaque, to the man who has a cousin with gravel. On Friday she adds up what she herself has said yes to. It takes until six.",
+    "tools": [
+     "a headset with one ear",
+     "white pins, green flags, two black heads",
+     "a dessert spoon for listening to tiles",
+     "a torch that also works as a hammer",
+     "a bathing cap for every pool",
+     "the folders, one shelf of them"
+    ],
+    "people": "Lotte, who is twenty-three and frightened of nobody on the telephone. Fourteen parish clerks. A lady at the county who signs with her first name when it is serious. An architect or two, as soon as there is a roof to draw.",
+    "hard": "The two with the black heads. She drives past one of them on the way to the dentist. It sells carpets.",
+    "proud": "The committee at Thorpe, which said no to her in March, unanimously, with minutes."
+   },
+   "about": "Teaches committees to say no, and says yes to all of them.",
+   "body": "f07"
+  },
+  "john": {
+   "name": "John",
+   "role": {
+    "title": "Writes the software inside ticket machines",
+    "at": "Pym & Rudge, makers of ticket machines; four days a week in the back study at home, one in the works",
+    "since": "Twenty-three years, and three designs of machine",
+    "week": "Four days a week he sits in the back study with his tie on the lamp. In the corner stands a complete machine, in which he can meet himself as a customer. Mondays are for complaints: in Dunmere a lady signs the screen with a ballpoint pen every time she buys a ticket, because it says card accepted and she likes to do things properly. Tuesday and Wednesday he looks for a gentler sentence. On Thursday he is at the works. On one day a month he sits on a platform and writes down which button strangers press first, and with which finger.",
+    "tools": [
+     "a complete ticket machine on a sack truck",
+     "a jar of coins from countries that no longer exist",
+     "a tie",
+     "the thirty-one sentences, on a list",
+     "an ear trumpet for listening to rollers",
+     "soft cloths for screens"
+    ],
+    "people": "Anoush, who tests, rings at five to twelve and begins every sentence with: suppose. A manager who believes that Thursday is a state of mind. And everybody at a tram stop in Dunmere who is late.",
+    "hard": "Thirty-one languages, and in seven of them there is no polite way to say it in twelve letters.",
+    "proud": "In four years nobody has kicked the new machine. Before that they had a part for it: panel, lower, kicked."
+   },
+   "about": "Has written please wait in thirty-one languages, and means it.",
+   "body": "m05"
+  },
+  "jean": {
+   "name": "Jean",
+   "age": 14,
+   "role": {
+    "title": "Year nine, invoices and one thing a month",
+    "at": "Hollin Cross School until twenty past three; after that the end of Sally’s desk, with a red pencil",
+    "since": "One thing a month since she was nine; the invoices since last spring",
+    "week": "On Mondays and Thursdays after school she reads Open Again’s invoices, is paid by the comma, and knows which halls pay late and what excuse they use. January was lip-reading. February was sealing with wax. April was apologising, which she had not planned, and which turned out to be the hardest so far. At school she puts up her hand only when the question is interesting. On Saturdays she brings her brother’s bets up to date. She writes to people who know something, mostly professors, once a woman who makes glass eyes, and has never had to write twice.",
+    "tools": [
+     "a red pencil",
+     "a hand mirror with mouths drawn round the edge",
+     "sealing wax and a stamp cut from a cork",
+     "squared paper",
+     "a dictionary of trades from 1911"
+    ],
+    "people": "A deaf lady at the library who tested her in January and said: not bad, but you believe everything. A teacher who gives her other homework without saying a word about it.",
+    "hard": "That one can read every word correctly and still have understood nothing.",
+    "proud": "The woman with the glass eyes wrote back by return of post, six pages, with a sample."
+   },
+   "about": "Knows how before anybody has shown her, sometimes too soon.",
+   "child": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "fourteen-pins",
+   "title": "One pin for every hall",
+   "when": "10:20",
+   "room": "Front study",
+   "app": "nextcloud",
+   "service": "Google Drive",
+   "outcome": "The county’s letter is in the folder that both of them can open, and so is the list of halls.",
+   "things": {
+    "letter": {
+     "is": "two pages from the county",
+     "like": "letter",
+     "with": "john"
+    },
+    "pins": {
+     "is": "the tin that the white pins came in, one pin for every hall",
+     "like": "tin",
+     "with": "sally"
+    }
+   },
+   "start": {
+    "sally": {
+     "at": "pin-map",
+     "doing": "waits"
+    },
+    "john": {
+     "behind": "Hall between two glass doors"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "sally",
+       "says": "Read it in your platform voice. I can bear it in your platform voice."
+      },
+      {
+       "who": "john",
+       "does": "comes in",
+       "to": "sally"
+      }
+     ]
+    },
+    {
+     "who": "john",
+     "does": "reads",
+     "says": "The service to Cold Ash, Thorpe Green and Nether Soling has been suspended until further notice."
+    },
+    {
+     "who": "sally",
+     "does": "points at",
+     "at": "pin-map",
+     "says": "Village halls. They write it as if a train were late. One pin for every hall, and now the tin is empty."
+    },
+    {
+     "who": "john",
+     "says": "Passengers are asked to sign by Easter. One signature for all of them, and it has to be yours."
+    },
+    {
+     "who": "sally",
+     "does": "puts down",
+     "what": "pins",
+     "says": "I teach committees to say no."
+    },
+    {
+     "who": "john",
+     "does": "hands over",
+     "what": "letter",
+     "to": "sally",
+     "says": "Yes. I have heard you, through two doors, since January."
+    },
+    {
+     "ask": "What does Sally tell the county?",
+     "answers": [
+      {
+       "answer": "Yes, to all of them",
+       "steps": [
+        {
+         "who": "sally",
+         "says": "Then I need four people. And they need a room with a door."
+        },
+        {
+         "who": "john",
+         "says": "There is a room with a door. I am in it."
+        },
+        {
+         "who": "sally",
+         "says": "I know."
+        },
+        {
+         "who": "john",
+         "says": "I could write please wait in the hall. I have written it in worse places."
+        }
+       ],
+       "outcome": "Every hall on the list has a signature, and John has cleared one shelf in his study."
+      },
+      {
+       "answer": "No, and she says why",
+       "steps": [
+        {
+         "who": "sally",
+         "says": "No. Not all at once. Three, and the county pays for the roofs."
+        },
+        {
+         "who": "john",
+         "says": "Say that again. The first word."
+        },
+        {
+         "who": "sally",
+         "says": "No."
+        },
+        {
+         "who": "john",
+         "does": "nods",
+         "says": "In all these years I have never heard it from this side of the glass."
+        }
+       ],
+       "outcome": "The county gets a no with a reason, and three halls that she would start with."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "right-month",
+   "title": "The right month",
+   "when": "22:40",
+   "room": "Kitchen with the door frame",
+   "app": "immich",
+   "service": "Google Photos",
+   "outcome": "The pictures of all the halls are in their own album, and one calendar in them shows today.",
+   "things": {
+    "tablet": {
+     "is": "two hundred pictures of village halls",
+     "like": "tablet",
+     "with": "john"
+    }
+   },
+   "start": {
+    "john": {
+     "at": "table",
+     "sits": true
+    },
+    "sally": {
+     "behind": "Hall between two glass doors"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "john",
+       "says": "In every hall there is a calendar on the wall. October 2009. June 1998. They read like stations."
+      },
+      {
+       "who": "sally",
+       "does": "comes in",
+       "to": "john"
+      }
+     ]
+    },
+    {
+     "who": "sally",
+     "does": "looks at",
+     "at": "wall-calendar",
+     "says": "Nobody turns the page once a place is shut. That is how you know."
+    },
+    {
+     "who": "john",
+     "says": "And then there is this one."
+    },
+    {
+     "who": "john",
+     "does": "shows",
+     "what": "tablet",
+     "to": "sally",
+     "says": "May. This year. With a ring round today."
+    },
+    {
+     "who": "sally",
+     "says": "That hall has been locked since the winter before last."
+    },
+    {
+     "who": "john",
+     "says": "Somebody has a key, and is waiting for something."
+    },
+    {
+     "who": "jean",
+     "says": "It is ten to eleven. You are both whispering."
+    },
+    {
+     "ask": "Who goes to look?",
+     "answers": [
+      {
+       "answer": "Sally, before breakfast",
+       "steps": [
+        {
+         "who": "sally",
+         "says": "I shall knock first. One does not walk in on somebody who keeps a calendar."
+        },
+        {
+         "who": "john",
+         "says": "And if nobody opens?"
+        },
+        {
+         "who": "sally",
+         "says": "Then I turn the page for them, and leave a note."
+        }
+       ],
+       "outcome": "Tomorrow at seven Sally knocks at a hall that is supposed to be empty."
+      },
+      {
+       "answer": "Both of them, now",
+       "steps": [
+        {
+         "who": "john",
+         "says": "The ring is round today. Today has an hour and ten minutes left."
+        },
+        {
+         "who": "sally",
+         "says": "You have a meeting at eight."
+        },
+        {
+         "who": "john",
+         "says": "I have apologised to passengers for less."
+        },
+        {
+         "who": "sally",
+         "does": "nods"
+        }
+       ],
+       "outcome": "They drive out tonight, and the lamp in the hall is on."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

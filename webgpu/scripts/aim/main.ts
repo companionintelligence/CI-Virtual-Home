@@ -4,11 +4,11 @@ import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { Site } from '../../src/navigation/Site';
 import type { RoleTable } from '../../src/player/places';
-import type { Story } from '../../src/player/story';
+import type { Beat, Story } from '../../src/player/story';
 import type { Vec3 } from '../../src/scene/geometry/MeshBuilder';
 import { planPlace } from '../../src/scene/planPlace';
 import { createGround } from '../../src/scene/terrain';
-import { aimStory, type Look } from './aim';
+import { aimStory, written, type Look } from './aim';
 
 interface Told { beat: string; type: string; usual: Look | null; best: Look | null; nth: number }
 interface Answer { id: string; told: Told[]; problem?: string }
@@ -22,6 +22,11 @@ function work(root: string, id: string): Answer {
   const planned = planPlace(story.kind === 'office' ? { kind: 'office', source: story.place, options: {} } : { kind: 'house', source: read<object>(root, `homes/${story.place}.json`), options: {} });
   if (!planned.ok) return { id, told: [], problem: planned.message };
   const { plan, places } = planned;
+  // In a life the camera belongs to a thing, whether a scene is told there or somebody only goes up to look.
+  if (story.life) {
+    const at = [...new Set([...story.beats.flatMap((b) => (b.told && b.place ? [b.place] : [])), ...story.life.things.map((t) => t.place)])], rooms = new Set(story.beats.filter((b) => b.camera.framing === 'wide').map((b) => b.place));
+    story.beats = at.map((place): Beat => ({ id: place, chapter: '', title: '', body: '', anchor: { role: place.split('@')[0]! }, place, camera: { framing: rooms.has(place) ? 'wide' : 'close' } }));
+  }
   return { id, told: aimStory(story, plan, places, new Site(plan, createGround(plan.ground)), roles).map(({ beat, type, usual, best, nth }) => ({ beat, type, usual, best, nth })) };
 }
 
@@ -35,7 +40,7 @@ async function main(root: string, args: readonly string[]): Promise<void> {
   }));
   for (const { id, told, problem } of answers) {
     if (problem) { console.error(`${id}: ${problem}`); process.exitCode = 1; continue; }
-    cameras[id] = Object.fromEntries(told.flatMap(({ beat, best, nth }) => (best && nth === 0 ? [[beat, best.eye.map((v) => Math.round(v * 100) / 100) as unknown as Vec3]] : [])));
+    cameras[id] = Object.fromEntries(told.flatMap(({ beat, best, nth }) => (best && nth === 0 ? [[beat, written(best.eye)]] : [])));
   }
   for (const id of Object.keys(cameras)) if (!all.includes(id)) delete cameras[id];
   const text = `{\n${Object.keys(cameras).sort().map((id) => ` ${JSON.stringify(id)}: ${JSON.stringify(cameras[id])}`).join(',\n')}\n}\n`;

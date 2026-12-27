@@ -1,5 +1,6 @@
 // Measures every control of every page on a phone, upright and on its side, and fails if a finger has less than 44 px of it either way: node site/scripts/targets.mjs [--at=<address of a running site>]
 // It measures what answers a touch, in whole pixels, not the box that is drawn. A link inside a sentence is as tall as its line and is left out. It needs Playwright's Chromium.
+import '../../scripts/help.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';

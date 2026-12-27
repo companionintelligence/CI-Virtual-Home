@@ -9,7 +9,7 @@ import type { Insets } from '../navigation/NavigationController';
 import type { ToneMappingName } from '../rendering/toneMapping';
 import type { HomePlan } from '../scene/plan';
 import type { LightingPreset } from '../scene/SkyAndLightingSystem';
-import { button, fill, h, icon, link, type IconName } from './dom';
+import { button, fill, h, icon, link, type Child, type IconName } from './dom';
 import { Panels, type Panel } from './Panels';
 import { ViewControl } from './ViewControl';
 import { Viewfinder } from './Viewfinder';
@@ -19,6 +19,7 @@ export interface HudOptions {
   parent: HTMLElement; engine: Engine; session: HomeSession; views: Views;
   goToRoom(id: string): void; share(): void; openFiles(files: readonly File[]): void;
   /** Starts the tour, or goes on with it. */ tour(): void;
+  /** Has the people of this place act out one of their stories. */ scene(): void;
   tone: ToneMappingName;
 }
 /** A way to another home or office. */
@@ -27,11 +28,11 @@ export interface HudWay { name: string; href: string; what: What }
 export interface HudPlace { name: string; what: What; /** Who lives or works there, with the words that say they are made up. */ line: string | null; label: string | null; next: HudWay | null; previous: HudWay | null; story: { href: string; label: string } | null; small: readonly string[]; links: { site: string; core: string; download: string; docs: string; privacy: string; terms: string } }
 
 export const PRESETS: readonly { id: LightingPreset; name: string; icon: IconName }[] = [
-  { id: 'overcast-morning', name: 'Overcast morning', icon: 'cloud' }, { id: 'bright-midday', name: 'Bright midday', icon: 'sun' }, { id: 'golden-hour', name: 'Golden hour', icon: 'low' }, { id: 'blue-hour', name: 'Blue hour', icon: 'moon' },
+  { id: 'overcast-morning', name: 'Overcast morning', icon: 'cloud' }, { id: 'bright-midday', name: 'Bright midday', icon: 'sun' }, { id: 'golden-hour', name: 'Golden hour', icon: 'low' }, { id: 'blue-hour', name: 'Blue hour', icon: 'moon' }, { id: 'rainy-afternoon', name: 'Rainy afternoon', icon: 'cloud' },
 ];
 /** What the keyboard does. Not every browser fills the screen, and without the stories a home knows of no other. */
 const keysFor = (full: boolean, others: boolean, what: What): [string, string][] => [
-  ['W A S D', 'Walk'], ['Q E', 'Down and up, in the air'], ['1 to 9', 'A chapter of the tour'], ['Space', 'Play or pause the tour'], ['← →', 'Previous stop, next stop'], ['M', 'Sound'], ['C', 'Chapters'],
+  ['W A S D', 'Walk'], ['Q E', 'Down and up, in the air'], ['1 to 9', 'A chapter of the tour'], ['Space', 'Play or pause the tour'], ['← →', 'Previous stop, next stop'], ['M', 'Sound'], ['T', 'Talk to a companion'], ['C', 'Chapters'],
   ...(full ? [['F', 'Full screen'] as [string, string]] : []), ...(others ? [['P N', `Previous ${what}, next ${what}`] as [string, string]] : []), ['Esc', 'Close what is open'],
 ];
 /** Where a letter is no key of the page. */
@@ -54,17 +55,22 @@ export class StudioHUD implements Disposable {
   private readonly ways = { next: h('a', { class: 'row', 'data-home': true }), previous: h('a', { class: 'row', 'data-home': true }) };
   /** Full screen: a button beside the others, and a row under More. */
   private readonly full = { tool: h('button', { type: 'button', class: 'tool', on: { click: () => this.toggleFull() } }), row: h('button', { type: 'button', class: 'row', on: { click: () => { this.panels.close(); this.toggleFull(); } } }) };
+  /** The things of the household, where the home shows its life. */
+  private readonly things = { tool: button({ icon: 'search', label: 'Things to look at', class: 'tool', press: () => {} }), row: h('button', { type: 'button', class: 'row', on: { click: () => this.panels.get('things')?.show() } }, icon('search'), h('span', null, 'Things to look at')) };
   /** What had the keyboard when the cover came up. */
   private before: Element | null = null;
   private readonly xr = h('span', { class: 'hud-xr' });
   private readonly dock: HTMLElement;
   private readonly photo: HTMLButtonElement;
+  /** Calls a companion, where there is one. */
+  readonly company: HTMLButtonElement;
   /** What tells about the place: a button beside the others, and a row under More. */
   private readonly help: { tool: HTMLButtonElement; row: HTMLElement };
   private what: What = 'home';
   private readonly finder: Viewfinder;
   private readonly tourLabel = h('span', null, 'Take the tour');
   private readonly tourButton: HTMLButtonElement;
+  private readonly sceneButton: HTMLButtonElement;
   private readonly rooms = h('div', { class: 'rooms' });
   private readonly about = h('div', { class: 'about' });
   private readonly tiers = new Map<string, HTMLButtonElement>();
@@ -84,11 +90,14 @@ export class StudioHUD implements Disposable {
     const roomsButton = tool('rooms', 'Rooms'), roomsBelow = tool('rooms', 'Rooms', undefined, 'tool hud-rooms'), tuneButton = tool('tune', 'Picture and quality'), moreButton = tool('dots', 'More');
     this.help = { tool: tool('help', 'About'), row: h('span', null, 'About') };
     this.tourButton = h('button', { type: 'button', class: 'btn primary hud-tour', hidden: true, on: { click: () => options.tour() } }, icon('play'), this.tourLabel);
+    this.sceneButton = h('button', { type: 'button', class: 'btn hud-scene', hidden: true, 'aria-label': 'Watch a scene', on: { click: () => options.scene() } }, icon('scene'), h('span', null, 'Watch a scene'));
     this.photo = h('button', { type: 'button', class: 'btn hud-photo', on: { click: () => session.nav.setMode('photo') } }, icon('photo'), h('span', null, 'Photo'));
+    this.company = tool('companion', 'Talk to a companion', () => this.panels.close(), 'tool hud-company');
+    this.company.hidden = true;
     const top = h('header', { class: 'hud-top' },
       h('div', { class: 'hud-title glass' }, h('a', { class: 'hud-mark', href: './', 'aria-label': 'Companion Intelligence Virtual Homes, front page', 'data-campaign': true }, h('img', { src: 'brand/ci-mark.svg', alt: '', width: 30, height: 30 })), h('div', null, this.name, this.line)),
-      h('div', { class: 'hud-ways glass' }, roomsButton, tool('share', 'Share this view', () => options.share()), this.xr, this.full.tool, this.help.tool, this.nextHome));
-    this.dock = h('div', { class: 'hud-dock glass', role: 'toolbar' }, this.photo, roomsBelow, tuneButton, moreButton, this.tourButton);
+      h('div', { class: 'hud-ways glass' }, roomsButton, tool('share', 'Share this view', () => options.share()), this.things.tool, this.xr, this.full.tool, this.help.tool, this.nextHome));
+    this.dock = h('div', { class: 'hud-dock glass', role: 'toolbar' }, this.photo, roomsBelow, this.company, tuneButton, moreButton, this.tourButton, this.sceneButton);
     this.toy = this.scope.own(new ViewControl(options.views, session, () => { if (this.toy?.open && !this.wide) { this.panels?.close(); this.hint(null); } this.fitted(); }));
     this.root = h('div', { class: 'hud' }, top, this.toy.opener, this.toy.card, this.dock, this.toast);
     parent.append(this.root);
@@ -118,7 +127,10 @@ export class StudioHUD implements Disposable {
     this.panels.add('about', 'About', [this.help.tool], 'top', [this.about]);
     this.panels.add('more', 'More', [moreButton], 'dock', [h('div', { class: 'more-list' },
       ...([['rooms', h('span', null, 'Rooms'), 'rooms'], ['tune', h('span', null, 'Picture and quality'), 'picture'], ['help', this.help.row, 'about']] as const).map(([mark, name, id]) => h('button', { type: 'button', class: 'row', on: { click: () => this.panels.get(id)?.show() } }, icon(mark), name)),
-      h('button', { type: 'button', class: 'row', on: { click: () => { this.panels.close(); options.share(); } } }, icon('share'), h('span', null, 'Share this view')), this.full.row, this.ways.next, this.ways.previous)]);
+      h('button', { type: 'button', class: 'row', on: { click: () => { this.panels.close(); options.share(); } } }, icon('share'), h('span', null, 'Share this view')), this.things.row, this.full.row, this.ways.next, this.ways.previous)]);
+
+    this.panels.add('things', 'Things to look at', [this.things.tool], 'top', [h('div', { class: 'rooms' })]);
+    this.setThings(null);
 
     if (session.nav.canTilt) {
       const box = h('input', { type: 'checkbox', role: 'switch', on: { change: () => void session.nav.setTilt(box.checked).then((on) => { if (box.checked && !on) this.say('This phone does not say how it is held.'); box.checked = on; }) } });
@@ -192,8 +204,13 @@ export class StudioHUD implements Disposable {
   /** Marks the room the visitor is in. */
   setRoom(id: string | null): void { this.toy.setRoom(id); for (const b of this.rooms.querySelectorAll<HTMLElement>('[data-room]')) if (b.dataset.room === id) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); }
 
+  /** A list of what one can go up to; null where there is none. */
+  setThings(list: readonly Child[] | null): void { for (const b of [this.things.tool, this.things.row]) b.hidden = list === null; const box = this.panels.get('things')?.body.firstElementChild; if (box instanceof HTMLElement) fill(box, ...(list ?? [])); }
+
   /** What the tour's button says; without a tour there is none. */
   setTour(label: string | null): void { this.tourButton.hidden = label === null; this.tourLabel.textContent = label; }
+  /** Whether people act something out here. */
+  setScenes(some: boolean): void { this.sceneButton.hidden = !some; }
   /** Gives the keyboard to the tour's button. */
   focusTour(): void { this.tourButton.focus({ preventScroll: true }); }
   /** Gives the keyboard to the button of the rooms, or to what lies over it on a phone. */
@@ -243,7 +260,8 @@ export class StudioHUD implements Disposable {
     if (e.key === 'Escape' && !e.defaultPrevented && this.close()) e.preventDefault();
     if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || walks(e) || (e.target instanceof Element && e.target.closest(TYPING))) return;
     const { parent } = this.options, key = e.key.toLowerCase(), way = key === 'n' ? this.ways.next : key === 'p' ? this.ways.previous : null;
-    if (key === 'f' && document.fullscreenEnabled) this.toggleFull();
+    if (key === 't' && !this.things.tool.hidden && !parent.inert && parent.dataset.photo === undefined) this.panels.get('things')?.toggle();
+    else if (key === 'f' && document.fullscreenEnabled) this.toggleFull();
     // Not while a home is on its way, and not out of a picture that someone is about to take.
     else if (way?.hidden === false && !parent.inert && parent.dataset.photo === undefined) way.click();
   }

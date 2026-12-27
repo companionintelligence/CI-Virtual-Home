@@ -114,6 +114,8 @@ export interface SiteSiteItem {
   layers?: number;
   /** planting: the palette of species per layer — a named mix, or your own species with weights */
   mix?: PlantingMix | { kinds: string[]; weights?: number[] };
+  /** stones that crop out of a bed or a planting in broken rows along the slope, with the plants between them: a rockery; a color for the stone, or true */
+  rocks?: boolean | string;
   /** plants per m² for a bed; a multiplier on the mix's own density for a planting */
   density?: number;
   /** planting: pin the flower colours */

@@ -82,13 +82,13 @@ const conferenceChair = made((k, p) => {
     const out = hug + (side > 0 ? 0.021 * full - 0.008 * sewn * full + 0.004 * Math.cos(c * 1.4) * full : side < 0 ? -0.013 * full : 0);
     return [c * half, at[1] - tz * out, at[2] + ty * out];
   };
-  const across = (u: number): number => Math.sin((u - 0.5) * Math.PI), rows = ROWS.length - 1, columns = k.b.quality < 0.75 ? 10 : 12;
+  const across = (u: number): number => Math.sin((u - 0.5) * Math.PI), rows = ROWS.length - 1, columns = k.b.quality < 0.75 ? 10 : 14;
   k.sheet(cloth, columns, rows, (u, v) => skin(across(u), v, 1), { dim: (q) => 1 - 0.45 * Math.exp(-(Math.pow((q[1] - on(bent)[1] - 0.012) / 0.012, 2))) * ease(-0.12, -0.15, q[2]) });
   reverse(k, cloth, columns, rows, (u, v) => skin(across(1 - u), v, -1), () => 0.92);
   if (k.b.quality < 0.75) { k.block([-0.2, seat - 0.05, -0.12], [0.2, seat - 0.016, 0.2], true); return; }
   const m = k.b.segments(16, 7), rim = [...spread(m + 1, 0, 1).map((v) => skin(1, v, 0)), ...spread(k.b.segments(10, 5) + 1, 0.5, -0.5).slice(1).map((u) => skin(across(u + 0.5), 1, 0)), ...spread(m + 1, 1, 0).slice(1).map((v) => skin(-1, v, 0)), ...spread(k.b.segments(10, 5) + 1, -0.5, 0.5).slice(1, -1).map((u) => skin(across(u + 0.5), 0, 0))];
   cord(k, cloth, rim, 0.0045, true, 4);
-  k.block([-0.2, seat - 0.05, -0.12], [0.2, seat - 0.016, 0.2], true); k.block([-0.19, seat + 0.08, -0.25], [0.19, h - 0.05, -0.215]);
+  k.block([-0.2, seat - 0.05, -0.12], [0.2, seat - 0.016, 0.2], true); k.block([-0.19, seat + 0.08, -0.186], [0.19, seat + 0.2, -0.182]); k.block([-0.19, seat + 0.22, -0.212], [0.19, h - 0.05, -0.208]);
 });
 
 /** Velvet cinema seats side by side on shared arms, their seats tipped up or let down. */

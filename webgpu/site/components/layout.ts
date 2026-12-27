@@ -8,6 +8,7 @@ import { claim, disclosure } from '../data/claims.ts';
 import { count } from '../data/pairs.ts';
 import { homes } from '../data/homes.ts';
 import { offices } from '../data/directory.ts';
+import { shownLives } from '../data/lives.ts';
 import { COMPANY, SITE, links } from '../data/links.ts';
 import { CAMPAIGN } from '../data/repo.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
@@ -15,7 +16,7 @@ import type { Picture } from '../data/pictures.ts';
 import { icon, mark, sprite } from './icons.ts';
 import { button, house } from './ui.ts';
 
-export type Place = 'homes' | 'apps' | 'offices' | '';
+export type Place = 'homes' | 'people' | 'county' | 'apps' | 'offices' | '';
 export interface Page {
   /** The page's address without a leading slash or `.html`: '' for the front page. */ path: string;
   title: string; description: string;
@@ -44,16 +45,16 @@ const ticker = (page: Page): Html => {
 };
 
 function header(ctx: Ctx, place: Place): Html {
-  const nav: [string, string, Place][] = [['Homes', '#homes', 'homes'], ['Apps', 'apps', 'apps'], ...(OFFICES_PUBLIC ? [['Offices', 'workplace', 'offices'] as [string, string, Place]] : [])];
+  const nav: [string, string, Place][] = [['Homes', '#homes', 'homes'], ['People', 'people', 'people'], ['County', 'county', 'county'], ['Apps', 'apps', 'apps'], ...(OFFICES_PUBLIC ? [['Offices', 'workplace', 'offices'] as [string, string, Place]] : [])];
   const inside = (cls: string): Html => html`${nav.map(([label, path, id]) =>
     html`<a class="${cls}" href="${at(ctx, path)}" data-campaign${id === place && raw(' aria-current="true"')}>${label}</a>`)}<a class="${cls}" href="${links.docs}" target="_blank" rel="noopener">Docs</a>`;
   return html`<header class="bar"><div class="bar-in">
     <a class="bar-brand" href="${links.site}" aria-label="${COMPANY}"><img src="${at(ctx, 'brand/ci-lockup.svg')}" alt="" width="165" height="52"></a>
     <a class="bar-site" href="${at(ctx, '')}" data-campaign>Virtual homes</a>
     <nav class="bar-nav" aria-label="Site">${inside('bar-link')}</nav>
-    <a class="btn btn-secondary bar-get" href="${links.download}"><span class="long">Download Companion</span><span class="short">Download</span></a>
-    <a class="btn btn-primary bar-buy" href="${links.core}"><span class="long">Buy Companion Core</span><span class="short">Buy Core</span></a>
-    <details class="bar-more"><summary aria-label="Menu">${icon('menu')}</summary><nav aria-label="Menu">${inside('bar-item')}</nav></details>
+    <div class="bar-ways"><a class="btn btn-primary bar-buy" href="${links.core}"><span class="long">Buy Companion Core</span><span class="short">Buy Core</span></a>
+    <a class="btn btn-secondary bar-get" href="${links.download}"><span class="long">Download Companion</span><span class="short">Download</span></a></div>
+    <details class="bar-more"><summary aria-label="Menu">${icon('menu')}</summary><nav aria-label="Menu">${inside('bar-item')}<a class="bar-item bar-item-way" href="${links.core}">Buy Companion Core</a><a class="bar-item bar-item-way" href="${links.download}">Download Companion Hub</a></nav></details>
   </div></header>`;
 }
 
@@ -87,7 +88,7 @@ function footer(ctx: Ctx, page: Page): Html {
         <p>${claim('promise-small-team')}</p>
         <ul class="foot-social">${SOCIAL.map(([id, label, href]) => html`<li><a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${mark(id)}</a></li>`)}</ul></div>
       ${column('Products', [['Companion Core', links.core], ['Companion Hub', links.hub], ['Companion Memory', links.memory], ['Companion Scan', links.scan], ['Companion Compass', links.compass], ['Server on a stick', links.stick]])}
-      ${column('Explore', [['Virtual homes', at(ctx, '')], ['Apps and what they do', at(ctx, 'apps')], ...(OFFICES_PUBLIC ? [['Offices', at(ctx, 'workplace')] as [string, string]] : []), ['Companion Hub store', links.store]])}
+      ${column('Explore', [['Virtual homes', at(ctx, '')], ['Find somebody like you', at(ctx, 'people')], ['The county', at(ctx, 'county')], ['Apps and what they do', at(ctx, 'apps')], ...(shownLives.some(l => l.userStories.length) ? [['What each of them was after', at(ctx, 'user-stories')] as [string, string]] : []), ...(OFFICES_PUBLIC ? [['Offices', at(ctx, 'workplace')] as [string, string]] : []), ['Companion Hub store', links.store]])}
       ${column(COMPANY, [['ci.computer', links.site], ['Docs', links.docs], ['Privacy', links.privacy], ['Terms', links.terms]])}
     </div>
     <details class="foot-index"><summary>${OFFICES_PUBLIC ? 'Every home and office' : 'Every home'} ${icon('down')}</summary>

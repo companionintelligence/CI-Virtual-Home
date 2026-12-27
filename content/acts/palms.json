@@ -1,0 +1,283 @@
+{
+ "format": "act/v1",
+ "place": "palms",
+ "title": "The hundred and thirteenth game",
+ "cast": {
+  "ananya": {
+   "name": "Ananya",
+   "role": {
+    "title": "Inventor of board games",
+    "at": "The long table between the sofa and the piano, and a cutting room with a guillotine",
+    "since": "Twelve years, since the potatoes",
+    "week": "From half past eight at the long table, every day, and also on Sundays if nobody stops her. On Mondays rules. On Tuesdays and Wednesdays cardboard: cutting, gluing, rounding off corners. On Thursdays at seven whoever is hungry comes to test, up to eight people, with a recorder in the middle of the table. On Fridays she listens to it and takes something out. In October the fair in Dunmere, four days, on a folding stool.",
+    "tools": [
+     "wooden cows, three centimetres long, about six hundred of them",
+     "a paper guillotine",
+     "blank cards",
+     "a label maker",
+     "dice with worn corners",
+     "a recorder in a cheese box",
+     "an hourglass that always runs a little fast"
+    ],
+    "people": "A publisher with an editor called Judith, who writes in the first person plural. Eight testers who come for the sandwiches, and one who has a bell.",
+    "hard": "When somebody says that it is nice. After that one can only take it apart.",
+    "proud": "During number 91 two people forgot that they were divorced. It failed all the same."
+   },
+   "about": "Inventor of a hundred and twelve failed games and one about potatoes.",
+   "body": "f09"
+  },
+  "rohan": {
+   "name": "Rohan",
+   "role": {
+    "title": "Head cook at a primary school",
+    "at": "The kitchen of Wexcombe primary school, behind a hatch with a shutter",
+    "since": "Eight years",
+    "week": "Monday to Friday out of the house at six. At half past six deliveries, by eight the onions are done, at ten the big pot comes to the boil. From a quarter to twelve he stands at the hatch himself, with the ladle, until everybody has something. Then the washing-up, the stocks, the telephone. On Tuesdays he looks in at the after-school club with a box under his arm, and stands beside the door while they play. At three he is at home, and wipes down the kitchen.",
+    "tools": [
+     "a ladle that holds one small appetite",
+     "a pot in which one could take a bath",
+     "clogs",
+     "a shutter with a handle",
+     "a list of who may not eat what",
+     "a whistle that he has never used"
+    ],
+    "people": "Above him are a head teacher who eats last, and a county office that would like more raw vegetables. With him are Maureen and Dot, who have been there longer than the building.",
+    "hard": "A plate that comes back full three days running, from the same child. He does not ask. On the fourth day there is toast.",
+    "proud": "In the eighth year a girl asked whether there was any more beetroot. He had to go into the cold store for a moment."
+   },
+   "about": "School cook with a ladle, a bell and a piano in the dark.",
+   "body": "m07"
+  }
+ },
+ "scenes": [
+  {
+   "id": "everything-except",
+   "title": "Everything except rule seven",
+   "when": "17:50",
+   "room": "Kitchen",
+   "outcome": "The publisher has an answer, and rule seven is in it.",
+   "things": {
+    "letter": {
+     "is": "a letter from the publisher",
+     "like": "letter",
+     "with": "ananya"
+    }
+   },
+   "start": {
+    "rohan": {
+     "at": "table",
+     "sits": true
+    },
+    "ananya": {
+     "behind": "living room"
+    }
+   },
+   "steps": [
+    {
+     "who": "ananya",
+     "does": "comes in",
+     "to": "table",
+     "says": "They love the cow. They love the carts, the market and the mud. They have laughed."
+    },
+    {
+     "who": "rohan",
+     "says": "Now comes a word."
+    },
+    {
+     "who": "ananya",
+     "says": "Except."
+    },
+    {
+     "who": "ananya",
+     "does": "shows",
+     "what": "letter",
+     "to": "rohan",
+     "says": "Rule seven. Whoever is in last place may change one rule. One cannot print that, they write. People like to look things up."
+    },
+    {
+     "who": "rohan",
+     "says": "How many rules are there?"
+    },
+    {
+     "who": "ananya",
+     "says": "Eight. The other seven are there so that there is something to change."
+    },
+    {
+     "who": "rohan",
+     "says": "That is the first one I have never been bored by."
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "ask": "What does she write to the publisher?",
+     "answers": [
+      {
+       "answer": "Keep the seven, take the rest",
+       "steps": [
+        {
+         "who": "ananya",
+         "says": "They can have the mud. Rule seven stays."
+        },
+        {
+         "who": "rohan",
+         "says": "And if they say no?"
+        },
+        {
+         "who": "ananya",
+         "says": "Then they are in last place. Then they may change one rule."
+        },
+        {
+         "who": "rohan",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The letter has one sentence. The cow stays at home until they answer."
+      },
+      {
+       "answer": "Rule seven, printed, with blank lines",
+       "steps": [
+        {
+         "who": "rohan",
+         "says": "Print it, and leave some lines blank. Then one can look it up. It says nothing."
+        },
+        {
+         "who": "ananya",
+         "says": "That is terrible. That is very good."
+        },
+        {
+         "who": "rohan",
+         "says": "They have to put in a pencil."
+        },
+        {
+         "who": "ananya",
+         "does": "hands over",
+         "what": "letter",
+         "to": "rohan",
+         "says": "Write that down before you ring your bell."
+        }
+       ],
+       "outcome": "In the box there is a rule with four empty lines under it, and a very short pencil."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chart-is-brown",
+   "title": "The chart is brown",
+   "when": "20:00",
+   "room": "Living Room",
+   "app": "akaunting",
+   "service": "Xero",
+   "outcome": "Ten years of games are in one set of books, and a hundred and twelve of them are as thin as a hair.",
+   "things": {
+    "chart": {
+     "is": "a round chart of ten years of accounts",
+     "like": "tablet",
+     "with": "ananya"
+    }
+   },
+   "start": {
+    "ananya": {
+     "at": "sofa",
+     "sits": true
+    },
+    "rohan": {
+     "behind": "kitchen"
+    }
+   },
+   "steps": [
+    {
+     "together": [
+      {
+       "who": "ananya",
+       "says": "Ten years, game by game. The program has made me a round chart. It is brown."
+      },
+      {
+       "who": "rohan",
+       "does": "comes in",
+       "to": "ananya"
+      }
+     ]
+    },
+    {
+     "who": "rohan",
+     "says": "All of it?"
+    },
+    {
+     "who": "ananya",
+     "says": "That is potatoes. The one that I cannot stand."
+    },
+    {
+     "who": "ananya",
+     "does": "shows",
+     "what": "chart",
+     "to": "rohan",
+     "says": "Where are the others? I made a hundred and twelve others."
+    },
+    {
+     "who": "rohan",
+     "says": "There. Between potatoes and potatoes. As thin as a hair."
+    },
+    {
+     "who": "ananya",
+     "says": "That is my life’s work, that hair."
+    },
+    {
+     "who": "rohan",
+     "says": "And the potatoes paid for the table on which you did it."
+    },
+    {
+     "ask": "What does Ananya do with the first potato?",
+     "answers": [
+      {
+       "answer": "She says something nice to it",
+       "steps": [
+        {
+         "who": "ananya",
+         "says": "Thank you. That was not easy."
+        },
+        {
+         "who": "rohan",
+         "says": "For you, or for the potato?"
+        },
+        {
+         "who": "ananya",
+         "says": "The rules were quite simple. That was its only merit."
+        },
+        {
+         "who": "rohan",
+         "does": "nods"
+        }
+       ],
+       "outcome": "The first edition has moved from the door to the shelf. Nobody has said why."
+      },
+      {
+       "answer": "She invents a rule against it",
+       "steps": [
+        {
+         "who": "ananya",
+         "says": "Whoever holds the potato, loses. That is a beginning."
+        },
+        {
+         "who": "rohan",
+         "says": "You have just started another one."
+        },
+        {
+         "who": "ananya",
+         "says": "Fetch me something with a bell on it."
+        },
+        {
+         "who": "rohan",
+         "says": "Bored? Never."
+        }
+       ],
+       "outcome": "Game a hundred and fourteen begins with a potato, and whoever gets rid of it has won."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

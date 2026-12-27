@@ -43,7 +43,7 @@ export class Lab {
   readonly scene = new Scene();
   readonly camera = new PerspectiveCamera(Number(query.get('fov') ?? 55), innerWidth / innerHeight, 0.05, 4000);
   readonly fog = new HeightFog();
-  readonly exposure = new ExposureController({ outdoorLux: 1000, indoorLux: 100 }, Object.fromEntries(['whiteAdaptation', 'tintAdaptation', 'indoorAdaptation', 'windowFilm'].flatMap((name) => (query.has(name) ? [[name, Number(query.get(name))]] : []))));
+  readonly exposure = new ExposureController({ outdoorLux: 1000, indoorLux: 100 }, Object.fromEntries(['whiteAdaptation', 'tintAdaptation', 'indoorAdaptation', 'windowFilm', 'windowStops', 'windowWhite'].flatMap((name) => (query.has(name) ? [[name, Number(query.get(name))]] : []))));
   readonly features = withoutEffects(resolveFeatures(Number(query.get('tier') ?? 1) as Tier, { presenting: false, mobile: query.has('mobile') }), new Set((query.get('off') ?? '').split(',')) as Set<Effect>);
   readonly lighting: SkyAndLightingSystem;
   readonly pipeline: RenderPipeline;
@@ -57,7 +57,7 @@ export class Lab {
     const { scene, camera, fog, features } = this;
     renderer.setSize(innerWidth, innerHeight); installToneMapping(renderer); renderer.toneMapping = toneMappingFor('agx'); renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; document.body.append(renderer.domElement);
     scene.fogNode = fog.node; camera.layers.enable(DETAIL_LAYER); camera.layers.enable(FLOOR_LAYER);
-    this.lighting = new SkyAndLightingSystem(renderer, scene, fog, this.exposure, { shadowMapSize: features.shadowMapSize, skySize: 256, clouds: features.clouds }, preset);
+    this.lighting = new SkyAndLightingSystem(renderer, scene, fog, this.exposure, { shadowMapSize: features.shadowMapSize, skySize: 256, clouds: features.clouds, sunEdges: features.sunEdges }, preset);
     this.setHour();
     this.generator = new HomeGenerator(renderer, scene, this.lighting, atlas);
     this.pipeline = new RenderPipeline({ renderer, scene, camera, sun: this.lighting.sun, fog }, features);
@@ -77,6 +77,8 @@ export class Lab {
     const { renderer, scene, exposure } = this, t0 = performance.now(), home = this.generator.show(plan, this.features, light), built = performance.now() - t0;
     if (query.get('pass') === 'clay') mold(home);
     await home.ready;
+    // Lights hand their color on once in a frame: without a new one the rooms and the land would be caught in the light of the picture before.
+    this.advance(0);
     home.probes.invalidate(query.has('lean') ? 1 : 2);
     while (home.probes.update(scene));
     const probed = performance.now() - t0 - built, room = this.stand(plan, { eye, at });

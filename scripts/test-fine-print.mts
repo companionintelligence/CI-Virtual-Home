@@ -24,7 +24,7 @@ const claims = loadClaims();
 const FIXTURES = path.join(ROOT, 'test', 'fixtures', 'site', 'families');
 const L = loadAll(ROOT, FIXTURES);
 const houses: { id: string; name?: string; style?: string; storeys?: number; areaSqm?: number }[] = readJson(path.join(ROOT, 'content', 'houses', 'index.json')).houses;
-const all: Facts = { narration: true, agents: true, logos: true, tour: true };
+const all: Facts = { narration: true, agents: true, logos: true, replaces: true, tour: true };
 const none: Facts = {};
 const errorRules = (): { id: string; re: RegExp }[] => (claims as any).bannedPhrases.filter((b: any) => b.severity === 'error').map((b: any) => ({ id: b.id, re: new RegExp(b.pattern, b.flags ?? 'i') }));
 const broken = (text: string): string[] => errorRules().filter(r => r.re.test(text)).map(r => r.id);
@@ -73,6 +73,7 @@ test('the facts decide: a voice, a named agent, a logo, the tour', () => {
   assert.ok(!owed('family-footer', none).includes('attribution-agents') && owed('family-footer', { agents: true }).includes('attribution-agents'));
   assert.ok(!owed('family-footer', none).includes('not-frontier') && owed('family-footer', { agents: true }).includes('not-frontier'));
   assert.ok(!owed('family-footer', none).includes('names-logos-owners') && owed('family-footer', { logos: true }).includes('names-logos-owners'));
+  assert.ok(!owed('family-footer', none).includes('names-owners') && owed('family-footer', { replaces: true }).includes('names-owners'));
   assert.deepEqual(owed('family-start', none), []);
   assert.deepEqual(owed('family-start', { agents: true }), ['internet-steps']);
   assert.ok(!owed('player-about', none).includes('fictional-family') && owed('player-about', { tour: true }).includes('fictional-family'));
@@ -131,7 +132,7 @@ for (const s of L.stories) {
     const agents = s.members.some(m => m.companion);
     for (const narration of [false, true]) {
       const page = pageOf(s.slug, { narration });
-      const facts: Facts = { agents, narration, logos: false };
+      const facts: Facts = { agents, narration, logos: false, replaces: true };
       for (const surface of ['family-fold', 'family-footer', 'family-start'] as Surface[]) assert.deepEqual(missingFinePrint(page, surface, facts, L.claims), [], `${s.slug} (narration ${narration}): ${surface}`);
       // the fold holds the label once as the header's chip; the rest is the footer's, as claims.json places it
       assert.equal((page.match(/data-fine="fictional-family"/g) || []).length, 1, 'the label is printed once in the fold');

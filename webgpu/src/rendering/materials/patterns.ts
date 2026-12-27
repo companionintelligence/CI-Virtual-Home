@@ -15,8 +15,8 @@ const { brick: { color: BRICK }, roofShingle: { color: SHINGLE }, roofSlate: { c
 /** Masonry and roofing are what one sees of a home from the street, where a joint is thinner than a pixel. What still draws the courses there is the shade in and under them, so that is as wide and as dark as the depth of the relief makes it, and single units stand out less than the courses do. */
 export const PATTERNS: Record<Finish, SurfacePattern> = {
   ...SPECS,
-  brick: laid('brick', { depth: 0.014, tone: 0.13, look: { joint: 0.011, sunk: 0.011, mortar: [0.34, 0.32, 0.285], covered: 0.12, low: shade(BRICK, 0.88), high: shade(BRICK, 1.1), accent: shade(BRICK, 0.68), accents: 0.13, grime: 0.55 } }),
-  stoneWall: laid('stoneWall', { depth: 0.04, look: { joint: 0.011, sunk: 0.034, mortar: [0.1, 0.094, 0.084], covered: 0.15, corner: 0.009, arris: 0.007, pillow: [0.034, 0.009], proud: 0.017, grime: 0.6 } }),
+  brick: laid('brick', { depth: 0.014, tone: 0.13, look: { joint: 0.011, sunk: 0.011, mortar: [0.34, 0.32, 0.285], covered: 0.12, low: shade(BRICK, 0.84), high: shade(BRICK, 1.14), accent: [BRICK[0] * 0.52, BRICK[1] * 0.58, BRICK[2] * 0.68], accents: 0.17, hued: 0.09, grime: 0.42 } }),
+  stoneWall: laid('stoneWall', { depth: 0.032, look: { joint: 0.013, sunk: 0.018, mortar: [0.3, 0.28, 0.245], covered: 0.2, corner: 0.008, arris: 0.005, pillow: [0.03, 0.004], proud: 0.009, hued: 0.05, grime: 0.62 } }),
   roofShingle: laid('roofShingle', { depth: 0.016, tone: 0.12, fine: -0.42, look: { joint: 0.004, sunk: 0.004, mortar: [0.04, 0.039, 0.038], lap: 0.011, proud: 0.003, low: shade(SHINGLE, 0.9), high: shade(SHINGLE, 1.1), accent: [0.121, 0.116, 0.109], accents: 0.1, grime: 0.4 } }),
   roofTile: { ...SPECS.roofTile, tone: 0.12, fine: -0.14 },
   shake: { ...SPECS.shake, fine: -0.24 },

@@ -128,6 +128,8 @@ html:has(.jump) { scroll-padding-top: 124px; }
 .room-into { display: flex; align-items: center; gap: 9px; min-height: 46px; padding-inline: 14px; } @media (hover: hover) { .room-view:hover .room-into > span, .room-view:hover .room-into { text-decoration: underline; text-underline-offset: .2em; } }
 .who-bio { line-height: 1.55; }
 .who-agent { padding: 16px 18px; border: 1px solid var(--vh-gilt); border-radius: var(--radius-card); background: rgb(255 255 255 / .7); font-size: .94rem; line-height: 1.5; }
+.who-scene { display: grid; gap: 8px; }
+.who-scene h3 { font-size: 1.06rem; line-height: 1.35; }
 .who-main { display: grid; gap: var(--vh-gap); min-width: 0; }
 .swaps { padding: 22px 26px; background: var(--vh-ivory); border: 1px solid var(--vh-gilt); border-radius: var(--radius-card); }
 .swaps-cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 20px 28px; margin-top: 16px; }

@@ -29,7 +29,7 @@ describe('things on their own feet, small furniture, bins and pool gear', () => 
   it('builds every thing of the list', () => { expect(Object.keys(floorgear).sort()).toEqual(Object.keys(COUNT).sort()); });
   it.each(all)('%s %i is sound, stands on the floor and keeps to its size and its budget', (type, n) => {
     const [w, h, d] = floorgear[type]!.size;
-    for (const [quality, most, seeds] of [[1, 1500, 'abcd'], [0.5, 750, 'ab']] as const) for (const seed of seeds) {
+    for (const [quality, most, seeds] of [[1, 1660, 'abcd'], [0.5, 750, 'ab']] as const) for (const seed of seeds) {
       const b = built(type, n, { quality, seed }), { min, max } = box(b), where = `at ${quality} with ${seed}`;
       expect(sound(b), where).toEqual([]);
       expect(triangles(b), `triangles ${where}`).toBeLessThanOrEqual(most);

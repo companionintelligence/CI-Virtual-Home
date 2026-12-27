@@ -1,0 +1,171 @@
+{
+ "bodies": {
+  "rb-f01": {
+   "sex": "f",
+   "height": 1.74,
+   "files": {
+    "full": "rb-f01.glb",
+    "light": "rb-f01-light.glb"
+   },
+   "bytes": {
+    "full": 431368,
+    "light": 223856
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-m01": {
+   "sex": "m",
+   "height": 1.82,
+   "files": {
+    "full": "rb-m01.glb",
+    "light": "rb-m01-light.glb"
+   },
+   "bytes": {
+    "full": 384144,
+    "light": 208328
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-f02": {
+   "sex": "f",
+   "height": 1.73,
+   "files": {
+    "full": "rb-f02.glb",
+    "light": "rb-f02-light.glb"
+   },
+   "bytes": {
+    "full": 415044,
+    "light": 215208
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-f04": {
+   "sex": "f",
+   "height": 1.76,
+   "files": {
+    "full": "rb-f04.glb",
+    "light": "rb-f04-light.glb"
+   },
+   "bytes": {
+    "full": 442296,
+    "light": 241448
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-f07": {
+   "sex": "f",
+   "height": 1.72,
+   "files": {
+    "full": "rb-f07.glb",
+    "light": "rb-f07-light.glb"
+   },
+   "bytes": {
+    "full": 374020,
+    "light": 205708
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-f09": {
+   "sex": "f",
+   "height": 1.74,
+   "files": {
+    "full": "rb-f09.glb",
+    "light": "rb-f09-light.glb"
+   },
+   "bytes": {
+    "full": 418684,
+    "light": 216836
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-f13": {
+   "sex": "f",
+   "height": 1.75,
+   "files": {
+    "full": "rb-f13.glb",
+    "light": "rb-f13-light.glb"
+   },
+   "bytes": {
+    "full": 391744,
+    "light": 216540
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-m04": {
+   "sex": "m",
+   "height": 1.87,
+   "files": {
+    "full": "rb-m04.glb",
+    "light": "rb-m04-light.glb"
+   },
+   "bytes": {
+    "full": 406000,
+    "light": 215036
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-m05": {
+   "sex": "m",
+   "height": 1.81,
+   "files": {
+    "full": "rb-m05.glb",
+    "light": "rb-m05-light.glb"
+   },
+   "bytes": {
+    "full": 407240,
+    "light": 210632
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-m07": {
+   "sex": "m",
+   "height": 1.82,
+   "files": {
+    "full": "rb-m07.glb",
+    "light": "rb-m07-light.glb"
+   },
+   "bytes": {
+    "full": 376532,
+    "light": 191532
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  },
+  "rb-m09": {
+   "sex": "m",
+   "height": 1.82,
+   "files": {
+    "full": "rb-m09.glb",
+    "light": "rb-m09-light.glb"
+   },
+   "bytes": {
+    "full": 358576,
+    "light": 190452
+   },
+   "licence": "Microsoft Rocketbox, MIT",
+   "held": "his shirt carries a drawn figure of unknown origin"
+  },
+  "rb-m13": {
+   "sex": "m",
+   "height": 1.8,
+   "files": {
+    "full": "rb-m13.glb",
+    "light": "rb-m13-light.glb"
+   },
+   "bytes": {
+    "full": 357924,
+    "light": 172296
+   },
+   "licence": "Microsoft Rocketbox, MIT"
+  }
+ },
+ "motions": {
+  "f": {
+   "file": "rb-motions-f.glb",
+   "bytes": 267260
+  },
+  "m": {
+   "file": "rb-motions-m.glb",
+   "bytes": 251992
+  }
+ }
+}
