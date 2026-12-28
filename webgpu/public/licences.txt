@@ -4,6 +4,8 @@ This file goes out with the site. What was used only to build it is listed in TH
 
 three.js 0.188.0 (MIT)
 Zod 4.6.7 (MIT)
+Phonon TTS 0.10.2 (MIT or Apache 2.0, see quay/licenses/LICENSE-MIT, LICENSE-APACHE and THIRD_PARTY_LICENSES.md)
+Gradium Phonon 31M English and voice presets (Apache 2.0, see quay/licenses/phonon-model.txt)
 Basis Universal transcoder, as packaged with three.js 0.188.0 (Apache-2.0)
 ktx-parse, as packaged with three.js 0.188.0 (MIT)
 meshoptimizer decoder, as packaged with three.js 0.188.0 (MIT)

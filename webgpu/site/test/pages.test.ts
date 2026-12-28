@@ -198,12 +198,12 @@ describe('links', () => {
       return hash && !ids.get(at)!.has(hash) ? `nothing is called #${hash} there` : null;
     }
     if (at in text) return null;
-    if (/^(brand|renders)\//.test(at)) return fs.existsSync(path.join(APP, 'public', at)) ? null : 'no such file in public/';
+    if (/^(brand|renders|quay)\//.test(at)) return fs.existsSync(path.join(APP, 'public', at)) ? null : 'no such file in public/';
     if (/^site\/(client|styles)\//.test(at)) return fs.existsSync(path.join(APP, at)) ? null : 'no such source';
     return at.startsWith('portal/') && fs.existsSync(path.join(ROOT, at)) ? null : 'leads nowhere';
   };
   const addresses = (route: string): string[] => tags.get(route)!.filter(t => t.at.rel !== 'canonical').flatMap(t => [
-    ...['href', 'src', 'poster', 'action'].flatMap(key => t.at[key] || []),
+    ...['href', 'src', 'poster', 'action', 'data-quay-voice'].flatMap(key => t.at[key] || []),
     ...['srcset', 'imagesrcset'].flatMap(key => t.at[key]?.split(', ').map(s => s.split(' ')[0]) ?? []),
   ]);
 
@@ -216,6 +216,8 @@ describe('links', () => {
     expect(problem('./tour?harbour=city#festival','')).toBeTruthy();
     expect(problem('./tour?harbour=village#meet-rose','')).toBeNull();
     expect(problem('./tour?harbour=village#meet-visitor','')).toBeTruthy();
+    expect(problem('./quay/visitor.webp','')).toBeTruthy();
+    expect(problem('./quay/visitor-quote.m4a','')).toBeTruthy();
   });
   test.each([...pages.keys()])('/%s leads nowhere wrong', (route) => {
     const wrong = [...new Set(addresses(route))].map(a => [a, problem(a, route)]).filter(([, why]) => why);

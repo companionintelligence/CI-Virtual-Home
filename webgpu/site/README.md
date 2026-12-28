@@ -15,6 +15,8 @@ The player is `../tour.html` and `../src/`, and is not part of this folder. The 
 | `pnpm typecheck:site` | Types of this folder. It has its own `tsconfig.json`, because it imports the repository's `.mts` modules. |
 | `pnpm test` | Includes `test/`: pages, words, links, short links and the build. |
 | `pnpm site:pictures` | Narrow copies of new renders, for phones and cards. Needs ffmpeg. |
+| `node scripts/quay-portraits.mjs` | Render the guide portraits from the local OpenCompanion models and costumes in Playwright Chromium after a wardrobe change. |
+| `node --experimental-strip-types scripts/quay-voices.mjs --check` | Check the recorded voices, dialogue and mouth animation tracks against the manifest. Omit `--check` to regenerate from `src/harbour/personas.ts` with local Kokoro 0.9.4, cached English models and ffmpeg. Use `--levels` to resample only the existing recordings. |
 | `pnpm site:houses` | The little house of each home, and which room each story is in. After a change of a home, its stories or `src/ui/littleHouse.ts`. |
 | `node site/scripts/targets.mjs` | Measures every control of every page on a phone, upright and on its side, and fails if a finger has less than 44 px of one: each home and family with its home closed, without its roof and with its floors apart, and each office with a story open at each of its desks. After a change to a control or a style. About a minute, in Playwright's Chromium, twelve pages at once. |
 
@@ -25,6 +27,7 @@ The player is `../tour.html` and `../src/`, and is not part of this folder. The 
 - `styles/tokens.css` is CI-Common's file, unchanged. `styles/site.css` is on every page, the others on theirs.
 - `data/status.ts` says what is public.
 - `/village` is the invitation to Lantern Quay. Its four illustrated entrances in `components/lantern.ts` lead straight to the festival stops in the player. The families and offices below the map have their own tours. `test/village.test.ts` checks those links against the cast and workplace data.
+- The guide and player use the same six fictional neighbours. `test/village.test.ts` checks the guide links and voice samples. The visiting neighbour speaks the reply in each scene. The two possible endings belong to the host. `../test/duets.test.ts` covers playback, local choices and erasure. `../test/harbour.performance.test.ts` covers the mouth animation. The recordings contain only authored lines. Visitors can play every branch with captions.
 - `portal/campaign.js` is sent as it is. Its address ends in the start of its hash (`CAMPAIGN` in `data/repo.ts`), because the host keeps a script for four hours.
 - `client/` is the browser's part. `client/story.ts` and `text.ts` are the only code both sides share.
 

@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { festival } from '../../src/harbour/festival.ts';
+import { personas } from '../../src/harbour/personas.ts';
 import { homeById } from '../data/homes.ts';
 import { actOf } from '../data/acts.ts';
 import { links } from '../data/links.ts';
@@ -41,4 +42,21 @@ test('the six residents have direct, opt-in work visits',()=>{
   for(const host of new Set(festival.map(chapter=>chapter.host)))
     expect(links).toContain('./tour?harbour=village#meet-'+host);
   expect(wordsOf(main)).toContain('Use live AI');
+});
+
+test('each cast introduction matches its voice, portrait and workplace',()=>{
+  expect(hrefs(main)).toContain('./quay/lantern-quay.mp4');
+  expect(tagsOf(main).find(t=>t.name==='video')?.at.preload).toBe('none');
+  const cast = main.slice(main.indexOf('id="neighbours"')).split('</section>')[0]!;
+  const cards = cast.match(/<li>[\s\S]*?<\/li>/g)!;
+  expect(cards).toHaveLength(6);
+  for (const [id, person] of Object.entries(personas)) {
+    const card = cards.find(c => hrefs(c).includes('./tour?harbour=village#meet-'+id))!;
+    expect(wordsOf(card)).toContain(person.quote);
+    expect(wordsOf(card)).toContain(person.role);
+    const tags = tagsOf(card);
+    expect(tags.find(t=>t.name==='img')?.at.src).toBe('./quay/'+id+'.webp');
+    expect(tags.find(t=>t.name==='button')?.at['data-quay-voice']).toBe('./quay/'+id+'-quote.m4a');
+  }
+  expect(wordsOf(cast)).toContain('voices are synthetic');
 });

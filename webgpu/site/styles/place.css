@@ -74,7 +74,9 @@
 }
 @media (max-width: 1180px) { .plans { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 860px) { .plan { padding: 16px 16px 20px; } }
 /* The whole storey fits a phone. Its rooms are too small to name there: the caption says who is in which, and the list under it names them all. */
-@media (max-width: 620px) { .plan-svg .plan-name { display: none; } .pin { translate: var(--nudge, none); } }
+@media (max-width: 620px) { .plan-svg .plan-name { display: none; } }
+/* People sharing a room can overlap even at the maximum plan width. */
+.pin { translate: var(--nudge, none); }
 
 .moments-band { background: var(--vh-band); }
 .asks-band { background: linear-gradient(180deg, var(--vh-ground), var(--vh-ivory)); }

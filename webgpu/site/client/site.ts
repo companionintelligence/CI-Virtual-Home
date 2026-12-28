@@ -48,3 +48,57 @@ import.meta.hot?.on('site:changed', () => location.reload());
 const reveal = (): void => { const id = decodeURIComponent(location.hash.slice(1)); const at = id && document.getElementById(id); if (at) for (const d of all<HTMLDetailsElement>('details', at)) d.open = true; };
 if (location.hash.startsWith('#b-')) reveal();
 addEventListener('hashchange', () => { if (location.hash.startsWith('#b-')) reveal(); });
+
+// Samples stay silent until requested. Switching speakers or leaving the page cancels playback.
+const samples = all<HTMLButtonElement>('[data-quay-voice]');
+if (samples.length && typeof Audio !== 'undefined') {
+  const player = new Audio();
+  let current: HTMLButtonElement | undefined;
+  const stop = (): void => {
+    player.onended = player.onerror = null;
+    player.pause();
+    current?.setAttribute('aria-pressed','false');
+    current = undefined;
+  };
+  for (const sample of samples) {
+    sample.hidden = false;
+    sample.onclick = () => {
+      const same = current === sample;
+      stop();
+      if (same) return;
+      current = sample;
+      const note = one('.quay-voice-note', sample.closest('li')!)!;
+      note.textContent = '';
+      sample.setAttribute('aria-pressed','true');
+      const failed = (): void => {
+        if (player.onerror !== failed) return;
+        stop();
+        note.textContent = 'Audio unavailable. Read the line above.';
+      };
+      player.src = sample.dataset.quayVoice!;
+      player.onended = stop;
+      player.onerror = failed;
+      void player.play().catch(failed);
+    };
+  }
+  addEventListener('pagehide', stop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  const film = one<HTMLAnchorElement>('.quay-trailer a');
+  const dialog = one<HTMLDialogElement>('.quay-screen');
+  const video = dialog && one<HTMLVideoElement>('video', dialog);
+  if (film && dialog && video && typeof dialog.showModal === 'function') {
+    closable(dialog, () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+    film.onclick = event => {
+      if (!plainClick(event)) return;
+      event.preventDefault();
+      stop();
+      dialog.showModal();
+      video.src = film.href;
+      void video.play().catch(() => { /* The native controls are still available. */ });
+    };
+  }
+}

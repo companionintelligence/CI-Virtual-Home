@@ -10,9 +10,13 @@ import {
 import { Group } from 'three/webgpu';
 import type { HomeSession } from '../app/HomeSession';
 import type { Engine, FrameContext } from '../core/Engine';
+import type { ViewControl } from '../ui/ViewControl';
 import type { PanelContent } from '../xr/panelLayout';
 import { QuayPanel } from '../xr/quayPanel';
 import { visits } from './villageLife';
+import { Duet, Encounters } from './duets';
+import { ResidentVoice } from './voices';
+import { personas } from './personas';
 import { Residents } from './Residents';
 import { stops, view, type District } from './layout';
 import { contactPrint } from './contactPrint';
@@ -73,6 +77,9 @@ export class Harbour {
   private root = new Group();
   private poster = signage(this.root);
   private trail = new Festival();
+  private encounters = new Encounters();
+  private duet?: Duet;
+  private restoreMap = false;
   private lights = festivalLights(this.root);
   private insideStop = false;
   private confirmed = false;
@@ -94,6 +101,7 @@ export class Harbour {
   private editor = element('form');
   private field = element('input');
   private controls = element('div', '', 'quay-actions');
+  private feature = element('div', '', 'quay-feature');
   private caption = element('p');
   private heading = element('h2');
   private tabs = element('nav');
@@ -111,7 +119,13 @@ export class Harbour {
   private locked: boolean;
   private actions: Action[] = [];
   private disposed = false;
-  private voiced = false;
+  private lastReply?: { id: Resident; text: string };
+  private voiceStatus = element('small', '', 'quay-voice-status');
+  private speech = new ResidentVoice(
+    message => { this.voiceStatus.textContent = message; },
+    (id, text, seconds, track) => this.actors.speak(id, text, seconds, track),
+    () => this.actors.stopSpeaking()
+  );
   private liveHours = true;
   private storyResult = '';
   private previousLine = '';
@@ -122,7 +136,8 @@ export class Harbour {
   constructor(
     private session: HomeSession,
     engine: Engine,
-    private mode: District
+    private mode: District,
+    private map?: Pick<ViewControl, 'open' | 'fold'>
   ) {
     this.root.name = 'Lantern Quay';
     engine.scene.add(this.root);
@@ -143,7 +158,7 @@ export class Harbour {
     this.tabs.setAttribute('aria-label', 'Explore Lantern Quay');
     for (const name of tabs) this.tabs.append(button('tab:' + name, name));
     this.field.type = 'text';
-    this.field.maxLength = 400;
+    this.field.maxLength = 384;
     this.field.autocomplete = 'off';
     this.field.setAttribute('aria-label', 'Speak or leave a memory');
     this.editor.append(this.field, element('button', 'Send'));
@@ -161,8 +176,9 @@ export class Harbour {
       } else void this.ask(text);
     };
     this.output.setAttribute('aria-live', 'polite');
+    this.voiceStatus.setAttribute('role', 'status');
     this.progress.setAttribute('aria-label', 'Rehearsal progress');
-    this.body.append(this.tabs, this.heading, this.caption, this.progress, this.output, this.editor, this.controls);
+    this.body.append(this.tabs, this.heading, this.feature, this.caption, this.progress, this.output, this.voiceStatus, this.editor, this.controls);
     this.card.setAttribute('aria-label', 'Lantern Quay');
     this.heading.tabIndex = -1;
     this.card.append(this.head, this.body);
@@ -175,6 +191,8 @@ export class Harbour {
         this.field.focus();
     };
     this.card.onkeydown = (e) => {
+      // After closing the panel the toggle still has focus. Keep walking.
+      if (this.compact && e.key !== 'Escape' && e.key !== 'Enter' && e.key !== ' ') return;
       e.stopPropagation();
       if (e.key === 'Escape') {
         this.collapse(true);
@@ -182,6 +200,7 @@ export class Harbour {
       }
     };
     document.body.append(this.card);
+    document.addEventListener('visibilitychange', this.onVisibility);
     const hash = location.hash.slice(1);
     if (hash === 'festival' || hash.startsWith('festival-')) {
       this.tab = 'Village';
@@ -196,7 +215,7 @@ export class Harbour {
     const { feet: inside, target } = laneStops[id];
     const feet: [number, number, number] = [inside[0], inside[1], inside[2] - Math.sign(inside[2]) * 0.8];
     void this.session.nav
-      .visit(feet, [target[0], target[1] + (innerWidth < innerHeight ? 0.53 : 0.2), target[2]])
+      .visit(feet, [target[0], target[1] + (innerWidth < innerHeight ? 0.68 : 0.2), target[2]])
       .then((ok) => {
         if (!ok && !this.disposed) this.output.textContent = 'Walk west past the cinema to reach this address.';
       });
@@ -237,12 +256,22 @@ export class Harbour {
     if (innerWidth < 610 || innerHeight < 480) this.collapse(true);
   }
   private living = () => !document.hidden;
+  private onVisibility = () => {
+    if (document.hidden) {
+      this.pauseDuet();
+      if (this.voices) this.speech.stop();
+    }
+  };
   private frame = ({ delta }: FrameContext) => {
     if (document.hidden) return false;
     const active = this.session.view.mode === 'whole' && !this.session.immersive;
     this.root.visible = this.session.view.mode === 'whole';
     this.card.hidden = !active;
-    if (!this.root.visible) return false;
+    if (!this.root.visible && this.voices && this.voiceStatus.textContent) this.speech.stop();
+    if (!this.root.visible) {
+      this.pauseDuet();
+      return false;
+    }
     // HomeSession may replace the home after a quality change. Match its
     // transform, including tabletop scale and XR placement, every frame.
     const house = this.session.home?.group;
@@ -279,11 +308,12 @@ export class Harbour {
   private visit(place: Place) {
     const [x, y, z] = stops[place],
       feet = view(place);
-    const portrait = innerWidth < innerHeight && place !== 'home' && place !== 'yard';
+    const closeUp = this.tab === 'Village' || this.visiting !== undefined;
+    const portrait = innerWidth < innerHeight && place !== 'home' && (place !== 'yard' || closeUp);
     void this.session.nav
       .visit(portrait ? [x, y, feet[2] + 1.45] : feet, [
         x,
-        y + (portrait && this.tab === 'Village' ? 1.77 : 1.24),
+        y + (portrait && closeUp ? 1.95 : 1.24),
         z + 0.4,
       ])
       .then((ok) => {
@@ -303,6 +333,9 @@ export class Harbour {
     );
   }
   private show(tab: Tab) {
+    this.leaveDuet();
+    if (this.voices) this.speech.stop();
+    this.lastReply = undefined;
     this.sending?.abort();
     this.sending = undefined;
     this.editing = undefined;
@@ -348,36 +381,61 @@ export class Harbour {
     this.head.setAttribute('aria-expanded', String(!value));
     this.card.classList.toggle('compact', value);
     if (value) {
+      this.pauseDuet();
+      if (this.voices) this.speech.stop();
       this.field.blur();
       this.confirmingReset = false;
     }
   }
+  private pauseDuet() {
+    if (!this.duet) return;
+    this.duet.stop();
+    this.actors.stopSpeaking();
+  }
+  private leaveDuet() {
+    if (!this.duet) return;
+    this.pauseDuet();
+    this.duet = undefined;
+    this.actors.partner();
+    if (this.restoreMap && this.map && !this.map.open && innerWidth >= 768 && innerHeight >= 501)
+      this.map.fold(true);
+    this.restoreMap = false;
+  }
+  private playLine() {
+    const scene = this.duet;
+    if (!scene) return;
+    const id = scene.speaker, words = scene.words;
+    this.previousLine = profiles[id].name + ' · ' + words;
+    this.output.textContent = this.previousLine;
+    this.card.scrollTop = 0;
+    this.actors.speak(id, words, scene.activity.length * 0.04, scene.activity);
+    scene.play(
+      seconds => this.actors.speak(id, words, seconds, scene.activity),
+      () => {
+        this.actors.stopSpeaking();
+        if (scene.next()) {
+          this.playLine();
+          this.draw();
+        }
+      },
+      () => this.output.append(' · Audio unavailable')
+    );
+  }
   private say(id: Resident, text: string, source = '') {
     this.answered = !!source;
-    this.actors.speak(id, text);
+    this.lastReply = { id, text };
+    if (this.voices && !document.hidden) void this.speech.speak(id, text);
+    else this.actors.speak(id, text);
     this.previousLine = profiles[id].name + ' · ' + text;
     this.output.textContent =
       (source && this.asked ? 'You · ' + this.asked + '\n' : '') +
       this.previousLine +
       (source ? '  ·  ' + source : '');
-    if (this.voices && 'speechSynthesis' in window) {
-      const i = residents.indexOf(id),
-        v = new SpeechSynthesisUtterance(text);
-      const voices = speechSynthesis.getVoices().filter((v) => v.localService && v.lang.startsWith('en'));
-      if (!voices.length) {
-        this.output.append(' · No local English voice');
-        return;
-      }
-      this.voiced = true;
-      v.voice = voices[i % voices.length];
-      v.pitch = [1.08, 0.96, 0.83, 1.02, 1.15, 0.88][i];
-      v.rate = [0.96, 1.09, 0.9, 0.93, 1.1, 0.98][i];
-      speechSynthesis.cancel();
-      speechSynthesis.speak(v);
-    }
   }
   private async ask(text: string) {
     if (this.sending) return;
+    if (this.voices) this.speech.stop();
+    this.lastReply = undefined;
     const id = this.selected,
       a = this.actors,
       controller = (this.sending = new AbortController());
@@ -541,16 +599,33 @@ export class Harbour {
       title = this.tab === 'People' ? 'Neighbours' : 'Who should join ' + person.name + '?';
       line =
         this.tab === 'People'
-          ? 'Choose a resident to talk or find them on foot.'
+          ? 'Visit a workplace to join a conversation. ' + this.encounters.count + ' / 6 stories heard.'
           : 'They’ll walk here from their current stop.';
       for (const id of residents) {
         if (this.tab === 'Invite' && this.selected === id) continue;
         const p = a.people.get(id)!;
         add((this.tab === 'Invite' ? 'invite:' : 'select:') + id, profiles[id].name + '  ·  ' + names[p.place]);
       }
+    } else if (this.duet) {
+      const scene = this.duet, guest = profiles[scene.pair.confidant].name;
+      title = person.name + ' & ' + guest;
+      if (scene.stage === 'aside') {
+        line = scene.pair.motive;
+        add('duet-next', 'Hear ' + guest);
+      } else if (scene.stage === 'reply') {
+        line = 'What would you do?';
+        scene.pair.choices.forEach((choice, i) => add('duet-choice:' + i, choice));
+      } else {
+        line = scene.pair.choices[scene.stage] + ' · ' +
+          (this.encounters.saved ? 'Saved in this browser' : 'This visit only');
+        add('duet-visit', 'Visit ' + guest);
+      }
+      add('duet-end', 'Back to ' + person.name);
+      add('duet-sound', scene.muted ? 'Play audio' : 'Mute audio');
+      add('duet-repeat', 'Repeat line');
     } else if (this.tab === 'Talk') {
       const p = a.people.get(this.selected)!;
-      title = person.name + '  ·  ' + person.role;
+      title = person.name + '  ·  ' + personas[this.selected].role;
       line = p.walk
         ? 'Walking to ' + placeNames[p.place] + '.'
         : (p.place === a.life.routine(this.selected, a.hour).place
@@ -559,7 +634,12 @@ export class Harbour {
           placeNames[p.place] +
           '.';
       const visit = visits[this.selected];
-      if (this.visiting === this.selected) line = 'With you at ' + visit.name + '.';
+      if (this.visiting === this.selected) {
+        const last = this.encounters.last(this.selected);
+        line = 'With you at ' + visit.name + '.' + (last ? '\nLast time · ' + last : '');
+        if (!a.exchange && !this.sending)
+          add('duet', 'Hear ' + person.name + ' & ' + profiles[personas[this.selected].confidant].name);
+      }
       else if (this.onTrail && this.trail.current.host === this.selected && this.atChapter === this.trail.next)
         line = this.trail.current.name + ' · Last Ferry festival';
       if (this.hosted) {
@@ -570,10 +650,11 @@ export class Harbour {
             : 'Live AI sends your question, this resident’s notes, recent chat and story context to OpenCompanion when you ask.');
         add('server', this.server ? 'Disconnect live AI' : 'Use live AI');
       }
-      if (this.server && !this.sending) {
+      if (!this.sending) {
         add('work-question', visit.ask);
         add('clue', 'Ask for a clue');
       }
+      add('voice', this.voices ? 'Mute voice' : 'Play voice · 70 MB');
       if (this.visiting === 'hugo') {
         add('tint:0', 'Preview amber');
         add('tint:1', 'Preview sea green');
@@ -592,7 +673,6 @@ export class Harbour {
       add('plans', 'Ask about plans');
       if (!a.exchange) add('tab:Invite', 'Invite a neighbour');
       add('tab:Memory', 'Memories');
-      if ('speechSynthesis' in window) add('voice', this.voices ? 'Mute voice' : 'Play voice');
       if (!this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
         line +=
           '\n' +
@@ -603,13 +683,17 @@ export class Harbour {
       }
     } else {
       title = person.name + '’s memories';
-      line =
-        'Saved in this browser. Private notes stay out of gossip. Editing or forgetting also clears this resident’s chat history.';
+      line = 'Notes are stored in this browser. With live AI on, recent notes go with your questions. Editing or forgetting a note clears this resident’s chat history.';
       add('tab:Talk', 'Back to chat');
+      if (this.encounters.last(this.selected)) add('duet-forget', 'Forget this choice');
       add('reset', this.confirmingReset ? 'Confirm clearing both districts' : 'Clear all harbour history');
       if (this.confirmingReset)
         line = 'This removes every resident’s memories and your story progress in both districts on this browser.';
     }
+    if (!this.encounters.saved && (this.tab === 'Memory' || this.tab === 'People'))
+      line += '\nBrowser storage unavailable. Changes to workplace choices may be lost on reload.';
+    if (a.life.temporary && (this.tab === 'Memory' || this.tab === 'Talk'))
+      line += '\nStorage unavailable. Note changes or deletions may not survive a reload.';
     this.title = title;
     this.line = line;
     this.actions = list;
@@ -618,10 +702,11 @@ export class Harbour {
     this.caption.textContent = line;
 
     this.card.classList.toggle('conversation', this.tab === 'Talk');
+    this.card.classList.toggle('quay-duet', !!this.duet);
     this.card.classList.toggle('festival', this.tab === 'Village');
     this.card.classList.toggle('rehearsing', !!a.exchange && !a.completed && this.tab === 'Story');
     this.progress.hidden = !a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place);
-    this.editor.hidden = this.tab !== 'Talk' && this.tab !== 'Memory';
+    this.editor.hidden = !!this.duet || (this.tab !== 'Talk' && this.tab !== 'Memory');
     this.field.placeholder = this.tab === 'Memory' ? 'Leave a private note' : 'Talk to ' + person.name + '…';
     this.editor.querySelector('button')!.textContent = this.tab === 'Memory' ? 'Save' : 'Send';
     this.editor.querySelector('button')!.disabled = !!this.sending;
@@ -633,16 +718,37 @@ export class Harbour {
             (n.textContent === 'People' && ['Talk', 'Invite', 'Memory'].includes(this.tab))
         )
       );
-    const focused = this.controls.querySelector<HTMLButtonElement>('button:focus-visible')?.dataset.act;
-    this.controls.replaceChildren(...list.map(({ id, label }) => button(id, label)));
+    const focused = this.card.querySelector<HTMLButtonElement>('.quay-actions button:focus-visible, .quay-feature button:focus-visible')?.dataset.act;
+    this.feature.replaceChildren();
+    this.controls.replaceChildren(...list.filter(({id}) => id !== 'duet').map(({ id, label }) => button(id, label)));
+    const listen = list.find(item => item.id === 'duet');
+    if (listen) this.feature.append(button(listen.id, listen.label));
+    if (this.tab === 'Talk') {
+      const photo = element('img', '', 'quay-face');
+      photo.src = './quay/' + (this.duet?.speaker ?? this.selected) + '.webp';
+      photo.alt = '';
+      this.heading.prepend(photo);
+    }
+    if (this.tab === 'People' || this.tab === 'Invite') {
+      for (const id of residents) {
+        const choose = this.controls.querySelector('button[data-act$=":' + id + '"]');
+        if (!choose) continue;
+        const photo = element('img', '', 'quay-face');
+        photo.src = './quay/' + id + '.webp';
+        photo.alt = '';
+        choose.prepend(photo);
+        choose.append(element('small', personas[id].role));
+      }
+    }
     if (this.tab === 'Talk') {
       for (const el of this.controls.querySelectorAll<HTMLButtonElement>('button[data-act]')) {
         if (['news', 'plans', 'clue', 'work-question'].includes(el.dataset.act ?? '')) el.disabled = !!this.sending;
+        if (el.dataset.act === 'voice') el.setAttribute('aria-pressed', String(this.voices));
         if (el.dataset.act === 'server') el.setAttribute('aria-pressed', String(this.server));
       }
     }
     const compareFilm = this.tab === 'Village' && this.demo && this.trail.next === 1 && !a.exchange;
-    if (compareFilm || (this.tab === 'Talk' && this.visiting === 'rose')) {
+    if (compareFilm || (!this.duet && this.tab === 'Talk' && this.visiting === 'rose')) {
       const print = contactPrint(this.laterFrame);
       const earlier = this.controls.querySelector('[data-act="frame:0"]')!;
       const later = this.controls.querySelector('[data-act="frame:1"]')!;
@@ -691,6 +797,10 @@ export class Harbour {
       this.controls.append(links);
     }
     if (this.tab === 'Memory') {
+      const last = this.encounters.last(this.selected);
+      if (last)
+        this.controls.append(element('article', 'Workplace choice · ' + last +
+          (this.encounters.saved ? ' · Only in this browser' : ' · This visit only')));
       for (const row of a.life.memories(this.selected)) {
         const p = element('article', row.text);
         p.append(button('edit:' + row.id, 'Edit'), button('forget:' + row.id, 'Forget'));
@@ -699,7 +809,7 @@ export class Harbour {
     }
     // A reply or change of scene replaces the action buttons. Keep the reader in this panel.
     if (focused && !this.compact) {
-      const next = Array.from(this.controls.querySelectorAll('button')).find(
+      const next = Array.from(this.card.querySelectorAll('button')).find(
         (el) => el.dataset.act === focused && !el.disabled
       );
       (next ?? this.heading).focus();
@@ -894,10 +1004,14 @@ export class Harbour {
       }
       case 'voice':
         this.voices = !this.voices;
-        if (this.voices) this.say(id, a.life.greet(id, a.hour, p.place));
-        else if (this.voiced) speechSynthesis.cancel();
+        if (this.voices) {
+          this.speech.enable();
+          if (!this.sending) void this.speech.speak(id, this.lastReply?.id === id ? this.lastReply.text : personas[id].quote);
+        } else this.speech.dispose();
         break;
       case 'server':
+        if (this.voices) this.speech.stop();
+        this.lastReply = undefined;
         this.sending?.abort();
         this.sending = undefined;
         this.server = !this.server;
@@ -917,13 +1031,51 @@ export class Harbour {
         break;
       }
       case 'work-question':
-        if (this.server) void this.ask(visits[id].question);
+        void this.ask(visits[id].question);
         break;
       case 'clue':
-        if (this.server)
-          void this.ask(
-            'Give me one clue about the Last Ferry festival at this point in the story. Who can help next?'
-          );
+        void this.ask('Give me one clue about the Last Ferry festival at this point in the story. Who can help next?');
+        break;
+      case 'duet':
+        if (this.duet || this.sending || a.exchange || this.tab !== 'Talk' || this.visiting !== id) break;
+        if (this.voices) this.speech.stop();
+        this.duet = new Duet(id);
+        // Temporarily make space for the guest on tablets. The map can still be reopened.
+        if (this.map?.open && innerWidth <= 1280 && !this.session.immersive) {
+          this.restoreMap = true;
+          this.map.fold(false);
+        }
+        a.partner(this.duet.pair.confidant);
+        this.playLine();
+        break;
+      case 'duet-next':
+        if (this.duet?.next()) this.playLine();
+        break;
+      case 'duet-choice':
+        if (this.duet?.decide(value, this.encounters)) this.playLine();
+        break;
+      case 'duet-repeat':
+        this.playLine();
+        break;
+      case 'duet-sound':
+        if (this.duet) {
+          this.duet.muted = !this.duet.muted;
+          if (this.duet.muted) this.duet.stop();
+          else this.playLine();
+        }
+        break;
+      case 'duet-end':
+        this.show('Talk');
+        this.say(id, visits[id].welcome);
+        break;
+      case 'duet-visit':
+        if (this.duet) {
+          this.selected = this.duet.pair.confidant;
+          this.run('workplace');
+        }
+        break;
+      case 'duet-forget':
+        this.encounters.forget(id);
         break;
       case 'news':
         void this.ask('What news have you heard around the harbour?');
@@ -939,12 +1091,14 @@ export class Harbour {
         a.cancel();
         a.life.reset();
         this.trail.clear();
+        this.encounters.forget();
         this.onTrail = false;
         this.storyResult = '';
         this.previousLine = '';
         this.server = false;
-        if (this.voiced) speechSynthesis.cancel();
-        this.show('Story');
+        this.speech.dispose();
+        this.voices = false;
+        this.show(this.encounters.saved && !a.life.temporary ? 'Story' : 'Memory');
         break;
       case 'edit':
         this.editing = value;
@@ -964,7 +1118,7 @@ export class Harbour {
       base,
       this.title,
       [...this.actions, ...tabs.map((tab) => action('tab:' + tab, tab))],
-      this.tab !== 'Talk'
+      this.tab !== 'Talk' || this.duet
         ? this.previousLine || this.line
         : this.hosted && !this.server && !this.answered
           ? this.line
@@ -976,8 +1130,10 @@ export class Harbour {
   }
   dispose() {
     this.disposed = true;
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    this.leaveDuet();
     this.sending?.abort();
-    if (this.voiced) speechSynthesis.cancel();
+    this.speech.dispose();
     this.session.animators.delete(this.frame);
     this.session.living.delete(this.living);
     this.session.nav.locksPointer = this.locked;

@@ -11,6 +11,9 @@ importers:
       '@opencompanion/harbour':
         specifier: link:./vendor/opencompanion-harbour
         version: link:vendor/opencompanion-harbour
+      phonon-tts:
+        specifier: 0.10.2
+        version: 0.10.2
       three:
         specifier: 0.188.0
         version: 0.188.0
@@ -496,6 +499,9 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
+  phonon-tts@0.10.2:
+    resolution: {integrity: sha512-qb86pUVU0WB/gvSys4WlsIqSUU0ofagTtl2nEk8VWsiUhf1IttdVEl82SkVDH09qazh2Vj97lltIrXjFVQ2Geg==}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -924,6 +930,8 @@ snapshots:
     optional: true
 
   obug@3.0.0: {}
+
+  phonon-tts@0.10.2: {}
 
   picocolors@1.1.1: {}
 
