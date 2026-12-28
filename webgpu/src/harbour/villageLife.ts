@@ -1,5 +1,6 @@
 import { HarbourLife, converse, type Resident, type Memory, type DialogueOptions } from '@opencompanion/harbour';
 import { type Festival, type Stop } from './festival';
+import { QuayStorage, relationshipKey } from './checkpoint';
 import { personas } from './personas';
 
 export const visits = {
@@ -175,10 +176,37 @@ function notebook(storage: Storage | null) {
 // write authored context into the personal notebook, gossip or storage.
 export class VillageLife extends HarbourLife {
   private readonly persistence: { temporary: boolean };
+  private readonly scores: Partial<Record<Resident, number>> = {};
+  private readonly records: Storage | null;
   constructor(storage: Storage | null = browserStorage(), now?: number) {
     const { state, store } = notebook(storage);
     super(store, now);
     this.persistence = state;
+    this.records = storage;
+    try {
+      const saved = JSON.parse(storage?.getItem(relationshipKey) ?? '{}');
+      for (const resident of Object.keys(visits) as Resident[]) {
+        const score = saved?.[resident];
+        if (Number.isInteger(score) && score > 0 && score <= 9999) this.scores[resident] = score;
+      }
+    } catch { state.temporary = true; }
+  }
+  relationship(id: Resident) {
+    const count = this.scores[id] ?? 0;
+    return count >= 10 ? 'Trusted friend' : count >= 5 ? 'Friend' : count >= 2 ? 'Familiar face' :
+      count ? 'Just met' : 'New acquaintance';
+  }
+  connectWith(id: Resident) {
+    this.scores[id] = Math.min(9999, 1 + (this.scores[id] ?? 0));
+    try {
+      if (this.records instanceof QuayStorage) this.records.connectWith(id);
+      else this.records?.setItem(relationshipKey, JSON.stringify(this.scores));
+    } catch { this.persistence.temporary = true; }
+  }
+  override reset() {
+    super.reset();
+    for (const resident of Object.keys(visits) as Resident[]) delete this.scores[resident];
+    try { this.records?.removeItem(relationshipKey); } catch { this.persistence.temporary = true; }
   }
   get temporary() {
     return this.persistence.temporary;
@@ -208,7 +236,8 @@ export class VillageLife extends HarbourLife {
       return Promise.resolve({ source: 'local' as const, text: answer });
     }
     const here = venue ? 'Meeting the visitor now at ' + venue + '. ' : '';
-    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: here + briefing(id, trail) } };
+    const bond = this.scores[id] ? ' Visitor: ' + this.relationship(id) + '.' : '';
+    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: here + briefing(id, trail) + bond } };
     this.active = turn;
     try {
       // The SDK builds its two prompts synchronously. Drop the temporary fact

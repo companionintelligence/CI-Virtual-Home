@@ -21,6 +21,7 @@ test('the four stops, the start of the story and the other harbour work without 
   for(const entrance of ['festival','festival-bakery','festival-garden','festival-charts','festival-shed'])
     expect(jumps).toContain('./tour?harbour=village#'+entrance);
   expect(jumps).toContain('./tour?harbour=city');
+  expect(jumps).toContain('./tour?harbour=village#sync');
   expect(festival).toHaveLength(8);
   const words=wordsOf(main);
   for(const host of new Set(festival.map(chapter=>chapter.host))) expect(words.toLowerCase()).toContain(host);

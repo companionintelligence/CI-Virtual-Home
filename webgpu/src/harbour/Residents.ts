@@ -86,7 +86,7 @@ function cue(step: number, rival: boolean): [string, string] {
 }
 
 export class Residents {
-  readonly life = new VillageLife();
+  life: VillageLife;
   private readonly cast: HarbourCast;
   private readonly benches = new Map<Place, HarbourBench>();
   private readonly stations = new Map<Place, ReturnType<typeof furnishStation>>();
@@ -157,8 +157,10 @@ export class Residents {
     parent: Group,
     pick: (id: Resident) => void,
     private refresh: () => void,
-    private report: (id: Resident, text: string) => void
+    private report: (id: Resident, text: string) => void,
+    storage?: Storage
   ) {
+    this.life = new VillageLife(storage);
     this.cast = createHarbourCast(parent, './opencompanion');
     for (const place of stations) {
       const [x, y, z] = stops[place];
@@ -181,6 +183,25 @@ export class Residents {
       if (id) pick(id);
       return !!id;
     });
+  }
+
+  // The scene stays loaded. Replace every visitor-dependent decision and walk
+  // before the first frame of the restored story, including any pending handoff.
+  resume(storage?: Storage) {
+    this.cancel();
+    this.guideTo();
+    this.stopSpeaking();
+    this.talk = undefined;
+    this.opening = true;
+    this.lastHour = Math.floor(this.hour);
+    this.gossipAt = this.elapsed + 4;
+    this.life = new VillageLife(storage);
+    for (const p of this.people.values()) {
+      p.walk = p.target = undefined;
+      p.speed = p.metres = 0;
+      p.place = this.destination(p.id);
+      p.feet = this.slot(p.id, p.place);
+    }
   }
 
   private load(id: Resident) {

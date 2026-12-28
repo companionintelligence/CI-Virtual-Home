@@ -13,6 +13,9 @@ import type { Engine, FrameContext } from '../core/Engine';
 import type { ViewControl } from '../ui/ViewControl';
 import type { PanelContent } from '../xr/panelLayout';
 import { QuayPanel } from '../xr/quayPanel';
+import { StorySync } from './storySync';
+import type { Bookmark, QuayStorage } from './checkpoint';
+import { tabGrant } from './memoryLink';
 import { visits } from './villageLife';
 import { Duet, Encounters } from './duets';
 import { ResidentVoice } from './voices';
@@ -33,9 +36,9 @@ const laneNames: Record<Lane, string> = {
   bakery: 'Last Crumb',
 };
 const lane = (id: string): id is Lane => Object.hasOwn(laneNames, id);
-const tabs = ['Story', 'Village', 'People', 'Places'] as const;
+const tabs = ['Story', 'Village', 'People', 'Places', 'Sync'] as const;
 
-type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite';
+type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite' | 'Sync';
 type Action = { id: string; label: string };
 const phases: Record<string, string> = {
   Meeting: 'Walking to the workbench',
@@ -78,6 +81,9 @@ export class Harbour {
   private poster = signage(this.root);
   private trail = new Festival();
   private encounters = new Encounters();
+  private readonly sync: StorySync;
+  private bookmark: Bookmark;
+  private syncNote = element('small', '', 'quay-sync-status');
   private duet?: Duet;
   private restoreMap = false;
   private lights = festivalLights(this.root);
@@ -132,6 +138,7 @@ export class Harbour {
   private title = '';
   private line = '';
   private compact = false;
+  private immersiveSync = false;
   private confirmingReset = false;
   constructor(
     private session: HomeSession,
@@ -152,6 +159,16 @@ export class Harbour {
         if (this.tab === 'Story' || this.tab === 'Places') this.say(id, text);
       }
     );
+    this.bookmark = { district: this.mode, view: 'story', resident: 'rose' };
+    this.sync = new StorySync(
+      () => {
+        if (this.tab === 'Sync' || this.tab === 'Memory') this.draw();
+        else this.syncStatus();
+      },
+      store => this.restore(store),
+      () => this.bookmark,
+    );
+    this.syncNote.setAttribute('role', 'status');
     this.head.type = 'button';
     this.head.dataset.act = 'toggle';
     this.head.append(element('span', 'Lantern Quay'), this.time, element('i', '⌃'));
@@ -165,7 +182,7 @@ export class Harbour {
     this.editor.onsubmit = (e) => {
       e.preventDefault();
       const text = this.field.value.trim();
-      if (!text || this.sending) return;
+      if (!text || this.sending || this.sync.locked) return;
       this.field.value = '';
       if (this.tab === 'Memory') {
         if (this.editing) this.actors.life.correct(this.selected, this.editing, text);
@@ -178,7 +195,7 @@ export class Harbour {
     this.output.setAttribute('aria-live', 'polite');
     this.voiceStatus.setAttribute('role', 'status');
     this.progress.setAttribute('aria-label', 'Rehearsal progress');
-    this.body.append(this.tabs, this.heading, this.feature, this.caption, this.progress, this.output, this.voiceStatus, this.editor, this.controls);
+    this.body.append(this.tabs, this.heading, this.feature, this.caption, this.progress, this.output, this.voiceStatus, this.editor, this.controls, this.syncNote);
     this.card.setAttribute('aria-label', 'Lantern Quay');
     this.heading.tabIndex = -1;
     this.card.append(this.head, this.body);
@@ -207,10 +224,98 @@ export class Harbour {
       const point = hash.slice('festival-'.length);
       if (lane(point)) this.entry = point;
     }
+    if (hash === 'sync') this.tab = 'Sync';
     this.draw();
     session.animators.add(this.frame);
     session.living.add(this.living);
   }
+  private mark(view: Bookmark['view'], resident = this.selected) {
+    this.bookmark = { district: this.mode, view, resident };
+    this.sync.mark(this.bookmark);
+  }
+
+  private goToDistrict(district: District) {
+    const url = new URL(location.href);
+    url.searchParams.set('harbour', district);
+    url.hash = '';
+    location.assign(url);
+  }
+
+  private continueStory() {
+    const { view, resident } = this.bookmark;
+    this.collapse(false);
+    if (view === 'festival') this.beginChapter();
+    else if (view === 'workplace') {
+      this.selected = resident;
+      this.run('workplace');
+      this.run('read-last');
+    } else {
+      this.show('Story');
+      this.visit(this.actors.life.story().place);
+    }
+  }
+
+  // Recall is local, even with hosted AI enabled. Don't add private scene
+  // decisions to the dialogue history or make them another resident's news.
+  private choicesWith(id: Resident) {
+    const workplace = this.encounters.recall(id);
+    const broadcast = this.actors.life.memories(id).find(row => row.kind === 'choice');
+    return [
+      ...(workplace ? [workplace] : []),
+      ...this.trail.recall(id),
+      ...(broadcast ? [broadcast.text] : []),
+    ].join('\n');
+  }
+
+  private recall(title: string, text?: string) {
+    if (!text || this.sending || this.duet || this.tab !== 'Talk') return;
+    this.speech.stop();
+    this.actors.stopSpeaking();
+    this.lastReply = undefined;
+    this.answered = true;
+    this.previousLine = title + '\n' + text;
+    this.output.textContent = this.previousLine;
+    // The button can be far down a phone's scrolling panel. Re-anchor the
+    // full recollection, including its heading, below the sticky title.
+    this.card.scrollTop = 0;
+    this.revealReply();
+  }
+
+  private restore(storage?: QuayStorage) {
+    if (this.disposed) return;
+    this.leaveDuet();
+    this.sending?.abort();
+    this.sending = undefined;
+    this.server = this.voices = this.onTrail = false;
+    this.speech.dispose();
+    this.storyResult = this.previousLine = '';
+    this.selected = 'rose';
+    this.visiting = undefined;
+    this.atChapter = -1;
+    this.actors.resume(storage);
+    this.trail = new Festival(storage);
+    this.encounters = new Encounters(storage);
+    this.bookmark = storage?.snapshot().bookmark ?? { district: this.mode, view: 'story', resident: 'rose' };
+    this.show('Sync');
+    this.collapse(false);
+    if (storage) {
+      if (this.bookmark.district !== this.mode && !this.session.immersive && tabGrant()) {
+        this.goToDistrict(this.bookmark.district);
+        return;
+      }
+      this.continueStory();
+    }
+  }
+
+  private syncStatus() {
+    const status = this.sync.status;
+    this.syncNote.hidden = !status || this.tab === 'Sync' || !!this.duet;
+    if (this.syncNote.textContent !== status) this.syncNote.textContent = status;
+    const toggle = this.tabs.querySelector<HTMLButtonElement>('[data-act="tab:Sync"]')!;
+    toggle.title = status || 'Connect Companion Memory';
+    toggle.dataset.state = !status ? 'guest' : status === 'Saved to Memory' ? 'saved' : 'pending';
+  }
+
   private land(id: Lane) {
     const { feet: inside, target } = laneStops[id];
     const feet: [number, number, number] = [inside[0], inside[1], inside[2] - Math.sign(inside[2]) * 0.8];
@@ -232,6 +337,7 @@ export class Harbour {
   }
   private beginChapter() {
     const { stop, host } = this.trail.current;
+    this.mark('festival', host);
     this.onTrail = true;
     this.show('Village');
     this.visitWith(host, stop);
@@ -240,6 +346,7 @@ export class Harbour {
     this.draw();
   }
   arrive() {
+    if (this.tab === 'Sync' || this.sync.store) return;
     const resident = residents.find((id) => location.hash === '#meet-' + id);
     if (resident) {
       this.selected = resident;
@@ -285,7 +392,8 @@ export class Harbour {
       this.clockSeconds = 0;
       this.session.setTime((this.session.hour + 0.5) % 24, false);
     }
-    this.actors.update(delta);
+    if (this.tab === 'Sync' && this.immersiveSync !== this.session.immersive) this.draw();
+    if (!this.sync.locked) this.actors.update(delta);
     if (this.actors.exchange) this.progress.value = this.actors.exchange.seconds / HANDOFF_SECONDS;
     const story = this.actors.life.story();
     this.poster.tick(
@@ -320,8 +428,14 @@ export class Harbour {
         if (!ok) this.output.textContent = 'There is no safe landing here. Try the nearby terrace.';
       });
   }
+  private markConversation(id: Resident) {
+    const festival = this.onTrail && this.trail.current.host === id && this.atChapter === this.trail.next;
+    this.mark(festival ? 'festival' : 'workplace', id);
+  }
   private select(id: Resident) {
+    if (this.sync.locked) return;
     this.selected = id;
+    this.markConversation(id);
     this.show('Talk');
     this.collapse(false);
     const a = this.actors;
@@ -333,6 +447,7 @@ export class Harbour {
     );
   }
   private show(tab: Tab) {
+    this.sync.cancelPrompt();
     this.leaveDuet();
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
@@ -465,7 +580,9 @@ export class Harbour {
         this.onTrail ? this.trail : undefined,
         venue
       );
-      if (!controller.signal.aborted)
+      if (!controller.signal.aborted) {
+        a.life.connectWith(id);
+        this.markConversation(id);
         this.say(
           id,
           reply.text,
@@ -476,6 +593,7 @@ export class Harbour {
             hosted: 'Live AI',
           }[reply.source]
         );
+      }
     } catch {
       if (!controller.signal.aborted) this.output.textContent = 'The conversation ended. Please try again.';
     } finally {
@@ -513,7 +631,13 @@ export class Harbour {
       line = '';
     const add = (id: string, label: string) => list.push(action(id, label));
     if (a.missing.length) add('retry', 'Retry loading ' + a.missing.map((id) => profiles[id].name).join(', '));
-    if (this.tab === 'Story') {
+    if (this.tab !== 'Sync') this.sync.address.hidden = true;
+    if (this.tab === 'Sync') {
+      title = 'Companion Memory';
+      this.immersiveSync = this.session.immersive;
+      line = this.sync.menu(add, this.immersiveSync);
+      if (!this.sync.locked) add('resume-view', this.sync.store ? 'Back to the story' : 'Back to guest story');
+    } else if (this.tab === 'Story') {
       title = story.title;
       line = story.choices.length
         ? story.step +
@@ -635,7 +759,7 @@ export class Harbour {
         scene.pair.choices.forEach((choice, i) => add('duet-choice:' + i, choice));
       } else {
         line = scene.pair.choices[scene.stage] + ' · ' +
-          (this.encounters.saved ? 'Saved in this browser' : 'This visit only');
+          (this.sync.store ? this.sync.status : this.encounters.saved ? 'Saved in this browser' : 'This visit only');
         add('duet-visit', 'Visit ' + guest);
       }
       add('duet-end', 'Back to ' + person.name);
@@ -670,6 +794,8 @@ export class Harbour {
       }
       if (!this.sending) {
         add('work-question', visit.ask);
+        if (a.life.memories(this.selected).some(row => row.kind === 'conversation')) add('read-last', 'Read last chat');
+        if (this.choicesWith(this.selected)) add('recall-choices', 'What did we decide?');
         add('clue', 'Ask for a clue');
       }
       add('voice', this.voices ? 'Mute voice' : 'Play voice · 70 MB');
@@ -701,10 +827,13 @@ export class Harbour {
       }
     } else {
       title = person.name + '’s memories';
-      line = 'Notes are stored in this browser. With live AI on, recent notes go with your questions. Editing or forgetting a note clears this resident’s chat history.';
+      line = a.life.relationship(this.selected) + '\n' +
+        (this.sync.store ? this.sync.status + '. ' : 'Notes are stored in this browser. ') +
+        'With live AI on, recent notes go with your questions. Editing or forgetting a note clears this resident’s chat history.';
       add('tab:Talk', 'Back to chat');
       if (this.encounters.last(this.selected)) add('duet-forget', 'Forget this choice');
-      add('reset', this.confirmingReset ? 'Confirm clearing both districts' : 'Clear all harbour history');
+      add('tab:Sync', this.sync.store ? 'Manage sync' : 'Sync across devices');
+      if (!this.sync.store) add('reset', this.confirmingReset ? 'Confirm clearing both districts' : 'Clear all harbour history');
       if (this.confirmingReset)
         line = 'This removes every resident’s memories and your story progress in both districts on this browser.';
     }
@@ -712,6 +841,9 @@ export class Harbour {
       line += '\nBrowser storage unavailable. Changes to workplace choices may be lost on reload.';
     if (a.life.temporary && (this.tab === 'Memory' || this.tab === 'Talk'))
       line += '\nStorage unavailable. Note changes or deletions may not survive a reload.';
+    if (this.sync.address.hidden) this.sync.address.remove();
+    else if (!this.sync.address.isConnected) this.controls.before(this.sync.address);
+    this.syncStatus();
     this.title = title;
     this.line = line;
     this.actions = list;
@@ -779,7 +911,7 @@ export class Harbour {
       const stage = this.trail.current;
       const note = element(
         'small',
-        this.trail.saved ? 'Local story · Choices stay in this browser' : 'Temporary story · Storage unavailable'
+        this.sync.store ? this.sync.status : this.trail.saved ? 'Local story · Choices stay in this browser' : 'Temporary story · Storage unavailable'
       );
       const links = element('div', '', 'quay-links');
       const outside = (href: string, label: string) => {
@@ -799,7 +931,8 @@ export class Harbour {
         save.download = 'Lantern-Quay.jpg';
         links.append(save);
       }
-      this.controls.append(links, note);
+      this.controls.append(links);
+      if (!this.sync.store) this.controls.append(note);
     }
     if (this.tab === 'Talk' && this.visiting === this.selected) {
       const visit = visits[this.selected];
@@ -818,7 +951,7 @@ export class Harbour {
       const last = this.encounters.last(this.selected);
       if (last)
         this.controls.append(element('article', 'Workplace choice · ' + last +
-          (this.encounters.saved ? ' · Only in this browser' : ' · This visit only')));
+          (this.sync.store ? '' : this.encounters.saved ? ' · Only in this browser' : ' · This visit only')));
       for (const row of a.life.memories(this.selected)) {
         const p = element('article', row.text);
         p.append(button('edit:' + row.id, 'Edit'), button('forget:' + row.id, 'Forget'));
@@ -839,11 +972,20 @@ export class Harbour {
     const a = this.actors,
       id = this.selected,
       p = a.people.get(id)!;
+    if (this.sync.locked) return;
     switch (key) {
+      case 'sync':
+        void this.sync.act(value, this.session.immersive);
+        return;
+      case 'resume-view':
+        this.continueStory();
+        return;
       case 'toggle':
         this.collapse(!this.compact);
         break;
       case 'tab':
+        if (value === 'Story') this.mark('story', a.life.story().host);
+        if (value === 'Village') this.mark('festival', this.trail.current.host);
         this.show(value as Tab);
         break;
       case 'select':
@@ -868,6 +1010,8 @@ export class Harbour {
         const actor = this.trail.current.host;
         const response = this.trail.choose(step, n);
         if (!response) break;
+        a.life.connectWith(actor);
+        this.mark('festival', this.trail.current.host);
         this.demo = false;
         this.lights.preview(undefined);
         this.say(actor, response);
@@ -964,9 +1108,16 @@ export class Harbour {
         this.collapse(true);
         break;
       case 'switch': {
-        const url = new URL(location.href);
-        url.searchParams.set('harbour', this.mode === 'city' ? 'village' : 'city');
-        location.assign(url);
+        const target = this.mode === 'city' ? 'village' : 'city';
+        if (!this.sync.store) this.goToDistrict(target);
+        else {
+          this.sync.mark({ ...this.bookmark, district: target });
+          void this.sync.canLeave().then(ok => {
+            if (this.disposed) return;
+            if (ok) this.goToDistrict(target);
+            else this.show('Sync');
+          });
+        }
         break;
       }
       case 'start':
@@ -979,6 +1130,8 @@ export class Harbour {
         const host = a.life.story().host,
           result = a.choose(value === '0' ? 0 : 1);
         if (result) {
+          a.life.connectWith(host);
+          this.mark('story', a.life.story().host);
           this.storyResult = result;
           this.say(host, result);
         }
@@ -992,6 +1145,7 @@ export class Harbour {
       case 'restart':
         this.previousLine = '';
         a.life.restartStory();
+        this.mark('story', a.life.story().host);
         this.storyResult = '';
         this.output.textContent = '';
         break;
@@ -1041,6 +1195,7 @@ export class Harbour {
       case 'workplace': {
         if (a.exchange) break;
         this.atChapter = -1;
+        this.mark('workplace', id);
         this.visiting = id;
         this.laterFrame = false;
         this.show('Talk');
@@ -1048,6 +1203,12 @@ export class Harbour {
         this.say(id, visits[id].welcome);
         break;
       }
+      case 'read-last':
+        this.recall('Last conversation', a.life.memories(id).find(row => row.kind === 'conversation')?.text);
+        break;
+      case 'recall-choices':
+        this.recall(profiles[id].name + ' · ' + a.life.relationship(id), this.choicesWith(id));
+        break;
       case 'work-question':
         void this.ask(visits[id].question);
         break;
@@ -1070,7 +1231,12 @@ export class Harbour {
         if (this.duet?.next()) this.playLine();
         break;
       case 'duet-choice':
-        if (this.duet?.decide(value, this.encounters)) this.playLine();
+        if (this.duet?.decide(value, this.encounters)) {
+          a.life.connectWith(id);
+          a.life.connectWith(this.duet.pair.confidant);
+          this.mark('workplace', id);
+          this.playLine();
+        }
         break;
       case 'duet-repeat':
         this.playLine();
@@ -1102,6 +1268,7 @@ export class Harbour {
         void this.ask('What are your plans for today?');
         break;
       case 'reset':
+        if (this.sync.store) break;
         if (!this.confirmingReset) {
           this.confirmingReset = true;
           break;
@@ -1110,6 +1277,7 @@ export class Harbour {
         a.life.reset();
         this.trail.clear();
         this.encounters.forget();
+        this.mark('story', 'rose');
         this.onTrail = false;
         this.storyResult = '';
         this.previousLine = '';
@@ -1148,6 +1316,7 @@ export class Harbour {
   }
   dispose() {
     this.disposed = true;
+    this.sync.dispose();
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.leaveDuet();
     this.sending?.abort();
