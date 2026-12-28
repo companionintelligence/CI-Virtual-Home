@@ -22,6 +22,13 @@ it('covers all residents without sending the visitor’s branch or spoiling futu
   }
 });
 
+it('grounds casual visits in the film and the papers the visitor can actually see', () => {
+  expect(briefing('rose')).toMatch(/brass case.*slipway.*blue awning/);
+  expect(briefing('rose')).toContain('Neither frame shows who moved it');
+  expect(briefing('felix')).toMatch(/only paper.*read.*repair ticket/i);
+  expect(briefing('felix')).toContain('Nell’s sealed letter');
+});
+
 it('passes only the selected speaker’s recent conversation and public facts into hosted turns', async () => {
   vi.stubGlobal('location', { origin: 'https://homes.ci.computer' });
   const post = vi.fn(async (_url: string, init: RequestInit) =>

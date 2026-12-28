@@ -71,10 +71,25 @@ try {
     await page.waitForFunction(
       () => !document.querySelector('.quay form button').disabled && !document.querySelector('.quay input').value
     );
+    // The composer is sticky on phones. A successful reply can arrive entirely behind it.
+    assert(await overlay.evaluate((card) => {
+      const node = card.querySelector('.quay-output').firstChild;
+      const start = node.textContent.indexOf('\nRose · ');
+      if (start < 0) return false;
+      const line = document.createRange();
+      line.setStart(node, start + 1);
+      line.setEnd(node, start + 5);
+      const rect = line.getBoundingClientRect();
+      return rect.top >= card.querySelector('.quay-head').getBoundingClientRect().bottom &&
+        rect.bottom <= Math.min(card.getBoundingClientRect().bottom, card.querySelector('form').getBoundingClientRect().top);
+    }), 'Rose’s answer should be visible without a swipe');
     return overlay.locator('.quay-output').innerText();
   };
   await send('Remember that I repair the lighthouse lenses before sunrise.');
   const reply = await send('Which job did I tell you about?');
+  if (touch && process.env.QUAY_CHAT !== '1') await send('I was on the far side of the harbour when we met, ' +
+    'watching the last of the boats unload their catch at the market and the families at the pier light their lanterns. ' +
+    'It was nearly dark when we finished talking. Can you remind me what I said I do before sunrise?');
   console.log(reply);
   if (process.env.QUAY_CHAT === '1') assert.match(reply, /Local AI/);
   await shot('reply');
