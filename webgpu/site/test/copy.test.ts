@@ -104,7 +104,7 @@ describe('the repository’s copy gate (scripts/story/lib/site-copy.mts)', () =>
     expect(named.length).toBeLessThan(12);
     const escaped = (s: string): string => s.replace(/&/g, '&amp;');
     // The gate knows the old site's addresses: its office page and its company pages carry the rules for a workplace.
-    const as: Record<string, string> = { '': 'index', workplace: 'office', apps: 'company/apps', people: 'family/people', county: 'company/county', 'county-year': 'company/county-year', 'user-stories': 'family/user-stories' };
+    const as: Record<string, string> = { '': 'index', workplace: 'office', village: 'company/village', apps: 'company/apps', people: 'family/people', county: 'company/county', 'county-year': 'company/county-year', 'user-stories': 'family/user-stories' };
     for (const [route, page] of pages) {
       const file = path.join(dir, `${as[route] ?? route}.html`);
       fs.mkdirSync(path.dirname(file), { recursive: true });

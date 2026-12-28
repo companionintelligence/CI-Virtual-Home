@@ -1,3 +1,4 @@
+import { buildMarketLane } from './marketLane';
 import { planHome } from '../scene/homePlan';
 import { coastalHillside } from '../scene/homes/coastalHillside';
 import { outline } from '../scene/homes/build/planting';
@@ -10,7 +11,7 @@ import { stations, stops, type District, deck } from './layout';
 // native HomeSpec. Extend its west gravel court at the level of the last tread.
 export function waterfront(mode: District, texels?: number) {
   const city = mode === 'city';
-  const plaza = { x: -56, z: -17, w: 37, d: 30 };
+  const plaza = { x: -82, z: -17, w: 63, d: 30 };
   const spec = parseHomeSpec({
     ...coastalHillside,
     furniture: [
@@ -50,7 +51,7 @@ export function waterfront(mode: District, texels?: number) {
   });
   return planHome(spec, texels, 1, (h, ground, bounds) => {
     // The hillside's scrub drifts continue to the cliff, except on reclaimed land.
-    h.plants = h.plants.filter((p) => p.x > -18.6 || p.x < -56.4 || p.z < -17.4 || p.z > 13.4);
+    h.plants = h.plants.filter((p) => p.x > -18.6 || p.x < -82.4 || p.z < -17.4 || p.z > 13.4);
     for (const patch of h.grass) patch.holes = [...patch.holes, outline(plaza)];
     const b = h.b,
       random = h.random('waterfront');
@@ -334,6 +335,7 @@ export function waterfront(mode: District, texels?: number) {
         rod(iron, [x, 3.6, 11.8], [x, 3.88, 11.8], 0.32, 0.04);
         b.collider([x - 0.1, 0, 11.7], [x + 0.1, 3.6, 11.9]);
       }
+      buildMarketLane(h, city);
     });
     // A natural cliff crosses the site. Keep its coarse triangles under the paving, including the west steps and the house.
     ground.reclaimed = h.walkable
@@ -393,7 +395,7 @@ export function waterfront(mode: District, texels?: number) {
       box(white, -65, y - 0.08, z, 0.76, 0.11, 0.36);
     }
     rod(red, [-65, water + 15.81, 41], [-65, water + 17.24, 41], 2, 0.16);
-    bounds.min = [-56, bounds.min[1], bounds.min[2]];
-    bounds.max = [bounds.max[0], city ? 16 : 9, 29];
+    bounds.min = [-82, bounds.min[1], bounds.min[2]];
+    bounds.max = [bounds.max[0], city ? 16 : 12, 29];
   });
 }

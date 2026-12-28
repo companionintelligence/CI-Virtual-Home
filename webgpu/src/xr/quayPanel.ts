@@ -48,7 +48,7 @@ export class QuayPanel {
     else if (items[0] && items[0].label.length <= 18) dock.push(items[0]);
     return {
       title: this.pages > 1 ? `${title} · ${this.page + 1}/${this.pages}` : title,
-      rows: [{ items }, { items: controls }], dock,
+      rows: [{ items }, { items: controls }], dock, clearSpeaker: true,
       caption: this.parts[this.part] ?? base.caption,
     };
   }

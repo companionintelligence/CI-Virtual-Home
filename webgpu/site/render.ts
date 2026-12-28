@@ -17,6 +17,7 @@ import { countyPage, yearPage } from './pages/county.ts';
 import { doorPage } from './pages/door.ts';
 import { familyPage } from './pages/family.ts';
 import { lifePage } from './pages/life.ts';
+import { villagePage } from './pages/village.ts';
 import { frontPage } from './pages/front.ts';
 import { homePage } from './pages/home.ts';
 import { missingPage } from './pages/missing.ts';
@@ -26,7 +27,7 @@ import { workplacePage } from './pages/workplace.ts';
 
 export { CAMPAIGN } from './data/repo.ts';
 /** Every address the generator answers, without a leading slash. '404' is what any other one gets. */
-export const routes: readonly string[] = ['', 'apps', 'workplace', 'people', 'county', ...(HAS_YEAR ? ['county-year'] : []), ...(HAS_WANTS ? ['user-stories'] : []), ...homes.map(h => `homes/${h.id}`), ...homes.map(h => `family/${h.family.slug}`),
+export const routes: readonly string[] = ['', 'village', 'apps', 'workplace', 'people', 'county', ...(HAS_YEAR ? ['county-year'] : []), ...(HAS_WANTS ? ['user-stories'] : []), ...homes.map(h => `homes/${h.id}`), ...homes.map(h => `family/${h.family.slug}`),
   // A household whose home is new here, and the companies: they have a page once they have a life to show.
   ...shownLives.filter(l => !homeByFamily.has(l.slug) && (l.kind === 'family' || OFFICES_PUBLIC)).map(l => pathOf(l.slug)), '404', 'room-creator'];
 /** The addresses a search may list. */
@@ -39,6 +40,7 @@ export function renderPage(route: string, asset: Asset): string | null {
   const root = rootOf(route), ctx: Ctx = { root, asset: source => asset(source, root) };
   const [folder, id] = route.split('/');
   if (route === '') return document(ctx, frontPage(ctx));
+  if (route === 'village') return document(ctx, villagePage(ctx));
   if (route === 'apps') return document(ctx, appsPage(ctx));
   if (route === 'workplace') return document(ctx, workplacePage(ctx));
   if (route === 'people') return document(ctx, peoplePage(ctx));

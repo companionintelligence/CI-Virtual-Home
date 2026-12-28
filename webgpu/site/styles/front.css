@@ -112,3 +112,14 @@
 
 .apps-band { background: linear-gradient(180deg, #fff, var(--vh-porcelain)); }
 .wall { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--vh-line); }
+
+/* The village has a story of its own. Keep the harbour entrance in the hero as well. */
+.quay-invite { background:linear-gradient(110deg,#082d38,#0c4542);color:var(--vh-ink); }
+.quay-invite .wrap { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:clamp(18px,3vw,48px); padding-block:clamp(26px,3vw,42px); }
+.quay-invite p { margin-top:8px; color:var(--vh-soft); }
+.quay-invite .btn { background:#ffda94; color:#0c2d36; }
+@media(max-width:760px){
+  .quay-invite .wrap { grid-template-columns:42px 1fr; gap:14px; }
+  .quay-invite .btn { grid-column:2; justify-self:start; }
+  .quay-invite svg { align-self:start; height:auto; }
+}

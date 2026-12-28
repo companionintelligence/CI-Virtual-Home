@@ -1,3 +1,4 @@
+import { invitation } from '../components/lantern.ts';
 import { SITE_TITLE } from '../../../scripts/portal-pages.mts';
 import { stories as uncloud } from '../../../assets/story/uncloud.ts';
 import { html, raw } from '../html.ts';
@@ -177,7 +178,7 @@ export function frontPage(ctx: Ctx): Page {
     }],
     // An address that names a home or an office goes to the player, as it always has.
     first: `(function(q){if(q.get('home')||q.get('office'))location.replace('tour'+location.search)})(new URLSearchParams(location.search))`,
-    body: html`${hero(ctx)}${like(ctx)}${rented(ctx)}${films(ctx)}${gallery(ctx)}${coreBand(ctx, { title: 'One small computer runs the house', shown: HERO })}${hubBand(ctx)}${store(ctx)}${memoryBand(ctx)}${agentsBand(ctx, featured.slice(0, 3).map(s => homeByFamily.get(s)!.family), { double: true, names: true })}${toolsBand(ctx)}${OFFICES_PUBLIC && work(ctx)}${startBand()}${closing({ body: claim('who-for') })}
+    body: html`${hero(ctx)}${invitation(ctx)}${like(ctx)}${rented(ctx)}${films(ctx)}${gallery(ctx)}${coreBand(ctx, { title: 'One small computer runs the house', shown: HERO })}${hubBand(ctx)}${store(ctx)}${memoryBand(ctx)}${agentsBand(ctx, featured.slice(0, 3).map(s => homeByFamily.get(s)!.family), { double: true, names: true })}${toolsBand(ctx)}${OFFICES_PUBLIC && work(ctx)}${startBand()}${closing({ body: claim('who-for') })}
 <dialog class="player" data-player aria-label="Film"><button type="button" class="player-close" data-close aria-label="Close">${icon('close')}</button><video controls playsinline preload="none" width="540" height="960"></video><p class="player-fail" hidden>Video unavailable. You can still step inside the home.</p><p class="actions"></p></dialog>`,
     fine: ['fictional-family', ...(OFFICES_PUBLIC ? ['fictional-company'] : []), 'synthetic-voice'],
   };

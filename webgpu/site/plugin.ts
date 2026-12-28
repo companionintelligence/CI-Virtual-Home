@@ -22,7 +22,7 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.woff2': 'font/woff2',
 };
 /** The addresses this plugin answers in development: the pages, the short links and the files beside them. test/plugin.test.ts holds the two lists to render.ts. */
-const PAGE = /^\/(?:|index\.html|apps|workplace|people|county(?:-year)?|user-stories|404|room-creator|(?:homes|family)(?:\/[\w-]+)?|company\/[\w-]+|s\/[\w-]+)\/?$/;
+const PAGE = /^\/(?:|index\.html|village|apps|workplace|people|county(?:-year)?|user-stories|404|room-creator|(?:homes|family)(?:\/[\w-]+)?|company\/[\w-]+|s\/[\w-]+)\/?$/;
 const BESIDE = new Set(['robots.txt', 'sitemap.xml', '_headers', '_redirects', 'app-links.tsv', 'story/directory.json', 'site.webmanifest']);
 export const answers = (path: string): boolean => PAGE.test(path) || BESIDE.has(path.slice(1));
 

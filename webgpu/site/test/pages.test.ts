@@ -134,6 +134,10 @@ describe('the head of a page', () => {
     expect(own).toEqual(['', 'apps', 'people', 'county', 'county-year', 'user-stories', '404', 'room-creator']);
     for (const route of own) for (const key of ['og:image:alt', 'twitter:image:alt']) expect(metaOf(route)[key], `${route} ${key}`).toBe(PREVIEW.alt);
     expect(playerHead('', '')).toContain(`<meta property="og:image:alt" content="${PREVIEW.alt}">`);
+    const card = metaOf('village');
+    expect(card['og:image']).toBe(SITE + 'lantern-quay.jpg');
+    expect(card['og:image:alt']).toContain('Lantern Quay');
+    expect(card['twitter:image:alt']).toBe(card['og:image:alt']);
     // The page about the offices shows one of them.
     expect(metaOf('workplace')).toMatchObject({ 'og:image': SITE + OFFICES_PREVIEW.src, 'og:image:alt': OFFICES_PREVIEW.alt });
   });
@@ -149,8 +153,8 @@ describe('the head of a page', () => {
   test('a page is either in the sitemap or out of every search', () => {
     expect([...pages.keys()].filter(r => !metaOf(r).robots?.includes('noindex'))).toEqual(listed);
     expect([...text['sitemap.xml'].matchAll(/<loc>([^<]*)</g)].map(m => m[1])).toEqual(listed.map(r => SITE + r));
-    // The front page, the apps, the offices, the people, the county and its year, the user stories, and two for each home.
-    expect(listed).toHaveLength(7 + 2 * homes.length);
+    // The front page, Lantern Quay, the apps, the offices, the people, the county and its year, the user stories, and two for each home.
+    expect(listed).toHaveLength(8 + 2 * homes.length);
   });
 });
 
@@ -165,7 +169,10 @@ describe('links', () => {
     const at = decodeURIComponent(url.pathname.slice(1)), q = url.searchParams, hash = decodeURIComponent(url.hash.slice(1));
     if (at === 'tour') {
       for (const key of q.keys()) if (!TOUR.has(key)) return `the player does not read ${key}`;
-      if (q.has('harbour')) return /^harbour=(city|village)$/.test(q.toString()) ? null : 'no such harbour entrance';
+      if (q.has('harbour')) {
+        if (!/^harbour=(city|village)$/.test(q.toString())) return 'no such harbour entrance';
+        return !hash || (q.get('harbour') === 'village' && /^(?:festival(?:-(?:bakery|garden|shed|charts))?|meet-(?:nell|hugo|rose|liv|nadia|felix))$/.test(hash)) ? null : 'no such festival entrance';
+      }
       if (q.has('scene') && !actOf(q.get('office') ?? q.get('home') ?? '').scenes.some(t => t.id === q.get('scene'))) return 'no such scene';
       if (q.has('office')) return offices.some(o => o.id === q.get('office')) ? null : 'no such office';
       const home = homes.find(h => h.id === q.get('home'));
@@ -205,6 +212,10 @@ describe('links', () => {
     expect(problem('./tour?harbour=city','')).toBeNull();
     expect(problem('./tour?harbour=lost','')).toBeTruthy();
     expect(problem('./tour?harbour=village&office=unknown','')).toBeTruthy();
+    expect(problem('./tour?harbour=village#festival-garage','')).toBeTruthy();
+    expect(problem('./tour?harbour=city#festival','')).toBeTruthy();
+    expect(problem('./tour?harbour=village#meet-rose','')).toBeNull();
+    expect(problem('./tour?harbour=village#meet-visitor','')).toBeTruthy();
   });
   test.each([...pages.keys()])('/%s leads nowhere wrong', (route) => {
     const wrong = [...new Set(addresses(route))].map(a => [a, problem(a, route)]).filter(([, why]) => why);
@@ -267,7 +278,7 @@ describe('from a home’s story to a product', () => {
     // On every page that has the band about the two phone apps.
     expect(shown).toBe(2 * read.filter(r => ids.get(r)!.has('tools')).length);
     // The page of a life is long enough: it shows the Core and how it starts, and leaves the rest to the front page.
-    expect(read.filter(r => !ids.get(r)!.has('tools') && !ids.get(r)!.has('once'))).toEqual(['people', 'county', 'county-year', 'user-stories']);
+    expect(read.filter(r => !ids.get(r)!.has('tools') && !ids.get(r)!.has('once'))).toEqual(['village', 'people', 'county', 'county-year', 'user-stories']);
   });
   test('a screenshot says what it is', () => {
     for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) expect(wordsOf(figure), route).toMatch(/screenshot/i);

@@ -9,6 +9,8 @@ export interface PanelContent {
   caption?: string;
   /** Something is played before the wearer: the strip hangs lower and to the side of it. */
   aside?: boolean;
+  /** Keep the speaker at eye level visible while choosing a reply. */
+  clearSpeaker?: boolean;
   /** Kept at hand while the panel is closed, next to the button that opens it. */
   dock?: readonly PanelItem[];
 }
@@ -27,6 +29,13 @@ export type Measure = (text: string, size: number, weight: number) => number;
 export const TEXT = { least: 1.1, title: 2, heading: 1.2, label: 1.4, caption: 1.6 } as const;
 /** The least height of a button in degrees, by how steady the hand is that points at it. */
 export const TARGET = { controller: 3.5, screen: 4.5, hand: 4.5, pinch: 5, gaze: 5 } as const;
+/** Place dialogue controls above eye level, with room for the exit button.
+ * The sheet spans at most its height in degrees. Give back the margin first
+ * when large gaze targets or extra controls fill the upper field of view. */
+export function dialoguePitch(height: number): number {
+  return Math.min(5 + height / 2, 39 - height / 2);
+}
+
 const PAD = 1.5, GAP = 0.7, INSET = 1.2;
 
 /** The panel with everything on it: as narrow as it can be without growing taller than `most`, which leaves room for the strip below it. */

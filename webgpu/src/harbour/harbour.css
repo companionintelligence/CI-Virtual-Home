@@ -246,7 +246,136 @@ body:has([data-photo]) .quay {
 }
 @media (max-height: 460px) {
   .quay {
-    top: 12px;
-    max-height: calc(100dvh - 96px);
+    top: calc(65px + env(safe-area-inset-top));
+    max-height: calc(100dvh - 155px - env(safe-area-inset-top));
+  }
+}
+.quay-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 13px;
+  border-top: 1px solid #ffffff29;
+  margin-top: 6px;
+  padding: 8px 0 0;
+  width: 100%;
+}
+.quay-links a {
+  color: var(--sun);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  text-underline-offset: 3px;
+}
+.quay-actions small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.quay-actions button:is([data-act='chapter'], [data-act^='festival:']) {
+  width: 100%;
+  background: #fff5dd;
+  color: #14272b;
+  font-weight: 600;
+}
+.quay-actions button:is([data-act='chapter'], [data-act^='festival:']):hover {
+  background: var(--sun);
+}
+
+/* Leave the centre of the portrait view and the movement stick clear. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .quay.festival:not(.compact) {
+    width: calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-height: min(38dvh, 336px);
+    font-size: 13px;
+    line-height: 1.37;
+    scroll-padding-block: 48px 12px;
+  }
+  .quay.festival .quay-head {
+    padding: 6px 13px;
+    z-index: 1;
+  }
+  .quay.festival section {
+    padding-inline: 12px;
+  }
+  .quay.festival h2 {
+    margin: 8px 0 3px;
+  }
+  .quay.festival p,
+  .quay.festival .quay-output {
+    margin-block: 5px 9px;
+  }
+  .quay.festival .quay-actions button {
+    padding: 6px;
+  }
+  .quay.festival .quay-actions button[data-act^='festival:'] {
+    width: auto;
+    flex: 1 1 43%;
+  }
+  .quay.festival .quay-links a {
+    min-height: 44px;
+  }
+}
+
+.quay-print {
+  width: 100%;
+  height: auto;
+  flex: none;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px #fff2;
+}
+.quay-actions button[data-act^='frame:'] {
+  flex: 1 1 43%;
+}
+.quay-actions button[data-act^='frame:'][aria-pressed='true'] {
+  color: #0f2827;
+  background: var(--sun);
+  font-weight: bold;
+}
+.quay button[data-act='server'][aria-pressed='false'] {
+  background: #ffda91;
+  color: #102b30;
+  font-weight: 650;
+}
+.quay button[data-act='server'][aria-pressed='true'] {
+  border-color: #8bdfc2;
+  color: #a0f0cf;
+}
+.quay button:is([data-act='work-question'], [data-act='clue']) {
+  background: #f9f2dc;
+  color: #113436;
+}
+@media (any-pointer: coarse) {
+  .quay :is(button, input),
+  .quay nav button,
+  .quay .quay-links a {
+    min-height: 44px;
+  }
+  .quay.conversation:not(.compact) {
+    font-size: 13px;
+    line-height: 1.37;
+    scroll-padding-block: 48px 62px;
+  }
+  .quay.conversation h2 {
+    font-size: 19px;
+    margin: 8px 0;
+  }
+  .quay.conversation p {
+    margin-block: 6px;
+  }
+}
+@media (any-pointer: coarse) and (min-width: 768px) and (min-height: 521px) {
+  .quay:not(.compact) {
+    max-height: calc(100dvh - 326px - env(safe-area-inset-bottom));
+    width: min(310px, 32vw);
+  }
+}
+@media (any-pointer: coarse) and (max-width: 767px) and (orientation: portrait) {
+  .quay:not(.compact) {
+    max-height: calc(100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .quay.conversation:not(.compact) {
+    width: calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-height: min(40dvh, 340px);
   }
 }

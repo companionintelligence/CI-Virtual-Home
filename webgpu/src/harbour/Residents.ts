@@ -1,7 +1,6 @@
 import {
   createHarbourCast,
   HANDOFF_SECONDS,
-  HarbourLife,
   profiles,
   residents,
   type HarbourBench,
@@ -9,6 +8,7 @@ import {
   type Place,
   type Resident,
 } from '@opencompanion/harbour';
+import { VillageLife } from './villageLife';
 import type { Group } from 'three/webgpu';
 import type { HomeSession } from '../app/HomeSession';
 import type { Way } from '../navigation/Ways';
@@ -57,14 +57,23 @@ const indoors: Vec3[] = [
 function cue(step: number, rival: boolean): [string, string] {
   switch (step) {
     case 0:
-      return ['Liv, listen to the gap between those two clicks.', 'Like two people waiting for the other one to go first.'];
+      return [
+        'Liv, listen to the gap between those two clicks.',
+        'Like two people waiting for the other one to go first.',
+      ];
     case 1:
-      return ['Hear that little splash against the wall?', 'Leave the microphone there, Rose. The ferry’s coming back.'];
+      return [
+        'Hear that little splash against the wall?',
+        'Leave the microphone there, Rose. The ferry’s coming back.',
+      ];
     case 2:
       return ['The man in the front row is holding out his hand.', 'Give him a second. He’s counting the beats.'];
     case 3:
       return rival
-        ? ['That scratch is right on the handshake. Can we lose it?', 'I hear a ring scraping a coat button. Play it once more.']
+        ? [
+            'That scratch is right on the handshake. Can we lose it?',
+            'I hear a ring scraping a coat button. Play it once more.',
+          ]
         : ['I kept the ending open for your record.', 'Then let’s see whether Felix has a duet under the counter.'];
     default:
       return ['Nadia, that bit before the bell stays between us.', 'I cut it, Liv. We’ve got ten seconds to fill.'];
@@ -72,7 +81,7 @@ function cue(step: number, rival: boolean): [string, string] {
 }
 
 export class Residents {
-  readonly life = new HarbourLife();
+  readonly life = new VillageLife();
   private readonly cast: HarbourCast;
   private readonly benches = new Map<Place, HarbourBench>();
   readonly people = new Map<Resident, Walker>();
@@ -86,6 +95,29 @@ export class Residents {
   private elapsed = 0;
   private lastHour: number;
   private opening = true;
+  private guide?: { id: Resident; target: Vec3 };
+  guideTo(id?: Resident, at?: Vec3) {
+    if (this.guide) this.people.get(this.guide.id)!.target = undefined;
+    this.guide = undefined;
+    if (!id || !at || this.exchange) return;
+    const target = this.session.nav.site?.space.landing(at, 1.35);
+    if (!target) return;
+    this.people.get(id)!.target = undefined;
+    // A chapter change cuts to the next address. Stage a distant speaker
+    // with the visitor, then let them walk the last step to the workbench.
+    const person = this.people.get(id)!;
+    if (distance(person.feet, target) > 6) {
+      const approach = this.session.nav.site?.space.landing([target[0] + 0.64, target[1], target[2]], 0.28);
+      person.feet = approach ?? target;
+      person.walk = undefined;
+      person.speed = 0;
+      person.yaw = target[2] > 1 && target[0] < -56 ? Math.PI : 0;
+    }
+    this.guide = { id, target };
+  }
+  nearFeet(point: Vec3) {
+    return distance(this.eye, point) < 5.6;
+  }
   exchange?: Exchange;
   completed = false;
   talk?: Resident;
@@ -185,6 +217,7 @@ export class Residents {
     const { place, choices } = this.life.story(),
       bench = this.benches.get(place);
     if (!bench || this.exchange || !choices.length || !this.near(place)) return;
+    this.guideTo();
     this.talk = undefined;
     this.meeting = undefined;
     this.opening = false;
@@ -222,7 +255,14 @@ export class Residents {
     this.gossipAt = this.elapsed + 4;
     for (const a of this.people.values())
       for (const b of this.people.values()) {
-        if (a === b || a.walk || b.walk || distance(a.feet, b.feet) > 3.6 || !this.cast.root(a.id) || !this.cast.root(b.id))
+        if (
+          a === b ||
+          a.walk ||
+          b.walk ||
+          distance(a.feet, b.feet) > 3.6 ||
+          !this.cast.root(a.id) ||
+          !this.cast.root(b.id)
+        )
           continue;
         const line = this.life.meet(a.id, b.id);
         if (!line) continue;
@@ -252,7 +292,8 @@ export class Residents {
       if (mark && task!.seconds > 0) continue;
       const place = this.destination(p.id);
       if (!p.target || p.place !== place) {
-        if (this.send(p, mark ? pos(mark) : this.slot(p.id, place))) p.place = place;
+        if (this.send(p, mark ? pos(mark) : this.guide?.id === p.id ? this.guide.target : this.slot(p.id, place)))
+          p.place = place;
       }
       let yaw = p.yaw;
       if (p.walk) {
@@ -265,7 +306,8 @@ export class Residents {
         yaw = point.yaw + Math.PI;
         if (w.progress >= w.way.length - 0.001) p.walk = undefined;
       } else if (mark) yaw = mark.yaw;
-      else if (this.talk === p.id || speaking === p.id || distance(this.eye, p.feet) < 2.8) yaw = face(p.feet, this.eye);
+      else if (this.guide?.id === p.id || this.talk === p.id || speaking === p.id || distance(this.eye, p.feet) < 2.8)
+        yaw = face(p.feet, this.eye);
       else if (this.meeting?.slice(0, 2).includes(p.id))
         yaw = face(p.feet, this.people.get(this.meeting[0] === p.id ? this.meeting[1] : this.meeting[0])!.feet);
       p.yaw += Math.atan2(Math.sin(yaw - p.yaw), Math.cos(yaw - p.yaw)) * Math.min(1, dt * 7);
