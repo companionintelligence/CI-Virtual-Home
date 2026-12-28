@@ -2,7 +2,7 @@
 
 ## Playing
 
-1. Open **Sync** in the village or port district. Use the HTTPS web address of your own Companion Memory. Allow its sign-in window and check the account shown there before selecting **Allow Lantern Quay**.
+1. Open [Lantern Quay with Sync selected](https://homes.ci.computer/tour?harbour=village#sync) or choose **Sync** in the port district. Use the HTTPS web address of your own Companion Memory. Allow its sign-in window and check the account shown there before selecting **Allow Lantern Quay**.
 2. With an empty account, choose **Copy guest story** to bring this browser’s existing village into Memory, or **Start fresh** to keep that progress separate. The guest copy stays on this device.
 3. Wait for **Saved to Memory** before switching devices. On the next device, use **Sync**, approve the same account and select **Resume story**. On a headset, do this in the browser before entering VR or AR.
 4. Open a resident’s chat for **Read last chat** and, after making choices, **What did we decide?**. Use **Memories** to review the relationship, correct notes or forget an encounter. Live AI and spoken replies remain separate opt-ins.
@@ -16,6 +16,22 @@ The game has access to one Lantern Quay save for the signed-in account. It canno
 Keep the tab open if the save status shows an outage. Retry when the appliance is reachable. Unsaved edits can be lost on close or expiry. If another device has saved a newer story, review the warning before **Load newer story**. That discards pending edits here. Automatic merging could put deleted notes back into the game.
 
 **Erase saved story** requires confirmation and clears both districts in Memory. An existing guest copy is independent. To clear it too, return to the guest story and use **Memories → Clear all harbour history**. Erasing a story and disconnecting a tab are separate operations.
+
+## Testing from a Mac or another workspace
+
+For a manual test, use the published village above. Allow its sign-in window and enter your Memory address in the field. If the 3D view struggles, try [lower detail with WebGL](https://homes.ci.computer/tour?harbour=village&q=0&renderer=webgl#sync). To check a handoff without changing an existing story, use an empty test account. Start a fresh story, ask Rose a question, make a festival choice and wait for **Saved to Memory**. In a separate browser profile, sign into the same account and resume. Check Rose’s last chat and the decision with the resident who hosted that chapter.
+
+To test the published site as a guest, start in a full checkout of CI-Virtual-Home with [the repository’s Node and pnpm versions](../package.json). The [OpenCompanion harbour library](../webgpu/vendor/opencompanion-harbour/README.md) is in the checkout. Run these commands from the repository root.
+
+```sh
+cd webgpu
+pnpm install --frozen-lockfile
+pnpm exec playwright install webkit
+node scripts/quay-smoke.mjs
+node scripts/quay-smoke.mjs phone
+```
+
+[The smoke test](../webgpu/scripts/quay-smoke.mjs) opens a temporary Playwright WebKit profile, checks the Sync entry point and verifies six guest chats, eight decisions and relationship labels after reload. It blocks API calls. It needs no sign-in, local server or model. Run the manual handoff above to check production account sync in Safari. Use [the local development guide](../webgpu/docs/HARBOUR.md) to test changes before publication.
 
 ## Release and verification
 

@@ -1,6 +1,8 @@
 # Lantern Quay
 
-Run these commands from the `webgpu` directory of CI-Virtual-Home.
+For [Companion Memory sync](../../docs/lantern-quay-memory.md), open the [published village](https://homes.ci.computer/tour?harbour=village#sync). The local server runs guest stories and cannot request a production Memory grant. See [the origin checks](../test/quayMemorySync.test.ts).
+
+For local development, run these commands from the `webgpu` directory of CI-Virtual-Home.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -20,13 +22,13 @@ See [gameplay](../test/harbour.play.test.ts), [controller tests](../test/navigat
 
 ## Conversations and memory
 
-On [the public site](https://homes.ci.computer/tour?harbour=village), choose **People → Rose → Use live AI**. When you ask a question the page sends it, the selected resident’s notes, public recollections and last two exchanges to OpenCompanion for inference. The save stays in the browser. **Disconnect live AI** stops further requests. A page reload clears the opt-in. If inference is unavailable the reply label indicates which fallback answered. See `packages/harbour/src/visitor.node.test.ts` in companion-avatar.
+On [the public site](https://homes.ci.computer/tour?harbour=village), choose **People → Rose → Use live AI**. When you ask a question the page sends it, the selected resident’s notes, public recollections and last two exchanges to OpenCompanion for inference. Live AI and Memory sync have separate controls. Turning on AI alone leaves your guest save in the browser. **Disconnect live AI** stops further requests. A page reload clears the opt-in. If inference is unavailable the reply label indicates which fallback answered. See `packages/harbour/src/visitor.node.test.ts` in companion-avatar.
 
 A supported browser can answer with its available on-device language model. Otherwise the app offers written replies. To use a locally installed Ollama model, start the server with its name, for example `HARBOUR_MODEL=gemma4:e4b pnpm dev`. On the same computer choose **People → Rose → Use local AI**. For a local production preview, pass the same environment variable to both `pnpm build` and `pnpm preview`. A static file host has no Ollama bridge. The bridge accepts only same-origin browser requests on loopback. It never takes a model, tools or destination from a visitor. See [the relay tests](../test/harbour.chat.test.ts).
 
-Try “Remember that I repair the lighthouse lenses before sunrise.” Reload and ask the same resident which job you do. The label after a reply indicates **Live AI**, **Local AI**, **On-device AI** or **Written reply**. A model may make mistakes. Speech playback requires an installed local English speech voice. The typed question, recent turns and that resident’s recollections are included in their model request. Choice outcomes and physical transfers are controlled by the simulation.
+Try “Remember that I repair the lighthouse lenses before sunrise.” Reload and ask the same resident which job you do. The label after a reply indicates **Live AI**, **Local AI**, **On-device AI** or **Written reply**. A model may make mistakes. Choose **Play voice** to download [the speech model](../src/harbour/voices.ts) and synthesize replies in the browser. The typed question, recent turns and that resident’s recollections are included in their model request. Choice outcomes and physical transfers are controlled by the simulation.
 
-Use **Memories** to review, correct or forget notes. A correction or deletion clears the resident’s chat history too. To start over, use **Clear all harbour history** and confirm. Storage is local to this browser origin. If storage is unavailable, progress lasts for this visit only. Only public news can pass between residents through gossip. See [the resident and dialogue API](../vendor/opencompanion-harbour/README.md), `packages/harbour/src/life.node.test.ts` in companion-avatar and [the host tests](../test/harbour.play.test.ts).
+Use **Memories** to review, correct or forget notes. A correction or deletion clears the resident’s chat history too. For guests, **Clear all harbour history** clears this browser’s harbour data after confirmation. Without browser storage, guest progress lasts for this visit only. For a connected story, **Sync → Disconnect** returns to the guest copy. **Erase saved story** removes the account save across both districts on all devices after confirmation. See [the sync controls](../src/harbour/storySync.ts). Only public news can pass between residents through gossip. See [the resident and dialogue API](../vendor/opencompanion-harbour/README.md), `packages/harbour/src/life.node.test.ts` in companion-avatar and [the host tests](../test/harbour.play.test.ts).
 
 ## Library boundary
 
