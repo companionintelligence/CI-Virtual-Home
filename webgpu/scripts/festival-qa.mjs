@@ -94,7 +94,22 @@ let browser, page;
   await act('fresh');
   await act('fresh');
   await btn('festival:0-0').waitFor({ timeout: 30000 });
-  await act('select:nell');
+  const focused = (locator) => locator.evaluate((el) => el === document.activeElement);
+  if (mobile) {
+    await act('select:nell');
+    assert(!(await focused(card.locator('input'))), 'A tap should not summon the software keyboard');
+  } else {
+    await btn('select:nell').press('Enter');
+    assert(await focused(card.locator('input')), 'Start typing after selecting a speaker');
+    await page.keyboard.press('Escape');
+    assert.equal(await btn('toggle').getAttribute('aria-expanded'), 'false');
+    assert(await focused(btn('toggle')), 'Keep keyboard focus on the collapsed panel');
+    await page.keyboard.press('Enter');
+    await btn('tab:Memory').press('Enter');
+    assert(await focused(card.locator('input')), 'Start typing a memory');
+    await btn('tab:Talk').press('Enter');
+    assert(await focused(card.locator('input')), 'Resume typing in chat');
+  }
   await act('festival-news');
   assert.match(await card.locator('.quay-output').innerText(), /lantern/);
   await act('chapter');
