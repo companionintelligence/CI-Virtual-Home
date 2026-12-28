@@ -49,6 +49,17 @@ function notebook(note) {
     getItem: key => data.get(key) ?? null,
     setItem: (key, value) => data.set(key, value),
   });
+  // Once the visitor explicitly returns to guest mode the simulation runs
+  // during popup approval. Share both opening stories in advance so an
+  // ordinary greeting cannot change the byte-for-byte guest comparison.
+  if (note === guestNote) {
+    for (const speaker of ['rose', 'hugo']) {
+      for (const listener of residents) {
+        for (let story = 0; story < 2; story++) life.meet(speaker, listener);
+      }
+    }
+    for (const a of residents) for (const b of residents) assert.equal(life.meet(a, b), undefined);
+  }
   life.remember('rose', note);
   life.recordTurn('rose', 'What is the title?', note);
   return data.get(lifeKey);
@@ -131,8 +142,11 @@ async function check(browser, retry) {
     return route.fulfill({ path: file });
   });
 
-  const guestIntact = () => page.evaluate(records =>
-    Object.entries(records).every(([key, value]) => localStorage.getItem(key) === value), guest);
+  const guestIntact = async () => {
+    const actual = await page.evaluate(keys =>
+      Object.fromEntries(keys.map(key => [key, localStorage.getItem(key)])), Object.keys(guest));
+    assert.deepEqual(actual, guest);
+  };
   const protectedPanel = async stage => {
     for (const id of ['tab:People', 'select:rose', 'tab:Memory']) {
       if (await button(id).isVisible() && await button(id).isEnabled()) await button(id).click();
@@ -142,7 +156,7 @@ async function check(browser, retry) {
       await panel.locator('form input').fill('Must never reach the guest profile');
       await panel.locator('form button').click();
     }
-    assert(await guestIntact(), stage + ': guest profile changed');
+    await guestIntact();
     assert.match(await panel.innerText(), /Companion Memory/, stage + ': escaped the Sync panel');
     assert(!await button('resume-view').isVisible(), stage + ': guest story exposed');
     assert(!await panel.locator('form input').isVisible(), stage + ': guest input exposed');
@@ -172,7 +186,7 @@ async function check(browser, retry) {
       await button('tab:Memory').click();
       const text = await panel.innerText();
       assert(text.includes(accountNote) && text.includes('Familiar face') && !text.includes(guestNote));
-      assert(await guestIntact(), 'Account replaced the browser guest profile');
+      await guestIntact();
       await button('tab:Sync').click();
       await button('sync:check').focus();
       erased = true;
@@ -184,7 +198,7 @@ async function check(browser, retry) {
     await button('sync:connect').waitFor();
     if (retry) assert.match(await panel.innerText(), /erased on another device/);
     assert.equal(await page.evaluate(key => sessionStorage.getItem(key), tabKey), null);
-    assert(await guestIntact(), 'Detaching changed the original guest story');
+    await guestIntact();
     await button('tab:People').click();
     await button('select:rose').click();
     await button('tab:Memory').click();
@@ -207,7 +221,7 @@ async function check(browser, retry) {
       await panel.locator('.quay-output').filter({ hasText: accountNote }).waitFor();
       assert(loads >= before + 2, 'Resume must revalidate the offered account');
       assert(await page.evaluate(key => !!sessionStorage.getItem(key), tabKey));
-      assert(await guestIntact(), 'Approving Memory changed the guest notebook');
+      await guestIntact();
       console.log('Passed: cross-origin approval, acknowledgement and explicit resume');
     }
     assert.deepEqual(errors, []);
