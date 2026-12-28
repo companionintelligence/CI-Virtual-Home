@@ -450,3 +450,19 @@ body:has([data-photo]) .quay {
   margin:4px 0 8px;
 }
 .quay [data-act='voice'][aria-pressed='true'] { color:#a0f0cf; border-color:#8bdfc2; }
+
+/* Keep the same five destinations available on a phone or a controller. */
+.quay nav { gap: 1px; }
+.quay nav button { font-size: 12px; min-width: 0; }
+.quay nav button[data-act='tab:Sync'] { color: #ffda91; font-weight: 650; }
+.quay nav button[data-state='saved'] { color: #a0f0cf; }
+.quay nav button[data-state='pending'] { box-shadow: inset 0 -2px #ffda91; }
+.quay-address { display: block; color: #f9f3e4; font-size: 13px; font-weight: 600; }
+.quay .quay-address input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 14px; padding: 10px; }
+.quay .quay-actions button[data-act^='sync:'] { min-height: 44px; width: 100%; }
+.quay button:is([data-act='sync:connect'], [data-act='sync:copy'], [data-act='sync:resume'], [data-act='sync:use']) {
+  background: var(--sun); color: #102b30; font-weight: 650;
+}
+.quay button[data-act='sync:erase'] { color: #ffbea9; }
+.quay .quay-sync-status:not([hidden]) { display: block; color: #c7efe7; margin: 10px 0 0; font-size: 12px; }
+.quay p { overflow-wrap: anywhere; }

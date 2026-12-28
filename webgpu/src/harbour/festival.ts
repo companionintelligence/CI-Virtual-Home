@@ -1,3 +1,4 @@
+import { festivalKey as key } from './checkpoint';
 import type { Resident } from '@opencompanion/harbour';
 
 export type Lane = 'shed' | 'charts' | 'bakery' | 'garden';
@@ -132,11 +133,10 @@ export const festival: readonly Chapter[] = [
     choices: ['A festival postcard', 'A private family ending'],
     after: [
       'The postcard carries a link to the start of the story. Your choices stay here.',
-      'The family keeps the last reel. Only this browser remembers the ending.',
+      'The family keeps the last reel. The ending stays in your story.',
     ],
   },
 ];
-const key = 'lantern-quay.festival.v1';
 export function readChoices(value: string | null): Branch[] {
   try {
     const a: unknown = JSON.parse(value ?? '[]');
@@ -150,9 +150,9 @@ export function readChoices(value: string | null): Branch[] {
 export class Festival {
   choices: Branch[] = [];
   saved = true;
-  constructor() {
+  constructor(private readonly storage?: Storage) {
     try {
-      this.choices = readChoices(localStorage.getItem(key));
+      this.choices = readChoices((this.storage ?? localStorage).getItem(key));
     } catch {
       this.saved = false;
     }
@@ -168,6 +168,13 @@ export class Festival {
   }
   get colour() {
     return this.choices[3] === 1 ? 'sea green' : 'amber';
+  }
+  recall(id: Resident) {
+    return this.choices.flatMap((choice, step) => {
+      const stage = festival[step];
+      if (!stage || stage.host !== id) return [];
+      return [stage.choices[choice] + ' · “' + stage.after[choice] + '”'];
+    });
   }
   line() {
     const a = this.choices;
@@ -197,7 +204,7 @@ export class Festival {
   }
   private write() {
     try {
-      localStorage.setItem(key, JSON.stringify(this.choices));
+      (this.storage ?? localStorage).setItem(key, JSON.stringify(this.choices));
       this.saved = true;
     } catch {
       this.saved = false;

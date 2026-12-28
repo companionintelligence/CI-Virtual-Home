@@ -65,7 +65,7 @@ function castCard(ctx:Ctx, id:keyof typeof callers):Html {
 const tools = [
   ['Companion Hub',links.hub,'nell','Who needs the invitation? Help Nell decide whether to ask the family or the whole quay.'],
   ['Companion Scan',links.scan,'rose','Compare two views of the slipway with Rose. Find the brass case in each frame.'],
-  ['Companion Memory',links.memory,'felix','Leave Felix a note for your next visit. Open Memory to review it or ask him to forget it.'],
+  ['Companion Memory',links.memory,'felix','Leave Felix a note, then use Sync to pick up the conversation on your other devices.'],
   ['Companion Compass',links.compass,'nadia','Walk down to Tide & Sound. Ask Nadia about a level route to the pier when the steps flood.'],
   ['OpenCompanion','https://opencompanion.org/?gallery=scenes','liv','Listen to Liv and Felix settle a debt from her first radio show. Decide who takes the microphone.'],
 ] as const;
@@ -90,7 +90,9 @@ export function villagePage(ctx:Ctx):Page {
       <h2 class="title" id="night-title">What will the ferry see?</h2>
       <p class="lede">Your choices shape the light in the window, the route people take and the sound that carries over the water.</p>
       <div class="quay-trailer">${button(at(ctx,'quay/lantern-quay.mp4'),'Watch the cast · 32s',{look:'secondary',icon:'play',campaign:false})}</div>
-      <p class="quay-note">This browser remembers your choices when storage is available. Choose a postcard ending to download a keepsake and copy an invitation.</p>
+      <p class="quay-note">Play as a guest on this device or connect your Companion Memory. Open Sync on another device to return to the same chapter, conversations and friendships. Connect before entering XR.</p>
+      <div class="actions">${button(at(ctx,'tour?harbour=village#sync'),'Continue with Memory',{look:'secondary'})}</div>
+      <p class="quay-note">Choose a postcard ending to download a keepsake and copy an invitation.</p>
     </div>
     <ol>
       <li><h3>Two frames of film</h3><p>Rose spots a brass case by the slipway. In the next frame it’s under a blue awning. Ask Felix at the Blue Oar boat shed.</p></li>
@@ -108,7 +110,7 @@ export function villagePage(ctx:Ctx):Page {
     <p class="eyebrow">Voices of Lantern Quay</p>
     <h2 id="cast-title" class="title">Who would you like to meet?</h2>
     <p class="lede">Listen to a neighbour, then visit their workplace in 3D. Join two friends in conversation and choose how their story ends.</p>
-    <p class="quay-note">The voices are synthetic. For spoken chat replies, select <strong>Play voice</strong> to download a voice pack from OpenCompanion. Your device reads the reply aloud. Each scene has captions, and this browser can remember your choice. You can erase it in Memory.</p>
+    <p class="quay-note">The voices are synthetic. For spoken chat replies, select <strong>Play voice</strong> to download a voice pack from OpenCompanion. Your device reads the reply aloud. Each scene has captions. You can forget a choice in the resident’s Memories.</p>
     <ul>${residents.map(id=>castCard(ctx,id))}</ul>
     <p class="quay-note">Written replies are available by default. Choose <strong>Use live AI</strong> to send your question, that neighbour’s notes, recent chat and story context to OpenCompanion. You can disconnect at any time.</p>
   </div></section>

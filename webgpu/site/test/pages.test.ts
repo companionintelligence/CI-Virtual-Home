@@ -171,7 +171,7 @@ describe('links', () => {
       for (const key of q.keys()) if (!TOUR.has(key)) return `the player does not read ${key}`;
       if (q.has('harbour')) {
         if (!/^harbour=(city|village)$/.test(q.toString())) return 'no such harbour entrance';
-        return !hash || (q.get('harbour') === 'village' && /^(?:festival(?:-(?:bakery|garden|shed|charts))?|meet-(?:nell|hugo|rose|liv|nadia|felix))$/.test(hash)) ? null : 'no such festival entrance';
+        return !hash || (q.get('harbour') === 'village' && /^(?:sync|festival(?:-(?:bakery|garden|shed|charts))?|meet-(?:nell|hugo|rose|liv|nadia|felix))$/.test(hash)) ? null : 'no such festival entrance';
       }
       if (q.has('scene') && !actOf(q.get('office') ?? q.get('home') ?? '').scenes.some(t => t.id === q.get('scene'))) return 'no such scene';
       if (q.has('office')) return offices.some(o => o.id === q.get('office')) ? null : 'no such office';
@@ -214,6 +214,9 @@ describe('links', () => {
     expect(problem('./tour?harbour=village&office=unknown','')).toBeTruthy();
     expect(problem('./tour?harbour=village#festival-garage','')).toBeTruthy();
     expect(problem('./tour?harbour=city#festival','')).toBeTruthy();
+    expect(problem('./tour?harbour=village#sync','')).toBeNull();
+    expect(problem('./tour?harbour=village#sync-other','')).toBeTruthy();
+    expect(problem('./tour?harbour=village&memory=example#sync','')).toBeTruthy();
     expect(problem('./tour?harbour=village#meet-rose','')).toBeNull();
     expect(problem('./tour?harbour=village#meet-visitor','')).toBeTruthy();
     expect(problem('./quay/visitor.webp','')).toBeTruthy();

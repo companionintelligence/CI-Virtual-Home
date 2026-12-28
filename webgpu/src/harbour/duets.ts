@@ -1,19 +1,19 @@
+import { encountersKey as key } from './checkpoint';
 import type { Resident } from '@opencompanion/harbour';
 import { personas } from './personas';
 import tracks from './voiceLevels.json';
 
 export type Ending = 0 | 1;
 type Take = 'aside' | 'reply' | Ending;
-const key = 'lantern-quay:encounters:1';
 
 // Only public scene IDs and branch numbers. Neither the SDK's personal notes nor
 // the AI history should know what the visitor decided in a private vignette.
 export class Encounters {
   private choices: Partial<Record<Resident, Ending>> = {};
   saved = true;
-  constructor() {
+  constructor(private readonly storage?: Storage) {
     try {
-      const raw = JSON.parse(localStorage.getItem(key) ?? '{}');
+      const raw = JSON.parse((this.storage ?? localStorage).getItem(key) ?? '{}');
       for (const id of Object.keys(personas) as Resident[]) {
         if (raw?.[id] === 0 || raw?.[id] === 1) this.choices[id] = raw[id];
       }
@@ -28,6 +28,11 @@ export class Encounters {
     const choice = this.choices[id];
     return choice === undefined ? undefined : personas[id].choices[choice];
   }
+  recall(id: Resident) {
+    const choice = this.choices[id];
+    if (choice === undefined) return;
+    return personas[id].choices[choice] + ' · “' + personas[id].outcomes[choice] + '”';
+  }
   choose(id: Resident, choice: Ending) {
     this.choices[id] = choice;
     this.write();
@@ -39,8 +44,8 @@ export class Encounters {
   }
   private write() {
     try {
-      if (!this.count) localStorage.removeItem(key);
-      else localStorage.setItem(key, JSON.stringify(this.choices));
+      if (!this.count) (this.storage ?? localStorage).removeItem(key);
+      else (this.storage ?? localStorage).setItem(key, JSON.stringify(this.choices));
       this.saved = true;
     } catch {
       this.saved = false;
