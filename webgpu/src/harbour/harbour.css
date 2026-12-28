@@ -423,7 +423,8 @@ body:has([data-photo]) .quay {
   .quay form { position: static; }
 }
 @media(min-width:768px) and (max-width:1220px) and (min-height:521px) and (orientation:landscape) {
-  .quay.quay-duet:not(.compact) { width:min(25vw, 300px); }
+  /* Keep the speaker beside the tablet panel, including the cinema finale. */
+  .quay:is(.festival,.conversation):not(.compact) { width:clamp(236px, 25vw, 300px); }
 }
 @media(max-height:520px) and (orientation:landscape) {
   .quay.quay-duet:not(.compact) { width:min(300px,31vw); font-size:13px; }

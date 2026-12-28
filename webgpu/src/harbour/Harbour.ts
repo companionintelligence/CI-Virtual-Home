@@ -482,8 +482,26 @@ export class Harbour {
       if (this.sending === controller) {
         this.sending = undefined;
         this.draw();
+        this.revealReply();
       }
     }
+  }
+  // Scroll only the conversation. On short screens a sticky composer can
+  // cover the reply, and a long question can fill the entire reading area.
+  private revealReply() {
+    if (this.disposed || this.compact || this.tab !== 'Talk' || this.duet) return;
+    const text = this.output.firstChild;
+    if (!(text instanceof Text)) return;
+    const reply = document.createRange();
+    reply.selectNodeContents(text);
+    if (this.answered) reply.setStart(text, Math.max(0, text.data.lastIndexOf(this.previousLine)));
+    const bounds = reply.getBoundingClientRect();
+    const top = this.head.getBoundingClientRect().bottom + 8;
+    const bottom = Math.min(this.card.getBoundingClientRect().bottom, this.editor.getBoundingClientRect().top) - 8;
+    // Leave as much of the question in view as possible. For long replies,
+    // start with the speaker's name, keeping keyboard focus where it was.
+    if (bounds.bottom > bottom || bounds.top < top)
+      this.card.scrollTop += Math.min(bounds.top - top, Math.max(0, bounds.bottom - bottom));
   }
   private draw() {
     if (this.disposed) return;
