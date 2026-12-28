@@ -282,6 +282,18 @@ export function buildMarketLane(h: Build, city: boolean) {
       box(ivory, -0.26, 1.09, -3.49, 0.142, 0.006, 0.209);
       box(blue, -0.26, 1.096, -3.414, 0.106, 0.002, 0.021);
       for (let k = 0; k < 4; k++) box(beam, -0.26, 1.096, -3.46 - 0.021 * k, 0.09, 0.002, 0.005);
+      // Felix leaves the photograph face down. The studio stamp is a gull.
+      // Keep the ticket and the sealed letter clear of the record rack.
+      box(blue, -0.56, 1.09, -3.57, 0.342, 0.31, 0.019);
+      box(teal, -0.56, 1.31, -3.558, 0.341, 0.063, 0.005);
+      rod(charcoal, [-0.509, 1.31, -3.59], [-0.509, 1.31, -3.58], 0.149);
+      box(beam, -0.56, 1.09, -3.6, 0.33, 0.046, 0.085);
+      box(paper, -0.564, 1.094, -3.55, 0.218, 0.15, 0.008);
+      box(gold, -0.564, 1.092, -3.534, 0.302, 0.025, 0.025);
+      for (const s of [-1, 1]) {
+        rod(blue, [-0.56, 1.17, -3.544], [-0.56 + s * 0.035, 1.203, -3.544], 0.007);
+        rod(blue, [-0.56 + s * 0.035, 1.203, -3.544], [-0.56 + s * 0.073, 1.19, -3.544], 0.007, 0.001);
+      }
     });
   }
   function boatShed() {
@@ -392,6 +404,28 @@ export function buildMarketLane(h: Build, city: boolean) {
     }
     bench(0, -3.8, 3.08, 1.12, 0.87, timber);
     for (let i = -2; i <= 2; i++) if (i !== 0) plant(i * 0.55, 0.87, -3.86 + rnd() * 0.26, 0.126 + rnd() * 0.068);
+    // Hugo's rosemary, beside the working lamp. Slender, opposite pairs of leaves.
+    b.place([0.298, 0.87, -3.518], 0, () => {
+      post(blue, 0, 0, 0, 0.085, 0.173, 0.122);
+      post(blue, 0, 0.146, 0, 0.129, 0.042);
+      post(gold, 0, 0.153, 0, 0.131, 0.009);
+      post(soil, 0, 0.188, 0, 0.112, 0.003);
+      for (let k = -2; k <= 2; k++) {
+        const height = 0.387 - 0.05 * Math.abs(k);
+        const stem = (t: number): Vec3 => [0.063 * t * k, 0.19 + height * t, Math.sin(k * 4) * 0.073 * t];
+        rod(beam, stem(0), stem(1), 0.006, 0.002);
+        for (let j = 0; j < 9; j++) {
+          const [x, y, z] = stem(0.12 + j * 0.102);
+          for (const s of [-1, 1]) {
+            const w = s * (0.067 - j * 0.004);
+            panel(leaves[(j + k + 3) % 3], [
+              [x, y, z], [x + w * 0.3, y + 0.035, z + w * Math.sin(j)],
+              [x + w, y + 0.045, z + w * Math.cos(j)],
+            ]);
+          }
+        }
+      }
+    });
     for (const s of [-1, 1]) {
       rod(ivory, [s * 0.65, 0.87, -3.42], [s * 0.65, 1.22, -3.49], 0.013);
       box(paper, s * 0.65, 1.19, -3.5, 0.18, 0.092, 0.015);
@@ -496,7 +530,7 @@ export function buildMarketLane(h: Build, city: boolean) {
         }
       }
     }
-    // A tall tea urn with a tap and three cups, all within reach of the counter.
+    // A tall tea urn with a tap, flanked by the night crew's supper.
     b.lathe(
       copper,
       [0, 0.95, -3.79],
@@ -527,31 +561,28 @@ export function buildMarketLane(h: Build, city: boolean) {
     post(beam, 0, 1.5, -3.79, 0.046, 0.052);
     rod(gold, [0, 1.18, -3.64], [0, 1.18, -3.47], 0.022);
     post(gold, 0, 1.146, -3.47, 0.019, 0.11);
-    for (const x of [-0.38, 0.3, 0.515]) {
-      post(cup, x, 0.953, -3.41, 0.09, 0.018);
-      b.lathe(
-        cup,
-        [x, 0.97, -3.41],
-        [
-          [0.042, 0],
-          [0.071, 0.095],
-          [0.062, 0.095],
-          [0.045, 0.032],
-          [0, 0.028],
-        ],
-        12,
-      );
-      post(beam, x, 1.035, -3.41, 0.058, 0.004);
-      b.tube(
-        cup,
-        Array.from(
-          { length: 8 },
-          (_, i): Vec3 => [x + 0.05 + 0.053 * Math.sin((i * pi) / 7), 1.019 + 0.032 * Math.cos((i * pi) / 7), -3.41],
-        ),
-        0.008,
-        { segments: 6 },
-      );
+    // Seven nesting bowls and Hugo's eighth, already filled for Nell.
+    function bowl(x: number, y: number, z: number, glaze: Brush) {
+      b.lathe(glaze, [x, y, z], [
+        [0.059, 0], [0.059, 0.014], [0.103, 0.059], [0.129, 0.119],
+        [0.118, 0.119], [0.088, 0.055], [0, 0.026],
+      ], 14);
+      b.lathe(blue, [x, y, z], [[0.123, 0.1], [0.128, 0.11]], 14);
     }
+    for (let k = 0; k < 7; k++) bowl(0.374, 0.95 + k * 0.033, -3.5, cup);
+    box(teal, -0.337, 0.95, -3.46, 0.357, 0.009, 0.311);
+    bowl(-0.336, 0.96, -3.46, cup);
+    post(dough, -0.336, 1.049, -3.46, 0.111, 0.007);
+    for (let i = 0; i < 3; i++) {
+      const x = -0.336 + Math.cos(2.1 * i) * 0.062, z = -3.46 + Math.sin(2.1 * i) * 0.057;
+      egg(paper, [x, 1.055, z], [0.042, 0.028, 0.036]);
+      egg(leaves[1], [x, 1.081, z], [0.014, 0.003, 0.006]);
+    }
+    b.lathe(gold, [-0.538, 0.95, -3.535], [
+      [0.026, 0], [0.056, 0.023], [0.073, 0.065], [0.067, 0.065], [0.05, 0.027], [0, 0.01],
+    ], 12);
+    rod(gold, [-0.605, 1.013, -3.52], [-0.754, 1.023, -3.492], 0.01);
+    rod(beam, [-0.754, 1.023, -3.492], [-0.911, 1.023, -3.459], 0.021);
     for (const side of [-1, 1]) {
       const x = 3.46 * side;
       post(metal, x, 0.033, -1.73, 0.044, 0.79);
@@ -642,6 +673,23 @@ export function buildMarketLane(h: Build, city: boolean) {
     for (const s of [-1, 1])
       rod(s < 0 ? rust : blue, [0, 1.116, -3.61], [s * 0.056, 1.116, -3.61 + s * 0.161], 0.022, 0.002);
     post(gold, 0, 1.115, -3.61, 0.026, 0.023);
+    // Nadia's ribbon microphone and its red live switch, clear of the compass dial.
+    b.place([-0.57, 0.928, -3.612], 18, () => {
+      post(metal, 0, 0, 0, 0.114, 0.029, 0.087);
+      post(gold, 0, 0.029, 0, 0.021, 0.213);
+      post(red, 0, 0.088, 0, 0.024, 0.033);
+      rod(gold, [-0.092, 0.237, 0], [0.092, 0.237, 0], 0.012);
+      for (const s of [-1, 1]) {
+        post(gold, 0.09 * s, 0.235, 0, 0.012, 0.136);
+        rod(gold, [0.062 * s, 0.368, 0], [0.106 * s, 0.368, 0], 0.017);
+      }
+      post(metal, 0, 0.269, 0, 0.067, 0.192);
+      for (let j = 0; j < 7; j++) post(ivory, 0, 0.286 + j * 0.026, 0, 0.071, 0.01);
+      post(gold, 0, 0.461, 0, 0.066, 0.029, 0.036);
+      box(gold, 0, 0.278, 0.07, 0.019, 0.168, 0.006);
+      b.tube(charcoal, [[-0.098, 0.008, 0], [-0.23, 0.008, 0.119], [-0.42, 0.008, 0.05],
+        [-0.416, 0.008, -0.081], [-0.61, 0.008, -0.14]], 0.007, { segments: 5 });
+    });
     for (const s of [-1, 1]) rod(gold, [0.69, 1.21, -3.44], [0.69 + 0.146 * s, 0.937, -3.32], 0.014, 0.005);
     for (let i = 0; i < 4; i++) {
       const x0 = -1.57 + i * 1.058;

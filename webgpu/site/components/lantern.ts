@@ -19,7 +19,7 @@ export function invitation(ctx: Ctx): Html {
       <path d="M33 60q-12-2-5-13l4-8c1 8 11 10 5 19Z" fill="#ffcf77"/>
     </svg>
     <div><h2 class="title" id="quay-title">An invitation to Lantern Quay</h2>
-    <p>The last ferry is due. Nell has a pier full of guests and a missing lantern.</p></div>
+    <p>The last ferry is due and the pier is dark. Hear six neighbours tell their side of the story, then step into the village to help Nell.</p></div>
     ${button(at(ctx, 'village'), 'Visit the festival')}</div></section>`;
 }
 
@@ -82,13 +82,13 @@ export function villageMap(ctx:Ctx):Html {
         <path d="M238 290V173m232 110V165M238 174q106 93 232-9" stroke="#303339" fill="none" stroke-width="4"/>
         ${Array.from({length:11},(_,i)=>{const t=i/10,x=238+212*t+20*t*t,y=179+186*t-195*t*t;return html`<g class="quay-light"><circle cx="${x}" cy="${y}" r="26" fill="url(#quay-glow)"/><circle cx="${x}" cy="${y}" r="4.5" fill="#ffe297"/></g>`;})}
         ${Array.from({length:66},(_,i)=>html`<path d="M${(i*71)%740} ${392+(i*37)%135}h${12+(i*17)%56}" stroke="${i%3?'#77babb':'#ffc76e'}" stroke-width="${2+i%3}" opacity="${.18+.09*(i%5)}" stroke-linecap="round"/>`)}
-        <g transform="translate(456 449)">
+        <g transform="translate(456 449)"><g class="quay-ferry">
           <path d="M-41-20v-25h79v25M-24-45v-17h32v17" fill="#efd6a8"/><path d="M-83-27H81L57 0H-61Z" fill="#102339"/>
           <path d="M-69-12H66" stroke="#d2714d" stroke-width="6"/>
           ${[-28,-9,10,29].map(x=>html`<rect x="${x-5}" y="-40" width="10" height="9" fill="#e49a43"/>`)}
           <path d="M19-46v-36" stroke="#d5e9d5" stroke-width="3"/><path d="M19-82l25 6-25 6Z" fill="#f27153"/>
           <path d="M-41-47h84M-24-64h36" stroke="#132e38" stroke-width="4"/>
-        </g>
+        </g></g>
       </svg>
       ${lanes.map(([id,label,x,y])=>html`<a style="left:${x}%;top:${y}%" href="${festivalAt(ctx,id)}" data-campaign aria-label="Walk to the ${label.toLowerCase()}">${label}</a>`)}
     </div>

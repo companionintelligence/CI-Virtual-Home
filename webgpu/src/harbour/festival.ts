@@ -10,6 +10,7 @@ export interface Chapter {
   product: string;
   url: string;
   scene: string;
+  clue: string;
   choices: [string, string];
   after: [string, string];
 }
@@ -23,11 +24,12 @@ export const festival: readonly Chapter[] = [
     product: 'Companion Hub',
     url: 'https://ci.computer/hub',
     scene:
-      'We light the pier when the last ferry comes in. Grandad’s lantern is gone. Do we look for it quietly or put the word out?',
+      'Grandad hung his lantern here for the last ferry. My first night in charge and the hook’s bare. Who do we ask?',
+    clue: 'Rose filmed the slipway yesterday. Start with the hook on the left.',
     choices: ['Ask the family first', 'Invite the whole quay'],
     after: [
-      'I’ll keep the old photographs between us.',
-      'I’ll pin up a sketch. The family photographs stay private.',
+      'Just us, then. I’ll take Grandad’s photograph round to Rose myself.',
+      'I’ll chalk a sketch on the bakery board. The family photographs stay home.',
     ],
   },
   {
@@ -37,11 +39,12 @@ export const festival: readonly Chapter[] = [
     product: 'Companion Scan',
     url: 'https://ci.computer/scan',
     scene:
-      'I paused yesterday’s film. The hook is empty in both frames. The brass case is by the slipway in one and under a blue awning in the next. What does that tell us?',
+      'The hook’s bare in both frames. Morning, the brass case is on the slipway. Afternoon, under a blue awning. What can we say for certain?',
+    clue: 'Look at the stripes on the awning. Felix works under one just like it at the boat shed.',
     choices: ['Follow the brass case', 'Ask who stole it'],
     after: [
-      'A blue awning. The boat shed! Let’s ask Felix.',
-      'A camera can’t tell us that. Felix might recognise the case.',
+      'Exactly. The case moved. I know those stripes from the Blue Oar. Let’s find Felix.',
+      'I can’t see a single hand in either frame. Ask Felix if he recognises the case.',
     ],
   },
   {
@@ -51,11 +54,12 @@ export const festival: readonly Chapter[] = [
     product: 'Companion Memory',
     url: 'https://ci.computer/memory',
     scene:
-      'The case held a spare lens. Nell left me two notes. One is a private letter. The other is a repair ticket. Which should we read together?',
+      'The case held a spare lens. Nell left a repair ticket and a sealed letter on my bench. Which do we read?',
+    clue: 'The ticket is public. The last line says where the lamp went after the glass was fitted.',
     choices: ['Read the repair ticket', 'Request the letter'],
     after: [
-      'The ticket says “glass replaced, wick sent to Hugo.”',
-      'Nell wants to keep that letter private. The ticket sends us to Hugo.',
+      'Here, in my terrible handwriting. “New glass fitted. Lamp to Hugo for a wick.”',
+      'I promised Nell that would stay sealed. The ticket says Hugo took the lamp.',
     ],
   },
   {
@@ -65,11 +69,12 @@ export const festival: readonly Chapter[] = [
     product: 'OpenCompanion',
     url: 'https://opencompanion.org/?gallery=scenes',
     scene:
-      'Found the lamp! The old wick is too short. I’ve made two little electric lights that fit inside it. Pick the colour we’ll see across the water.',
+      'Here’s the lantern. The wick’s worn down to a thread. Two electric lights from my seed bench fit the glass. Which shall we try?',
+    clue: 'Try each light against the nursery window. Nadia can check the view from the quay.',
     choices: ['Warm amber', 'Sea green'],
     after: [
-      'Amber it is. Like a bakery window on a wet morning.',
-      'Sea green. Nell will know it’s ours even from the far jetty.',
+      'Amber, then. Like looking into Nell’s kitchen from the rain.',
+      'Sea green. First thing I’ve grown under glass that shines at night.',
     ],
   },
   {
@@ -79,11 +84,12 @@ export const festival: readonly Chapter[] = [
     product: 'Companion Compass',
     url: 'https://ci.computer/compass',
     scene:
-      'The tide covers the steps at dusk. Shall I mark the long, level market road for the procession or put a viewing point in the cinema courtyard?',
+      'High tide. The lower steps have gone. Do I mark the level market road or put out chairs in the cinema courtyard?',
+    clue: 'At high tide the steps disappear. Check where the procession can stop and still see the pier.',
     choices: ['Mark the market road', 'Choose the courtyard'],
     after: [
-      'I’ll chalk an arrow at each turn and start the walk at the bakery.',
-      'I’ll face the chairs toward the pier and leave a wide aisle.',
+      'Two chalk arrows at the bakery. One more by the turn where the stones get rough.',
+      'Chairs facing the pier. A wide aisle. And a place for Nell in the front row.',
     ],
   },
   {
@@ -92,9 +98,13 @@ export const festival: readonly Chapter[] = [
     host: 'nell',
     product: 'Companion Memory',
     url: 'https://ci.computer/memory',
-    scene: 'There’s one tray left for the night shift. Which should I put down for next year’s festival?',
+    scene: 'Last year the crew got crumbs. I’ve set a whole tray aside tonight. What goes in the book for next year?',
+    clue: 'Nell saves one tray for the night shift. Pick the treat the crew should get next year.',
     choices: ['Save the lemon buns', 'Save the oat cakes'],
-    after: ['Lemon buns. I’ll leave a tray by the radio desk.', 'Oat cakes. I’ll wrap some for the ferry crew.'],
+    after: [
+      'Lemon buns. Two extra for the deckhands who always claim they’ve eaten.',
+      'Oat cakes. I’ll use Grandad’s tin so they stay crisp on the crossing.',
+    ],
   },
   {
     stop: 'yard',
@@ -103,9 +113,13 @@ export const festival: readonly Chapter[] = [
     product: 'OpenCompanion',
     url: 'https://opencompanion.org/',
     scene:
-      'The light is ready. I have the sound of the harbour bell and the children counting down together. How should we open the broadcast?',
+      'Ten seconds to air. I’ve got three rings of the harbour bell and ten children counting down. What should the ferry hear?',
+    clue: 'The bell has a long echo. Listen for the small voice that comes in late on the countdown.',
     choices: ['Ring the bell', 'Count down together'],
-    after: ['Three rings, then silence. Watch the screen.', 'Ten voices on the last beat. Watch the screen.'],
+    after: [
+      'Three rings. Now leave a gap for the ferry to answer.',
+      'Ten to one. That little voice missed the cue. I’m keeping it.',
+    ],
   },
   {
     stop: 'screen',
@@ -113,7 +127,8 @@ export const festival: readonly Chapter[] = [
     host: 'rose',
     product: 'Companion Hub',
     url: 'https://ci.computer/hub',
-    scene: 'The light is in the window. What should we leave the next person who comes here?',
+    scene: 'Look at the edge of the film. That’s Grandad waving. Shall I draw a postcard of the pier for visitors or end the show here?',
+    clue: 'The film stays with Nell either way. The postcard can invite a friend to start their own story.',
     choices: ['A festival postcard', 'A private family ending'],
     after: [
       'The postcard carries a link to the start of the story. Your choices stay here.',
@@ -170,10 +185,13 @@ export class Festival {
         this.current.after[a[7]!]
       );
     const lead: Record<number, string> = {
-      1: a[0] ? 'Nell’s sketch brought everyone over. ' : 'I’ll show you the film here in private. ',
-      3: a[2] ? 'Thanks for leaving Nell’s letter closed. ' : 'Felix sent you with the ticket. ',
-      5: a[4] ? 'Nadia is saving you a seat. ' : 'Nadia’s arrows lead right to my door. ',
-      6: 'I can see your ' + this.colour + ' light. ',
+      1: a[0] ? 'Nell’s sketch drew a crowd. ' : 'Just us in here, as promised. ',
+      2: a[1] ? 'A thief? Steady on. ' : 'You followed the stripes. ',
+      3: a[2] ? 'Nell’s letter can wait. ' : 'I see you got the ticket. ',
+      4: a[3] ? 'I can see that green from here. ' : 'Amber shows up well at dusk. ',
+      5: a[4] ? 'Nadia saved me a seat. ' : 'Nadia’s arrows lead right to my door. ',
+      6: a[5] ? 'Oat crumbs on the mic! ' : 'Lemon sugar on my faders! ',
+      7: a[6] ? 'One voice still counting. ' : 'Hold that last ring. ',
     };
     return (lead[this.next] ?? '') + this.current.scene;
   }

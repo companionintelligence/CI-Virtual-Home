@@ -120,13 +120,17 @@ h3 { font-size: 1.12rem; line-height: 1.28; font-weight: 600; letter-spacing: -.
 .bar-more { display: none; position: relative; }
 .bar-more summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
 .bar-more summary::-webkit-details-marker { display: none; }
-.bar-more nav { position: absolute; right: 0; top: calc(100% + 12px); min-width: 220px; background: var(--vh-porcelain); border: 1px solid var(--vh-line); border-radius: var(--radius-card); box-shadow: var(--vh-plinth); padding: 8px; }
+.bar-more nav { position: absolute; right: 0; top: calc(100% + 12px); min-width: 220px; max-height: calc(100dvh - 116px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; background: var(--vh-porcelain); border: 1px solid var(--vh-line); border-radius: var(--radius-card); box-shadow: var(--vh-plinth); padding: 8px; }
 .bar-item { display: flex; align-items: center; min-height: 48px; padding-inline: 16px; font-weight: 600; color: var(--vh-ink); text-decoration: none; border-radius: 3px; }
 .bar-item + .bar-item { border-top: 1px solid var(--vh-line); }
 @media (hover: hover) { .bar-link:hover::after { transform: none; } .bar-item:hover { background: var(--vh-mint-white); } .bar-site:hover { text-decoration: underline; } }
-@media (max-width: 1380px) { .long { display: none; } .short { display: inline; } }
-@media (max-width: 1180px) { .bar-link { padding-inline: 9px; } } @media (max-width: 1080px) { .bar-site { display: none; } }
-@media (max-width: 930px) {
+@media (min-width: 540px) and (max-height: 580px) {
+  .bar-more nav { display: grid; grid-template-columns: 1fr 1fr; width: min(472px, 90vw); gap: 0 8px; }
+  .bar-more .bar-item { padding-inline: 10px; min-height: 46px; font-size: .9rem; }
+}
+@media (max-width: 1460px) { .long { display: none; } .short { display: inline; } }
+@media (max-width: 1260px) { .bar-link { padding-inline: 9px; } } @media (max-width: 1160px) { .bar-site { display: none; } }
+@media (max-width: 1010px) {
   .bar-nav, .bar-site { display: none; } .bar-more { display: block; flex: none; } .bar-ways { flex: 1 1 0; min-width: 0; gap: 0 8px; }
   .bar-in { gap: 8px; min-height: 60px; } .bar-brand img { height: 32px; } .bar .btn { padding-inline: 13px; font-size: .8rem; }
   html { scroll-padding-top: 76px; }

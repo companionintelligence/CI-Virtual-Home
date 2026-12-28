@@ -16,7 +16,7 @@ import type { Picture } from '../data/pictures.ts';
 import { icon, mark, sprite } from './icons.ts';
 import { button, house } from './ui.ts';
 
-export type Place = 'homes' | 'people' | 'county' | 'apps' | 'offices' | '';
+export type Place = 'homes' | 'village' | 'people' | 'county' | 'apps' | 'offices' | '';
 export interface Page {
   /** The page's address without a leading slash or `.html`: '' for the front page. */ path: string;
   title: string; description: string;
@@ -45,7 +45,7 @@ const ticker = (page: Page): Html => {
 };
 
 function header(ctx: Ctx, place: Place): Html {
-  const nav: [string, string, Place][] = [['Homes', '#homes', 'homes'], ['People', 'people', 'people'], ['County', 'county', 'county'], ['Apps', 'apps', 'apps'], ...(OFFICES_PUBLIC ? [['Offices', 'workplace', 'offices'] as [string, string, Place]] : [])];
+  const nav: [string, string, Place][] = [['Homes', '#homes', 'homes'], ['Village', 'village', 'village'], ['People', 'people', 'people'], ['County', 'county', 'county'], ['Apps', 'apps', 'apps'], ...(OFFICES_PUBLIC ? [['Offices', 'workplace', 'offices'] as [string, string, Place]] : [])];
   const inside = (cls: string): Html => html`${nav.map(([label, path, id]) =>
     html`<a class="${cls}" href="${at(ctx, path)}" data-campaign${id === place && raw(' aria-current="true"')}>${label}</a>`)}<a class="${cls}" href="${links.docs}" target="_blank" rel="noopener">Docs</a>`;
   return html`<header class="bar"><div class="bar-in">

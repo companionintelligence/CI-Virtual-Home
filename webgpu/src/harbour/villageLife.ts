@@ -1,64 +1,83 @@
 import { HarbourLife, converse, type Resident, type Memory, type DialogueOptions } from '@opencompanion/harbour';
 import { type Festival, type Stop } from './festival';
+import { personas } from './personas';
 
 export const visits = {
   nell: {
-    welcome: 'One tray left before the boat comes in. What should we send down to the night crew?',
+    welcome: 'One tray left. Have a taste while it’s hot. Would you take a lemon bun on a crossing?',
     stop: 'bakery',
     name: 'Last Crumb',
-    work: 'Nell is preparing a tray for the night shift at Last Crumb.',
+    work: 'Nell bakes lemon buns and oat cakes at Last Crumb. Hugo always saves her a seat.',
     ask: 'What is baking?',
     question: 'What would you bake for the ferry crew at Last Crumb, and why?',
+    answer: 'Lemon buns for the crew. Oat cakes travel better, but a warm bun makes the whole cabin smell like home.',
+    why: 'On my first night here I missed supper. Hugo waited on the pier with a bowl of soup and two spoons.',
+    topic: /\b(bak(?:e|ed|ing)|buns?|oat cakes?|tray|supper|lemon)\b/i,
     product: 'Memory',
     url: 'https://ci.computer/memory',
   },
   rose: {
-    welcome: 'Look at the hook on the left. Now follow the case. What do you see?',
+    welcome: 'Look at the hook on the left. Same hook, same tide mark. Now watch the brass case.',
     stop: 'studio',
     name: 'Film studio',
-    work: 'Rose keeps the harbour film archive and compares two views of the slipway.',
+    work: 'Rose lines up two film frames by the same hook on the slipway. She can see no hands in either.',
     ask: 'How do you compare?',
     question: 'How do you compare two frames of film without guessing who did what?',
+    answer: 'Line up the hooks. The brass case goes from the slipway to the blue awning. Neither frame shows who moved it.',
+    why: 'Nell once asked me to stop the projector. She’d spotted a familiar hand I was about to crop out.',
+    topic: /\b(frames?|compare|slipway|awning|case|hook|moved|stole)\b/i,
     product: 'Scan',
     url: 'https://ci.computer/scan',
   },
   felix: {
-    welcome: 'Two notes and only one of them is ours to read. Want to take a look?',
+    welcome: 'Two notes on the bench. The one with the oil stain is ours to read. Want a look?',
     stop: 'shed',
     name: 'The Blue Oar',
-    work: 'Felix is helping at the Blue Oar boat shed. His workbench holds a repair ticket and a sealed letter. The letter is private.',
+    work: 'At the Blue Oar, Felix keeps a public repair ticket for a lantern lens and a private sealed letter.',
     ask: 'Which note is public?',
     question: 'Which note can we read at the Blue Oar and which should we leave alone?',
+    answer: 'The repair ticket is ours to read. I’d leave Nell’s letter sealed. Even the steam from my kettle makes me nervous.',
+    why: 'Rose taught me to look for the stamp on the back of a picture. Sometimes you can find its owner that way.',
+    topic: /\b(letter|sealed|repair|ticket|envelope|papers?|public note)\b/i,
     product: 'Memory',
     url: 'https://ci.computer/memory',
   },
   hugo: {
-    welcome: 'I’ve got two lights and one window. Which colour would you look for from the water?',
+    welcome: 'I’ve grown two lights under glass. Which one catches your eye from the water?',
     stop: 'garden',
     name: 'Glass Garden',
-    work: 'Hugo is testing amber and sea green lights at his nursery, the Glass Garden.',
+    work: 'Hugo tests amber and sea green lights at the Glass Garden. Nadia checks the view from a bench.',
     ask: 'Which light and why?',
     question: 'Which of your two lights would you put in the Glass Garden window and why?',
+    answer: 'I’d go for amber. Sea green looks lovely, but in this window it’s competing with half an acre of leaves.',
+    why: 'Nadia sat me on the low bench. From down there the rosemary was getting a better view than the audience.',
+    topic: /\b(lights?|colou?rs?|amber|sea green|window|nursery)\b/i,
     product: 'OpenCompanion',
     url: 'https://opencompanion.org/?gallery=scenes',
   },
   nadia: {
-    welcome: 'The tide is coming over the steps. Let’s find a way through for everyone.',
+    welcome: 'The tide just took another step. Walk the route with me once before we announce it.',
     stop: 'charts',
     name: 'Tide & Sound',
-    work: 'Nadia plans a step-free route at Tide & Sound. The tide covers the quay steps. The market road is level.',
+    work: 'Nadia checks the route for Liv’s broadcast. High tide covers the steps. The market road is level.',
     ask: 'A step-free route?',
     question: 'How would you guide a wheelchair user past the steps at high tide in this story?',
+    answer: 'Take the level market road from the bakery. Two turns. I’ll check the width by the stalls before Liv reads it out.',
+    why: 'Liv can correct a bulletin in ten seconds. Getting everyone back up a flooded lane takes rather longer.',
+    topic: /\b(routes?|level|steps?|wheelchair|high tide|road|courtyard|path)\b/i,
     product: 'Compass',
     url: 'https://ci.computer/compass',
   },
   liv: {
-    welcome: 'Ten seconds to air. Shall we start with the bell or the voices?',
+    welcome: 'Ten seconds. One microphone. Want to hear how the children did on their first take?',
     stop: 'yard',
     name: 'Broadcast yard',
-    work: 'Liv has two recordings for the radio opening, the harbour bell and a children’s countdown.',
+    work: 'Liv can open with the harbour bell or a children’s countdown. Felix lent her first record.',
     ask: 'Open the show',
     question: 'Improvise your opening line for our ferry broadcast. Which recording would you use?',
+    answer: '“Last ferry, can you hear us? Ten little voices have been waiting all day for you.” Then straight into the countdown.',
+    why: 'Felix taped my first show. I’ve still got the bit where I forgot my own name. The kids deserve a first too.',
+    topic: /\b(opening|play first|recordings?|radio|air|broadcast|countdown|children|bell)\b/i,
     product: 'Hub',
     url: 'https://ci.computer/hub',
   },
@@ -71,6 +90,9 @@ export const visits = {
     work: string;
     ask: string;
     question: string;
+    answer: string;
+    why: string;
+    topic: RegExp;
     product: string;
     url: string;
   }
@@ -78,19 +100,44 @@ export const visits = {
 
 // These are shared story beats. No branch value, private note or guessed outcome is interpolated.
 const scenes = [
-  'At the market Nell is looking for Grandad’s missing lantern before the ferry comes in.',
+  'Nell’s first night in charge of the pier. Grandad’s lantern is missing. Rose filmed the slipway yesterday.',
   'At the film studio Rose sees a brass case on the slipway and then under a blue awning. Nobody is seen moving it.',
-  'At the boat shed Felix recognises the brass lens case. Only the repair ticket is public.',
+  'At the boat shed Felix recognises the brass lens case. The ticket says Hugo took the lamp for a wick.',
   'At the nursery Hugo has the missing lantern. Its wick is too short. Two electric lights fit.',
   'At Tide & Sound Nadia needs a viewing point while the tide covers the steps.',
   'Nell is saving a tray of lemon buns or oat cakes for the night shift at the bakery.',
-  'Liv is rehearsing the opening broadcast in the yard.',
-  'Rose is screening the ferry film at the woodland cinema. The pier is lit.',
+  'Liv has ten seconds to fill. She can open with the harbour bell or the children counting down.',
+  'Rose spots Grandad waving at the edge of the film. The family keeps the film, even if a postcard is shared.',
   'The ferry answered the light. The festival has finished.',
 ];
 export function briefing(id: Resident, trail?: Festival) {
   const current = trail ? scenes[trail.next] : 'The first stop is Nell’s market.';
-  return 'Last Ferry festival at Lantern Quay. ' + visits[id].work + ' ' + current;
+  return 'Last Ferry festival at Lantern Quay. ' + visits[id].work + ' ' + personas[id].motive + ' ' + current;
+}
+
+// The work starter also works outside a visit. At a workplace, accept the same question
+// in the visitor's own words. Leave personal memories and attributed news to the SDK.
+function written(id: Resident, text: string, trail?: Festival, venue?: string) {
+  const visit = visits[id];
+  if (text === visit.question) return visit.answer;
+  if (
+    /\b(remember|memory|my name|last time|last visit|what did I|told you|call me|i prefer|heard|news|gossip|rumou?rs?|happened)\b/i.test(
+      text
+    )
+  )
+    return;
+  if (/\b(clue|hint)\b/i.test(text) && (trail || /\bfestival\b/i.test(text))) {
+    if (!trail) return 'Nell is missing a lantern. Ask her about the empty hook at the market.';
+    return trail.done ? 'The ferry answered. Rose keeps the film at the woodland cinema.' : trail.current.clue;
+  }
+  if (!venue) return;
+  if (/^(why|how come|why does (that|this|it) matter( to you)?|what matters to you)[?!.]*$/i.test(text)) return visit.why;
+  if (visit.topic.test(text)) return visit.answer;
+  if (/\babout yourself\b/i.test(text)) return personas[id].quote;
+  if (/\b(where|working|doing|busy|today|plans?|shift)\b/i.test(text)) {
+    const work = trail && !trail.done && trail.current.host === id ? trail.current.scene : visit.welcome;
+    return 'I’m with you at ' + venue + '. ' + work;
+  }
 }
 
 // Use the SDK's normal turn, consent, memory and cancellation path. One
@@ -103,21 +150,9 @@ export class VillageLife extends HarbourLife {
     return this.active?.id === id ? [this.active.fact, ...saved] : saved;
   }
   chat(id: Resident, text: string, options: DialogueOptions, trail?: Festival, venue?: string) {
-    if (
-      venue &&
-      !options.hosted &&
-      !options.endpoint &&
-      /\b(where|working|doing|busy|today|plans?|shift)\b/i.test(text) &&
-      !/\b(remember|memory|my name|last time|last visit|what did I|told you|call me|i prefer|heard|news|gossip)\b/i.test(
-        text
-      )
-    ) {
+    const answer = !options.hosted && !options.endpoint && written(id, text.trim(), trail, venue);
+    if (answer) {
       options.signal?.throwIfAborted();
-      const answer =
-        'I’m with you at ' +
-        venue +
-        '. ' +
-        (trail && trail.current.host === id ? trail.current.scene : visits[id].welcome);
       this.recordTurn(id, text, answer);
       return Promise.resolve({ source: 'local' as const, text: answer });
     }

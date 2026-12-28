@@ -3,12 +3,14 @@ import { at, tour, type Ctx } from '../context.ts';
 import { html, type Html } from '../html.ts';
 import { closing, pageLd, titleOf, type Page } from '../components/layout.ts';
 import { festivalAt, villageMap } from '../components/lantern.ts';
+import { icon } from '../components/icons.ts';
 import { button, fictional, homeAlt, homePicture } from '../components/ui.ts';
 import { officePicture } from '../components/office.ts';
 import { homeById } from '../data/homes.ts';
 import { actOf } from '../data/acts.ts';
 import { offices } from '../data/directory.ts';
 import { links } from '../data/links.ts';
+import { personas } from '../../src/harbour/personas.ts';
 const PREVIEW = {src:'lantern-quay.jpg', alt:'Lantern Quay at sunset. A ferry crosses the beam from the lighthouse.'};
 import { OFFICES_PUBLIC } from '../data/status.ts';
 
@@ -38,20 +40,34 @@ function neighbours(ctx:Ctx):Html {
   </div></section>`;
 }
 
-const callers = [
-  ['nell','Nell','Last Crumb','Plan a midnight delivery for the ferry crew.'],
-  ['rose','Rose','Film studio','Compare two frames of film with the village archivist.'],
-  ['felix','Felix','The Blue Oar','Sort the repair ticket from a private letter.'],
-  ['hugo','Hugo','Glass Garden','Choose a light that will stand out across the water.'],
-  ['nadia','Nadia','Tide & Sound','Find a level route around the flooded steps.'],
-  ['liv','Liv','Broadcast yard','Ask the radio host to improvise an opening line.'],
-] as const;
+const callers = {
+  nell: ['Nell','Last Crumb'], hugo: ['Hugo','Glass Garden'], nadia: ['Nadia','Tide & Sound'],
+  liv: ['Liv','Broadcast yard'], felix: ['Felix','The Blue Oar'], rose: ['Rose','Film studio'],
+} as const satisfies Record<keyof typeof personas, readonly [string, string]>;
+const residents = Object.keys(callers) as (keyof typeof callers)[];
+const visit = (ctx:Ctx, id:keyof typeof callers) => at(ctx,'tour?harbour=village#meet-'+id);
+function portrait(ctx:Ctx, id:keyof typeof callers):Html {
+  return html`<img src="${at(ctx,'quay/'+id+'.webp')}" width="480" height="480" loading="lazy" decoding="async" alt="">`;
+}
+function castCard(ctx:Ctx, id:keyof typeof callers):Html {
+  const [name,place] = callers[id], person = personas[id];
+  return html`<li>
+    <div class="quay-portrait"><div><p class="eyebrow">${place}</p><h3>${name}</h3><p>${person.role}</p></div>${portrait(ctx,id)}</div>
+    <blockquote>“${person.quote}”</blockquote>
+    <p>${person.motive}</p>
+    <div class="quay-hear">
+      <button type="button" hidden data-quay-voice="${at(ctx,'quay/'+id+'-quote.m4a')}" aria-pressed="false" aria-label="${'Hear '+name}">Hear ${name}</button>
+      ${button(visit(ctx,id),'Visit '+name,{look:'link'})}
+    </div>
+    <span class="quay-voice-note" role="status"></span>
+  </li>`;
+}
 const tools = [
-  ['Companion Hub',links.hub,'Nell needs help from the neighbours before she opens the Last Crumb bakery.'],
-  ['Companion Scan',links.scan,'Rose has two views of the slipway. What changed between them?'],
-  ['Companion Memory',links.memory,'Felix has a repair ticket and a private letter. Which one should he open?'],
-  ['Companion Compass',links.compass,'Meet Nadia at Tide & Sound to plan a way around the flooded steps.'],
-  ['OpenCompanion','https://opencompanion.org/?gallery=scenes','Meet other characters and step into their stories.'],
+  ['Companion Hub',links.hub,'nell','Who needs the invitation? Help Nell decide whether to ask the family or the whole quay.'],
+  ['Companion Scan',links.scan,'rose','Compare two views of the slipway with Rose. Find the brass case in each frame.'],
+  ['Companion Memory',links.memory,'felix','Leave Felix a note for your next visit. Open Memory to review it or ask him to forget it.'],
+  ['Companion Compass',links.compass,'nadia','Walk down to Tide & Sound. Ask Nadia about a level route to the pier when the steps flood.'],
+  ['OpenCompanion','https://opencompanion.org/?gallery=scenes','liv','Listen to Liv and Felix settle a debt from her first radio show. Decide who takes the microphone.'],
 ] as const;
 
 export function villagePage(ctx:Ctx):Page {
@@ -62,8 +78,9 @@ export function villagePage(ctx:Ctx):Page {
       <p class="eyebrow">The last ferry festival</p>
       <h1 class="display" id="quay-name">${name}</h1>
       <p class="quay-pitch">The whole village is waiting for the light on the pier. Grandad’s lantern is missing.</p>
-      <p>Should Nell ask the family first or put the word out across the quay? The clues start at the market and lead all the way to Rose’s outdoor cinema.</p>
+      <p>Should Nell ask the family first or tell the whole quay? Follow the clues from the market to an outdoor cinema in this village by Companion Intelligence.</p>
       <div class="actions">${button(festivalAt(ctx),'Join Nell in 3D',{icon:'cube'})}${button(at(ctx,'tour?harbour=village'),'Explore the harbour',{look:'link'})}</div>
+      <a class="quay-sampler" href="#neighbours"><span>${residents.slice(0,3).map(id=>portrait(ctx,id))}</span>Hear the neighbours</a>
       ${fictional()}
     </div>
     ${villageMap(ctx)}
@@ -72,6 +89,7 @@ export function villagePage(ctx:Ctx):Page {
     <div><p class="eyebrow">Eight chapters · Six neighbours</p>
       <h2 class="title" id="night-title">What will the ferry see?</h2>
       <p class="lede">Your choices shape the light in the window, the route people take and the sound that carries over the water.</p>
+      <div class="quay-trailer">${button(at(ctx,'quay/lantern-quay.mp4'),'Watch the cast · 32s',{look:'secondary',icon:'play',campaign:false})}</div>
       <p class="quay-note">This browser remembers your choices when storage is available. Choose a postcard ending to download a keepsake and copy an invitation.</p>
     </div>
     <ol>
@@ -80,23 +98,31 @@ export function villagePage(ctx:Ctx):Page {
       <li><h3>Ten seconds on air</h3><p>Liv has a recording of the harbour bell and one of the children counting down. Choose what the ferry crew will hear.</p></li>
     </ol>
   </div></section>
+  <dialog class="quay-screen" aria-label="Lantern Quay cast preview">
+    <button type="button" class="player-close" data-close aria-label="Close">${icon('close')}</button>
+    <video controls playsinline preload="none" width="1280" height="720" aria-label="Six neighbours introduce themselves with captions"></video>
+    <div>${button(festivalAt(ctx),'Start the story in 3D',{icon:'cube'})}
+    <button type="button" data-close>Back to the guide</button></div>
+  </dialog>
   <section class="quay-cast section" aria-labelledby="cast-title" id="neighbours"><div class="wrap">
-    <p class="eyebrow">A visit of your own</p>
+    <p class="eyebrow">Voices of Lantern Quay</p>
     <h2 id="cast-title" class="title">Who would you like to meet?</h2>
-    <p class="lede">Go straight to a neighbour’s workplace. Ask a question or pick a conversation starter.</p>
+    <p class="lede">Listen to a neighbour, then visit their workplace in 3D. Join two friends in conversation and choose how their story ends.</p>
+    <p class="quay-note">The voices are synthetic. Each scene has captions, and this browser can remember your choice. You can erase it in Memory.</p>
+    <ul>${residents.map(id=>castCard(ctx,id))}</ul>
     <p class="quay-note">Written replies are available by default. Choose <strong>Use live AI</strong> to send your question, that neighbour’s notes, recent chat and story context to OpenCompanion. You can disconnect at any time.</p>
-    <ul>${callers.map(([id,name,place,story])=>html`<li><p class="eyebrow">${place}</p><h3>${name}</h3><p>${story}</p>${button(at(ctx,'tour?harbour=village#meet-'+id),'Visit '+name,{look:'link'})}</li>`)}</ul>
   </div></section>
-  ${neighbours(ctx)}
   <section class="quay-tools section" aria-labelledby="tools-title"><div class="wrap">
-    <p class="eyebrow">From the story</p>
-    <h2 id="tools-title" class="title">The real apps behind the festival</h2>
-    <p class="lede">The village uses fictional clues. You can play without sharing a photograph, a scan or a family letter.</p>
-    <ul>${tools.map(([label,url,line])=>html`<li>${button(url,label,{look:'link'})}<p>${line}</p></li>`)}</ul>
+    <p class="eyebrow">Companion Intelligence</p>
+    <h2 id="tools-title" class="title">From the quay to your home</h2>
+    <p class="lede">Try an idea in the village, then explore the real app. The scenes use fictional clues. Your photos, scans and family letters can stay at home.</p>
+    <ul>${tools.map(([label,url,id,line])=>html`<li>${button(url,label,{look:'link'})}<p>${line}</p>
+      ${button(id==='nell'?festivalAt(ctx):visit(ctx,id),'Join '+callers[id][0],{look:'secondary',small:true})}</li>`)}</ul>
     <div class="actions">${button(festivalAt(ctx),'Join the festival')}${button(at(ctx,'tour?harbour=city'),'Visit the city harbour',{look:'link'})}</div>
   </div></section>
+  ${neighbours(ctx)}
   ${coreBand(ctx, { title: 'A closer look at Companion Core', picture: 'chalk' })}
   ${closing({body:'Take a 3D tour, then explore the software the families use.'})}`;
-  return {path,title,description,place:'',preview:PREVIEW,body,styles:['site/styles/village.css'],ld:pageLd(path,title,description,PREVIEW.src,name),
+  return {path,title,description,place:'village',preview:PREVIEW,body,styles:['site/styles/village.css'],ld:pageLd(path,title,description,PREVIEW.src,name),
     fine:['fictional-family',...(OFFICES_PUBLIC?['fictional-company']:[])]};
 }

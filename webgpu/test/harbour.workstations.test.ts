@@ -1,0 +1,35 @@
+import { expect, it } from 'vitest';
+import { Group, Mesh } from 'three/webgpu';
+import { createHarbourCast } from '@opencompanion/harbour';
+import { stops } from '../src/harbour/layout';
+import { furnishStation } from '../src/harbour/workstations';
+
+it.each(['studio', 'yard'] as const)('keeps the %s equipment on the existing footprint and clears it for handoffs', place => {
+  const parent = new Group(), cast = createHarbourCast(parent, './opencompanion');
+  const [x, y, z] = stops[place];
+  const bench = cast.bench('reel', { x, y, z, yaw: 0 });
+  const station = furnishStation(parent, place, bench);
+  const cart = parent.children.find(item => item instanceof Mesh) as Mesh;
+  expect(cart.position.toArray()).toEqual([x, y, z]);
+  const { geometry } = cart;
+  geometry.computeBoundingBox();
+  const box = geometry.boundingBox!;
+  expect(box.min.x).toBeGreaterThanOrEqual(-0.27);
+  expect(box.max.x).toBeLessThanOrEqual(0.27);
+  expect(box.min.z).toBeGreaterThanOrEqual(-0.18);
+  expect(box.max.z).toBeLessThanOrEqual(0.18);
+  expect(box.min.y).toBeCloseTo(0);
+  expect(box.max.y).toBeLessThan(1.3);
+  expect(geometry.index!.count / 3).toBeLessThan(2100);
+  expect(cart.visible).toBe(true);
+  expect(bench.root.visible).toBe(false);
+  station.exchange(true);
+  expect(bench.root.visible).toBe(true);
+  expect(cart.visible).toBe(false);
+  station.exchange(false);
+  expect(bench.root.visible).toBe(false);
+  expect(cart.visible).toBe(true);
+  station.dispose();
+  cast.dispose();
+  expect(parent.children).toHaveLength(0);
+});

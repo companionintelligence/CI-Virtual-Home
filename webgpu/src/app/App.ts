@@ -279,7 +279,7 @@ export class App implements Disposable {
     if (quay && address?.people !== false) {
       const { Harbour } = await import('../harbour/Harbour');
       if (turn !== this.turn) return;
-      this.harbour = new Harbour(session, this.engine, quay);
+      this.harbour = new Harbour(session, this.engine, quay, this.hud?.toy);
       if (!within && view.mode === 'whole' && !session.immersive) this.harbour.arrive();
     }
     if (calm()) this.tour?.present();

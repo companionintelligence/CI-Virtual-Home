@@ -9,6 +9,9 @@ import {
   type Resident,
 } from '@opencompanion/harbour';
 import { VillageLife } from './villageLife';
+import { dressResident } from './wardrobe';
+import { furnishStation } from './workstations';
+import { manner, performanceFor, speechCue } from './performance';
 import type { Group } from 'three/webgpu';
 import type { HomeSession } from '../app/HomeSession';
 import type { Way } from '../navigation/Ways';
@@ -24,7 +27,9 @@ interface Walker {
   speed: number;
   walk?: { way: Way; progress: number };
   target?: Vec3;
+  perform?: ReturnType<typeof performanceFor>;
 }
+type Mark = { id: Resident; target: Vec3 };
 interface Exchange {
   pair: [Resident, Resident];
   bench: HarbourBench;
@@ -84,36 +89,62 @@ export class Residents {
   readonly life = new VillageLife();
   private readonly cast: HarbourCast;
   private readonly benches = new Map<Place, HarbourBench>();
+  private readonly stations = new Map<Place, ReturnType<typeof furnishStation>>();
   readonly people = new Map<Resident, Walker>();
   private readonly failed = new Set<Resident>();
   private readonly unpick: () => void;
   private stopped = false;
   private gossipAt = 0;
-  private speaking?: { id: Resident; until: number };
+  private speaking?: ReturnType<typeof speechCue>;
   private meetingUntil = 0;
   private meeting?: [Resident, Resident, Place];
   private elapsed = 0;
   private lastHour: number;
   private opening = true;
-  private guide?: { id: Resident; target: Vec3 };
+  private readonly wardrobe: (() => void)[] = [];
+  private guide?: Mark;
+  private guest?: Mark;
+
   guideTo(id?: Resident, at?: Vec3) {
-    if (this.guide) this.people.get(this.guide.id)!.target = undefined;
+    this.partner();
+    if (this.guide) this.release(this.guide);
     this.guide = undefined;
     if (!id || !at || this.exchange) return;
     const target = this.session.nav.site?.space.landing(at, 1.35);
     if (!target) return;
-    this.people.get(id)!.target = undefined;
+    this.guide = { id, target };
+    this.stage(this.guide);
+  }
+  /** A guest takes the other side of the same counter or workbench. */
+  partner(id?: Resident) {
+    if (this.guest) this.release(this.guest);
+    this.guest = undefined;
+    if (!id || !this.guide || id === this.guide.id || this.exchange) return;
+    const [x, y, z] = this.guide.target;
+    const target = this.session.nav.site?.space.landing([x + (x < -56 ? -0.94 : 1.66), y, z], 0.4);
+    if (!target || distance(target, this.guide.target) < 0.68) return;
+    this.guest = { id, target };
+    this.stage(this.guest);
+  }
+  private release({ id, target }: Mark) {
+    for (const p of this.people.values())
+      if (p.id === id || distance(p.feet, target) < 5) p.target = undefined;
+  }
+  private stage({ id, target }: Mark) {
+    const person = this.people.get(id)!;
+    person.target = undefined;
+    for (const p of this.people.values())
+      if (p.target && distance(p.target, target) < 1.1) p.target = undefined;
     // A chapter change cuts to the next address. Stage a distant speaker
     // with the visitor, then let them walk the last step to the workbench.
-    const person = this.people.get(id)!;
-    if (distance(person.feet, target) > 6) {
-      const approach = this.session.nav.site?.space.landing([target[0] + 0.64, target[1], target[2]], 0.28);
+    if (distance(person.feet, target) > 3.4) {
+      const direction = (target[0] < -56 ? 1 : -1) * (id === this.guide?.id ? 1 : -1);
+      const approach = this.session.nav.site?.space.landing([target[0] + direction * 0.56, target[1], target[2]], 0.26);
       person.feet = approach ?? target;
       person.walk = undefined;
       person.speed = 0;
       person.yaw = target[2] > 1 && target[0] < -56 ? Math.PI : 0;
     }
-    this.guide = { id, target };
   }
   nearFeet(point: Vec3) {
     return distance(this.eye, point) < 5.6;
@@ -131,7 +162,9 @@ export class Residents {
     this.cast = createHarbourCast(parent, './opencompanion');
     for (const place of stations) {
       const [x, y, z] = stops[place];
-      this.benches.set(place, this.cast.bench(place === 'shop' ? 'tin' : 'reel', { x, y, z, yaw: 0 }));
+      const bench = this.cast.bench(place === 'shop' ? 'tin' : 'reel', { x, y, z, yaw: 0 });
+      this.benches.set(place, bench);
+      if (place === 'studio' || place === 'yard') this.stations.set(place, furnishStation(parent, place, bench));
     }
     this.lastHour = Math.floor(session.hour);
     for (const id of residents) {
@@ -154,8 +187,11 @@ export class Residents {
     this.failed.delete(id);
     this.cast
       .load(id)
-      .then(() => {
-        if (!this.stopped) this.refresh();
+      .then(actor => {
+        if (this.stopped) return;
+        this.wardrobe.push(dressResident(id, actor));
+        this.people.get(id)!.perform = performanceFor(id, actor);
+        this.refresh();
       })
       .catch((error) => {
         if (this.stopped) return;
@@ -182,8 +218,14 @@ export class Residents {
   get hour() {
     return this.session.hour;
   }
-  speak(id: Resident, text: string) {
-    this.speaking = { id, until: this.elapsed + Math.min(10, 1 + text.length * 0.058) };
+  speak(id: Resident, text: string, duration?: number, activity?: string) {
+    const length = duration !== undefined && Number.isFinite(duration) && duration > 0
+      ? duration
+      : Math.min(10, 1 + text.length * 0.058);
+    this.speaking = speechCue(id, text, this.elapsed, length, activity);
+  }
+  stopSpeaking() {
+    this.speaking = undefined;
   }
   get pair(): [Resident, Resident] {
     return this.life.story().step === 4 ? ['liv', 'nadia'] : ['rose', 'liv'];
@@ -193,7 +235,10 @@ export class Residents {
     const i = residents.indexOf(id),
       [dx, dz] = slots[i],
       [x, y, z] = stops[place];
-    const desired: Vec3 = place === 'home' ? indoors[i] : [x + dx, y, z + dz];
+    // Leave a clear sightline when another resident normally occupies a speaker's mark.
+    const offset = this.guide && distance(this.guide.target, stops[place]) < 2
+      ? Math.sign(dx) * (2.15 + 0.4 * Math.floor(i / 2)) : dx;
+    const desired: Vec3 = place === 'home' ? indoors[i] : [x + offset, y, z + dz];
     return this.session.nav.site?.space.landing(desired, 1.8) ?? [x + dx, y, z + dz];
   }
   private destination(id: Resident): Place {
@@ -222,12 +267,14 @@ export class Residents {
     this.meeting = undefined;
     this.opening = false;
     this.exchange = { bench, pair: this.pair, place, phase: 'Meeting', seconds: 0 };
+    this.stations.get(place)?.exchange(true);
     for (const id of this.pair) this.people.get(id)!.target = undefined;
     this.refresh();
   }
   cancel() {
     if (this.exchange) {
       this.exchange.bench.reset();
+      this.stations.get(this.exchange.place)?.exchange(false);
       for (const id of this.exchange.pair) this.people.get(id)!.target = undefined;
     }
     this.exchange = undefined;
@@ -251,7 +298,7 @@ export class Residents {
     this.meetingUntil = this.elapsed + 120;
   }
   private chat() {
-    if (this.elapsed < this.gossipAt || this.exchange) return;
+    if (this.elapsed < this.gossipAt || this.exchange || this.guest) return;
     this.gossipAt = this.elapsed + 4;
     for (const a of this.people.values())
       for (const b of this.people.values()) {
@@ -284,21 +331,29 @@ export class Residents {
     }
     const task = this.exchange,
       marks = task?.bench.marks(task.seconds);
-    const speaking = this.speaking && this.speaking.until > this.elapsed ? this.speaking.id : undefined;
+    if (this.speaking && this.elapsed - this.speaking.start >= this.speaking.duration) this.stopSpeaking();
+    const speaking = this.speaking?.id;
     let gathered = true;
     for (const p of this.people.values()) {
       const i = task?.pair.indexOf(p.id) ?? -1,
         mark = i >= 0 ? marks?.[i] : undefined;
       if (mark && task!.seconds > 0) continue;
       const place = this.destination(p.id);
+      const host = this.guide?.id === p.id, guest = this.guest?.id === p.id;
+      const paired = host ? this.guest : guest ? this.guide : undefined;
+      const partner = paired && this.people.get(paired.id);
       if (!p.target || p.place !== place) {
-        if (this.send(p, mark ? pos(mark) : this.guide?.id === p.id ? this.guide.target : this.slot(p.id, place)))
+        const target = host ? this.guide!.target : guest ? this.guest!.target : this.slot(p.id, place);
+        if (this.send(p, mark ? pos(mark) : target))
           p.place = place;
       }
       let yaw = p.yaw;
+      let attention;
       if (p.walk) {
         const w = p.walk;
-        const stride = Math.min(w.way.length - w.progress, dt * (1.36 + 0.06 * residents.indexOf(p.id)));
+        const remaining = w.way.length - w.progress;
+        const ease = Math.min(1, 0.45 + 2 * w.progress, 0.32 + 1.9 * remaining);
+        const stride = Math.min(remaining, dt * manner[p.id].pace * ease);
         p.metres += stride;
         w.progress += stride;
         const point = w.way.at(w.progress);
@@ -306,9 +361,14 @@ export class Residents {
         yaw = point.yaw + Math.PI;
         if (w.progress >= w.way.length - 0.001) p.walk = undefined;
       } else if (mark) yaw = mark.yaw;
-      else if (this.guide?.id === p.id || this.talk === p.id || speaking === p.id || distance(this.eye, p.feet) < 2.8)
+      else if (partner) {
+        const forward = face(p.feet, this.eye), turn = face(p.feet, partner.feet) - forward;
+        yaw = forward + Math.atan2(Math.sin(turn), Math.cos(turn)) * (speaking === p.id ? 0.47 : 0.68);
+        attention = { x: partner.feet[0], y: partner.feet[1] + 1.61, z: partner.feet[2] };
+      } else if (host || this.talk === p.id || speaking === p.id || distance(this.eye, p.feet) < 2.8) {
         yaw = face(p.feet, this.eye);
-      else if (this.meeting?.slice(0, 2).includes(p.id))
+        attention = this.session.nav.viewer;
+      } else if (this.meeting?.slice(0, 2).includes(p.id))
         yaw = face(p.feet, this.people.get(this.meeting[0] === p.id ? this.meeting[1] : this.meeting[0])!.feet);
       p.yaw += Math.atan2(Math.sin(yaw - p.yaw), Math.cos(yaw - p.yaw)) * Math.min(1, dt * 7);
       p.speed += ((p.walk ? 1 : 0) - p.speed) * Math.min(1, dt * 10);
@@ -324,10 +384,12 @@ export class Residents {
           distance: p.metres,
           walking: p.speed,
           speaking: speaking === p.id,
-          attention: !p.walk && this.talk === p.id ? this.session.nav.viewer : undefined,
+          attention,
         },
         this.elapsed
       );
+      // The bench takes full ownership once a handoff starts.
+      p.perform?.(mark ? undefined : this.speaking, this.elapsed, !!partner && partner.id === speaking && !p.walk);
     }
     if (task && gathered) {
       if (this.near(task.place)) task.seconds = Math.min(HANDOFF_SECONDS, task.seconds + dt);
@@ -358,6 +420,11 @@ export class Residents {
   dispose() {
     this.stopped = true;
     this.unpick();
+    for (const cart of this.stations.values()) cart.dispose();
+    for (const release of this.wardrobe) release();
+    this.wardrobe.length = 0;
+    this.stopSpeaking();
+    for (const p of this.people.values()) p.perform = undefined;
     this.cast.dispose();
   }
 }
