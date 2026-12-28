@@ -1,4 +1,13 @@
-import { supportsHostedCast, HANDOFF_SECONDS, converse, residents, profiles, placeNames, type Resident, type Place } from '@opencompanion/harbour';
+import {
+  supportsHostedCast,
+  HANDOFF_SECONDS,
+  converse,
+  residents,
+  profiles,
+  placeNames,
+  type Resident,
+  type Place,
+} from '@opencompanion/harbour';
 import { Group } from 'three/webgpu';
 import type { HomeSession } from '../app/HomeSession';
 import type { Engine, FrameContext } from '../core/Engine';
@@ -6,10 +15,23 @@ import type { PanelContent } from '../xr/panelLayout';
 import { QuayPanel } from '../xr/quayPanel';
 import { Residents } from './Residents';
 import { stops, view, type District } from './layout';
+import { contactPrint } from './contactPrint';
 import { signage } from './signage';
+import { Festival, festival, type Lane } from './festival';
+import { festivalLights } from './lights';
+import { laneHost, laneStops } from './marketLane';
 import './harbour.css';
 
-type Tab = 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite';
+const laneNames: Record<Lane, string> = {
+  shed: 'The Blue Oar',
+  garden: 'Glass Garden',
+  charts: 'Tide & Sound',
+  bakery: 'Last Crumb',
+};
+const lane = (id: string): id is Lane => Object.hasOwn(laneNames, id);
+const tabs = ['Story', 'Village', 'People', 'Places'] as const;
+
+type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite';
 type Action = { id: string; label: string };
 const phases: Record<string, string> = {
   Meeting: 'Walking to the workbench',
@@ -50,6 +72,14 @@ function clock(hour: number) {
 export class Harbour {
   private root = new Group();
   private poster = signage(this.root);
+  private trail = new Festival();
+  private lights = festivalLights(this.root);
+  private insideStop = false;
+  private confirmed = false;
+  private atChapter = -1;
+  private entry?: Lane;
+  private demo = false;
+  private laterFrame = false;
   private actors: Residents;
   private xr = new QuayPanel();
   private card = element('aside', '', 'quay');
@@ -108,7 +138,7 @@ export class Harbour {
     this.head.dataset.act = 'toggle';
     this.head.append(element('span', 'Lantern Quay'), this.time, element('i', '⌃'));
     this.tabs.setAttribute('aria-label', 'Explore Lantern Quay');
-    for (const name of ['Story', 'People', 'Places']) this.tabs.append(button('tab:' + name, name));
+    for (const name of tabs) this.tabs.append(button('tab:' + name, name));
     this.field.type = 'text';
     this.field.maxLength = 400;
     this.field.autocomplete = 'off';
@@ -141,11 +171,46 @@ export class Harbour {
       if (e.key === 'Escape') this.collapse(true);
     };
     document.body.append(this.card);
+    const hash = location.hash.slice(1);
+    if (hash === 'festival' || hash.startsWith('festival-')) {
+      this.tab = 'Village';
+      const point = hash.slice('festival-'.length);
+      if (lane(point)) this.entry = point;
+    }
     this.draw();
     session.animators.add(this.frame);
     session.living.add(this.living);
   }
+  private land(id: Lane) {
+    const { feet: inside, target } = laneStops[id];
+    const feet: [number, number, number] = [inside[0], inside[1], inside[2] - Math.sign(inside[2]) * 0.8];
+    void this.session.nav
+      .visit(feet, [target[0], target[1] + (innerWidth < innerHeight ? 0.53 : 0.2), target[2]])
+      .then((ok) => {
+        if (!ok && !this.disposed) this.output.textContent = 'Walk west past the cinema to reach this address.';
+      });
+  }
+  private here() {
+    const spot = this.trail.current.stop;
+    return lane(spot) ? this.actors.nearFeet(laneStops[spot].feet) : this.actors.near(spot);
+  }
+  private beginChapter() {
+    const { stop, host } = this.trail.current;
+    this.show('Village');
+    this.atChapter = this.trail.next;
+    if (lane(stop)) this.land(stop);
+    else this.visit(stop);
+    const [x, y, z] = lane(stop) ? laneStops[stop].feet : stops[stop];
+    this.actors.guideTo(host, lane(stop) ? laneHost(stop) : [x - 0.83, y, z + 0.96]);
+    this.actors.speak(host, this.trail.line());
+    this.draw();
+  }
   arrive() {
+    if (this.tab === 'Village') {
+      if (this.entry) this.land(this.entry);
+      else this.beginChapter();
+      return;
+    }
     const { place } = this.actors.life.story();
     this.visit(place);
     if (innerWidth < 610 || innerHeight < 480) this.collapse(true);
@@ -173,7 +238,16 @@ export class Harbour {
     this.actors.update(delta);
     if (this.actors.exchange) this.progress.value = this.actors.exchange.seconds / HANDOFF_SECONDS;
     const story = this.actors.life.story();
-    this.poster.tick(this.elapsed, story.step, this.session.hour);
+    this.poster.tick(
+      this.elapsed,
+      story.step,
+      this.session.hour,
+      this.tab === 'Village' && this.trail.done ? this.trail.colour : undefined
+    );
+    this.lights.tick(this.elapsed, this.trail);
+    if (this.tab === 'Village' && this.here() !== this.insideStop) {
+      this.draw();
+    }
     const nearby = this.actors.near(story.place);
     if (nearby !== this.wasNear || this.time.textContent !== clock(this.session.hour)) {
       this.wasNear = nearby;
@@ -185,9 +259,15 @@ export class Harbour {
     const [x, y, z] = stops[place],
       feet = view(place);
     const portrait = innerWidth < innerHeight && place !== 'home' && place !== 'yard';
-    void this.session.nav.visit(portrait ? [x, y, feet[2] + 1.45] : feet, [x, y + 1.24, z + 0.4]).then((ok) => {
-      if (!ok) this.output.textContent = 'There is no safe landing here. Try the nearby terrace.';
-    });
+    void this.session.nav
+      .visit(portrait ? [x, y, feet[2] + 1.45] : feet, [
+        x,
+        y + (portrait && this.tab === 'Village' ? 1.77 : 1.24),
+        z + 0.4,
+      ])
+      .then((ok) => {
+        if (!ok) this.output.textContent = 'There is no safe landing here. Try the nearby terrace.';
+      });
   }
   private select(id: Resident) {
     this.selected = id;
@@ -203,7 +283,18 @@ export class Harbour {
     this.field.value = '';
     this.confirmingReset = false;
     this.answered = false;
+    if (tab !== 'Village') {
+      this.actors.guideTo();
+      this.atChapter = -1;
+    }
+    this.confirmed = false;
+    this.demo = false;
+    this.lights.preview(undefined);
+    if (tab === 'Village' && location.hash !== '#festival') history.replaceState(null, '', '#festival');
+    if (tab !== 'Village' && location.hash.startsWith('#festival'))
+      history.replaceState(null, '', location.pathname + location.search);
     this.tab = tab;
+    this.card.scrollTop = 0;
     this.output.textContent = '';
     this.previousLine = '';
     this.actors.talk = tab === 'Talk' ? this.selected : undefined;
@@ -212,7 +303,11 @@ export class Harbour {
   private collapse(value: boolean) {
     this.compact = value;
     this.body.hidden = value;
-    this.head.querySelector('span')!.textContent = value ? (this.tab === 'Story' ? 'Open story' : this.tab) : 'Lantern Quay';
+    this.head.querySelector('span')!.textContent = value
+      ? this.tab === 'Story'
+        ? 'Open story'
+        : this.tab
+      : 'Lantern Quay';
     this.head.setAttribute('aria-expanded', String(!value));
     this.card.classList.toggle('compact', value);
     if (value) {
@@ -257,7 +352,11 @@ export class Harbour {
         endpoint: this.server && !this.hosted ? '/api/harbour/chat' : undefined,
       });
       if (!controller.signal.aborted)
-        this.say(id, reply.text, { local: 'Written reply', browser: 'On-device AI', server: 'Local AI', hosted: 'Live AI' }[reply.source]);
+        this.say(
+          id,
+          reply.text,
+          { local: 'Written reply', browser: 'On-device AI', server: 'Local AI', hosted: 'Live AI' }[reply.source]
+        );
     } catch {
       if (!controller.signal.aborted) this.output.textContent = 'The conversation ended. Please try again.';
     } finally {
@@ -280,7 +379,15 @@ export class Harbour {
     if (this.tab === 'Story') {
       title = story.title;
       line = story.choices.length
-        ? story.step + 1 + ' / 5  ·  ' + names[story.place] + '\n' + profiles[story.host].name + '  “' + story.line + '”'
+        ? story.step +
+          1 +
+          ' / 5  ·  ' +
+          names[story.place] +
+          '\n' +
+          profiles[story.host].name +
+          '  “' +
+          story.line +
+          '”'
         : story.line;
       if (a.exchange && !a.completed && a.near(story.place)) line = names[story.place];
       if (!story.choices.length) add('restart', 'Start another broadcast');
@@ -296,10 +403,74 @@ export class Harbour {
       if (!a.exchange) add('select:' + story.host, 'Talk to ' + profiles[story.host].name);
       if (story.step > 0 && !a.exchange) line += '\nRose & Liv · ' + story.bond;
       if (this.storyResult && !this.output.textContent) this.output.textContent = this.storyResult;
+    } else if (this.tab === 'Village') {
+      // The eyes settle on the frame after a cut. Cache the distance used
+      // by this render, including when restarting at the previous address.
+      this.insideStop = this.here();
+      const trail = this.trail,
+        stage = trail.current,
+        where = lane(stage.stop) ? laneNames[stage.stop] : names[stage.stop];
+      title = trail.done ? 'The ferry answers' : stage.name;
+      line =
+        (trail.done ? 'Festival complete' : trail.next + 1 + ' / ' + festival.length + '  ·  ' + where) +
+        '\n' +
+        profiles[stage.host].name +
+        '  “' +
+        trail.line() +
+        '”';
+      if (a.exchange) {
+        line = 'Finish the rehearsal or leave it to join the festival.';
+        add('tab:Story', 'Return to rehearsal');
+      } else if (this.demo) {
+        add('demo', 'Return to the story');
+      } else if (trail.done) {
+        if (trail.choices[7] === 0) add('postcard', 'Copy a festival invitation');
+        add('fresh', this.confirmed ? 'Confirm new festival' : 'Play another festival');
+      } else if (this.atChapter !== trail.next || !this.insideStop) add('chapter', 'Go to ' + where);
+      else stage.choices.forEach((text, i) => add('festival:' + trail.next + '-' + i, text));
+      if (!a.exchange) {
+        if (!this.demo) {
+          add('demo', 'Try ' + stage.product);
+          if (this.atChapter === trail.next && this.insideStop)
+            add('select:' + stage.host, 'Talk to ' + profiles[stage.host].name);
+        }
+        if (this.demo) {
+          const examples = [
+            'Build a festival kit. Choose one job to start with.',
+            'Switch frames. Watch the hook on the left and the brass case.',
+            'Look up this story’s notes. Only your festival decisions are saved here.',
+            'Preview a lantern colour, then choose the one Hugo should use in the story.',
+            'Visit the chart table, then compare the path with the view from the pier.',
+            'Read the decision Nell kept from the market and choose a detail to carry forward.',
+            'Meet Liv. Ask for news or invite another neighbour into the conversation.',
+            'Check the festival notes or use the village guide to walk through a family home.',
+          ];
+          line = 'Fictional demonstration  ·  ' + stage.product + '\n' + examples[trail.done ? 7 : trail.next];
+          if (trail.next === 0) {
+            add('product:scan', 'Compare visits');
+            add('product:memory', 'Recall a decision');
+          }
+          if (trail.next === 1) {
+            add('frame:0', 'Earlier frame');
+            add('frame:1', 'Later frame');
+          }
+          if (trail.next === 2 || trail.next === 5 || trail.done) add('recall', 'Recall festival notes');
+          if (trail.next === 3) {
+            add('tint:0', 'Preview amber');
+            add('tint:1', 'Preview sea green');
+          }
+          if (trail.next === 4) {
+            add('pier', 'Go to the pier');
+            add('chapter', 'Return to chart table');
+          }
+          if (trail.next === 6) add('select:liv', 'Talk with Liv');
+        }
+      }
     } else if (this.tab === 'Places') {
       title = this.mode === 'city' ? 'Port district' : 'Fishing village';
       line = 'Walk with the stick or WASD. Drag to look. Tap the ground to walk or a resident to talk.';
       for (const p of Object.keys(stops) as Place[]) add('go:' + p, names[p]);
+      for (const [point, name] of Object.entries(laneNames)) add('lane:' + point, name);
       add('pier', 'Fishing pier');
       add('inside', 'Living room');
       add('time', 'Advance 4 hours');
@@ -308,7 +479,9 @@ export class Harbour {
     } else if (this.tab === 'People' || this.tab === 'Invite') {
       title = this.tab === 'People' ? 'Neighbours' : 'Who should join ' + person.name + '?';
       line =
-        this.tab === 'People' ? 'Choose a resident to talk or find them on foot.' : 'They’ll walk here from their current stop.';
+        this.tab === 'People'
+          ? 'Choose a resident to talk or find them on foot.'
+          : 'They’ll walk here from their current stop.';
       for (const id of residents) {
         if (this.tab === 'Invite' && this.selected === id) continue;
         const p = a.people.get(id)!;
@@ -325,10 +498,16 @@ export class Harbour {
           placeNames[p.place] +
           '.';
       if (this.hosted) {
-        line += '\n' + (this.server
-          ? 'Live AI is on for this visit. Questions include this resident’s notes and recent chat.'
-          : 'Live AI sends your question, this resident’s notes and recent chat to OpenCompanion when you ask.');
+        line +=
+          '\n' +
+          (this.server
+            ? 'Live AI is on for this visit. Questions include this resident’s notes and recent chat.'
+            : 'Live AI sends your question, this resident’s notes and recent chat to OpenCompanion when you ask.');
         add('server', this.server ? 'Disconnect live AI' : 'Use live AI');
+      }
+      if (this.trail.next > 0 || this.trail.current.host === this.selected) {
+        add('festival-news', 'Ask about the festival');
+        add('chapter', 'Rejoin the festival');
       }
       add('find', 'Find ' + person.name);
       add('news', 'Ask for news');
@@ -359,6 +538,8 @@ export class Harbour {
     this.time.textContent = clock(a.hour);
     this.heading.textContent = title;
     this.caption.textContent = line;
+
+    this.card.classList.toggle('festival', this.tab === 'Village');
     this.card.classList.toggle('rehearsing', !!a.exchange && !a.completed && this.tab === 'Story');
     this.progress.hidden = !a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place);
     this.editor.hidden = this.tab !== 'Talk' && this.tab !== 'Memory';
@@ -368,9 +549,46 @@ export class Harbour {
     for (const n of this.tabs.querySelectorAll('button'))
       n.setAttribute(
         'aria-pressed',
-        String(n.textContent === this.tab || (n.textContent === 'People' && ['Talk', 'Invite', 'Memory'].includes(this.tab)))
+        String(
+          n.textContent === this.tab ||
+            (n.textContent === 'People' && ['Talk', 'Invite', 'Memory'].includes(this.tab))
+        )
       );
     this.controls.replaceChildren(...list.map(({ id, label }) => button(id, label)));
+    if (this.tab === 'Village') {
+      const stage = this.trail.current;
+      if (this.demo && this.trail.next === 1) {
+        const print = contactPrint(this.laterFrame);
+        const earlier = this.controls.querySelector('[data-act="frame:0"]')!;
+        const later = this.controls.querySelector('[data-act="frame:1"]')!;
+        earlier.setAttribute('aria-pressed', String(!this.laterFrame));
+        later.setAttribute('aria-pressed', String(this.laterFrame));
+        this.controls.prepend(print, earlier, later);
+      }
+      const note = element(
+        'small',
+        this.trail.saved ? 'Local story · Choices stay in this browser' : 'Temporary story · Storage unavailable'
+      );
+      const links = element('div', '', 'quay-links');
+      const outside = (href: string, label: string) => {
+        const link = element('a', label + ' ↗');
+        link.href = href;
+        link.rel = 'noopener noreferrer';
+        link.target = '_blank';
+        links.append(link);
+      };
+      outside(stage.url, stage.product);
+      outside('./village', 'Village guide');
+      if (this.demo && stage.url !== 'https://ci.computer/hub')
+        outside('https://ci.computer/hub', 'Explore Companion Hub');
+      if (this.trail.done && this.trail.choices[7] === 0) {
+        const save = element('a', 'Save illustrated postcard');
+        save.href = './lantern-quay.jpg';
+        save.download = 'Lantern-Quay.jpg';
+        links.append(save);
+      }
+      this.controls.append(links, note);
+    }
     if (this.tab === 'Memory') {
       for (const row of a.life.memories(this.selected)) {
         const p = element('article', row.text);
@@ -395,6 +613,107 @@ export class Harbour {
       case 'select':
         this.select(value as Resident);
         break;
+      case 'lane':
+        if (lane(value)) {
+          this.land(value);
+          this.collapse(true);
+        }
+        break;
+      case 'chapter':
+        if (!a.exchange) {
+          this.collapse(false);
+          this.beginChapter();
+        }
+        break;
+      case 'festival': {
+        if (this.tab !== 'Village' || a.exchange || !this.here()) break;
+        const [step, n] = value.split('-').map(Number);
+        if (step !== this.atChapter) break;
+        const actor = this.trail.current.host;
+        const response = this.trail.choose(step, n);
+        if (!response) break;
+        this.demo = false;
+        this.lights.preview(undefined);
+        this.say(actor, response);
+        this.card.scrollTop = 0;
+        a.guideTo();
+        if (this.trail.done) {
+          this.session.setTime(18, false);
+          this.output.textContent = '';
+          this.previousLine = '';
+        }
+        break;
+      }
+      case 'fresh':
+        if (!this.confirmed) {
+          this.confirmed = true;
+          break;
+        }
+        this.trail.clear();
+        this.session.setTime(16.5, false);
+        this.beginChapter();
+        break;
+      case 'demo':
+        this.demo = !this.demo;
+        this.card.scrollTop = 0;
+        this.laterFrame = false;
+        this.output.textContent = '';
+        this.previousLine = '';
+        this.lights.preview(undefined);
+        break;
+      case 'product':
+        this.output.textContent =
+          value === 'scan'
+            ? 'Meet Rose at the film studio to compare two frames.'
+            : 'Find Felix’s repair ticket at the boat shed.';
+        break;
+      case 'festival-news': {
+        const choices = this.trail.choices;
+        let line = this.trail.done
+          ? this.trail.line()
+          : 'Ask ' + profiles[this.trail.current.host].name + ' about the missing lantern.';
+        for (let i = choices.length - 1; i >= 0; i--) {
+          if (festival[i].host === this.selected) {
+            line = festival[i].after[choices[i]];
+            break;
+          }
+        }
+        if (!this.trail.done && this.trail.current.host === this.selected) line = this.trail.line();
+        this.say(this.selected, line);
+        break;
+      }
+      case 'frame':
+        this.laterFrame = value === '1';
+        this.output.textContent =
+          value === '0'
+            ? 'Morning · Empty hook · Case on the slipway'
+            : 'Afternoon · Empty hook · Case under the blue awning';
+        break;
+      case 'tint':
+        this.lights.preview(value === '1' ? 'green' : 'amber');
+        this.output.textContent = value === '1' ? 'Sea green on Market Lane' : 'Amber on Market Lane';
+        break;
+      case 'recall':
+        this.output.textContent = this.trail.choices
+          .map((x, i) => profiles[festival[i].host].name + ' · ' + festival[i].choices[x])
+          .join('\n');
+        break;
+      case 'postcard': {
+        if (!this.trail.done || this.trail.choices[7] !== 0) break;
+        const url = new URL(location.pathname, location.origin);
+        url.search = '?harbour=village';
+        url.hash = 'festival';
+        const text = 'The last ferry is coming. Help us light Lantern Quay in Companion Intelligence. ' + url.href;
+        this.output.textContent = text;
+        void navigator.clipboard
+          ?.writeText(text)
+          .then(() => {
+            if (!this.disposed && this.output.textContent === text)
+              this.output.textContent = 'Invitation copied. Your choices stay private.';
+          })
+          .catch(() => {});
+        break;
+      }
       case 'go':
         this.previousLine = '';
         this.visit(value as Place);
@@ -458,9 +777,11 @@ export class Harbour {
       }
       case 'find': {
         const [x, y, z] = p.feet;
-        void this.session.nav.visit([x + Math.sin(p.yaw) * 2, y, z + Math.cos(p.yaw) * 2], [x, y + 1.42, z]).then((ok) => {
-          if (!ok) this.visit(p.place);
-        });
+        void this.session.nav
+          .visit([x + Math.sin(p.yaw) * 2, y, z + Math.cos(p.yaw) * 2], [x, y + 1.42, z])
+          .then((ok) => {
+            if (!ok) this.visit(p.place);
+          });
         break;
       }
       case 'voice':
@@ -489,6 +810,7 @@ export class Harbour {
         }
         a.cancel();
         a.life.reset();
+        this.trail.clear();
         this.storyResult = '';
         this.previousLine = '';
         this.server = false;
@@ -512,10 +834,12 @@ export class Harbour {
     return this.xr.content(
       base,
       this.title,
-      [...this.actions, ...['Story', 'People', 'Places'].map((tab) => action('tab:' + tab, tab))],
-      this.tab !== 'Talk' ? this.previousLine || this.line
-        : this.hosted && !this.server && !this.answered ? this.line
-        : this.output.textContent || this.line
+      [...this.actions, ...tabs.map((tab) => action('tab:' + tab, tab))],
+      this.tab !== 'Talk'
+        ? this.previousLine || this.line
+        : this.hosted && !this.server && !this.answered
+          ? this.line
+          : this.output.textContent || this.line
     );
   }
   press(id: string) {
@@ -528,6 +852,7 @@ export class Harbour {
     this.session.animators.delete(this.frame);
     this.session.living.delete(this.living);
     this.session.nav.locksPointer = this.locked;
+    this.lights.dispose();
     this.poster.dispose();
     this.actors.dispose();
     this.root.removeFromParent();

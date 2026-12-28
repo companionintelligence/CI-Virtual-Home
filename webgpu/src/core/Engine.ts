@@ -125,8 +125,11 @@ export class Engine implements Disposable {
   static async create(options: EngineOptions): Promise<Engine> {
     const nav = navigator as Navigator & NavigatorLike, headset = isHeadset(nav);
     // A headset browser whose WebXR cannot present WebGPU must start on WebGL2: the backend cannot change once running.
-    const forceWebGL = options.forceWebGL === true || (headset && !('XRGPUBinding' in globalThis));
-    const adapter = forceWebGL ? null : await readAdapter();
+    const needsWebGL = options.forceWebGL === true || (headset && !('XRGPUBinding' in globalThis));
+    const adapter = needsWebGL ? null : await readAdapter();
+    // Do not re-probe a GPU after a failed adapter request. A later retry can
+    // return a GPUCanvasContext where the detection code expects WebGL2.
+    const forceWebGL = !adapter;
     // A headset may read the depth buffer to steady its picture, and takes near for 0.
     const renderer = new WebGPURenderer({ antialias: true, powerPreference: 'high-performance', reversedDepthBuffer: !headset, forceWebGL, requiredLimits: forceWebGL ? {} : await textureLimits() });
     try {

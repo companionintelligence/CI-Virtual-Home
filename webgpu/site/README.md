@@ -24,6 +24,7 @@ The player is `../tour.html` and `../src/`, and is not part of this folder. The 
 - `data/` reads the repository. `pages/` has one file for each kind of page. `components/` holds what they share.
 - `styles/tokens.css` is CI-Common's file, unchanged. `styles/site.css` is on every page, the others on theirs.
 - `data/status.ts` says what is public.
+- `/village` is the invitation to Lantern Quay. Its four illustrated entrances in `components/lantern.ts` lead straight to the festival stops in the player. The families and offices below the map have their own tours. `test/village.test.ts` checks those links against the cast and workplace data.
 - `portal/campaign.js` is sent as it is. Its address ends in the start of its hash (`CAMPAIGN` in `data/repo.ts`), because the host keeps a script for four hours.
 - `client/` is the browser's part. `client/story.ts` and `text.ts` are the only code both sides share.
 
