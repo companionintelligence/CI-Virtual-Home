@@ -1,4 +1,5 @@
 // node scripts/festival-qa.mjs phone http://127.0.0.1:4173
+import './help.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';

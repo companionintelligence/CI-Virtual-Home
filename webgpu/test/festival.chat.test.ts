@@ -88,3 +88,15 @@ it('uses the visit instead of the regular shift when asked about work and wherea
     expect(life.memories(id)[0].text).toContain(addr);
   }
 });
+
+it('keeps the branch-dependent line out of the next chat history', async () => {
+  const strings = [];
+  for (const choice of [0, 1] as const) {
+    const life = new VillageLife(null);
+    const trail = new Festival();
+    trail.choices = [choice];
+    await life.chat('rose', 'Where are you?', { hour: 15 }, trail, 'Film studio');
+    strings.push(life.memories('rose')[0].text);
+  }
+  expect(strings[0]).toBe(strings[1]);
+});

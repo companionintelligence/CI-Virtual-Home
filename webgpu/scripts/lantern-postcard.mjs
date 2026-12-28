@@ -1,5 +1,6 @@
 // Render a fixed frame from Rose’s film. The postcard never reads a player or a room.
 // From webgpu/ run node scripts/lantern-postcard.mjs to update the public image.
+import './help.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 import { chromium } from 'playwright';

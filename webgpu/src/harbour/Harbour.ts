@@ -257,7 +257,7 @@ export class Harbour {
       this.session.hour,
       this.tab === 'Village' && this.trail.done ? this.trail.colour : undefined
     );
-    this.lights.tick(this.elapsed, this.trail);
+    this.lights.tick(this.elapsed, this.trail, this.visiting === 'hugo');
     if (this.tab === 'Village' && this.here() !== this.insideStop) {
       this.draw();
     }
@@ -566,6 +566,14 @@ export class Harbour {
         add('work-question', visit.ask);
         add('clue', 'Ask for a clue');
       }
+      if (this.visiting === 'hugo') {
+        add('tint:0', 'Preview amber');
+        add('tint:1', 'Preview sea green');
+      }
+      if (this.visiting === 'rose') {
+        add('frame:0', 'Earlier frame');
+        add('frame:1', 'Later frame');
+      }
       if (!a.exchange && this.visiting !== this.selected) add('workplace', 'Visit ' + visit.name);
       if (!a.exchange) {
         add('festival-news', 'Ask about the festival');
@@ -624,16 +632,18 @@ export class Harbour {
         if (el.dataset.act === 'server') el.setAttribute('aria-pressed', String(this.server));
       }
     }
+    const compareFilm = this.tab === 'Village' && this.demo && this.trail.next === 1 && !a.exchange;
+    if (compareFilm || (this.tab === 'Talk' && this.visiting === 'rose')) {
+      const print = contactPrint(this.laterFrame);
+      const earlier = this.controls.querySelector('[data-act="frame:0"]')!;
+      const later = this.controls.querySelector('[data-act="frame:1"]')!;
+      earlier.setAttribute('aria-pressed', String(!this.laterFrame));
+      later.setAttribute('aria-pressed', String(this.laterFrame));
+      if (compareFilm) this.controls.prepend(print, earlier, later);
+      else earlier.before(print);
+    }
     if (this.tab === 'Village') {
       const stage = this.trail.current;
-      if (this.demo && this.trail.next === 1) {
-        const print = contactPrint(this.laterFrame);
-        const earlier = this.controls.querySelector('[data-act="frame:0"]')!;
-        const later = this.controls.querySelector('[data-act="frame:1"]')!;
-        earlier.setAttribute('aria-pressed', String(!this.laterFrame));
-        later.setAttribute('aria-pressed', String(this.laterFrame));
-        this.controls.prepend(print, earlier, later);
-      }
       const note = element(
         'small',
         this.trail.saved ? 'Local story · Choices stay in this browser' : 'Temporary story · Storage unavailable'
@@ -884,6 +894,7 @@ export class Harbour {
         if (a.exchange) break;
         this.atChapter = -1;
         this.visiting = id;
+        this.laterFrame = false;
         this.show('Talk');
         this.visitWith(id, visits[id].stop);
         this.say(id, visits[id].welcome);

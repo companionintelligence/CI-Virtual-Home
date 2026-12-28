@@ -3,7 +3,7 @@ import { abs, float, fwidth, length, max, min, mix, smoothstep, texture, uniform
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { approach, facing, turnTo } from '../navigation/pose';
 import { displayed } from './display';
-import { buttonAt, layoutDock, layoutPanel, type Measure, type PanelBoard, type Sheet } from './panelLayout';
+import { buttonAt, dialoguePitch, layoutDock, layoutPanel, type Measure, type PanelBoard, type Sheet } from './panelLayout';
 import { PANEL_ORDER } from './visuals';
 
 type F = Node<'float'>; type V2 = Node<'vec2'>; type V3 = Node<'vec3'>;
@@ -108,9 +108,10 @@ class Plate implements Disposable {
   /** Its upper edge, in degrees above eye level. */
   get top(): number { return this.pitch + (this.sheet?.height ?? 0) / 2; }
   /** Lifts it until all of it is above a height, in degrees. */
-  raise(least: number): void {
-    const pitch = least + (this.sheet?.height ?? 0) / 2;
-    if (pitch > this.pitch) { this.pitch = pitch; this.settle(); }
+  raise(least: number, clearSpeaker = false): void {
+    const height = this.sheet?.height ?? 0;
+    const pitch = Math.max(least + height / 2, clearSpeaker ? dialoguePitch(height) : this.pitch);
+    if (pitch !== this.pitch) { this.pitch = pitch; this.settle(); }
   }
 
   /** Lets it hang still while the wearer looks around, and brings it back in front once they have turned or walked away from it. */
@@ -178,7 +179,16 @@ export class XRPanel implements Disposable {
 
   /** Makes room for a model on a table in front of the wearer. */
   duck(low: boolean): void { this.low = low; this.hang(); }
-  private hang(): void { if (this.content.aside && !this.low) this.dock.unhang(BESIDE.pitch, BESIDE.turn); else this.dock.unhang(this.low ? LOW : AT_HAND); }
+  private hang(): void {
+    if (this.low && this.content.clearSpeaker) {
+      // The miniature quay sits just below the horizon. Reserve space for
+      // the larger AR controls without putting the transcript over the model.
+      const height = this.opened ? this.board.sheet?.height ?? 0 : 0;
+      const edge = dialoguePitch(height) - height / 2;
+      this.dock.unhang(Math.min(-2, edge - APART - (this.dock.sheet?.height ?? 0) / 2));
+    } else if (this.content.aside && !this.low) this.dock.unhang(BESIDE.pitch, BESIDE.turn);
+    else this.dock.unhang(this.low ? LOW : AT_HAND);
+  }
 
   toggle(open = !this.opened): void { this.opened = open; if (open) this.board.unhang(AT_EASE); }
 
@@ -186,12 +196,14 @@ export class XRPanel implements Disposable {
   offer(content: PanelBoard, target: number): void {
     const key = JSON.stringify([content, this.opened, target]);
     if (key === this.key) return;
-    const moved = !!content.aside !== !!this.content.aside;
+    const changed = !!content.clearSpeaker !== !!this.content.clearSpeaker;
+    const moved = changed || !!content.aside !== !!this.content.aside;
+    if (changed) this.board.unhang(AT_EASE);
     this.key = key; this.content = content;
-    if (moved) this.hang();
     const { dock, board, colors } = this;
     dock.draw(layoutDock([{ id: MENU, label: this.opened ? 'Close' : 'Menu' }, ...(content.dock ?? [])], content.caption, target, dock.measure), colors);
     if (this.opened) board.draw(layoutPanel(content, target, board.measure), colors);
+    if (moved || (this.low && content.clearSpeaker)) this.hang();
     dock.mesh.visible = true; board.mesh.visible = this.opened;
   }
 
@@ -199,8 +211,9 @@ export class XRPanel implements Disposable {
   update(delta: number, head: Vector3, heading: number, reach: Reach): void {
     this.dock.follow(delta, head, heading, reach);
     if (!this.opened) return;
-    // While it is open it only ever moves up, however the words below it come and go.
-    this.board.raise(this.dock.top + APART);
+    // The regular menu only moves up. A conversation keeps its lower edge
+    // above the speaker even when the next set of replies needs fewer rows.
+    this.board.raise(this.dock.top + APART, this.content.clearSpeaker);
     this.board.follow(delta, head, heading, reach);
   }
 

@@ -124,9 +124,9 @@ export function festivalLights(parent: Group) {
     preview(value: string | undefined) {
       preview = value;
     },
-    tick(t: number, festival: Festival) {
+    tick(t: number, festival: Festival, atNursery = false) {
       glass.material = (preview ?? festival.colour) === 'amber' ? gold : jade;
-      lamp.visible = festival.next >= 3;
+      lamp.visible = atNursery || festival.next >= 3;
       for (const lamp of lamps) {
         lamp.group.rotation.z = 0.055 * Math.sin(t * 1.65 + lamp.phase);
         lamp.paper.material =

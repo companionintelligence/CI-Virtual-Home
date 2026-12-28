@@ -9,7 +9,7 @@ import { aim, SnapTurn } from '../src/xr/aim';
 import type { Fade } from '../src/xr/Fade';
 import { FramePacer } from '../src/xr/FramePacer';
 import { LocomotionController } from '../src/xr/LocomotionController';
-import { buttonAt, layoutDock, layoutPanel, TARGET, TEXT, wrap, type Measure } from '../src/xr/panelLayout';
+import { buttonAt, dialoguePitch, layoutDock, layoutPanel, TARGET, TEXT, wrap, type Measure } from '../src/xr/panelLayout';
 import { Pointers, type Pointer } from '../src/xr/Pointers';
 import { QuayPanel } from '../src/xr/quayPanel';
 import { headingOfGaze, Rig } from '../src/xr/Rig';
@@ -31,6 +31,21 @@ function worn(at = new Vector3(0.3, 1.62, -0.4), look = gaze(0.5), knowsFloor = 
 describe('Lantern Quay in the headset', () => {
   const base = { title: 'The house', rows: [{ items: [{ id: 'room:1', label: 'Kitchen' }] }] };
   const choices = ['Talk', 'Ask about the boat', 'Meet', 'Help', 'Decline', 'Upstairs', 'Hint'].map((label) => ({ label, id: 'choice:' + label }));
+  it('keeps the resident visible while replies, gaze controls and the way out fit above them', () => {
+    const panel = new QuayPanel(), measure: Measure = (text, size) => text.length * size * 0.55;
+    const dialogue = panel.content(base, 'The empty hook', choices);
+    expect(dialogue.clearSpeaker).toBe(true);
+    for (const target of Object.values(TARGET)) {
+      const sheet = layoutPanel({ ...dialogue, corner: { id: 'xr:exit', label: 'Exit VR' } }, target, measure);
+      const pitch = dialoguePitch(sheet.height);
+      expect(pitch - sheet.height / 2).toBeGreaterThanOrEqual(4.9);
+      expect(pitch + sheet.height / 2).toBeLessThanOrEqual(39);
+      for (const b of sheet.buttons) expect(buttonAt(sheet, b.x + b.w / 2, b.y + b.h / 2)?.item.id).toBe(b.item.disabled ? undefined : b.item.id);
+    }
+    expect(dialoguePitch(40) + 20).toBeLessThanOrEqual(39);
+    panel.press('quay:home', vi.fn());
+    expect(panel.content(base, 'Dock', choices).clearSpeaker).toBeUndefined();
+  });
   it('reaches every action, ignores stale presses and keeps the home controls available', () => {
     const panel = new QuayPanel(), run = vi.fn(), show = () => panel.content(base, 'Dock', choices);
     for (let i = 0; i < 3; i++) {

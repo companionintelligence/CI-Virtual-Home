@@ -114,7 +114,10 @@ export class VillageLife extends HarbourLife {
     ) {
       options.signal?.throwIfAborted();
       const answer =
-        'I’m with you at ' + venue + '. ' + (trail && trail.current.host === id ? trail.line() : visits[id].welcome);
+        'I’m with you at ' +
+        venue +
+        '. ' +
+        (trail && trail.current.host === id ? trail.current.scene : visits[id].welcome);
       this.recordTurn(id, text, answer);
       return Promise.resolve({ source: 'local' as const, text: answer });
     }
