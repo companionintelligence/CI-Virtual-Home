@@ -1,3 +1,4 @@
+import { withDeadline } from './deadline';
 import type { Resident } from '@opencompanion/harbour';
 import type { PhononTTS } from 'phonon-tts';
 
@@ -94,7 +95,7 @@ export class ResidentVoice {
       this.status(this.loading ? 'Preparing voice…' : 'Loading voice pack…');
       if (!this.loading) {
         const pack = this.pack = new AbortController();
-        this.loading = this.load(AbortSignal.any([pack.signal, AbortSignal.timeout(60000)])).catch(error => {
+        this.loading = withDeadline(pack.signal, 60000, signal => this.load(signal)).catch(error => {
           pack.abort();
           if (this.pack === pack) this.loading = undefined;
           throw error;
@@ -103,9 +104,9 @@ export class ResidentVoice {
       const engine = await this.loading;
       signal.throwIfAborted();
       this.status('Preparing voice…');
-      const pcm = await engine.synth(text, {
-        voice: presets[id], temperature: .4, signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
-      });
+      const pcm = await withDeadline(signal, 30000, request => engine.synth(text, {
+        voice: presets[id], temperature: .4, signal: request,
+      }));
       signal.throwIfAborted();
       const track = activity(pcm, engine.sampleRate);
       if (!/[1-9]/.test(track) || ctx.state !== 'running') throw Error('No speech output');

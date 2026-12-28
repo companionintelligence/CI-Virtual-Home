@@ -160,9 +160,18 @@ export class Harbour {
       }
     );
     this.bookmark = { district: this.mode, view: 'story', resident: 'rose' };
+    let wasStale = false;
     this.sync = new StorySync(
       () => {
-        if (this.tab === 'Sync' || this.tab === 'Memory') this.draw();
+        const stale = this.sync.stale;
+        const refreshChat = this.tab === 'Talk' && stale !== wasStale;
+        wasStale = stale;
+        if (stale && this.server) {
+          this.server = false;
+          if (this.sending) this.output.textContent = 'Live AI paused. Open Sync to check your save.';
+          this.sending?.abort();
+        }
+        if (this.tab === 'Sync' || this.tab === 'Memory' || refreshChat) this.draw();
         else this.syncStatus();
       },
       store => this.restore(store),
@@ -224,7 +233,7 @@ export class Harbour {
       const point = hash.slice('festival-'.length);
       if (lane(point)) this.entry = point;
     }
-    if (hash === 'sync') this.tab = 'Sync';
+    if (hash === 'sync' || this.sync.locked) this.tab = 'Sync';
     this.draw();
     session.animators.add(this.frame);
     session.living.add(this.living);
@@ -346,7 +355,7 @@ export class Harbour {
     this.draw();
   }
   arrive() {
-    if (this.tab === 'Sync' || this.sync.store) return;
+    if (this.tab === 'Sync' || this.sync.locked || this.sync.store) return;
     const resident = residents.find((id) => location.hash === '#meet-' + id);
     if (resident) {
       this.selected = resident;
@@ -548,7 +557,7 @@ export class Harbour {
       (source ? '  ·  ' + source : '');
   }
   private async ask(text: string) {
-    if (this.sending) return;
+    if (this.sending || this.sync.locked) return;
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
     const id = this.selected,
@@ -574,7 +583,7 @@ export class Harbour {
           hour: a.hour,
           place: stop ? (lane(stop) ? 'market' : stop) : a.people.get(id)?.place,
           signal: controller.signal,
-          hosted: this.hosted && this.server,
+          hosted: this.hosted && this.server && !this.sync.stale,
           endpoint: this.server && !this.hosted ? '/api/harbour/chat' : undefined,
         },
         this.onTrail ? this.trail : undefined,
@@ -630,7 +639,7 @@ export class Harbour {
     let title = '',
       line = '';
     const add = (id: string, label: string) => list.push(action(id, label));
-    if (a.missing.length) add('retry', 'Retry loading ' + a.missing.map((id) => profiles[id].name).join(', '));
+    if (a.missing.length && !this.sync.locked) add('retry', 'Retry loading ' + a.missing.map((id) => profiles[id].name).join(', '));
     if (this.tab !== 'Sync') this.sync.address.hidden = true;
     if (this.tab === 'Sync') {
       title = 'Companion Memory';
@@ -784,7 +793,9 @@ export class Harbour {
       }
       else if (this.onTrail && this.trail.current.host === this.selected && this.atChapter === this.trail.next)
         line = this.trail.current.name + ' · Last Ferry festival';
-      if (this.hosted) {
+      if (this.hosted && this.sync.stale) {
+        line += '\nLive AI is paused. Open Sync to check your save.';
+      } else if (this.hosted) {
         line +=
           '\n' +
           (this.server
@@ -860,7 +871,8 @@ export class Harbour {
     this.field.placeholder = this.tab === 'Memory' ? 'Leave a private note' : 'Talk to ' + person.name + '…';
     this.editor.querySelector('button')!.textContent = this.tab === 'Memory' ? 'Save' : 'Send';
     this.editor.querySelector('button')!.disabled = !!this.sending;
-    for (const n of this.tabs.querySelectorAll('button'))
+    for (const n of this.tabs.querySelectorAll('button')) {
+      n.disabled = this.sync.locked;
       n.setAttribute(
         'aria-pressed',
         String(
@@ -868,6 +880,7 @@ export class Harbour {
             (n.textContent === 'People' && ['Talk', 'Invite', 'Memory'].includes(this.tab))
         )
       );
+    }
     const focused = this.card.querySelector<HTMLButtonElement>('.quay-actions button:focus-visible, .quay-feature button:focus-visible')?.dataset.act;
     this.feature.replaceChildren();
     this.controls.replaceChildren(...list.filter(({id}) => id !== 'duet').map(({ id, label }) => button(id, label)));
@@ -972,7 +985,7 @@ export class Harbour {
     const a = this.actors,
       id = this.selected,
       p = a.people.get(id)!;
-    if (this.sync.locked) return;
+    if (this.sync.locked && key !== 'sync' && key !== 'toggle') return;
     switch (key) {
       case 'sync':
         void this.sync.act(value, this.session.immersive);
@@ -1182,6 +1195,7 @@ export class Harbour {
         } else this.speech.dispose();
         break;
       case 'server':
+        if (this.sync.stale) return;
         if (this.voices) this.speech.stop();
         this.lastReply = undefined;
         this.sending?.abort();
@@ -1303,7 +1317,9 @@ export class Harbour {
     return this.xr.content(
       base,
       this.title,
-      [...this.actions, ...tabs.map((tab) => action('tab:' + tab, tab))],
+      this.sync.locked ? this.actions : [...this.actions, ...tabs
+        .filter(tab => !this.actions.some(item => item.id === 'tab:' + tab))
+        .map(tab => action('tab:' + tab, tab))],
       this.tab !== 'Talk' || this.duet
         ? this.previousLine || this.line
         : this.hosted && !this.server && !this.answered

@@ -63,7 +63,8 @@ it('matches the six named voices and closes the mouth during silence', () => {
   expect(activity(samples, 24000)).toEqual('090');
 });
 
-it('waits for opt in, cancels queued speech, shares one worker and releases it on mute', async () => {
+it.each([false, true])('plays all six voices and cancels queued speech (without static abort helpers: %s)', async legacy => {
+  if (legacy) vi.stubGlobal('AbortSignal', class {});
   const start = vi.fn(), stop = vi.fn(), close = vi.fn(), dispose = vi.fn();
   vi.stubGlobal('AudioContext', class {
     state = 'running';
