@@ -164,14 +164,22 @@ export class Harbour {
     this.progress.setAttribute('aria-label', 'Rehearsal progress');
     this.body.append(this.tabs, this.heading, this.caption, this.progress, this.output, this.editor, this.controls);
     this.card.setAttribute('aria-label', 'Lantern Quay');
+    this.heading.tabIndex = -1;
     this.card.append(this.head, this.body);
     this.card.onclick = (e) => {
       const target = (e.target as Element).closest('button')?.dataset.act;
-      if (target) this.run(target);
+      if (!target) return;
+      this.run(target);
+      // Keyboard and assistive activation enter the editor. A tap must not open the phone keyboard.
+      if (e.detail === 0 && (target.startsWith('select:') || target === 'tab:Talk' || target === 'tab:Memory'))
+        this.field.focus();
     };
     this.card.onkeydown = (e) => {
       e.stopPropagation();
-      if (e.key === 'Escape') this.collapse(true);
+      if (e.key === 'Escape') {
+        this.collapse(true);
+        this.head.focus();
+      }
     };
     document.body.append(this.card);
     const hash = location.hash.slice(1);
@@ -625,6 +633,7 @@ export class Harbour {
             (n.textContent === 'People' && ['Talk', 'Invite', 'Memory'].includes(this.tab))
         )
       );
+    const focused = this.controls.querySelector<HTMLButtonElement>('button:focus-visible')?.dataset.act;
     this.controls.replaceChildren(...list.map(({ id, label }) => button(id, label)));
     if (this.tab === 'Talk') {
       for (const el of this.controls.querySelectorAll<HTMLButtonElement>('button[data-act]')) {
@@ -687,6 +696,13 @@ export class Harbour {
         p.append(button('edit:' + row.id, 'Edit'), button('forget:' + row.id, 'Forget'));
         this.controls.append(p);
       }
+    }
+    // A reply or change of scene replaces the action buttons. Keep the reader in this panel.
+    if (focused && !this.compact) {
+      const next = Array.from(this.controls.querySelectorAll('button')).find(
+        (el) => el.dataset.act === focused && !el.disabled
+      );
+      (next ?? this.heading).focus();
     }
   }
   private run(act: string) {
