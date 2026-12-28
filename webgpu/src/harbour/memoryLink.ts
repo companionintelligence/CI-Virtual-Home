@@ -91,7 +91,7 @@ export class MemoryError extends Error {
 export async function requestMemory(grant: Grant, body: object, signal: AbortSignal): Promise<unknown> {
   if (!usable(grant)) throw new MemoryError(401);
   const raw = JSON.stringify(body);
-  const response = await fetch(grant.origin + '/api/lantern-quay/sync', {
+  const response = await fetch(grant.origin + '/api/authenticate/lantern-quay/sync', {
     method: 'POST', body: raw, mode: 'cors', credentials: 'omit',
     referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store',
     headers: { Authorization: 'Quay ' + grant.token, 'Content-Type': 'application/json' },

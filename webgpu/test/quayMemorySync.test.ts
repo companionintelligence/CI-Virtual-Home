@@ -290,7 +290,7 @@ it('uses the selected HTTPS origin and rejects redirects, URL credentials and ar
   const body = { op: 'load' };
   expect(await requestMemory(permission, body, signal)).toEqual(offered());
   const [url, init] = fetch.mock.calls[0];
-  expect(url).toBe(origin + '/api/lantern-quay/sync');
+  expect(url).toBe(origin + '/api/authenticate/lantern-quay/sync');
   expect(init).toMatchObject({
     method: 'POST', credentials: 'omit', mode: 'cors', redirect: 'error', cache: 'no-store',
     referrerPolicy: 'no-referrer', keepalive: true, body: JSON.stringify(body),
