@@ -1,7 +1,6 @@
 import {
   supportsHostedCast,
   HANDOFF_SECONDS,
-  converse,
   residents,
   profiles,
   placeNames,
@@ -13,6 +12,7 @@ import type { HomeSession } from '../app/HomeSession';
 import type { Engine, FrameContext } from '../core/Engine';
 import type { PanelContent } from '../xr/panelLayout';
 import { QuayPanel } from '../xr/quayPanel';
+import { visits } from './villageLife';
 import { Residents } from './Residents';
 import { stops, view, type District } from './layout';
 import { contactPrint } from './contactPrint';
@@ -79,6 +79,9 @@ export class Harbour {
   private atChapter = -1;
   private entry?: Lane;
   private demo = false;
+  private visiting?: Resident;
+  private onTrail = false;
+  private asked = '';
   private laterFrame = false;
   private actors: Residents;
   private xr = new QuayPanel();
@@ -194,18 +197,28 @@ export class Harbour {
     const spot = this.trail.current.stop;
     return lane(spot) ? this.actors.nearFeet(laneStops[spot].feet) : this.actors.near(spot);
   }
-  private beginChapter() {
-    const { stop, host } = this.trail.current;
-    this.show('Village');
-    this.atChapter = this.trail.next;
+  private visitWith(host: Resident, stop: keyof typeof stops | Lane) {
     if (lane(stop)) this.land(stop);
     else this.visit(stop);
     const [x, y, z] = lane(stop) ? laneStops[stop].feet : stops[stop];
     this.actors.guideTo(host, lane(stop) ? laneHost(stop) : [x - 0.83, y, z + 0.96]);
+  }
+  private beginChapter() {
+    const { stop, host } = this.trail.current;
+    this.onTrail = true;
+    this.show('Village');
+    this.visitWith(host, stop);
+    this.atChapter = this.trail.next;
     this.actors.speak(host, this.trail.line());
     this.draw();
   }
   arrive() {
+    const resident = residents.find((id) => location.hash === '#meet-' + id);
+    if (resident) {
+      this.selected = resident;
+      this.run('workplace');
+      return;
+    }
     if (this.tab === 'Village') {
       if (this.entry) this.land(this.entry);
       else this.beginChapter();
@@ -274,7 +287,12 @@ export class Harbour {
     this.show('Talk');
     this.collapse(false);
     const a = this.actors;
-    this.say(id, a.life.greet(id, a.hour, a.people.get(id)?.place));
+    this.say(
+      id,
+      this.onTrail && this.trail.current.host === id && this.atChapter === this.trail.next
+        ? this.trail.line()
+        : a.life.greet(id, a.hour, a.people.get(id)?.place)
+    );
   }
   private show(tab: Tab) {
     this.sending?.abort();
@@ -283,7 +301,13 @@ export class Harbour {
     this.field.value = '';
     this.confirmingReset = false;
     this.answered = false;
-    if (tab !== 'Village') {
+    this.asked = '';
+    const stays =
+      tab === 'Talk' &&
+      (this.visiting === this.selected ||
+        (this.tab === 'Village' && this.trail.current.host === this.selected && this.atChapter === this.trail.next));
+    if (!stays) this.visiting = undefined;
+    if (tab !== 'Village' && !stays) {
       this.actors.guideTo();
       this.atChapter = -1;
     }
@@ -291,7 +315,12 @@ export class Harbour {
     this.demo = false;
     this.lights.preview(undefined);
     if (tab === 'Village' && location.hash !== '#festival') history.replaceState(null, '', '#festival');
-    if (tab !== 'Village' && location.hash.startsWith('#festival'))
+    if (this.visiting) history.replaceState(null, '', '#meet-' + this.visiting);
+    if (
+      tab !== 'Village' &&
+      !this.visiting &&
+      (location.hash.startsWith('#festival') || location.hash.startsWith('#meet-'))
+    )
       history.replaceState(null, '', location.pathname + location.search);
     this.tab = tab;
     this.card.scrollTop = 0;
@@ -319,7 +348,10 @@ export class Harbour {
     this.answered = !!source;
     this.actors.speak(id, text);
     this.previousLine = profiles[id].name + ' · ' + text;
-    this.output.textContent = this.previousLine + (source ? '  ·  ' + source : '');
+    this.output.textContent =
+      (source && this.asked ? 'You · ' + this.asked + '\n' : '') +
+      this.previousLine +
+      (source ? '  ·  ' + source : '');
     if (this.voices && 'speechSynthesis' in window) {
       const i = residents.indexOf(id),
         v = new SpeechSynthesisUtterance(text);
@@ -341,21 +373,42 @@ export class Harbour {
     const id = this.selected,
       a = this.actors,
       controller = (this.sending = new AbortController());
+    this.asked = text;
+    this.answered = false;
+    this.card.scrollTop = 0;
     this.output.textContent = profiles[id].name + ' is listening…';
     this.draw();
     try {
-      const reply = await converse(a.life, id, text, {
-        hour: a.hour,
-        place: a.people.get(id)?.place,
-        signal: controller.signal,
-        hosted: this.hosted && this.server,
-        endpoint: this.server && !this.hosted ? '/api/harbour/chat' : undefined,
-      });
+      const stop =
+        this.visiting === id
+          ? visits[id].stop
+          : this.onTrail && this.trail.current.host === id && this.atChapter === this.trail.next
+            ? this.trail.current.stop
+            : undefined;
+      const venue = stop ? (lane(stop) ? laneNames[stop] : names[stop]) : undefined;
+      const reply = await a.life.chat(
+        id,
+        text,
+        {
+          hour: a.hour,
+          place: stop ? (lane(stop) ? 'market' : stop) : a.people.get(id)?.place,
+          signal: controller.signal,
+          hosted: this.hosted && this.server,
+          endpoint: this.server && !this.hosted ? '/api/harbour/chat' : undefined,
+        },
+        this.onTrail ? this.trail : undefined,
+        venue
+      );
       if (!controller.signal.aborted)
         this.say(
           id,
           reply.text,
-          { local: 'Written reply', browser: 'On-device AI', server: 'Local AI', hosted: 'Live AI' }[reply.source]
+          {
+            local: this.hosted && this.server ? 'Live AI unavailable · Written reply' : 'Written reply',
+            browser: 'On-device AI',
+            server: 'Local AI',
+            hosted: 'Live AI',
+          }[reply.source]
         );
     } catch {
       if (!controller.signal.aborted) this.output.textContent = 'The conversation ended. Please try again.';
@@ -497,17 +550,26 @@ export class Harbour {
             : 'At ') +
           placeNames[p.place] +
           '.';
+      const visit = visits[this.selected];
+      if (this.visiting === this.selected) line = 'With you at ' + visit.name + '.';
+      else if (this.onTrail && this.trail.current.host === this.selected && this.atChapter === this.trail.next)
+        line = this.trail.current.name + ' · Last Ferry festival';
       if (this.hosted) {
         line +=
           '\n' +
           (this.server
-            ? 'Live AI is on for this visit. Questions include this resident’s notes and recent chat.'
-            : 'Live AI sends your question, this resident’s notes and recent chat to OpenCompanion when you ask.');
+            ? 'Live AI is on for this visit. Your question includes this resident’s notes, recent chat and story context.'
+            : 'Live AI sends your question, this resident’s notes, recent chat and story context to OpenCompanion when you ask.');
         add('server', this.server ? 'Disconnect live AI' : 'Use live AI');
       }
-      if (this.trail.next > 0 || this.trail.current.host === this.selected) {
+      if (this.server && !this.sending) {
+        add('work-question', visit.ask);
+        add('clue', 'Ask for a clue');
+      }
+      if (!a.exchange && this.visiting !== this.selected) add('workplace', 'Visit ' + visit.name);
+      if (!a.exchange) {
         add('festival-news', 'Ask about the festival');
-        add('chapter', 'Rejoin the festival');
+        add('chapter', this.trail.next || this.onTrail ? 'Rejoin the festival' : 'Start the festival');
       }
       add('find', 'Find ' + person.name);
       add('news', 'Ask for news');
@@ -539,6 +601,7 @@ export class Harbour {
     this.heading.textContent = title;
     this.caption.textContent = line;
 
+    this.card.classList.toggle('conversation', this.tab === 'Talk');
     this.card.classList.toggle('festival', this.tab === 'Village');
     this.card.classList.toggle('rehearsing', !!a.exchange && !a.completed && this.tab === 'Story');
     this.progress.hidden = !a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place);
@@ -555,6 +618,12 @@ export class Harbour {
         )
       );
     this.controls.replaceChildren(...list.map(({ id, label }) => button(id, label)));
+    if (this.tab === 'Talk') {
+      for (const el of this.controls.querySelectorAll<HTMLButtonElement>('button[data-act]')) {
+        if (['news', 'plans', 'clue', 'work-question'].includes(el.dataset.act ?? '')) el.disabled = !!this.sending;
+        if (el.dataset.act === 'server') el.setAttribute('aria-pressed', String(this.server));
+      }
+    }
     if (this.tab === 'Village') {
       const stage = this.trail.current;
       if (this.demo && this.trail.next === 1) {
@@ -588,6 +657,19 @@ export class Harbour {
         links.append(save);
       }
       this.controls.append(links, note);
+    }
+    if (this.tab === 'Talk' && this.visiting === this.selected) {
+      const visit = visits[this.selected];
+      const links = element('div', '', 'quay-links');
+      const link = element(
+        'a',
+        'Explore ' + (visit.product === 'OpenCompanion' ? '' : 'Companion ') + visit.product + ' ↗'
+      );
+      link.href = visit.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      links.append(link);
+      this.controls.append(links);
     }
     if (this.tab === 'Memory') {
       for (const row of a.life.memories(this.selected)) {
@@ -793,9 +875,28 @@ export class Harbour {
         this.sending?.abort();
         this.sending = undefined;
         this.server = !this.server;
+        this.card.scrollTop = 0;
         this.answered = false;
         this.previousLine = '';
         this.output.textContent = '';
+        break;
+      case 'workplace': {
+        if (a.exchange) break;
+        this.atChapter = -1;
+        this.visiting = id;
+        this.show('Talk');
+        this.visitWith(id, visits[id].stop);
+        this.say(id, visits[id].welcome);
+        break;
+      }
+      case 'work-question':
+        if (this.server) void this.ask(visits[id].question);
+        break;
+      case 'clue':
+        if (this.server)
+          void this.ask(
+            'Give me one clue about the Last Ferry festival at this point in the story. Who can help next?'
+          );
         break;
       case 'news':
         void this.ask('What news have you heard around the harbour?');
@@ -811,6 +912,7 @@ export class Harbour {
         a.cancel();
         a.life.reset();
         this.trail.clear();
+        this.onTrail = false;
         this.storyResult = '';
         this.previousLine = '';
         this.server = false;

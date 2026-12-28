@@ -35,3 +35,10 @@ test('the neighbouring families and teams lead to their own rooms', () => {
     expect(hrefs(main)).toContain('./tour?office='+office+'&scene='+actOf(office).scenes[0]!.id);
   }
 });
+
+test('the six residents have direct, opt-in work visits',()=>{
+  const links=hrefs(main);
+  for(const host of new Set(festival.map(chapter=>chapter.host)))
+    expect(links).toContain('./tour?harbour=village#meet-'+host);
+  expect(wordsOf(main)).toContain('Use live AI');
+});

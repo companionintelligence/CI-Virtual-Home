@@ -1,7 +1,6 @@
 import {
   createHarbourCast,
   HANDOFF_SECONDS,
-  HarbourLife,
   profiles,
   residents,
   type HarbourBench,
@@ -9,6 +8,7 @@ import {
   type Place,
   type Resident,
 } from '@opencompanion/harbour';
+import { VillageLife } from './villageLife';
 import type { Group } from 'three/webgpu';
 import type { HomeSession } from '../app/HomeSession';
 import type { Way } from '../navigation/Ways';
@@ -81,7 +81,7 @@ function cue(step: number, rival: boolean): [string, string] {
 }
 
 export class Residents {
-  readonly life = new HarbourLife();
+  readonly life = new VillageLife();
   private readonly cast: HarbourCast;
   private readonly benches = new Map<Place, HarbourBench>();
   readonly people = new Map<Resident, Walker>();

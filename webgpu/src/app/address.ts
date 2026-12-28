@@ -64,7 +64,7 @@ function compose(here: Here, base: string, keep: (key: string) => boolean): stri
   const own = ([['home', here.home], ['office', here.office], ['family', here.family], ['beat', here.beat], ['scene', here.scene], ['member', here.member], ['app', here.app], ['tod', typeof here.time === 'number' ? String(Math.round(here.time * 100) / 100) : here.time], ['spec', here.spec]] as const).flatMap(([key, value]): [string, string][] => (value ? [[key, value]] : []));
   // A colon needs no code in an address, and an address is there to be read.
   url.search = new URLSearchParams([...own, ...(here.view ? written(here.view) : []), ...(here.room ? [['room', here.room]] : []), ...(here.demo ? [['demo', here.demo]] : []), ...(here.people === false ? [['people', '0']] : []), ...rest]).toString().replace(/(cut=-?[xyz])%3A/, '$1:');
-  if (!/^(village|city)$/.test(url.searchParams.get('harbour') ?? '') || !/^#festival(?:-(?:shed|charts|bakery|garden))?$/.test(url.hash)) url.hash = '';
+  if (!/^(village|city)$/.test(url.searchParams.get('harbour') ?? '') || !/^#(?:festival(?:-(?:shed|charts|bakery|garden))?|meet-(?:rose|liv|felix|hugo|nadia|nell))$/.test(url.hash)) url.hash = '';
   return url.href;
 }
 /** The address for the bar: the visitor's place, and every parameter that is not the page's own. */

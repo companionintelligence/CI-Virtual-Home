@@ -40,3 +40,13 @@ it('keeps only valid village destinations through the tour address writer', () =
   expect(linkTo({}, base + '#festival-notes')).toBe(base);
   expect(linkTo({}, 'https://homes.ci.computer/tour#festival')).toBe('https://homes.ci.computer/tour');
 });
+
+it('keeps only the six resident invitations and drops unknown fragments', () => {
+  const base = 'https://homes.ci.computer/tour?harbour=village';
+  for (const host of new Set(festival.map((chapter) => chapter.host))) {
+    const url = base + '#meet-' + host;
+    expect(addressOf({}, url)).toBe(url);
+    expect(linkTo({}, url)).toBe(url);
+  }
+  expect(linkTo({}, base + '#meet-nell?message=secret')).toBe(base);
+});

@@ -38,6 +38,14 @@ function neighbours(ctx:Ctx):Html {
   </div></section>`;
 }
 
+const callers = [
+  ['nell','Nell','Last Crumb','Plan a midnight delivery for the ferry crew.'],
+  ['rose','Rose','Film studio','Compare two frames of film with the village archivist.'],
+  ['felix','Felix','The Blue Oar','Sort the repair ticket from a private letter.'],
+  ['hugo','Hugo','Glass Garden','Choose a light that will stand out across the water.'],
+  ['nadia','Nadia','Tide & Sound','Find a level route around the flooded steps.'],
+  ['liv','Liv','Broadcast yard','Ask the radio host to improvise an opening line.'],
+] as const;
 const tools = [
   ['Companion Hub',links.hub,'Nell needs help from the neighbours before she opens the Last Crumb bakery.'],
   ['Companion Scan',links.scan,'Rose has two views of the slipway. What changed between them?'],
@@ -71,6 +79,13 @@ export function villagePage(ctx:Ctx):Page {
       <li><h3>The tide turns</h3><p>At the Glass Garden, Hugo can make the light amber or sea green. Nadia needs to know where the crowd will stand when the water covers the steps.</p></li>
       <li><h3>Ten seconds on air</h3><p>Liv has a recording of the harbour bell and one of the children counting down. Choose what the ferry crew will hear.</p></li>
     </ol>
+  </div></section>
+  <section class="quay-cast section" aria-labelledby="cast-title" id="neighbours"><div class="wrap">
+    <p class="eyebrow">A visit of your own</p>
+    <h2 id="cast-title" class="title">Who would you like to meet?</h2>
+    <p class="lede">Go straight to a neighbour’s workplace. Ask a question or pick a conversation starter.</p>
+    <p class="quay-note">Written replies are available by default. Choose <strong>Use live AI</strong> to send your question, that neighbour’s notes, recent chat and story context to OpenCompanion. You can disconnect at any time.</p>
+    <ul>${callers.map(([id,name,place,story])=>html`<li><p class="eyebrow">${place}</p><h3>${name}</h3><p>${story}</p>${button(at(ctx,'tour?harbour=village#meet-'+id),'Visit '+name,{look:'link'})}</li>`)}</ul>
   </div></section>
   ${neighbours(ctx)}
   <section class="quay-tools section" aria-labelledby="tools-title"><div class="wrap">

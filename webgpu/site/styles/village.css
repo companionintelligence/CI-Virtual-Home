@@ -72,3 +72,15 @@
   .quay-map a { padding-inline:8px; font-size:.85rem; }
   .quay-hero .actions { gap:4px 15px; }
 }
+.quay-cast {background:#10353a;color:#f9f3df}
+.quay-cast .title,.quay-cast h3 {color:#fff9e6}
+.quay-cast .lede, .quay-cast .quay-note, .quay-cast li>p {color:#d4e1dd}
+.quay-cast .quay-note {max-width:76ch}
+.quay-cast .eyebrow,.quay-cast li .eyebrow,.quay-cast .btn-link {color:#ffda94}
+.quay-cast ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 5%;margin-top:36px}
+.quay-cast li {display:flex;flex-direction:column;align-items:start;gap:8px;border-top:1px solid #648181;padding-top:24px}
+.quay-cast li .eyebrow {font-size:.78rem;margin:0}
+.quay-cast h3 {font:normal 2.2rem Georgia,serif}
+.quay-cast .btn-link {margin-top:auto;min-height:44px}
+@media(max-width:920px) {.quay-cast ul {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px) {.quay-cast ul {grid-template-columns:1fr}}
