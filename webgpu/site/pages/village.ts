@@ -100,7 +100,7 @@ export function villagePage(ctx:Ctx):Page {
   </div></section>
   <dialog class="quay-screen" aria-label="Lantern Quay cast preview">
     <button type="button" class="player-close" data-close aria-label="Close">${icon('close')}</button>
-    <video controls playsinline preload="none" width="1280" height="720" aria-label="Six neighbours introduce themselves with captions"></video>
+    <video controls playsinline preload="none" width="1280" height="720" aria-label="Six neighbours introduce themselves with captions"><track kind="captions" label="English" srclang="en" src="${at(ctx,'quay/trailer.vtt')}"></video>
     <div>${button(festivalAt(ctx),'Start the story in 3D',{icon:'cube'})}
     <button type="button" data-close>Back to the guide</button></div>
   </dialog>
@@ -108,7 +108,7 @@ export function villagePage(ctx:Ctx):Page {
     <p class="eyebrow">Voices of Lantern Quay</p>
     <h2 id="cast-title" class="title">Who would you like to meet?</h2>
     <p class="lede">Listen to a neighbour, then visit their workplace in 3D. Join two friends in conversation and choose how their story ends.</p>
-    <p class="quay-note">The voices are synthetic. Each scene has captions, and this browser can remember your choice. You can erase it in Memory.</p>
+    <p class="quay-note">The voices are synthetic. For spoken chat replies, select <strong>Play voice</strong> to download a voice pack from OpenCompanion. Your device reads the reply aloud. Each scene has captions, and this browser can remember your choice. You can erase it in Memory.</p>
     <ul>${residents.map(id=>castCard(ctx,id))}</ul>
     <p class="quay-note">Written replies are available by default. Choose <strong>Use live AI</strong> to send your question, that neighbour’s notes, recent chat and story context to OpenCompanion. You can disconnect at any time.</p>
   </div></section>

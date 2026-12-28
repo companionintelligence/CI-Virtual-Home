@@ -442,3 +442,10 @@ body:has([data-photo]) .quay {
   .quay.quay-duet .quay-output { font-size:14px; margin-block:6px; }
   .quay .quay-actions button[data-act^='duet-choice:'] { width:auto; flex:1 1 42%; }
 }
+
+.quay-voice-status:not(:empty) {
+  display:block;
+  color:var(--sun);
+  margin:4px 0 8px;
+}
+.quay [data-act='voice'][aria-pressed='true'] { color:#a0f0cf; border-color:#8bdfc2; }

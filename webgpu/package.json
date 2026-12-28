@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@opencompanion/harbour": "link:./vendor/opencompanion-harbour",
+    "phonon-tts": "0.10.2",
     "three": "0.188.0",
     "zod": "^4.6.7"
   },

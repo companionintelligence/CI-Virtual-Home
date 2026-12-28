@@ -140,10 +140,61 @@ function written(id: Resident, text: string, trail?: Festival, venue?: string) {
   }
 }
 
+function browserStorage() {
+  try { return globalThis.localStorage ?? null; } catch { return null; }
+}
+
+// The SDK can continue in memory when the browser refuses a write. Track that
+// condition without changing its storage layout or probing with extra writes.
+function notebook(storage: Storage | null) {
+  const state = { temporary: !storage };
+  if (!storage) return { state, store: null };
+  function access<T>(op: () => T) {
+    try {
+      const result = op();
+      state.temporary = false;
+      return result;
+    } catch (error) {
+      state.temporary = true;
+      throw error;
+    }
+  }
+  const store: Storage = {
+    get length() { return storage!.length; },
+    key: i => storage.key(i),
+    getItem: key => access(() => storage.getItem(key)),
+    setItem: (key, text) => access(() => storage.setItem(key, text)),
+    removeItem: key => access(() => storage.removeItem(key)),
+    clear: () => { throw Error('Only individual harbour records can be removed'); },
+  };
+  return { state, store };
+}
+
 // Use the SDK's normal turn, consent, memory and cancellation path. One
 // temporary recollection supplies the scene to this resident alone. Never
 // write authored context into the personal notebook, gossip or storage.
 export class VillageLife extends HarbourLife {
+  private readonly persistence: { temporary: boolean };
+  constructor(storage: Storage | null = browserStorage(), now?: number) {
+    const { state, store } = notebook(storage);
+    super(store, now);
+    this.persistence = state;
+  }
+  get temporary() {
+    return this.persistence.temporary;
+  }
+  override forget(id: Resident, memoryId: string) {
+    // A visitor can save a note after first mentioning a detail in chat.
+    // The SDK clears later turns. Also clear earlier ones for the same resident
+    // so a correction or deletion cannot be undone by the next chat prompt.
+    const rows = super.memories(id);
+    const note = rows.find(row => row.id === memoryId)?.kind === 'note';
+    super.forget(id, memoryId);
+    if (note) {
+      const oldest = rows.findLast(row => row.kind === 'conversation');
+      if (oldest) super.forget(id, oldest.id);
+    }
+  }
   private active?: { id: Resident; fact: Memory };
   override memories(id: Resident): Memory[] {
     const saved = super.memories(id);

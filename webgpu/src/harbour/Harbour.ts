@@ -15,6 +15,7 @@ import type { PanelContent } from '../xr/panelLayout';
 import { QuayPanel } from '../xr/quayPanel';
 import { visits } from './villageLife';
 import { Duet, Encounters } from './duets';
+import { ResidentVoice } from './voices';
 import { personas } from './personas';
 import { Residents } from './Residents';
 import { stops, view, type District } from './layout';
@@ -118,7 +119,13 @@ export class Harbour {
   private locked: boolean;
   private actions: Action[] = [];
   private disposed = false;
-  private voiced = false;
+  private lastReply?: { id: Resident; text: string };
+  private voiceStatus = element('small', '', 'quay-voice-status');
+  private speech = new ResidentVoice(
+    message => { this.voiceStatus.textContent = message; },
+    (id, text, seconds, track) => this.actors.speak(id, text, seconds, track),
+    () => this.actors.stopSpeaking()
+  );
   private liveHours = true;
   private storyResult = '';
   private previousLine = '';
@@ -151,7 +158,7 @@ export class Harbour {
     this.tabs.setAttribute('aria-label', 'Explore Lantern Quay');
     for (const name of tabs) this.tabs.append(button('tab:' + name, name));
     this.field.type = 'text';
-    this.field.maxLength = 400;
+    this.field.maxLength = 384;
     this.field.autocomplete = 'off';
     this.field.setAttribute('aria-label', 'Speak or leave a memory');
     this.editor.append(this.field, element('button', 'Send'));
@@ -169,8 +176,9 @@ export class Harbour {
       } else void this.ask(text);
     };
     this.output.setAttribute('aria-live', 'polite');
+    this.voiceStatus.setAttribute('role', 'status');
     this.progress.setAttribute('aria-label', 'Rehearsal progress');
-    this.body.append(this.tabs, this.heading, this.feature, this.caption, this.progress, this.output, this.editor, this.controls);
+    this.body.append(this.tabs, this.heading, this.feature, this.caption, this.progress, this.output, this.voiceStatus, this.editor, this.controls);
     this.card.setAttribute('aria-label', 'Lantern Quay');
     this.heading.tabIndex = -1;
     this.card.append(this.head, this.body);
@@ -249,13 +257,17 @@ export class Harbour {
   }
   private living = () => !document.hidden;
   private onVisibility = () => {
-    if (document.hidden) this.pauseDuet();
+    if (document.hidden) {
+      this.pauseDuet();
+      if (this.voices) this.speech.stop();
+    }
   };
   private frame = ({ delta }: FrameContext) => {
     if (document.hidden) return false;
     const active = this.session.view.mode === 'whole' && !this.session.immersive;
     this.root.visible = this.session.view.mode === 'whole';
     this.card.hidden = !active;
+    if (!this.root.visible && this.voices && this.voiceStatus.textContent) this.speech.stop();
     if (!this.root.visible) {
       this.pauseDuet();
       return false;
@@ -322,6 +334,8 @@ export class Harbour {
   }
   private show(tab: Tab) {
     this.leaveDuet();
+    if (this.voices) this.speech.stop();
+    this.lastReply = undefined;
     this.sending?.abort();
     this.sending = undefined;
     this.editing = undefined;
@@ -368,6 +382,7 @@ export class Harbour {
     this.card.classList.toggle('compact', value);
     if (value) {
       this.pauseDuet();
+      if (this.voices) this.speech.stop();
       this.field.blur();
       this.confirmingReset = false;
     }
@@ -408,30 +423,19 @@ export class Harbour {
   }
   private say(id: Resident, text: string, source = '') {
     this.answered = !!source;
-    this.actors.speak(id, text);
+    this.lastReply = { id, text };
+    if (this.voices && !document.hidden) void this.speech.speak(id, text);
+    else this.actors.speak(id, text);
     this.previousLine = profiles[id].name + ' · ' + text;
     this.output.textContent =
       (source && this.asked ? 'You · ' + this.asked + '\n' : '') +
       this.previousLine +
       (source ? '  ·  ' + source : '');
-    if (this.voices && 'speechSynthesis' in window) {
-      const i = residents.indexOf(id),
-        v = new SpeechSynthesisUtterance(text);
-      const voices = speechSynthesis.getVoices().filter((v) => v.localService && v.lang.startsWith('en'));
-      if (!voices.length) {
-        this.output.append(' · No local English voice');
-        return;
-      }
-      this.voiced = true;
-      v.voice = voices[i % voices.length];
-      v.pitch = [1.08, 0.96, 0.83, 1.02, 1.15, 0.88][i];
-      v.rate = [0.96, 1.09, 0.9, 0.93, 1.1, 0.98][i];
-      speechSynthesis.cancel();
-      speechSynthesis.speak(v);
-    }
   }
   private async ask(text: string) {
     if (this.sending) return;
+    if (this.voices) this.speech.stop();
+    this.lastReply = undefined;
     const id = this.selected,
       a = this.actors,
       controller = (this.sending = new AbortController());
@@ -650,6 +654,7 @@ export class Harbour {
         add('work-question', visit.ask);
         add('clue', 'Ask for a clue');
       }
+      add('voice', this.voices ? 'Mute voice' : 'Play voice · 70 MB');
       if (this.visiting === 'hugo') {
         add('tint:0', 'Preview amber');
         add('tint:1', 'Preview sea green');
@@ -668,7 +673,6 @@ export class Harbour {
       add('plans', 'Ask about plans');
       if (!a.exchange) add('tab:Invite', 'Invite a neighbour');
       add('tab:Memory', 'Memories');
-      if ('speechSynthesis' in window) add('voice', this.voices ? 'Mute voice' : 'Play voice');
       if (!this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
         line +=
           '\n' +
@@ -679,7 +683,7 @@ export class Harbour {
       }
     } else {
       title = person.name + '’s memories';
-      line = 'Private notes stay out of gossip. Editing or forgetting a note clears this resident’s chat history.';
+      line = 'Notes are stored in this browser. With live AI on, recent notes go with your questions. Editing or forgetting a note clears this resident’s chat history.';
       add('tab:Talk', 'Back to chat');
       if (this.encounters.last(this.selected)) add('duet-forget', 'Forget this choice');
       add('reset', this.confirmingReset ? 'Confirm clearing both districts' : 'Clear all harbour history');
@@ -688,6 +692,8 @@ export class Harbour {
     }
     if (!this.encounters.saved && (this.tab === 'Memory' || this.tab === 'People'))
       line += '\nBrowser storage unavailable. Changes to workplace choices may be lost on reload.';
+    if (a.life.temporary && (this.tab === 'Memory' || this.tab === 'Talk'))
+      line += '\nStorage unavailable. Note changes or deletions may not survive a reload.';
     this.title = title;
     this.line = line;
     this.actions = list;
@@ -737,6 +743,7 @@ export class Harbour {
     if (this.tab === 'Talk') {
       for (const el of this.controls.querySelectorAll<HTMLButtonElement>('button[data-act]')) {
         if (['news', 'plans', 'clue', 'work-question'].includes(el.dataset.act ?? '')) el.disabled = !!this.sending;
+        if (el.dataset.act === 'voice') el.setAttribute('aria-pressed', String(this.voices));
         if (el.dataset.act === 'server') el.setAttribute('aria-pressed', String(this.server));
       }
     }
@@ -997,10 +1004,14 @@ export class Harbour {
       }
       case 'voice':
         this.voices = !this.voices;
-        if (this.voices) this.say(id, a.life.greet(id, a.hour, p.place));
-        else if (this.voiced) speechSynthesis.cancel();
+        if (this.voices) {
+          this.speech.enable();
+          if (!this.sending) void this.speech.speak(id, this.lastReply?.id === id ? this.lastReply.text : personas[id].quote);
+        } else this.speech.dispose();
         break;
       case 'server':
+        if (this.voices) this.speech.stop();
+        this.lastReply = undefined;
         this.sending?.abort();
         this.sending = undefined;
         this.server = !this.server;
@@ -1027,7 +1038,7 @@ export class Harbour {
         break;
       case 'duet':
         if (this.duet || this.sending || a.exchange || this.tab !== 'Talk' || this.visiting !== id) break;
-        if (this.voiced) speechSynthesis.cancel();
+        if (this.voices) this.speech.stop();
         this.duet = new Duet(id);
         // Temporarily make space for the guest on tablets. The map can still be reopened.
         if (this.map?.open && innerWidth <= 1280 && !this.session.immersive) {
@@ -1085,8 +1096,9 @@ export class Harbour {
         this.storyResult = '';
         this.previousLine = '';
         this.server = false;
-        if (this.voiced) speechSynthesis.cancel();
-        this.show(this.encounters.saved ? 'Story' : 'Memory');
+        this.speech.dispose();
+        this.voices = false;
+        this.show(this.encounters.saved && !a.life.temporary ? 'Story' : 'Memory');
         break;
       case 'edit':
         this.editing = value;
@@ -1121,7 +1133,7 @@ export class Harbour {
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.leaveDuet();
     this.sending?.abort();
-    if (this.voiced) speechSynthesis.cancel();
+    this.speech.dispose();
     this.session.animators.delete(this.frame);
     this.session.living.delete(this.living);
     this.session.nav.locksPointer = this.locked;
