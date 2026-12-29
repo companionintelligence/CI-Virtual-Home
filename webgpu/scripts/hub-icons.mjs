@@ -1,5 +1,7 @@
 // Optional artwork refresh from a local CI-App-Store clone. Normal builds use
 // the checked-in files. Keep existing tour art and only fill the catalog gaps.
+// Run node scripts/hub-icons.mjs /path/to/CI-App-Store with FFmpeg on PATH.
+import './help.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +36,7 @@ for (const id of [...ids].sort()) {
   if (!path) throw Error('Missing source artwork for ' + id);
   const input = git('cat-file', 'blob', pin + ':' + path);
   const output = execFileSync('ffmpeg', ['-loglevel','error','-threads','1','-i','pipe:0','-vf','scale=80:80:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba,pad=80:80:(ow-iw)/2:(oh-ih)/2:color=white@0','-frames:v','1','-quality','90','-threads','1','-f','webp','pipe:1'], { input });
+  if (output.toString('ascii', 8, 12) !== 'WEBP') throw Error('Could not encode ' + id);
   logos[id] = 'app-icons/' + id + '.webp';
   writeFileSync('public/' + logos[id], output);
 }
