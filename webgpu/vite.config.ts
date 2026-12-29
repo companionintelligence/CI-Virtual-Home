@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { shares } from './scripts/shares/plugin.ts';
-import { site } from './site/plugin';
+import { site } from './site/plugin.ts';
 import { harbourChat } from './harbourChat.ts';
 
 /**

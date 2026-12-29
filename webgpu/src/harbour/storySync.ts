@@ -1,6 +1,6 @@
 import { profiles } from '@opencompanion/harbour';
 import { blankCheckpoint, readLocalCheckpoint, type Bookmark, type Checkpoint, type QuayStorage } from './checkpoint';
-import { connectMemory, homesOrigin, memoryOrigin, previousAddress, rememberGrant, tabGrant, type Grant } from './memoryLink';
+import { connectMemory, homesOrigin, MemoryConnectionError, memoryOrigin, previousAddress, rememberGrant, tabGrant, type Grant } from './memoryLink';
 import { MemorySession } from './memorySession';
 
 type AddAction = (id: string, label: string) => void;
@@ -18,6 +18,7 @@ function description(data: Checkpoint) {
 // profile is uploaded until the visitor explicitly chooses to copy it.
 export class StorySync {
   private session?: MemorySession;
+  private restoring = false;
   private opening?: AbortController;
   private error = '';
   private confirm = '';
@@ -59,7 +60,13 @@ export class StorySync {
   }
 
   get store() { return this.session?.storage; }
-  get locked() { return this.session?.status === 'erasing'; }
+  // Never let a signed-in visitor write into the guest notebook while the
+  // tab is waiting for its own story. Sync actions remain available.
+  get locked() { return this.restoring || this.session?.status === 'erasing'; }
+  get stale() {
+    const s = this.session;
+    return !!s?.storage && (s.status === 'changed' || s.status === 'conflict' || s.status === 'invalid' || s.remoteErased || s.unverified);
+  }
   get status() {
     const s = this.session;
     if (!s) return this.error ? 'Check sync' : '';
@@ -70,7 +77,7 @@ export class StorySync {
     if (s.status === 'offline') return s.dirty ? 'Not saved · Open Sync' : 'Memory offline';
     if (s.status === 'invalid') return 'Save unavailable · Open Sync';
     if (s.status === 'loading') return 'Checking Memory…';
-    return this.locked ? 'Erasing…' : 'Open Sync to continue';
+    return s.status === 'erasing' ? 'Erasing…' : 'Open Sync to continue';
   }
 
   private update = () => {
@@ -79,7 +86,9 @@ export class StorySync {
     queueMicrotask(() => {
       this.queued = false;
       if (this.ended) return;
-      if (this.session?.status === 'expired') {
+      if (this.session?.status === 'removed') {
+        this.detach('This story was erased on another device.');
+      } else if (this.session?.status === 'expired') {
         this.error = 'Memory access ended. Reconnect to resume the last confirmed save.';
         this.detach();
       }
@@ -87,13 +96,21 @@ export class StorySync {
     });
   };
 
-  private async attach(grant: Grant, restore: boolean) {
+  private attach(grant: Grant, restore: boolean) {
+    this.restoring = restore;
     const session = this.session = new MemorySession(grant, this.update);
     this.update();
+    return this.check(session);
+  }
+
+  private async check(session: MemorySession) {
     await session.load();
-    if (this.session !== session || this.ended) return;
-    if (restore && session.status === 'available') this.start();
-    if (restore && session.status === 'empty') this.detach('This story was erased on another device.');
+    if (!this.restoring || this.session !== session || this.ended) return;
+    if (session.status === 'available') this.start();
+    if (session.status === 'empty') {
+      this.detach('This story was erased on another device.');
+      this.update();
+    }
   }
 
   private async connect() {
@@ -113,9 +130,9 @@ export class StorySync {
       if (this.ended || this.opening !== opening) return;
       this.opening = undefined;
       await this.attach(grant, false);
-    } catch {
+    } catch (error) {
       if (this.opening !== opening) return;
-      this.error = 'Could not connect. Check the address, allow pop-ups and approve this visit in Memory.';
+      this.error = error instanceof MemoryConnectionError ? error.message : 'Could not connect. Check your Memory address and retry.';
       this.opening = undefined;
       this.update();
     }
@@ -126,6 +143,7 @@ export class StorySync {
     if (!s || s.busy) return;
     const storage = s.start(initial);
     if (!storage) return;
+    this.restoring = false;
     rememberGrant(s.grant);
     this.error = '';
     this.confirm = '';
@@ -136,6 +154,7 @@ export class StorySync {
   private detach(message = this.error) {
     const s = this.session;
     this.session = undefined;
+    this.restoring = false;
     this.confirm = '';
     this.error = message;
     rememberGrant();
@@ -154,7 +173,12 @@ export class StorySync {
   private flush = () => { void this.session?.flush(); };
   private refresh = () => {
     const s = this.session;
-    if (!s || s.busy || this.confirm || !s.storage ||
+    if (!s || s.busy || this.confirm) return;
+    if (this.restoring && s.status === 'offline') {
+      void this.check(s);
+      return;
+    }
+    if (!s.storage ||
         !['saved', 'saving', 'offline', 'conflict', 'changed'].includes(s.status)) return;
     void s.load();
   };
@@ -173,7 +197,8 @@ export class StorySync {
 
   async act(action: string, immersive: boolean) {
     const s = this.session;
-    if (this.locked) return;
+    if (s?.status === 'erasing') return;
+    if (this.restoring && action !== 'disconnect' && action !== 'check') return;
     if (action === 'connect' && !immersive) return this.connect();
     if (action === 'cancel') {
       this.opening?.abort();
@@ -193,14 +218,15 @@ export class StorySync {
       try { this.start(readLocalCheckpoint(localStorage, this.bookmark())); }
       catch { this.error = 'Cannot read the guest story. No local data was sent.'; }
     } else if (action === 'new') this.start({ ...blankCheckpoint(), bookmark: this.bookmark() });
-    else if (action === 'check') await s.load();
-    else if (action === 'use') {
+    else if (action === 'check') await this.check(s);
+    else if (action === 'use' && (s.status === 'changed' || s.status === 'conflict')) {
+      if (s.busy) return this.update();
       if (s.dirty && this.confirm !== 'use') this.confirm = 'use';
       else {
         this.confirm = '';
-        await s.load(true);
-        if (s === this.session && s.status === 'available') this.start();
-        else if (s === this.session && s.status === 'empty') this.detach('This story was erased on another device.');
+        this.error = '';
+        this.update();
+        await this.useLatest(s);
       }
     } else if (action === 'erase' && s.status === 'saved') {
       if (this.confirm !== 'erase') this.confirm = 'erase';
@@ -211,6 +237,14 @@ export class StorySync {
       }
     }
     this.update();
+  }
+
+  private async useLatest(s: MemorySession) {
+    await s.load(true);
+    if (s !== this.session) return;
+    if (s.status === 'available') this.start();
+    else if (s.status === 'empty') this.detach('This story was erased on another device.');
+    else this.error = 'Could not load the latest story. Your changes are still here. Try again.';
   }
 
   menu(add: AddAction, immersive: boolean) {
@@ -235,6 +269,9 @@ export class StorySync {
     }
     let line = this.status;
     switch (s.status) {
+      case 'loading':
+        if (this.restoring) line = 'Restoring your story from Memory…';
+        break;
       case 'empty':
         line = this.error || 'No account save yet. Copy this browser’s guest story, including notes and recent chats, or start a separate story. The guest copy stays here.';
         add('sync:copy', 'Copy guest story');
@@ -250,19 +287,30 @@ export class StorySync {
         add('sync:erase', 'Erase saved story');
         break;
       case 'offline':
-        line = 'Memory is unreachable. Keep this tab open and retry before switching devices.';
+        line = this.restoring
+          ? 'Memory is offline. Retry to resume your story or disconnect to play as a guest.'
+          : 'Memory is unreachable. Keep this tab open and retry before switching devices.';
+        if (s.unverified) line += ' Live AI is paused until the save is verified.';
         add('sync:check', 'Retry connection');
         break;
       case 'invalid':
         line = 'Memory couldn’t verify the save. Nothing has been replaced.';
+        if (!s.storage) add('sync:check', 'Retry connection');
         break;
       case 'changed':
       case 'conflict':
-        line = 'Another device changed this story. Memory kept that version. Load it to continue without bringing back deleted entries.';
-        add('sync:use', 'Load newer story');
+        if (s.busy) {
+          line = 'Checking the latest story in Memory…';
+          break;
+        }
+        line = s.remoteErased
+          ? 'Another device erased this story. Your unsaved changes are still in this tab. Live AI is paused.'
+          : 'Another device changed this story. Load its version to continue. Live AI is paused until you do.';
+        if (this.error) line += '\n' + this.error;
+        add('sync:use', s.remoteErased ? 'Review and leave' : 'Load newer story');
         break;
     }
-    if (!this.locked) add('sync:disconnect', 'Disconnect');
+    if (s.status !== 'erasing') add('sync:disconnect', 'Disconnect');
     return line + '\n' + s.grant.origin;
   }
 

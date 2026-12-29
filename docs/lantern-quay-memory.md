@@ -13,7 +13,13 @@ The bookmark takes you to the active broadcast, festival chapter or resident’s
 
 The game has access to one Lantern Quay save for the signed-in account. It cannot search your other Memory records. The account notebook runs in memory in the game. A tab can retain the short-lived permission in session storage to survive a reload or district transition. **Disconnect** before handing a shared device to another visitor. A grant expires within eight hours or when the issuing Memory session ends.
 
-Keep the tab open if the save status shows an outage. Retry when the appliance is reachable. Unsaved edits can be lost on close or expiry. If another device has saved a newer story, review the warning before **Load newer story**. That discards pending edits here. Automatic merging could put deleted notes back into the game.
+If Safari blocks the approval window, allow pop-ups for Homes and choose **Connect Memory** again. If you closed the window or approval timed out, start a new connection.
+
+When a tab reloads with permission to resume, the village pauses while Memory checks the save. If the appliance is unreachable, choose **Retry connection** or **Disconnect** to return to the original guest story. If Memory cannot confirm a disconnect on a shared device, sign out of Memory.
+
+Keep the tab open during an outage. Unsaved edits can be lost on close or expiry. If a save response went missing, a retry can recognize the exact story Memory just saved and continue with any later edits. Wait for **Saved to Memory** before switching devices.
+
+When another device saves a newer story, Live AI pauses. Review the warning before **Load newer story**. This discards pending edits here. If another device erased the save, the next successful check returns you to the guest story. If this tab has unsaved edits, **Review and leave** asks before discarding them. Enable Live AI again only when you are ready to share the current resident’s context.
 
 **Erase saved story** requires confirmation and clears both districts in Memory. An existing guest copy is independent. To clear it too, return to the guest story and use **Memories → Clear all harbour history**. Erasing a story and disconnecting a tab are separate operations.
 
@@ -33,10 +39,21 @@ node scripts/quay-smoke.mjs phone
 
 [The smoke test](../webgpu/scripts/quay-smoke.mjs) opens a temporary Playwright WebKit profile, checks the Sync entry point and verifies six guest chats, eight decisions and relationship labels after reload. It blocks API calls. It needs no sign-in, local server or model. Run the manual handoff above to check production account sync in Safari. Use [the local development guide](../webgpu/docs/HARBOUR.md) to test changes before publication.
 
+### Check recovery before publication
+
+From `webgpu` with the dependencies installed, build the local checkout and exercise both browser engines.
+
+```sh
+pnpm exec playwright install chromium webkit
+pnpm run qa:quay
+```
+
+[The recovery test](../webgpu/scripts/quay-recovery-qa.mjs) uses a build under `test/qa/dist/quay`, a simulated Memory service and a fresh browser profile for each case. It checks that a slow restore cannot write to the guest notebook, that retry restores Rose’s account history, and that a remote deletion or offline disconnect returns to the original guest story. It also opens a real browser window to test the approval exchange and **Resume story** against a simulated consent page. It requires no account. Native Safari sign-in, headset controls and real cross-device sync still need the manual release check below.
+
 ## Release and verification
 
 Publish the Companion Memory migration, API and web consent page before the Homes client. The HTTPS appliance must be reachable by the visiting browser. Only the exact origin `https://homes.ci.computer` can request a grant. The entry point is `/tour?harbour=village#sync`. Do not put a Memory server address, account ID, credential or transcript in the link.
 
-From `webgpu`, run `pnpm run test test/quayCheckpoint.test.ts test/quayMemorySync.test.ts test/festival.chat.test.ts test/xr.test.ts site/test/village.test.ts`. The checkpoint suite covers the 32 broadcast branches, 256 festival paths, scoped decisions and deletion. The sync suite covers three sessions, concurrent changes, outages, access expiry and grant origin checks. Companion Memory has the corresponding `LanternQuay.integration.spec.ts` and `LanternQuayPage.test.tsx` suites.
+From `webgpu`, run `pnpm run test test/quay test/festival.chat.test.ts test/xr.test.ts site/test/village.test.ts`. The checkpoint suite covers the 32 broadcast branches, 256 festival paths, scoped decisions and deletion. The sync suites cover three sessions, concurrent changes, outages, access expiry and grant origin checks. See also the tests for [lost save responses](../webgpu/test/quayLostAck.test.ts), [window approval](../webgpu/test/quayPopup.test.ts) and [restoring a tab](../webgpu/test/quayRecovery.test.ts). Companion Memory has the corresponding `LanternQuay.integration.spec.ts` and `LanternQuayPage.test.tsx` suites.
 
 For a release check, use a test account in two fresh browser profiles and a headset. Leave a different note and ask an ordinary question with each resident. Make a festival choice and a workplace choice. Confirm that only the relevant resident recalls each decision. Resume on the phone, edit a note, reload and check for the edit on desktop. Reopen in XR, ask a work question using the controller and confirm the new turn on desktop. Verify a second account cannot resume the first. Check an offline edit, a conflicting write and a confirmed erase before signing out.
