@@ -1,5 +1,6 @@
 // Node 24. Serve a local consent page, never a network proxy.
 // Usage: node scripts/quay-ollama-pair.mjs gemma3:1b
+import './help.mjs';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
