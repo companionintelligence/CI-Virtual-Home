@@ -32,9 +32,9 @@ button, select { font: inherit; color: inherit; border: 0; padding: 0; backgroun
 .toolbar h1, .tools { display: flex; flex: 1 1 0; align-items: center; gap: 12px; }
 .toolbar h1 { margin: 0; font-size: 20px; font-weight: 780; letter-spacing: -.045em; white-space: nowrap; }
 .toolbar nav { display: flex; gap: 2px; border-radius: 30px; padding: 4px; background: #edf1ee; }
-.toolbar a, .filter, #full { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 24px; }
+.toolbar a, .filter, #find, #full { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 24px; }
 .toolbar a { min-width: 110px; min-height: 44px; padding: 6px 15px; }
-.toolbar a:hover, .filter:hover, #full:hover { background: #e1ebe7; }
+.toolbar a:hover, .filter:hover, #find:hover, #full:hover { background: #e1ebe7; }
 .toolbar [aria-current] { background: var(--teal); color: white; }
 .toolbar a[aria-current]:hover { background: #073e3c; }
 .tools { justify-content: flex-end; gap: 8px; }
@@ -42,7 +42,7 @@ button, select { font: inherit; color: inherit; border: 0; padding: 0; backgroun
 .filter select { appearance: none; height: 100%; padding: 0 32px 0 40px; border-radius: inherit; }
 .filter svg { position: absolute; left: 11px; pointer-events: none; }
 .filter svg:last-child { width: 15px; left: auto; right: 10px; }
-#full { width: 44px; height: 44px; }
+#full, #find { width: 44px; height: 44px; }
 #full svg { width: 22px; height: 22px; }
 :root:fullscreen #full svg:first-child, :root:not(:fullscreen) #full svg:last-child { display: none; }
 .toolbar :focus-visible { outline: 3px solid #b87422; outline-offset: 1px; }
@@ -121,4 +121,36 @@ main, main section { position: relative; min-width: 0; height: 100%; }
 @media (max-width: 369px) {
   .toolbar nav svg { display: none; }
   .toolbar a { padding-inline: 10px; }
+}
+
+/* Search takes the wordmark's space. Keep the view switch and filter usable. */
+.toolbar:has(.finder:not([hidden])) h1,
+#find[aria-expanded="true"] svg:first-child,
+#find[aria-expanded="false"] svg:last-child { display: none; }
+#find[aria-expanded="true"] { background: #edf1ee; }
+.finder { display: flex; align-items: center; min-width: 0; flex: 1 1 0; }
+.finder input {
+  min-width: 0; width: min(230px, 100%); border-radius: 22px; padding: 8px 15px;
+  height: 44px; background: #edf1ee; border: 1px solid #d8e0dd; font: inherit;
+  font-size: 16px; color: var(--teal);
+}
+.finder output { font-size: 13px; color: #496562; margin-inline: 10px; white-space: nowrap; }
+.empty { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; background: #faf9f5; }
+.empty p { font-size: 22px; font-weight: 720; }
+.empty button { min-height: 44px; padding-inline: 18px; border-radius: 24px; background: var(--teal); color: white; font-weight: 680; }
+@media (max-width: 940px) {
+  .toolbar { flex-wrap: wrap; }
+  .toolbar:has(.finder:not([hidden])) h1 { display: flex; }
+  .finder { order: 1; flex-basis: 100%; }
+  .finder input { flex: 1; }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .toolbar { padding-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); }
+  .toolbar a { min-width: 92px; }
+  .tools { gap: 2px; }
+}
+@media (max-width: 389px) {
+  .toolbar nav svg { display: none; }
+  .toolbar a { padding-inline: 8px; }
+  .toolbar { gap: 4px; padding-inline: max(7px,env(safe-area-inset-left)) max(7px,env(safe-area-inset-right)); }
 }

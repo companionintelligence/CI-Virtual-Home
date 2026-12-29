@@ -784,3 +784,51 @@ dialog form { margin-top: 18px; }
 }
 .service-name .service-logo { padding: 2px; box-sizing: content-box; background: white; }
 .service-name .icon { opacity: .78; }
+
+/* The welcome panel already tells the story. Let the HUD identify the place. */
+[data-tour='ready'] .hud-line { display: none; }
+.card-start {
+  --hook: clamp(1.75rem, 2.35vw, 2.25rem);
+  --text: 1.04rem;
+  background: rgb(255 254 250 / .97);
+  border-radius: 18px;
+}
+.card-start .hook { letter-spacing: -.034em; }
+.card-start .card-scroll { --fade: 14px; }
+.card-start .card-scroll:focus-within { scroll-padding-block: 10px 24px; }
+.card-start .fiction { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .81rem; }
+.card-start .card-length { display: inline; font-size: .78rem; }
+.card-start .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-start .btn { padding-inline: 8px; border-radius: 11px; font-size: .94rem; }
+.card-start .btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.card-start .people {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 12px 0 0; padding: 0; overflow: visible; gap: 8px;
+}
+.card-start .person { min-width: 0; border-radius: 10px; overflow-wrap: anywhere; }
+.card-start .person:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card-start .person span { display: block; margin-top: 2px; line-height: 1.3; }
+.card-start .life-people { font-size: .95rem; font-weight: 700; margin-top: 14px; }
+.card-start .life-people + .people { margin-top: 8px; }
+.card-start .about-story { font-size: .95rem; margin-top: 8px; }
+.card-start .card-text { text-wrap: pretty; }
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) {
+  .card-start { border-radius: 19px 19px 0 0; max-height: 59dvh; --hook: 1.62rem; --text: 1rem; }
+  .card-start .fiction { margin-top: 6px; font-size: .76rem; }
+  .card-start .card-text { margin-top: 8px; line-height: 1.35; }
+  .card-start .card-scroll { padding: 18px 17px 10px; }
+  .card-start .card-actions { padding: 10px 14px calc(11px + var(--safe-b)); }
+  .card-start .btn { gap: 5px; font-size: .91rem; padding-inline: 6px; }
+  .card-start .person { min-height: 48px; padding: 7px 10px; }
+  .card-start .kicker { font-size: .7rem; }
+}
+@media (max-width: 767px) and (max-height: 720px) and (orientation: portrait) {
+  .card-start { max-height: 63dvh; }
+  .card-start .card-scroll { padding-block: 13px; }
+  .card-start .person { min-height: 44px; padding-block: 5px; }
+}
+@media (max-width: 350px), (max-height: 500px) and (orientation: landscape) {
+  .card-start .btn { font-size: .84rem; gap: 4px; padding-inline: 4px; min-height: 44px; }
+  .card-start .card-actions { gap: 6px; }
+  .card-start .btn:not(.primary) .icon { display: none; }
+  .card-start { --hook: 1.42rem; }
+}

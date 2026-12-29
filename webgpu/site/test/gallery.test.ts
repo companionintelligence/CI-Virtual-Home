@@ -24,6 +24,11 @@ test.each(['', 'map'])('both views of /%s list the same locations and link direc
   const html = page(route);
   expect(html).not.toMatch(/<footer|<dialog|data-campaign|campaign\.js|Companion Memory|Connect Memory|Buy Companion|Download Companion/i);
   const tags = tagsOf(html);
+  expect(tags.find(t => t.at.id === 'find')?.at).toMatchObject({
+    'aria-label': 'Find a place', 'aria-expanded': 'false', 'aria-controls': 'find-place',
+  });
+  expect(tags.find(t => t.at.id === 'find-place')?.at).toMatchObject({ type: 'search', autocomplete: 'off' });
+  expect(html).toContain('Clear filters');
   const links = tags.filter(t => t.name === 'a').map(t => t.at);
   const views = links.filter(a => !a['data-kind']);
   expect(views.map(a => a.href)).toEqual(['./', './map']);
