@@ -42,7 +42,8 @@ export interface Story {
 }
 export interface Place { id: string; name: string; kind: 'family' | 'office'; story: string; title: string }
 export interface Links { site: string; core: string; download: string; docs: string; store: string; stick: string }
-export interface StoryIndex { /** Homes first, in the order the site shows them. */ places: Place[]; roles: RoleTable; links: Links }
+export interface AccessGuide { checkedOn: string; labels: Record<string, Pick<Example, 'privacy' | 'against'>>; alternatives: string; store: string }
+export interface StoryIndex { /** Homes first, in the order the site shows them. */ places: Place[]; roles: RoleTable; links: Links; /** Absent in older cached tours. */ access?: AccessGuide }
 
 const FOLDER = 'stories/';
 async function read<T>(name: string, signal?: AbortSignal): Promise<T> {

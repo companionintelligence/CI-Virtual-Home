@@ -466,3 +466,29 @@ body:has([data-photo]) .quay {
 .quay button[data-act='sync:erase'] { color: #ffbea9; }
 .quay .quay-sync-status:not([hidden]) { display: block; color: #c7efe7; margin: 10px 0 0; font-size: 12px; }
 .quay p { overflow-wrap: anywhere; }
+.quay form.quay-provider { display:grid; gap:12px; position:static; bottom:auto; background:none; }
+.quay-provider details { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.quay-provider summary { min-height:44px; align-content:center; color:var(--sun); cursor:pointer; }
+.quay .quay-brief strong { display:block; color:#a0f0cf; font-size:13px; margin-block:10px 2px; }
+.quay .quay-brief strong:first-of-type { color:var(--sun); }
+.quay .quay-brief span { display:block; }
+.quay .quay-brief span:last-child { color:var(--paper); }
+@media(max-width:767px) and (orientation:portrait) {
+  .quay:has(.quay-brief):not(.compact) { max-height:min(41dvh,344px); width:calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  .quay .quay-brief { font-size:13px; line-height:1.37; }
+}
+.quay-provider label { display:grid; gap:5px; color:var(--paper); font-size:13px; min-width:0; }
+.quay-provider :is(input,select) {
+  box-sizing:border-box; padding:9px; font:16px system-ui; color:var(--paper); background:#11222c;
+  border:1px solid #ffffff55; border-radius:9px; width:100%; min-height:44px;
+}
+.quay-provider input::placeholder { color:#b8ccc7; font-size:13px; }
+.quay-provider select:focus-visible { outline:2px solid var(--sun); }
+.quay-provider small { color:#ffbea9; overflow-wrap:anywhere; }
+.quay-provider small:empty { display:none; }
+.quay .quay-provider button { text-align:center; min-height:44px; }
+.quay .quay-actions button:is([data-act='uncloud'],[data-act^='scope:'],[data-act='draft'],[data-act='tab:Provider']) {
+  width:100%; min-height:44px; background:#214844; border-color:#83c8b6; color:#f6fffa; font-weight:600;
+}
+.quay .quay-actions button:is([data-act='draft'],[data-act^='scope:']):hover { background:#2f615a; }
+.quay .quay-actions button[data-act='provider-off'] { color:#a0f0cf; border-color:#8bdfc2; }

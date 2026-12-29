@@ -4,10 +4,10 @@
 
 [![release](https://img.shields.io/badge/release-not%20published-757575?style=flat-square)](https://github.com/companionintelligence/CI-Virtual-Home/releases)
 [![platform](https://img.shields.io/badge/platform-Web%20%C2%B7%20macOS%20Metal%20verification-0a6358?style=flat-square)](https://github.com/companionintelligence/CI-Virtual-Home)
-[![License](https://img.shields.io/badge/license-Not%20specified-757575?style=flat-square)](https://github.com/companionintelligence/CI-Virtual-Home?tab=readme-ov-file#license)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-757575?style=flat-square)](LICENSE)
 [![Discord](https://img.shields.io/badge/chat-Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/invite/yQp9hwpzAa)
 
-<p align="center"><a href="https://homes.ci.computer">Website</a> · <a href="README.md#runtime-layers">Documentation</a> · <a href="https://docs.ci.computer/docs/reference/open-source-systems">Systems map</a></p>
+<p align="center"><a href="https://homes.ci.computer">Website</a> · <a href="docs/README.md">Documentation</a> · <a href="https://docs.ci.computer/docs/reference/open-source-systems">Systems map</a></p>
 
 <p align="center">
   <a href="https://homes.ci.computer"><img src="https://img.shields.io/badge/Open%20Home%20Portal-Open%20Home%20Portal-0a6358?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Home Portal" height="30"></a>
@@ -15,9 +15,24 @@
 
 > **Private & Confidential — Property of Lifescope Inc. Do not distribute.** See [NOTICE.md](NOTICE.md).
 
-The Companion Intelligence virtual-home generator. One **HouseSpec** JSON per house
-([`reference/HOUSE-SPEC.md`](reference/HOUSE-SPEC.md)) is the single source of truth, and everything else is
-compiled from it:
+## Uncloud your life
+
+Pick one job you usually give a cloud service. Watch a fictional family or team do it with software they can run themselves. Then decide how much of the task a personal AI really needs to see.
+
+This guide describes the checkout. New tour previews, resident examples and **Choose my AI** appear on the public site only after [deployment](#deploying).
+
+| Try it | How it works |
+| --- | --- |
+| [Find an alternative](https://homes.ci.computer/apps?scope=alternatives) | [App stories](docs/app-stories.md) connect rooms and desks to specific tasks. Check the app’s data practices in the [Hub store](https://hub.ci.computer/store?category=alternatives). |
+| [Visit Lantern Quay](https://homes.ci.computer/village) | [Six residents](webgpu/docs/HARBOUR.md) stage a festival and a broadcast. Try a fictional permission decision before choosing whether to send a real message. |
+| [Bring your own AI](webgpu/docs/VISITOR-AI.md) | Choose the destination for a question. [Memory sync](docs/lantern-quay-memory.md) is a separate choice for resuming the story across devices. |
+| [Build a world](docs/agent-worlds.md) | See how a Three.js host supplies the environment and connects OpenCompanion’s actors, conversations and notebooks. |
+
+**Run the site locally** with `cd webgpu && pnpm install --frozen-lockfile && pnpm dev` from a checkout. Open [the site](http://localhost:5199) or [the village](http://localhost:5199/tour?harbour=village). A guest visit needs no account. See [setup and tests](webgpu/README.md) and the [documentation index](docs/README.md).
+
+## Generator and site
+
+The root generator uses a [HouseSpec](reference/HOUSE-SPEC.md) per house. The published [WebGPU player](webgpu/README.md) also reads [new designs](webgpu/docs/START.md), lives and staged scenes.
 
 | Output | Made by | Lands in |
 |---|---|---|
@@ -71,7 +86,8 @@ committed baselines are for macOS / Metal.
 
 ```bash
 git lfs install                    # once per machine, before cloning — the goldens are LFS objects
-git clone <this repo> && cd ci-virtual-home
+git clone https://github.com/companionintelligence/CI-Virtual-Home.git
+cd CI-Virtual-Home
 pnpm install                       # esbuild, typescript, and the exact Playwright the goldens were blessed on
 pnpm exec playwright install chromium   # its browser, once (skipped if ~/Library/Caches/ms-playwright has it)
 pnpm run build                     # assets/**/*.ts → sibling .js the page loads
@@ -829,19 +845,25 @@ published glTF stay in CI-Common.
 
 ## Runtime layers
 
-| Layer | Role |
-|---|---|
-| Editor | Create and modify the virtual home and its content |
-| Web portal | User-facing access and family stories |
-| Player | Renders the interior and manages in-world interaction |
-| Geometry detectors | Supply the scene analysis described in the detector section |
+| Layer | Responsibility | Where to make a change |
+| --- | --- | --- |
+| Editing and validation | Plans, exports and offline geometry checks | [Editor](#the-editor) and [geometry detectors](#geometry-detectors) |
+| Published pages | Families, office jobs, the app directory and village guide | [Site](webgpu/site/README.md) |
+| 3D player | Navigation, lighting, guided scenes, desktop, mobile and headset controls | [WebGPU package](webgpu/README.md) |
+| Interactive cast | Routines, conversations, witnesses and physical exchanges | [OpenCompanion integration](docs/agent-worlds.md) |
+| Optional services | Dialogue inference and cross-device game saves have different permissions | [AI](webgpu/docs/VISITOR-AI.md) and [Memory](docs/lantern-quay-memory.md) |
 
 ```mermaid
 flowchart LR
-  Editor[Home editor] --> Content[Home and story data]
-  Content --> Portal[Web portal]
-  Content --> Player[Virtual home player]
-  Player --> Detectors[Geometry detectors]
+  Content["Plans, stories and app listings"] --> Site["Static pages"]
+  Content --> Tour["3D player"]
+  Site --> Tour
+  Tour --> Family["Homes and offices"]
+  Tour --> Harbour["Lantern Quay host"]
+  Harbour <--> Cast["OpenCompanion cast"]
+  Harbour -->|guest| Notebook["Browser notebook"]
+  Harbour -->|optional sync| Save["Companion Memory"]
+  Harbour -->|optional chat| AI["Selected model"]
 ```
 
-Use the repository's existing [Quickstart](#quickstart), [Commands](#commands), and [Layout](#layout) sections for the executable setup and folder map; this overview summarizes how the named product surfaces relate.
+See the [world architecture](docs/agent-worlds.md) for a handoff sequence and the data each destination receives.

@@ -1,0 +1,95 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { disclosure, type Listing } from '../../assets/story/app-stories';
+import { TellCard } from '../src/life/TellCard';
+import { accessCard } from '../src/player/access';
+import { stopCard } from '../src/player/cards';
+import type { Beat, Story, StoryIndex } from '../src/player/story';
+import { openPage } from './support/page';
+
+const read = <T>(name: string): T => JSON.parse(readFileSync(join(import.meta.dirname, '../public/stories', name + '.json'), 'utf8'));
+const { access, links, places } = read<StoryIndex>('index');
+const stories = places.map((p) => read<Story>(p.story));
+const labels = new Map(read<{ apps: Listing[] }>('../../../content/story/hub-listings').apps.map((app) => [app.id, disclosure(app)]));
+const compare = 'https://hub.ci.computer/store?category=alternatives';
+
+function render(story: Story, beat: Beat, hold: (on: boolean) => void): HTMLElement {
+  return beat.told ? new TellCard(story, beat, { access, read: hold }).element : stopCard(story, beat, { access, links, more: hold, activity: vi.fn() });
+}
+
+beforeEach(() => { openPage(); });
+afterEach(() => { vi.unstubAllGlobals(); });
+
+describe('who gets access in a guided tour', () => {
+  it('retains the actual Hub label including tracking for every named app in every home and office', () => {
+    expect(stories.filter((s) => s.kind === 'family')).toHaveLength(36);
+    expect(stories.filter((s) => s.kind === 'office')).toHaveLength(8);
+    for (const story of stories) {
+      const stops = story.beats.filter((b) => b.apps?.length);
+      expect(stops.length, story.id).toBeGreaterThan(0);
+      for (const beat of stops) {
+        const card = accessCard(access, story, beat)!;
+        const apps = [...card.querySelectorAll('.access-app')];
+        expect(apps).toHaveLength(beat.apps!.length);
+        beat.apps!.forEach((app, i) => {
+          expect(labels.has(app.id), app.id).toBe(true);
+          expect(apps[i]!.textContent, app.id).toContain(labels.get(app.id)!);
+          expect(apps[i]!.querySelector('a')!.href).toBe(`${links.store}/${encodeURIComponent(app.id)}`);
+        });
+        expect(card.querySelector('a.btn')!.getAttribute('href')).toBe(compare);
+        for (const link of card.querySelectorAll('a')) {
+          expect(link.hasAttribute('data-campaign')).toBe(false);
+          expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+          expect(link.getAttribute('target')).toBe('_blank');
+        }
+      }
+    }
+  });
+
+  it.each([
+    ['brennan', 'office-draft', 'Apps & privacy', 'Sally', 'Hermes'],
+    ['agency-printworks', 'desk-dropgate', 'Apps & privacy', '', 'Dropgate'],
+    ['chaudhry', 'at-three-they-change', 'Read & explore', 'Noor', 'Frigate'],
+  ])('lets a visitor narrow a prompt in %s, without a request or a saved choice', (id, stop, label, who, app) => {
+    const request = vi.fn(), save = vi.fn(), hold = vi.fn();
+    vi.stubGlobal('fetch', request);
+    vi.stubGlobal('localStorage', { setItem: save });
+    vi.stubGlobal('sessionStorage', { setItem: save });
+    const story = stories.find((s) => s.id === id)!, beat = story.beats.find((b) => b.id === stop)!;
+    const card = render(story, beat, hold), toggle = card.querySelector<HTMLButtonElement>('.more-toggle')!;
+    expect(toggle.textContent).toBe(label);
+    toggle.click();
+    expect(hold).toHaveBeenCalledWith(true);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    const box = card.querySelector('.access')!, prompt = box.querySelector('.access-prompt')!, note = prompt.textContent!;
+    expect(box.textContent).toContain(app);
+    if (who) {
+      const owner = story.people!.find((p) => p.name === who)!;
+      expect(box.textContent).toContain(owner.agent!.limits);
+      expect(note).not.toContain(owner.name);
+    } else expect(box.querySelector('.access-rules')).toBeNull();
+    const [local, cloud, scene] = box.querySelectorAll('button');
+    expect(local!.getAttribute('aria-pressed')).toBe('true');
+    expect(note).not.toContain(beat.body);
+    cloud!.click();
+    expect(box.querySelector('.access-result')!.textContent).toContain('provider would receive only the question');
+    scene!.click();
+    expect(prompt.textContent).toContain(beat.body);
+    expect(box.querySelector('.access-result')!.textContent).toContain('and the scene text');
+    scene!.click();
+    expect(prompt.textContent).toBe(note);
+    expect(render(story, beat, hold).querySelector('.access-route')!.querySelector('button')!.getAttribute('aria-pressed')).toBe('true');
+    toggle.click();
+    expect(hold).toHaveBeenLastCalledWith(false);
+    expect(toggle.textContent).toBe(label);
+    expect(request).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it('leaves older tour indexes and scenes without software alone', () => {
+    const story = stories.find((s) => s.kind === 'family')!;
+    expect(accessCard(undefined, story, story.beats.find((b) => b.apps?.length)!)).toBeNull();
+    expect(accessCard(access, story, story.beats.find((b) => !b.apps)!)).toBeNull();
+  });
+});

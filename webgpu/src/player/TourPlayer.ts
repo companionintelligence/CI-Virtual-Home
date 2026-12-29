@@ -398,12 +398,12 @@ export class TourPlayer implements Disposable {
 
   private cardFor(beat: Beat): HTMLElement {
     if (beat.told) {
-      this.telling = new TellCard(this.options.story, beat, { read: (open) => { this.director.hold('more', open); this.sync(); requestAnimationFrame(() => this.refit()); } });
+      this.telling = new TellCard(this.options.story, beat, { access: this.options.index.access, read: (open) => { this.director.hold('more', open); this.sync(); requestAnimationFrame(() => this.refit()); } });
       this.telling.show(0);
       return this.telling.element;
     }
     return stopCard(this.options.story, beat, {
-      links: this.options.index.links, activity: () => void this.openDemo(beat),
+      links: this.options.index.links, access: this.options.index.access, activity: () => void this.openDemo(beat),
       // The tour waits while someone reads on, and the card may have grown.
       more: (open) => { this.director.hold('more', open); this.sync(); requestAnimationFrame(() => this.refit()); },
     });

@@ -1,6 +1,14 @@
 # The 3D homes in WebGPU
 
-A renderer for the 36 homes, 8 offices and one coastal home of homes.ci.computer, and the site around them. It draws with three.js on WebGPU, falls back to WebGL 2 by itself, and runs on desktops, phones and headsets. Everything in a home is drawn by code: no bought or downloaded models or pictures. The pages around the homes also show logos, screenshots of the apps and two backdrops, listed in [THIRD_PARTY.md](../THIRD_PARTY.md).
+This package builds [homes.ci.computer](https://homes.ci.computer), including 36 homes, eight offices and a coastal home with two harbour districts. Three.js renders the places using WebGPU or WebGL 2. The renderer builds rooms and furniture from code. Figures, animations, voice clips, logos and app screenshots have separate sources. See [third-party terms](../THIRD_PARTY.md) and [cast credits](public/opencompanion/CREDITS.txt).
+
+| If you want to… | Read |
+| --- | --- |
+| Follow one task from a cloud service to a self-hosted alternative | [App stories](../docs/app-stories.md) and [how the worlds work](../docs/agent-worlds.md) |
+| Add characters and physical interactions | [Harbour](docs/HARBOUR.md) and the [OpenCompanion package](vendor/opencompanion-harbour/README.md) |
+| Use Ollama or a compatible provider | [Visitor AI](docs/VISITOR-AI.md) |
+| Move a story across devices | [Memory setup, recovery and test profiles](../docs/lantern-quay-memory.md) |
+| Find a design rule, editorial contract or test | [Documentation index](../docs/README.md) |
 
 - [docs/START.md](docs/START.md): how to design a home, what to read first and which commands to use.
 - [docs/ACTING.md](docs/ACTING.md): how people act out the stories, how to write a scene, and the events for headset hosts. [docs/PLANS.md](docs/PLANS.md) lists the changed floor plans.
@@ -10,10 +18,10 @@ A renderer for the 36 homes, 8 offices and one coastal home of homes.ci.computer
 
 ## Start
 
-Node 22 or later and pnpm. Pictures and light need a graphics card; the tests do not.
+Use the [repository versions](../package.json) of Node and pnpm. Run these commands in `webgpu/`. Guest visits and the test suite need no account. Rendering and device checks require graphics support.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -22,6 +30,8 @@ Then open <http://localhost:5199> for the site, or go straight to a home:
 | Address | Shows |
 | --- | --- |
 | `tour?harbour=village` or `tour?harbour=city` | [Lantern Quay](docs/HARBOUR.md), the coastal house with the OpenCompanion cast. See `test/harbour.play.test.ts` |
+| `tour?harbour=village#uncloud-rose` | Rose’s permission example. Try the same fragment in the port district. |
+| `apps?scope=alternatives` | Compare tasks and disclosures and follow the links to Hub. |
 | `tour?home=aurora` | A home. Also `office=garage-lab`, or neither for the coastal home |
 | `&view=dollhouse`, `floors` or `cut` | It without its roof, with its floors apart, or cut open |
 | `&tod=17.9` | Another hour |
@@ -33,6 +43,20 @@ Then open <http://localhost:5199> for the site, or go straight to a home:
 | `sandbox/` | Pages for work: single pieces of furniture, plants, finishes, the sky, a pretend headset |
 
 `pnpm test` runs the tests, `pnpm typecheck` and `pnpm typecheck:site` the types, `pnpm build` writes `dist/`.
+
+```mermaid
+flowchart LR
+    Dev["pnpm dev"] --> Pages["Page generator"]
+    Dev --> Tour["3D tour"]
+    Pages --> Build["Vite production build"]
+    Tour --> Build
+    Build --> Dist["webgpu/dist"]
+    Dist --> Preview["pnpm preview"]
+    Dist --> Artifact["CI site artifact"]
+    Artifact -->|approved main revision| PagesHost["Cloudflare Pages"]
+```
+
+The [release workflows](../README.md#deploying) publish the CI build. The local Vite Ollama bridge stays on the developer’s computer. Memory approval starts only at the [published origin](https://homes.ci.computer/tour?harbour=village#sync).
 
 ## Quality levels
 
@@ -55,6 +79,10 @@ Then open <http://localhost:5199> for the site, or go straight to a home:
 | `src/wasm` | The three hot loops in WebAssembly, with a TypeScript twin each |
 | `src/navigation`, `src/xr` | Orbit, walking, flights, photo mode; headset, teleport, table model |
 | `src/player` | The guided tours |
+| `src/acts`, `src/life`, `src/people` | Acted scenes, tour captions, cast and daily schedules |
+| `src/harbour` | Lantern Quay’s navigation, story, provider choices, speech and Memory client |
+| `packages/opencompanion-worlds` | Browser chat adapter for a visitor-selected model, usable independently of Three.js |
+| `vendor/opencompanion-harbour`, `public/opencompanion` | Linked cast library and the assets it loads |
 | `src/app`, `src/ui` | The page around the picture: views, dial, settings, room names |
 | `site` | The pages around the homes |
 | `stage` | What stands ready for each stop of a tour, by hand |
@@ -82,6 +110,7 @@ Change the source and run the command. After a change to a home or its furniture
 | `public/homes/` | `node --experimental-strip-types scripts/build-homes.mjs` | `content/houses/`, `stage/rooms/` |
 | `scripts/landings.json` | `pnpm aim:rooms` | a home, an office or furniture |
 | `scripts/cameras.json`, `public/stories/` | `pnpm aim:tours` | the same, `stage/`, or a story |
+| `public/stories/` alone | `node scripts/build-stories.mjs`, then `node scripts/build-stories.mjs --check` | text or app disclosure changes without camera changes |
 | `public/impostors/` | `pnpm bake:impostors` | trees and shrubs |
 | `public/light/` | `pnpm bake:light` (about 30 minutes for all, less for `pnpm bake:light aurora`) | anything that stands, shines or has another color |
 | `public/renders/` | `node scripts/render-stills.mjs`, then `pnpm site:pictures` | how a place looks |

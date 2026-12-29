@@ -1,6 +1,9 @@
 import { expect, test } from 'vitest';
 import { festival } from '../../src/harbour/festival.ts';
 import { personas } from '../../src/harbour/personas.ts';
+import { jobs } from '../../src/harbour/uncloud.ts';
+import { listing, listings } from '../data/apps.ts';
+import { mayCompare } from '../data/pairs.ts';
 import { homeById } from '../data/homes.ts';
 import { actOf } from '../data/acts.ts';
 import { links } from '../data/links.ts';
@@ -14,6 +17,25 @@ const hrefs = (html:string) => tagsOf(html).filter(t=>t.name==='a').map(t=>t.at.
 test('the front page invites visitors to both the harbour and festival', () => {
   expect(hrefs(pages.get('')!)).toEqual(expect.arrayContaining(['./village','./tour?harbour=village']));
   expect(listed).toContain('village');
+});
+
+test('every task has a supported comparison and a direct route to the fictional brief', () => {
+  const front = pages.get('')!;
+  expect(hrefs(front)).toContain('./tour?harbour=village#uncloud-rose');
+  expect(Object.keys(jobs).sort()).toEqual(Object.keys(personas).sort());
+  for (const [id, job] of Object.entries(jobs)) {
+    expect(listings.get(job.slug)?.name).toBe(job.app);
+    expect(listings.get(job.slug)?.alternatives).toContain(job.service);
+    expect(mayCompare(job.slug, job.service)).toBe(true);
+    expect(hrefs(main)).toContain(listing(job.slug));
+    expect(hrefs(main)).toContain('./tour?harbour=village#uncloud-' + id);
+    expect(wordsOf(main)).toContain(job.task);
+  }
+  for (const source of [front,main]) {
+    const category = tagsOf(source).find(t=>t.at.href===links.alternatives);
+    expect(category?.at.rel).toBe('noopener noreferrer');
+    expect(category?.at['data-campaign']).toBeUndefined();
+  }
 });
 
 test('the four stops, the start of the story and the other harbour work without a script', () => {

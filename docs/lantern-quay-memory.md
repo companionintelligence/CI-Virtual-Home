@@ -1,5 +1,7 @@
 # Taking a Lantern Quay story to another device
 
+Use **Sync** to carry conversations, choices and relationships between the village and port. [Provider selection](../webgpu/docs/VISITOR-AI.md) and voice playback are separate controls. Each visitor connects their own Memory account. No public world needs a shared account.
+
 ## Playing
 
 1. Open [Lantern Quay with Sync selected](https://homes.ci.computer/tour?harbour=village#sync) or choose **Sync** in the port district. Use the HTTPS web address of your own Companion Memory. Allow its sign-in window and check the account shown there before selecting **Allow Lantern Quay**.
@@ -11,7 +13,16 @@ The bookmark takes you to the active broadcast, festival chapter or resident’s
 
 ## Privacy and recovery
 
-The game has access to one Lantern Quay save for the signed-in account. It cannot search your other Memory records. The account notebook runs in memory in the game. A tab can retain the short-lived permission in session storage to survive a reload or district transition. **Disconnect** before handing a shared device to another visitor. A grant expires within eight hours or when the issuing Memory session ends.
+The game has access to one Lantern Quay save for the signed-in account. It cannot search your other Memory records. **Disconnect** before handing a shared device to another visitor. A grant expires within eight hours or when the issuing Memory session ends.
+
+| Location | What can remain there | Control |
+| --- | --- | --- |
+| Browser local storage | Guest notebook, relationships, encounters and festival choices. The last approved Memory origin can also appear as an address hint. | Clear guest history in **Memories**. Use a fresh profile or clear site data if the address must also disappear. |
+| Browser tab | Active account story in memory and a time-limited grant in session storage when available | **Disconnect** returns to the guest copy. Closing the tab can lose unconfirmed edits. |
+| Approved Memory account | One versioned checkpoint with recent chat, notes, choices, scores and a district bookmark | **Erase saved story** affects all devices using this account. |
+| Selected model | Only a real request sends the context of the chosen [conversation mode](../webgpu/docs/HARBOUR.md#conversations-and-memory). | Disconnecting Memory does not delete messages already sent to another service. |
+
+See [grant handling](../webgpu/src/harbour/memoryLink.ts), [save fields](../webgpu/src/harbour/checkpoint.ts) and [recovery tests](../webgpu/test/quayRecovery.test.ts).
 
 If Safari blocks the approval window, allow pop-ups for Homes and choose **Connect Memory** again. If you closed the window or approval timed out, start a new connection.
 
@@ -24,6 +35,8 @@ When another device saves a newer story, Live AI pauses. Review the warning befo
 **Erase saved story** requires confirmation and clears both districts in Memory. An existing guest copy is independent. To clear it too, return to the guest story and use **Memories → Clear all harbour history**. Erasing a story and disconnecting a tab are separate operations.
 
 ## Testing from a Mac or another workspace
+
+**Use a disposable account with an empty Lantern Quay slot.** For a test appliance, enter its own HTTPS web origin in **Your Memory web address**. Use the address without a path, query or fragment. Sign in only in the Memory window. If **Resume story** appears on the first device, a save already exists. Disconnect and use a different test account. If **Start fresh** appears, use it to avoid copying browser history into the test. After testing, wait for a confirmed save, erase only the story created for this run and verify the second device returns to its guest copy. Sign out on shared devices.
 
 For a manual test, use the published village above. Allow its sign-in window and enter your Memory address in the field. If the 3D view struggles, try [lower detail with WebGL](https://homes.ci.computer/tour?harbour=village&q=0&renderer=webgl#sync). To check a handoff without changing an existing story, use an empty test account. Start a fresh story, ask Rose a question, make a festival choice and wait for **Saved to Memory**. In a separate browser profile, sign into the same account and resume. Check Rose’s last chat and the decision with the resident who hosted that chapter.
 
@@ -53,6 +66,35 @@ pnpm run qa:quay
 ## Release and verification
 
 Publish the Companion Memory migration, API and web consent page before the Homes client. The HTTPS appliance must be reachable by the visiting browser. Only the exact origin `https://homes.ci.computer` can request a grant. The entry point is `/tour?harbour=village#sync`. Do not put a Memory server address, account ID, credential or transcript in the link.
+
+The matching [Companion Memory setup](https://github.com/companionintelligence/Companion-Memory/blob/main/docs/lantern-quay.md) covers the migration and HTTP routes. The appliance must serve both `/lantern-quay` and `/api/authenticate/lantern-quay/sync`. The [approval exchange](../webgpu/src/harbour/memoryLink.ts) checks the popup identity and origin before opening a message channel. The [session](../webgpu/src/harbour/memorySession.ts) submits an expected revision with each write.
+
+```mermaid
+sequenceDiagram
+    participant A as Homes on device A
+    participant P as Memory sign-in window
+    participant M as Memory appliance
+    participant B as Homes on device B
+    A->>P: Open approval from Sync
+    P->>M: Approve the displayed account
+    M-->>P: Issue a game grant for this session
+    P-->>A: Hand off through the checked channel
+    A->>M: Load with game grant
+    M-->>A: Revision and optional checkpoint
+    alt Empty account
+        A->>M: Start fresh or explicitly copy guest story
+    else Existing save
+        A->>M: Recheck revision before resuming
+    end
+    A->>M: Save with last confirmed revision
+    M-->>A: Confirm next revision
+    B->>P: Approve separately on device B
+    P-->>B: Device B receives its own grant
+    B->>M: Load and resume
+    B->>M: Save a change
+    A->>M: Attempt a write with old revision
+    M-->>A: Conflict, review before loading newer story
+```
 
 From `webgpu`, run `pnpm run test test/quay test/festival.chat.test.ts test/xr.test.ts site/test/village.test.ts`. The checkpoint suite covers the 32 broadcast branches, 256 festival paths, scoped decisions and deletion. The sync suites cover three sessions, concurrent changes, outages, access expiry and grant origin checks. See also the tests for [lost save responses](../webgpu/test/quayLostAck.test.ts), [window approval](../webgpu/test/quayPopup.test.ts) and [restoring a tab](../webgpu/test/quayRecovery.test.ts). Companion Memory has the corresponding `LanternQuay.integration.spec.ts` and `LanternQuayPage.test.tsx` suites.
 

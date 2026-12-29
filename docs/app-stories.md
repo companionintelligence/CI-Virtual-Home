@@ -1,12 +1,21 @@
 # Uncloud app stories
 
-The gallery opens with the five [filmed homes](interactive-homes.md). Select any of the other 31 homes to try an app in a room or open the family tour. The Offices tab opens eight modeled workplaces. Pick a desk, table, workshop or server to see the examples there. The app selector switches stories without rebuilding the room.
+Start at [Find an app story](https://homes.ci.computer/apps). Search for a service you use, filter by household or office, then follow a story to see one job done differently. The [office directory](https://homes.ci.computer/workplace) places examples at a desk, team table, workshop or server. The [five filmed examples](interactive-homes.md) also have a separate production guide.
 
-The Apps tab searches all published listings by app, task or competing service. It includes the existing video stories. All other entries are scripted examples with an action, an outcome and a practical privacy tip. No action connects to an account or starts an installation. The separate store link goes to the actual Hub listing.
+## Show the decision
+
+Use [the local site](../webgpu/README.md#start) for new tour controls until the corresponding release reaches production.
+
+| The visitor asks | What to show | Evidence |
+| --- | --- | --- |
+| Can I bring this job home? | One task, its result and a named alternative where the catalog supports the comparison | [Directory](../webgpu/site/data/directory.ts) and [comparison rules](../webgpu/site/data/pairs.ts) |
+| What can my agent see? | At a guided app stop, try **Apps & privacy** or **Read & explore**. Compare the scope of a task-only prompt and the full fictional scene. | [Preview](../webgpu/src/player/access.ts) and [tests](../webgpu/test/tourAccess.test.ts) |
+| What does the real app send? | Show the dated listing label, including any tracking disclosure. Check configuration and provider details in the [Hub alternatives catalog](https://hub.ci.computer/store?category=alternatives). | [Listing snapshot](../content/story/hub-listings.json) and [label formatting](../assets/story/app-stories.ts) |
+| Can I try a real conversation? | In [Lantern Quay](../webgpu/docs/HARBOUR.md), choose whether to connect a provider. The tour preview itself sends no prompts. | [Model settings](../webgpu/docs/VISITOR-AI.md) and [storage boundaries](agent-worlds.md#who-sees-what) |
 
 ## Share a story
 
-Use the scene link on an app card, the copy button in a room, or the table available under **About these stories**. The paths work on the Cloudflare preview and on a deployment of the full build.
+Use the [published app links table](https://homes.ci.computer/app-links.tsv) or a story’s short link. The [directory tests](../webgpu/site/test/directory.test.ts) check that links used in films still lead to the intended places.
 
 | Path | Purpose |
 | --- | --- |
@@ -18,11 +27,11 @@ Use the scene link on an app card, the copy button in a room, or the table avail
 | `/s/agentzero` | Open an example at an office station |
 | `/app-links.tsv` | Map every app to its scene, listing, price model, comparison and privacy label |
 
-The release URL passed with `--site-url` sets the host in the table. Use the branch alias for a preview. The original 50 movie links retain their existing campaign parameters. The Desktop reviewer and Brand Studio export keep the app listing separate from the scene and hardware or download link.
+[The site generator](../webgpu/site/render.ts) uses [the public site address](../webgpu/site/data/links.ts) in the table. Keep store and comparison URLs separate from campaign links. Never put visitor questions, model settings or credentials in shared links.
 
 ## Editorial checks
 
-The [Hub feed](https://hub.ci.computer/api/store) supplies app IDs, prices, privacy labels and the named alternatives. Only published, available entries are included. The 15 December 2026 snapshot lists every app as free on Hub. Hardware, hosting, licenses and provider fees can still apply. A comparison is for a task. It promises neither feature parity nor specific savings. Keep tracking disclosures and missing-label warnings visible.
+The [Hub feed](https://hub.ci.computer/api/store) supplies app IDs, prices, privacy labels and the named alternatives. [The reader](../webgpu/site/data/apps.ts) filters the saved snapshot and derives the check date from it. Hardware, hosting, licences and provider fees can still apply. Compare one task at a time. Keep tracking disclosures and missing-label warnings visible.
 
 `pnpm run story:store` compares every app that we name with a checkout of the store and writes `content/story/store-now.json`. When an app has left the store for good, take its listing out of `hub-listings.json` and its line out of `scenes/part*.tsv`. Its short link `/s/<app>` then leads to the page for addresses that do not exist, so wait with that while the app may come back.
 
@@ -33,6 +42,16 @@ curl -fsS https://hub.ci.computer/api/store -o /tmp/hub-store.json
 node --experimental-strip-types scripts/store-snapshot.mts /tmp/hub-store.json
 pnpm run build
 pnpm run story:validate -- --complete
+cd webgpu
+node scripts/build-stories.mjs
+node scripts/build-stories.mjs --check
+pnpm run test site/test/directory.test.ts site/test/copy.test.ts test/tourAccess.test.ts
+pnpm run build
+```
+
+Review the changes to `public/stories/` alongside the source. The root package and `webgpu/` have separate lockfiles. Install with `pnpm install --frozen-lockfile` in each before running the checks. For the earlier portal only, run its checks from the repository root.
+
+```sh
 pnpm run portal:build -- --strict-families
 pnpm run story:copy -- dist --strict
 pnpm run portal:apps -- --dir dist --both

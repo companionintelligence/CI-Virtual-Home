@@ -1,7 +1,8 @@
-import type { Beat, Story } from '../player/story';
+import { accessCard } from '../player/access';
+import type { AccessGuide, Beat, Story } from '../player/story';
 import { h, icon, type Child } from '../ui/dom';
 
-export interface TellActions { /** The whole text was opened or closed. */ read(open: boolean): void }
+export interface TellActions { access?: AccessGuide; /** The whole text was opened or closed. */ read(open: boolean): void }
 
 const line = (text: string | undefined, kind = 'hint'): Child => text && h('p', { class: kind }, text);
 /** "Beatriz, Tiago and Leo". */
@@ -12,6 +13,7 @@ export class TellCard {
   readonly element: HTMLElement;
   private readonly captions: HTMLElement[];
   private readonly toggle: HTMLButtonElement;
+  private readonly expand: string;
   private at = -1;
 
   constructor(story: Story, beat: Beat, private readonly actions: TellActions) {
@@ -19,12 +21,14 @@ export class TellCard {
     const said = (i: number, now: boolean): HTMLElement => { const c = told.captions[i]!; return h('p', { class: 'told-line', 'data-companion': c.companion, 'data-now': now }, c.by && h('b', null, c.by), c.text); };
     // In a conversation the line before stays until it has been answered.
     this.captions = told.captions.map((_, i) => h('div', { class: 'told-caption' }, talk && i > 0 && said(i - 1, false), said(i, true)));
+    const access = accessCard(actions.access, story, beat);
+    this.expand = access ? 'Read & explore' : 'Read it';
     const full = h('div', { class: 'told-full', id: `full-${beat.id}`, hidden: true },
       talk ? h('div', { class: 'told-talk' }, ...told.captions.map((_, i) => said(i, true))) : h('p', { class: 'told-text' }, beat.body),
       app && h('p', { class: 'told-app' }, app.logo && h('img', { class: 'app-logo', src: app.logo, alt: '', width: 32, height: 32, decoding: 'async' }), h('span', null, h('b', null, app.name))),
       line(told.agent && !talk ? `${told.agent.name}, ${whose(told.agent.whose)} companion, prepared this.` : undefined), line(told.approval && `Approved by ${told.approval}.`), line(told.why),
-      told.xr && h('p', { class: 'hint' }, h('b', null, told.xr.product), ` ${told.xr.sees}`), ...(told.print ?? []).map((text) => line(text, 'fine')));
-    this.toggle = h('button', { type: 'button', class: 'more-toggle told-more', 'aria-expanded': 'false', 'aria-controls': full.id, on: { click: () => this.read(this.toggle.getAttribute('aria-expanded') !== 'true') } }, h('span', null, 'Read it'), icon('less'));
+      told.xr && h('p', { class: 'hint' }, h('b', null, told.xr.product), ` ${told.xr.sees}`), ...(told.print ?? []).map((text) => line(text, 'fine')), access);
+    this.toggle = h('button', { type: 'button', class: 'more-toggle told-more', 'aria-expanded': 'false', 'aria-controls': full.id, on: { click: () => this.read(this.toggle.getAttribute('aria-expanded') !== 'true') } }, h('span', null, this.expand), icon('less'));
     const where = [told.when, told.kind === 'scene' ? undefined : talk ? undefined : told.room].filter(Boolean).join(', ');
     this.element = h('article', { class: 'card glass card-told', 'data-kind': told.kind, 'aria-labelledby': id, style: person && `--person:var(--chart-${person.colour})` },
       h('header', { class: 'told-head' }, h('div', null, where && h('p', { class: 'told-when' }, where), h('h2', { id, tabindex: -1 }, beat.title)), this.toggle),
@@ -45,7 +49,7 @@ export class TellCard {
     element.toggleAttribute('data-full', open);
     area.hidden = area.firstElementChild!.toggleAttribute('hidden', !open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.firstElementChild!.textContent = open ? 'Less' : 'Read it';
+    toggle.firstElementChild!.textContent = open ? 'Less' : this.expand;
     this.actions.read(open);
   }
 }

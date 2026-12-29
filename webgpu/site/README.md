@@ -4,6 +4,32 @@ Every page of homes.ci.computer except the player: the front page, a page for ea
 
 The player is `../tour.html` and `../src/`, and is not part of this folder. The plugin gives that page its share tags and the poster of each place.
 
+## The visitor’s path
+
+```mermaid
+flowchart TD
+    Start["Front page"] --> Search["Apps by service, job or place"]
+    Search --> Example["Fictional task and privacy tip"]
+    Example -->|try a stop| Tour["3D home or office"]
+    Example -->|review current listing| Store["Companion Hub"]
+    Tour --> Preview["Compare what an agent could see"]
+    Start --> Village["Village guide"]
+    Village --> Person["Resident at work"]
+    Person --> Choice["Fictional permission choice"]
+    Person -->|explicit opt-in| Chat["Ask a real model"]
+    Person -->|separate approval| Sync["Resume a saved story"]
+```
+
+| Visitor action | Owning code | Check |
+| --- | --- | --- |
+| Find alternatives at `/apps?scope=alternatives` | [App page](pages/apps.ts), [directory](data/directory.ts) and [comparison rules](data/pairs.ts) | [Existing links and destinations](test/directory.test.ts) |
+| Follow `/s/<id>` or download `/app-links.tsv` | [Routes and generated files](render.ts) | [Build](test/build.test.ts) and [pages](test/pages.test.ts) |
+| Explore a guided example | [Player preview](../src/player/access.ts) | [Examples and privacy labels](../test/tourAccess.test.ts) |
+| Meet the cast at `/village` | [Guide](pages/village.ts), [map](components/lantern.ts), [permission choices](../src/harbour/uncloud.ts) and [workplaces](../src/harbour/villageLife.ts) | [Guide and player agree](test/village.test.ts) |
+| Send a real question or save progress | The [player](../docs/HARBOUR.md) owns [model selection](../docs/VISITOR-AI.md) and [Memory consent](../../docs/lantern-quay-memory.md). | [Model selection](../test/quayVisitorAI.test.ts) and [popup](../test/quayPopup.test.ts) |
+
+Keep the distinction visible in copy. A fictional task can show an assistant preparing a draft for human approval. An external listing can describe a real app. Neither authorizes an action on a visitor’s account. Use [the editorial workflow](../../docs/app-stories.md) when an app or disclosure changes.
+
 ## Commands (from `webgpu/`)
 
 | Command | What it does |

@@ -12,7 +12,7 @@ const APP = resolve(import.meta.dirname, '..'), REPO = resolve(APP, '..'), OUT =
 const load = async (file) => (await runnerImport(join(APP, file), { configFile: false, root: APP, logLevel: 'error' })).module;
 const json = (file) => JSON.parse(readFileSync(join(REPO, file), 'utf8'));
 const { homes } = await load('site/data/homes.ts'), { offices, stationNames, questionsIn, storiesIn } = await load('site/data/directory.ts');
-const { appName, appMedia, privacyLabel } = await load('site/data/apps.ts'), { disclosure, errorBans } = await load('site/data/claims.ts'), { links } = await load('site/data/links.ts');
+const { appName, appMedia, privacyLabel, listings, checkedOn } = await load('site/data/apps.ts'), { disclosure, errorBans } = await load('site/data/claims.ts'), { links } = await load('site/data/links.ts');
 
 const { DESIGNED } = await load('src/scene/office/designed.ts');
 
@@ -56,8 +56,9 @@ function chips(beat) {
   return { apps, against: list(against, 'or'), tags: rest.filter((label) => !COMPARES.test(label)) };
 }
 
+const comparison = (s) => s.deprecated ? '' : list(s.alternatives.filter((service) => mayCompare(s.id, service)), 'or');
 const example = (s) => ({
-  app: app(s.id, s.name), against: s.deprecated ? '' : list(s.alternatives.filter((service) => mayCompare(s.id, service)), 'or'),
+  app: app(s.id, s.name), against: comparison(s),
   hook: s.hook, action: s.action, outcome: s.outcome, tip: s.tip === privacyLabel(s) ? '' : s.tip, privacy: privacyLabel(s), license: s.license, legacy: s.deprecated,
 });
 
@@ -150,9 +151,18 @@ for (const life of lives.values()) { const lost = designs[life.place] && !lifeAt
 const { items, siteItems, zones, zoneRooms, rooms, kindNames, home } = json('content/story/roles.json');
 const written = new Map(), stories = [...homes.map((h) => lifeStory(h, `family/${h.family.slug}`) ?? familyStory(h, written)), ...offices.map((o) => lifeStory(o, `workplace?space=${o.id}`) ?? officeStory(o))];
 for (const story of stories) written.set(`${story.id}.json`, JSON.stringify(lean(story)));
+// A stop with no app example (notably a captioned walk) still needs the Hub disclosure.
+// Fill those gaps once, using the same availability and comparison checks as the site.
+const uncovered = new Set(stories.flatMap((s) => s.beats.flatMap((b) => (b.apps ?? []).filter((a) => !b.examples?.some((e) => e.app.id === a.id)).map((a) => a.id))));
+const labels = Object.fromEntries([...uncovered].sort().map((id) => {
+  const listing = listings.get(id);
+  if (!listing) throw new Error(`No current Hub listing for ${id}`);
+  return [id, lean({ privacy: privacyLabel(listing), against: comparison(listing) })];
+}));
 written.set('index.json', JSON.stringify({
   places: stories.map((s) => ({ id: s.place, name: s.placeName, kind: s.kind, story: s.id, title: s.title })), roles: { items, siteItems, zones, zoneRooms, rooms, kindNames, home },
   links: { site: links.site, core: links.core, download: links.download, docs: links.docs, store: links.store, stick: links.stick },
+  access: { checkedOn, labels, alternatives: links.alternatives, store: links.store },
 }));
 
 if (process.argv.includes('--check')) {

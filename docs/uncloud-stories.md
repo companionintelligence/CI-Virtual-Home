@@ -1,5 +1,7 @@
 # UnCloud your life
 
+> This is the production guide for the five filmed examples and their original portal demos. For the current [interactive stories](app-stories.md), [agent access previews](agent-worlds.md) and [live resident conversations](../webgpu/docs/HARBOUR.md), start with the [published site package](../webgpu/README.md).
+
 Each featured home pairs an 18-second film with an [interactive object](interactive-homes.md). Open a gallery card and select the named example, such as **See how Noor uses Frigate**, or choose **Watch story** to play the film. Both lead to the same 3D stop. The gallery loads the selected video on demand. Closing it releases the media and returns to the home details.
 
 The comparisons come from [Companion Hub alternatives](https://hub.ci.computer/store?category=alternatives). Each example demonstrates one task. The demos use local illustrations, prepared samples and fictional records. They require no connection to an installed app.
