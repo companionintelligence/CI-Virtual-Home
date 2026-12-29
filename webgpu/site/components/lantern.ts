@@ -4,6 +4,7 @@ import { at } from '../context.ts';
 import { html } from '../html.ts';
 import type { Html } from '../html.ts';
 import { button } from './ui.ts';
+import { jobs } from '../../src/harbour/uncloud.ts';
 
 export const festivalAt = (ctx: Ctx, lane = ''): string => at(ctx, 'tour?harbour=village#festival' + (lane ? '-' + lane : ''));
 const lanes = [
@@ -18,9 +19,10 @@ export function invitation(ctx: Ctx): Html {
       <path d="M20 27C9 2 57 2 46 27M11 33l17-10h10l17 10ZM18 33l3 34h24l3-34M15 72h36M7 21l5 4m43 0 5-4M3 48h7m46 0h7"/>
       <path d="M33 60q-12-2-5-13l4-8c1 8 11 10 5 19Z" fill="#ffcf77"/>
     </svg>
-    <div><h2 class="title" id="quay-title">An invitation to Lantern Quay</h2>
-    <p>The last ferry is due and the pier is dark. Hear six neighbours tell their side of the story, then step into the village to help Nell.</p></div>
-    ${button(at(ctx, 'village'), 'Visit the festival')}</div></section>`;
+    <div><h2 class="title" id="quay-title">Would you give an agent the whole album?</h2>
+    <p>Rose keeps her family photos in ${jobs.rose.app}. Help her write a festival poster from a sketch of the pier. See what changes when you add the ferry time.</p></div>
+    <div class="quay-doors">${button(at(ctx, 'tour?harbour=village#uncloud-rose'), 'Try it with Rose', {icon:'cube'})}
+    <a href="${at(ctx, 'village')}">Meet Lantern Quay</a></div></div></section>`;
 }
 
 const pine = (x: number, y: number, size: number): Html => html`<g transform="translate(${x} ${y}) scale(${size})">

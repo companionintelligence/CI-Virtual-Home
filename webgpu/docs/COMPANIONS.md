@@ -1,5 +1,7 @@
 # Companions in the homes
 
+The companions described here are scripted guides. For the six interactive residents, see [Lantern Quay](HARBOUR.md). For adding optional chat to another host, see the [OpenCompanion integration](../../docs/agent-worlds.md#building-another-world).
+
 Many adults of the households, and one person in each office, have a companion: a light that is somewhere in the rooms, does what its day asks for, greets once, answers four questions, shows something and shows somebody around. Whoever likes can have it take a figure. All that it says is written beforehand. No model answers on this page, and every card says so.
 
 ## How it works

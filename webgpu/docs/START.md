@@ -2,6 +2,8 @@
 
 For an architect who begins a home. All commands run in `webgpu/`.
 
+Start with a task the people in the home want to complete. Reserve room to approach a prop, a second place for a neighbour and a clear sightline for the visitor. [Acting](ACTING.md) explains how the scene finds its marks. [Life in the tour](LIFE.md) connects the room to an app and its privacy preview. For an interactive cast with a separate host, follow [the OpenCompanion integration](../../docs/agent-worlds.md).
+
 ## Read, in this order
 
 1. [DESIGN.md](DESIGN.md), all of it: how to think, coordinates, the kit from `home()` to `done()`, ten recipes. Keep `src/scene/homes/starter18k.ts` open beside it (a level street, a gentle fall), then read `src/scene/homes/epiphany.ts` (a hall with a gallery, land cut into terraces).

@@ -1,5 +1,7 @@
 # Interactive homes
 
+> This guide covers the original `room-creator.html` player and its filmed examples. The [published player](../webgpu/README.md) uses a separate rendering pipeline. See [how the worlds work](agent-worlds.md) for current home, office and village interactions.
+
 The public build starts with the five entries in [showcase.ts](../assets/showcase.ts). The other 31 follow them in the gallery. The [app directory](app-stories.md) covers all 36 homes and eight offices. Use `--featured-only` to restrict a build to the five. Select a gallery card to open its featured stop. Choose the plus sign or the named button. The examples run in the browser with no app credentials, customer data, external inference or live camera stream.
 
 | Home | Stop | Action | Local example |

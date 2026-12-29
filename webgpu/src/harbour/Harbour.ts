@@ -17,6 +17,10 @@ import { StorySync } from './storySync';
 import type { Bookmark, QuayStorage } from './checkpoint';
 import { tabGrant } from './memoryLink';
 import { visits } from './villageLife';
+import { draftPrompt, jobs, type Scope } from './uncloud';
+import { hubAlternatives } from '../../../assets/story/uncloud';
+import { isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
+import { providerForm } from './providerForm';
 import { Duet, Encounters } from './duets';
 import { ResidentVoice } from './voices';
 import { personas } from './personas';
@@ -39,7 +43,7 @@ const laneNames: Record<Lane, string> = {
 const lane = (id: string): id is Lane => Object.hasOwn(laneNames, id);
 const tabs = ['Story', 'Village', 'People', 'Places', 'Sync'] as const;
 
-type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite' | 'Plan' | 'Sync';
+type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite' | 'Plan' | 'Sync' | 'Uncloud' | 'Provider';
 type Action = { id: string; label: string };
 const phases: Record<string, string> = {
   Meeting: 'Walking to the workbench',
@@ -120,6 +124,9 @@ export class Harbour {
   private voices = false;
   private readonly hosted = supportsHostedCast(location.origin);
   private server = false;
+  private provider?: VisitorAI;
+  private setup?: HTMLFormElement;
+  private scope?: Scope;
   private answered = false;
   private sending?: AbortController;
   private editing?: string;
@@ -171,12 +178,14 @@ export class Harbour {
         const stale = this.sync.stale;
         const refreshChat = this.tab === 'Talk' && stale !== wasStale;
         wasStale = stale;
-        if (stale && this.server) {
+        if (stale && (this.server || this.provider || this.setup)) {
           this.server = false;
+          this.provider = undefined;
+          this.dismissSetup();
           if (this.sending) this.output.textContent = 'Live AI paused. Open Sync to check your save.';
           this.sending?.abort();
         }
-        if (this.tab === 'Sync' || this.tab === 'Memory' || refreshChat) this.draw();
+        if (this.tab === 'Sync' || this.tab === 'Memory' || this.tab === 'Uncloud' || this.tab === 'Provider' || refreshChat) this.draw();
         else this.syncStatus();
       },
       store => this.restore(store),
@@ -301,6 +310,7 @@ export class Harbour {
     this.sending?.abort();
     this.sending = undefined;
     this.server = this.voices = this.onTrail = false;
+    this.provider = undefined;
     this.speech.dispose();
     this.storyResult = this.previousLine = '';
     this.selected = 'rose';
@@ -361,6 +371,12 @@ export class Harbour {
   }
   arrive() {
     if (this.tab === 'Sync' || this.sync.locked || this.sync.store) return;
+    const job = residents.find(id => location.hash === '#uncloud-' + id);
+    if (job) {
+      this.selected = job;
+      this.run('uncloud');
+      return;
+    }
     const resident = residents.find((id) => location.hash === '#meet-' + id);
     if (resident) {
       this.selected = resident;
@@ -406,7 +422,7 @@ export class Harbour {
       this.clockSeconds = 0;
       this.session.setTime((this.session.hour + 0.5) % 24, false);
     }
-    if (this.tab === 'Sync' && this.immersiveSync !== this.session.immersive) this.draw();
+    if ((this.tab === 'Sync' || this.tab === 'Provider') && this.immersiveSync !== this.session.immersive) this.draw();
     if (!this.sync.locked) this.actors.update(delta, !this.sync.stale && this.tab !== 'Sync' && !this.sending);
     if (this.actors.exchange) this.progress.value = this.actors.exchange.seconds / HANDOFF_SECONDS;
     else if (this.actors.work) this.progress.value = this.actors.work.seconds / HANDOFF_SECONDS;
@@ -465,6 +481,8 @@ export class Harbour {
   private show(tab: Tab) {
     this.watching = undefined;
     this.sync.cancelPrompt();
+    this.dismissSetup();
+    this.scope = undefined;
     this.leaveDuet();
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
@@ -476,7 +494,7 @@ export class Harbour {
     this.answered = false;
     this.asked = '';
     const stays =
-      tab === 'Talk' &&
+      (tab === 'Talk' || tab === 'Uncloud' || tab === 'Provider') &&
       (this.visiting === this.selected ||
         (this.tab === 'Village' && this.trail.current.host === this.selected && this.atChapter === this.trail.next));
     if (!stays) this.visiting = undefined;
@@ -488,18 +506,18 @@ export class Harbour {
     this.demo = false;
     this.lights.preview(undefined);
     if (tab === 'Village' && location.hash !== '#festival') history.replaceState(null, '', '#festival');
-    if (this.visiting) history.replaceState(null, '', '#meet-' + this.visiting);
+    if (this.visiting) history.replaceState(null, '', (tab === 'Uncloud' ? '#uncloud-' : '#meet-') + this.visiting);
     if (
       tab !== 'Village' &&
       !this.visiting &&
-      (location.hash.startsWith('#festival') || location.hash.startsWith('#meet-'))
+      (location.hash.startsWith('#festival') || location.hash.startsWith('#meet-') || location.hash.startsWith('#uncloud-'))
     )
       history.replaceState(null, '', location.pathname + location.search);
     this.tab = tab;
     this.card.scrollTop = 0;
     this.output.textContent = '';
     this.previousLine = '';
-    this.actors.talk = tab === 'Talk' ? this.selected : undefined;
+    this.actors.talk = tab === 'Talk' || tab === 'Uncloud' ? this.selected : undefined;
     this.draw();
   }
   private collapse(value: boolean) {
@@ -566,6 +584,7 @@ export class Harbour {
   }
   private async ask(text: string) {
     if (this.sending || this.sync.locked) return;
+    if (this.provider && !isNotebookQuestion(text)) return this.askProvider(text, false);
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
     const id = this.selected,
@@ -621,6 +640,54 @@ export class Harbour {
       }
     }
   }
+  private dismissSetup() {
+    this.setup?.reset();
+    this.setup?.remove();
+    this.setup = undefined;
+  }
+  // Only an explicit button can send a sample brief. A sample response stays
+  // in this panel, while an ordinary conversation follows normal story sync.
+  private async askProvider(text: string, sample: boolean) {
+    const provider = this.provider;
+    if (!provider || this.sync.locked || this.sync.stale || this.sending) return;
+    const id = this.selected, life = this.actors.life, revision = life.revision;
+    const controller = this.sending = new AbortController();
+    if (this.voices) this.speech.stop();
+    this.lastReply = undefined;
+    this.answered = false;
+    this.asked = text;
+    this.previousLine = '';
+    this.output.textContent = profiles[id].name + ' is listening…';
+    this.card.scrollTop = 0;
+    this.draw();
+    try {
+      const reply = sample ? await provider.draft(id, text, controller.signal) : await provider.ask(id, text, controller.signal);
+      if (controller.signal.aborted || this.provider !== provider || this.sync.stale) return;
+      if (life !== this.actors.life || life.revision !== revision) {
+        this.output.textContent = 'The story changed. Ask again to continue.';
+        return;
+      }
+      if (sample) {
+        this.output.textContent = 'AI draft · ' + provider.label + '\n' + reply;
+        this.actors.speak(id, reply);
+      } else {
+        life.recordTurn(id, text, reply);
+        life.connectWith(id);
+        this.markConversation(id);
+        this.say(id, reply, provider.label);
+      }
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        this.output.textContent = error instanceof VisitorAIError ? error.message : 'Could not reach your AI. Check the server and allowed origins.';
+      }
+    } finally {
+      if (this.sending === controller) {
+        this.sending = undefined;
+        this.draw();
+        this.revealReply();
+      }
+    }
+  }
   // Scroll only the conversation. On short screens a sticky composer can
   // cover the reply, and a long question can fill the entire reading area.
   private revealReply() {
@@ -654,6 +721,49 @@ export class Harbour {
       this.immersiveSync = this.session.immersive;
       line = this.sync.menu(add, this.immersiveSync);
       if (!this.sync.locked) add('resume-view', this.sync.store ? 'Back to the story' : 'Back to guest story');
+    } else if (this.tab === 'Provider') {
+      title = 'Choose my AI';
+      this.immersiveSync = this.session.immersive;
+      if (this.immersiveSync || this.sync.stale) {
+        this.dismissSetup();
+        line = this.sync.stale ? 'Check your save in Sync first.' : 'Set up your model in the browser before entering XR.';
+      } else {
+        line = 'Use a model on this device or a trusted gateway for all six neighbours. Allow this site on your server.\n' +
+          'Each request sends your question and a public character description. Notes and past chats stay out. Your provider may keep requests or charge for them.\n' +
+          'Chat saves to your story, including Memory if connected. Later, hosted AI can see recent chat. Reload to clear these settings.';
+        if (!this.setup) {
+          this.setup = providerForm(provider => {
+            if (this.tab !== 'Provider' || this.sync.locked || this.sync.stale || this.session.immersive) return;
+            this.server = false;
+            this.provider = provider;
+            this.show('Talk');
+            this.heading.focus();
+          });
+          this.controls.before(this.setup);
+        }
+      }
+      add('tab:Talk', 'Back to chat');
+    } else if (this.tab === 'Uncloud') {
+      const job = jobs[this.selected];
+      title = job.task;
+      line = person.name + ' · ' + job.app + ' for this job\nCompare with ' + job.service + '\n\n';
+      if (this.scope === undefined) {
+        line += '“' + job.request + '”\n\nFictional example · Pick what the agent can read.';
+        job.views.forEach((view, index) => add('scope:' + index, view.label));
+      } else {
+        const view = job.views[this.scope];
+        line += 'Agent sees\n' + view.input + '\n\nKept out\n' + job.withheld +
+          '\n\nSample draft\n“' + view.draft + '”';
+        if (this.provider && !this.sync.stale) {
+          line += '\n\nTo ' + new URL(this.provider.endpoint).host + ' with the public name and role if you choose to send\n' +
+            draftPrompt(this.selected, this.scope);
+          if (!this.sending) add('draft', 'Send example to my AI');
+        }
+        if (!this.sending) add('scope:' + (1 - this.scope), job.views[this.scope === 0 ? 1 : 0].label);
+        add('uncloud', 'Start over');
+      }
+      add('tab:Talk', 'Talk to ' + person.name);
+      if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');
     } else if (this.tab === 'Story') {
       title = story.title;
       line = story.choices.length
@@ -709,6 +819,7 @@ export class Harbour {
       if (!a.exchange) {
         if (!this.demo) {
           add('demo', 'Try ' + stage.product);
+          add('uncloud', 'Try ' + jobs[stage.host].app + ' with ' + profiles[stage.host].name);
           if (this.atChapter === trail.next && this.insideStop)
             add('select:' + stage.host, 'Talk to ' + profiles[stage.host].name);
         }
@@ -829,8 +940,13 @@ export class Harbour {
       }
       else if (this.onTrail && this.trail.current.host === this.selected && this.atChapter === this.trail.next)
         line = this.trail.current.name + ' · Last Ferry festival';
-      if (this.hosted && this.sync.stale) {
+      if (!a.exchange && !this.sending) add('uncloud', 'Try ' + jobs[this.selected].app + ' with ' + person.name);
+      if (this.sync.stale) {
         line += '\nLive AI is paused. Open Sync to check your save.';
+      } else if (this.provider) {
+        line += '\n' + this.provider.label + ' · ' + this.provider.model + ' at ' + new URL(this.provider.endpoint).host +
+          '\nSends this question and a public character profile. Chat saves to your story.';
+        add('provider-off', 'Disconnect my AI');
       } else if (this.hosted) {
         line +=
           '\n' +
@@ -839,6 +955,7 @@ export class Harbour {
             : 'Live AI sends your question, this resident’s notes, recent chat and story context to OpenCompanion when you ask.');
         add('server', this.server ? 'Disconnect live AI' : 'Use live AI');
       }
+      if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');
       if (!this.sending) {
         add('work-question', visit.ask);
         if (!a.exchange) {
@@ -869,7 +986,7 @@ export class Harbour {
       add('plans', 'Ask about plans');
       if (!a.exchange) add('tab:Invite', 'Invite a neighbour');
       add('tab:Memory', 'Memories');
-      if (!this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
+      if (!this.provider && !this.sync.stale && !this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
         line +=
           '\n' +
           (this.server
@@ -881,7 +998,7 @@ export class Harbour {
       title = person.name + '’s memories';
       line = a.life.relationship(this.selected) + '\n' +
         (this.sync.store ? this.sync.status + '. ' : 'Notes are stored in this browser. ') +
-        'With live AI on, recent notes go with your questions. Editing or forgetting a note clears this resident’s chat history.';
+        'Hosted AI can see recent notes when enabled. Your own provider gets no saved notes. Editing or forgetting a note clears this resident’s chat history.';
       add('tab:Talk', 'Back to chat');
       if (this.encounters.last(this.selected)) add('duet-forget', 'Forget this choice');
       add('tab:Sync', this.sync.store ? 'Manage sync' : 'Sync across devices');
@@ -909,6 +1026,15 @@ export class Harbour {
     this.time.textContent = clock(a.hour);
     this.heading.textContent = title;
     this.caption.textContent = line;
+    this.caption.classList.toggle('quay-brief', this.tab === 'Uncloud');
+    if (this.tab === 'Uncloud' && this.scope !== undefined) {
+      // Give the same script that XR reads aloud visible section labels.
+      this.caption.replaceChildren();
+      for (const block of line.split('\n\n')) {
+        const [label, ...value] = block.split('\n');
+        this.caption.append(element('strong', label), element('span', value.join('\n')));
+      }
+    }
 
     this.card.classList.toggle('conversation', this.tab === 'Talk');
     this.card.classList.toggle('quay-duet', !!this.duet);
@@ -927,7 +1053,7 @@ export class Harbour {
         'aria-pressed',
         String(
           n.textContent === this.tab ||
-            (n.textContent === 'People' && ['Talk', 'Invite', 'Memory', 'Plan'].includes(this.tab))
+            (n.textContent === 'People' && ['Talk', 'Invite', 'Memory', 'Plan', 'Uncloud', 'Provider'].includes(this.tab))
         )
       );
     }
@@ -948,7 +1074,7 @@ export class Harbour {
       }
       this.heading.prepend(pair);
     }
-    if (this.tab === 'Talk') {
+    if (this.tab === 'Talk' || this.tab === 'Uncloud') {
       const photo = element('img', '', 'quay-face');
       photo.src = './quay/' + (this.duet?.speaker ?? this.selected) + '.webp';
       photo.alt = '';
@@ -1022,6 +1148,18 @@ export class Harbour {
       links.append(link);
       this.controls.append(links);
     }
+    if (this.tab === 'Uncloud') {
+      const job = jobs[this.selected];
+      const links = element('div', '', 'quay-links');
+      for (const [href, label] of [['https://hub.ci.computer/store/' + job.slug, job.app + ' in Hub'], [hubAlternatives, 'Compare alternatives']]) {
+        const link = element('a', label + ' ↗');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        links.append(link);
+      }
+      this.controls.append(links);
+    }
     if (this.tab === 'Memory') {
       const last = this.encounters.last(this.selected);
       if (last)
@@ -1066,6 +1204,32 @@ export class Harbour {
       case 'select':
         this.select(value as Resident);
         break;
+      case 'uncloud': {
+        if (a.exchange) return;
+        const host = this.tab === 'Village' ? this.trail.current.host : id;
+        const move = this.visiting !== host;
+        this.visiting = this.selected = host;
+        this.show('Uncloud');
+        if (move) this.visitWith(host, visits[host].stop);
+        a.speak(host, jobs[host].request);
+        return;
+      }
+      case 'scope': {
+        if (this.tab !== 'Uncloud' || this.sending || (value !== '0' && value !== '1')) return;
+        this.scope = value === '0' ? 0 : 1;
+        this.output.textContent = '';
+        this.card.scrollTop = 0;
+        a.speak(id, jobs[id].views[this.scope].draft);
+        if (id === 'hugo') this.lights.preview(this.scope ? 'green' : 'amber');
+        break;
+      }
+      case 'draft':
+        if (this.tab === 'Uncloud' && this.scope !== undefined) void this.askProvider(draftPrompt(id, this.scope), true);
+        return;
+      case 'provider-off':
+        this.provider = undefined;
+        this.show('Talk');
+        return;
       case 'lane':
         if (lane(value)) {
           this.land(value);
@@ -1257,7 +1421,7 @@ export class Harbour {
         } else this.speech.dispose();
         break;
       case 'server':
-        if (this.sync.stale) return;
+        if (this.sync.stale || this.provider) return;
         if (this.voices) this.speech.stop();
         this.lastReply = undefined;
         this.sending?.abort();
@@ -1409,9 +1573,10 @@ export class Harbour {
       this.sync.locked ? this.actions : [...this.actions, ...tabs
         .filter(tab => !this.actions.some(item => item.id === 'tab:' + tab))
         .map(tab => action('tab:' + tab, tab))],
+      this.tab === 'Uncloud' ? this.output.textContent || this.line :
       this.tab !== 'Talk' || this.duet
         ? this.previousLine || this.line
-        : this.hosted && !this.server && !this.answered
+        : (this.provider || this.hosted && !this.server) && !this.answered
           ? this.line
           : this.output.textContent || this.line
     );
@@ -1421,6 +1586,8 @@ export class Harbour {
   }
   dispose() {
     this.disposed = true;
+    this.dismissSetup();
+    this.provider = undefined;
     this.sync.dispose();
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.leaveDuet();

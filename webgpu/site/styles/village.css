@@ -131,6 +131,13 @@
 .quay-hear button[aria-pressed="true"]::before { width:12px; height:12px; background:currentColor; border:none; }
 .quay-hear button:hover,.quay-hear button[aria-pressed="true"] { background:#fff1c9; }
 .quay-cast .btn-link { min-height:44px; }
+.quay-cast .quay-job { margin-top:14px; padding-top:18px; border-top:1px solid #fff3; }
+.quay-job > div { display:flex; flex-wrap:wrap; gap:0 12px; align-items:center; }
+.quay-job > div > span { color:#c4ddd8; font-size:.86rem; }
+.quay-job .quay-app { display:inline-flex; min-height:44px; align-items:center; gap:9px; color:#fff9e6; text-underline-offset:4px; }
+.quay-job .logo { width:28px; height:28px; object-fit:contain; }
+.quay-job p { color:#e4f1eb; margin:10px 0 16px; line-height:1.52; }
+.quay-job .btn { background:#ffda94; color:#0c2d36; min-height:44px; }
 .quay-voice-note:not(:empty) { margin-top:8px; }
 @media(max-width:1040px) {
   .quay-cast ul { grid-template-columns:repeat(2,minmax(0,1fr)); }

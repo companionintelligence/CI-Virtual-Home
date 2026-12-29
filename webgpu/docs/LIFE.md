@@ -16,7 +16,9 @@ How `content/lives/<slug>.json` comes into the tour. How a design names its plac
 
 A story without `life` takes none of these ways.
 
-**The words.** Two forms were tried on a phone (390 x 844 and 844 x 390) and at 1440 x 900: a card beside the thing, and a band along the lower edge. The band stayed: on a phone held upright both are the same, held sideways the card takes half of the picture, and in a window the eye has to jump between card and thing. The scene is told whole, in two to five captions; "Read it" stops the walk and opens all of it with the app, who prepared and who approved it, and the fine print. A screen reader hears the title and the whole text once, on arrival; the captions are hidden from it.
+When a stop names an app, **Read & explore** adds a [permission preview](../src/player/access.ts). A visitor can compare a local model with a provider and include or omit the scene text. The [tour tests](../test/tourAccess.test.ts) check the app labels and that using this preview creates no model request or saved choice. [Real resident dialogue](HARBOUR.md) has a separate opt-in.
+
+**The words.** The caption band along the lower edge leaves the scene visible in a landscape phone view. It tells the whole scene in two to five captions. **Read it** or **Read & explore** stops the walk and opens the full text with the app, who prepared and approved the work and the fine print. A screen reader hears the title and the full text once on arrival. The individual captions stay hidden from it.
 
 **The walk.** The object, seven scenes in the order of the year, two talks: about five minutes. All other scenes are in the list of chapters, at the things they happened at, and in the walks of single people.
 

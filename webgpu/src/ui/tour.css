@@ -296,6 +296,23 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: ''; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; rotate: 45deg; transition: rotate .18s; }
 details[open] > summary::after { rotate: 225deg; margin-top: 3px; }
 .example-facts p + p, .about-story p + p { margin-top: 8px; }
+/* The model and prompt preview inside a tour stop. All choices fit the narrow phone sheet. */
+.access { margin-top: 14px; padding: 16px; background: var(--wash); border-radius: var(--radius-control); font-size: .94rem; line-height: 1.44; overflow-wrap: anywhere; }
+.access h3 { margin-bottom: 4px; font-size: 1.12rem; color: var(--ink); }
+.access .access-route { flex-wrap: wrap; margin-top: 12px; }
+.access-route button { flex: 1 1 105px; padding: 6px; }
+.access-include { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; font-weight: 600; color: var(--act); }
+.access-include .icon { width: 19px; height: 19px; border: 1px solid currentColor; border-radius: 4px; }
+.access-include[aria-pressed='false'] .icon path { visibility: hidden; }
+.access-include[aria-pressed='true'] .icon { color: var(--on-act); background: var(--act); }
+.access-result { margin: 4px 0 8px; font-weight: 600; }
+.access-prompt { padding: 12px; border-radius: var(--radius-control); background: #fff; white-space: pre-line; }
+.access-rules { margin-top: 6px; }
+.access-rules p + p { margin-top: 4px; }
+.access-app { margin: 12px 0 6px; padding-top: 10px; border-top: 1px solid var(--hair); }
+.access-app .more-link { margin: 0; }
+.access-app .fine { margin-top: 6px; }
+.access > .btn { margin-top: 12px; }
 .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; padding: 12px 28px 16px; border-top: 1px solid var(--hair); }
 .card-actions .btn { min-height: 48px; font-size: 1rem; }
 .card-length { margin-left: auto; font-size: .86rem; font-weight: 600; color: var(--soft); }
@@ -650,7 +667,7 @@ dialog form { margin-top: 18px; }
 .told-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 14px 18px 0 24px; }
 .told-when { font-size: .84rem; font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; }
 .card-told h2 { font-size: 1.32rem; line-height: 1.2; }
-.card-told .told-more { flex: none; margin: -4px 0 0; min-height: 44px; }
+.card-told .told-more { flex: none; margin: -4px 0 0; min-height: 44px; max-width: 42%; }
 /* All captions lie in one place, so that nothing moves when one follows the other. */
 .told-captions { display: grid; padding: 8px 24px 20px; }
 .told-caption { grid-area: 1 / 1; align-self: start; opacity: 0; visibility: hidden; transition: opacity .28s, visibility .28s; }

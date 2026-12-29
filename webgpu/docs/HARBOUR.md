@@ -1,5 +1,7 @@
 # Lantern Quay
 
+Open [the village guide](http://localhost:5199/village), visit a workplace and decide what a resident should let an agent see. These examples and **Choose my AI** describe the source checkout. Check the [release workflow](../../README.md#deploying) before testing them in production. The [world architecture](../../docs/agent-worlds.md) explains the simulation. [Visitor AI](VISITOR-AI.md) covers real Ollama and compatible chat requests.
+
 For [Companion Memory sync](../../docs/lantern-quay-memory.md), open the [published village](https://homes.ci.computer/tour?harbour=village#sync). The local server runs guest stories and cannot request a production Memory grant. See [the origin checks](../test/quayMemorySync.test.ts).
 
 For local development, run these commands from the `webgpu` directory of CI-Virtual-Home.
@@ -20,15 +22,40 @@ Use [the fishing village](http://localhost:5199/tour?harbour=village) or [the po
 
 See [gameplay](../test/harbour.play.test.ts), [controller tests](../test/navigation.controller.test.ts), [XR tests](../test/xr.test.ts) and [the Playwright walkthrough](../scripts/harbour-qa.mjs).
 
+## Six residents, six decisions
+
+In **People**, choose a resident and try their app example. Change which fictional details the assistant receives, then compare the drafts. A larger prompt can improve the answer while still leaving something useful out. The resident keeps control of the final action.
+
+| Resident and workplace | Tool | See what changes | Keep private or under human control |
+| --- | --- | --- | --- |
+| [Rose, film studio](http://localhost:5199/tour?harbour=village#uncloud-rose) | Immich | Add the last ferry’s arrival time to a sketch for a poster | Family portraits and photo locations |
+| [Nell, Last Crumb](http://localhost:5199/tour?harbour=village#uncloud-nell) | Mealie | Add the tray size to the number of deckhands to plan a bake | Crew names and the family recipe |
+| [Felix, The Blue Oar](http://localhost:5199/tour?harbour=village#uncloud-felix) | Paperless-ngx | Include the handover line to find the lantern | Nell’s letter and the billing address |
+| [Hugo, Glass Garden](http://localhost:5199/tour?harbour=village#uncloud-hugo) | Home Assistant | Include a dusk reading when choosing a lamp colour | Household routines and control of the lights |
+| [Nadia, Tide & Sound](http://localhost:5199/tour?harbour=village#uncloud-nadia) | Grist | Include the path survey to suggest a dry route | Volunteers’ contact details |
+| [Liv, broadcast yard](http://localhost:5199/tour?harbour=village#uncloud-liv) | AudioMass | Add the cut times to plan a ten-second cue | Raw audio and children’s voices |
+
+The examples use [authored inputs](../src/harbour/uncloud.ts). They neither inspect real files nor install apps. Follow the [Hub alternatives link](https://hub.ci.computer/store?category=alternatives) for current software listings. The same resident links work with `harbour=city`. If you connect a provider, review the destination and selected input before using **Send example to my AI**. A normal chat reply becomes part of your story and can appear in a later hosted AI turn if you then enable that mode.
+
 ## Conversations and memory
+
+| Mode | What happens |
+| --- | --- |
+| Preview a permission decision | The player uses a written example. **Send example to my AI** sends the selected brief with the resident’s name, role and drafting instructions. It omits the longer backstory and the other option. The returned draft stays out of the notebook. |
+| Ask a resident without connecting a provider | Written answers and available on-device replies work with guest progress. |
+| **Choose my AI** | Pick Ollama or an OpenAI-compatible gateway, enter a model and choose **Use for this visit**. Ordinary questions include one message and public character facts. Notebook commands stay local. A successful conversation becomes part of the active story. **Disconnect my AI** ends that connection. |
+| **Use live AI** | The hosted OpenCompanion turn can include the selected resident’s notes and recent chat. |
+| **Sync** | Sign into your own Memory appliance to resume across devices. Approving the game save gives no model automatic access to it. |
+
+Set up the provider and Memory in the regular browser before entering immersive mode. See the [player](../src/harbour/Harbour.ts), [personal provider adapter](../src/harbour/visitorAI.ts) and [transport tests](../test/quayVisitorAI.test.ts).
 
 On [the public site](https://homes.ci.computer/tour?harbour=village), choose **People → Rose → Use live AI**. When you ask a question the page sends it, the selected resident’s notes, public recollections and last two exchanges to OpenCompanion for inference. Live AI and Memory sync have separate controls. Turning on AI alone leaves your guest save in the browser. **Disconnect live AI** stops further requests. A page reload clears the opt-in. If inference is unavailable the reply label indicates which fallback answered. See `packages/harbour/src/visitor.node.test.ts` in companion-avatar.
 
 A supported browser can answer with its available on-device language model. Otherwise the app offers written replies. To use a locally installed Ollama model, start the server with its name, for example `HARBOUR_MODEL=gemma4:e4b pnpm dev`. On the same computer choose **People → Rose → Use local AI**. For a local production preview, pass the same environment variable to both `pnpm build` and `pnpm preview`. A static file host has no Ollama bridge. The bridge accepts only same-origin browser requests on loopback. It never takes a model, tools or destination from a visitor. See [the relay tests](../test/harbour.chat.test.ts).
 
-Try “Remember that I repair the lighthouse lenses before sunrise.” Reload and ask the same resident which job you do. The label after a reply indicates **Live AI**, **Local AI**, **On-device AI** or **Written reply**. A model may make mistakes. Choose **Play voice** to download [the speech model](../src/harbour/voices.ts) and synthesize replies in the browser. The typed question, recent turns and that resident’s recollections are included in their model request. Choice outcomes and physical transfers are controlled by the simulation.
+Try “Remember that I repair the lighthouse lenses before sunrise.” Reload and ask that resident what you told them. Compare the result with a different resident. Check the reply label for its source. A model may make mistakes. **Play voice** downloads [the speech model](../src/harbour/voices.ts) and synthesizes replies in the browser. If it is unavailable the player can use a local English voice or captions. Choice outcomes and physical transfers are controlled by the simulation.
 
-Use **Memories** to review, correct or forget notes. A correction or deletion clears the resident’s chat history too. For guests, **Clear all harbour history** clears this browser’s harbour data after confirmation. Without browser storage, guest progress lasts for this visit only. For a connected story, **Sync → Disconnect** returns to the guest copy. **Erase saved story** removes the account save across both districts on all devices after confirmation. See [the sync controls](../src/harbour/storySync.ts). Only public news can pass between residents through gossip. See [the resident and dialogue API](../vendor/opencompanion-harbour/README.md), `packages/harbour/src/life.node.test.ts` in companion-avatar and [the host tests](../test/harbour.play.test.ts).
+Use **Memories** to review, correct or forget notes. A correction or deletion clears the resident’s chat history too. For guests, **Clear all harbour history** clears this browser’s guest story and notes after confirmation. The remembered Memory address is separate. Without browser storage, guest progress lasts for this visit only. For a connected story, **Sync → Disconnect** returns to the guest copy. **Erase saved story** removes the account save across both districts on all devices after confirmation. See [the sync controls](../src/harbour/storySync.ts). Only public news can pass between residents through gossip. See [the resident and dialogue API](../vendor/opencompanion-harbour/README.md), `packages/harbour/src/life.node.test.ts` in companion-avatar and [the host tests](../test/harbour.play.test.ts).
 
 ## Follow a neighbour’s plans
 
@@ -60,7 +87,7 @@ node scripts/quay-plans-qa.mjs test/qa/dist/quay --webkit
 
 The consumer links the extracted `@opencompanion/harbour` package under `vendor/` through pnpm. Its [licence](../vendor/opencompanion-harbour/LICENSE) is PolyForm Noncommercial 1.0.0. The [third-party notices](../public/opencompanion/CREDITS.txt) travel with the assets. The library shares the host’s Three.js instance. CI-Virtual-Home needs no separate avatar checkout at runtime.
 
-Build a replacement in companion-avatar from the package source on `codex/export-harbour` at `e25b33a1`.
+For a replacement, start from [the OpenCompanion Harbour export](https://github.com/companionintelligence/companion-avatar/tree/c048573ab6c79eca6587304e655e577517359be4/packages/harbour). Check its exported API against [the linked declarations](../vendor/opencompanion-harbour/dist/index.d.ts) and record the source revision you build. Review any changed assets, licence notices and save compatibility before updating the host.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -81,6 +108,29 @@ pnpm test
 pnpm build
 ```
 
+### Check browser requests with a simulated provider
+
+After `pnpm build`, run the [provider walkthrough](../scripts/quay-provider-qa.mjs) against your local build. It intercepts browser requests and uses disposable guest profiles. It checks the village on desktop with the Ollama format and the port on a touch viewport with the compatible gateway format.
+
+```sh
+pnpm exec playwright install chromium webkit
+node scripts/quay-provider-qa.mjs dist
+node scripts/quay-provider-qa.mjs dist --webkit
+```
+
+### Exercise an installed Ollama model
+
+The [local model check](../scripts/quay-ollama-qa.mjs) makes real requests to Ollama on this computer. Choose an installed local tag from `ollama list`. Run one command per model you want to check, from `webgpu/`.
+
+```sh
+QUAY_OLLAMA_MODEL=gemma3:1b node scripts/quay-ollama-qa.mjs
+QUAY_OLLAMA_MODEL=qwen3.5:4b node scripts/quay-ollama-qa.mjs --native
+```
+
+The first command asks all six residents an authored work question over both `/api/chat` and `/v1/chat/completions` on `127.0.0.1:11434`. Expect 12 usable responses. The second command checks six native replies, useful when a reasoning model exhausts the compatibility endpoint’s token budget. The script checks format and length. Review the content separately in the browser. Node cannot establish browser origin access, XR support or Memory handoff. Use the [provider setup](VISITOR-AI.md) and [device checklist](CHECKLIST.md) for those checks.
+
+### Walk through the districts
+
 With a running local server and Playwright Chromium installed, run the interactive checks against fresh browser contexts.
 
 ```sh
@@ -89,4 +139,4 @@ node scripts/harbour-qa.mjs http://127.0.0.1:5199/tour village tablet
 QUAY_CHAT=1 node scripts/harbour-qa.mjs http://127.0.0.1:5199/tour village desktop
 ```
 
-The third invocation requires the Ollama option above. Set `QUAY_PICTURES` to a directory to keep screenshots. The script also accepts `QUAY_CHROME_FLAGS` to select an available graphics backend.
+The third invocation requires the developer bridge. Start it with `HARBOUR_MODEL=gemma3:1b pnpm dev --host 127.0.0.1` using an installed model. Set `QUAY_PICTURES` to a directory to keep screenshots. The script also accepts `QUAY_CHROME_FLAGS` to select an available graphics backend.

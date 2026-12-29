@@ -1,5 +1,6 @@
 import { button, h, icon, link, type Child } from '../ui/dom';
-import { against, type AppMark, type Beat, type Example, type Links, type Person, type Place, type Story } from './story';
+import { accessCard } from './access';
+import { against, type AccessGuide, type AppMark, type Beat, type Example, type Links, type Person, type Place, type Story } from './story';
 
 /** Logos and other pictures of the site are named from its root, where this page is as well. */
 const logo = (app: AppMark): Child => app.logo && h('img', { class: 'app-logo', src: app.logo, alt: `${app.name} logo`, width: 32, height: 32, decoding: 'async' });
@@ -21,27 +22,29 @@ function appLine({ apps = [], against: services }: Beat): Child {
 function exampleOf(example: Example, links: Links, asked: boolean): HTMLElement {
   const { app, hook, action, outcome, tip, privacy, license, legacy } = example, result = h('div', { class: 'example-result', role: 'status' });
   const facts = h('details', { class: 'example-facts' }, h('summary', null, 'Privacy and costs'), h('p', null, privacy), h('p', null, 'Free on Hub. Hardware, hosting, licenses and connected services can cost extra.'), license && h('p', null, `License: ${license}`), legacy && h('p', null, 'Legacy listing. See OpenCode for new installs.'));
-  const store = link(`${links.store}/${app.id}`, `${app.name} on Companion Hub`, { class: 'more-link', icon: 'out' });
+  const store = link(`${links.store}/${app.id}`, `${app.name} on Companion Hub`, { class: 'more-link', icon: 'out', rel: 'noopener noreferrer' });
   if (!asked) return h('div', { class: 'example' }, store, facts);
   const go = h('button', { type: 'button', class: 'btn', on: { click: () => { result.replaceChildren(h('p', null, outcome), ...(tip ? [h('p', { class: 'hint' }, tip)] : [])); go.hidden = true; } } }, h('span', null, action));
   return h('div', { class: 'example' }, h('p', { class: 'example-head' }, logo(app), h('span', null, h('b', null, app.name), example.against && `, ${against(example.against)}`)), h('p', { class: 'example-hook' }, hook), go, result, store, facts);
 }
 
-export interface StopActions { links: Links; /** Opens what there is to try. */ activity(): void; /** Extra reading was opened or closed. */ more(open: boolean): void }
+export interface StopActions { links: Links; access?: AccessGuide; /** Opens what there is to try. */ activity(): void; /** Extra reading was opened or closed. */ more(open: boolean): void }
 
 /** The words of one stop. */
 export function stopCard(story: Story, beat: Beat, actions: StopActions): HTMLElement {
   const chapter = story.chapters.find((c) => c.id === beat.chapter), person = story.people?.find((p) => p.id === beat.person), { more, examples = [] } = beat;
+  const access = accessCard(actions.access, story, beat), expand = access ? 'Apps & privacy' : 'More';
   const extra: Child[] = [
+    access,
     more?.before && h('div', { class: 'pair' }, h('p', null, h('b', null, 'Rented before'), more.before), more.after && h('p', null, h('b', null, 'On the Core now'), more.after)), !more?.before && more?.after && paragraph(more.after),
     more?.steps && h('ol', { class: 'steps' }, ...more.steps.map((s) => h('li', null, s))), paragraph(more?.fact, 'hint'),
     ...examples.map((e) => exampleOf(e, actions.links, e.hook !== beat.title)),
   ].filter(Boolean) as Child[];
-  const body = h('div', { class: 'more-body', id: `more-${beat.id}`, hidden: true }, ...extra), label = h('span', null, 'More');
+  const body = h('div', { class: 'more-body', id: `more-${beat.id}`, hidden: true }, ...extra), label = h('span', null, expand);
   const toggle = h('button', { type: 'button', class: 'more-toggle', 'aria-expanded': 'false', 'aria-controls': body.id, on: { click: () => {
     body.hidden = !body.hidden;
     toggle.setAttribute('aria-expanded', String(!body.hidden));
-    label.textContent = body.hidden ? 'More' : 'Less';
+    label.textContent = body.hidden ? expand : 'Less';
     // In a card that cannot grow any more, what was opened comes up to be read.
     const area = toggle.closest('.card-scroll');
     if (area && !body.hidden && area.scrollHeight > area.clientHeight) area.scrollTo({ top: area.scrollTop + toggle.getBoundingClientRect().top - area.getBoundingClientRect().top - 32, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

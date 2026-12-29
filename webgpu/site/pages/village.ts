@@ -4,7 +4,9 @@ import { html, type Html } from '../html.ts';
 import { closing, pageLd, titleOf, type Page } from '../components/layout.ts';
 import { festivalAt, villageMap } from '../components/lantern.ts';
 import { icon } from '../components/icons.ts';
-import { button, fictional, homeAlt, homePicture } from '../components/ui.ts';
+import { appLink, button, fictional, homeAlt, homePicture } from '../components/ui.ts';
+import { jobs } from '../../src/harbour/uncloud.ts';
+import { claim } from '../data/claims.ts';
 import { officePicture } from '../components/office.ts';
 import { homeById } from '../data/homes.ts';
 import { actOf } from '../data/acts.ts';
@@ -50,7 +52,7 @@ function portrait(ctx:Ctx, id:keyof typeof callers):Html {
   return html`<img src="${at(ctx,'quay/'+id+'.webp')}" width="480" height="480" loading="lazy" decoding="async" alt="">`;
 }
 function castCard(ctx:Ctx, id:keyof typeof callers):Html {
-  const [name,place] = callers[id], person = personas[id];
+  const [name,place] = callers[id], person = personas[id], job = jobs[id];
   return html`<li>
     <div class="quay-portrait"><div><p class="eyebrow">${place}</p><h3>${name}</h3><p>${person.role}</p></div>${portrait(ctx,id)}</div>
     <blockquote>“${person.quote}”</blockquote>
@@ -60,6 +62,11 @@ function castCard(ctx:Ctx, id:keyof typeof callers):Html {
       ${button(visit(ctx,id),'Visit '+name,{look:'link'})}
     </div>
     <span class="quay-voice-note" role="status"></span>
+    <div class="quay-job">
+      <div>${appLink(ctx,job.slug,job.app,'quay-app')}<span>Compare with ${job.service}</span></div>
+      <p>${job.request}</p>
+      ${button(at(ctx,'tour?harbour=village#uncloud-'+id),job.task,{icon:'cube',small:true})}
+    </div>
   </li>`;
 }
 const tools = [
@@ -78,7 +85,7 @@ export function villagePage(ctx:Ctx):Page {
       <p class="eyebrow">The last ferry festival</p>
       <h1 class="display" id="quay-name">${name}</h1>
       <p class="quay-pitch">The whole village is waiting for the light on the pier. Grandad’s lantern is missing.</p>
-      <p>Should Nell ask the family first or tell the whole quay? Follow the clues from the market to an outdoor cinema in this village by Companion Intelligence.</p>
+      <p>Follow the clues with six neighbours. Help them use open software and decide which details to give a personal AI.</p>
       <div class="actions">${button(festivalAt(ctx),'Join Nell in 3D',{icon:'cube'})}${button(at(ctx,'tour?harbour=village'),'Explore the harbour',{look:'link'})}</div>
       <a class="quay-sampler" href="#neighbours"><span>${residents.slice(0,3).map(id=>portrait(ctx,id))}</span>Hear the neighbours</a>
       ${fictional()}
@@ -107,12 +114,13 @@ export function villagePage(ctx:Ctx):Page {
     <button type="button" data-close>Back to the guide</button></div>
   </dialog>
   <section class="quay-cast section" aria-labelledby="cast-title" id="neighbours"><div class="wrap">
-    <p class="eyebrow">Voices of Lantern Quay</p>
-    <h2 id="cast-title" class="title">Who would you like to meet?</h2>
-    <p class="lede">Listen to a neighbour, then visit their workplace in 3D. Join two friends in conversation and choose how their story ends.</p>
+    <p class="eyebrow">${claim('signoff')}</p>
+    <h2 id="cast-title" class="title">What would you let an agent read?</h2>
+    <p class="lede">Pick a neighbour and try their task in 3D. Compare two drafts using fictional details. You can try both without connecting an account or opening your files.</p>
+    <div class="actions">${button(links.alternatives,'Compare open alternatives',{look:'link'})}</div>
     <p class="quay-note">The voices are synthetic. For spoken chat replies, select <strong>Play voice</strong> to download a voice pack from OpenCompanion. Your device reads the reply aloud. Each scene has captions. You can forget a choice in the resident’s Memories.</p>
     <ul>${residents.map(id=>castCard(ctx,id))}</ul>
-    <p class="quay-note">Written replies are available by default. Choose <strong>Use live AI</strong> to send your question, that neighbour’s notes, recent chat and story context to OpenCompanion. You can disconnect at any time.</p>
+    <p class="quay-note">Written replies are available by default. In a chat, <strong>Choose my AI</strong> connects to your Ollama model or a compatible gateway. It gets the current question and a public character description. <strong>Use live AI</strong> sends your question, that neighbour’s notes, recent chat and story context to OpenCompanion. Check your provider’s settings before sharing personal details.</p>
   </div></section>
   <section class="quay-tools section" aria-labelledby="tools-title"><div class="wrap">
     <p class="eyebrow">Companion Intelligence</p>
