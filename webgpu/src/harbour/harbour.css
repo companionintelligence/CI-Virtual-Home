@@ -524,3 +524,20 @@ body:has([data-photo]) .quay {
 }
 .quay .quay-actions button:is([data-act='draft'],[data-act^='scope:']):hover { background:#2f615a; }
 .quay .quay-actions button[data-act='provider-off'] { color:#a0f0cf; border-color:#8bdfc2; }
+.quay .quay-actions button:is([data-act='recap'],[data-act='hub-menu']) {
+  border-color:#8bdfc2; color:#b8f6e1;
+}
+.quay.quay-confirm .quay-actions button { min-height:44px; }
+.quay.quay-confirm .quay-actions button:is([data-act^='recap-send:'],[data-act^='hub-allow:']) {
+  background:var(--sun); color:#14272b; font-weight:650;
+}
+.quay.quay-confirm p { padding-left:12px; border-left:2px solid #8bdfc2; color:var(--paper); }
+
+.quay.quay-review p small { display:block; margin-top:12px; color:var(--muted); font-size:13px; }
+.quay.quay-review p span { white-space:pre-wrap; unicode-bidi:plaintext; }
+.quay.quay-review .quay-actions [data-act^='recap-send:'] { flex-basis:54%; }
+@media (max-width:767px) and (orientation:portrait) {
+  .quay.quay-review.conversation:not(.compact) {
+    max-height:min(66dvh, calc(100dvh - 244px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  }
+}

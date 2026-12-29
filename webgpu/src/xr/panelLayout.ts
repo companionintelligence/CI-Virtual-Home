@@ -3,6 +3,8 @@ export interface PanelItem { id: string; label: string; /** It is on, or the cur
 export interface PanelRow { title?: string; items: readonly PanelItem[] }
 /** What a headset shows of the page's controls. */
 export interface PanelContent {
+  /** The keyboard uses the space normally reserved for movement and scale. */
+  typing?: boolean;
   title: string;
   rows: readonly PanelRow[];
   /** Words to read along, such as those of a story. */

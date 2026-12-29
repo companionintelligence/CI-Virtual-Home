@@ -8,9 +8,19 @@ Try the [village example on your development server](http://localhost:5199/tour?
 2. For a cross-device story, connect **Sync** on the published site first. This is optional. A guest can use a model without signing in.
 3. Choose **People → Rose → Choose my AI**. Select a chat format. Enter the full endpoint and model. Check the destination, then select **Use for this visit**. Setup makes no request. It selects the same provider for the six neighbours in this document.
 4. Use **Try Immich with Rose**, pick a scope and read the proposed request. **Send example to my AI** makes a real request. Compare the result with the written draft. No poster is published and no Immich account is connected.
-5. **Talk to Rose** and ask a question. A successful chat goes into the current story. Use **Disconnect my AI** to stop using the provider. Configure before entering XR. In XR use the same prepared questions and example choices.
+5. **Talk to Rose** and ask a question. A successful chat goes into the current story. Use **Disconnect my AI** to stop using the provider. Configure before entering XR. In XR choose **Write** to type with the controllers or use a prepared question. Read the preview with **Read on** before sending a Memory excerpt.
 
 A model can be wrong. The world handles movement, branches, access and consent in code. Model text cannot approve a connection, access another file, send a message or operate the village lights.
+
+## Follow a conversation
+
+Tell Rose “Our sail is teal.” Then ask “What colour was our sail?” If there is an eligible exchange, the village offers a preview. You can also type any question and select **Continue with Memory** before sending. Leave the field empty for a question written for that resident.
+
+- **Change excerpt** cycles through that resident’s recent exchanges and festival decisions, ranked locally by topic. Review the relationship label, excerpt, model and destination. Long excerpts end in an ellipsis. The question stays intact.
+- **Send once** shares just that selection with the question. **Ask without Memory** sends the question alone with the usual public profile. **Cancel** restores a typed question without making a request. A follow-up needs a fresh decision. A reply can still repeat a shared detail in the story.
+- Ask Rose “How much does Immich cost?” or select **Ask about Immich**. Review the proposed action. **Allow once** reads a dated public snapshot on Homes. **Deny** continues the conversation without a read. Ask about privacy, alternatives or setup for another permission decision. A resident can point you to a neighbour for a different app.
+
+See [excerpt selection](../test/quayRecap.test.ts), [Hub questions](../test/quayHubConversation.test.ts), [headset controls](../test/quayKeyboard.test.ts) and the [provider walkthrough](../scripts/quay-provider-qa.mjs).
 
 ## Where each interaction goes
 
@@ -20,6 +30,8 @@ A model can be wrong. The world handles movement, branches, access and consent i
 | Harbour task before sending | Browser only. Two authored choices per resident. | Leaving the example discards the selection. |
 | Send example to my AI | Selected endpoint gets the name, role, instructions, selected task and visible fictional input. It also gets the model settings and any gateway token. | Draft appears in the panel. Homes keeps it out of chat and Memory. The provider can retain requests. |
 | Ordinary chat with my AI | Selected endpoint gets the current question, public persona, occupation and story background. Saved notes, history, relationship and Memory grants stay out of this request. | Successful turns follow normal guest or connected storage. Subsequent hosted AI may see recent chat. |
+| Continue with Memory | Only **Send once** adds one reviewed chat or festival decision and the relationship label to this question. It never sends a Memory grant. | The story stores the question and reply. The provider can keep what it received. |
+| Ask about an app | A local matcher proposes a single catalog read for this resident. Only the confirmation button can allow that read. | No model request or saved permission. The lookup and result stay out of chat and Memory. |
 | Notes and recall | Use **Memories** for sensitive notes. Recognised note and recall commands use the local dialogue path. Free text can still include personal information. | Saved in this browser for a guest, or in the connected story. |
 | Use live AI | Separate hosted OpenCompanion mode. Includes recent notes, chat and context for this resident. | Opt in separately. Switching providers disables hosted mode. |
 | Use local AI | Developer-only same-origin bridge with `HARBOUR_MODEL`. Can include resident memories. | See [the developer bridge](HARBOUR.md) before enabling. |
@@ -43,10 +55,22 @@ sequenceDiagram
         AI-->>UI: Text for the panel
     else Ask a chat question
         Visitor->>UI: Send current question
-        UI->>AI: Public persona and one question
+        alt Follow-up with a selected excerpt
+            UI-->>Visitor: Preview destination, question and excerpt
+            Visitor->>UI: Send once
+            UI->>AI: Public profile, question and approved excerpt
+        else Ordinary turn or ask without Memory
+            UI->>AI: Public profile and question
+        end
         AI-->>UI: Resident reply
         opt Same story and active request
             UI->>Save: Record successful chat turn
+        end
+    else Ask about an app
+        UI-->>Visitor: Request one public lookup
+        opt Allow once
+            UI->>UI: Read one snapshot from Homes
+            UI-->>Visitor: Show dated result
         end
     else Cancel or change account
         UI->>UI: Abort and ignore late text
@@ -100,7 +124,7 @@ Use an HTTPS endpoint ending in `/chat/completions` that accepts the OpenAI-comp
 | Browser access | Permit the exact site origin, OPTIONS preflight and POST with Content-Type and optional Authorization. No cookies or redirects. No credentials or query string in the URL. |
 | Request | Two messages, system and user. Non-streaming. The browser sends the optional token as a bearer credential to the chosen endpoint. |
 | Response | JSON with `message.content` or `choices[0].message.content` for the selected format. Text only. |
-| Limits | 384-character question, 64 KiB response body and up to 384 displayed characters. The deadline is 30 seconds, extended to 90 seconds for a local model when the window is local or the browser confirms loopback access. A failed request never retries automatically. See [timeout tests](../test/quayVisitorAI.test.ts). |
+| Limits | 384 characters for the question and any quoted excerpt together, 64 KiB response body and up to 384 displayed characters. The deadline is 30 seconds, extended to 90 seconds for a local model when the window is local or the browser confirms loopback access. A failed request never retries automatically. See [timeout tests](../test/quayVisitorAI.test.ts). |
 | Troubleshooting | For a 401 or 403 check the token, origin and preflight. For empty reasoning replies use native Ollama or a concise chat model. If the browser times out and the local server saw no request, check the site’s local network permission. A browser can load the Ollama landing page while preventing a different site from sending a chat. If the request reached the server, warm up the model or select a smaller one. |
 | Review a draft | Compare the reply with the visible brief. Small models can invent details or get quantities wrong. A draft never performs an action. The [prompt tests](../test/quayVisitorAI.test.ts) check what leaves the browser, and the [walkthrough](../scripts/quay-provider-qa.mjs) checks the reminder and storage boundary. |
 

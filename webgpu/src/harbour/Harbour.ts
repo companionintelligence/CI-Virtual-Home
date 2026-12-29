@@ -18,6 +18,9 @@ import type { Bookmark, QuayStorage } from './checkpoint';
 import { tabGrant } from './memoryLink';
 import { isWorkFact, visits } from './villageLife';
 import { draftPrompt, draftWarning, jobs, type Scope } from './uncloud';
+import { excerpts, followUp, nextQuestion, pastChats, type Excerpt } from './recap';
+import { hubConversation, hubQuestions } from './hubConversation';
+import { QuayKeyboard } from '../xr/quayKeyboard';
 import { hubActions, HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
 import { isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
@@ -131,6 +134,15 @@ export class Harbour {
   private setup?: HTMLFormElement;
   private scope?: Scope;
   private readonly hub = new HubTools();
+  private readonly keyboard = new QuayKeyboard();
+  private askingHub = false;
+  private invitation?: { invitation: string; lead: string };
+  private review?: {
+    id: Resident; provider: VisitorAI; ticket: string; question: string; draft: string;
+    options: Excerpt[]; index: number; revision: number;
+  };
+  private reviewNumber = 0;
+  private get reviewing() { return !!this.review || this.askingHub || !!this.hub.current; }
   private answered = false;
   private sending?: AbortController;
   private editing?: string;
@@ -209,7 +221,7 @@ export class Harbour {
     this.editor.onsubmit = (e) => {
       e.preventDefault();
       const text = this.field.value.trim();
-      if (!text || this.sending || this.sync.locked) return;
+      if (!text || this.sending || this.sync.locked || this.reviewing || this.duet) return;
       this.field.value = '';
       if (this.tab === 'Memory') {
         if (this.editing) this.actors.life.correct(this.selected, this.editing, text);
@@ -217,7 +229,7 @@ export class Harbour {
         this.editing = undefined;
         this.output.textContent = '';
         this.draw();
-      } else void this.ask(text, true);
+      } else if (this.tab === 'Talk') void this.ask(text, true);
     };
     this.output.setAttribute('aria-live', 'polite');
     this.voiceStatus.setAttribute('role', 'status');
@@ -408,6 +420,7 @@ export class Harbour {
     const active = this.session.view.mode === 'whole' && !this.session.immersive;
     this.root.visible = this.session.view.mode === 'whole';
     this.card.hidden = !active;
+    if (!this.session.immersive) this.keyboard.close();
     if (!this.root.visible && this.voices && this.voiceStatus.textContent) this.speech.stop();
     if (!this.root.visible) {
       this.pauseDuet();
@@ -482,8 +495,14 @@ export class Harbour {
         : a.life.greet(id, a.hour, a.people.get(id)?.place)
     );
   }
-  private show(tab: Tab) {
+  private endReview() {
     this.hub.cancel();
+    this.review = this.invitation = undefined;
+    this.askingHub = false;
+    this.keyboard.close();
+  }
+  private show(tab: Tab) {
+    this.endReview();
     this.watching = undefined;
     this.sync.cancelPrompt();
     this.dismissSetup();
@@ -536,8 +555,8 @@ export class Harbour {
     this.head.setAttribute('aria-expanded', String(!value));
     this.card.classList.toggle('compact', value);
     if (value) {
-      if (this.hub.current) {
-        this.hub.cancel();
+      if (this.reviewing || this.keyboard.active) {
+        this.endReview();
         this.draw();
       }
       this.pauseDuet();
@@ -591,8 +610,63 @@ export class Harbour {
       this.previousLine +
       (source ? '  ·  ' + source : '');
   }
+  private clearReply() {
+    this.asked = '';
+    this.speech.stop();
+    this.actors.stopSpeaking();
+    this.lastReply = undefined;
+    this.previousLine = '';
+    this.output.textContent = '';
+    this.answered = false;
+    this.card.scrollTop = 0;
+  }
+  private askHub(text: string) {
+    const offer = hubConversation(this.selected, text);
+    if (!offer) return false;
+    this.clearReply();
+    if ('answer' in offer) {
+      this.asked = text;
+      this.say(this.selected, offer.answer, 'On device');
+    } else {
+      this.invitation = offer;
+      this.hub.request(this.selected, offer.tool);
+      if (this.voices && !document.hidden) void this.speech.speak(this.selected, offer.invitation);
+      else this.actors.speak(this.selected, offer.invitation);
+    }
+    this.draw();
+    return true;
+  }
+  private reviewChat(draft: string) {
+    const id = this.selected, provider = this.provider, life = this.actors.life;
+    if (!provider || this.tab !== 'Talk' || this.reviewing || this.duet || this.sending ||
+        this.sync.stale || this.sync.locked) return;
+    const question = draft || nextQuestion[id];
+    this.clearReply();
+    if (isNotebookQuestion(question) || isWorkFact(id, question)) {
+      this.field.value = draft;
+      this.output.textContent = 'This question stays in the village. Choose Send to ask it here.';
+    } else if (this.askHub(question)) {
+      this.field.value = '';
+      return;
+    } else {
+      const options = excerpts(life, id, this.trail.recall(id), question);
+      if (options.length) {
+        this.field.value = '';
+        this.review = { id, question, draft, provider, options, index: 0,
+          ticket: String(++this.reviewNumber), revision: life.revision };
+      } else {
+        this.field.value = draft;
+        this.output.textContent = 'No excerpt fits. Try a shorter question or start a new conversation.';
+      }
+    }
+    this.draw();
+  }
   private async ask(text: string, typed = false) {
-    if (this.sending || this.sync.locked) return;
+    if (this.sending || this.sync.locked || this.reviewing || this.duet || this.tab !== 'Talk') return;
+    if (typed && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) {
+      if (this.askHub(text)) return;
+      if (this.provider && followUp(text) && this.hasRecap()) return this.reviewChat(text);
+    }
     if (this.provider && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) return this.askProvider(text, false, typed);
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
@@ -650,6 +724,8 @@ export class Harbour {
     }
   }
   private disconnectProvider() {
+    this.review = undefined;
+    this.keyboard.close();
     this.provider?.disconnect?.();
     this.provider = undefined;
   }
@@ -687,7 +763,7 @@ export class Harbour {
   }
   // Only an explicit button can send a sample brief. A sample response stays
   // in this panel, while an ordinary conversation follows normal story sync.
-  private async askProvider(text: string, sample: boolean, typed = false) {
+  private async askProvider(text: string, sample: boolean, typed = false, excerpt?: string) {
     const provider = this.provider;
     if (!provider || this.sync.locked || this.sync.stale || this.sending) return;
     const id = this.selected, life = this.actors.life, revision = life.revision;
@@ -701,7 +777,7 @@ export class Harbour {
     this.card.scrollTop = 0;
     this.draw();
     try {
-      const reply = sample ? await provider.draft(id, text, controller.signal) : await provider.ask(id, text, controller.signal);
+      const reply = sample ? await provider.draft(id, text, controller.signal) : await provider.ask(id, text, controller.signal, excerpt);
       if (controller.signal.aborted || this.provider !== provider || this.sync.stale) return;
       if (life !== this.actors.life || life.revision !== revision) {
         this.output.textContent = 'The story changed. Ask again to continue.';
@@ -719,7 +795,7 @@ export class Harbour {
         life.recordTurn(id, text, reply);
         life.connectWith(id);
         this.markConversation(id);
-        this.say(id, reply, provider.label);
+        this.say(id, reply, provider.label + (excerpt ? ' · Memory used once' : ''));
       }
     } catch (error) {
       if (!controller.signal.aborted) {
@@ -752,6 +828,10 @@ export class Harbour {
     if (bounds.bottom > bottom || bounds.top < top)
       this.card.scrollTop += Math.min(bounds.top - top, Math.max(0, bounds.bottom - bottom));
   }
+  private hasRecap() {
+    return this.trail.recall(this.selected).length > 0 ||
+      pastChats(this.actors.life, this.selected).length > 0;
+  }
   private draw() {
     if (this.disposed) return;
     const a = this.actors,
@@ -776,7 +856,7 @@ export class Harbour {
         line = this.sync.stale ? 'Check your save in Sync first.' : 'Set up your model in the browser before entering XR.';
       } else {
         line = 'Use a model on this device or a trusted gateway for all six neighbours. Allow this site on your server.\n' +
-          'Each request sends your question and a public character description. Notes and past chats stay out. Your provider may keep requests or charge for them.\n' +
+          'Your AI receives your question and a public character profile. You can review and share one chat or festival choice per turn. Notes stay out. Your provider may keep requests or charge for them.\n' +
           'Chat saves to your story, including Memory if connected. Later, hosted AI can see recent chat. Reload to clear these settings.';
         if (canPair()) {
           line += '\nIf you launched this tab from the local Ollama window, pair below instead of filling in the form.';
@@ -794,23 +874,43 @@ export class Harbour {
         }
       }
       add('tab:Talk', 'Back to chat');
-    } else if (this.tab === 'Uncloud' && this.hub.current) {
+    } else if (this.tab === 'Talk' && this.review) {
+      const { provider, question, options, index, ticket } = this.review;
+      const excerpt = options[index];
+      title = 'Continue with ' + person.name;
+      line = person.name + ' · Can I use this in my reply?\nTo ' + provider.model + ' at ' + new URL(provider.endpoint).host + ' · one turn with the public profile' +
+        '\n\nYour question\n' + question + '\n\n' +
+        (this.sync.store ? 'Companion Memory' : 'Guest story') + ' · ' + excerpt.title + '\n' + excerpt.text +
+        '\n\nThe provider may keep this. Your question and reply save to your story.';
+      add('recap-send:' + ticket, 'Send once');
+      add('recap-cancel', 'Cancel');
+      add('recap-skip', 'Ask without Memory');
+      if (options.length > 1) add('recap-next', 'Change excerpt · ' + (index + 1) + '/' + options.length);
+    } else if (this.tab === 'Talk' && this.askingHub) {
+      title = 'Ask ' + person.name + ' about ' + jobs[this.selected].app;
+      line = 'Pick a question. ' + person.name + ' will ask before looking anything up.';
+      hubQuestions(this.selected).forEach((item, i) => add('hub-question:' + i, item.label));
+      add('hub-close', 'Back to chat');
+    } else if ((this.tab === 'Uncloud' || this.tab === 'Talk') && this.hub.current) {
       const request = this.hub.current;
       const job = jobs[request.resident];
       title = request.action.title;
       if (request.phase === 'confirm') {
         const target = request.action.tool === 'alternatives' ? job.service + ' alongside ' + job.app : job.app;
-        line = 'Let ' + person.name + ' ' + request.action.ask + ' ' + target +
-          '?\n\nOne lookup in the public Hub snapshot on Homes. No account, private files, chat or AI model involved.';
+        line = (this.invitation ? person.name + ' · ' + this.invitation.invitation :
+          'Let ' + person.name + ' ' + request.action.ask + ' ' + target + '?') +
+          '\n\nOne lookup in the public Hub snapshot on Homes. No account, private files, chat or AI model involved.';
         add('hub-allow:' + request.ticket, 'Allow once');
         add('hub-close', 'Deny');
       } else if (request.phase === 'reading') {
         line = 'Reading the Hub snapshot…';
         add('hub-close', 'Cancel');
       } else {
-        line = request.phase === 'done' ? request.result.summary :
+        line = request.phase === 'done' ?
+          (this.invitation ? person.name + ' · ' + this.invitation.lead + '\n\n' : '') + request.result.summary :
           'Couldn’t read this snapshot. Go back to ask again.';
-        add('hub-close', 'Back to the example');
+        add('hub-close', this.invitation ? 'Back to chat' : 'Back to the example');
+        if (this.invitation && request.phase === 'done') add('hub-menu', 'Ask another question');
       }
     } else if (this.tab === 'Uncloud') {
       const job = jobs[this.selected];
@@ -1017,7 +1117,8 @@ export class Harbour {
         line += '\nLive AI is paused. Open Sync to check your save.';
       } else if (this.provider) {
         line += '\n' + this.provider.label + ' · ' + this.provider.model + ' at ' + new URL(this.provider.endpoint).host +
-          '\nSends this question and a public character profile. Chat saves to your story.';
+          '\nOnly this question and a public profile unless you approve an excerpt. Chat saves to your story.';
+        if (!this.sending && this.hasRecap()) list.unshift(action('recap', 'Continue with Memory'));
         add('provider-off', 'Disconnect my AI');
       } else if (this.hosted) {
         line +=
@@ -1029,6 +1130,7 @@ export class Harbour {
       }
       if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');
       if (!this.sending) {
+        add('hub-menu', 'Ask about ' + jobs[this.selected].app);
         add('work-question', visit.ask);
         if (!a.exchange) {
           add('plan', projects[this.selected].title);
@@ -1086,6 +1188,8 @@ export class Harbour {
     else if (!this.sync.address.isConnected) this.controls.before(this.sync.address);
     this.syncStatus();
     this.title = title;
+    if (this.reviewing && this.line !== line) this.caption.setAttribute('aria-live', 'polite');
+    if (!this.reviewing) this.caption.removeAttribute('aria-live');
     this.line = line;
     // Loading an avatar or advancing a handoff refreshes the caption. Keep
     // the actual touch targets attached between pointer down and release.
@@ -1098,7 +1202,17 @@ export class Harbour {
     this.time.textContent = clock(a.hour);
     this.heading.textContent = title;
     this.caption.textContent = line;
-    this.caption.classList.toggle('quay-brief', this.tab === 'Uncloud');
+    this.caption.classList.toggle('quay-brief', this.tab === 'Uncloud' || this.reviewing);
+    this.card.classList.toggle('quay-confirm', this.reviewing);
+    this.card.classList.toggle('quay-review', !!this.review);
+    if (this.review) {
+      this.caption.replaceChildren();
+      for (const block of line.split('\n\n')) {
+        const [label, ...value] = block.split('\n');
+        if (value.length) this.caption.append(element('strong', label), element('span', value.join('\n')));
+        else this.caption.append(element('small', label));
+      }
+    }
     if (this.tab === 'Uncloud' && this.scope !== undefined && !this.hub.current) {
       // Give the same script that XR reads aloud visible section labels.
       this.caption.replaceChildren();
@@ -1115,7 +1229,7 @@ export class Harbour {
     const watching = this.tab === 'Plan' && this.watching === this.selected && a.work?.plan.id === this.selected;
     this.progress.hidden = !watching && (!a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place));
     this.progress.setAttribute('aria-label', watching ? 'Work progress' : 'Rehearsal progress');
-    this.editor.hidden = !!this.duet || (this.tab !== 'Talk' && this.tab !== 'Memory');
+    this.editor.hidden = this.reviewing || !!this.duet || (this.tab !== 'Talk' && this.tab !== 'Memory');
     this.field.placeholder = this.tab === 'Memory' ? 'Leave a private note' : 'Talk to ' + person.name + '…';
     this.editor.querySelector('button')!.textContent = this.tab === 'Memory' ? 'Save' : 'Send';
     this.editor.querySelector('button')!.disabled = !!this.sending;
@@ -1171,7 +1285,7 @@ export class Harbour {
       }
     }
     const compareFilm = this.tab === 'Village' && this.demo && this.trail.next === 1 && !a.exchange;
-    if (compareFilm || (!this.duet && this.tab === 'Talk' && this.visiting === 'rose')) {
+    if (compareFilm || (!this.duet && !this.reviewing && this.tab === 'Talk' && this.visiting === 'rose')) {
       const print = contactPrint(this.laterFrame);
       const earlier = this.controls.querySelector('[data-act="frame:0"]')!;
       const later = this.controls.querySelector('[data-act="frame:1"]')!;
@@ -1207,7 +1321,7 @@ export class Harbour {
       this.controls.append(links);
       if (!this.sync.store) this.controls.append(note);
     }
-    if (this.tab === 'Talk' && this.visiting === this.selected) {
+    if (this.tab === 'Talk' && !this.reviewing && this.visiting === this.selected) {
       const visit = visits[this.selected];
       const links = element('div', '', 'quay-links');
       const link = element(
@@ -1220,7 +1334,7 @@ export class Harbour {
       links.append(link);
       this.controls.append(links);
     }
-    if (this.tab === 'Uncloud' && (!this.hub.current || this.hub.current.phase === 'done')) {
+    if ((this.tab === 'Uncloud' && !this.hub.current) || this.hub.current?.phase === 'done') {
       const job = jobs[this.selected];
       const links = element('div', '', 'quay-links');
       const apps = this.hub.current?.result.apps ?? [{ id: job.slug, name: job.app }];
@@ -1289,6 +1403,50 @@ export class Harbour {
         a.speak(host, jobs[host].request);
         return;
       }
+      case 'write':
+        if (this.session.immersive && this.canWrite()) this.keyboard.open(this.field.value);
+        return;
+      case 'recap':
+        this.reviewChat(this.field.value.trim());
+        return;
+      case 'recap-next':
+        if (!this.review) return;
+        this.review.index = (this.review.index + 1) % this.review.options.length;
+        this.review.ticket = String(++this.reviewNumber);
+        this.card.scrollTop = 0;
+        break;
+      case 'recap-send':
+      case 'recap-skip':
+      case 'recap-cancel': {
+        const pending = this.review;
+        if (!pending || this.tab !== 'Talk' || this.sending || this.sync.stale ||
+            pending.provider !== this.provider || pending.id !== id ||
+            (key === 'recap-send' && pending.ticket !== value)) return;
+        this.review = undefined;
+        this.card.scrollTop = 0;
+        if (key === 'recap-cancel' || pending.revision !== a.life.revision) {
+          this.field.value = pending.draft;
+          if (key !== 'recap-cancel') this.output.textContent = 'The story changed. Review it again.';
+          break;
+        }
+        void this.askProvider(pending.question, false, true,
+          key === 'recap-send' ? pending.options[pending.index].text : undefined);
+        return;
+      }
+      case 'hub-menu':
+        if (this.tab !== 'Talk' || this.duet || this.review || this.sending) return;
+        this.endReview();
+        this.clearReply();
+        this.askingHub = true;
+        break;
+      case 'hub-question': {
+        if (this.tab !== 'Talk' || !this.askingHub) return;
+        const item = hubQuestions(id)[Number(value)];
+        if (!item) return;
+        this.askingHub = false;
+        this.askHub(item.question);
+        return;
+      }
       case 'hub':
         if (this.tab !== 'Uncloud' || this.sending || this.hub.current) return;
         this.hub.request(id, value);
@@ -1296,16 +1454,26 @@ export class Harbour {
         this.card.scrollTop = 0;
         break;
       case 'hub-allow':
-        if (this.tab !== 'Uncloud' || !this.hub.current) return;
+        if ((this.tab !== 'Uncloud' && this.tab !== 'Talk') || !this.hub.current) return;
         void this.hub.allow(id, value).then(() => {
-          if (this.hub.current?.ticket === value) this.draw();
+          const current = this.hub.current;
+          if (current?.ticket !== value) return;
+          if (this.invitation && current.phase === 'done') {
+            const words = this.invitation.lead + ' ' + current.result.summary;
+            if (this.voices && !document.hidden) void this.speech.speak(id, words);
+            else a.speak(id, words);
+          }
+          this.draw();
         });
         this.card.scrollTop = 0;
         break;
-      case 'hub-close':
-        this.hub.cancel();
-        this.card.scrollTop = 0;
+      case 'hub-close': {
+        const denied = this.invitation && this.hub.current?.phase === 'confirm';
+        this.endReview();
+        this.clearReply();
+        if (denied) this.say(id, 'All right, I’ll leave the Hub closed. Where were we?', 'On device');
         break;
+      }
       case 'scope': {
         if (this.tab !== 'Uncloud' || this.sending || (value !== '0' && value !== '1')) return;
         this.scope = value === '0' ? 0 : 1;
@@ -1661,14 +1829,19 @@ export class Harbour {
     }
     this.draw();
   }
+  private canWrite() {
+    return this.tab === 'Talk' && !this.reviewing && !this.duet && !this.sending && !this.sync.locked;
+  }
   extend(base: PanelContent) {
+    if (this.keyboard.active) return this.keyboard.content(profiles[this.selected].name);
+    const actions = this.canWrite() ? [action('write', 'Write'), ...this.actions] : this.actions;
     return this.xr.content(
       base,
       this.title,
-      this.sync.locked ? this.actions : [...this.actions, ...tabs
+      this.sync.locked ? this.actions : [...actions, ...tabs
         .filter(tab => !this.actions.some(item => item.id === 'tab:' + tab))
         .map(tab => action('tab:' + tab, tab))],
-      this.tab === 'Uncloud' ? this.output.textContent || this.line :
+      this.reviewing ? this.line : this.tab === 'Uncloud' ? this.output.textContent || this.line :
       this.tab !== 'Talk' || this.duet
         ? this.previousLine || this.line
         : (this.provider || this.hosted && !this.server) && !this.answered
@@ -1677,11 +1850,18 @@ export class Harbour {
     );
   }
   press(id: string) {
+    if (this.keyboard.active) {
+      if (this.session.immersive && this.canWrite()) this.keyboard.press(id, text => {
+        this.field.value = '';
+        void this.ask(text, true);
+      });
+      return id.startsWith('quay:');
+    }
     return this.xr.press(id, (act) => this.run(act));
   }
   dispose() {
     this.disposed = true;
-    this.hub.cancel();
+    this.endReview();
     this.dismissSetup();
     this.disconnectProvider();
     this.sync.dispose();
