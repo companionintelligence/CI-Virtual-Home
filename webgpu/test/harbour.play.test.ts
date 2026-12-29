@@ -5,6 +5,8 @@ import { Group, Vector3 } from 'three/webgpu';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { HomeSession } from '../src/app/HomeSession';
 import { Residents } from '../src/harbour/Residents';
+import { planFor, progress } from '../src/harbour/plans';
+import { blankCheckpoint, QuayStorage } from '../src/harbour/checkpoint';
 import { view, type District } from '../src/harbour/layout';
 import { waterfront } from '../src/harbour/waterfront';
 import { Site } from '../src/navigation/Site';
@@ -141,5 +143,60 @@ it.each(['village', 'city'] as const)('plays and remembers the five exchanges on
     actors.dispose();
   }
   expect(unpick).toHaveBeenCalledOnce();
+  expect(room.children).toHaveLength(0);
+}, 60000);
+
+it.each(['village', 'city'] as const)('walks six pairs to the bench and earns progress only after the handoff in %s', async mode => {
+  localCast();
+  const storage = new QuayStorage(blankCheckpoint(), () => {});
+  const plan = waterfront(mode, 2), site = new Site(plan, createGround(plan.ground));
+  site.ways.prepare();
+  const viewer = new Vector3(), room = new Group();
+  const session = { hour: 10, nav: { site, viewer, onPick: () => vi.fn() } } as unknown as HomeSession;
+  const actors = new Residents(session, room, vi.fn(), vi.fn(), vi.fn(), storage);
+  const tick = () => actors.update(0.1);
+  try {
+    await vi.waitFor(() => expect(actors.ready).toBe(6), { timeout: 10000 });
+    // Rose initiates the morning meeting without a visitor nearby.
+    for (let i = 0; i < 85; i++) tick();
+    expect(actors.work?.plan.id).toBe('rose');
+    const old = actors.work!;
+    actors.update(0.1, false);
+    expect(actors.work).toBeUndefined();
+    expect(progress(actors.life, old.plan.id)).toBe(0);
+    for (const id of residents) {
+      const task = actors.arrange(id)!;
+      const phases = new Set<string>();
+      const { place, partner } = task.plan;
+      expect(task.pair).toEqual([id, partner]);
+      const [x, y, z] = view(place);
+      viewer.set(x, y + EYE, z);
+      let held = false;
+      for (let frame = 0; actors.work && frame < 1200; frame++) {
+        tick();
+        phases.add(task.phase);
+        if (task.phase === 'pass') {
+          held = task.bench.root.getObjectByName('exchange-object')!.children.some(c => c.visible && c.userData.planHost === id);
+          expect(progress(actors.life, id)).toBe(0);
+          expect(task.pair.every(who => !actors.people.get(who)!.walk)).toBe(true);
+        }
+      }
+      expect([...phases], id).toEqual(['Meeting', 'open', 'lift', 'pass', 'pair', 'place', 'close']);
+      expect(held, id).toBe(true);
+      expect(task.seconds).toBe(HANDOFF_SECONDS);
+      expect(progress(actors.life, id)).toBe(1);
+      expect(actors.life.story().step).toBe(0);
+    }
+    const saved = storage.snapshot();
+    actors.arrange('rose');
+    actors.resume(new QuayStorage(blankCheckpoint(), () => {}));
+    expect(actors.work).toBeUndefined();
+    expect(actors.result).toBeUndefined();
+    expect(progress(actors.life, 'rose')).toBe(0);
+    actors.resume(new QuayStorage(saved, () => {}));
+    for (const id of residents) expect(planFor(actors.life, id).count).toBe(1);
+  } finally {
+    actors.dispose();
+  }
   expect(room.children).toHaveLength(0);
 }, 60000);

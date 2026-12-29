@@ -25,6 +25,7 @@ import { Duet, Encounters } from './duets';
 import { ResidentVoice } from './voices';
 import { personas } from './personas';
 import { Residents } from './Residents';
+import { partnerPlan, planFor, projects } from './plans';
 import { stops, view, type District } from './layout';
 import { contactPrint } from './contactPrint';
 import { signage } from './signage';
@@ -42,7 +43,7 @@ const laneNames: Record<Lane, string> = {
 const lane = (id: string): id is Lane => Object.hasOwn(laneNames, id);
 const tabs = ['Story', 'Village', 'People', 'Places', 'Sync'] as const;
 
-type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite' | 'Sync' | 'Uncloud' | 'Provider';
+type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite' | 'Plan' | 'Sync' | 'Uncloud' | 'Provider';
 type Action = { id: string; label: string };
 const phases: Record<string, string> = {
   Meeting: 'Walking to the workbench',
@@ -97,6 +98,7 @@ export class Harbour {
   private entry?: Lane;
   private demo = false;
   private visiting?: Resident;
+  private watching?: Resident;
   private onTrail = false;
   private asked = '';
   private laterFrame = false;
@@ -131,6 +133,7 @@ export class Harbour {
   private wasNear = false;
   private locked: boolean;
   private actions: Action[] = [];
+  private renderedTab?: Tab;
   private disposed = false;
   private lastReply?: { id: Resident; text: string };
   private voiceStatus = element('small', '', 'quay-voice-status');
@@ -163,7 +166,9 @@ export class Harbour {
       (id) => this.select(id),
       () => this.draw(),
       (id, text) => {
-        if (this.tab === 'Story' || this.tab === 'Places') this.say(id, text);
+        if (this.tab === 'Story' || this.tab === 'Places' ||
+            (this.tab === 'Plan' && this.actors.work?.plan.id === this.selected && this.watching === this.selected))
+          this.say(id, text);
       }
     );
     this.bookmark = { district: this.mode, view: 'story', resident: 'rose' };
@@ -418,8 +423,9 @@ export class Harbour {
       this.session.setTime((this.session.hour + 0.5) % 24, false);
     }
     if ((this.tab === 'Sync' || this.tab === 'Provider') && this.immersiveSync !== this.session.immersive) this.draw();
-    if (!this.sync.locked) this.actors.update(delta);
+    if (!this.sync.locked) this.actors.update(delta, !this.sync.stale && this.tab !== 'Sync' && !this.sending);
     if (this.actors.exchange) this.progress.value = this.actors.exchange.seconds / HANDOFF_SECONDS;
+    else if (this.actors.work) this.progress.value = this.actors.work.seconds / HANDOFF_SECONDS;
     const story = this.actors.life.story();
     this.poster.tick(
       this.elapsed,
@@ -441,12 +447,13 @@ export class Harbour {
   private visit(place: Place) {
     const [x, y, z] = stops[place],
       feet = view(place);
-    const closeUp = this.tab === 'Village' || this.visiting !== undefined;
+    const closeUp = this.tab === 'Village' || this.tab === 'Plan' || this.visiting !== undefined;
     const portrait = innerWidth < innerHeight && place !== 'home' && (place !== 'yard' || closeUp);
+    const bench = this.tab === 'Plan' && !portrait && !this.session.immersive;
     void this.session.nav
-      .visit(portrait ? [x, y, feet[2] + 1.45] : feet, [
+      .visit(bench ? [x, y, z + 3.02] : portrait ? [x, y, feet[2] + 1.45] : feet, [
         x,
-        y + (portrait && closeUp ? 1.95 : 1.24),
+        y + (bench ? 1.09 : portrait && closeUp ? 1.95 : 1.24),
         z + 0.4,
       ])
       .then((ok) => {
@@ -472,6 +479,7 @@ export class Harbour {
     );
   }
   private show(tab: Tab) {
+    this.watching = undefined;
     this.sync.cancelPrompt();
     this.dismissSetup();
     this.scope = undefined;
@@ -857,11 +865,39 @@ export class Harbour {
       add('time', 'Advance 4 hours');
       add('clock', this.liveHours ? 'Pause clock' : 'Run clock');
       add('switch', this.mode === 'village' ? 'Visit the port district' : 'Visit the village');
+    } else if (this.tab === 'Plan') {
+      const id = this.selected, project = planFor(a.life, id);
+      const work = a.work?.plan.id === id ? a.work : undefined;
+      title = person.name + ' & ' + profiles[project.partner].name;
+      line = project.title + ' · ' + names[project.place] +
+        '\nWork together · ' + project.count + ' / 3\n' + project.bond;
+      if (this.watching === id && work) {
+        const phase = work.phase;
+        line += phase === 'Meeting' ? '\nOn the way to the bench' :
+          '\nAt work · ' + (phase === 'lift' ? 'Lifting the ' + project.prop : phases[phase]);
+        add('leave-plan', 'Leave plan');
+      } else {
+        if (this.watching === id) {
+          this.watching = undefined;
+          this.output.textContent = this.previousLine = '';
+        }
+        const last = project.steps[project.count - 1]?.[2];
+        const result = a.result?.id === id ? a.result.line : last;
+        if (result) line += '\n' + result;
+        if (!project.done) line += '\n“' + project.step[0] + '”';
+        if (a.exchange) add('tab:Story', 'Return to rehearsal');
+        else if (this.sync.stale) add('tab:Sync', 'Check your save to continue');
+        else add('watch-plan', work ? 'Join them at the bench' : project.done ? 'Watch again' : 'Watch them work');
+      }
+      add('select:' + id, 'Talk to ' + person.name);
+      add('select:' + project.partner, 'Talk to ' + profiles[project.partner].name);
     } else if (this.tab === 'People' || this.tab === 'Invite') {
       title = this.tab === 'People' ? 'Neighbours' : 'Who should join ' + person.name + '?';
       line =
         this.tab === 'People'
-          ? 'Visit a workplace to join a conversation. ' + this.encounters.count + ' / 6 stories heard.'
+          ? (a.work ? profiles[a.work.plan.id].name + ' & ' + profiles[a.work.plan.partner].name +
+            ' · ' + a.work.plan.title : 'Choose a neighbour to see their plans.') +
+            '\n' + this.encounters.count + ' / 6 workplace stories heard.'
           : 'They’ll walk here from their current stop.';
       for (const id of residents) {
         if (this.tab === 'Invite' && this.selected === id) continue;
@@ -922,6 +958,11 @@ export class Harbour {
       if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');
       if (!this.sending) {
         add('work-question', visit.ask);
+        if (!a.exchange) {
+          add('plan', projects[this.selected].title);
+          const joint = partnerPlan(a.life, this.selected);
+          if (joint?.count) add('partner-plan', 'With ' + profiles[joint.id].name + ' · ' + joint.bond);
+        }
         if (a.life.memories(this.selected).some(row => row.kind === 'conversation')) add('read-last', 'Read last chat');
         if (this.choicesWith(this.selected)) add('recall-choices', 'What did we decide?');
         add('clue', 'Ask for a clue');
@@ -974,6 +1015,13 @@ export class Harbour {
     this.syncStatus();
     this.title = title;
     this.line = line;
+    // Loading an avatar or advancing a handoff refreshes the caption. Keep
+    // the actual touch targets attached between pointer down and release.
+    const roster = this.tab === 'People' || this.tab === 'Invite';
+    const retain = (roster || this.tab === 'Plan') && this.renderedTab === this.tab &&
+      this.actions.length === list.length &&
+      list.every(({ id, label }, i) => this.actions[i].id === id && this.actions[i].label === label);
+    this.renderedTab = this.tab;
     this.actions = list;
     this.time.textContent = clock(a.hour);
     this.heading.textContent = title;
@@ -992,7 +1040,9 @@ export class Harbour {
     this.card.classList.toggle('quay-duet', !!this.duet);
     this.card.classList.toggle('festival', this.tab === 'Village');
     this.card.classList.toggle('rehearsing', !!a.exchange && !a.completed && this.tab === 'Story');
-    this.progress.hidden = !a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place);
+    const watching = this.tab === 'Plan' && this.watching === this.selected && a.work?.plan.id === this.selected;
+    this.progress.hidden = !watching && (!a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place));
+    this.progress.setAttribute('aria-label', watching ? 'Work progress' : 'Rehearsal progress');
     this.editor.hidden = !!this.duet || (this.tab !== 'Talk' && this.tab !== 'Memory');
     this.field.placeholder = this.tab === 'Memory' ? 'Leave a private note' : 'Talk to ' + person.name + '…';
     this.editor.querySelector('button')!.textContent = this.tab === 'Memory' ? 'Save' : 'Send';
@@ -1003,22 +1053,34 @@ export class Harbour {
         'aria-pressed',
         String(
           n.textContent === this.tab ||
-            (n.textContent === 'People' && ['Talk', 'Invite', 'Memory', 'Uncloud', 'Provider'].includes(this.tab))
+            (n.textContent === 'People' && ['Talk', 'Invite', 'Memory', 'Plan', 'Uncloud', 'Provider'].includes(this.tab))
         )
       );
     }
     const focused = this.card.querySelector<HTMLButtonElement>('.quay-actions button:focus-visible, .quay-feature button:focus-visible')?.dataset.act;
-    this.feature.replaceChildren();
-    this.controls.replaceChildren(...list.filter(({id}) => id !== 'duet').map(({ id, label }) => button(id, label)));
-    const listen = list.find(item => item.id === 'duet');
-    if (listen) this.feature.append(button(listen.id, listen.label));
+    if (!retain) {
+      this.feature.replaceChildren();
+      this.controls.replaceChildren(...list.filter(({id}) => id !== 'duet').map(({ id, label }) => button(id, label)));
+      const listen = list.find(item => item.id === 'duet');
+      if (listen) this.feature.append(button(listen.id, listen.label));
+    }
+    if (this.tab === 'Plan') {
+      const pair = element('span', '', 'quay-pair');
+      for (const id of [this.selected, personas[this.selected].confidant]) {
+        const photo = element('img', '', 'quay-face');
+        photo.src = './quay/' + id + '.webp';
+        photo.alt = '';
+        pair.append(photo);
+      }
+      this.heading.prepend(pair);
+    }
     if (this.tab === 'Talk' || this.tab === 'Uncloud') {
       const photo = element('img', '', 'quay-face');
       photo.src = './quay/' + (this.duet?.speaker ?? this.selected) + '.webp';
       photo.alt = '';
       this.heading.prepend(photo);
     }
-    if (this.tab === 'People' || this.tab === 'Invite') {
+    if (roster && !retain) {
       for (const id of residents) {
         const choose = this.controls.querySelector('button[data-act$=":' + id + '"]');
         if (!choose) continue;
@@ -1445,6 +1507,30 @@ export class Harbour {
       case 'plans':
         void this.ask('What are your plans for today?');
         break;
+      case 'plan':
+        this.show('Plan');
+        return;
+      case 'partner-plan': {
+        const joint = partnerPlan(a.life, id);
+        if (!joint?.count) return;
+        this.selected = joint.id;
+        this.show('Plan');
+        return;
+      }
+      case 'watch-plan': {
+        if (this.tab !== 'Plan' || this.sync.stale) break;
+        const work = a.arrange(id);
+        if (!work) break;
+        this.watching = id;
+        this.progress.value = work.seconds / HANDOFF_SECONDS;
+        this.output.textContent = this.previousLine = '';
+        this.visit(work.place);
+        break;
+      }
+      case 'leave-plan':
+        if (this.watching === id && a.work?.plan.id === id) a.endWork();
+        this.show('Plan');
+        return;
       case 'reset':
         if (this.sync.store) break;
         if (!this.confirmingReset) {
@@ -1452,6 +1538,7 @@ export class Harbour {
           break;
         }
         a.cancel();
+        a.clearPlans();
         a.life.reset();
         this.trail.clear();
         this.encounters.forget();
@@ -1465,11 +1552,13 @@ export class Harbour {
         this.show(this.encounters.saved && !a.life.temporary ? 'Story' : 'Memory');
         break;
       case 'edit':
+        a.clearPlans();
         this.editing = value;
         this.field.value = a.life.memories(id).find((m) => m.id === value)?.text ?? '';
         this.field.focus();
         break;
       case 'forget':
+        a.clearPlans();
         a.life.forget(id, value);
         this.field.value = '';
         this.editing = undefined;

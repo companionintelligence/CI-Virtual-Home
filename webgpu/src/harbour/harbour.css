@@ -49,6 +49,19 @@ body:has(dialog[open]) .quay {
 .quay button:hover {
   background: #ffffff20;
 }
+.quay .quay-actions button:is([data-act='watch-plan'], [data-act='plan']) {
+  width: 100%;
+  min-height: 44px;
+  color: var(--sun);
+  border-color: #ffda9170;
+  background: #ffda9112;
+  font-weight: 650;
+}
+.quay .quay-actions button[data-act='watch-plan']:hover,
+.quay .quay-actions button[data-act='plan']:hover { background: #ffda912b; }
+.quay .quay-pair { display: inline-flex; vertical-align: middle; margin-right: 10px; }
+.quay .quay-pair .quay-face { width: 32px; height: 32px; margin: 0; border: 2px solid #132d31; }
+.quay .quay-pair .quay-face + .quay-face { margin-left: -8px; }
 .quay button:focus-visible,
 .quay input:focus {
   outline: 2px solid var(--sun);

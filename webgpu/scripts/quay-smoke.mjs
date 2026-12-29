@@ -1,5 +1,6 @@
 // Check the published Lantern Quay with a temporary WebKit guest. No sign-in or model calls.
 // From webgpu, run pnpm exec playwright install webkit and then node scripts/quay-smoke.mjs [desktop|phone].
+// Use QUAY_SOFTWARE=1 on software renderers for lower pixel density and longer waits at the same CSS dimensions.
 import './help.mjs';
 import assert from 'node:assert/strict';
 import { webkit } from 'playwright';
@@ -7,12 +8,14 @@ import { webkit } from 'playwright';
 const [mode = 'desktop'] = process.argv.slice(2);
 assert(['desktop', 'phone'].includes(mode), 'Expected desktop or phone');
 const phone = mode === 'phone';
+const software = process.env.QUAY_SOFTWARE === '1';
 const origin = 'https://homes.ci.computer';
 const people = ['rose', 'liv', 'felix', 'nadia', 'nell', 'hugo'];
 const browser = await webkit.launch();
 try {
   const context = await browser.newContext({
     viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+    deviceScaleFactor: software ? 0.5 : 1,
     hasTouch: phone,
     isMobile: phone,
     serviceWorkers: 'block',
@@ -30,7 +33,7 @@ try {
     return route.continue();
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(20000);
+  page.setDefaultTimeout(software ? 90000 : 20000);
   page.on('pageerror', (e) => errors.push(e.message));
   const panel = page.locator('html[data-live] .quay');
   const button = (id) => panel.locator('[data-act="' + id + '"]').first();
@@ -42,7 +45,7 @@ try {
   };
   const chat = panel.locator('.quay-output');
   const ready = async () => {
-    await panel.waitFor({ timeout: 120000 });
+    await panel.waitFor({ timeout: software ? 180000 : 120000 });
     if (await panel.evaluate((el) => el.classList.contains('compact'))) await press('toggle');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Page overflows');
   };

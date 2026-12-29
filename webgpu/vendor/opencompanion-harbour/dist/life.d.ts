@@ -48,6 +48,8 @@ export declare class HarbourLife {
     greet(id: Resident, hour: number, place?: Place): string;
     memories(id: Resident): Memory[];
     remember(id: Resident, text: string): void;
+    /** Host-authored progress after a verified action. Never pass visitor input. */
+    recordMilestone(id: Resident, text: string, previous?: string): boolean;
     /** An edit supersedes any pending inference and becomes a private note. */
     correct(id: Resident, memoryId: string, replacement: string): void;
     forget(id: Resident, memoryId: string): void;
