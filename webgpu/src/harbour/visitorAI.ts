@@ -16,6 +16,24 @@ export type VisitorAI = {
 
 export { isNotebookQuestion };
 
+// The destination is a property of the current connection, never of a
+// resident's fictional equipment. Keep generic app questions on the Hub path.
+type ChatMode = 'device' | 'hosted' | 'bridge' | Pick<VisitorAI, 'endpoint'>;
+export function chatPrivacyAnswer(text: string, mode: ChatMode): string | undefined {
+  const line = text.toLowerCase().replace(/\s+/g, ' ');
+  const chat = /\b(?:chats?|conversation[s]?|live ai|(?:my|our|this|these|the) (?:questions?|messages?|prompts?|replies|words))\b/.test(line);
+  const privacy = /\b(?:private|privacy|local(?:ly)?|offline|cloud|device|computer|server|hosted|opencompanion|provider|leaves?|sent|send|sends|shared?|save[ds]?|store[ds]?|keep|logs?|recorded|read|see|receives?|where|who gets|access)\b/.test(line);
+  if (!chat || !privacy) return;
+  if (mode === 'device')
+    return 'Live AI is off. Questions stay on this device. Homes uses written replies or AI in your browser and doesn’t save chats.';
+  if (mode === 'hosted')
+    return 'Live AI is on. For AI replies, OpenCompanion receives your question and public story context. Homes doesn’t save chats.';
+  if (mode === 'bridge')
+    return 'Local AI is on. Your question and public story context go through the development server to its configured model. Homes doesn’t save chats.';
+  return 'Your chosen AI at ' + new URL(mode.endpoint).host +
+    ' receives your question and the resident’s public profile. Homes doesn’t save chats. Your provider may retain requests.';
+}
+
 const voices: Record<Resident, string> = {
   rose: 'Use a film archivist’s eye for small visual details.',
   nell: 'Be warm and practical, like a baker greeting a late arrival.',
@@ -27,7 +45,7 @@ const voices: Record<Resident, string> = {
 
 function dialoguePrompt(id: Resident, question: string) {
   const { role, motive } = personas[id];
-  const character = 'You are ' + profiles[id].name + ', ' + role + ' at the fictional Lantern Quay. ' + voices[id];
+  const character = 'You are ' + profiles[id].name + ', ' + role + ' at the fictional Lantern Quay. ' + voices[id] + ' ' + visits[id].setup;
   // A current scene may replace the public one. For example, Felix can
   // answer a question about a fictional handover without reading a letter.
   const creative = /\b(?:invent|imagine|(?:suggest|create|give|write)\b.*\b(?:name|title|caption|opening line)|nickname|what title|what would you name)\b/i.test(question);

@@ -115,15 +115,21 @@ function lifeStart(story: Story, from: Beat | null, actions: StartActions): HTML
       h('span', { class: 'card-length' }, 'About five minutes')));
 }
 
+// Retired editorial addresses now resolve to the player itself.
+export const galleryWay = (what: 'home' | 'office') => what === 'office'
+  ? { href: './?type=office', label: 'Office gallery' }
+  : { href: './', label: 'Gallery' };
+
 export interface EndActions { again(): void; look(): void }
 export function endCard(story: Story, links: Links, next: Place | null, nextHref: string | null, actions: EndActions): HTMLElement {
+  const gallery = galleryWay(story.kind === 'office' ? 'office' : 'home');
   return h('article', { class: 'card glass card-end', 'aria-labelledby': 'end-title' },
     h('div', { class: 'card-scroll' },
       kicker(story.title),
       h('h2', { id: 'end-title', class: 'hook', tabindex: -1 }, 'UnCloud your life.'),
       paragraph(story.label, 'fiction'),
       paragraph(story.closing, 'card-text'),
-      h('div', { class: 'end-ways' }, link(links.core, 'Buy Companion Core', { class: 'btn primary', icon: 'out' }), link(links.download, 'Download Companion', { icon: 'out' }), link(links.docs, 'Read the docs', { icon: 'out' }), link(story.page, story.kind === 'family' ? 'Read the family’s story' : 'About this office', { icon: 'arrow' })),
+      h('div', { class: 'end-ways' }, link(links.core, 'Buy Companion Core', { class: 'btn primary', icon: 'out' }), link(links.download, 'Download Companion', { icon: 'out' }), link(links.docs, 'Read the docs', { icon: 'out' }), link(gallery.href, gallery.label, { icon: 'arrow' })),
       next && nextHref && h('a', { class: 'end-next', href: nextHref, 'data-home': true, 'data-campaign': true }, h('span', null, story.kind === 'family' ? 'Next home' : 'Next office'), h('b', null, next.name), next.title !== next.name && h('span', null, next.title), icon('arrow')),
       paragraph('Installing apps uses the internet.', 'hint')),
     h('div', { class: 'card-actions' }, button({ icon: 'replay', label: 'Play again', text: true, press: () => actions.again() }), button({ icon: 'orbit', label: 'Look around', text: true, press: () => actions.look() })));

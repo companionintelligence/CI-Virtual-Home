@@ -23,7 +23,7 @@ This guide describes the checkout. New tour previews, resident examples and **Ch
 
 | Try it | How it works |
 | --- | --- |
-| [Find an alternative](https://homes.ci.computer/apps?scope=alternatives) | [App stories](docs/app-stories.md) connect rooms and desks to specific tasks. Check the app’s data practices in the [Hub store](https://hub.ci.computer/store?category=alternatives). |
+| [Explore the gallery](https://homes.ci.computer/) or [the map](https://homes.ci.computer/map) | Choose a home or office to enter its 3D tour. Both views share [the same destinations](webgpu/site/test/gallery.test.ts). |
 | [Visit Lantern Quay](https://homes.ci.computer/village) | [Six residents](webgpu/docs/HARBOUR.md) stage a festival and a broadcast. Try a fictional permission decision before choosing whether to send a real message. |
 | [Try the Hub tools in this checkout](webgpu/docs/HARBOUR.md#one-lookup-at-a-time) | Give a resident one lookup in a dated public catalog. Read the app’s privacy label, compare alternatives, check costs or see setup requirements. |
 | [Bring your own AI](webgpu/docs/VISITOR-AI.md) | Choose a model for a visit. A resident can answer a question or draft a caption from a fictional brief. |
@@ -41,7 +41,7 @@ The root generator uses a [HouseSpec](reference/HOUSE-SPEC.md) per house. The pu
 | **CAD floor plans** — one blueprint sheet per level, SVG + PNG, and a `floorplans.json` index | `scripts/generate_floor_plans.py` | `scenes/floorplans/` |
 | **Isometric cutaways** — landscape + portrait SVG and a pure-vector Lottie animation per house | `scripts/generate_house_iso.py` | `scenes/svg/`, `scenes/lottie-scenes/`, `scenes/manifest.json` |
 | **Product-shot videos** — frame-stepped, deterministic H.264 per house × shot, with posters | `scripts/render-house-shots.mts` (headless Chromium) | `video/houses/` (gitignored; browse with `video/houses/index.html`) |
-| **The site**: a page for every home, family and app story, and the 3D player | [`webgpu/`](webgpu/README.md), a package of its own | `webgpu/dist/` → <https://homes.ci.computer/> (Cloudflare Pages, deployed from `main`; see [Deploying](#deploying)) |
+| **The site** with a [gallery, map](webgpu/site/README.md) and 3D player | [`webgpu/`](webgpu/README.md), a package of its own | `webgpu/dist/` → <https://homes.ci.computer/> (Cloudflare Pages, deployed from `main`; see [Deploying](#deploying)) |
 | **The portal before it**: a gallery of the homes and a player to fly their camera paths. Not published any more | [`index.html`](index.html), `room-creator.html?mode=view` ([`assets/viewer.ts`](assets/viewer.ts)), `scripts/build-portal.mts` | `dist/` |
 | **Family stories**: a fictional family in every home, each member doing their job on one Companion Core, told as the case for uncloud: a page and a narrated tour per family | `content/families/<slug>.json` (the contract: [`reference/story/personas.md`](reference/story/personas.md)), `content/story/`, `scripts/story/`, `assets/story/` | `family/<slug>` and `tour?home=<id>&family=<slug>` on the same site (see [The family stories](#the-family-stories)) |
 
@@ -521,7 +521,8 @@ on your own hardware. The contract for the writers, the validator and the film i
 - **The order after an edit:** `pnpm run story:validate -- <slug>`, `story:voice -- <slug> --stale`, `story:bake -- <slug>`, `portal:og`, then `portal:build` and `portal:test`.
   The `.voice.json`, `.bake.json`, audio and link-preview images are generated and committed; never hand-edit them.
 <!-- front page -->
-- **The front page** is a [five-home gallery](reference/story/lander.md). Hover or focus previews a scene. A tap opens home details, product links and two ways into the tour. Step inside opens the featured stop with a free camera option. Full tour starts from the beginning. With scripts blocked, each tile links to a family page. Regenerate the paired views with `pnpm run portal:thumbs -- --showcase`.
+- **Current front page**. See the [gallery and map](webgpu/site/README.md). The following notes on the old portal and its campaign links apply to the archived templates.
+- **The previous front page** is a [five-home gallery](reference/story/lander.md). Hover or focus previews a scene. A tap opens home details, product links and two ways into the tour. Step inside opens the featured stop with a free camera option. Full tour starts from the beginning. With scripts blocked, each tile links to a family page. Regenerate the paired views with `pnpm run portal:thumbs -- --showcase`.
 - **Campaign passthrough** (`portal/campaign.js`, `scripts/test-campaign.mts`, `pnpm run test:campaign`; the `campaign` leg of `portal:test`). An ad's
   `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `ttclid`, `gclid` and `msclkid` are read from the address, kept in
   `sessionStorage` under `ci-campaign` and put, **in the browser only** (the built hrefs stay exactly `https://ci.computer`, `/core` and `/download`: step 7

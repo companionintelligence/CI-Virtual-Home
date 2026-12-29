@@ -6,9 +6,15 @@ const PREFIX = 'quay:act:';
 
 /** A long reply can be read a few lines at a time while the menu is closed. */
 function passages(speech: string, review: boolean): string[] {
+  // The final card is visible beside Allow once. Keep the whole negative
+  // sentence on it so "No" cannot scroll off before the decision.
+  // Keep the 64-character review limit, including the added subject.
+  const closing = review && speech.match(/\s(No [^.]+\.)$/)?.[1];
+  const privacy = closing && ('Hub only. ' + closing).length <= 64 ? closing : '';
   const parts: string[] = [];
   // The canvas wraps by word, so preserve section breaks in briefs and permissions.
-  const tokens = speech.trim().replace(/\s*\n\s*/g, ' · ').split(/\s+/);
+  const body = privacy ? speech.slice(0, -privacy.length) : speech;
+  const tokens = body.trim().replace(/\s*\n\s*/g, ' · ').split(/\s+/);
   // Bound long identifiers in the dock. An ellipsis must never hide the end of
   // a Hub disclosure behind the approval button.
   for (const word of review ? tokens.flatMap(token => token.match(/.{1,16}/gu) ?? []) : tokens) {
@@ -16,6 +22,7 @@ function passages(speech: string, review: boolean): string[] {
     if (last && last.length + word.length < (review ? 64 : 110)) parts[parts.length - 1] = `${last} ${word}`;
     else if (word) parts.push(word);
   }
+  if (privacy) parts.push('Hub only. ' + privacy);
   return parts;
 }
 
@@ -26,6 +33,7 @@ export class QuayPanel {
   private pages = 1;
   private menu = '';
   private speech = '';
+  private ticket: string | undefined;
   private parts: string[] = [];
   private part = 0;
   private readonly shown = new Set<string>();
@@ -33,8 +41,13 @@ export class QuayPanel {
   content(base: PanelContent, title: string, actions: readonly { id: string; label: string }[], speech = ''): PanelContent {
     const menu = JSON.stringify(actions.map(({ id }) => id));
     if (menu !== this.menu) { this.menu = menu; this.page = 0; }
-    const review = actions.some(item => item.id.startsWith('hub-allow:'));
-    if (speech !== this.speech) { this.speech = speech; this.parts = passages(speech, review); this.part = 0; }
+    const ticket = actions.find(item => item.id.startsWith('hub-allow:'))?.id;
+    if (speech !== this.speech || ticket !== this.ticket) {
+      this.ticket = ticket;
+      this.speech = speech;
+      this.parts = passages(speech, !!ticket);
+      this.part = 0;
+    }
     this.shown.clear();
     if (this.home) return { ...base, rows: [{ items: [{ id: 'quay:story', label: 'Lantern Quay' }] }, ...base.rows] };
 

@@ -67,10 +67,9 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
     done = true;
     var card = cover.querySelector('.cover-card'), ways = document.createElement('div'), title = document.createElement('h1'), text = document.createElement('p');
     title.textContent = 'This ' + what + ' could not be opened';
-    text.textContent = 'Part of the page did not load. Try again in a moment' + (story ? what === 'office' ? ', or read about the office.' : ', or read the family’s story.' : '.');
+    text.textContent = 'Part of the page did not load. Try again or choose another place in the gallery.';
     ways.className = 'cover-ways';
-    [[location.href, 'Try again'], story ? [story, what === 'office' ? 'About this office' : 'Read the family’s story'] : what === 'office' && ['workplace', 'All offices'], ['./', 'All homes']].forEach(function (way, i) {
-      if (!way) return;
+    [[location.href, 'Try again'], what === 'office' ? ['./?type=office', 'Office gallery'] : ['./', 'Gallery']].forEach(function (way, i) {
       var a = document.createElement('a');
       a.href = way[0]; a.textContent = way[1]; if (!i) a.className = 'primary';
       ways.appendChild(a);
@@ -96,7 +95,7 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
   files.observe({ type: 'resource', buffered: true });
 })();
 </script>
-<noscript><style>#cover .cover-bar,#cover .cover-step{display:none}.no-script{position:fixed;z-index:31;left:16px;right:16px;top:16px;padding:14px 18px 6px;border-radius:5px;background:#fff;color:#0a222e;font:400 1rem/1.5 Manrope,'Manrope Fallback',system-ui,sans-serif}.no-script p{margin:0}.no-script a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-right:14px;color:#0a6358;font-weight:600}</style><div class="no-script"><p>The 3D view needs JavaScript. Every home and office can be read without it.</p><a href="./">All homes</a> <a href="workplace">All offices</a> <a href="https://ci.computer">ci.computer</a> <a href="https://ci.computer/core">Buy Companion Core</a> <a href="https://ci.computer/download">Download Companion</a> <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a> <a href="https://ci.computer/privacy-policy">Privacy</a> <a href="https://ci.computer/terms-of-service">Terms</a></div></noscript>
+<noscript><style>#cover .cover-bar,#cover .cover-step{display:none}.no-script{position:fixed;z-index:31;left:16px;right:16px;top:16px;padding:14px 18px 6px;border-radius:5px;background:#fff;color:#0a222e;font:400 1rem/1.5 Manrope,'Manrope Fallback',system-ui,sans-serif}.no-script p{margin:0}.no-script a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-right:14px;color:#0a6358;font-weight:600}</style><div class="no-script"><p>The 3D view needs JavaScript. You can still browse the gallery.</p><a href="./">Gallery</a> <a href="https://ci.computer">ci.computer</a> <a href="https://ci.computer/core">Buy Companion Core</a> <a href="https://ci.computer/download">Download Companion</a> <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a> <a href="https://ci.computer/privacy-policy">Privacy</a> <a href="https://ci.computer/terms-of-service">Terms</a></div></noscript>
 <script src="./portal/campaign.js" defer vite-ignore></script>
 <script type="module" src="/src/main.ts"></script>
 </body>

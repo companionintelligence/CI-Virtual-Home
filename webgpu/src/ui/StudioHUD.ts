@@ -1,3 +1,4 @@
+import { galleryWay } from '../player/cards';
 import type { Engine } from '../core/Engine';
 import { EFFECTS, type Effect } from '../core/features';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
@@ -25,7 +26,7 @@ export interface HudOptions {
 /** A way to another home or office. */
 export interface HudWay { name: string; href: string; what: What }
 /** What the page is about: changes with every home. */
-export interface HudPlace { name: string; what: What; /** Who lives or works there, with the words that say they are made up. */ line: string | null; label: string | null; next: HudWay | null; previous: HudWay | null; story: { href: string; label: string } | null; small: readonly string[]; links: { site: string; core: string; download: string; docs: string; privacy: string; terms: string } }
+export interface HudPlace { name: string; what: What; /** Who lives or works there, with the words that say they are made up. */ line: string | null; label: string | null; next: HudWay | null; previous: HudWay | null; small: readonly string[]; links: { site: string; core: string; download: string; docs: string; privacy: string; terms: string } }
 
 export const PRESETS: readonly { id: LightingPreset; name: string; icon: IconName }[] = [
   { id: 'overcast-morning', name: 'Overcast morning', icon: 'cloud' }, { id: 'bright-midday', name: 'Bright midday', icon: 'sun' }, { id: 'golden-hour', name: 'Golden hour', icon: 'low' }, { id: 'blue-hour', name: 'Blue hour', icon: 'moon' }, { id: 'rainy-afternoon', name: 'Rainy afternoon', icon: 'cloud' },
@@ -50,6 +51,8 @@ export class StudioHUD implements Disposable {
   /** What the home is called: the heading of the page, except while the cover has one. */
   private name: HTMLElement = h('p', { class: 'hud-name' });
   private readonly line = h('p', { class: 'hud-line' });
+  private readonly mark = h('a', { class: 'hud-mark', href: './', 'aria-label': 'Virtual Homes gallery', title: 'Gallery', 'data-campaign': true }, h('img', { src: 'brand/ci-mark.svg', alt: '', width: 30, height: 30 }));
+  private readonly gallery = h('a', { class: 'row', href: './', 'data-campaign': true });
   private readonly nextHome = link('./', '', { class: 'btn hud-next', target: null, 'data-home': true });
   /** The homes on either side, as rows under More. */
   private readonly ways = { next: h('a', { class: 'row', 'data-home': true }), previous: h('a', { class: 'row', 'data-home': true }) };
@@ -95,7 +98,7 @@ export class StudioHUD implements Disposable {
     this.company = tool('companion', 'Talk to a companion', () => this.panels.close(), 'tool hud-company');
     this.company.hidden = true;
     const top = h('header', { class: 'hud-top' },
-      h('div', { class: 'hud-title glass' }, h('a', { class: 'hud-mark', href: './', 'aria-label': 'Companion Intelligence Virtual Homes, front page', 'data-campaign': true }, h('img', { src: 'brand/ci-mark.svg', alt: '', width: 30, height: 30 })), h('div', null, this.name, this.line)),
+      h('div', { class: 'hud-title glass' }, this.mark, h('div', null, this.name, this.line)),
       h('div', { class: 'hud-ways glass' }, roomsButton, tool('share', 'Share this view', () => options.share()), this.things.tool, this.xr, this.full.tool, this.help.tool, this.nextHome));
     this.dock = h('div', { class: 'hud-dock glass', role: 'toolbar' }, this.photo, roomsBelow, this.company, tuneButton, moreButton, this.tourButton, this.sceneButton);
     this.toy = this.scope.own(new ViewControl(options.views, session, () => { if (this.toy?.open && !this.wide) { this.panels?.close(); this.hint(null); } this.fitted(); }));
@@ -127,7 +130,7 @@ export class StudioHUD implements Disposable {
     this.panels.add('about', 'About', [this.help.tool], 'top', [this.about]);
     this.panels.add('more', 'More', [moreButton], 'dock', [h('div', { class: 'more-list' },
       ...([['rooms', h('span', null, 'Rooms'), 'rooms'], ['tune', h('span', null, 'Picture and quality'), 'picture'], ['help', this.help.row, 'about']] as const).map(([mark, name, id]) => h('button', { type: 'button', class: 'row', on: { click: () => this.panels.get(id)?.show() } }, icon(mark), name)),
-      h('button', { type: 'button', class: 'row', on: { click: () => { this.panels.close(); options.share(); } } }, icon('share'), h('span', null, 'Share this view')), this.things.row, this.full.row, this.ways.next, this.ways.previous)]);
+      h('button', { type: 'button', class: 'row', on: { click: () => { this.panels.close(); options.share(); } } }, icon('share'), h('span', null, 'Share this view')), this.things.row, this.full.row, this.ways.next, this.ways.previous, this.gallery)]);
 
     this.panels.add('things', 'Things to look at', [this.things.tool], 'top', [h('div', { class: 'rooms' })]);
     this.setThings(null);
@@ -167,8 +170,11 @@ export class StudioHUD implements Disposable {
     this.name = name;
   }
 
-  setPlace({ name, what, line, label, next, previous, story, small, links }: HudPlace): void {
-    const about = `About this ${what}`;
+  setPlace({ name, what, line, label, next, previous, small, links }: HudPlace): void {
+    const about = `About this ${what}`, gallery = galleryWay(what);
+    this.mark.href = this.gallery.href = gallery.href;
+    this.mark.title = gallery.label;
+    fill(this.gallery, icon('rooms'), h('span', null, gallery.label));
     this.what = what;
     this.name.textContent = name;
     this.dock.setAttribute('aria-label', what === 'office' ? 'Office' : 'Home');
@@ -186,7 +192,7 @@ export class StudioHUD implements Disposable {
     }
     const file = h('input', { type: 'file', multiple: true, accept: '.json,application/json,.glb,.gltf,.bin,.ktx2,.png,.jpg,.jpeg,.webp', class: 'vh', id: 'spec-file', on: { change: () => { const own = [...file.files ?? []]; file.value = ''; if (own.length > 0) this.options.openFiles(own); } } });
     fill(this.about,
-      h('div', { class: 'about-ways' }, link(links.core, 'Buy Companion Core', { class: 'btn primary', icon: 'out' }), link(links.download, 'Download Companion', { icon: 'out' }), link(links.docs, 'Read the docs', { icon: 'out' }), story && link(story.href, story.label, { icon: 'arrow' }), link(links.site, 'ci.computer', { icon: 'out' })),
+      h('div', { class: 'about-ways' }, link(links.core, 'Buy Companion Core', { class: 'btn primary', icon: 'out' }), link(links.download, 'Download Companion', { icon: 'out' }), link(links.docs, 'Read the docs', { icon: 'out' }), link(gallery.href, gallery.label, { icon: 'arrow' }), link(links.site, 'ci.computer', { icon: 'out' })),
       ...small.map((text) => h('p', { class: 'fine' }, text)),
       h('p', { class: 'about-legal' }, link(links.privacy, 'Privacy', { class: 'more-link' }), link(links.terms, 'Terms', { class: 'more-link' })),
       h('h3', { class: 'keys-title' }, 'Keyboard'), h('dl', { class: 'keys' }, ...keysFor(document.fullscreenEnabled, next !== null, what).flatMap(([keys, use]) => [h('dt', null, h('kbd', null, keys)), h('dd', null, use)])),

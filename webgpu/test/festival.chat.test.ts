@@ -127,3 +127,25 @@ it('gives the same directions on either branch without saving the exchange', asy
   }
   expect(strings[0]).toBe(strings[1]);
 });
+
+it('sends the chosen resident’s setup as a separate temporary fact on both transports', async () => {
+  vi.stubGlobal('location', new URL('https://homes.ci.computer/tour'));
+  const post = vi.fn(async (_url: string, init: RequestInit) =>
+    Response.json({ id: JSON.parse(String(init.body)).id, text: 'Here.', choices: [{ message: { content: 'Here.' } }] }));
+  vi.stubGlobal('fetch', post);
+  const life = new VillageLife(null);
+  for (const id of residents) {
+    const initial = life.memories(id);
+    await life.chat(id, 'What do you use at work?', { hosted: true, hour: 9 });
+    const turn = JSON.parse(String(post.mock.calls.at(-1)![1].body));
+    expect(turn.history).toEqual([]);
+    expect(turn.memories[0].text).toContain('Last Ferry');
+    expect(turn.memories[1]).toEqual({ kind: 'witness', text: visits[id].setup });
+    expect(visits[id].setup.length).toBeLessThanOrEqual(450);
+    await life.chat(id, 'Why?', { endpoint: '/api/harbour/chat', hour: 9 });
+    const local = String(post.mock.calls.at(-1)![1].body);
+    expect(local).toContain(visits[id].setup);
+    expect(local).not.toContain('What do you use at work?');
+    expect(life.memories(id)).toEqual(initial);
+  }
+});

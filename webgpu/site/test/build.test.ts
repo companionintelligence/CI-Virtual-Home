@@ -1,5 +1,4 @@
 // The site as it is sent out: `vite build --mode site`, kept in memory.
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -7,7 +6,7 @@ import { build } from 'vite';
 import type { Rolldown } from 'vite';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { APP, ROOT } from '../data/repo.ts';
-import { routes, shortLinks } from '../render.ts';
+import { routes, shortLinks } from '../publish.ts';
 import { tagsOf } from './pages.ts';
 
 const out = new Map<string, string | Uint8Array>();
@@ -37,12 +36,9 @@ describe('the built site', () => {
     }
   });
   test('no page can meet a script or a style sheet from another day: the contents are in every address', () => {
-    // The host keeps a script for four hours, whatever _headers says.
-    const campaign = `portal/campaign.js?v=${createHash('sha256').update(text('portal/campaign.js')).digest('hex').slice(0, 10)}`;
     for (const route of routes) {
-      const root = route === '404' ? '/' : route.includes('/') ? '../' : './';
       const named = tagsOf(text(`${route || 'index'}.html`)).flatMap(t => (t.name === 'script' ? t.at.src : t.at.rel === 'stylesheet' ? t.at.href : undefined) ?? []);
-      expect(named.filter(a => !/^(?:\/|\.{1,2}\/)assets\/[\w.-]+-[\w-]{8}\.(?:js|css)$/.test(a)), route).toEqual(route === 'room-creator' ? [] : [root + campaign]);
+      expect(named.filter(a => !/^(?:\/|\.{1,2}\/)assets\/[\w.-]+-[\w-]{8}\.(?:js|css)$/.test(a)), route).toEqual([]);
     }
   });
   test('the style sheets and scripts name no file that is not sent either', () => {
@@ -55,11 +51,12 @@ describe('the built site', () => {
       if (file.endsWith('.js') && file.startsWith('assets/')) expect(String(body), file).not.toMatch(/\bfrom\s*["'](?!\.)/);
     }
   });
-  test('the frosted glass is written for every browser', () => {
+  test('the full-height views ship and any backdrop filter includes both spellings', () => {
     // The minifier writes the prefix itself; where a style sheet has both spellings, it can keep the prefixed one alone, and Chrome and Firefox do not read that.
     const css = [...out].filter(([file]) => file.endsWith('.css')).map(([, body]) => String(body)).join('\n'), plain = css.match(/(?<!-)backdrop-filter:/g) ?? [];
-    expect(plain.length).toBeGreaterThan(3);
-    expect(css.match(/-webkit-backdrop-filter:/g)?.length).toBe(plain.length);
+    expect(css).toContain('100dvh');
+    expect(css).toContain('.location-map');
+    expect((css.match(/-webkit-backdrop-filter:/g) ?? []).length).toBe(plain.length);
   });
   test('the front page’s styles and scripts stay under 150 KB, and no page carries a framework or the 3D engine', () => {
     /** A page's own files and everything they import. */
@@ -75,7 +72,7 @@ describe('the built site', () => {
       }
       return { raw: [...seen].reduce((n, f) => n + Buffer.byteLength(text(f)), 0), sent: [...seen].reduce((n, f) => n + gzipSync(text(f)).length, 0) };
     };
-    for (const route of ['', 'apps', 'workplace', 'homes/seraphine', 'family/brennan']) {
+    for (const route of routes) {
       const { raw, sent } = weigh(route);
       expect(raw, `${route || 'front'} ${raw}`).toBeLessThan(route === '' ? 150_000 : 160_000);
       expect(sent, `${route || 'front'} ${sent}`).toBeLessThan(45_000);
@@ -98,7 +95,7 @@ describe('the built site', () => {
   });
   test('the pictures and films of the portal are the repository’s own, byte for byte', () => {
     const sent = [...out].filter(([file]) => file.startsWith('portal/'));
-    expect(sent.length).toBeGreaterThan(200);
-    for (const [file, body] of sent.filter((_, i) => i % 25 === 0)) expect(Buffer.from(body as Uint8Array).equals(fs.readFileSync(path.join(ROOT, file))), file).toBe(true);
+    for (const name of ['campaign.js', 'campaign.json', 'icons/apple-touch-icon.png', 'hero.jpg']) expect(out.has('portal/' + name), name).toBe(true);
+    for (const [file, body] of sent) expect(Buffer.from(body as Uint8Array).equals(fs.readFileSync(path.join(ROOT, file))), file).toBe(true);
   });
 });

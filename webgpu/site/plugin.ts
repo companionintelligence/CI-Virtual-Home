@@ -4,7 +4,7 @@ import { extname, join, relative, resolve } from 'node:path';
 import { runnerImport, type Plugin } from 'vite';
 import { codeOf } from '../scripts/shares/plugin.ts';
 
-/** site/render.ts. It is loaded, not imported: it runs in Node with the repository's own .mts modules, which this configuration does not compile. */
+/** site/publish.ts. It is loaded, not imported: it runs in Node with the repository's own .mts modules, which this configuration does not compile. */
 interface Renderer {
   routes: readonly string[];
   renderPage(route: string, asset: (source: string, root: string) => string): string | null;
@@ -16,13 +16,13 @@ interface Renderer {
   portalFiles(texts: Iterable<string>): string[];
 }
 const APP = resolve(import.meta.dirname, '..'), REPO = resolve(APP, '..');
-const RENDER = join(APP, 'site/render.ts');
+const RENDER = join(APP, 'site/publish.ts');
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.tsv': 'text/tab-separated-values; charset=utf-8', '.xml': 'application/xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.woff2': 'font/woff2',
 };
-/** The addresses this plugin answers in development: the pages, the short links and the files beside them. test/plugin.test.ts holds the two lists to render.ts. */
-const PAGE = /^\/(?:|index\.html|village|apps|workplace|people|county(?:-year)?|user-stories|404|room-creator|(?:homes|family)(?:\/[\w-]+)?|company\/[\w-]+|s\/[\w-]+)\/?$/;
+/** The addresses this plugin answers in development: the pages, the short links and the files beside them. test/plugin.test.ts holds the two lists to publish.ts. */
+const PAGE = /^\/(?:|index\.html|map|village|apps|workplace|people|county(?:-year)?|user-stories|404|room-creator|(?:homes|family)(?:\/[\w-]+)?|company\/[\w-]+|s\/[\w-]+)\/?$/;
 const BESIDE = new Set(['robots.txt', 'sitemap.xml', '_headers', '_redirects', 'app-links.tsv', 'story/directory.json', 'site.webmanifest']);
 export const answers = (path: string): boolean => PAGE.test(path) || BESIDE.has(path.slice(1));
 
@@ -49,7 +49,7 @@ export function site(): Plugin {
   let loaded: Promise<Renderer> | undefined;
   const once = (): Promise<Renderer> => loaded ??= runnerImport<Renderer>(RENDER, { configFile: false, root: APP, logLevel: 'error' }).then(r => r.module);
   let current: () => Promise<Renderer> = once, developing = false;
-  const sources = (folder: string, kind: string): string[] => readdirSync(join(APP, 'site', folder)).filter(f => f.endsWith(kind) && !f.startsWith('_')).map(f => `site/${folder}/${f}`);
+
 
   return {
     name: 'virtual-homes-site',
@@ -60,8 +60,9 @@ export function site(): Plugin {
         rolldownOptions: {
           input: {
             ...(mode !== 'site' && { tour: join(APP, 'tour.html') }),
-            ...Object.fromEntries(sources('client', '.ts').filter(f => !/\/(story|dom|films)\.ts$/.test(f)).map(f => [`page-${f.slice(12, -3)}`, join(APP, f)])),
-            ...Object.fromEntries(sources('styles', '.css').filter(f => !f.endsWith('/tokens.css')).map(f => [`style-${f.slice(12, -4)}`, join(APP, f)])),
+            'page-gallery': join(APP, 'site/client/gallery.ts'),
+            'style-gallery': join(APP, 'site/styles/gallery.css'),
+            'style-map': join(APP, 'site/styles/locationMap.css'),
           },
         },
       },

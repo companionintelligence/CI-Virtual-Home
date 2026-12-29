@@ -1,34 +1,24 @@
-# The site around the 3D homes
+# Virtual Homes gallery and map
 
-Every page of homes.ci.computer except the player: the front page, a page for each of the 36 homes and 36 families, the list of app stories, the offices, the 404 page and the door from the old player's addresses. Node writes them as plain HTML from the repository's own data (`content/`, `portal/`, `assets/`, `scripts/story/`). They read without JavaScript; `client/` adds search, filters, dialogs and the homes that open. There is no framework at run time.
-
-The player is `../tour.html` and `../src/`, and is not part of this folder. The plugin gives that page its share tags and the poster of each place.
-
-## The visitor’s path
+The site opens on the full-window gallery at `/`. The map at `/map` covers the county and Dunmere. Both use the same [catalogue](pages/gallery.ts) of 36 family homes, eight offices and the coastal house at Lantern Quay. The [catalogue tests](test/gallery.test.ts) compare both sets of links with [the geography](data/county.ts).
 
 ```mermaid
-flowchart TD
-    Start["Front page"] --> Search["Apps by service, job or place"]
-    Search --> Example["Fictional task and privacy tip"]
-    Example -->|try a stop| Tour["3D home or office"]
-    Example -->|review current listing| Store["Companion Hub"]
-    Tour --> Preview["Compare what an agent could see"]
-    Start --> Village["Village guide"]
-    Village --> Person["Resident at work"]
-    Person --> Choice["Fictional permission choice"]
-    Person -->|explicit opt-in| Chat["Ask a real model"]
-    Person -->|allow once| Lookup["Read a public Hub snapshot"]
+flowchart LR
+    Gallery["Gallery /"] <-->|"Keep place filter"| Map["Map /map"]
+    Map <-->|"Switch area"| City["Dunmere"]
+    Gallery -->|"Select picture"| Tour["3D player"]
+    Map -->|"Select marker"| Tour
+    City -->|"Select marker"| Tour
+    Tour -->|"Gallery or Office gallery"| Gallery
+    Old["Saved address"] -->|"Resolve home, family, desk or district"| Tour
 ```
 
-| Visitor action | Owning code | Check |
+| Action | Implementation | Verification |
 | --- | --- | --- |
-| Find alternatives at `/apps?scope=alternatives` | [App page](pages/apps.ts), [directory](data/directory.ts) and [comparison rules](data/pairs.ts) | [Existing links and destinations](test/directory.test.ts) |
-| Follow `/s/<id>` or download `/app-links.tsv` | [Routes and generated files](render.ts) | [Build](test/build.test.ts) and [pages](test/pages.test.ts) |
-| Explore a guided example | [Player preview](../src/player/access.ts) | [Examples and privacy labels](../test/tourAccess.test.ts) |
-| Meet the cast at `/village` | [Guide](pages/village.ts), [map](components/lantern.ts), [permission choices](../src/harbour/uncloud.ts) and [workplaces](../src/harbour/villageLife.ts) | [Guide and player agree](test/village.test.ts) |
-| Ask a question or check an app | The [player](../docs/HARBOUR.md) handles [model selection](../docs/VISITOR-AI.md) and [one-time lookups](../docs/HARBOUR.md#one-lookup-at-a-time). | [Model selection](../test/quayVisitorAI.test.ts) and [Hub permissions](../test/quayHubTools.test.ts) |
-
-Keep the distinction visible in copy. A fictional task can show an assistant preparing a draft for human approval. An external listing can describe a real app. Neither authorizes an action on a visitor’s account. Use [the editorial workflow](../../docs/app-stories.md) when an app or disclosure changes.
+| Browse All places, Homes or Offices | [Gallery](pages/gallery.ts) and [view state](client/gallery.ts) use `?type=home` or `?type=office`. Both views fill the window, with a browser full-screen button where supported. | [Gallery tests](test/gallery.test.ts) and [touch checks](scripts/targets.mjs) |
+| Move around the map | [County and Dunmere](components/locationMap.ts) use [pan, pinch, wheel and keyboard controls](client/locationMap.ts). Focus the drawing to pan with arrow keys, zoom with + and − and reset with 0. Tab moves between places. | [Map and gallery destinations](test/gallery.test.ts) |
+| Follow a saved address | [Compatibility pages](pages/galleryRedirect.ts) take old home, family and office addresses into the player. `/county` goes to the map and `/village` opens the festival district. | [Redirect tests](test/galleryRedirect.test.ts) |
+| Return from a tour | [Player controls](../src/ui/StudioHUD.ts) and [story cards](../src/player/cards.ts) offer the gallery. | [Player tests](../test/app.test.ts) and [controls](../test/controls.test.ts) |
 
 ## Commands (from `webgpu/`)
 
@@ -44,18 +34,17 @@ Keep the distinction visible in copy. A fictional task can show an assistant pre
 | `node scripts/quay-portraits.mjs` | Render the guide portraits from the local OpenCompanion models and costumes in Playwright Chromium after a wardrobe change. |
 | `node --experimental-strip-types scripts/quay-voices.mjs --check` | Check the recorded voices, dialogue and mouth animation tracks against the manifest. Omit `--check` to regenerate from `src/harbour/personas.ts` with local Kokoro 0.9.4, cached English models and ffmpeg. Use `--levels` to resample only the existing recordings. |
 | `pnpm site:houses` | The little house of each home, and which room each story is in. After a change of a home, its stories or `src/ui/littleHouse.ts`. |
-| `node site/scripts/targets.mjs` | Measures every control of every page on a phone, upright and on its side, and fails if a finger has less than 44 px of one: each home and family with its home closed, without its roof and with its floors apart, and each office with a story open at each of its desks. After a change to a control or a style. About a minute, in Playwright's Chromium, twelve pages at once. |
+| `node site/scripts/targets.mjs` | Hit-test gallery tiles, filters, map markers and controls at four phone and tablet sizes. A target must offer at least 44 × 44 CSS pixels. |
 
-## Where things are
+## Publishing
 
-- `render.ts` lists the addresses and writes each page and the files beside them. `plugin.ts` is its Vite side.
-- `data/` reads the repository. `pages/` has one file for each kind of page. `components/` holds what they share.
-- `styles/tokens.css` is CI-Common's file, unchanged. `styles/site.css` is on every page, the others on theirs.
-- `data/status.ts` says what is public.
-- `/village` is the invitation to Lantern Quay. Its four illustrated entrances in `components/lantern.ts` lead straight to the festival stops in the player. The families and offices below the map have their own tours. `test/village.test.ts` checks those links against the cast and workplace data.
-- The guide and player use the same six fictional neighbours. `test/village.test.ts` checks the guide links and voice samples. The visiting neighbour speaks the reply in each scene. The two possible endings belong to the host. `../test/duets.test.ts` covers playback, local choices and erasure. `../test/harbour.performance.test.ts` covers the mouth animation. The recordings contain only authored lines. Visitors can play every branch with captions.
-- `portal/campaign.js` is sent as it is. Its address ends in the start of its hash (`CAMPAIGN` in `data/repo.ts`), because the host keeps a script for four hours.
-- `client/` is the browser's part. `client/story.ts` and `text.ts` are the only code both sides share.
+[The Vite plugin](plugin.ts) uses [publish.ts](publish.ts) for development, preview and production. Only `/` and `/map` appear in the sitemap. Other HTML addresses are compatibility documents, the 404 page and the [3D player](../tour.html). See [built-site checks](test/build.test.ts).
+
+The gallery loads its own [stylesheet](styles/gallery.css), [map styles](styles/locationMap.css), first-party pictures and a single client entry. It does not load the campaign script. The player still needs posters, app stories, short links and its own assets.
+
+## Editorial archive
+
+The notes below describe the source templates used by authors and story tests. [render.ts](render.ts) still renders these internally for verification. The published site does not serve their navigation, marketing pages, guides or client bundles. Where an old address appears below, see [the redirect rules](pages/galleryRedirect.ts) for its current destination.
 
 ## The lives
 

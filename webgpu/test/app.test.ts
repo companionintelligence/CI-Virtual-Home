@@ -230,6 +230,7 @@ describe('the address', () => {
     const { card, cover } = await visit('tour?office=nowhere');
     world.planning[0]!.fail(Object.assign(new PlanError('There is no such office.', []), { missing: true }));
     await settled();
-    expect({ card: card(), words: cover.textContent }).toEqual({ card: 'failed: There is no office at this address', words: 'There is no office at this addressIt may have moved. Every office is listed on the offices page.All officesAll homes' });
+    expect(cover.querySelectorAll('a').map(a => a.href)).toEqual(['./?type=office']);
+    expect({ card: card(), words: cover.textContent }).toEqual({ card: 'failed: There is no office at this address', words: 'There is no office at this addressIt may have moved. Choose another place in the gallery.Office gallery' });
   });
 });

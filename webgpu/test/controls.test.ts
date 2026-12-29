@@ -19,7 +19,7 @@ afterEach(() => { vi.unstubAllGlobals(); });
 
 const html = readFileSync(join(import.meta.dirname, '../tour.html'), 'utf8'), css = readFileSync(join(import.meta.dirname, '../src/ui/tour.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), element = (piece: Piece): HTMLElement => piece as unknown as HTMLElement;
 const aurora: HudPlace = {
-  name: 'Aurora Villa', what: 'home', line: 'Home of the Halvorsen family.', label: 'Fictional family. Real software.', story: { href: 'family/halvorsen', label: 'Read the family’s story' }, small: ['The first of the small print.', 'The last of it.'], links: LINKS,
+  name: 'Aurora Villa', what: 'home', line: 'Home of the Halvorsen family.', label: 'Fictional family. Real software.', small: ['The first of the small print.', 'The last of it.'], links: LINKS,
   next: { name: 'Winthrop Farmhouse', href: 'tour?home=seraphine', what: 'home' }, previous: { name: 'Warehouse Loft', href: 'tour?home=loft', what: 'home' },
 };
 
@@ -304,7 +304,7 @@ describe('the caption of the camera to try', () => {
 describe('an office', () => {
   /** Whatever is read, or read out, and speaks of a home. */
   const homes = (ui: Piece): string[] => ui.querySelectorAll('*').flatMap((p) => [...p.children.filter((c) => typeof c === 'string'), p.attributes.title, p.attributes['aria-label']]).filter((words): words is string => /\bhomes?\b/i.test(words ?? ''));
-  const florist: HudPlace = { ...aurora, name: 'Wedding florist', what: 'office', line: 'A florist.', label: 'Fictional company. Real software.', story: { href: 'workplace#florist', label: 'About this office' }, next: { name: 'Joinery yard', href: 'tour?office=joinery', what: 'office' }, previous: { name: 'Architecture practice', href: 'tour?office=practice', what: 'office' } };
+  const florist: HudPlace = { ...aurora, name: 'Wedding florist', what: 'office', line: 'A florist.', label: 'Fictional company. Real software.', next: { name: 'Joinery yard', href: 'tour?office=joinery', what: 'office' }, previous: { name: 'Architecture practice', href: 'tour?office=practice', what: 'office' } };
 
   it('is called one by all the controls', async () => {
     const { ui, hud, cover, find } = start(), answer = planPlace({ kind: 'office', source: 'shop-backoffice', options: { quality: 0.4, texelsPerMetre: 2 } });
@@ -313,15 +313,24 @@ describe('an office', () => {
     hud.setHome(answer.plan);
     await cover.lift();
     // The site has a name, its front page a list, and whoever is here may have a home as well.
-    expect(homes(ui)).toEqual(['Companion Intelligence Virtual Homes, front page', 'Your own home']);
+    expect(homes(ui)).toEqual(['Virtual Homes gallery', 'Your own home']);
     expect(ui.querySelectorAll('.room')[0]!.textContent).toBe('The whole office');
     expect(find('.hud-photo').attributes.title).toBe('Take a picture of this office');
     expect(ui.querySelectorAll('dd').map((d) => d.textContent)).toEqual(expect.arrayContaining(['Previous stop, next stop', 'Previous office, next office']));
   });
+  it('links back to the gallery even when a compact view hides the site mark', () => {
+    const { ui, hud } = start();
+    for (const [place, href] of [[aurora, './'], [florist, './?type=office'], [aurora, './']] as const) {
+      hud.setPlace(place);
+      expect(ui.querySelector('.hud-mark')!.href).toBe(href);
+      for (const area of ['.more-list', '.about-ways'])
+        expect(ui.querySelector(area)!.querySelectorAll('a').map(a => a.href)).toContain(href);
+    }
+  });
   it('is called one before the program is there, and when it does not come', () => {
     for (const [search, step, title, ways] of [
-      ['?office=florist', 'Opening the office', 'This office could not be opened', ['Try again', 'About this office', 'All homes']], ['?office=nowhere', 'Opening the office', 'This office could not be opened', ['Try again', 'All offices', 'All homes']],
-      ['?home=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Read the family’s story', 'All homes']], ['?office=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Read the family’s story', 'All homes']], ['?home=florist', 'Opening the office', 'This office could not be opened', ['Try again', 'About this office', 'All homes']], ['', 'Opening the home', 'This home could not be opened', ['Try again', 'All homes']],
+      ['?office=florist', 'Opening the office', 'This office could not be opened', ['Try again', 'Office gallery']], ['?office=nowhere', 'Opening the office', 'This office could not be opened', ['Try again', 'Office gallery']],
+      ['?home=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Gallery']], ['?office=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Gallery']], ['?home=florist', 'Opening the office', 'This office could not be opened', ['Try again', 'Office gallery']], ['', 'Opening the home', 'This home could not be opened', ['Try again', 'Gallery']],
     ] as const) for (const [target, bare] of [[{ tagName: 'SCRIPT', src: 'https://homes.test/assets/tour.js' }, false], [{ tagName: 'LINK', rel: 'stylesheet', href: 'https://homes.test/assets/tour.css' }, true]] as const) {
       const page = openPage(), cover = new Piece('div'), box = Object.assign(new Piece('div'), { attributes: { class: 'cover-card' } }), parts = Object.fromEntries(['picture', 'name', 'step', 'bar'].map((name) => [name, Object.assign(new Piece('p'), { attributes: { class: `cover-${name}` } })])), places = new Piece('script');
       places.append(JSON.stringify({ florist: { name: 'Wedding florist', story: 'workplace#florist' }, aurora: { name: 'Aurora Villa', story: 'family/halvorsen' } }));
@@ -341,6 +350,7 @@ describe('an office', () => {
       // Without its style sheet the program is told not to start.
       expect(document.documentElement.hasAttribute('data-bare')).toBe(bare);
       expect({ title: cover.querySelector('h1')!.textContent, ways: cover.querySelectorAll('a').map((a) => a.textContent) }).toEqual({ title, ways });
+      expect(cover.querySelectorAll('a').at(-1)!.href).toBe(ways[1] === 'Office gallery' ? './?type=office' : './');
       vi.unstubAllGlobals();
     }
   });
