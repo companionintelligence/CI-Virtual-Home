@@ -74,6 +74,23 @@ This command replaces the value for future launches in the login session. Preser
 
 Keep the service on loopback. Allow only origins you trust to call the local API. Depending on browser and device, a [local network permission](https://developer.chrome.com/blog/local-network-access) may appear or the browser may block the connection. An origin allowlist alone does not guarantee access. The loopback address on a phone or headset points to that device. For another computer, use an authenticated HTTPS gateway you control. Avoid a public Ollama port or a wildcard allowlist.
 
+## Pair a local Ollama window
+
+If the browser times out before Ollama sees a request, check site permissions and the exact allowed origin. For a browser where the public site cannot contact loopback directly, you can explicitly share a local model from a separate window. Use a trusted copy of this repository on the computer running Ollama. The [launcher](../scripts/quay-ollama-pair.mjs) uses Node 24 and the [existing browser adapter](../packages/opencompanion-worlds/index.ts). It serves three static files on loopback. It has no inference or forwarding API.
+
+1. In `webgpu/`, run `ollama list`. Choose an installed, local chat model and run `node scripts/quay-ollama-pair.mjs gemma3:1b`, substituting its name. Leave Ollama and this terminal running. The default Ollama port is 11434. Set `QUAY_OLLAMA_PORT` before starting the launcher for a different local port.
+2. Open the printed loopback address in your browser. Check the model name. Click **Open village** or **Open port** and leave the local tab open. In the new Homes tab, connect Memory first if you want the conversation to sync.
+3. Open **People**, choose a resident, then **Choose my AI → Pair local Ollama**. Leave the direct connection fields empty. A separate approval is required for each Hub read. You can ask a question before entering XR.
+4. Use **Disconnect my AI** in Homes or **Stop sharing** in the local window. Close the local window and stop the static server with Ctrl+C when finished. Stopping the server alone leaves an already loaded page open.
+
+| Scope | Boundary |
+| --- | --- |
+| Pairing | Only the specific Homes tab opened by the launcher can request a channel. Pair within ten minutes. Pairing lasts at most eight hours. Reopen the district after disconnect or reload. |
+| Model | The local window uses the selected model at `127.0.0.1`. The Homes tab cannot supply a server, token, tools or model for these calls. If you customized Ollama’s origins, allow the exact local page origin `http://127.0.0.1:41886`. |
+| Data | A turn supplies public character information and one question or approved brief. The local page receives no account grant, notebook or Hub result. The visible reply returns to Homes under the same chat and sample storage rules as direct mode. |
+
+See the [pairing client](../src/harbour/ollamaPair.ts), [local window](../scripts/quay-pair/pair.js) and [pairing regression](../scripts/quay-pair-qa.mjs). After a build, run `node scripts/quay-pair-qa.mjs dist` to exercise both disconnect paths with fixture data. Stop any existing launcher on port 41886 before the test.
+
 ## A gateway for another provider
 
 Use an HTTPS endpoint ending in `/chat/completions` that accepts the OpenAI-compatible chat format, or `/api/chat` for native Ollama. Check the [compatibility notes](https://docs.ollama.com/openai) before choosing a model. Keep long-lived upstream API keys on the gateway, following [API key safety guidance](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety). Issue a short-lived, restricted access token to the visitor when needed. A token entered on a web page is accessible to that page. Use a trusted host, limit requests and cost per visitor, and review the gateway’s logging policy.
@@ -83,7 +100,7 @@ Use an HTTPS endpoint ending in `/chat/completions` that accepts the OpenAI-comp
 | Browser access | Permit the exact site origin, OPTIONS preflight and POST with Content-Type and optional Authorization. No cookies or redirects. No credentials or query string in the URL. |
 | Request | Two messages, system and user. Non-streaming. The browser sends the optional token as a bearer credential to the chosen endpoint. |
 | Response | JSON with `message.content` or `choices[0].message.content` for the selected format. Text only. |
-| Limits | 384-character question, 30-second request deadline, 64 KiB response body, up to 384 displayed characters. A failure never retries at a different provider. |
+| Limits | 384-character question, 64 KiB response body and up to 384 displayed characters. The deadline is 30 seconds, extended to 90 seconds for a local model when the window is local or the browser confirms loopback access. A failed request never retries automatically. See [timeout tests](../test/quayVisitorAI.test.ts). |
 | Troubleshooting | For a 401 or 403 check the token, origin and preflight. For empty reasoning replies use native Ollama or a concise chat model. If the browser times out and the local server saw no request, check the site’s local network permission. A browser can load the Ollama landing page while preventing a different site from sending a chat. If the request reached the server, warm up the model or select a smaller one. |
 | Review a draft | Compare the reply with the visible brief. Small models can invent details or get quantities wrong. A draft never performs an action. The [prompt tests](../test/quayVisitorAI.test.ts) check what leaves the browser, and the [walkthrough](../scripts/quay-provider-qa.mjs) checks the reminder and storage boundary. |
 

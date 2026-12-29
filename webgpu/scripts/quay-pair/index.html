@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern Quay · Local Ollama</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0c252a; color:#fff9ec; font:17px/1.55 system-ui,sans-serif }
+  main { margin:8vh auto; padding:24px; max-width:580px }
+  h1 { font:normal 38px/1.12 Georgia,serif }
+  button { color:inherit; font:inherit; background:none; border:1px solid #688985; border-radius:9px; padding:10px 14px; min-height:46px; cursor:pointer }
+  button:first-child { background:#ffe1a0; color:#0c252a; border-color:transparent }
+  nav { display:flex; flex-wrap:wrap; gap:10px }
+  strong,small { color:#acecd3; overflow-wrap:anywhere }
+  [role=status] { border-left:3px solid #acecd3; padding-left:12px }
+  button:disabled { opacity:.56; cursor:default }
+</style>
+<main>
+  <small>COMPANION INTELLIGENCE &nbsp; / &nbsp; LOCAL OLLAMA</small>
+  <h1>Bring your model to Lantern Quay</h1>
+  <p>Open one district and keep this window open. Only the tab you open here can pair with <strong id="model">MODEL_NAME</strong> on this computer.</p>
+  <p>In Homes, connect Memory first if you want to sync. Then select a resident and choose <b>Choose my AI → Pair local Ollama</b>.</p>
+  <p>Pairing lets homes.ci.computer send public character details and a question or selected example to this model. Chats enter your story. You can stop sharing at any time.</p>
+  <nav><button id="village">Open village</button><button id="city">Open port</button><button id="stop" disabled>Stop sharing</button></nav>
+  <p role="status">No tab paired.</p>
+</main>
+<script type="module" src="/pair.js"></script>
+</html>
