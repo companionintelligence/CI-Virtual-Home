@@ -167,6 +167,13 @@ async function walk(browser, phone) {
       stage = id + ' setup';
       await press('tab:People');
       await press('select:' + id);
+      if (id === 'felix' || id === 'nadia') {
+        const before = requests.length;
+        await press('work-question');
+        await output.filter({ hasText: 'Written reply' }).waitFor();
+        assert.match(await output.innerText(), id === 'felix' ? /repair ticket/i : /market road/i);
+        assert.equal(requests.length, before);
+      }
       await press('uncloud');
       assert.equal(await panel.locator('h2').innerText(), job.task);
       assert((await panel.innerText()).includes(job.app));

@@ -117,6 +117,12 @@ export function briefing(id: Resident, trail?: Festival) {
   return 'Last Ferry festival at Lantern Quay. ' + visits[id].work + ' ' + personas[id].motive + ' ' + current;
 }
 
+// These two buttons give directions and identify a document the visitor
+// may read. Keep the answer fixed before a request or a notebook write.
+export function isWorkFact(id: Resident, text: string) {
+  return (id === 'nadia' || id === 'felix') && text.trim() === visits[id].question;
+}
+
 // The work starter also works outside a visit. At a workplace, accept the same question
 // in the visitor's own words. Leave personal memories and attributed news to the SDK.
 function written(id: Resident, text: string, trail?: Festival, venue?: string) {
@@ -231,7 +237,7 @@ export class VillageLife extends HarbourLife {
   }
   chat(id: Resident, text: string, options: DialogueOptions, trail?: Festival, venue?: string) {
     const asksAboutPlan = /^(?:what are your plans(?: for today)?|what are you planning|who are you working with)[?!.]*$/i.test(text.trim());
-    const answer = !options.hosted && !options.endpoint &&
+    const answer = (isWorkFact(id, text) || (!options.hosted && !options.endpoint)) &&
       (asksAboutPlan ? planAnswer(this, id) : written(id, text.trim(), trail, venue));
     if (answer) {
       options.signal?.throwIfAborted();

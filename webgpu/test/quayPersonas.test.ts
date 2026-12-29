@@ -54,6 +54,26 @@ it('answers the six work prompts offline, including a second question in differe
   expect(post).not.toHaveBeenCalled();
 });
 
+it('uses only the written route and public ticket answers, even with AI enabled', async () => {
+  vi.stubGlobal('location', { origin: 'https://homes.ci.computer' });
+  const post = vi.fn(async () => Response.json({ id: 'nadia', text: 'Use the flooded stairs and ticket 822.' }));
+  vi.stubGlobal('fetch', post);
+  for (const options of [{ hosted: true }, { endpoint: '/api/harbour/chat' }, {}]) {
+    for (const id of ['nadia', 'felix'] as const) {
+      const life = new VillageLife(null);
+      const visit = visits[id];
+      const reply = await life.chat(id, visit.question, { ...options, hour: 15 });
+      expect(reply).toEqual({ source: 'local', text: visit.answer });
+      expect(reply.text).toMatch(id === 'nadia' ? /level market road/ : /repair ticket.*letter sealed/);
+      const turns = life.memories(id).filter(row => row.kind === 'conversation');
+      expect(turns).toHaveLength(1);
+      expect(turns[0].text).toContain(visit.answer);
+      expect(turns[0].text).not.toMatch(/822|flooded stairs/);
+    }
+  }
+  expect(post).not.toHaveBeenCalled();
+});
+
 it('keeps private note commands, corrections and recall distinct from workplace questions', async () => {
   const life = new VillageLife(null);
   const chat = (text: string) => life.chat('felix', text, { hour: 12 }, undefined, visits.felix.name);
@@ -96,7 +116,7 @@ it('recognises each decision in the next chapter while keeping clues and chat re
       const venue = visits[id].name;
       const clue = await life.chat(id, 'Give me a clue about the festival.', { hour: 16 }, trail, venue);
       clues.add(clue.text);
-      const answer = await life.chat(id, visits[id].question, { hour: 16, hosted: true }, trail, venue);
+      const answer = await life.chat(id, 'What do you look forward to tonight?', { hour: 16, hosted: true }, trail, venue);
       expect(answer.source).toBe('hosted');
     }
     expect(lines.size).toBe(step ? 2 : 1);

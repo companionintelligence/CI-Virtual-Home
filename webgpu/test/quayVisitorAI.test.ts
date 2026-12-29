@@ -51,20 +51,32 @@ it('makes no connections until asked and never stores the key in settings, brows
   });
 });
 
+it('refuses to forward the two fixed work answers from a direct adapter call', async () => {
+  mockFetch();
+  for (const config of [ollama, compatible]) {
+    const provider = createVisitorAI(config);
+    for (const id of ['nadia', 'felix'] as const) {
+      await expect(provider.ask(id, ' ' + visits[id].question + ' ')).rejects.toThrow(VisitorAIError);
+    }
+  }
+  expect(request).not.toHaveBeenCalled();
+});
+
 it('sends just the chosen resident’s public facts and current question to Ollama', async () => {
   const getItem = vi.fn(() => 'private notebook');
   vi.stubGlobal('localStorage', { getItem });
   mockFetch().mockImplementation(async () => Response.json({ message: { content: 'Yes.' } }));
   const provider = createVisitorAI(ollama);
   for (const id of residents) {
-    expect(await provider.ask(id, visits[id].question)).toBe('Yes.');
+    const question = id === 'felix' || id === 'nadia' ? 'What makes you smile at ' + visits[id].name + '?' : visits[id].question;
+    expect(await provider.ask(id, question)).toBe('Yes.');
     const [destination, init] = request.mock.calls.at(-1)!;
     expect(destination).toBe(ollama.endpoint);
     expect(init!.headers).toEqual({ 'Content-Type': 'application/json' });
     const payload = JSON.parse(String(init!.body));
     expect(payload).toEqual({
       model: ollama.model, stream: false, think: false, options: { num_predict: 120, temperature: 0.58 },
-      messages: [{ role: 'system', content: expect.any(String) }, { role: 'user', content: visits[id].question }],
+      messages: [{ role: 'system', content: expect.any(String) }, { role: 'user', content: question }],
     });
     const system = payload.messages[0].content;
     for (const fact of [profiles[id].name, personas[id].role, personas[id].motive, visits[id].work]) expect(system).toContain(fact);
