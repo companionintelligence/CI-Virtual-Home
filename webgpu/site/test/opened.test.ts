@@ -79,6 +79,8 @@ describe('the first screen of the front page', () => {
   test('its headline and both of its buttons need no script', () => {
     const first = pages.get('')!.split('<section class="hero"')[1].split('</section>')[0], plain = first.replace(/<(\w+)[^>]*\bneeds-js\b[\s\S]*?<\/\1>/g, '');
     expect(plain).toMatch(/<h1/);
+    const alternatives = tagsOf(plain).find(t => t.name === 'a' && t.at.href === 'https://hub.ci.computer/store?category=alternatives');
+    expect(alternatives?.at.rel).toBe('noopener noreferrer');
     expect(tagsOf(plain).filter(t => /\bbtn-(?:primary|secondary)\b/.test(t.at.class ?? '')).map(t => t.at.href)).toEqual([`./tour?home=${HERO.id}&family=${HERO.family.slug}`, 'https://ci.computer/core']);
   });
 });

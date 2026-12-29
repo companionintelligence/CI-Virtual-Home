@@ -81,6 +81,8 @@ node scripts/quay-plans-qa.mjs test/qa/dist/quay
 node scripts/quay-plans-qa.mjs test/qa/dist/quay --webkit
 ```
 
+**A step-free route?** and **Which note is public?** give the written story answers from Nadia and Felix even with a model connected. The [dialogue tests](../test/quayPersonas.test.ts) cover these exact prompts. Free-form replies still come from your selected provider and can be wrong.
+
 ## Library boundary
 
 [The host](../src/harbour/Harbour.ts) owns the renderer, time, controls, UI, world and routes. [Residents](../src/harbour/Residents.ts) passes metre positions and yaw to the package, advances exchanges after both residents reach their marks and supplies nearby witnesses. [The waterfront](../src/harbour/waterfront.ts) extends the existing coastal plan before it is packed. The ordinary tour skips the cast import.
@@ -127,7 +129,7 @@ QUAY_OLLAMA_MODEL=gemma3:1b node scripts/quay-ollama-qa.mjs
 QUAY_OLLAMA_MODEL=qwen3.5:4b node scripts/quay-ollama-qa.mjs --native
 ```
 
-The first command asks all six residents an authored work question over both `/api/chat` and `/v1/chat/completions` on `127.0.0.1:11434`. Expect 12 usable responses. The second command checks six native replies, useful when a reasoning model exhausts the compatibility endpoint’s token budget. The script checks format and length. Review the content separately in the browser. Node cannot establish browser origin access, XR support or Memory handoff. Use the [provider setup](VISITOR-AI.md) and [device checklist](CHECKLIST.md) for those checks.
+The first command asks all six residents a fictional free-form question over both `/api/chat` and `/v1/chat/completions` on `127.0.0.1:11434`. Expect 12 usable responses. The second command checks six native replies, useful when a reasoning model exhausts the compatibility endpoint’s token budget. The script checks format and length. Review the content separately in the browser. Node cannot establish browser origin access, XR support or Memory handoff. Use the [provider setup](VISITOR-AI.md) and [device checklist](CHECKLIST.md) for those checks.
 
 ### Walk through the districts
 

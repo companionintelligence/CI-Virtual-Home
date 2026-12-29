@@ -16,7 +16,7 @@ import { QuayPanel } from '../xr/quayPanel';
 import { StorySync } from './storySync';
 import type { Bookmark, QuayStorage } from './checkpoint';
 import { tabGrant } from './memoryLink';
-import { visits } from './villageLife';
+import { isWorkFact, visits } from './villageLife';
 import { draftPrompt, jobs, type Scope } from './uncloud';
 import { hubAlternatives } from '../../../assets/story/uncloud';
 import { isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
@@ -584,7 +584,7 @@ export class Harbour {
   }
   private async ask(text: string) {
     if (this.sending || this.sync.locked) return;
-    if (this.provider && !isNotebookQuestion(text)) return this.askProvider(text, false);
+    if (this.provider && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) return this.askProvider(text, false);
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
     const id = this.selected,
@@ -623,7 +623,7 @@ export class Harbour {
           id,
           reply.text,
           {
-            local: this.hosted && this.server ? 'Live AI unavailable · Written reply' : 'Written reply',
+            local: this.hosted && this.server && !isWorkFact(id, text) ? 'Live AI unavailable · Written reply' : 'Written reply',
             browser: 'On-device AI',
             server: 'Local AI',
             hosted: 'Live AI',

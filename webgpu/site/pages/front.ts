@@ -53,7 +53,7 @@ function hero(ctx: Ctx): Html {
   <div class="first-head"><p class="eyebrow">${claim('signoff')}</p>
     <h1 class="display" id="hero-title">${claim('rent-line')}</h1>
     ${fictional()}</div>
-  <p class="actions go">${button(door, 'Step inside', { icon: 'cube', label: `Step inside ${HERO.name}`, attributes: raw(' id="step-inside"') })}${button(links.alternatives, 'Compare open apps', { look: 'secondary', icon: 'out' })}</p>
+  <p class="actions go">${button(door, 'Step inside', { icon: 'cube', label: `Step inside ${HERO.name}`, attributes: raw(' id="step-inside"') })}${button(links.core, 'Buy Companion Core', { look: 'secondary' })}</p>
   <div class="first-stage">${!opened && orbit()}
     ${opened ? toy(ctx, HERO, opened, { sizes: HERO_SIZES, alt, seen: .625, marks, door: '#step-inside', lines: [f.label, coreSpot(HERO, false), `${facts(HERO)[0]}, ${facts(HERO)[2]}`] })
     : html`<figure class="hero-frame"><div class="hero-view">${homePicture(ctx, HERO, { sizes: HERO_SIZES, eager: true, tall: true, alt })}</div>
@@ -61,7 +61,7 @@ function hero(ctx: Ctx): Html {
     <ul class="hero-moments" aria-label="Moments in this home">${moments.map(m => html`<li style="--who:var(--${m.person!.colour})"><a href="${lookOn(ctx, HERO, m)}" data-campaign data-points="${m.person!.id}">${disc(m.person!)}<span><span class="hero-who"><b>${m.person!.name}</b>${roomOf(m) && html`<span class="vh">, </span><span>${roomOf(m)}</span>`}</span><span class="vh">. </span><strong>${m.title}</strong><small>${m.apps[0].label}, alternative to ${either(m.against)}</small></span></a></li>`)}</ul>
   </div>
   <div class="first-rest"><p class="lede">${count} See how people run open software on a Companion Core and decide what their personal AI can read.</p>
-    <p class="hero-more">${button(ctx.root + 'tour?harbour=village', 'Explore Lantern Quay', { look: 'link' })}${button('#homes', 'See all the homes', { look: 'link', campaign: false })}</p></div>
+    <p class="hero-more">${button(links.alternatives, 'Compare open apps', { look: 'link' })}${button(ctx.root + 'tour?harbour=village', 'Explore Lantern Quay', { look: 'link' })}${button('#homes', 'See all the homes', { look: 'link', campaign: false })}</p></div>
 </div></section>`;
 }
 

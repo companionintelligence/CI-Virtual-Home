@@ -1,7 +1,7 @@
 import { profiles, type Resident } from '@opencompanion/harbour';
 import { personas } from './personas';
 import { draftPrompt } from './uncloud';
-import { visits } from './villageLife';
+import { isWorkFact, visits } from './villageLife';
 import { createChatProvider, type VisitorAIConfig, VisitorAIError } from '../../packages/opencompanion-worlds';
 
 export { type VisitorAIConfig, VisitorAIError };
@@ -35,6 +35,7 @@ export function createVisitorAI(config: VisitorAIConfig): VisitorAI {
       return provider.ask(system, prompt, signal);
     },
     async ask(id: Resident, question: string, signal?: AbortSignal) {
+      if (isWorkFact(id, question)) throw new VisitorAIError('This question has a written answer in the village.');
       if (isNotebookQuestion(question)) throw new VisitorAIError('Ask about notes in the local notebook.');
       const { name } = profiles[id], { role, motive } = personas[id];
       const system = 'You are ' + name + ', ' + role + ' at the fictional Lantern Quay. ' + visits[id].work + ' ' + motive +
