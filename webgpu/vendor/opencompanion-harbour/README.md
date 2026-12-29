@@ -64,4 +64,22 @@ npm pack --ignore-scripts
 
 The build checks the TypeScript API, emits declarations and bundles the existing scene, motion and contact code. See `src/actors.node.test.ts` for bench transforms and cleanup, `src/life.node.test.ts` for persistence, dialogue and story cases and `contactRig.node.test.ts` for hand pose and gesture loading checks.
 
+## Rebuild the Lantern Quay milestone extension
+
+CI-Virtual-Home carries one local patch. Use a disposable [companion-avatar checkout](https://github.com/companionintelligence/companion-avatar/tree/c048573ab6c79eca6587304e655e577517359be4) at the revision below with Node 24. Start in the CI-Virtual-Home repository root with the disposable checkout alongside it.
+
+```sh
+homes="$PWD/webgpu"
+cd ../companion-avatar
+git switch --detach c048573ab6c79eca6587304e655e577517359be4
+pnpm install --frozen-lockfile
+git apply --check "$homes/vendor/harbour-milestone.patch"
+git apply "$homes/vendor/harbour-milestone.patch"
+cd packages/harbour
+node build.mjs
+diff -qr dist "$homes/vendor/opencompanion-harbour/dist"
+```
+
+The patch changes only `dist/index.js` and `dist/life.d.ts` in the bundle. Use `life.recordMilestone(id, text, previous?)` with fixed host-authored lines after a verified action. Never pass visitor input or generated dialogue. To advance a step, pass the exact previous private line and check for a successful return before awarding progress. See `webgpu/test/harbour.milestone.test.ts` for checkpoint replay, privacy, capacity and deletion cases.
+
 Code is licensed under PolyForm Noncommercial 1.0.0. Keep LICENSE with the distribution. The avatar and gesture files retain their own notices in CREDITS.txt.

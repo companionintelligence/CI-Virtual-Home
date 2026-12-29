@@ -30,6 +30,30 @@ Try “Remember that I repair the lighthouse lenses before sunrise.” Reload an
 
 Use **Memories** to review, correct or forget notes. A correction or deletion clears the resident’s chat history too. For guests, **Clear all harbour history** clears this browser’s harbour data after confirmation. Without browser storage, guest progress lasts for this visit only. For a connected story, **Sync → Disconnect** returns to the guest copy. **Erase saved story** removes the account save across both districts on all devices after confirmation. See [the sync controls](../src/harbour/storySync.ts). Only public news can pass between residents through gossip. See [the resident and dialogue API](../vendor/opencompanion-harbour/README.md), `packages/harbour/src/life.node.test.ts` in companion-avatar and [the host tests](../test/harbour.play.test.ts).
 
+## Follow a neighbour’s plans
+
+Choose **People → Rose → A wave for Nell → Watch them work**. Rose and Nell walk to the film studio, open the cabinet and examine a frame. Once the cabinet closes, reopen the plan from either neighbour to see how their relationship changed. **Leave plan** interrupts the task without awarding a step. The broadcast rehearsal and guided workplace scenes take priority. See the [walkthrough](../scripts/quay-plans-qa.mjs) and [both district tests](../test/harbour.play.test.ts).
+
+During a visit, the [scheduler](../src/harbour/plans.ts) invites pairs to the bench between 06:00 and 23:00 village time. It prefers the nearest shift among pairs with the least progress. You can bring a meeting forward or arrange it after hours. Off-camera work uses the same physical completion check. Closing the tab stops the simulation.
+
+| Host and partner | Project | Handoff |
+| --- | --- | --- |
+| Rose and Nell | A wave for Nell | Film frame |
+| Nell and Hugo | Supper after closing | Supper tin |
+| Hugo and Nadia | The seed library | Seed tray |
+| Nadia and Liv | A minute off air | Cue cards |
+| Liv and Felix | The other side | Record |
+| Felix and Rose | A face without a name | Photo sleeve |
+
+Each project has three steps. A pair shares one milestone in the host’s private notebook. Forgetting it removes progress for both. Visitor notes cannot grant credit. Check the [relationship tests](../test/harbour.plans.test.ts), [storage tests](../test/harbour.milestone.test.ts) and [prop checks](../test/harbour.planProps.test.ts).
+
+After running the [recovery check](../../docs/lantern-quay-memory.md#check-recovery-before-publication), run these commands from `webgpu` to test the same local build with temporary desktop and phone profiles.
+
+```sh
+node scripts/quay-plans-qa.mjs test/qa/dist/quay
+node scripts/quay-plans-qa.mjs test/qa/dist/quay --webkit
+```
+
 ## Library boundary
 
 [The host](../src/harbour/Harbour.ts) owns the renderer, time, controls, UI, world and routes. [Residents](../src/harbour/Residents.ts) passes metre positions and yaw to the package, advances exchanges after both residents reach their marks and supplies nearby witnesses. [The waterfront](../src/harbour/waterfront.ts) extends the existing coastal plan before it is packed. The ordinary tour skips the cast import.

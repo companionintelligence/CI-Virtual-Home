@@ -2,6 +2,7 @@ import { HarbourLife, converse, type Resident, type Memory, type DialogueOptions
 import { type Festival, type Stop } from './festival';
 import { QuayStorage, relationshipKey } from './checkpoint';
 import { personas } from './personas';
+import { planAnswer, planFor } from './plans';
 
 export const visits = {
   nell: {
@@ -229,7 +230,9 @@ export class VillageLife extends HarbourLife {
     return this.active?.id === id ? [this.active.fact, ...saved] : saved;
   }
   chat(id: Resident, text: string, options: DialogueOptions, trail?: Festival, venue?: string) {
-    const answer = !options.hosted && !options.endpoint && written(id, text.trim(), trail, venue);
+    const asksAboutPlan = /^(?:what are your plans(?: for today)?|what are you planning|who are you working with)[?!.]*$/i.test(text.trim());
+    const answer = !options.hosted && !options.endpoint &&
+      (asksAboutPlan ? planAnswer(this, id) : written(id, text.trim(), trail, venue));
     if (answer) {
       options.signal?.throwIfAborted();
       this.recordTurn(id, text, answer);
@@ -237,7 +240,11 @@ export class VillageLife extends HarbourLife {
     }
     const here = venue ? 'Meeting the visitor now at ' + venue + '. ' : '';
     const bond = this.scores[id] ? ' Visitor: ' + this.relationship(id) + '.' : '';
-    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: here + briefing(id, trail) + bond } };
+    // Supply only the authored request. The stored milestone and partner's
+    // notebook are private and never go in another resident's prompt.
+    const plan = asksAboutPlan ? planFor(this, id) : undefined;
+    const context = plan && !plan.done ? 'Next request: “' + plan.step[0] + '” ' : '';
+    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: context + here + briefing(id, trail) + bond } };
     this.active = turn;
     try {
       // The SDK builds its two prompts synchronously. Drop the temporary fact
