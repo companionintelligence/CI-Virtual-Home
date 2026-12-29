@@ -1,4 +1,5 @@
 // Writes public/stories/: one file for each family and office with what its tour says, and index.json with who lives where.
+// Writes public/quay-tools/: a separate public Hub snapshot for each resident and read permission.
 // Usage: node --no-warnings scripts/build-stories.mjs [--check]
 import './help.mjs';
 import { createHash } from 'node:crypto';
@@ -8,7 +9,7 @@ import { runnerImport } from 'vite';
 import { stopsOf } from './designs.mjs';
 import { comparing } from './comparing.mjs';
 
-const APP = resolve(import.meta.dirname, '..'), REPO = resolve(APP, '..'), OUT = join(APP, 'public/stories');
+const APP = resolve(import.meta.dirname, '..'), REPO = resolve(APP, '..');
 const load = async (file) => (await runnerImport(join(APP, file), { configFile: false, root: APP, logLevel: 'error' })).module;
 const json = (file) => JSON.parse(readFileSync(join(REPO, file), 'utf8'));
 const { homes } = await load('site/data/homes.ts'), { offices, stationNames, questionsIn, storiesIn } = await load('site/data/directory.ts');
@@ -165,13 +166,29 @@ written.set('index.json', JSON.stringify({
   access: { checkedOn, labels, alternatives: links.alternatives, store: links.store },
 }));
 
-if (process.argv.includes('--check')) {
-  const stale = [...written].filter(([name, data]) => !existsSync(join(OUT, name)) || !readFileSync(join(OUT, name)).equals(Buffer.from(data))).map(([name]) => name);
-  if (stale.length) { console.error(`Stale: ${stale.join(', ')}. Run scripts/build-stories.mjs.`); process.exit(1); }
-  console.log(`${written.size} files are current`);
-} else {
-  mkdirSync(OUT, { recursive: true });
-  for (const name of readdirSync(OUT, { recursive: true }).map(String)) if (/\.(json|m4a)$/.test(name) && !written.has(name)) rmSync(join(OUT, name));
-  for (const [name, data] of written) { mkdirSync(join(OUT, name, '..'), { recursive: true }); writeFileSync(join(OUT, name), data); }
-  console.log(`${homes.length} families and ${offices.length} offices in public/stories, ${Math.round([...written.values()].reduce((sum, d) => sum + d.length, 0) / 1024)} kB`);
+// One read returns only the requested fields. Keep an empty apps list when
+// the resident's app is the only eligible listing for this service.
+const { jobs } = await load('src/harbour/uncloud.ts'), tools = new Map();
+for (const { slug: id, app, service } of Object.values(jobs)) {
+  const listing = listings.get(id);
+  const eligible = (s) => !s.deprecated && s.alternatives.includes(service) && mayCompare(s.id, service);
+  if (!listing || listing.name !== app || !eligible(listing)) throw new Error(`No current Hub comparison for ${id} and ${service}`);
+  const apps = [...listings.values()].filter((s) => s.id !== id && eligible(s)).slice(0, 6).map(({ id, name }) => ({ id, name }));
+  tools.set(`${id}-privacy.json`, JSON.stringify({ id, checkedOn, privacy: privacyLabel(listing) }));
+  tools.set(`${id}-alternatives.json`, JSON.stringify({ id, checkedOn, service, apps }));
 }
+
+const check = process.argv.includes('--check');
+for (const [folder, files] of [['stories', written], ['quay-tools', tools]]) {
+  const out = join(APP, 'public', folder);
+  const obsolete = existsSync(out) ? readdirSync(out, { recursive: true }).map(String).filter((name) => /\.(json|m4a)$/.test(name) && !files.has(name)) : [];
+  if (check) {
+    const stale = [...files].filter(([name, data]) => !existsSync(join(out, name)) || !readFileSync(join(out, name)).equals(Buffer.from(data))).map(([name]) => name);
+    if (stale.length || obsolete.length) { console.error(`Stale in public/${folder}: ${[...stale, ...obsolete].join(', ')}. Run scripts/build-stories.mjs.`); process.exit(1); }
+  } else {
+    for (const name of obsolete) rmSync(join(out, name));
+    for (const [name, data] of files) { mkdirSync(join(out, name, '..'), { recursive: true }); writeFileSync(join(out, name), data); }
+  }
+}
+if (check) console.log(`${written.size + tools.size} files are current`);
+else console.log(`${homes.length} families and ${offices.length} offices in public/stories, ${Math.round([...written.values()].reduce((sum, d) => sum + d.length, 0) / 1024)} kB. ${tools.size} files in public/quay-tools`);

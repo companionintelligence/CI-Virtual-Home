@@ -18,6 +18,7 @@ import type { Bookmark, QuayStorage } from './checkpoint';
 import { tabGrant } from './memoryLink';
 import { isWorkFact, visits } from './villageLife';
 import { draftPrompt, jobs, type Scope } from './uncloud';
+import { HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
 import { isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
 import { providerForm } from './providerForm';
@@ -127,6 +128,7 @@ export class Harbour {
   private provider?: VisitorAI;
   private setup?: HTMLFormElement;
   private scope?: Scope;
+  private readonly hub = new HubTools();
   private answered = false;
   private sending?: AbortController;
   private editing?: string;
@@ -479,6 +481,7 @@ export class Harbour {
     );
   }
   private show(tab: Tab) {
+    this.hub.cancel();
     this.watching = undefined;
     this.sync.cancelPrompt();
     this.dismissSetup();
@@ -531,6 +534,10 @@ export class Harbour {
     this.head.setAttribute('aria-expanded', String(!value));
     this.card.classList.toggle('compact', value);
     if (value) {
+      if (this.hub.current) {
+        this.hub.cancel();
+        this.draw();
+      }
       this.pauseDuet();
       if (this.voices) this.speech.stop();
       this.field.blur();
@@ -743,6 +750,26 @@ export class Harbour {
         }
       }
       add('tab:Talk', 'Back to chat');
+    } else if (this.tab === 'Uncloud' && this.hub.current) {
+      const request = this.hub.current;
+      const job = jobs[request.resident];
+      const privacy = request.tool === 'privacy';
+      title = privacy ? 'App privacy' : 'Compare apps';
+      if (request.phase === 'confirm') {
+        line = 'Let ' + person.name + (privacy
+          ? ' read the Hub privacy label for ' + job.app
+          : ' find alternatives to ' + job.service + ' alongside ' + job.app) +
+          '?\n\nOne lookup in the public Hub snapshot on Homes. No account, private files, chat or AI model involved.';
+        add('hub-allow:' + request.ticket, 'Allow once');
+        add('hub-close', 'Deny');
+      } else if (request.phase === 'reading') {
+        line = 'Reading the Hub snapshot…';
+        add('hub-close', 'Cancel');
+      } else {
+        line = request.phase === 'done' ? request.result.summary :
+          'Couldn’t read this snapshot. Go back to ask again.';
+        add('hub-close', 'Back to the example');
+      }
     } else if (this.tab === 'Uncloud') {
       const job = jobs[this.selected];
       title = job.task;
@@ -761,6 +788,10 @@ export class Harbour {
         }
         if (!this.sending) add('scope:' + (1 - this.scope), job.views[this.scope === 0 ? 1 : 0].label);
         add('uncloud', 'Start over');
+      }
+      if (!this.sending) {
+        add('hub:privacy', 'Check app privacy');
+        add('hub:alternatives', 'Find alternatives');
       }
       add('tab:Talk', 'Talk to ' + person.name);
       if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');
@@ -1027,7 +1058,7 @@ export class Harbour {
     this.heading.textContent = title;
     this.caption.textContent = line;
     this.caption.classList.toggle('quay-brief', this.tab === 'Uncloud');
-    if (this.tab === 'Uncloud' && this.scope !== undefined) {
+    if (this.tab === 'Uncloud' && this.scope !== undefined && !this.hub.current) {
       // Give the same script that XR reads aloud visible section labels.
       this.caption.replaceChildren();
       for (const block of line.split('\n\n')) {
@@ -1148,10 +1179,13 @@ export class Harbour {
       links.append(link);
       this.controls.append(links);
     }
-    if (this.tab === 'Uncloud') {
+    if (this.tab === 'Uncloud' && (!this.hub.current || this.hub.current.phase === 'done')) {
       const job = jobs[this.selected];
       const links = element('div', '', 'quay-links');
-      for (const [href, label] of [['https://hub.ci.computer/store/' + job.slug, job.app + ' in Hub'], [hubAlternatives, 'Compare alternatives']]) {
+      const apps = this.hub.current?.result.apps ?? [{ id: job.slug, name: job.app }];
+      const destinations = apps.map(app => ['https://hub.ci.computer/store/' + app.id, app.name + ' in Hub']);
+      destinations.push([hubAlternatives, 'Compare alternatives']);
+      for (const [href, label] of destinations) {
         const link = element('a', label + ' ↗');
         link.href = href;
         link.target = '_blank';
@@ -1214,6 +1248,23 @@ export class Harbour {
         a.speak(host, jobs[host].request);
         return;
       }
+      case 'hub':
+        if (this.tab !== 'Uncloud' || this.sending || this.hub.current) return;
+        this.hub.request(id, value);
+        this.output.textContent = '';
+        this.card.scrollTop = 0;
+        break;
+      case 'hub-allow':
+        if (this.tab !== 'Uncloud' || !this.hub.current) return;
+        void this.hub.allow(id, value).then(() => {
+          if (this.hub.current?.ticket === value) this.draw();
+        });
+        this.card.scrollTop = 0;
+        break;
+      case 'hub-close':
+        this.hub.cancel();
+        this.card.scrollTop = 0;
+        break;
       case 'scope': {
         if (this.tab !== 'Uncloud' || this.sending || (value !== '0' && value !== '1')) return;
         this.scope = value === '0' ? 0 : 1;
@@ -1586,6 +1637,7 @@ export class Harbour {
   }
   dispose() {
     this.disposed = true;
+    this.hub.cancel();
     this.dismissSetup();
     this.provider = undefined;
     this.sync.dispose();

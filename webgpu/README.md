@@ -30,7 +30,7 @@ Then open <http://localhost:5199> for the site, or go straight to a home:
 | Address | Shows |
 | --- | --- |
 | `tour?harbour=village` or `tour?harbour=city` | [Lantern Quay](docs/HARBOUR.md), the coastal house with the OpenCompanion cast. See `test/harbour.play.test.ts` |
-| `tour?harbour=village#uncloud-rose` | Rose’s permission example. Try the same fragment in the port district. |
+| `tour?harbour=village#uncloud-rose` | Rose’s example and [one-time Hub lookups](docs/HARBOUR.md#one-lookup-at-a-time). Try the same fragment in the port district. |
 | `apps?scope=alternatives` | Compare tasks and disclosures and follow the links to Hub. |
 | `tour?home=aurora` | A home. Also `office=garage-lab`, or neither for the coastal home |
 | `&view=dollhouse`, `floors` or `cut` | It without its roof, with its floors apart, or cut open |

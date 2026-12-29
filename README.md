@@ -25,6 +25,7 @@ This guide describes the checkout. New tour previews, resident examples and **Ch
 | --- | --- |
 | [Find an alternative](https://homes.ci.computer/apps?scope=alternatives) | [App stories](docs/app-stories.md) connect rooms and desks to specific tasks. Check the app’s data practices in the [Hub store](https://hub.ci.computer/store?category=alternatives). |
 | [Visit Lantern Quay](https://homes.ci.computer/village) | [Six residents](webgpu/docs/HARBOUR.md) stage a festival and a broadcast. Try a fictional permission decision before choosing whether to send a real message. |
+| [Try the Hub tools in this checkout](webgpu/docs/HARBOUR.md#one-lookup-at-a-time) | Give a resident one lookup in a dated public catalog. Read the app’s privacy label or compare alternatives. |
 | [Bring your own AI](webgpu/docs/VISITOR-AI.md) | Choose the destination for a question. [Memory sync](docs/lantern-quay-memory.md) is a separate choice for resuming the story across devices. |
 | [Build a world](docs/agent-worlds.md) | See how a Three.js host supplies the environment and connects OpenCompanion’s actors, conversations and notebooks. |
 
