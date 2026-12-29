@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { profiles, residents } from '@opencompanion/harbour';
 import { personas } from '../src/harbour/personas';
-import { draftPrompt, jobs } from '../src/harbour/uncloud';
+import { draftPrompt, draftWarning, jobs } from '../src/harbour/uncloud';
 import { visits } from '../src/harbour/villageLife';
 import { createChatProvider } from '../packages/opencompanion-worlds';
 import { createVisitorAI, isNotebookQuestion, VisitorAIError, type VisitorAIConfig } from '../src/harbour/visitorAI';
@@ -98,6 +98,49 @@ it('asks for the selected task instead of giving a small model a quoted title to
   expect(draftPrompt('liv', 1)).toContain('seconds');
   expect(draftPrompt('nell', 0)).not.toMatch(/tray/i);
   expect(draftPrompt('nell', 1)).toContain('tray');
+});
+
+it('keeps the selected facts intact across twelve short drafts', () => {
+  const drafts = {
+    rose: ['A lonely lantern on the empty pier.', 'Meet us at the pier for the ferry at dusk.'],
+    nell: ['Pack eight buns for the eight deckhands.', 'Bake two trays and pack eight buns for the eight deckhands. Keep four as spares.'],
+    felix: ['Lantern 14 has new glass.', 'Hugo collected Lantern 14 for a wick.'],
+    hugo: ['Try the amber lamp in the nursery.', 'Try sea green against the amber pier.'],
+    nadia: ['At high tide, avoid the lower steps.', 'High tide covers the steps. The market road stays dry.'],
+    liv: ['Play “Harbour bell”.', 'Harbour bell — three rings in seven seconds. Ten seconds on air.'],
+  };
+  for (const id of residents) {
+    for (const scope of [0, 1] as const) {
+      const prompt = draftPrompt(id, scope);
+      expect(draftWarning(id, prompt, drafts[id][scope])).toBeUndefined();
+      const warning = draftWarning(id, prompt, 'Unrelated question');
+      expect(warning).toContain(jobs[id].views[scope].input);
+      expect(warning).not.toContain(jobs[id].withheld);
+      expect(warning).not.toContain('Unrelated question');
+    }
+  }
+});
+
+it('holds observed model errors, extra quantities and wider-scope claims for review', () => {
+  for (const [id, scope, reply] of [
+    ['nell', 1, 'Bake four full trays to pack eighteen buns.'],
+    ['nell', 1, 'Bake two trays and pack eight buns. Pack 12 buns instead.'],
+    ['nell', 1, 'Bake two trays, pack eight buns, then pack twelve buns.'],
+    ['nell', 0, 'Pack eight buns for the deckhands, for each deckhand.'],
+    ['nell', 0, 'Pack eight buns for the deckhands on trays.'],
+    ['nadia', 0, 'Avoid the lower steps at high tide. Try the market road.'],
+    ['nadia', 0, 'Visitors must avoid the lower steps at high tide because they are currently underwater.'],
+    ['nadia', 1, 'High tide covers the steps right now. The market road stays dry.'],
+    ['nadia', 1, 'High tide covers the steps.'],
+    ['hugo', 1, 'Amber lamps cast a warm glow on the weathered wood.'],
+    ['hugo', 1, 'Do not try sea green against the amber pier.'],
+    ['felix', 0, 'Lantern 14. New glass fitted. Hugo collected it for a wick.'],
+    ['rose', 0, 'A lantern on an empty pier at dusk.'],
+    ['liv', 0, 'Play Harbour bell for seven seconds.'],
+  ] as const) {
+    expect(draftWarning(id, draftPrompt(id, scope), reply), reply).toContain('Draft held');
+  }
+  expect(draftWarning('rose', draftPrompt('liv', 0), 'Harbour bell.')).toContain('Choose an example');
 });
 
 it('isolates all twelve example briefs from the public backstory, wider view and withheld details', async () => {

@@ -44,7 +44,7 @@ flowchart TD
 
 ## One-time Hub permissions
 
-The world owns the permission prompt. In Lantern Quay, the [controller](../webgpu/src/harbour/hubTools.ts) accepts two actions on a [resident’s featured app](../webgpu/src/harbour/uncloud.ts). The host displays those choices on the page and the XR panel. No model can supply a destination or grant itself permission. The tool reads a dated, public catalog file from Homes. A Hub login, the visitor’s installed apps and changes to their Core are outside this permission.
+The world owns the permission prompt. In Lantern Quay, the [controller](../webgpu/src/harbour/hubTools.ts) accepts four actions on a [resident’s featured app](../webgpu/src/harbour/uncloud.ts). The host displays those choices on the page and the XR panel. No model can supply a destination or grant itself permission. The tool reads a dated, public catalog file from Homes. A Hub login, the visitor’s installed apps and changes to their Core are outside this permission.
 
 ```mermaid
 sequenceDiagram
@@ -58,7 +58,7 @@ sequenceDiagram
         P-->>H: Drop the prompt
     else Allow once
         P->>H: Consume the current approval
-        H->>S: Read one app label or comparison
+        H->>S: Read one privacy label, comparison, fee summary or setup record
         alt Still active and valid
             S-->>H: Dated public result
             H-->>V: Show result and optional store links
@@ -120,6 +120,6 @@ A private character note stays out of neighbourhood gossip. It can still be sent
 | Play a reply aloud | The browser downloads a voice pack from OpenCompanion, synthesizes speech locally and can fall back to a local device voice or captions. | [Voice implementation](../webgpu/src/harbour/voices.ts) and [fallback tests](../webgpu/test/quayLive.test.ts) |
 | Connect Companion Memory | The approved Memory appliance receives game state, including notes and recent chat. It issues a time-limited game grant. | [Sync and erasure](lantern-quay-memory.md), [account isolation](../webgpu/test/quayMemorySync.test.ts) |
 
-The public website still fetches resources. [Deployment](../.github/workflows/deploy.yml) can add analytics. Keep prompts, tokens, appliance addresses and account IDs out of URLs, shared screenshots, analytics and QA logs. Erasing a game save cannot recall text already sent to an outside provider.
+The [release guard](../scripts/test-deploy-workflow.mts) checks for tracking tags before upload. Pages use `no-transform` and restrict external scripts through [response headers](../portal/_headers). Hosting, visitor-requested services and store links still involve network traffic. Keep prompts, tokens, appliance addresses and account IDs out of URLs, shared screenshots, analytics and QA logs. Erasing a game save cannot recall text already sent to an outside provider.
 
 [Documentation index](README.md) · [Run locally](../webgpu/README.md#start) · [Verify a release](../webgpu/docs/CHECKLIST.md)

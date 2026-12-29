@@ -31,7 +31,7 @@ export function providerForm(accept: (provider: VisitorAI) => void) {
   label('Chat format', format);
   const endpoint = input('Full chat endpoint', local, 512, 'url');
   endpoint.value = local;
-  const model = input('Model name', 'e.g. gemma3:1b', 160);
+  const model = input('Model name', 'e.g. gemma4:e4b', 160);
   const token = input('Temporary gateway token (optional)', 'Never enter a permanent API key', 4096, 'password');
   const help = document.createElement('details');
   const summary = document.createElement('summary');
@@ -39,7 +39,7 @@ export function providerForm(accept: (provider: VisitorAI) => void) {
   help.append(summary,
     'Use a locally installed chat model. Allow ' + location.origin +
     ' in OLLAMA_ORIGINS and restart Ollama. A phone or headset needs its own server or a trusted HTTPS gateway. Keep Ollama off the public internet. ' +
-    'If this browser cannot reach localhost, run node scripts/quay-ollama-pair.mjs gemma3:1b from webgpu using your installed model. ' +
+    'If this browser cannot reach localhost, run node scripts/quay-ollama-pair.mjs gemma4:e4b from webgpu using your installed model. ' +
     'Open the printed local address and launch Homes there. Choose Pair local Ollama in the new tab.');
   const status = document.createElement('small');
   status.setAttribute('role', 'alert');
@@ -54,7 +54,7 @@ export function providerForm(accept: (provider: VisitorAI) => void) {
     const ollama = format.value === 'ollama';
     endpoint.value = ollama ? local : '';
     endpoint.placeholder = ollama ? local : 'https://example.org/v1/chat/completions';
-    model.placeholder = ollama ? 'e.g. gemma3:1b' : 'Name on your gateway';
+    model.placeholder = ollama ? 'e.g. gemma4:e4b' : 'Name on your gateway';
     model.value = '';
   };
   form.onsubmit = event => {

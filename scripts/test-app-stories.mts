@@ -50,7 +50,11 @@ async function open(mobile) {
     isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,reducedMotion:'reduce'});
   page.setDefaultTimeout(12000);
   if (!args.origin) await stubGoogleFonts(page,server.origin);
-  await page.route(/googletagmanager\.com|google-analytics\.com/,r=>r.fulfill({status:204}));
+  page.on('request', (request: { url(): string }) => {
+    const { hostname } = new URL(request.url());
+    if (/(^|\.)(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|cloudflareinsights\.com)$/.test(hostname))
+      failures.push('Unexpected analytics request to ' + hostname);
+  });
   return page;
 }
 async function worker() {

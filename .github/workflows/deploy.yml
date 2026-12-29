@@ -343,47 +343,32 @@ jobs:
         with:
           node-version: 22
 
-      # Google Analytics 4, production only (previews would pollute the stats). The measurement id is the repository
-      # variable GA_MEASUREMENT_ID (a variable, not a secret: it ships in every page's HTML), never in the code:
-      #   gh variable set GA_MEASUREMENT_ID --body G-XXXX --repo companionintelligence/ci-virtual-home
-      # Inline, because this workflow runs no checkout and no repository script. It edits the downloaded files only, in
-      # a step with no token. No-op unless the id matches /^G-[A-Z0-9]+$/; idempotent (a page that already carries
-      # gtag.js is skipped). The site's only CSP is frame-ancestors (portal/_headers), which restricts no script, so the inline
-      # config snippet needs no header change. data-cfasync="false" keeps Cloudflare's Rocket Loader (on for the ci.computer zone)
-      # from holding both tags back and rewriting their type.
-      - name: Inject Google Analytics
-        if: steps.gate.outputs.ready == 'true' && needs.plan.outputs.target == 'production'
+      # Inspect the downloaded artifact without executing it or changing its HTML.
+      # Keep this independent of the checkout and of the upload credentials.
+      - name: Check site privacy
+        if: steps.gate.outputs.ready == 'true'
         working-directory: ${{ runner.temp }}/pages
-        env:
-          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
         run: |
           node --input-type=module - <<'EOF'
-          import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+          import { readdirSync, readFileSync } from 'node:fs';
           import { join } from 'node:path';
-          const id = (process.env.GA_MEASUREMENT_ID || '').trim();
-          if (!/^G-[A-Z0-9]+$/.test(id)) {
-            console.log('Google Analytics: GA_MEASUREMENT_ID unset or invalid, nothing to do');
-            process.exit(0);
+          const rules = readFileSync('site/_headers', 'utf8');
+          const shared = rules.match(/^\/\*\r?\n((?:[ \t]+[^\n]*\n)+)/m)?.[1] ?? '';
+          if (!/^\s*Cache-Control:[^\n]*\bno-transform\b/im.test(shared) ||
+              !/^\s*Content-Security-Policy:[^\n]*script-src-elem 'self' 'unsafe-inline' blob:\s*$/im.test(shared)) {
+            throw Error('Missing protection against third-party scripts on site pages');
           }
-          const snippet =
-            `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}" data-cfasync="false"></script>\n` +
-            `<script data-cfasync="false">\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\n` +
-            `gtag('js', new Date());\ngtag('config', '${id}');\n</script>\n`;
-          function* htmlFiles(dir) {
-            for (const e of readdirSync(dir, { withFileTypes: true })) {
-              const p = join(dir, e.name);
-              if (e.isDirectory()) yield* htmlFiles(p);
-              else if (/\.html?$/i.test(e.name)) yield p;
+          const tracker = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|cloudflareinsights\.com|data-cf-beacon|\bgtag\s*\(/i;
+          function check(dir) {
+            for (const entry of readdirSync(dir, { withFileTypes: true })) {
+              const file = join(dir, entry.name);
+              if (entry.isDirectory()) check(file);
+              else if (entry.isFile() && /\.html?$/i.test(entry.name) && tracker.test(readFileSync(file, 'utf8'))) {
+                throw Error('Unexpected analytics markup in the site artifact');
+              }
             }
           }
-          let changed = 0;
-          for (const f of htmlFiles('site')) {
-            const src = readFileSync(f, 'utf8');
-            if (src.includes('googletagmanager.com/gtag/js') || !/<\/head>/i.test(src)) continue;
-            writeFileSync(f, src.replace(/<\/head>/i, () => snippet + '</head>'));
-            changed++;
-          }
-          console.log(`Google Analytics: ${id} injected into ${changed} file(s)`);
+          check('site');
           EOF
 
       # No token in this step's environment, and no install scripts (esbuild's and workerd's are for Wrangler's local

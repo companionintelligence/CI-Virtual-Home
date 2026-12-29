@@ -17,8 +17,8 @@ import { StorySync } from './storySync';
 import type { Bookmark, QuayStorage } from './checkpoint';
 import { tabGrant } from './memoryLink';
 import { isWorkFact, visits } from './villageLife';
-import { draftPrompt, jobs, type Scope } from './uncloud';
-import { HubTools } from './hubTools';
+import { draftPrompt, draftWarning, jobs, type Scope } from './uncloud';
+import { hubActions, HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
 import { isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
 import { providerForm } from './providerForm';
@@ -708,6 +708,11 @@ export class Harbour {
         return;
       }
       if (sample) {
+        const warning = draftWarning(id, text, reply);
+        if (warning) {
+          this.output.textContent = warning;
+          return;
+        }
         this.output.textContent = 'AI draft · ' + provider.label + '\nCheck the facts against your example.\n' + reply;
         this.actors.speak(id, reply);
       } else {
@@ -792,12 +797,10 @@ export class Harbour {
     } else if (this.tab === 'Uncloud' && this.hub.current) {
       const request = this.hub.current;
       const job = jobs[request.resident];
-      const privacy = request.tool === 'privacy';
-      title = privacy ? 'App privacy' : 'Compare apps';
+      title = request.action.title;
       if (request.phase === 'confirm') {
-        line = 'Let ' + person.name + (privacy
-          ? ' read the Hub privacy label for ' + job.app
-          : ' find alternatives to ' + job.service + ' alongside ' + job.app) +
+        const target = request.action.tool === 'alternatives' ? job.service + ' alongside ' + job.app : job.app;
+        line = 'Let ' + person.name + ' ' + request.action.ask + ' ' + target +
           '?\n\nOne lookup in the public Hub snapshot on Homes. No account, private files, chat or AI model involved.';
         add('hub-allow:' + request.ticket, 'Allow once');
         add('hub-close', 'Deny');
@@ -829,8 +832,7 @@ export class Harbour {
         add('uncloud', 'Start over');
       }
       if (!this.sending) {
-        add('hub:privacy', 'Check app privacy');
-        add('hub:alternatives', 'Find alternatives');
+        for (const item of hubActions) add('hub:' + item.tool, item.label);
       }
       add('tab:Talk', 'Talk to ' + person.name);
       if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');

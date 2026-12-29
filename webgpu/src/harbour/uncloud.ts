@@ -85,20 +85,77 @@ export const jobs = {
 
 export type Scope = 0 | 1;
 
-// A short instruction per view lets a small model use the approved details
-// without repeating a quoted chapter title or learning the other view.
-const directions: Record<Resident, [string, string]> = {
-  rose: ['Caption the sketch. Mention the lantern and where it stands.', 'Invite visitors to the pier. Include when the ferry arrives.'],
-  nell: ['Tell the night baker how many buns to pack and for whom.', 'Tell the baker how many full trays to bake and how many buns to pack.'],
-  felix: ['Write the lantern number and the completed repair. Leave out the cause.', 'Write a handover note naming who collected the lantern and why.'],
-  hugo: ['Suggest one available lamp colour for the nursery.', 'Suggest a colour that contrasts with the pier and explain why.'],
-  nadia: ['Warn visitors which steps to avoid and when.', 'Name the dry road and the hazard. Omit directions and turns.'],
-  liv: ['Tell the radio producer which clip to play by name.', 'Give the radio producer a timed cue. Include how many rings and how many seconds they take.'],
+// These are the words a visitor can check against the selected view. Put the
+// arithmetic and the colour choice in the brief, not in a model's guesses.
+// Both prompt and check use the same list. Never borrow from the other scope.
+type Brief = { action: string; keep: string[] };
+const briefs: Record<Resident, [Brief, Brief]> = {
+  rose: [
+    { action: 'Caption the sketch.', keep: ['lantern', 'empty pier'] },
+    { action: 'Invite visitors to meet the last ferry.', keep: ['pier', 'ferry', 'dusk'] },
+  ],
+  nell: [
+    { action: 'Tell the baker what to pack.', keep: ['pack eight buns', 'deckhands'] },
+    { action: 'Give the baker the two instructions.', keep: ['bake two trays', 'pack eight buns'] },
+  ],
+  felix: [
+    { action: 'Record the completed repair.', keep: ['Lantern 14', 'new glass'] },
+    { action: 'Write a handover note.', keep: ['Hugo collected', 'Lantern 14', 'for a wick'] },
+  ],
+  hugo: [
+    { action: 'Suggest an available colour.', keep: ['amber', 'nursery'] },
+    { action: 'Recommend the contrasting lamp.', keep: ['try sea green', 'amber pier'] },
+  ],
+  nadia: [
+    { action: 'Warn visitors of the danger.', keep: ['avoid the lower steps', 'high tide'] },
+    { action: 'Write a sign pointing to the dry route.', keep: ['the market road stays dry', 'high tide covers the steps'] },
+  ],
+  liv: [
+    { action: 'Cue the producer to play the named clip.', keep: ['Harbour bell'] },
+    { action: 'Give a timed radio cue.', keep: ['Harbour bell', 'three rings in seven seconds', 'ten seconds on air'] },
+  ],
 };
 
-// A short, inspectable request. The UI renders this exact text before a
-// visitor can send it. No other view or withheld field is interpolated.
 export function draftPrompt(id: Resident, scope: Scope) {
-  const job = jobs[id];
-  return 'Draft one line using only this fictional material. ' + job.views[scope].input + ' ' + directions[id][scope];
+  const { action, keep } = briefs[id][scope];
+  return 'Draft one line using only this fictional material. ' + jobs[id].views[scope].input + ' ' +
+    action + ' Include each phrase exactly: “' + keep.join('”, “') + '”. No extra names or numbers.';
+}
+
+// A conservative check for these twelve short English briefs, not a general
+// fact checker. A near miss can be reviewed without speaking the model's
+// unsupported answer or retrying the request behind the visitor's back.
+const widerDetails: Record<Resident, RegExp> = {
+  rose: /\b(?:ferry|dusk)\b/,
+  nell: /\b(?:trays?|spares?)\b/,
+  felix: /\b(?:hugo|wick|collected)\b/,
+  hugo: /\b(?:sensor|pier|dusk)\b/,
+  nadia: /\b(?:market|road)\b/,
+  liv: /\b(?:rings?|seconds?)\b/,
+};
+
+const normalise = (line: string) => ' ' + line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const extraNumber = /\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/;
+
+export function draftWarning(id: Resident, prompt: string, reply: string): string | undefined {
+  const scope = ([0, 1] as const).find(index => prompt === draftPrompt(id, index));
+  if (scope === undefined) return 'Choose an example to check this draft.';
+  const line = normalise(reply);
+  const { keep } = briefs[id][scope];
+  // Remove only approved quantities in context. Checking a bag of numbers
+  // alone would accept swapped bun counts or an extra, conflicting instruction.
+  let rest = line;
+  if (id === 'nell') {
+    rest = rest.replace(/\beight deckhands\b/, '').replace(/\bone bun each\b/, '');
+    if (scope === 1) rest = rest.replace(/\bfour (?:(?:are|as) )?spares?\b/, '');
+  }
+  for (const phrase of keep) rest = rest.replace(normalise(phrase), ' ');
+  if (!keep.every(phrase => line.includes(normalise(phrase))) ||
+      (scope === 0 && widerDetails[id].test(line)) ||
+      // Nadia has a conditional warning, never a live tide reading.
+      (id === 'nadia' && /\b(?:currently|now|at present|already|today|tonight|this (?:morning|afternoon|evening))\b/.test(line)) ||
+      extraNumber.test(rest) ||
+      /\b(?:never|not|don t|instead|each deckhand|per deckhand)\b/.test(line)) {
+    return 'Draft held for review. Check the selected facts.\n' + jobs[id].views[scope].input;
+  }
 }

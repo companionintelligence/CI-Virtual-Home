@@ -66,14 +66,10 @@ one existing patch is documented in THIRD_PARTY.md) and do not run the build ove
   must stay protected — pull requests only, a code owner's review, `.github/CODEOWNERS` covering `.github/` — because
   whoever can change `deploy.yml` on `main` can read the token; `deploy.yml` skips until it is. Only the owner sets
   the token; never ask for it.
-- Google Analytics 4 is injected into the production site's HTML by an inline step in `deploy.yml` ("Inject Google Analytics"),
-  from the repository variable `GA_MEASUREMENT_ID` (a variable, not a secret). Never hardcode the id; the step is a no-op
-  unless it matches `/^G-[A-Z0-9]+$/`, and it is idempotent. Its two tags carry `data-cfasync="false"` (the zone has Rocket Loader on).
-  The site's only CSP is `frame-ancestors` (`portal/_headers`), which restricts no script, so no header change is needed; if a
-  `script-src` is ever added it must allow `googletagmanager.com` and `google-analytics.com`. The site's pages therefore are not
-  free of third parties once deployed (the source pages are): consent handling is the owner's call. A step after the upload
-  smoke-tests the live address (404 for an unknown path, `robots.txt` as text/plain, a sitemap with URLs).
-  `pnpm run test:node` runs both inline scripts from `deploy.yml` as they are (`scripts/test-deploy-workflow.mts`).
+- Keep tracking scripts out of both previews and production. The upload checks every HTML file and the shared Pages
+  headers before publishing. Keep `no-transform` to prevent automatic beacon injection and restrict script elements to local,
+  inline and blob sources. Run `node --experimental-strip-types scripts/test-deploy-workflow.mts` to test the guard and
+  the live smoke test with isolated fixtures. Confirm actual network traffic after deployment.
 - Do not deploy by hand; merge, or ask the owner to run the workflow. The by-hand steps in the README are the
   owner's fallback. GitHub Pages is retired (its github.io address redirects to a dead org domain): do not bring a
   github.io deploy back, and do not make Wrangler a devDependency.
@@ -87,10 +83,8 @@ one existing patch is documented in THIRD_PARTY.md) and do not run the build ove
   renderer's it changes for its own frame (it puts `shadowMap.autoUpdate` back after each one).
 - Until the player mounts, `room-creator.html`'s head script (view mode only) is the player: poster, loader and
   the failure card. Anything that can stop the page before `mountViewer` must end on that card, never on an
-  endless loader. Only the page's own scripts are the player's: a refused third-party tag (the gtag the deploy
-  injects, Cloudflare's beacon the zone injects; a blocker, a DNS filter or a work profile stops them) fires the
-  same `error` and must never raise the card, and a card raised before the mount is removed by it (`portal:test`,
-  failures).
+  endless loader. Only the page's own scripts are the player's: a failed external tag must never raise the card.
+  A card raised before the mount is removed by it (`portal:test`, failures).
 - `portal:build` writes more than copies: `dist/homes/<id>.html` share pages, `dist/family/<slug>.html` family pages and the tour's data
   (below), one `<meta name="vh-share">` in `dist/room-creator.html` that tells the player they exist, the site's title and preview tags in
   place of that page's static (editor) head, and absolute preview-image URLs (`--site-url`, default `https://homes.ci.computer/`).

@@ -41,16 +41,20 @@ The examples use [authored inputs](../src/harbour/uncloud.ts). They neither insp
 
 Open **People → Rose → Try Immich with Rose**. Choose **Check app privacy**. Read the prompt and choose **Deny**. The job stays open. Ask again and choose **Allow once** to see the data categories listed by Hub and the date they were checked. Try **Find alternatives** to compare Immich with other apps listed as alternatives to Google Photos. The same controls appear in XR. Use **More** and **Read on** to page through the choices and results.
 
+Choose **Check Hub costs** to separate the Hub price from possible hosting and hardware costs. With Hugo, try **Check app setup** to see which server processors the Home Assistant package lists and why some hardware integrations need extra configuration. Each lookup shows its own source date. Nothing probes your device.
+
 | Decision | What Homes reads | What the resident can do next |
 | --- | --- | --- |
 | Deny or leave the prompt | Nothing from the tool | Ask again only with a fresh prompt |
 | Allow a privacy check | One dated public label for the featured app | Display the label and offer a link to the listing |
 | Allow a comparison | One dated list for the featured app and service, with up to six other matches | List the matches or say when the snapshot has no others |
+| Allow a cost check | The Hub price label and extra cost note | Explain which costs can fall outside the listing |
+| Allow a setup check | The catalog package tag, server architectures and listed hardware restrictions | Show the package requirements for you to compare with your Core |
 | Cancel while loading | A request may already have reached Homes | Discard any late result |
 
 The [tool controller](../src/harbour/hubTools.ts) reads public files on the Homes site. A request identifies the app and lookup in its path. It omits cookies and the referring page. No tool result enters a chat, notebook or model request. Selecting a store link in the browser opens Hub separately. A privacy label describes listed data categories. It cannot establish how an individual installation is configured.
 
-The [generator](../scripts/build-stories.mjs) produces the two files per job from the [checked catalog](../../content/story/hub-listings.json). Run `node scripts/build-stories.mjs` after changing the source, then `node scripts/build-stories.mjs --check` from `webgpu/`. Run `pnpm test test/quayHubSnapshot.test.ts test/quayHubTools.test.ts` and, after building, `node scripts/quay-provider-qa.mjs dist` to exercise consent with a provider configured. See the [world design guide](../../docs/agent-worlds.md#one-time-hub-permissions) for the trust boundary.
+The [generator](../scripts/build-stories.mjs) produces four files per job. Privacy, alternatives and price use [Hub listings](../../content/story/hub-listings.json). Setup uses the [package catalog](../../content/story/catalog-apps.json). Run `node scripts/build-stories.mjs` after changing the source, then `node scripts/build-stories.mjs --check` from `webgpu/`. Run `pnpm test test/quayHubSnapshot.test.ts test/quayHubTools.test.ts` and, after building, `node scripts/quay-provider-qa.mjs dist` to exercise consent with a provider configured. See the [world design guide](../../docs/agent-worlds.md#one-time-hub-permissions) for the trust boundary.
 
 ## Conversations and memory
 

@@ -129,7 +129,7 @@
         var t = e.target;
         if (t && t.tagName === 'SCRIPT') {
           // only the site's own scripts are the player. A third party's tag that a content blocker, a DNS filter or a
-          // work profile refuses (the analytics the deploy adds: googletagmanager.com, Cloudflare's beacon) fires the
+          // work profile refuses fires the
           // same error, and the player is fine without it: a card here would sit over a home that plays
           var own = true;
           try { own = new URL(t.src || location.href).origin === location.origin; } catch (x) { /* an address that will not parse is not a tag's */ }

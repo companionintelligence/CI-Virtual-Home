@@ -126,7 +126,7 @@ export function homeNote(h: House): string {
  * app's logo (names-logos-owners, which stands with names-owners as long as these pages say "replaces").
  */
 export function footer(claims: any, house: House, o: { agents?: boolean; narration?: boolean; logos?: boolean } = {}): string {
-  // (site-practises, "no third-party requests, no cookies, no analytics", is not said here: the deployed site adds Google Analytics, so the line would be false there)
+  // Avoid blanket network claims. Visitors can open links and explicitly connect their own services.
   const facts: Facts = { agents: !!o.agents, narration: !!o.narration, logos: !!o.logos, replaces: true };
   return `<footer class="site-foot">
     <div class="foot-grid">

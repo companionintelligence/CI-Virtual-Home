@@ -1,0 +1,1 @@
+{"id":"home-assistant","checkedOn":"24 December 2026","version":"latest","archs":["arm64","amd64"],"hardware":["The Hub package runs without privileged host mounts. Integrations that need direct USB, Bluetooth or D-Bus access (a Zigbee stick, for example) are not enabled by default."]}

@@ -74,6 +74,7 @@ export class StorySync {
     if (s.status === 'saving') return 'Saving…';
     if (s.status === 'changed') return 'Newer story available';
     if (s.status === 'conflict') return 'Save conflict · Open Sync';
+    if (s.retrying) return 'Checking saved changes again…';
     if (s.status === 'offline') return s.dirty ? 'Not saved · Open Sync' : 'Memory offline';
     if (s.status === 'invalid') return 'Save unavailable · Open Sync';
     if (s.status === 'loading') return 'Checking Memory…';
@@ -287,7 +288,7 @@ export class StorySync {
         add('sync:erase', 'Erase saved story');
         break;
       case 'offline':
-        line = this.restoring
+        line = s.retrying ? 'Checking saved changes again shortly. Keep this tab open.' : this.restoring
           ? 'Memory is offline. Retry to resume your story or disconnect to play as a guest.'
           : 'Memory is unreachable. Keep this tab open and retry before switching devices.';
         if (s.unverified) line += ' Live AI is paused until the save is verified.';

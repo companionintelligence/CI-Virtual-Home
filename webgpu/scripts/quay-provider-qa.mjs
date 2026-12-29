@@ -186,9 +186,9 @@ async function walk(browser, phone) {
         const link = panel.locator('a[href="' + href + '"]');
         assert.match(await link.getAttribute('rel'), /noreferrer/);
       }
-      for (const tool of ['privacy', 'alternatives']) {
+      for (const tool of ['privacy', 'alternatives', 'costs', 'setup']) {
         stage = id + ' ' + tool;
-        const before = lookups.length;
+        const before = lookups.length, modelCalls = requests.length;
         await press('hub:' + tool);
         assert((await panel.innerText()).includes(profiles[id].name));
         assert.equal(await panel.locator('a').count(), 0);
@@ -198,9 +198,20 @@ async function walk(browser, phone) {
         await click(panel.getByRole('button', { name: 'Allow once', exact: true }));
         await panel.getByText(/Hub snapshot · /).waitFor();
         assert.deepEqual(lookups.slice(before), ['/quay-tools/' + job.slug + '-' + tool + '.json']);
-        assert((await panel.innerText()).includes(tool === 'privacy' ? job.app : job.service));
+        const result = await panel.innerText();
+        assert(result.includes(tool === 'alternatives' ? job.service : job.app));
+        if (tool === 'costs') assert(result.includes('Free on Hub') && result.includes('can cost extra'));
+        if (tool === 'setup') {
+          assert(result.includes('Server processors') && result.includes('Hub package tag'));
+          if (id === 'hugo') assert(result.includes('USB'));
+        }
         await fits();
         await press('hub-close');
+        await press('hub:' + tool);
+        assert(await panel.getByRole('button', { name: 'Allow once', exact: true }).isVisible());
+        await press('hub-close');
+        assert.equal(lookups.length, before + 1);
+        assert.equal(requests.length, modelCalls);
         assert.deepEqual(errors, []);
       }
       for (const scope of [0, 1]) {
@@ -211,14 +222,26 @@ async function walk(browser, phone) {
         for (const line of [view.input, view.draft, job.withheld, prompt]) assert(wording.includes(line), line);
         await fits();
         assert.deepEqual(errors, []);
-        expected = { reply: sample };
+        // Positive fixture keeps the selected phrases, with a nonce that
+        // must never appear in a later request or in the notebook.
+        const reply = sample + ' ' + Array.from(prompt.matchAll(/“([^”]+)”/g), m => m[1]).join(', ');
+        expected = { reply };
         await press('draft');
-        await output.filter({ hasText: sample }).waitFor();
+        await output.filter({ hasText: reply }).waitFor();
         assert((await output.innerText()).includes('Check the facts against your example.'));
         verify(prompt, id);
+        if (id === 'nell' && scope === 1) {
+          const invented = 'Bake four trays and pack eighteen buns.';
+          expected = { reply: invented };
+          await press('draft');
+          await output.filter({ hasText: 'Draft held for review' }).waitFor();
+          const result = await output.innerText();
+          assert(result.includes(view.input) && !result.includes(invented));
+          verify(prompt, id);
+        }
       }
       await inspectStorage();
-      console.log(device, district, id, 'both Hub permissions and both examples');
+      console.log(device, district, id, 'four Hub permissions and both examples');
     }
     stage = 'regular conversation';
     await press('tab:People');
@@ -255,7 +278,7 @@ async function walk(browser, phone) {
     await press('read-last');
     await output.filter({ hasText: chat }).waitFor();
     assert((await inspectStorage()).includes(secret));
-    assert.equal(requests.length, residents.length * 2 + 2);
+    assert.equal(requests.length, residents.length * 2 + 3);
     assert.deepEqual(errors, []);
     console.log(device, district, kind, 'passed', requests.length, 'fixture turns');
   } catch (error) {

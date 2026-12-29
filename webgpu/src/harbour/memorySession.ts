@@ -5,11 +5,23 @@ import { MemoryError, requestMemory, type Grant } from './memoryLink';
 type Status = 'loading' | 'empty' | 'available' | 'saved' | 'saving' | 'offline' | 'changed' |
   'conflict' | 'invalid' | 'expired' | 'erasing' | 'erased' | 'removed';
 
+const recoveryDelays = [1000, 4000];
+
+function transient(error: unknown) {
+  return !(error instanceof MemoryError) || error.status === 408 || error.status === 429 || error.status >= 500;
+}
+
 function revisionOf(value: unknown) {
   if (!value || typeof value !== 'object' || !('revision' in value) ||
       typeof value.revision !== 'number' || !Number.isSafeInteger(value.revision) || value.revision < 0)
     throw new MemoryError(422);
   return value.revision;
+}
+
+function checkpointOf(value: unknown) {
+  const raw = (value as { checkpoint: unknown }).checkpoint;
+  try { return raw === null ? undefined : parseCheckpoint(raw); }
+  catch { throw new MemoryError(422); }
 }
 
 // A single writer per tab, plus server-side compare-and-swap between tabs.
@@ -23,6 +35,7 @@ export class MemorySession {
   remoteErased = false;
   private stopped = new AbortController();
   private timer?: ReturnType<typeof setTimeout>;
+  private recoveries = 0;
   private flight?: Promise<void>;
   private version = 0;
   private uncertain?: { revision: number; version: number; checkpoint: Checkpoint };
@@ -39,6 +52,7 @@ export class MemorySession {
 
   private set(status: Status) {
     if (this.stopped.signal.aborted) return;
+    if (status === 'saved') this.recoveries = 0;
     this.status = status;
     this.notify();
   }
@@ -55,10 +69,25 @@ export class MemorySession {
     if (status === 401 || status === 403) this.expire();
     else if (status === 409 || this.status === 'conflict') this.set('conflict');
     // A failed poll cannot make a known stale account safe to use again.
-    else if (this.status !== 'changed') this.set(status >= 400 && status < 500 ? 'invalid' : 'offline');
+    else if (this.status !== 'changed') {
+      if (!transient(error)) return this.set('invalid');
+      // Recover interrupted writes only. Never replay an erase, an approval,
+      // or a decision to discard this tab's changes.
+      const delay = recoveryDelays[this.recoveries];
+      if (this.uncertain && this.dirty && !this.pendingErase && delay !== undefined) {
+        this.recoveries++;
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => {
+          this.timer = undefined;
+          if (this.status === 'offline' && this.dirty) void this.recover();
+        }, status === 429 ? Math.max(5000, delay) : delay);
+      }
+      this.set('offline');
+    }
   }
 
   get busy() { return !!this.flight; }
+  get retrying() { return this.status === 'offline' && !!this.timer; }
   // A lost response can mask a committed write or deletion. Neither new
   // local edits nor a failed read-back makes that notebook safe to share.
   get unverified() { return !!this.uncertain || this.pendingErase; }
@@ -85,8 +114,7 @@ export class MemorySession {
       let revision: number, checkpoint: Checkpoint | undefined;
       try {
         revision = revisionOf(value);
-        const raw = (value as { checkpoint: unknown }).checkpoint;
-        checkpoint = raw === null ? undefined : parseCheckpoint(raw);
+        checkpoint = checkpointOf(value);
       } catch { return this.set('invalid'); }
       this.pendingErase = false;
       if (this.storage && (!discard || version !== this.version)) {
@@ -138,13 +166,44 @@ export class MemorySession {
       this.set('conflict');
       return;
     }
-    if (['loading', 'invalid', 'erasing'].includes(this.status)) return;
+    if (this.retrying || ['loading', 'invalid', 'erasing'].includes(this.status)) return;
     if (this.status !== 'saving') this.set('saving');
     this.schedule();
   }
 
   private schedule() {
-    if (!this.timer) this.timer = setTimeout(() => void this.flush(), 300);
+    if (!this.timer && !this.flight) this.timer = setTimeout(() => void this.flush(), 300);
+  }
+
+  // A timeout is ambiguous. Check the server first, and never adopt remote
+  // content automatically. Only an exact match at the next revision counts
+  // as an acknowledgement. Any later edits stay in this tab's writer queue.
+  private verifiedVersion(value: unknown) {
+    const pending = this.uncertain;
+    if (!pending) throw new MemoryError(409);
+    const revision = revisionOf(value);
+    const remote = checkpointOf(value);
+    this.remoteErased = !remote && revision > pending.revision;
+    if (revision === pending.revision) return;
+    this.uncertain = undefined;
+    if (revision !== pending.revision + 1 || JSON.stringify(remote) !== JSON.stringify(pending.checkpoint))
+      throw new MemoryError(409);
+    return pending.version;
+  }
+
+  private recover() {
+    return this.run(async () => {
+      if (!this.uncertain || this.stopped.signal.aborted) return;
+      this.set('saving');
+      const value = await this.send(this.grant, { op: 'load' }, this.stopped.signal);
+      if (this.stopped.signal.aborted) return;
+      const version = this.verifiedVersion(value);
+      if (version !== undefined) {
+        this.revision++;
+        this.dirty = this.version !== version;
+      }
+      this.set(this.dirty ? 'saving' : 'saved');
+    });
   }
 
   async flush() {
@@ -163,14 +222,14 @@ export class MemorySession {
           value = await this.send(this.grant, { op: 'save', revision, checkpoint }, this.stopped.signal);
         } catch (error) {
           if (this.stopped.signal.aborted) return;
-          if (!(error instanceof MemoryError) || error.status >= 500) {
+          if (transient(error)) {
             // A dropped response or gateway failure may hide a successful write.
             // Keep one original snapshot in this session only, never in browser storage.
             this.uncertain ??= { revision, version, checkpoint };
             throw error;
           }
           const pending = this.uncertain;
-          if (error.status !== 409 || pending?.revision !== revision) {
+          if (!(error instanceof MemoryError) || error.status !== 409 || pending?.revision !== revision) {
             this.uncertain = undefined;
             throw error;
           }
@@ -178,16 +237,9 @@ export class MemorySession {
           // only the exact next checkpoint and leave any later local edits dirty.
           value = await this.send(this.grant, { op: 'load' }, this.stopped.signal);
           if (this.stopped.signal.aborted) return;
-          this.uncertain = undefined;
-          const verifiedRevision = revisionOf(value);
-          const remote = (value as { checkpoint: unknown }).checkpoint;
-          this.remoteErased = remote === null && verifiedRevision > revision;
-          if (verifiedRevision !== revision + 1 || remote === null) throw error;
-          let verified: Checkpoint;
-          try { verified = parseCheckpoint(remote); }
-          catch { return this.set('invalid'); }
-          if (JSON.stringify(verified) !== JSON.stringify(pending.checkpoint)) throw error;
-          version = pending.version;
+          const verified = this.verifiedVersion(value);
+          if (verified === undefined) throw error;
+          version = verified;
         }
         if (this.stopped.signal.aborted) return;
         this.uncertain = undefined;

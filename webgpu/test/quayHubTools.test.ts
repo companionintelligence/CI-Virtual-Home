@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HubTools } from '../src/harbour/hubTools';
+import { jobs } from '../src/harbour/uncloud';
+import type { Resident } from '@opencompanion/harbour';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const example = { id: 'immich', checkedOn: '16 December 2026', privacy: 'Personal library' };
 afterEach(() => {
@@ -13,6 +17,49 @@ function pending(hub: HubTools) {
 }
 
 describe('one Hub listing read per visitor decision', () => {
+  it.each(Object.keys(jobs) as Resident[])('requires a new grant for each %s projection, even after a successful read', async id => {
+    const get = vi.fn(async (path: string, _options: RequestInit) =>
+      new Response(readFileSync(join(import.meta.dirname, '../public', path), 'utf8')));
+    vi.stubGlobal('fetch', get);
+    const hub = new HubTools();
+    let stale = '';
+    for (const [i, tool] of ['privacy', 'alternatives', 'costs', 'setup'].entries()) {
+      hub.request(id, tool);
+      const denied = pending(hub);
+      hub.cancel();
+      hub.request(id, tool);
+      const ticket = pending(hub);
+      await hub.allow(id, denied);
+      await hub.allow(id, stale);
+      expect(get).toHaveBeenCalledTimes(i);
+      await hub.allow(id, ticket);
+      await hub.allow(id, ticket);
+      expect(get).toHaveBeenCalledTimes(i + 1);
+      expect(get).toHaveBeenLastCalledWith('./quay-tools/' + jobs[id].slug + '-' + tool + '.json',
+        expect.objectContaining({ credentials: 'omit', referrerPolicy: 'no-referrer', mode: 'same-origin', redirect: 'error' }));
+      expect(hub.current).toMatchObject({ phase: 'done', result: { summary: expect.stringContaining(jobs[id].app) } });
+      hub.request(id, tool);
+      expect(pending(hub)).not.toBe(ticket);
+      await hub.allow(id, ticket);
+      expect(get).toHaveBeenCalledTimes(i + 1);
+      stale = ticket;
+    }
+  });
+
+  it.each([
+    ['costs', { priceLine: 'Free on Hub' }],
+    ['costs', { priceLine: 'Free on Hub', costNote: '\n' }],
+    ['setup', { version: 'latest', archs: [], hardware: [] }],
+    ['setup', { version: 'latest', archs: ['arm64'], hardware: [123] }],
+    ['setup', { version: 'latest', archs: ['arm64'], hardware: ['a'.repeat(301)] }],
+  ] as const)('rejects incomplete or malformed %s snapshots %#', async (tool, fields) => {
+    vi.stubGlobal('fetch', async () => Response.json({ id: 'immich', checkedOn: example.checkedOn, ...fields }));
+    const hub = new HubTools();
+    hub.request('rose', tool);
+    await hub.allow('rose', pending(hub));
+    expect(hub.current?.phase).toBe('failed');
+  });
+
   it('keeps a prompt inert, rejects other actions, stale approvals, other people and repeat presses', async () => {
     const get = vi.fn(async () => Response.json(example));
     vi.stubGlobal('fetch', get);

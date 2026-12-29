@@ -25,7 +25,7 @@ This guide describes the checkout. New tour previews, resident examples and **Ch
 | --- | --- |
 | [Find an alternative](https://homes.ci.computer/apps?scope=alternatives) | [App stories](docs/app-stories.md) connect rooms and desks to specific tasks. Check the app’s data practices in the [Hub store](https://hub.ci.computer/store?category=alternatives). |
 | [Visit Lantern Quay](https://homes.ci.computer/village) | [Six residents](webgpu/docs/HARBOUR.md) stage a festival and a broadcast. Try a fictional permission decision before choosing whether to send a real message. |
-| [Try the Hub tools in this checkout](webgpu/docs/HARBOUR.md#one-lookup-at-a-time) | Give a resident one lookup in a dated public catalog. Read the app’s privacy label or compare alternatives. |
+| [Try the Hub tools in this checkout](webgpu/docs/HARBOUR.md#one-lookup-at-a-time) | Give a resident one lookup in a dated public catalog. Read the app’s privacy label, compare alternatives, check costs or see setup requirements. |
 | [Bring your own AI](webgpu/docs/VISITOR-AI.md) | Choose the destination for a question. [Memory sync](docs/lantern-quay-memory.md) is a separate choice for resuming the story across devices. |
 | [Build a world](docs/agent-worlds.md) | See how a Three.js host supplies the environment and connects OpenCompanion’s actors, conversations and notebooks. |
 
@@ -357,7 +357,7 @@ A few things the player does that the editor does not:
 Until the player's module has mounted, `room-creator.html`'s head script is the player: the house's poster, its
 name once `index.json` is in, a loader that says so when a slow connection makes it take a while, and a card with
 **Try again** and **See all homes** when the page cannot start (no WebGL 2, a module that did not download, an
-engine that threw; only the page's own scripts count, so a blocked analytics tag never raises it). An id the index
+engine that threw; only the page's own scripts count, so a blocked external script never raises it). An id the index
 does not list gets the error card at once, with nothing built behind it. The
 player asks no third party for anything: its fonts, including the ones the scene draws text in, are the repo's
 own (`portal/viewer.css`); only the editor links Google Fonts.
@@ -393,8 +393,9 @@ canonical and sitemap URLs are the extensionless ones. `404.html` is the 404 pag
 `sitemap.xml`, which lists the gallery and every home's page. Every `<script>` of the built pages that is not JSON carries
 `data-cfasync="false"`: the `ci.computer` zone has Cloudflare's Rocket Loader on, which otherwise holds a script back and runs it after
 the first paint (the player's head script, which sets the player up before the body parses, ran 400 ms late). `portal/_headers`
-revalidates every file and sets a `frame-ancestors` Content-Security-Policy (the company's own sites may embed the pages; scripts
-are unrestricted, so Google Analytics keeps working), a Permissions-Policy and `X-Robots-Tag: noindex` on the `pages.dev`
+marks pages `no-transform` and limits script elements to same-origin, inline and blob sources. The company’s own sites can
+embed the pages. [The release guard](scripts/test-deploy-workflow.mts) checks for analytics tags before upload. Permissions-Policy
+limits device access and `X-Robots-Tag: noindex` protects the `pages.dev`
 addresses.
 
 ### Credits: none on the site

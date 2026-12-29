@@ -25,7 +25,7 @@ A model can be wrong. The world handles movement, branches, access and consent i
 | Use local AI | Developer-only same-origin bridge with `HARBOUR_MODEL`. Can include resident memories. | See [the developer bridge](HARBOUR.md) before enabling. |
 | Sync | A visitor’s own Companion Memory appliance handles sign-in and one Lantern Quay save. | A time-limited tab grant can survive reload. The model configuration cannot. |
 
-See the [provider tests](../test/quayVisitorAI.test.ts), [browser walkthrough](../scripts/quay-provider-qa.mjs), [tour tests](../test/tourAccess.test.ts) and [Memory guide](../../docs/lantern-quay-memory.md). These boundaries describe model and game requests. Serving the site, analytics, external links and optional voice downloads are separate network activity.
+See the [provider tests](../test/quayVisitorAI.test.ts), [browser walkthrough](../scripts/quay-provider-qa.mjs), [tour tests](../test/tourAccess.test.ts) and [Memory guide](../../docs/lantern-quay-memory.md). These boundaries describe model and game requests. Hosting, external links and optional voice downloads are separate network activity. The [deployment guard](../../scripts/test-deploy-workflow.mts) checks both the pages and the anti-injection headers.
 
 ```mermaid
 sequenceDiagram
@@ -69,7 +69,7 @@ This command replaces the value for future launches in the login session. Preser
 | --- | --- |
 | Chat format | Ollama |
 | Full chat endpoint | `http://127.0.0.1:11434/api/chat` |
-| Model name | An installed chat tag, for example `gemma3:1b` |
+| Model name | An installed chat tag, for example `gemma4:e4b` |
 | Temporary gateway token | Leave blank for a local Ollama service |
 
 Keep the service on loopback. Allow only origins you trust to call the local API. Depending on browser and device, a [local network permission](https://developer.chrome.com/blog/local-network-access) may appear or the browser may block the connection. An origin allowlist alone does not guarantee access. The loopback address on a phone or headset points to that device. For another computer, use an authenticated HTTPS gateway you control. Avoid a public Ollama port or a wildcard allowlist.
@@ -78,7 +78,7 @@ Keep the service on loopback. Allow only origins you trust to call the local API
 
 If the browser times out before Ollama sees a request, check site permissions and the exact allowed origin. For a browser where the public site cannot contact loopback directly, you can explicitly share a local model from a separate window. Use a trusted copy of this repository on the computer running Ollama. The [launcher](../scripts/quay-ollama-pair.mjs) uses Node 24 and the [existing browser adapter](../packages/opencompanion-worlds/index.ts). It serves three static files on loopback. It has no inference or forwarding API.
 
-1. In `webgpu/`, run `ollama list`. Choose an installed, local chat model and run `node scripts/quay-ollama-pair.mjs gemma3:1b`, substituting its name. Leave Ollama and this terminal running. The default Ollama port is 11434. Set `QUAY_OLLAMA_PORT` before starting the launcher for a different local port.
+1. In `webgpu/`, run `ollama list`. Choose an installed, local chat model and run `node scripts/quay-ollama-pair.mjs gemma4:e4b`, substituting its name. Leave Ollama and this terminal running. The default Ollama port is 11434. Set `QUAY_OLLAMA_PORT` before starting the launcher for a different local port.
 2. Open the printed loopback address in your browser. Check the model name. Click **Open village** or **Open port** and leave the local tab open. In the new Homes tab, connect Memory first if you want the conversation to sync.
 3. Open **People**, choose a resident, then **Choose my AI → Pair local Ollama**. Leave the direct connection fields empty. A separate approval is required for each Hub read. You can ask a question before entering XR.
 4. Use **Disconnect my AI** in Homes or **Stop sharing** in the local window. Close the local window and stop the static server with Ctrl+C when finished. Stopping the server alone leaves an already loaded page open.
@@ -104,6 +104,10 @@ Use an HTTPS endpoint ending in `/chat/completions` that accepts the OpenAI-comp
 | Troubleshooting | For a 401 or 403 check the token, origin and preflight. For empty reasoning replies use native Ollama or a concise chat model. If the browser times out and the local server saw no request, check the site’s local network permission. A browser can load the Ollama landing page while preventing a different site from sending a chat. If the request reached the server, warm up the model or select a smaller one. |
 | Review a draft | Compare the reply with the visible brief. Small models can invent details or get quantities wrong. A draft never performs an action. The [prompt tests](../test/quayVisitorAI.test.ts) check what leaves the browser, and the [walkthrough](../scripts/quay-provider-qa.mjs) checks the reminder and storage boundary. |
 
+### Check a resident’s draft
+
+The model gets the selected example and its writing instructions. The [draft checks](../src/harbour/uncloud.ts) compare the reply with facts from that scope. If a required fact is missing or a checked detail conflicts, the visitor sees a warning instead of hearing the unverified draft. This checks selected details only. Compare the result with the example before using it. A different model or version can produce different text.
+
 ## Demo account and shared devices
 
 Use **Sync** at [the production village](https://homes.ci.computer/tour?harbour=village#sync). Enter your own Memory HTTPS origin, confirm the intended account in the separate window and review its existing save before making changes. For a disposable test with an empty account, choose **Start fresh**. Leave a pre-existing story untouched. Use **Erase saved story** only for the disposable test you created, verify removal, disconnect and sign out on shared devices. Keep demo addresses, account IDs, grants and model tokens out of public builds and invitation links. Each visitor connects independently.
@@ -119,7 +123,7 @@ import { createChatProvider } from './packages/opencompanion-worlds/index';
 
 // Inside a visitor action, after the visitor has chosen this local model.
 const model = createChatProvider({
-  kind: 'ollama', model: 'gemma3:1b', endpoint: 'http://127.0.0.1:11434/api/chat',
+  kind: 'ollama', model: 'gemma4:e4b', endpoint: 'http://127.0.0.1:11434/api/chat',
 });
 const turn = new AbortController(); // Abort on exit or world change.
 const line = await model.ask(
