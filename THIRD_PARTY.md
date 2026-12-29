@@ -332,3 +332,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+### Hub and service icons in tours
+
+The additional 80 px WebP marks in `webgpu/public/app-icons` come from each
+app's `apps/<id>/metadata/logo` in CI-App-Store at `aa4a5385e45613c8dbce6de13c30964198ece714`.
+From `webgpu/`, run `node scripts/hub-icons.mjs /path/to/CI-App-Store`
+with Git and FFmpeg to refresh the missing catalog art. Existing tour marks
+retain the sources in `content/story/app-media.json`.
+
+The comparison artwork in `portal/services` uses the exact files named by
+`ownedFile` in `content/story/services.json`. The registry and the player
+manifest are checked by `webgpu/test/tourAccess.test.ts`. Product names,
+logos and brands are the property of their owners. Naming them does not
+imply endorsement.

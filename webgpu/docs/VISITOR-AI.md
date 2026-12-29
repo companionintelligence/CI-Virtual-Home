@@ -11,6 +11,12 @@ Try the [village example on your development server](http://localhost:5199/tour?
 
 A model can be wrong. The world handles movement, branches, access and consent in code. Model text cannot approve a connection, access another file, send a message or operate the village lights.
 
+## Ask about chat privacy
+
+Ask “Who sees my messages?”, “Do you train on what I type?” or “Is this chat encrypted?” Look for **Answered here · No message sent**. The [local privacy checks](../test/quayChatPrivacy.test.ts) cover these English questions before a provider or Hub can receive them. Other wording can reach an enabled provider. Switch off live AI or disconnect your provider before typing anything sensitive.
+
+The answer identifies the active connection. An HTTPS address describes the connection to that endpoint. Homes cannot verify what the provider retains, whether it trains models with requests or whether the entire exchange has end-to-end encryption. The [provider walkthrough](../scripts/quay-provider-qa.mjs) also checks that a reply claiming to have fetched private Hub files is withheld. The original question still reached the chosen provider.
+
 ## Ask about an app
 
 Ask Rose “How much does Immich cost?” or select **Ask about Immich**. Review the proposed action. **Allow once** reads a dated public snapshot on Homes. **Deny** continues the conversation without a read. Ask about privacy, alternatives or setup for another permission decision. A resident can point you to a neighbour for a different app.
@@ -41,7 +47,9 @@ sequenceDiagram
     participant Hub as Public snapshot on Homes
     Visitor->>UI: Choose a resident and a task
     UI-->>Visitor: Compare local drafts and inspect one brief
-    alt Ask about an app
+    alt Recognised chat privacy question
+        UI-->>Visitor: Explain current connection locally
+    else Ask about an app
         UI-->>Visitor: Request one public lookup
         opt Allow once
             UI->>Hub: Read one record

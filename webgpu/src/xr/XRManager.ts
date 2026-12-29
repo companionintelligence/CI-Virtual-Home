@@ -82,11 +82,12 @@ export class XRManager implements Disposable {
     if (this.scope.disposed || this.phase !== 'idle') return 'busy';
     const support = this.can[mode], webgpu = this.webgpu;
     if (support !== 'ready') return support;
-    const request = (navigator as Navigator & { xr: XRSystem }).xr.requestSession(SESSION[mode], { optionalFeatures: ['local-floor', 'hand-tracking', 'layers'], ...(webgpu ? { requiredFeatures: ['webgpu'] } : {}) });
     this.cancelled = this.handed = false;
     this.set('starting', mode);
     let session: XRSession;
-    try { session = await request; } catch (error) {
+    try {
+      session = await (navigator as Navigator & { xr: XRSystem }).xr.requestSession(SESSION[mode], { optionalFeatures: ['local-floor', 'hand-tracking', 'layers'], ...(webgpu ? { requiredFeatures: ['webgpu'] } : {}) });
+    } catch (error) {
       this.set('idle', null);
       const name = error instanceof DOMException ? error.name : '';
       return name === 'NotSupportedError' ? 'unsupported' : name === 'NotAllowedError' || name === 'SecurityError' || name === 'AbortError' ? 'refused' : 'failed';
@@ -139,7 +140,10 @@ export class XRManager implements Disposable {
     // A headset that was taken off or lost may never answer.
     await Promise.race([session.end().catch(() => { /* already over */ }), wait(1500)]);
     for (let i = 0; i < 20 && this.session === session && renderer.xr.isPresenting; i++) await wait(25);
-    await this.finish();
+    // A native end event may have restored the page and the visitor may have entered another mode
+    // before this end() promise settles. Only the session we were asked to end belongs to this exit.
+    if (this.session === session) await this.finish();
+    else if (!this.session) await this.closing;
   }
 
   /** Call once a frame, after `fade.update` and before `navigation.update`. */
@@ -194,8 +198,8 @@ export class XRManager implements Disposable {
       // Whatever `start` still builds is finished before it is undone.
       if (begun) { await begun.catch(() => { /* told by `enter` */ }); await hooks.end(mode!); }
     } catch (error) { console.error(error); }
+    if (visit) await fade.in(0.4);
     this.set('idle', null);
-    if (visit) void fade.in(0.4);
   }
 
   private set(state: XRState, mode: XRMode | null): void { this.phase = state; this.current = mode; this.tell(); }

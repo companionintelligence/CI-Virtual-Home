@@ -42,9 +42,7 @@ function finished(renderer: WebGPURenderer): Promise<unknown> {
 interface AdapterFacts { gpu: string; isFallbackAdapter: boolean; maxTextureDimension2D: number; maxStorageBufferBindingSize: number }
 
 /** A GPUDevice reports the limits it was given, not what the hardware can do, so the adapter itself is asked. */
-async function readAdapter(): Promise<AdapterFacts | null> {
-  const adapter = await navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null);
-  if (!adapter) return null;
+function readAdapter(adapter: GPUAdapter): AdapterFacts {
   const { vendor, architecture, device, description, isFallbackAdapter } = adapter.info;
   return { gpu: [vendor, architecture, device, description].join(' ').toLowerCase(), isFallbackAdapter,
     maxTextureDimension2D: adapter.limits.maxTextureDimension2D, maxStorageBufferBindingSize: adapter.limits.maxStorageBufferBindingSize };
@@ -126,16 +124,17 @@ export class Engine implements Disposable {
     const nav = navigator as Navigator & NavigatorLike, headset = isHeadset(nav);
     // A headset browser whose WebXR cannot present WebGPU must start on WebGL2: the backend cannot change once running.
     const needsWebGL = options.forceWebGL === true || (headset && !('XRGPUBinding' in globalThis));
-    const adapter = needsWebGL ? null : await readAdapter();
+    // Reuse this probe for the shader limits instead of asking WebKit to select a GPU a second time.
+    const adapter = needsWebGL ? null : await nav.gpu?.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null);
     // Do not re-probe a GPU after a failed adapter request. A later retry can
     // return a GPUCanvasContext where the detection code expects WebGL2.
     const forceWebGL = !adapter;
     // A headset may read the depth buffer to steady its picture, and takes near for 0.
-    const renderer = new WebGPURenderer({ antialias: true, powerPreference: 'high-performance', reversedDepthBuffer: !headset, forceWebGL, requiredLimits: forceWebGL ? {} : await textureLimits() });
+    const renderer = new WebGPURenderer({ antialias: true, powerPreference: 'high-performance', reversedDepthBuffer: !headset, forceWebGL, requiredLimits: adapter ? await textureLimits(adapter.limits) : {} });
     try {
       await renderer.init();
       const webgpu = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend === true;
-      const facts = webgpu && adapter ? adapter : readWebGL(renderer.getContext() as unknown as WebGL2RenderingContext);
+      const facts = webgpu && adapter ? readAdapter(adapter) : readWebGL(renderer.getContext() as unknown as WebGL2RenderingContext);
       const signals: DeviceSignals = { ...facts, backend: webgpu ? 'webgpu' : 'webgl2', mobile: isMobile(nav), headset, devicePixelRatio: window.devicePixelRatio,
         cssPixels: Math.max(1, options.container.clientWidth * options.container.clientHeight), memory: nav.deviceMemory, cores: nav.hardwareConcurrency };
       renderer.outputColorSpace = SRGBColorSpace;

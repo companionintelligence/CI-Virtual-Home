@@ -1,3 +1,4 @@
+import { appLogo, comparison } from './appMarks';
 import { Vector3, type PerspectiveCamera } from 'three/webgpu';
 import type { Disposable } from '../core/ResourceScope';
 import type { Vec3 } from '../scene/geometry/MeshBuilder';
@@ -8,7 +9,7 @@ export interface Told {
   title: string; /** The time of day. */ setting: string; /** Who is in it. */ cast: readonly string[]; label: string; /** What the visitor has chosen. */ chosen: string | null; /** Where the button beside the words leads. */ on: 'question' | 'end' | null;
   /** Who speaks, and whether from another room. */ line: { who: string; name: string; text: string; unseen: boolean } | null;
   /** The visitor's moment. */ ask: { text: string; answers: readonly string[] } | null;
-  /** The end: what came of it, and the app that was in it. */ end: { outcome: string; app: { name: string; logo?: string } | null; service: string | null; next: string | null } | null;
+  /** The end: what came of it, and the app that was in it. */ end: { outcome: string; app: { id: string; name: string; logo?: string } | null; service: string | null; next: string | null } | null;
   paused: boolean; /** The visitor looks around by himself. */ astray: boolean;
 }
 export type SceneButton = `scene:${'pause' | 'step' | 'again' | 'skip' | 'close' | 'next' | 'follow' | `answer:${number}`}`;
@@ -66,7 +67,7 @@ export class SceneView implements Disposable {
     const held = this.below.contains(document.activeElement);
     this.shown = key;
     fill(this.below, ...(ask ? [h('p', { class: 'scene-ask' }, ask.text), h('div', { class: 'scene-answers' }, ...ask.answers.map((a, i) => h('button', { type: 'button', class: 'btn primary', 'data-id': `scene:answer:${i}`, on: { click: () => this.press(`scene:answer:${i}`) } }, h('span', null, a))))]
-      : end ? [end.app && h('p', { class: 'scene-app' }, end.app.logo && h('img', { src: end.app.logo, alt: '', width: 28, height: 28 }), h('span', null, h('b', null, end.app.name), end.service && `, alternative to ${end.service}`)),
+      : end ? [end.app && h('p', { class: 'scene-app' }, appLogo(end.app.id), h('span', null, h('b', null, end.app.name), comparison(end.service))),
         h('div', { class: 'scene-answers' }, h('button', { type: 'button', class: 'btn', on: { click: () => this.press('scene:again') } }, icon('replay'), h('span', null, 'Try the other way')), end.next ? h('button', { type: 'button', class: 'btn primary', on: { click: () => this.press('scene:next') } }, h('span', null, 'Next scene'), icon('arrow')) : null), h('p', { class: 'fine' }, told.label)]
         : [h('p', { class: 'fine' }, chosen && line ? `You chose: ${chosen}` : told.label)]));
     if (held) this.below.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });

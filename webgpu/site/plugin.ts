@@ -23,7 +23,7 @@ const TYPES: Record<string, string> = {
 };
 /** The addresses this plugin answers in development: the pages, the short links and the files beside them. test/plugin.test.ts holds the two lists to publish.ts. */
 const PAGE = /^\/(?:|index\.html|map|village|apps|workplace|people|county(?:-year)?|user-stories|404|room-creator|(?:homes|family)(?:\/[\w-]+)?|company\/[\w-]+|s\/[\w-]+)\/?$/;
-const BESIDE = new Set(['robots.txt', 'sitemap.xml', '_headers', '_redirects', 'app-links.tsv', 'story/directory.json', 'site.webmanifest']);
+const BESIDE = new Set(['robots.txt', 'sitemap.xml', 'navigation.json', '_headers', '_redirects', 'app-links.tsv', 'story/directory.json', 'site.webmanifest']);
 export const answers = (path: string): boolean => PAGE.test(path) || BESIDE.has(path.slice(1));
 
 function send(res: ServerResponse, status: number, type: string, body: string): void {
@@ -122,7 +122,7 @@ export function site(): Plugin {
           if (!name) this.error(`${source} was not built`);
           return root + name;
         };
-        const texts: string[] = [];
+        const texts: string[] = ['hubLogos', 'serviceLogos'].map(name => readFileSync(join(APP, 'src/ui', name + '.json'), 'utf8'));
         const write = (fileName: string, source: string): void => { texts.push(source); this.emitFile({ type: 'asset', fileName, source }); };
         for (const route of render.routes) write(`${route || 'index'}.html`, render.renderPage(route, asset)!);
         for (const [name, text] of Object.entries(render.files())) write(name, text);

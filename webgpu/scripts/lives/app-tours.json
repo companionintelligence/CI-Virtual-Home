@@ -1,0 +1,204 @@
+{
+  "agency-printworks": {
+    "tagline": "Can the poster reach the printer before the fair?",
+    "about": "Gutterfold has one deadline for a poster, a stall and a stack of orders. Follow the artwork from the first proof to the pickup list.",
+    "closing": "The printer has a PDF with the crop marks intact. A buyer collecting a print at the fair can skip the delivery questions.",
+    "walk": ["desk-dropgate", "desk-cloudreve", "desk-opnform", "table-mixpost", "studio-sdwebui", "server-hermitstash", "server-cyberchef"]
+  },
+  "asymmetry": {
+    "tagline": "Can Folake turn a shoebox into Thursday’s invoice?",
+    "about": "A pile of till receipts has landed on the sofa. Follow the invoice from the first scan to the reply Folake still needs to check.",
+    "closing": "The receipts are searchable and the reply is a draft. Folake gets the last word before anything goes to her client.",
+    "walk": ["living-books", "living-paper", "living-marlow", "green-revision", "kitchen-hours", "garage-tilly", "loft-photos"],
+    "tasks": {"folake": "checking an invoice", "kunle": "logging a bug", "tobi": "setting up a game", "ife": "researching the lake"}
+  },
+  "aurora": {
+    "tagline": "The dinner guest count changed. Who needs to know?",
+    "about": "Ingrid needs to update the venue before two bookings collide. Mats has a bug to fix. Their one shared deadline is movie night.",
+    "closing": "The venue gets a revised plan. With the calendar sorted, Ingrid and Mats can finally dim the lights for their film.",
+    "walk": ["office-deal", "office-hold", "office-pack", "office-guests", "living-week", "living-scene", "up-model"],
+    "tasks": {"ingrid": "updating the guest list", "mats": "testing a fix"}
+  },
+  "bghouse-olcia": {
+    "tagline": "Who remembers what’s on Hagop’s old tapes?",
+    "about": "A bakery moves its advert and the newsletter needs a rewrite. Once the study is free, Nare has a different job for her grandparents.",
+    "closing": "Hagop has a second copy of the films. Nare turns a clip into a lighthouse quiz, and this time the adults have homework.",
+    "walk": ["office-notes", "office-newsletter", "living-repo", "nare-reads", "living-tapes", "living-archive", "nare-lookup"],
+    "tasks": {"araxi": "moving an advert", "hagop": "finishing a script", "nare": "reading with Hagop"}
+  },
+  "city-one-bed": {
+    "tagline": "Can Saeed prove a line before the paper goes to press?",
+    "about": "Upstairs the editor needs an exact quote. Downstairs a school order needs checking. Both jobs start with the original paperwork.",
+    "closing": "Saeed can point to the original wording. Nasrin has the school invoice ready to check before she sends it.",
+    "walk": ["nook-start", "nook-vault", "nook-archive", "nook-board", "living-invoice", "living-sign", "kitchen-calendar"],
+    "tasks": {"nasrin": "checking a school order", "saeed": "checking sources"}
+  },
+  "cocoon": {
+    "tagline": "What gets missed when the clinic shifts change?",
+    "about": "Marisol has a timetable to untangle. A swim lesson slipped through the cracks, and Mateo has a dragon he wants everyone to see.",
+    "closing": "The school forms are easier to find. There’s even room on the mantelpiece Core for Mateo’s dragon.",
+    "walk": ["living-plan", "dining-forms", "dining-willow", "camila-pages", "mateo-paint", "den-repo"],
+    "tasks": {"marisol": "filing school forms", "andres": "tracking changes", "camila": "researching bees", "mateo": "painting a dragon"}
+  },
+  "contractor-yard": {
+    "tagline": "Which drawer goes on the left?",
+    "about": "At Hartnoll Joinery a sketch leaves room for two interpretations. The team needs the right drawing, the right timber and a record of the customer’s choice.",
+    "closing": "An arrow settles the shallow drawer. When the team needs the agreed handles, the original exchange is still there.",
+    "walk": ["desk-asciiflow", "desk-medusa", "desk-docmost", "table-campfire", "table-mailarchiver", "studio-tweakcad", "server-samba"]
+  },
+  "corner-penthouse": {
+    "tagline": "Six wheels at the wrong door. Can Takumi redirect them?",
+    "about": "A courier needs the bike shop entrance. Upstairs, Esperanza is drafting a supplier letter while the children need a place to finish their slides.",
+    "closing": "The building guide points the courier to the right door. Takumi can turn to the invoices while the children finish their slides.",
+    "walk": ["living-start", "living-house-book", "living-playlist", "kitchen-stock", "nook-invoice", "office-letter", "yara-essay", "yara-slides"],
+    "tasks": {"esperanza": "revising a letter", "takumi": "billing for repairs", "anouk": "sketching a concept", "yara": "planning an essay"}
+  },
+  "dev-shop-unit": {
+    "tagline": "Why did the museum guide call a compass a clock?",
+    "about": "Curatory’s new sign draws people to the guide. Now a brass compass has the wrong name and the tour skips a stop. Follow the clues before the next group arrives.",
+    "closing": "The team can retrace the compass answer and test the jump from stop nine to ten before another visitor gets lost.",
+    "walk": ["desk-plausible", "desk-langfuse", "desk-opencode", "table-synapse", "table-mobilerun", "studio-openedai-speech", "server-lunalytics"]
+  },
+  "familyhome": {
+    "tagline": "Did anyone catch Alfie’s first steps?",
+    "about": "The school run comes first. Between the bakery invoice and a spelling test, Hannah and Callum want one tiny film safe for the family.",
+    "closing": "The bakery has its invoice. At bedtime the family can replay Alfie’s first steps and Nell can choose the next song.",
+    "walk": ["living-week", "living-photos", "kitchen-list", "dining-invoice", "kids-lookup", "kids-story", "kids-lullaby"],
+    "tasks": {"hannah": "billing the bakery", "callum": "making a shopping list", "nell": "practising spelling", "alfie": "ready for a nap"}
+  },
+  "familyhouse-nora": {
+    "tagline": "A sleeve erased Thursday. What was on the board?",
+    "about": "There’s a dentist to remember and a recital on Friday. Jean and Steve also need a plan for sharing one room without sharing every sound.",
+    "closing": "Thursday’s plans are back in reach. The shelves fit on paper, Steve has headphones and Jean has a quiet spot to practise.",
+    "walk": ["kitchen-board", "kitchen-vocab", "kids-headphones", "kids-floorplan", "office-notes", "garage-code", "garage-errand"],
+    "tasks": {"sally": "planning the week", "john": "measuring shelves", "steve": "sharing a room", "jean": "drawing a floor plan"}
+  },
+  "garage-lab": {
+    "tagline": "Will the cargo bike fit before Friday’s demo?",
+    "about": "A drawing, a booking and an old parts label all need checking at Pannierwell. Follow one test ride from the workbench to the range chart.",
+    "closing": "The workshop has the wider drawing. The team can check who has the bike and where the motor worked hardest on the test ride.",
+    "walk": ["desk-seafile", "desk-fizzy", "table-mattermost", "table-budibase", "studio-paddle-ocr", "server-influxdb", "server-termix"]
+  },
+  "gardennook": {
+    "tagline": "A folder vanished. Can Wanjiru get it back?",
+    "about": "The baby is asleep. Wanjiru has a deleted folder to recover and Juma has seedlings to find homes for before the next walk.",
+    "closing": "Wanjiru has restored the folder. Juma can share the seedling swap while Zuri’s first pictures stay home.",
+    "walk": ["living-album", "living-backup", "nook-repos", "kitchen-list", "nursery-rhymes", "garden-beans", "garden-seeds", "garden-swap"],
+    "tasks": {"wanjiru": "coding at naptime", "juma": "planning the shopping", "zuri": "falling asleep"}
+  },
+  "hub-courtyard": {
+    "tagline": "Did the sensor notice the watering can?",
+    "about": "Loamfield’s growers arrive after the morning talk. The team needs to show exactly how a damp window box becomes a dot on a chart.",
+    "closing": "The growers can follow a reading from planter to display. The team can check why the two clocks disagree by a minute.",
+    "walk": ["desk-indico", "desk-pi-web", "table-wikijs", "table-mqttx-web", "studio-excalidraw-mcp", "server-influxdb2", "server-chrony"]
+  },
+  "mediterranean": {
+    "tagline": "Did it rain, or did the wind fool the gauge?",
+    "about": "Eszter needs the noisy pump’s invoice. Gabor has a suspect reading to investigate before the cousins arrive.",
+    "closing": "The invoice is out of the pile. Gabor can compare the readings before he changes the weather station, and the cousins have a welcome waiting.",
+    "walk": ["salon-warranty", "salon-draft", "den-repos", "den-notebook", "den-sorrel", "tv-films", "west-reading", "garden-fountain"],
+    "tasks": {"eszter": "finding the warranty", "gabor": "checking the rain gauge", "bence": "playing on the TV", "reka": "reading history"}
+  },
+  "modernhome-nora": {
+    "tagline": "A stuck door, a sketch and a weekend to build.",
+    "about": "Duc needs the landlord to fix a sticking garage door. Bao is dreaming up a marble run and Mai is following the tides.",
+    "closing": "Bao’s sketch is safe beside Duc’s weekend project. The family can check the plan before a single hole goes in the wall.",
+    "walk": ["living-album", "garage-repo", "garage-roller", "kitchen-chores", "dining-week", "kids-tides", "kids-bridge"],
+    "tasks": {"linh": "planning concert night", "duc": "coding at the weekend", "mai": "reading about tides", "bao": "sketching a marble run"}
+  },
+  "modernhouse1": {
+    "tagline": "Why won’t the door in Etienne’s game open?",
+    "about": "Etienne has a door to fix and Hugo wants to share a lantern. Lea has her own rule for the school article. She writes the last line.",
+    "closing": "Hugo’s lantern is ready to share. Lea has her own ending, and Etienne gets one more try at that door.",
+    "walk": ["lounge-forms", "gardenroom-repos", "gardenroom-sparrow", "hugo-play", "hugo-model", "hugo-handoff", "lea-notes", "lea-saved-article"],
+    "tasks": {"claire": "looking for an invoice", "etienne": "fixing a game", "hugo": "trying a game", "lea": "finishing an article"}
+  },
+  "neweco": {
+    "tagline": "Where did the sensor readings go?",
+    "about": "Tomasz needs a clean handover for his client. Agnieszka has payroll due. Both work from the same sunroom shelf.",
+    "closing": "Tomasz has a record of the sensor settings for the handover. Agnieszka can file the payroll report without mixing up the two jobs.",
+    "walk": ["table-repo", "table-notebook", "table-gadget", "kitchen-sensors", "dining-sign", "desk-payroll", "desk-flow"],
+    "tasks": {"agnieszka": "filing a payroll report", "tomasz": "testing sensors"}
+  },
+  "palms": {
+    "tagline": "Can Ananya spot the loose stitch before sign-off?",
+    "about": "One strap needs redrawing. A rain gauge needs a release. See how Ananya and Rohan keep a client change from swallowing Thursday.",
+    "closing": "The revised strap is ready to compare with the sample. Rohan has release notes and the quiet time he asked for.",
+    "walk": ["study-tag", "study-notes", "living-quiet", "living-film", "living-brief", "living-strap", "living-sample", "garden-swatches", "garden-court"],
+    "tasks": {"ananya": "protecting Thursday", "rohan": "updating a rain gauge"}
+  },
+  "palnknoll": {
+    "tagline": "Who slipped into the garden camera’s view?",
+    "about": "Minjung is preparing for guests and Jiho is fixing a tide table. Yuna has a much better use for the afternoon footage.",
+    "closing": "Jiho found an otter in the clip. Yuna gave the visitor a story of its own and a place on her shelf.",
+    "walk": ["living-music", "dining-manual", "dining-backup", "garden-otter", "study-forge", "kids-otter", "kids-shelf"],
+    "tasks": {"minjung": "writing the pool guide", "jiho": "fixing the tide table", "yuna": "listening to her story"}
+  },
+  "payorote": {
+    "tagline": "A day vanished from Rafael’s invoice. Which one?",
+    "about": "A print order is ready to pack in the treehouse. Rafael’s script skips a day and Valeria needs the right drawing on the right parcel.",
+    "closing": "The order now has a packing slip. Valeria keeps the drawing with her print files, and Rafael can trace the date error in his code.",
+    "walk": ["nook-tag", "nook-model", "nook-flow", "nook-pdf", "living-timelapse", "loft-lines", "loft-shop"],
+    "tasks": {"valeria": "revising a sketch", "rafael": "tracking an invoice bug"}
+  },
+  "practice-townhouse": {
+    "tagline": "Which drawing should the builder take to site?",
+    "about": "Lintel & Sill has two roof models, an old clock tower and a builder asking for just the stairs. Follow the drawings from archive to site tablet.",
+    "closing": "The builder gets two staircase sheets. The team keeps the full model and can check the courtyard revision on site.",
+    "walk": ["desk-minio", "desk-bentopdf", "desk-owncloud", "table-plugnmeet", "table-colanode", "studio-hunyuan3d-rocm", "server-netbird"]
+  },
+  "riverbend": {
+    "tagline": "When did Haruo take that picture of the willow?",
+    "about": "One picture needs a date. Kenji follows the river across an old map while three generations piece together what changed outside.",
+    "closing": "Haruo’s surveys and the dated photograph tell the river’s story. Yoshiko adds a piece of family history in her mother’s pickle recipe.",
+    "walk": ["living-scratch", "living-field", "living-caption", "kenji-river", "kenji-bridge", "nursery-list", "emi-hours", "kitchen-pickles", "garden-willow"],
+    "tasks": {"yoshiko": "writing down a recipe", "haruo": "playing a record", "emi": "planning around naps", "kenji": "studying the river", "sora": "due for a change"}
+  },
+  "seraphine": {
+    "tagline": "Who tuned Jean’s piano last time?",
+    "about": "Two client files arrive in one scan. Sally has to separate them before the family can dig out the last piano bill and prepare for Friday.",
+    "closing": "The client pages are apart and Jean’s programme is ready. After the recital Steve gets the screen for his film of the lake.",
+    "walk": ["office-split", "office-tuning", "office-draft", "living-film", "suite-code", "steve-photos", "jean-aloud", "garden-listen"],
+    "tasks": {"sally": "separating client files", "john": "building a catalogue", "steve": "starting a game", "jean": "writing about the lake"}
+  },
+  "shop-backoffice": {
+    "tagline": "Were the aisle bows ivory or white?",
+    "about": "The wedding is close. Posy & Pail needs to check the colour, place the tall arrangements and cover the inbox while the team is away.",
+    "closing": "The team can check the agreed colour and see where the tall flowers belong. New enquiries have someone to answer them.",
+    "walk": ["desk-umami", "desk-collabora-online", "desk-modoboa", "table-element", "table-stoat", "studio-espocrm", "server-mailu"]
+  },
+  "startup-loft": {
+    "tagline": "What happens when the last cinema seat sells?",
+    "about": "A customer reaches a full house. Reelwick needs to offer another showing and answer a question about the centre aisle before doors open.",
+    "closing": "A sold-out screening now points back to another time. The team can trace a seat enquiry without making the customer start again.",
+    "walk": ["desk-mermaid-live", "desk-matomo", "table-chatwoot", "table-plane", "studio-drawio", "server-oneuptime", "server-graylog"]
+  },
+  "studio-loft": {
+    "tagline": "Three inks, one poster. Will it be dry by opening?",
+    "about": "Ximena separates the colours while Zaid gets the word out. The open studio needs the right paper and a poster for the street door.",
+    "closing": "The poster is ready for the street door. Inside, Ximena can still change a single ink without redrawing the other two.",
+    "walk": ["studio-lines", "studio-poster", "studio-form", "studio-warranty", "bar-posts", "couch-draft", "shelf-bundle", "court-prints"],
+    "tasks": {"zaid": "drafting a newsletter", "ximena": "separating inks"}
+  },
+  "two-bed-flat": {
+    "tagline": "What changed in the council minutes overnight?",
+    "about": "Matthias compares two versions while Lindiwe gets a housing poster ready. Tamsin is setting up a gallery of her own.",
+    "closing": "Matthias can point to the changed words. Tamsin’s newest painting is still wet, but the earlier ones are ready to show.",
+    "walk": ["living-story", "living-page", "dining-clip", "dining-pages", "dining-write", "kitchen-board", "kitchen-poster", "kids-paint", "kids-send"],
+    "tasks": {"lindiwe": "planning Monday", "matthias": "comparing the minutes", "tamsin": "showing her paintings"}
+  },
+  "valleyview": {
+    "tagline": "Can Harpreet finally put his dal recipe on paper?",
+    "about": "Between parade videos, anniversary cards and a council letter, the family wants a recipe somebody else can cook next weekend.",
+    "closing": "The wedding photographs have company. Harpreet’s dal is written down for the first time, ready for the next person at the stove.",
+    "walk": ["living-parade", "reading-contacts", "reading-papers", "reading-cumin", "kitchen-list", "kitchen-recipe", "bedroom-prints"],
+    "tasks": {"harpreet": "replaying the parade", "jaswinder": "finding a certificate"}
+  },
+  "walkup-duplex": {
+    "tagline": "One table, a handout, a timetable and a boat.",
+    "about": "Fernanda needs Thursday’s handout. Chike has a bus timetable to update. Ayaan needs sources and Dmitri is building a boat.",
+    "closing": "The handout is ready, the sources are together and the boat has taken shape. The table can go back to being a table.",
+    "walk": ["living-session", "living-notes", "living-model", "kitchen-handout", "kitchen-diagram", "study-repos", "study-flow", "bedroom-sources"],
+    "tasks": {"fernanda": "writing a handout", "chike": "updating bus times", "ayaan": "checking sources", "dmitri": "playing on two laptops"}
+  }
+}

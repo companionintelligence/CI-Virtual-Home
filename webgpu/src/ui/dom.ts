@@ -20,6 +20,13 @@ export const fill = (parent: Element, ...children: Child[]): void => { parent.re
 
 /** Line drawings on a 24 unit grid. */
 const LINES = {
+  book: '<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/>',
+  pin: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/>',
+  send: '<path d="m21 3-7 18-3-8-8-3L21 3ZM11 13 21 3"/>',
+  chat: '<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h6"/>',
+  device: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8"/>',
+  shield: '<path d="m12 3 8 3v5c0 4-3 8-8 10-5-2-8-6-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/>',
+  apps: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke-linejoin="round"/>', pause: '<path d="M8.5 5v14M15.5 5v14" stroke-width="3"/>',
   next: '<path d="M5 5.5v13l9.5-6.5z" fill="currentColor" stroke-linejoin="round"/><path d="M18.5 5.5v13" stroke-width="2.4"/>', back: '<path d="M19 5.5v13L9.5 12z" fill="currentColor" stroke-linejoin="round"/><path d="M5.5 5.5v13" stroke-width="2.4"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>', more: '<path d="M6 9.5l6 6 6-6"/>', less: '<path d="M6 14.5l6-6 6 6"/>', arrow: '<path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/>', left: '<path d="M19.5 12h-15M11 5.5 4.5 12l6.5 6.5"/>', out: '<path d="M8 7h9v9M17 7 6.5 17.5"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',

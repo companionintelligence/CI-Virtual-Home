@@ -687,7 +687,12 @@ test('services.json: 241 services with the flags kept, every derived column curr
   assert.deepEqual(f.filter((s) => s.flags.includes('stale')).map((s) => s.id).sort(), ['app-in-the-air', 'mint', 'ourhome', 'pocket'], 'stale services stay in the file with their flag');
   assert.equal(f.filter((s) => s.flags.includes('story-excluded')).length, 30);
   assert.equal(f.filter((s) => s.alternativeToForm === 'blocked').length, 4);
-  assert.ok(f.every((s) => s.mark.mode === 'badge' && s.mark.cleared === false), 'no mark is cleared and none is a logo');
+  const marks = f.filter(s => s.mark.mode === 'logo');
+  assert.equal(marks.length, 22);
+  assert.ok(marks.some(s => s.name === 'Notion'));
+  assert.ok(f.every(s => s.mark.mode === 'badge' ? !s.mark.cleared :
+    s.mark.cleared && s.mark.logoAllowed && s.mark.ownedKind === 'exact' && inp.portalServices.has(s.id)));
+  assert.deepEqual(new Set(marks.map(s => s.id)), inp.portalServices);
   assert.ok(f.every((s) => !(s.flags.includes('stale') || s.flags.includes('story-excluded') || s.alternativeToForm === 'blocked') || !s.mark.logoAllowed), 'logoAllowed is false for a stale, excluded or blocked service');
   // every catalog replaces name is a registry name or alias, so every app of the catalog is listed under its services
   const idx = ctx.services.byName;
@@ -703,7 +708,7 @@ test('services.json invariants fail on a registry that breaks them (build-servic
   assert.equal(problems(clone()), '');
   const dup = clone(); svc(dup, 'notion').aliases = ['Dropbox']; assert.match(problems(dup), /"Dropbox" is also the name or an alias of notion/);
   const caseOnly = clone(); svc(caseOnly, 'privnote').aliases = ['PrivNote', 'privnote']; assert.equal(problems(caseOnly), '', 'an alias that differs from its own name only by case is allowed');
-  const logo = clone(); svc(logo, 'notion').mark.mode = 'logo'; assert.match(problems(logo), /notion: mark.mode is logo and the mark is not allowed and cleared/); assert.match(problems(logo), /portal\/services\/notion/);
+  const logo = clone(); svc(logo, 'notion').mark.cleared = false; logo.portalServices.delete('notion'); assert.match(problems(logo), /notion: mark.mode is logo and the mark is not allowed and cleared/); assert.match(problems(logo), /portal\/services\/notion/);
   const stale = clone(); svc(stale, 'mint').mark.logoAllowed = true; assert.match(problems(stale), /mint: logoAllowed must be false/);
   const link = clone(); svc(link, 'chatgpt').link = 'yes'; assert.match(problems(link), /chatgpt: link is yes but the homepage check says/);
   const renamed = clone(); svc(renamed, 'notebooklm').link = 'yes'; svc(renamed, 'notebooklm').homepageChecked = 'ok'; assert.match(problems(renamed), /notebooklm: a renamed service is text-only/);

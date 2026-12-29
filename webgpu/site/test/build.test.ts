@@ -84,6 +84,9 @@ describe('the built site', () => {
     expect(headers.split('\n').every(line => line.length < 2000)).toBe(true);
     expect(headers.split('\n').filter(line => line.startsWith('/')).length).toBeLessThan(100);
     expect(headers).toMatch(/^\/\*\n/m);
+    expect(headers).toContain('  Speculation-Rules: "/navigation.json"');
+    expect(headers).toContain('/navigation.json\n  Content-Type: application/speculationrules+json');
+    expect(JSON.parse(text('navigation.json'))).toEqual({ prefetch: [] });
     expect(headers).toMatch(/\/assets\/\*\n[\s\S]*?immutable/);
     // Only files named by their contents may be kept for a year.
     for (const file of out.keys()) if (file.startsWith('assets/')) expect(file).toMatch(/-[\w-]{8}\.\w+$/);

@@ -6,7 +6,7 @@ export const personas = {
   nell: {
     role: 'Market baker',
     quote: 'Grandad always counted one more place than there were chairs.',
-    motive: 'The night crew missed supper last year. Nell has kept a pot on the stove since noon.',
+    motive: 'Last year Nell missed supper. This time she’s saving a seat for every deckhand, herself included.',
     confidant: 'hugo',
     aside: 'Hugo, lend me that big ladle. I’ve got seven bowls and eight people.',
     reply: 'Keep the ladle, Nell. I brought another bowl. You always count yourself last.',
@@ -19,7 +19,7 @@ export const personas = {
   hugo: {
     role: 'Allotment gardener',
     quote: 'One cracked pane makes two perfectly good seed trays.',
-    motive: 'Hugo promised the children on the low bench a clear view of the light. His rosemary grew a foot.',
+    motive: 'Hugo promised the front row a clear view of the lantern. His rosemary grew a foot.',
     confidant: 'nadia',
     aside: 'Nadia, sit here a moment. Can you see my window past the rosemary?',
     reply: 'Half of it. Either the pot moves or the light does. Shall I keep watch?',
@@ -32,7 +32,7 @@ export const personas = {
   nadia: {
     role: 'Radio producer',
     quote: 'Three fingers means stand by. A closed fist means we’re still private.',
-    motive: 'After a microphone caught her off guard, Nadia gives every guest a say in what goes on air.',
+    motive: 'A live mic once caught Nadia off guard. Now she agrees on a stop signal with every guest.',
     confidant: 'liv',
     aside: 'Liv, if I close my fist halfway through your best story?',
     reply: 'I cut to the weather. And you can tell me the rest over chips.',
@@ -45,7 +45,7 @@ export const personas = {
   liv: {
     role: 'Radio host',
     quote: 'My first caller was a gull. Stayed on the line for a minute.',
-    motive: 'Tonight the children on the pier will hear themselves on Liv’s show. She still needs an opening record.',
+    motive: 'Liv wants the pier children to recognise their first night on air, even if all they hear is the bell.',
     confidant: 'felix',
     aside: 'Felix, can I borrow the record that opened my first show?',
     reply: 'You still have it, Liv. I’ve kept the sleeve warm for eleven years.',
@@ -58,7 +58,7 @@ export const personas = {
   felix: {
     role: 'Record collector',
     quote: 'Mum filed the rent receipts under jazz. I still check every sleeve.',
-    motive: 'Felix found a photograph inside a record sleeve. He refuses to put a stranger’s face in the window.',
+    motive: 'Felix found a photo in a record sleeve. Can a stamp reunite it with its owner without showing the face?',
     confidant: 'rose',
     aside: 'Rose, there’s a photograph in this sleeve. How do I find its owner?',
     reply: 'Show me the stamp on the back, Felix. We can start with the photographer.',
@@ -71,7 +71,7 @@ export const personas = {
   rose: {
     role: 'Film archivist',
     quote: 'I’ll run it backwards. Look at the corner this time.',
-    motive: 'Rose is trying to identify the hand that waves at the end of Nell’s family film.',
+    motive: 'Rose nearly cut a wave from Nell’s family film. Now she wants to know whose hand she almost lost.',
     confidant: 'nell',
     aside: 'Nell, whose hand is that at the very edge of the picture?',
     reply: 'Grandad’s. See the little finger? Broke it playing cricket. Never bent again.',

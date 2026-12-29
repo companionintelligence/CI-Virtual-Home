@@ -91,6 +91,7 @@ h3 { font-size: .78rem; font-weight: 700; color: var(--soft); }
 .hud-label { white-space: nowrap; }
 .hud-ways { display: flex; flex: none; align-items: center; gap: 2px; min-height: 60px; padding: 8px; }
 .hud-xr { display: contents; }
+button[data-xr]:disabled { opacity: .45; cursor: progress; }
 .hud-next { margin-left: 6px; }
 
 /* Bottom of the page */
@@ -772,3 +773,14 @@ dialog form { margin-top: 18px; }
   .thing-card { width: min(380px, 46vw); }
   .hours { width: 250px; }
 }
+
+/* App names remain readable with images hidden and in narrow story cards. */
+.access-listing { display: flex; align-items: center; gap: 10px; }
+.access-listing > span, .app > span { min-width: 0; overflow-wrap: anywhere; }
+.access-route button .icon { width: 17px; height: 17px; margin-right: 5px; vertical-align: -.22em; }
+.service-name > :is(.service-logo, .icon), .scene-app .service-logo {
+  display: inline-block; vertical-align: -.23em; width: 1.14em; height: 1.14em;
+  object-fit: contain; margin-inline: .1em .27em; border-radius: 3px;
+}
+.service-name .service-logo { padding: 2px; box-sizing: content-box; background: white; }
+.service-name .icon { opacity: .78; }

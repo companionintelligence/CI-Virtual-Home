@@ -390,6 +390,40 @@ describe('XRManager', () => {
     const { xr, log, ready } = manager(() => Promise.reject(new DOMException('no', 'NotAllowedError'))); await ready;
     expect([await xr.enter('vr'), xr.state, await xr.enter('ar'), xr.state]).toEqual(['refused', 'idle', 'refused', 'idle']); expect(log).toEqual([]);
   });
+  it('restores the controls if a browser throws before returning the permission promise', async () => {
+    const { xr, ready } = manager(() => { throw new DOMException('no', 'SecurityError'); }); await ready;
+    expect(await xr.enter('vr')).toBe('refused');
+    expect(xr.state).toBe('idle');
+  });
+  it('keeps a late VR end acknowledgement from closing the next AR session', async () => {
+    const first = new Session(), next = new Session();
+    let release!: () => void, seen!: () => void, finish!: () => void;
+    const started = new Promise<void>((resolve) => { seen = resolve; });
+    const resume = new Promise<void>((resolve) => { release = resolve; });
+    // A headset can report the end event before its end() promise resolves.
+    first.end = () => new Promise((resolve) => { finish = resolve; first.dispatchEvent(new Event('end')); });
+    const { xr, ready, asked } = manager(async () => asked.length === 1 ? first : next, {
+      hooks: { start: () => { seen(); return resume; } },
+    });
+    await ready;
+    const vr = xr.enter('vr');
+    await started;
+    const leaving = xr.exit();
+    expect(xr.state).toBe('ending');
+    release();
+    expect(await vr).toBe('ended');
+    let reference!: () => void;
+    next.requestReferenceSpace = () => new Promise((resolve) => { reference = () => resolve({}); });
+    const ar = xr.enter('ar');
+    finish();
+    await leaving;
+    expect([xr.state, xr.mode]).toEqual(['starting', 'ar']);
+    await xr.exit();
+    reference();
+    expect(await ar).toBe('ended');
+    expect(xr.state).toBe('idle');
+    xr.dispose();
+  });
   it('answers a second click while it starts, and ends a session that arrives after the visitor changed their mind', async () => {
     const session = new Session();
     let give = (_: Session): void => { /* set below */ };

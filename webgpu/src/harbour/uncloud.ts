@@ -12,7 +12,7 @@ export const jobs = {
   rose: {
     app: 'Immich', slug: 'immich', service: 'Google Photos',
     task: 'Caption the last ferry',
-    request: 'Nell wants a picture for the poster. I keep the family album on my Core. What can my agent use for the caption?',
+    request: 'Can we write the caption without showing anyone the family album?',
     withheld: 'Family portraits and photo locations',
     views: [
       { label: 'Pier sketch only', input: 'Pencil sketch of a lantern on an empty pier.',
@@ -24,7 +24,7 @@ export const jobs = {
   nell: {
     app: 'Mealie', slug: 'mealie', service: 'Paprika',
     task: 'Bake for the night shift',
-    request: 'My recipes live on the bakery computer. I need a note for the next baker. How much should the agent see?',
+    request: 'What should the next baker know to pack enough buns for the crew?',
     withheld: 'Crew names and the family recipe',
     views: [
       { label: 'Just the head count', input: 'One bun per deckhand. Eight deckhands.',
@@ -36,7 +36,7 @@ export const jobs = {
   felix: {
     app: 'Paperless-ngx', slug: 'paperless', service: 'Evernote',
     task: 'Trace a missing lamp',
-    request: 'I filed a repair slip beside a letter from Nell on my own machine. Which part of the slip can the agent read?',
+    request: 'Which lines can we share to help Nell trace the lamp?',
     withheld: 'Nell’s letter and the billing address',
     views: [
       { label: 'Repair line only', input: 'Lantern 14. New glass fitted.',
@@ -48,7 +48,7 @@ export const jobs = {
   hugo: {
     app: 'Home Assistant', slug: 'home-assistant', service: 'Google Home',
     task: 'Light the greenhouse',
-    request: 'I run the nursery lights from my Core. Can the agent suggest a cue for tonight? I’ll work the switch.',
+    request: 'Can we plan a lighting cue without giving the agent the switch?',
     withheld: 'Household routines and control of the lights',
     views: [
       { label: 'Lamp names only', input: 'Nursery lamps available in amber or sea green.',
@@ -60,7 +60,7 @@ export const jobs = {
   nadia: {
     app: 'Grist', slug: 'grist', service: 'Airtable',
     task: 'Find a dry route',
-    request: 'The tide sheet is on my chart room computer. The festival needs a sign. Which rows should my agent use?',
+    request: 'Which tide readings would help visitors avoid the flooded steps?',
     withheld: 'Volunteer phone numbers and home addresses',
     views: [
       { label: 'Tide row only', input: 'At high tide the lower steps are under water.',
@@ -72,7 +72,7 @@ export const jobs = {
   liv: {
     app: 'AudioMass', slug: 'audiomass', service: 'Adobe Audition',
     task: 'Cue the harbour bell',
-    request: 'I trim the recording in my browser. Can my agent write a radio cue from the cut list alone?',
+    request: 'Can we write a radio cue without sharing anyone’s voice?',
     withheld: 'The raw audio and children’s voices',
     views: [
       { label: 'Use the clip title', input: 'Clip title is Harbour bell.',

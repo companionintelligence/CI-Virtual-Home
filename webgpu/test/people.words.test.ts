@@ -30,6 +30,24 @@ describe('what companions say', () => {
 });
 
 describe('the character of a companion', () => {
+  it('keeps every guide visually distinct from the actors sharing its home or office', () => {
+    const models = read<{ bodies: Record<string, { files: { full: string; light: string } }> }>('people/bodies.json').bodies;
+    for (const { place, companions } of all) {
+      const { residents } = read<{ residents: { body: string }[] }>(`acts/${place}.json`);
+      const used = new Set(residents.map(r => r.body));
+      for (const { name, body } of companions) {
+        expect(used.has(body!), `${place} / ${name}`).toBe(false);
+        used.add(body!);
+        const model = models[body!]!;
+        for (const file of [model.files.full, model.files.light]) expect(readFileSync(join(root, 'people', file)).toString('ascii', 0, 4)).toBe('glTF');
+      }
+    }
+  });
+  it('opens with a short detail unique to that guide and that household', () => {
+    const greetings = all.flatMap(w => w.companions.map(c => c.greeting));
+    expect(new Set(greetings).size).toBe(greetings.length);
+    expect(Math.max(...greetings.map(line => line.length))).toBeLessThanOrEqual(95);
+  });
   it('belongs to its name, and two of one household are never mistaken for each other', () => {
     for (const w of all) {
       const names = w.companions.map((c) => c.name), cast = charactersOf(names);

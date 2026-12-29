@@ -309,7 +309,7 @@ export class Theatre implements Disposable {
   // ---- what is said and pressed ----
 
   private told(scene: Scene, play: Play | null): Told {
-    const { cast, kind, apps = {}, scenes } = this.show!, line = play?.line ?? null, over = play?.phase === 'over', chosen = play?.phase === 'ends' ? play.blocked.endings[play.chosen!]!.answer : null, ask = scene.steps.at(-1)!, i = scenes.indexOf(scene), app = scene.app ? apps[scene.app] ?? null : null;
+    const { cast, kind, apps = {}, scenes } = this.show!, line = play?.line ?? null, over = play?.phase === 'over', chosen = play?.phase === 'ends' ? play.blocked.endings[play.chosen!]!.answer : null, ask = scene.steps.at(-1)!, i = scenes.indexOf(scene), app = scene.app && apps[scene.app] ? { id: scene.app, ...apps[scene.app] } : null;
     return {
       title: scene.title, setting: scene.when, cast: Object.keys(scene.start).map((id) => cast[id]!.name), label: kind === 'office' ? 'Fictional company. Real software.' : 'Fictional family. Real software.',
       line: line && { who: line.who, name: cast[line.who]!.name, text: line.text, unseen: line.unseen }, ask: play?.phase === 'asks' ? { text: ask.ask!, answers: ask.answers!.map((a) => a.answer) } : null,

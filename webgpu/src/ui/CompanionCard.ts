@@ -1,10 +1,14 @@
 import { Vector3, type PerspectiveCamera } from 'three/webgpu';
 import type { Disposable } from '../core/ResourceScope';
-import { button, fill, h, icon, link, stops } from './dom';
+import { button, fill, h, icon, link, stops, type IconName } from './dom';
 import type { Act, Tag, Talk } from '../people/Companions';
 
 /** Pixels around a light in which it can be pressed, at least. */
 const HAND = 48;
+const topic: Record<string, IconName> = {
+  'companion:ask-do': 'list', 'companion:ask-hears': 'sound', 'companion:ask-never': 'shield',
+  'companion:ask-decides': 'check', 'companion:ask-show': 'play', 'companion:round': 'walk', 'companion:shape': 'companion',
+};
 
 /** A conversation on the page: the card of whom one talks to, and the names over the lights in the picture. */
 export class CompanionCard implements Disposable {
@@ -41,7 +45,7 @@ export class CompanionCard implements Disposable {
     if (!words) { delete this.parent.dataset.invites; return; }
     this.asked = h('aside', { class: 'company-invite glass', 'aria-label': words.says },
       h('span', { class: 'company-lights', 'aria-hidden': 'true' }, ...hues.map((hue) => { const light = h('i', { class: 'company-orb' }); light.style.setProperty('--hue', String(hue)); return light; })),
-      h('p', { role: 'status' }, words.says), h('button', { type: 'button', class: 'btn primary', on: { click: () => { this.invite(null); press(); } } }, h('span', null, words.press)), button({ icon: 'close', label: words.close, class: 'tool', press: () => this.invite(null) }));
+      h('p', { role: 'status' }, words.says), h('button', { type: 'button', class: 'btn primary', on: { click: () => { this.invite(null); press(); } } }, icon('chat'), h('span', null, words.press)), button({ icon: 'close', label: words.close, class: 'tool', press: () => this.invite(null) }));
     this.parent.dataset.invites = '';
     this.root.append(this.asked);
   }
@@ -81,7 +85,7 @@ export class CompanionCard implements Disposable {
     // The button that had the keyboard may be gone; the next to be pressed gets it.
     if (focus || (held && !this.focused)) (fresh ? this.head : stops(this.asks)[0] ?? this.head).focus({ preventScroll: true });
   }
-  private act({ id, label, first }: Act): HTMLElement { return h('button', { type: 'button', class: first ? 'btn primary' : 'btn', 'data-id': id, on: { click: () => this.on.press(id) } }, h('span', null, label), first && icon('arrow')); }
+  private act({ id, label, first }: Act): HTMLElement { return h('button', { type: 'button', class: first ? 'btn primary' : 'btn', 'data-id': id, on: { click: () => this.on.press(id) } }, !first && topic[id] && icon(topic[id]), h('span', null, label), first && icon('arrow')); }
 
   /** Goes to the button above or below, for a gamepad. */
   step(by: 1 | -1): void { const list = [...stops(this.asks), ...stops(this.ways)], at = list.indexOf(document.activeElement as HTMLElement); list[at < 0 ? 0 : (at + by + list.length) % list.length]?.focus({ preventScroll: true }); }
