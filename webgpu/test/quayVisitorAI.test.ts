@@ -259,6 +259,30 @@ it('cancels before and during a turn, discarding late replies even from a transp
   expect(request.mock.calls[0][1]!.signal!.aborted).toBe(true);
 });
 
+it.each(['local tab', 'granted', 'denied'])('distinguishes a cold model from a stalled permission check (%s)', async state => {
+  vi.useFakeTimers();
+  vi.stubGlobal('location', { hostname: state === 'local tab' ? '127.0.0.1' : 'homes.ci.computer' });
+  const query = vi.fn(async () => ({ state }));
+  vi.stubGlobal('navigator', { permissions: { query } });
+  mockFetch().mockImplementationOnce((_, init) => new Promise((_, reject) => {
+    init!.signal!.addEventListener('abort', () => reject(Error('cancelled')));
+  }));
+  const provider = createVisitorAI(ollama);
+  expect(query).not.toHaveBeenCalled();
+  const result = expect(provider.ask('rose', 'Film?')).rejects.toThrow(
+    state === 'denied' ? /local network permission/i : /timed out/i);
+  await vi.advanceTimersByTimeAsync(100);
+  expect(request.mock.calls[0][1]!.signal!.aborted).toBe(state === 'denied');
+  if (state !== 'denied') {
+    await vi.advanceTimersByTimeAsync(30000);
+    expect(request.mock.calls[0][1]!.signal!.aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(60000);
+  }
+  await result;
+  expect(request).toHaveBeenCalledOnce();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
 it('aborts a stalled request after 30 seconds and removes the parent listener', async () => {
   vi.useFakeTimers();
   const parent = new AbortController();

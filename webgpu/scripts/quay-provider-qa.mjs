@@ -236,10 +236,12 @@ async function walk(browser, phone) {
     await send('Tell me more.');
     await output.filter({ hasText: 'Access denied' }).waitFor();
     verify('Tell me more.', 'rose');
+    assert.equal(await panel.locator('input[aria-label="Speak or leave a memory"]').inputValue(), 'Tell me more.');
     assert(!(await panel.innerText()).includes(providerError));
     await inspectStorage();
     stage = 'disconnect';
     await press('provider-off');
+    assert.equal(await panel.locator('input[aria-label="Speak or leave a memory"]').inputValue(), '');
     assert.equal(await button('server').getAttribute('aria-pressed'), 'false');
     assert(!(await panel.innerText()).includes(model));
     await choose();

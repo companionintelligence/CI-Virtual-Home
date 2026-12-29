@@ -22,6 +22,7 @@ import { HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
 import { isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
 import { providerForm } from './providerForm';
+import { canPair, pairOllama } from './ollamaPair';
 import { Duet, Encounters } from './duets';
 import { ResidentVoice } from './voices';
 import { personas } from './personas';
@@ -126,6 +127,7 @@ export class Harbour {
   private readonly hosted = supportsHostedCast(location.origin);
   private server = false;
   private provider?: VisitorAI;
+  private pairing?: AbortController;
   private setup?: HTMLFormElement;
   private scope?: Scope;
   private readonly hub = new HubTools();
@@ -182,7 +184,7 @@ export class Harbour {
         wasStale = stale;
         if (stale && (this.server || this.provider || this.setup)) {
           this.server = false;
-          this.provider = undefined;
+          this.disconnectProvider();
           this.dismissSetup();
           if (this.sending) this.output.textContent = 'Live AI paused. Open Sync to check your save.';
           this.sending?.abort();
@@ -215,7 +217,7 @@ export class Harbour {
         this.editing = undefined;
         this.output.textContent = '';
         this.draw();
-      } else void this.ask(text);
+      } else void this.ask(text, true);
     };
     this.output.setAttribute('aria-live', 'polite');
     this.voiceStatus.setAttribute('role', 'status');
@@ -312,7 +314,7 @@ export class Harbour {
     this.sending?.abort();
     this.sending = undefined;
     this.server = this.voices = this.onTrail = false;
-    this.provider = undefined;
+    this.disconnectProvider();
     this.speech.dispose();
     this.storyResult = this.previousLine = '';
     this.selected = 'rose';
@@ -589,9 +591,9 @@ export class Harbour {
       this.previousLine +
       (source ? '  ·  ' + source : '');
   }
-  private async ask(text: string) {
+  private async ask(text: string, typed = false) {
     if (this.sending || this.sync.locked) return;
-    if (this.provider && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) return this.askProvider(text, false);
+    if (this.provider && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) return this.askProvider(text, false, typed);
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
     const id = this.selected,
@@ -647,14 +649,45 @@ export class Harbour {
       }
     }
   }
+  private disconnectProvider() {
+    this.provider?.disconnect?.();
+    this.provider = undefined;
+  }
+  private async pairLocal() {
+    if (!this.setup || this.pairing || this.sync.locked || this.sync.stale || this.session.immersive || !canPair()) return;
+    const attempt = this.pairing = new AbortController();
+    this.output.textContent = 'Waiting for your local Ollama window…';
+    try {
+      const provider = await pairOllama(attempt.signal, () => {
+        if (this.provider !== provider) return;
+        this.disconnectProvider();
+        this.output.textContent = 'Ollama disconnected. Open a district from the local window to pair again.';
+        this.draw();
+      });
+      if (attempt.signal.aborted || this.tab !== 'Provider' || this.sync.locked || this.sync.stale || this.session.immersive) {
+        provider.disconnect?.();
+        return;
+      }
+      this.server = false;
+      this.provider = provider;
+      this.show('Talk');
+      this.heading.focus();
+    } catch {
+      if (!attempt.signal.aborted) this.output.textContent = 'Open a district from the local Ollama window first.';
+    } finally {
+      if (this.pairing === attempt) this.pairing = undefined;
+    }
+  }
   private dismissSetup() {
+    this.pairing?.abort();
+    this.pairing = undefined;
     this.setup?.reset();
     this.setup?.remove();
     this.setup = undefined;
   }
   // Only an explicit button can send a sample brief. A sample response stays
   // in this panel, while an ordinary conversation follows normal story sync.
-  private async askProvider(text: string, sample: boolean) {
+  private async askProvider(text: string, sample: boolean, typed = false) {
     const provider = this.provider;
     if (!provider || this.sync.locked || this.sync.stale || this.sending) return;
     const id = this.selected, life = this.actors.life, revision = life.revision;
@@ -686,6 +719,8 @@ export class Harbour {
     } catch (error) {
       if (!controller.signal.aborted) {
         this.output.textContent = error instanceof VisitorAIError ? error.message : 'Could not reach your AI. Check the server and allowed origins.';
+        if (typed && this.provider === provider && !this.field.value && this.tab === 'Talk' &&
+            this.selected === id && !this.sync.stale) this.field.value = text;
       }
     } finally {
       if (this.sending === controller) {
@@ -738,6 +773,10 @@ export class Harbour {
         line = 'Use a model on this device or a trusted gateway for all six neighbours. Allow this site on your server.\n' +
           'Each request sends your question and a public character description. Notes and past chats stay out. Your provider may keep requests or charge for them.\n' +
           'Chat saves to your story, including Memory if connected. Later, hosted AI can see recent chat. Reload to clear these settings.';
+        if (canPair()) {
+          line += '\nIf you launched this tab from the local Ollama window, pair below instead of filling in the form.';
+          add('pair-ollama', 'Pair local Ollama');
+        }
         if (!this.setup) {
           this.setup = providerForm(provider => {
             if (this.tab !== 'Provider' || this.sync.locked || this.sync.stale || this.session.immersive) return;
@@ -1277,8 +1316,11 @@ export class Harbour {
       case 'draft':
         if (this.tab === 'Uncloud' && this.scope !== undefined) void this.askProvider(draftPrompt(id, this.scope), true);
         return;
+      case 'pair-ollama':
+        void this.pairLocal();
+        return;
       case 'provider-off':
-        this.provider = undefined;
+        this.disconnectProvider();
         this.show('Talk');
         return;
       case 'lane':
@@ -1639,7 +1681,7 @@ export class Harbour {
     this.disposed = true;
     this.hub.cancel();
     this.dismissSetup();
-    this.provider = undefined;
+    this.disconnectProvider();
     this.sync.dispose();
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.leaveDuet();

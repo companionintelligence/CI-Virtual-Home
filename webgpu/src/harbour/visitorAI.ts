@@ -9,6 +9,7 @@ export type VisitorAI = {
   readonly label: string;
   readonly endpoint: string;
   readonly model: string;
+  disconnect?(): void;
   ask(id: Resident, question: string, signal?: AbortSignal): Promise<string>;
   draft(id: Resident, prompt: string, signal?: AbortSignal): Promise<string>;
 };
@@ -22,7 +23,10 @@ export function isNotebookQuestion(text: string) {
 // Only public details from the authored guide go in the system message.
 // The caller decides whether a successful reply is still current before saving.
 export function createVisitorAI(config: VisitorAIConfig): VisitorAI {
-  const provider = createChatProvider(config);
+  return residentProvider(createChatProvider(config));
+}
+
+export function residentProvider(provider: ReturnType<typeof createChatProvider>): VisitorAI {
   return Object.freeze({
     label: provider.label, endpoint: provider.endpoint, model: provider.model,
     // Public backstory can still spoil a limited brief. For example, Nadia's

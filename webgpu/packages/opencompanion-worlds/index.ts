@@ -98,7 +98,33 @@ export function createChatProvider(config: VisitorAIConfig) {
     const controller = new AbortController();
     const cancel = () => controller.abort();
     signal?.addEventListener('abort', cancel, { once: true });
-    const timer = setTimeout(cancel, 30000);
+    // Give a cold Ollama model extra time only once local access is known.
+    // Start fetch inside the visitor's gesture. Permission queries must not
+    // delay it, provoke a second prompt or turn a retry into a second send.
+    const local = isLoopback(new URL(endpoint).hostname);
+    let warming = local && typeof location !== 'undefined' && isLoopback(location.hostname);
+    let denied = false;
+    let finished = false;
+    let timer = setTimeout(() => {
+      if (warming) timer = setTimeout(cancel, 60000);
+      else cancel();
+    }, 30000);
+    if (local && !warming && typeof navigator !== 'undefined' && navigator.permissions?.query) {
+      const checkPermission = async () => {
+        for (const name of ['loopback-network', 'local-network-access']) {
+          if (finished || controller.signal.aborted) return;
+          try {
+            const permission = await navigator.permissions.query({ name: name as PermissionName });
+            if (finished || controller.signal.aborted) return;
+            warming = permission.state === 'granted';
+            denied = permission.state === 'denied';
+            if (denied) cancel();
+            return;
+          } catch { /* Older browsers may only know the original permission. */ }
+        }
+      };
+      void checkPermission();
+    }
     try {
       const response = await fetch(endpoint, {
         method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store',
@@ -109,15 +135,17 @@ export function createChatProvider(config: VisitorAIConfig) {
       return reply;
     } catch (error) {
       if (signal?.aborted) throw cancelled;
+      if (denied) throw new VisitorAIError('Local network permission is blocked. Check site settings or launch Homes from the local Ollama window.');
       if (controller.signal.aborted) {
-        const local = isLoopback(new URL(endpoint).hostname);
         throw new VisitorAIError(local
-          ? 'The request timed out. Check local network permission for this site, the server’s allowed origins and the model on this device.'
+          ? warming ? 'Ollama timed out after 90 seconds. Check the model on this device.'
+            : 'The request timed out. Check local network permission and allowed origins, or launch Homes from the local Ollama window.'
           : 'The provider request timed out. Check the model and retry.');
       }
       if (error instanceof VisitorAIError) throw error;
       throw new VisitorAIError('Could not reach the provider. Check its address, allowed origins and browser permissions.');
     } finally {
+      finished = true;
       clearTimeout(timer);
       signal?.removeEventListener('abort', cancel);
     }
