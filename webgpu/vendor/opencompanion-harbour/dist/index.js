@@ -7838,6 +7838,21 @@ var HarbourLife = class {
     this.add(id, { kind: "note", text: note });
     this.save();
   }
+  /** Host-authored progress after a verified action. Never pass visitor input. */
+  recordMilestone(id, text, previous) {
+    const line2 = clean(text);
+    const rows = this.state.entries[id];
+    if (!line2 || rows.some((row) => row.kind === "private" && row.text === line2)) return false;
+    if (previous !== void 0 || rows.length >= limit) {
+      const index2 = previous !== void 0 ? rows.findIndex((row) => row.kind === "private" && row.text === previous) : rows.findIndex((row) => row.kind === "gossip" || row.kind === "witness");
+      if (index2 < 0) return false;
+      rows.splice(index2, 1);
+    }
+    this.generation++;
+    this.add(id, { kind: "private", text: line2 });
+    this.save();
+    return true;
+  }
   /** An edit supersedes any pending inference and becomes a private note. */
   correct(id, memoryId, replacement) {
     const row = this.state.entries[id].find((e) => e.id === memoryId);

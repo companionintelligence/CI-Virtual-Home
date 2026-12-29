@@ -17,6 +17,9 @@ import type { HomeSession } from '../app/HomeSession';
 import type { Way } from '../navigation/Ways';
 import type { Vec3 } from '../scene/geometry/MeshBuilder';
 import { stations, stops } from './layout';
+import { walkStep, stepTurn } from './locomotion';
+import { completePlan, nextPlan, planFor, type Plan } from './plans';
+import { createPlanProps } from './planProps';
 
 interface Walker {
   id: Resident;
@@ -36,6 +39,10 @@ interface Exchange {
   place: Place;
   phase: string;
   seconds: number;
+}
+interface Work extends Exchange {
+  plan: Plan;
+  deadline: number;
 }
 const distance = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const face = (from: Vec3, to: Vec3) => Math.atan2(to[0] - from[0], to[2] - from[2]);
@@ -104,8 +111,69 @@ export class Residents {
   private readonly wardrobe: (() => void)[] = [];
   private guide?: Mark;
   private guest?: Mark;
+  private readonly props = new Map<Place, ReturnType<typeof createPlanProps>>();
+  private nextMeeting = 8;
+  private lastHost?: Resident;
+  work?: Work;
+  result?: { id: Resident; line: string };
+
+  // Real routes and two free hands are required, even off camera. A visitor
+  // can bring a meeting forward without moving either resident by fiat.
+  arrange(id: Resident) {
+    if (this.exchange) return;
+    if (this.work?.plan.id === id) return this.work;
+    this.endWork();
+    this.guideTo();
+    this.meeting = undefined;
+    const plan = planFor(this.life, id);
+    const bench = this.benches.get(plan.place);
+    if (!bench) return;
+    this.result = undefined;
+    this.work = {
+      plan, bench, place: plan.place, pair: [id, plan.partner],
+      phase: 'Meeting', seconds: 0, deadline: this.elapsed + 100,
+    };
+    this.clearBench(this.work);
+    return this.work;
+  }
+
+  private clearBench(task: Work) {
+    for (const p of this.people.values())
+      if (task.pair.includes(p.id) || p.place === task.place) p.target = undefined;
+  }
+
+  endWork() {
+    const task = this.work;
+    if (!task) return;
+    this.work = undefined;
+    this.lastHost = task.plan.id;
+    this.nextMeeting = this.elapsed + 24;
+    this.props.get(task.place)?.show();
+    task.bench.reset();
+    this.stations.get(task.place)?.exchange(false);
+    this.clearBench(task);
+  }
+
+  private schedule() {
+    if (this.work) {
+      if (this.work.seconds === 0 && this.elapsed > this.work.deadline) {
+        this.result = { id: this.work.plan.id, line: 'We couldn’t both get to the bench. Try meeting again.' };
+        this.endWork();
+        this.refresh();
+      }
+      return;
+    }
+    if (this.elapsed < this.nextMeeting || this.exchange || this.meeting || this.guide || this.talk) return;
+    this.nextMeeting = this.elapsed + 15;
+    const next = nextPlan(this.life, this.hour, this.lastHost, id => !!this.cast.root(id));
+    if (next) {
+      this.arrange(next.id);
+      this.refresh();
+    } else this.lastHost = undefined;
+  }
 
   guideTo(id?: Resident, at?: Vec3) {
+    if (id) this.endWork();
     this.partner();
     if (this.guide) this.release(this.guide);
     this.guide = undefined;
@@ -166,6 +234,7 @@ export class Residents {
       const [x, y, z] = stops[place];
       const bench = this.cast.bench(place === 'shop' ? 'tin' : 'reel', { x, y, z, yaw: 0 });
       this.benches.set(place, bench);
+      this.props.set(place, createPlanProps(bench));
       if (place === 'studio' || place === 'yard') this.stations.set(place, furnishStation(parent, place, bench));
     }
     this.lastHour = Math.floor(session.hour);
@@ -193,6 +262,7 @@ export class Residents {
     this.stopSpeaking();
     this.talk = undefined;
     this.opening = true;
+    this.clearPlans();
     this.lastHour = Math.floor(this.hour);
     this.gossipAt = this.elapsed + 4;
     this.life = new VillageLife(storage);
@@ -202,6 +272,13 @@ export class Residents {
       p.place = this.destination(p.id);
       p.feet = this.slot(p.id, p.place);
     }
+  }
+
+  clearPlans() {
+    this.endWork();
+    this.glance = undefined;
+    this.result = this.lastHost = undefined;
+    this.nextMeeting = this.elapsed + 8;
   }
 
   private load(id: Resident) {
@@ -257,7 +334,7 @@ export class Residents {
       [dx, dz] = slots[i],
       [x, y, z] = stops[place];
     // Leave a clear sightline when another resident normally occupies a speaker's mark.
-    const offset = this.guide && distance(this.guide.target, stops[place]) < 2
+    const offset = this.work?.place === place || (this.guide && distance(this.guide.target, stops[place]) < 2)
       ? Math.sign(dx) * (2.15 + 0.4 * Math.floor(i / 2)) : dx;
     const desired: Vec3 = place === 'home' ? indoors[i] : [x + offset, y, z + dz];
     return this.session.nav.site?.space.landing(desired, 1.8) ?? [x + dx, y, z + dz];
@@ -265,6 +342,7 @@ export class Residents {
   private destination(id: Resident): Place {
     const story = this.life.story();
     if (this.exchange?.pair.includes(id)) return this.exchange.place;
+    if (this.work?.pair.includes(id)) return this.work.place;
     if (this.meeting && (id === this.meeting[0] || id === this.meeting[1])) return this.meeting[2];
     if (this.opening && story.choices.length && this.pair.includes(id)) return story.place;
     return this.life.routine(id, this.hour).place;
@@ -283,6 +361,7 @@ export class Residents {
     const { place, choices } = this.life.story(),
       bench = this.benches.get(place);
     if (!bench || this.exchange || !choices.length || !this.near(place)) return;
+    this.endWork();
     this.guideTo();
     this.talk = undefined;
     this.meeting = undefined;
@@ -314,6 +393,7 @@ export class Residents {
   }
   invite(id: Resident, other: Resident) {
     if (this.exchange || id === other) return;
+    this.endWork();
     this.opening = false;
     this.meeting = [id, other, this.people.get(id)!.place];
     this.meetingUntil = this.elapsed + 120;
@@ -325,6 +405,7 @@ export class Residents {
       for (const b of this.people.values()) {
         if (
           a === b ||
+          this.work?.pair.includes(a.id) || this.work?.pair.includes(b.id) ||
           a.walk ||
           b.walk ||
           distance(a.feet, b.feet) > 3.6 ||
@@ -335,22 +416,26 @@ export class Residents {
         const line = this.life.meet(a.id, b.id);
         if (!line) continue;
         this.gossipAt = this.elapsed + 13;
-        a.yaw = face(a.feet, b.feet);
-        b.yaw = face(b.feet, a.feet);
+        this.glance = { pair: [a, b], until: this.elapsed + 3.2 };
         if (!this.talk && distance(this.eye, a.feet) < 7) this.report(a.id, profiles[b.id].name + ', ' + line);
         return;
       }
   }
 
-  update(dt: number) {
+  private glance?: { pair: [Walker, Walker]; until: number };
+
+  update(dt: number, allowWork = true) {
     this.elapsed += dt;
+    if (allowWork) this.schedule();
+    else if (this.work) this.endWork();
+    if (this.glance && this.elapsed > this.glance.until) this.glance = undefined;
     if (this.meeting && this.elapsed > this.meetingUntil) this.meeting = undefined;
     if (Math.floor(this.hour) !== this.lastHour) {
       this.opening = false;
       this.lastHour = Math.floor(this.hour);
       this.refresh();
     }
-    const task = this.exchange,
+    const job = this.work, task = this.exchange ?? job,
       marks = task?.bench.marks(task.seconds);
     if (this.speaking && this.elapsed - this.speaking.start >= this.speaking.duration) this.stopSpeaking();
     const speaking = this.speaking?.id;
@@ -370,18 +455,9 @@ export class Residents {
       }
       let yaw = p.yaw;
       let attention;
-      if (p.walk) {
-        const w = p.walk;
-        const remaining = w.way.length - w.progress;
-        const ease = Math.min(1, 0.45 + 2 * w.progress, 0.32 + 1.9 * remaining);
-        const stride = Math.min(remaining, dt * manner[p.id].pace * ease);
-        p.metres += stride;
-        w.progress += stride;
-        const point = w.way.at(w.progress);
-        p.feet = point.at;
-        yaw = point.yaw + Math.PI;
-        if (w.progress >= w.way.length - 0.001) p.walk = undefined;
-      } else if (mark) yaw = mark.yaw;
+      const moving = !!p.walk;
+      if (moving) walkStep(p, dt, manner[p.id].pace, this.people.values());
+      else if (mark) yaw = mark.yaw;
       else if (partner) {
         const forward = face(p.feet, this.eye), turn = face(p.feet, partner.feet) - forward;
         yaw = forward + Math.atan2(Math.sin(turn), Math.cos(turn)) * (speaking === p.id ? 0.47 : 0.68);
@@ -391,9 +467,19 @@ export class Residents {
         attention = this.session.nav.viewer;
       } else if (this.meeting?.slice(0, 2).includes(p.id))
         yaw = face(p.feet, this.people.get(this.meeting[0] === p.id ? this.meeting[1] : this.meeting[0])!.feet);
-      p.yaw += Math.atan2(Math.sin(yaw - p.yaw), Math.cos(yaw - p.yaw)) * Math.min(1, dt * 7);
-      p.speed += ((p.walk ? 1 : 0) - p.speed) * Math.min(1, dt * 10);
-      if (mark && (!this.cast.root(p.id) || p.walk || distance(p.feet, pos(mark)) > 0.12)) gathered = false;
+      else if (this.glance?.pair.includes(p)) {
+        const [a, b] = this.glance.pair;
+        const other = p === a ? b : a;
+        yaw = face(p.feet, other.feet);
+        attention = { x: other.feet[0], y: other.feet[1] + 1.58, z: other.feet[2] };
+      } else if (job && job.place === place && job.seconds > 0) {
+        const bench = stops[place];
+        yaw = face(p.feet, bench);
+        attention = { x: bench[0], y: bench[1] + 1.14, z: bench[2] + 0.5 };
+      }
+      if (!moving) stepTurn(p, dt, yaw);
+      if (mark && (!this.cast.root(p.id) || p.walk || distance(p.feet, pos(mark)) > 0.12 ||
+          Math.cos(p.yaw - mark.yaw) < 0.98)) gathered = false;
       const [x, y, z] = p.feet;
       this.cast.pose(
         p.id,
@@ -413,14 +499,40 @@ export class Residents {
       p.perform?.(mark ? undefined : this.speaking, this.elapsed, !!partner && partner.id === speaking && !p.walk);
     }
     if (task && gathered) {
-      if (this.near(task.place)) task.seconds = Math.min(HANDOFF_SECONDS, task.seconds + dt);
+      if (job && task.seconds === 0) {
+        this.props.get(task.place)?.show(job.plan.id);
+        this.stations.get(task.place)?.exchange(true);
+      }
+      if (job || this.near(task.place)) task.seconds = Math.min(HANDOFF_SECONDS, task.seconds + dt);
       const [a, b] = task.pair,
         status = task.bench.pose(a, b, task.seconds, speaking);
       task.bench.marks(task.seconds).forEach((m, i) => {
         const p = this.people.get(task.pair[i])!;
         p.feet = pos(m);
         p.yaw = m.yaw;
+        p.speed = 0;
       });
+      if (job) {
+        if (status.ready && task.seconds >= HANDOFF_SECONDS) {
+          const { plan } = job;
+          const recorded = !plan.done && completePlan(this.life, plan);
+          this.result = {
+            id: a,
+            line: recorded || plan.done ? plan.step[2] : 'We finished, but couldn’t save this step. Check Memories.',
+          };
+          this.endWork();
+          this.refresh();
+        } else if (task.phase !== status.phase) {
+          task.phase = status.phase;
+          if (!this.talk && this.near(task.place)) {
+            if (status.phase === 'open') this.report(a, job.plan.step[0]);
+            if (status.phase === 'pair') this.report(b, job.plan.step[1]);
+          }
+          this.refresh();
+        }
+        this.chat();
+        return;
+      }
       if (status.ready && task.seconds >= HANDOFF_SECONDS && !this.completed) {
         this.completed = true;
         this.refresh();
@@ -441,6 +553,7 @@ export class Residents {
   dispose() {
     this.stopped = true;
     this.unpick();
+    for (const prop of this.props.values()) prop.dispose();
     for (const cart of this.stations.values()) cart.dispose();
     for (const release of this.wardrobe) release();
     this.wardrobe.length = 0;
