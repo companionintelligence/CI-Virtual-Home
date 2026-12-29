@@ -43,8 +43,11 @@ async function worker() {
     const errors: string[] = [];
     page.on('pageerror', (e: Error) => errors.push(e.message));
     if (server) await stubGoogleFonts(page, server.origin);
-    // Don't count verification traffic as campaign visits.
-    await page.route(/googletagmanager\.com|google-analytics\.com/, (r: any) => r.fulfill({ status: 204 }));
+    page.on('request', (request: { url(): string }) => {
+      const { hostname } = new URL(request.url());
+      if (/(^|\.)(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|cloudflareinsights\.com)$/.test(hostname))
+        errors.push('Unexpected analytics request to ' + hostname);
+    });
     try {
       const url = server ? server.url(from) : 'https://homes.ci.computer' + from;
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });

@@ -2,10 +2,16 @@ import type { Resident } from '@opencompanion/harbour';
 import { withDeadline } from './deadline';
 import { jobs } from './uncloud';
 
-type Tool = 'privacy' | 'alternatives';
+export const hubActions = [
+  { tool: 'privacy', label: 'Check app privacy', title: 'App privacy', ask: 'read the Hub privacy label for' },
+  { tool: 'alternatives', label: 'Find alternatives', title: 'Compare apps', ask: 'find alternatives to' },
+  { tool: 'costs', label: 'Check Hub costs', title: 'App costs', ask: 'read the Hub price and possible extra costs for' },
+  { tool: 'setup', label: 'Check app setup', title: 'App setup', ask: 'read the package tag, processor types and hardware notes for' },
+] as const;
+type Action = typeof hubActions[number];
 type App = { id: string; name: string };
 type Result = { summary: string; apps: App[] };
-type Request = { resident: Resident; tool: Tool; ticket: string };
+type Request = { resident: Resident; action: Action; ticket: string };
 type Status = Request & (
   | { phase: 'confirm' | 'reading' | 'failed' }
   | { phase: 'done'; result: Result }
@@ -27,12 +33,21 @@ function app(value: unknown): value is App {
 // never supplied by a model or by a URL in a listing.
 function read(request: Request, data: unknown): Result {
   const job = jobs[request.resident];
+  const { tool } = request.action;
   if (!record(data) || data.id !== job.slug || !label(data.checkedOn, 32)) throw new Error('Wrong snapshot');
   const source = '\n\nHub snapshot · ' + data.checkedOn;
-  if (request.tool === 'privacy' && label(data.privacy, 600)) {
-    return { summary: job.app + '\n' + data.privacy + source, apps: [{ id: job.slug, name: job.app }] };
+  const single = (detail: string) => ({ summary: job.app + '\n' + detail + source, apps: [{ id: job.slug, name: job.app }] });
+  if (tool === 'privacy' && label(data.privacy, 600)) return single(data.privacy);
+  if (tool === 'costs' && label(data.priceLine, 64) && label(data.costNote, 200)) {
+    return single(data.priceLine + '. ' + data.costNote);
   }
-  if (request.tool === 'alternatives' && data.service === job.service && Array.isArray(data.apps)
+  if (tool === 'setup' && label(data.version, 64) && Array.isArray(data.archs) &&
+    data.archs.length > 0 && data.archs.length <= 6 && data.archs.every(arch => label(arch, 24)) &&
+    Array.isArray(data.hardware) && data.hardware.length <= 3 && data.hardware.every(note => label(note, 300))) {
+    return single(['Hub package tag · ' + data.version, 'Server processors · ' + data.archs.join(', '),
+      ...data.hardware, 'Check your Core before installing.'].join('\n'));
+  }
+  if (tool === 'alternatives' && data.service === job.service && Array.isArray(data.apps)
     && data.apps.length <= 6 && data.apps.every(app) && data.apps.every(item => item.id !== job.slug)) {
     const apps = data.apps.map(({ id, name }) => ({ id, name }));
     const names = [job.app, ...apps.map(item => item.name)];
@@ -54,8 +69,8 @@ export class HubTools {
 
   request(resident: Resident, tool: string) {
     this.cancel();
-    if (tool !== 'privacy' && tool !== 'alternatives') return;
-    this.state = { resident, tool, ticket: String(++this.sequence), phase: 'confirm' };
+    const action = hubActions.find(item => item.tool === tool);
+    if (action) this.state = { resident, action, ticket: String(++this.sequence), phase: 'confirm' };
   }
 
   cancel() {
@@ -69,7 +84,7 @@ export class HubTools {
     if (request?.phase !== 'confirm' || request.ticket !== ticket || request.resident !== resident) return;
     this.state = { ...request, phase: 'reading' };
     const controller = this.active = new AbortController();
-    const path = './quay-tools/' + jobs[resident].slug + '-' + request.tool + '.json';
+    const path = './quay-tools/' + jobs[resident].slug + '-' + request.action.tool + '.json';
     try {
       const result = await withDeadline(controller.signal, 6500, async signal => {
         const response = await fetch(path, {

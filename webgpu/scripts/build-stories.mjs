@@ -13,7 +13,7 @@ const APP = resolve(import.meta.dirname, '..'), REPO = resolve(APP, '..');
 const load = async (file) => (await runnerImport(join(APP, file), { configFile: false, root: APP, logLevel: 'error' })).module;
 const json = (file) => JSON.parse(readFileSync(join(REPO, file), 'utf8'));
 const { homes } = await load('site/data/homes.ts'), { offices, stationNames, questionsIn, storiesIn } = await load('site/data/directory.ts');
-const { appName, appMedia, privacyLabel, listings, checkedOn } = await load('site/data/apps.ts'), { disclosure, errorBans } = await load('site/data/claims.ts'), { links } = await load('site/data/links.ts');
+const { appName, appMedia, privacyLabel, listings, checkedOn, priceLine, costNote } = await load('site/data/apps.ts'), { disclosure, errorBans } = await load('site/data/claims.ts'), { links } = await load('site/data/links.ts');
 
 const { DESIGNED } = await load('src/scene/office/designed.ts');
 
@@ -169,6 +169,8 @@ written.set('index.json', JSON.stringify({
 // One read returns only the requested fields. Keep an empty apps list when
 // the resident's app is the only eligible listing for this service.
 const { jobs } = await load('src/harbour/uncloud.ts'), tools = new Map();
+const packages = json('content/story/catalog-apps.json');
+const catalogDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(packages.meta.generated));
 for (const { slug: id, app, service } of Object.values(jobs)) {
   const listing = listings.get(id);
   const eligible = (s) => !s.deprecated && s.alternatives.includes(service) && mayCompare(s.id, service);
@@ -176,6 +178,14 @@ for (const { slug: id, app, service } of Object.values(jobs)) {
   const apps = [...listings.values()].filter((s) => s.id !== id && eligible(s)).slice(0, 6).map(({ id, name }) => ({ id, name }));
   tools.set(`${id}-privacy.json`, JSON.stringify({ id, checkedOn, privacy: privacyLabel(listing) }));
   tools.set(`${id}-alternatives.json`, JSON.stringify({ id, checkedOn, service, apps }));
+  // The shared price line applies only to free listings. Never carry that
+  // claim forward silently if Hub changes the package's pricing model.
+  if (listing.model !== 'free' || listing.price !== 0) throw new Error(`Review the Hub price for ${id}`);
+  tools.set(`${id}-costs.json`, JSON.stringify({ id, checkedOn, priceLine, costNote }));
+  const pkg = packages.apps.find(row => row.id === id);
+  if (!pkg || pkg.name !== app || !pkg.version || !pkg.archs?.length) throw new Error(`Incomplete package details for ${id}`);
+  const hardware = pkg.caveats.filter(item => item.kind === 'hardware').map(item => item.text);
+  tools.set(`${id}-setup.json`, JSON.stringify({ id, checkedOn: catalogDate, version: pkg.version, archs: pkg.archs, hardware }));
 }
 
 const check = process.argv.includes('--check');

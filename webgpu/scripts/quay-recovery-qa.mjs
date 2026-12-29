@@ -89,6 +89,9 @@ async function check(browser, retry) {
   const errors = [];
   let online = false, erased = false, revision = 5, loads = 0, disconnected = false;
   let current = checkpoint;
+  let lostAck = false;
+  let checkedAfterLoss = false;
+  const verifyLostAck = Promise.withResolvers();
   const failures = new Set();
   page.on('requestfailed', r => {
     const url = new URL(r.url());
@@ -118,6 +121,10 @@ async function check(browser, retry) {
         if (++loads === 1) await firstLoad.promise;
         // A slow device can reach the automatic refresh interval before Retry is pressed.
         if (!online) return route.fulfill({ status: 503, headers, body: '' });
+        if (lostAck) {
+          checkedAfterLoss = true;
+          await verifyLostAck.promise;
+        }
         return route.fulfill({ headers, json: { revision, checkpoint: erased ? null : current } });
       }
       if (op === 'disconnect') {
@@ -128,6 +135,12 @@ async function check(browser, retry) {
       if (op === 'save' && online && !erased && data.revision === revision &&
           data.checkpoint.life.includes(accountNote) && !data.checkpoint.life.includes(guestNote)) {
         current = data.checkpoint;
+        // On the first switch to Nell, commit successfully but drop the acknowledgement.
+        if (retry && !lostAck && current.bookmark.resident === 'nell') {
+          revision++;
+          lostAck = true;
+          return route.fulfill({ status: 504, headers, body: '' });
+        }
         return route.fulfill({ headers, json: { revision: ++revision } });
       }
       errors.push('Unexpected Memory operation: ' + op);
@@ -187,6 +200,18 @@ async function check(browser, retry) {
       const text = await panel.innerText();
       assert(text.includes(accountNote) && text.includes('Familiar face') && !text.includes(guestNote));
       await guestIntact();
+      await button('tab:People').click();
+      // Wait for the read itself. A slow renderer can miss the brief retry label.
+      await Promise.all([
+        page.waitForRequest(r => lostAck && r.url() === endpoint &&
+          r.method() === 'POST' && r.postDataJSON().op === 'load'),
+        button('select:nell').click(),
+      ]);
+      verifyLostAck.resolve();
+      await panel.getByText('Saved to Memory', { exact: true }).waitFor();
+      assert(lostAck && checkedAfterLoss && current.bookmark.resident === 'nell');
+      await guestIntact();
+      console.log('Passed: changing residents recovered a lost save response without a second write');
       await button('tab:Sync').click();
       await button('sync:check').focus();
       erased = true;
@@ -235,6 +260,7 @@ async function check(browser, retry) {
     throw error;
   } finally {
     firstLoad.resolve();
+    verifyLostAck.resolve();
     await context.close();
   }
 }

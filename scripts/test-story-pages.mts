@@ -185,7 +185,7 @@ test('a family whose name three homes share still has a page title and a name of
   assert.ok(pageOf(s, {}, { label: 'The Test family of Somewhere' }).includes('<title>The Test family of Somewhere · Virtual homes'), 'the page title takes the label');
 });
 
-test('the footer says nothing about analytics (the deployed site has some), and says the voice is synthetic only where the tour has one', () => {
+test('the footer says nothing about analytics, and says the voice is synthetic only where the tour has one', () => {
   const s = L.stories[0], plain = text(pageOf(s)), voiced = text(pageOf(s, {}, { narration: true }));
   assert.ok(!/analytics|no cookies|no third-party/i.test(plain), 'no claim about analytics or third parties');
   assert.ok(!plain.includes('Narration is generated locally'), 'a tour with no narration says nothing about a voice');

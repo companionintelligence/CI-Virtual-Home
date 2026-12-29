@@ -28,7 +28,7 @@ If Safari blocks the approval window, allow pop-ups for Homes and choose **Conne
 
 When a tab reloads with permission to resume, the village pauses while Memory checks the save. If the appliance is unreachable, choose **Retry connection** or **Disconnect** to return to the original guest story. If Memory cannot confirm a disconnect on a shared device, sign out of Memory.
 
-Keep the tab open during an outage. Unsaved edits can be lost on close or expiry. If a save response went missing, a retry can recognize the exact story Memory just saved and continue with any later edits. Wait for **Saved to Memory** before switching devices.
+Keep the tab open during an outage. Unsaved edits can be lost on close or expiry. If a save response goes missing, the tab [rechecks the server](../webgpu/test/quayLostAck.test.ts) before writing again. It can recognize an exact match at the next revision and continue with later edits. It makes up to two automatic recovery attempts after a transient failure. If you still see **Not saved**, open **Sync → Retry connection**. A conflicting save requires your decision. An erase is never replayed automatically. Wait for **Saved to Memory** before switching devices.
 
 When another device saves a newer story, Live AI pauses. Review the warning before **Load newer story**. This discards pending edits here. If another device erased the save, the next successful check returns you to the guest story. If this tab has unsaved edits, **Review and leave** asks before discarding them. Enable Live AI again only when you are ready to share the current resident’s context.
 

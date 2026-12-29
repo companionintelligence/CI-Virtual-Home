@@ -242,7 +242,7 @@ async function pages() {
   const iconsThere = (manifest.icons || []).every((i: { src: string }) => fs.existsSync(path.join(DIR, 'portal', i.src)));
   ok(manifest.name && manifest.icons?.length >= 2 && iconsThere, `the web manifest names the site and its ${manifest.icons?.length} icons, which exist`);
   const headers = fs.readFileSync(path.join(DIR, '_headers'), 'utf8');
-  ok(/frame-ancestors/.test(headers) && /Permissions-Policy/.test(headers) && /https:\/\/:project\.pages\.dev\/\*\s+X-Robots-Tag: noindex/.test(headers) && !/script-src|default-src/.test(headers), '_headers: frame-ancestors, a Permissions-Policy, noindex on the pages.dev addresses, and no script-src to trip the analytics snippet');
+  ok(/frame-ancestors/.test(headers) && /Permissions-Policy/.test(headers) && /https:\/\/:project\.pages\.dev\/\*\s+X-Robots-Tag: noindex/.test(headers) && headers.includes("script-src-elem 'self' 'unsafe-inline' blob:") && /no-transform/.test(headers), '_headers: frame-ancestors, a Permissions-Policy, noindex on the pages.dev addresses, and protection against analytics injection');
 
   // a shared moment forwards to the player; the page without one stays
   {
@@ -687,10 +687,8 @@ async function failureCases() {
     await close();
   }
   // A <script> that fails to download fires its error at the window, whoever's script it is, and the head script
-  // listens for it. The production page carries two third-party tags (Google's gtag, which the deploy injects, and
-  // Cloudflare's beacon, which the zone does; neither is in dist/), and a content blocker, a DNS filter or a work
-  // profile refuses them. That is not the player failing, and a card over a home that plays ("This home could not
-  // be opened", on every home) is the bug. Both cases hold the player's mount back (viewer.js answers 1.5 s late) so
+  // listens for it. Simulate blocked third-party tags to ensure an unrelated script
+  // error never covers a working player. Delay the mount (viewer.js answers 1.5 s late) so
   // the error is certain to come before it.
   for (const c of [
     // never: the card must not appear even for a moment (the player's own mount would clear a stale one, and that is the second case)

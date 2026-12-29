@@ -1,5 +1,5 @@
 // Node 24. Serve a local consent page, never a network proxy.
-// Usage: node scripts/quay-ollama-pair.mjs gemma3:1b
+// Usage: node scripts/quay-ollama-pair.mjs gemma4:e4b
 import './help.mjs';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ const model = process.argv[2]?.trim() ?? '';
 const ollamaPort = Number(process.env.QUAY_OLLAMA_PORT || 11434);
 if (!Number.isInteger(ollamaPort) || ollamaPort < 1 || ollamaPort > 65535) throw Error('Invalid local port');
 const endpoint = 'http://' + host + ':' + ollamaPort + '/api/chat';
-if (!model) throw Error('Supply an installed model, e.g. node scripts/quay-ollama-pair.mjs gemma3:1b');
+if (!model) throw Error('Supply an installed model, e.g. node scripts/quay-ollama-pair.mjs gemma4:e4b');
 createChatProvider({ kind: 'ollama', model, endpoint }); // Validate before rendering.
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const assets = new Map([

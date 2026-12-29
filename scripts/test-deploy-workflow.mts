@@ -8,9 +8,8 @@
 // workflow's own steps, and nothing else would notice if one stopped working. This pulls the `run:` text of two steps out of the
 // file and runs it:
 //
-//   analytics  "Inject Google Analytics": with a valid id it puts gtag.js and the config snippet into every page, each script
-//              tag with data-cfasync="false" (Cloudflare's Rocket Loader would otherwise hold them back), once only (a second
-//              run changes nothing); with no id, or an id that is not G-XXXX, it touches nothing
+//   privacy    check the files before publication, including nested pages and the 404 page.
+//              The check refuses tracked markup and missing edge protections. It never edits a page.
 //   smoke      "Smoke-test the live site": passes against a site that answers an unknown path with 404, serves robots.txt as
 //              text/plain and lists URLs in sitemap.xml; fails against one that answers 200 for everything (the soft 404 a
 //              site without a 404.html gets); and only warns when it is refused (a 503), because that proves nothing
@@ -53,34 +52,29 @@ const sh = (script: string, cwd: string, env: Record<string, string>): Promise<{
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-workflow-'));
 try {
-  console.log('analytics');
-  const ga = stepScript('Inject Google Analytics');
-  const page = (body: string): string => `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>t</title>\n</head>\n<body>${body}</body>\n</html>\n`;
+  console.log('production privacy');
+  const inspect = stepScript('Check site privacy');
+  ok(!/GA_MEASUREMENT_ID|Inject Google Analytics|gtag\('config'/.test(workflow.join('\n')), 'the upload does not instrument pages');
   const site = path.join(tmp, 'site');
-  const fresh = (): void => {
-    fs.rmSync(site, { recursive: true, force: true });
-    fs.mkdirSync(path.join(site, 'homes'), { recursive: true });
-    fs.writeFileSync(path.join(site, 'index.html'), page('gallery'));
-    fs.writeFileSync(path.join(site, 'homes', 'aurora.html'), page('aurora'));
-    fs.writeFileSync(path.join(site, '404.html'), page('missing'));
-    fs.writeFileSync(path.join(site, 'robots.txt'), 'User-agent: *\n');
-  };
-  const read = (f: string): string => fs.readFileSync(path.join(site, f), 'utf8');
-  const files = ['index.html', 'homes/aurora.html', '404.html'];
-  fresh();
-  const r1 = await sh(ga, tmp, { GA_MEASUREMENT_ID: 'G-ABC123XYZ' });
-  const once = files.map(read);
-  ok(r1.status === 0 && files.every((f, i) => once[i].includes('googletagmanager.com/gtag/js?id=G-ABC123XYZ') && once[i].indexOf('gtag/js') < once[i].indexOf('</head>')), `a valid id is injected into every page's head (${r1.stdout.trim()})`);
-  ok(once.every(t => (t.match(/<script\b[^>]*>/g) || []).length === 2 && (t.match(/<script\b[^>]*>/g) || []).every(s => /data-cfasync="false"/.test(s))), 'both tags carry data-cfasync="false" (Rocket Loader leaves them alone)');
-  ok(read('robots.txt') === 'User-agent: *\n', 'a file that is not a page is left alone');
-  const r2 = await sh(ga, tmp, { GA_MEASUREMENT_ID: 'G-ABC123XYZ' });
-  ok(r2.status === 0 && files.every((f, i) => read(f) === once[i]), 'a second run changes nothing (no tag twice)');
-  for (const bad of ['', 'UA-123', 'G-lower', 'G-X"></script><script>alert(1)</script>']) {
-    fresh();
-    const before = files.map(read);
-    const r = await sh(ga, tmp, { GA_MEASUREMENT_ID: bad });
-    ok(r.status === 0 && files.every((f, i) => read(f) === before[i]), `${JSON.stringify(bad) } is no measurement id: nothing is injected`);
+  fs.mkdirSync(path.join(site, 'homes'), { recursive: true });
+  const page = '<!doctype html><script type="module" src="/assets/app.js"></script>';
+  const nested = path.join(site, 'homes', 'test.html');
+  const headers = path.join(site, '_headers');
+  const rules = fs.readFileSync(path.join(ROOT, 'portal/_headers'), 'utf8');
+  fs.writeFileSync(headers, rules);
+  fs.writeFileSync(path.join(site, '404.html'), page);
+  fs.writeFileSync(nested, page);
+  const inspectSite = () => sh(inspect, tmp, { GA_MEASUREMENT_ID: 'G-ABC123XYZ' });
+  ok((await inspectSite()).status === 0 && fs.readFileSync(nested, 'utf8') === page, 'clean HTML passes unchanged even if a legacy ID exists');
+  for (const snippet of ['<script src="https://www.googletagmanager.com/gtag/js"></script>',
+    '<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>',
+    '<script>gtag("config","G-TEST")</script>', '<iframe src="https://stats.g.doubleclick.net/"></iframe>']) {
+    fs.writeFileSync(nested, page + snippet);
+    ok((await inspectSite()).status !== 0, 'refuses a nested page with ' + snippet);
   }
+  fs.writeFileSync(nested, page);
+  fs.writeFileSync(headers, rules.replaceAll('no-transform', ''));
+  ok((await inspectSite()).status !== 0, 'refuses missing edge protection');
 
   console.log('\nsmoke');
   const smoke = stepScript('Smoke-test the live site').replace(/sleep 10/g, 'sleep 0');
