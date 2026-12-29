@@ -63,6 +63,8 @@ The [generator](../scripts/build-stories.mjs) produces four files per job. Priva
 | Preview a permission decision | The player uses a written example. **Send example to my AI** sends the selected brief with the resident’s name, role and drafting instructions. It omits the longer backstory and the other option. The returned draft stays out of the notebook. |
 | Ask a resident without connecting a provider | Written answers and available on-device replies work with guest progress. |
 | **Choose my AI** | Pick Ollama or an OpenAI-compatible gateway, enter a model and choose **Use for this visit**. Ordinary questions include one message and public character facts. Notebook commands stay local. A successful conversation becomes part of the active story. **Disconnect my AI** ends that connection. |
+| **Continue with Memory** | Review a chat or festival choice from this resident and the bond label. [Send once](VISITOR-AI.md#follow-a-conversation) attaches this excerpt to a personal provider request. |
+| **Ask about an app** | Ask directly about price, setup, alternatives or privacy. [The local matcher](../test/quayHubConversation.test.ts) proposes a single Hub read, which requires confirmation. |
 | **Use live AI** | The hosted OpenCompanion turn can include the selected resident’s notes and recent chat. |
 | **Sync** | Sign into your own Memory appliance to resume across devices. Approving the game save gives no model automatic access to it. |
 

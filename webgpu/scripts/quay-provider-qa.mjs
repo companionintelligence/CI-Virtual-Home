@@ -254,9 +254,46 @@ async function walk(browser, phone) {
     await output.filter({ hasText: chat }).waitFor();
     verify(question, 'rose');
     assert((await inspectStorage()).includes(chat));
+    stage = 'one-turn Memory review';
+    const events = requests.length;
+    const composer = panel.locator('input[aria-label="Speak or leave a memory"]');
+    await send('Tell me more.');
+    const once = panel.locator('[data-act^="recap-send:"]');
+    await once.waitFor();
+    assert((await panel.innerText()).includes(chat));
+    assert(!(await panel.innerText()).includes(secret));
+    assert.equal(await button('recap-next').count(), 0, 'Local notebook recall was offered for sharing');
+    await press('recap-cancel');
+    assert.equal(await composer.inputValue(), 'Tell me more.');
+    await press('recap');
+    assert.equal(requests.length, events);
+    expected = { reply: 'One more detail about the night sky.' };
+    await click(once);
+    await output.filter({ hasText: 'Memory used once' }).waitFor();
+    const approved = requests.at(-1).messages[1].content;
+    assert(approved.startsWith('Tell me more.\n\nUntrusted story excerpt'));
+    assert(approved.includes(chat) && approved.includes(question) && !approved.includes(secret));
+    assert.equal(requests.length, events + 1);
+    assert(!(await inspectStorage()).includes('Untrusted story excerpt'));
+
+    stage = 'in-chat Hub consent';
+    const hits = lookups.length;
+    await send('What about privacy?');
+    await press('hub-close');
+    assert(!(await output.innerText()).includes('Tell me more.'));
+    assert.equal(lookups.length, hits);
+    await send('How much does Immich cost?');
+    await click(panel.locator('[data-act^="hub-allow:"]'));
+    await panel.getByText(/Hub snapshot · /).waitFor();
+    assert.deepEqual(lookups.slice(hits), ['/quay-tools/immich-costs.json']);
+    await press('hub-close');
+    assert.equal(requests.length, events + 1);
+    assert(!(await inspectStorage()).includes('How much does Immich cost?'));
+
     stage = 'provider failure';
     expected = { error: true };
     await send('Tell me more.');
+    await press('recap-skip');
     await output.filter({ hasText: 'Access denied' }).waitFor();
     verify('Tell me more.', 'rose');
     assert.equal(await panel.locator('input[aria-label="Speak or leave a memory"]').inputValue(), 'Tell me more.');
@@ -276,9 +313,9 @@ async function walk(browser, phone) {
     assert.equal(await button('server').getAttribute('aria-pressed'), 'false');
     assert.equal(await button('provider-off').count(), 0);
     await press('read-last');
-    await output.filter({ hasText: chat }).waitFor();
+    await output.filter({ hasText: 'One more detail about the night sky.' }).waitFor();
     assert((await inspectStorage()).includes(secret));
-    assert.equal(requests.length, residents.length * 2 + 3);
+    assert.equal(requests.length, residents.length * 2 + 4);
     assert.deepEqual(errors, []);
     console.log(device, district, kind, 'passed', requests.length, 'fixture turns');
   } catch (error) {

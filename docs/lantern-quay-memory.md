@@ -11,6 +11,8 @@ Use **Sync** to carry conversations, choices and relationships between the villa
 
 The bookmark takes you to the active broadcast, festival chapter or resident’s workplace in the right district. It resumes at a story boundary. It does not replay unfinished dialogue, microphone input, poses or movement. Each resident has a bounded notebook with up to five recent chat turns. Use a private note for a detail you want the resident to recall later.
 
+To continue a synced conversation, pair your own model after resuming. Choose **Continue with Memory** and review the question, destination, relationship label and one chat or festival choice. **Send once** applies only to that turn. **Cancel** keeps the question local. Saved notebook entries and notebook recall turns are excluded from the selection. Review any chat for personal details before sharing it. See [the walkthrough](../webgpu/docs/VISITOR-AI.md#follow-a-conversation) and [excerpt tests](../webgpu/test/quayRecap.test.ts).
+
 ## Privacy and recovery
 
 The game has access to one Lantern Quay save for the signed-in account. It cannot search your other Memory records. **Disconnect** before handing a shared device to another visitor. A grant expires within eight hours or when the issuing Memory session ends.

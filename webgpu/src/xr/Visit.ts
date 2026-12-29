@@ -267,6 +267,7 @@ export class Visit implements Vehicle, Disposable {
     if (!pointers.some((p) => p.stick)) view.push({ id: 'xr:left', label: 'Turn left' }, { id: 'xr:right', label: 'Turn right' }, ...(table ? [{ id: 'xr:larger', label: 'Larger' }, { id: 'xr:smaller', label: 'Smaller' }] : []));
     if (!table && mode === 'vr' && (rig.height < SEATED || rig.lift > 0)) view.push({ id: 'xr:raise', label: 'Standing height', active: rig.lift > 0 });
     if (view.length > 0) rows.push({ items: view });
+    if (content.typing) rows.splice(0, rows.length, ...content.rows);
     this.panel.offer({ ...content, ...(content.caption === undefined && hint !== undefined && { caption: hint }), corner: { id: 'xr:exit', label: mode === 'ar' ? 'Exit AR' : 'Exit VR' }, rows }, Math.max(TARGET.controller, ...pointers.map((p) => TARGET[p.kind])));
   }
 
