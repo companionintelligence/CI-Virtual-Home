@@ -180,7 +180,8 @@ body:has(dialog[open]) .quay {
 .quay-actions > button[data-act='start'],
 .quay-actions > button[data-act='restart'],
 .quay-actions > button[data-act^='go:']:first-child:nth-last-child(2),
-.quay form button {
+.quay form button,
+.quay form button:hover {
   background: var(--sun);
   color: #14272b;
   font-weight: 650;
@@ -485,10 +486,8 @@ body:has([data-photo]) .quay {
 .quay .quay-brief strong + span { display:block; }
 .quay .quay-brief strong + span:last-child { color:var(--paper); }
 @media(max-width:767px) and (orientation:portrait) {
-  .quay:has(.quay-brief):not(.compact) { max-height:min(41dvh,344px); width:calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  .quay:has(.quay-brief):not(.compact) { max-height:min(52dvh,436px); width:calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
   .quay .quay-brief { font-size:13px; line-height:1.37; }
-  /* Keep the first scope choices in reach without expanding ordinary chats. */
-  .quay:has(.quay-app):not(.compact) { max-height: min(52dvh, 430px); }
 }
 .quay-provider label { display:grid; gap:5px; color:var(--paper); font-size:13px; min-width:0; }
 .quay-provider :is(input,select) {
@@ -611,4 +610,52 @@ body:has(.panel:not([hidden])) .quay { visibility: hidden; }
 }
 @media (max-height: 560px) {
   .quay nav button > .icon { display: none; }
+}
+
+.quay-speaker { min-width: 0; overflow-wrap: anywhere; }
+.quay-speaker small {
+  display: block;
+  margin-top: 4px;
+  font: 600 12px/1.25 system-ui, sans-serif;
+  color: #a0f0cf;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (any-pointer: coarse), (max-width: 767px) {
+  .quay.quay-result:not(.compact) { scroll-padding-block: 48px 76px; }
+  .quay.quay-result .quay-actions {
+    position: sticky;
+    bottom: 0;
+    padding-block: 7px;
+    background: #11282c;
+    border-top: 1px solid #ffffff29;
+  }
+  .quay.quay-result .quay-actions > button { flex: 1 1 38%; margin: 0; }
+  .quay.quay-result .quay-actions > button[data-act='hub-menu'] { flex-grow: 2; }
+  .quay.quay-result section { padding-bottom: 0; }
+  .quay.quay-result .quay-links { margin-bottom: 8px; }
+}
+@media (any-pointer: coarse) and (min-height: 521px), (max-width: 767px) and (min-height: 521px) {
+  .quay.conversation:not(.compact):has(.quay-speaker) { scroll-padding-block: 110px 60px; }
+  .quay h2:has(.quay-speaker) {
+    position: sticky;
+    top: 44px;
+    z-index: 1;
+    padding-block: 7px;
+    margin-block: 0;
+    background: #132d31;
+    font-size: 18px;
+  }
+  .quay h2:has(.quay-speaker) .quay-face { width: 36px; height: 36px; flex-shrink: 0; }
+}
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 720px) {
+  /* Small phones need a reading area between the speaker and composer.
+     Leave the lower screen open for movement and the tour toolbar. */
+  .quay.conversation:not(.compact):has(.quay-speaker),
+  .quay:not(.compact):has(.quay-brief) {
+    max-height: min(60dvh, 370px, calc(100dvh - 218px - var(--safe-t) - var(--safe-b)));
+  }
+  .quay.quay-confirm h2:has(.quay-face) { margin-block: 5px; font-size: 18px; }
+  .quay.quay-confirm h2 .quay-face { width: 32px; height: 32px; }
 }

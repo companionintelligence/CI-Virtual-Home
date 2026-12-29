@@ -734,12 +734,19 @@ export class Harbour {
     reply.selectNodeContents(text);
     if (this.answered) reply.setStart(text, Math.max(0, text.data.lastIndexOf(this.previousLine)));
     const bounds = reply.getBoundingClientRect();
-    const top = this.head.getBoundingClientRect().bottom + 8;
+    const pinned = getComputedStyle(this.heading).position === 'sticky';
+    const top = this.head.getBoundingClientRect().bottom + (pinned ? this.heading.offsetHeight : 0) + 8;
     const bottom = Math.min(this.card.getBoundingClientRect().bottom, this.editor.getBoundingClientRect().top) - 8;
     // Leave as much of the question in view as possible. For long replies,
     // start with the speaker's name, keeping keyboard focus where it was.
-    if (bounds.bottom > bottom || bounds.top < top)
-      this.card.scrollTop += Math.min(bounds.top - top, Math.max(0, bounds.bottom - bottom));
+    if (bounds.bottom > bottom || bounds.top < top) {
+      let offset = Math.max(0, bounds.bottom - bottom);
+      // Avoid leaving a fragment of the scene caption under the speaker.
+      // Scrolling back still reveals the complete disclosure.
+      const caption = this.caption.getBoundingClientRect();
+      if (pinned && caption.top - offset < top) offset = Math.max(offset, caption.bottom + 8 - top);
+      this.card.scrollTop += Math.min(bounds.top - top, offset);
+    }
   }
   private draw() {
     if (this.disposed) return;
@@ -1040,6 +1047,8 @@ export class Harbour {
     } else this.caption.textContent = line;
     this.caption.classList.toggle('quay-brief', this.tab === 'Uncloud' || this.reviewing);
     this.card.classList.toggle('quay-confirm', this.reviewing);
+    this.card.classList.toggle('quay-result', this.hub.current?.phase === 'done');
+    this.body.querySelector(':scope > .quay-links')?.remove();
     if (this.tab === 'Uncloud' && this.scope !== undefined && !this.hub.current) {
       // Give the same script that XR reads aloud visible section labels.
       this.caption.replaceChildren();
@@ -1089,6 +1098,15 @@ export class Harbour {
       const photo = element('img', '', 'quay-face');
       photo.src = './quay/' + (this.duet?.speaker ?? this.selected) + '.webp';
       photo.alt = '';
+      if (this.tab === 'Talk' && !this.reviewing && !this.duet) {
+        // The full disclosure stays in the caption. Keep the destination
+        // visible alongside the speaker even while reading a long reply.
+        const destination = this.provider ? new URL(this.provider.endpoint).host :
+          this.server ? (this.hosted ? 'OpenCompanion' : 'Development server') : '';
+        const speaker = element('span', title, 'quay-speaker');
+        if (destination) speaker.append(element('small', 'AI · ' + destination));
+        this.heading.replaceChildren(speaker);
+      }
       this.heading.prepend(photo);
     }
     if (roster && !retain) {
@@ -1175,7 +1193,10 @@ export class Harbour {
         link.rel = 'noopener noreferrer';
         links.append(link);
       }
-      this.controls.append(links);
+      // Keep the return actions in a separate row at the bottom. The
+      // public links scroll with the result and never cover its text.
+      if (this.hub.current?.phase === 'done') this.controls.before(links);
+      else this.controls.append(links);
     }
     // A reply or change of scene replaces the action buttons. Keep the reader in this panel.
     if (focused && !this.compact) {

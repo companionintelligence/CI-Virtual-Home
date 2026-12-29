@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
+import { startCard } from '../src/player/cards';
+import { openPage } from './support/page';
 import { Director } from '../src/player/Director';
 import { stopFor, type Story, type StoryIndex } from '../src/player/story';
 
@@ -32,4 +34,34 @@ it('keeps individual entrances, activities and direct links when shortening an a
       expect(stopFor(story, { beat: beat.id })).toBe(i);
     }
   }
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+it('opens every tour with a story and leaves only actions in the button row', () => {
+  openPage();
+  for (const story of stories) {
+    const actions = { start: vi.fn(), startWith: vi.fn(), look: vi.fn(), meet: vi.fn(), watch: vi.fn() };
+    const card = startCard(story, null, actions);
+    expect(card.querySelector('h2')!.textContent).toBe(story.life ? story.title : story.tagline);
+    expect(card.querySelector('.card-length')!.textContent).toBe(`${story.beats.filter(b => !b.aside).length} stops`);
+    const buttons = card.querySelector('.card-actions')!;
+    expect(buttons.querySelector('.card-length')).toBeNull();
+    expect(buttons.querySelector('.primary')!.textContent).toBe(story.life ? 'Start the year' : 'Start tour');
+    const explore = Array.from(buttons.querySelectorAll('button')).find(b => b.textContent === 'Explore');
+    explore!.click();
+    expect(actions.look).toHaveBeenCalledOnce();
+  }
+});
+
+it('counts a linked extra once and excludes prior stops', () => {
+  openPage();
+  const story = stories.find(s => s.place === 'startup-loft')!;
+  const actions = { start: vi.fn(), startWith: vi.fn(), look: vi.fn(), meet: vi.fn() };
+  const last = story.beats.at(-1)!;
+  expect(last.aside).toBe(true);
+  const card = startCard(story, last, actions);
+  expect(card.querySelector('h2')!.textContent).toBe(last.title);
+  expect(card.querySelector('.card-length')!.textContent).toBe('1 stop');
+  expect(card.querySelector('.primary')!.textContent).toBe('Start here');
 });

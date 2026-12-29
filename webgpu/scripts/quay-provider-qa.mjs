@@ -107,6 +107,14 @@ async function walk(browser, phone) {
     await panel.locator('input[aria-label="Talk to a neighbour"]').fill(text);
     await click(panel.locator('form:not(.quay-provider) button'));
   };
+  const checkInPanel = async target => {
+    if (!phone) return;
+    assert(await target.evaluate(el => {
+      const box = el.getBoundingClientRect(), pane = el.closest('.quay').getBoundingClientRect();
+      const centre = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return box.top >= pane.top && box.bottom <= pane.bottom && el.contains(centre);
+    }), 'Clipped or covered on touch screen: ' + target);
+  };
   const privacyQuestions = [
     'If my repair tickets are on Companion Core, does that mean this live chat stays entirely on my own computer?',
     'Will what I type be used to train a model?',
@@ -118,6 +126,7 @@ async function walk(browser, phone) {
     for (const prompt of privacyQuestions) {
       await send(prompt);
       await output.filter({ hasText: prompt }).filter({ hasText: destination }).waitFor();
+      await checkInPanel(panel.locator('h2:has(.quay-speaker)'));
       const reply = await output.innerText();
       assert.match(reply, /Answered here · No message sent/);
       assert(!reply.includes(endpoint) && !reply.includes(token));
@@ -250,6 +259,7 @@ async function walk(browser, phone) {
           if (id === 'hugo') assert(result.includes('USB'));
         }
         await fits();
+        await checkInPanel(button('hub-close'));
         await press('hub-close');
         await press('hub:' + tool);
         assert(await panel.getByRole('button', { name: 'Allow once', exact: true }).isVisible());

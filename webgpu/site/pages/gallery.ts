@@ -52,11 +52,19 @@ ${!map && html`<script data-cfasync="false">${raw(frontRedirect)}</script>`}
 <body>
 <header class="toolbar">
   <h1><img src="${at(ctx, 'brand/ci-mark.svg')}" width="34" height="34" alt=""><span>Virtual Homes</span></h1>
+  <div class="finder" role="search" hidden>
+    <input id="find-place" type="search" placeholder="Place or town" aria-label="Find a place or town" autocomplete="off" maxlength="80">
+    <output for="find-place" aria-live="polite"></output>
+  </div>
   <nav aria-label="View">
     <a id="gallery-link" href="${at(ctx, '')}"${attrs({ 'aria-current': !map && 'page' })}>${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}Gallery</a>
     <a id="map-link" href="${at(ctx, 'map')}"${attrs({ 'aria-current': map && 'page' })}>${icon('M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16')}Map</a>
   </nav>
   <div class="tools">
+    <button id="find" type="button" aria-controls="find-place" aria-expanded="false" aria-label="Find a place" title="Find a place" hidden>
+      ${icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6')}
+      ${icon('M6 6l12 12M18 6 6 18')}
+    </button>
     <label class="filter" hidden>
       ${icon('M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z')}
       <select aria-label="Places" id="kind"><option value="">All places</option><option value="home">Homes</option>${OFFICES_PUBLIC && html`<option value="office">Offices</option>`}</select>
@@ -79,6 +87,7 @@ ${!map && html`<script data-cfasync="false">${raw(frontRedirect)}</script>`}
     </a>`)}
   </section>
   <section id="map-view" aria-label="Map"${attrs({ hidden: !map })}>${locationMap(ctx, items)}</section>
+  <div class="empty" hidden><p>No places found</p><button type="button">Clear filters</button></div>
 </main>
 </body></html>`.text;
 }
