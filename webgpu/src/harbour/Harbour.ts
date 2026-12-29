@@ -566,7 +566,15 @@ export class Harbour {
   private holdClaim(id: Resident, reply: string, source: string, draft = false) {
     if (!claimsHubAccess(reply)) return false;
     const label = source + ' · AI reply withheld';
-    const message = 'I can suggest words or help you check a public Hub listing. I can’t open accounts, private files or recordings.';
+    const next = {
+      rose: 'Let’s caption the pier sketch and keep the album private.',
+      nell: 'Let’s use the crew count and leave out the names.',
+      felix: 'Let’s use the repair line and keep the letter sealed.',
+      hugo: 'I can suggest a lamp colour. You control the switch.',
+      nadia: 'We can plan the route from the tide row alone.',
+      liv: 'I can write a bell cue from the title alone.',
+    } satisfies Record<Resident, string>;
+    const message = 'I can’t open accounts or send your files. Hub approval only shows a public listing. ' + next[id];
     if (draft) this.output.textContent = label + '\n' + message;
     else this.say(id, message, label);
     return true;

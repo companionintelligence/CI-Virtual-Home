@@ -115,6 +115,25 @@ it('holds unsupported Hub access claims while keeping story details, limitations
   ]) expect(claimsHubAccess(reply), reply).toBe(false);
 });
 
+it('never treats a catalogue check as permission to share visitor files', () => {
+  for (const reply of [
+    "I can share a single still from your family album that I've already selected for the festival poster, if you approve the public catalogue lookup, that is.",
+    'I can fetch your private files with a public lookup.',
+    'I can share one still from your family album if you approve a public catalogue lookup.',
+    'We’ll send your photos to the printer.',
+    'I’ve selected a track from your private recordings.',
+    'I can open your album once you check the public listing.',
+  ]) expect(claimsHubAccess(reply), reply).toBe(true);
+  for (const reply of [
+    'I can’t share your family album.',
+    'You can share one still from your family album.',
+    'I can share an idea for your family album.',
+    'I can share the poster and leave your family album alone.',
+    'I can share a still from our festival album.',
+    'I can check the public listing for your photo app.',
+  ]) expect(claimsHubAccess(reply), reply).toBe(false);
+});
+
 it('grounds dialogue in real tool limits for hosted, development and custom providers', async () => {
   vi.stubGlobal('location', new URL('https://homes.ci.computer/tour'));
   const post = vi.fn(async (_url: string, _init: RequestInit) =>

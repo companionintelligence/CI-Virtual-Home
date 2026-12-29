@@ -330,12 +330,14 @@ async function walk(browser, phone) {
     await inspectStorage();
 
     stage = 'claim of private file access';
-    const unsupported = 'I fetched your private files from Hub.';
+    const unsupported = phone
+      ? "I can share a single still from your family album that I've already selected for the festival poster, if you approve the public catalogue lookup, that is."
+      : 'I fetched your private files from Hub.';
     expected = { reply: unsupported };
     await send(followUp);
     await output.filter({ hasText: 'AI reply withheld' }).waitFor();
     const warning = await output.innerText();
-    assert(warning.includes('I can’t open accounts') && !warning.includes(unsupported));
+    assert(warning.includes('I can’t open accounts') && warning.includes('public listing') && warning.includes('pier sketch') && !warning.includes(unsupported));
     assert.equal(lookups.length, hits + 1);
     verify(followUp, 'rose');
 
