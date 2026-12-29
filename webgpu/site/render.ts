@@ -1,4 +1,5 @@
-// The whole site as text: every page, and the files beside them. Pure functions of the repository's data, so two builds of one tree are the same bytes.
+// Editorial source for authoring and story checks. See publish.ts for public routes.
+// The full collection as text: every page, and the files beside them. Pure functions of the repository's data, so two builds of one tree are the same bytes.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Ctx } from './context.ts';
@@ -78,14 +79,14 @@ const upright = (id: string): { tall?: string } => { const tall = render(id, 'ta
 export const playerHead = (title: string, description: string): string => `${shared({ title, description, preview: PREVIEW })}`;
 
 /** The files that are not pages. */
-export function files(): Record<string, string> {
+export function files(indexed: readonly string[] = listed): Record<string, string> {
   const headers = fs.readFileSync(path.join(ROOT, 'portal/_headers'), 'utf8');
   // The rules for the whole site and for its preview addresses are the live site's own; the caching rules below them name folders this site does not have.
   const shared = headers.slice(headers.indexOf('\n/*\n') + 1, headers.indexOf('\n/audio/*')).split('\n').filter(l => !l.startsWith('#')).join('\n').replace(/\n{3,}/g, '\n\n').trim();
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'portal/site.webmanifest'), 'utf8')) as { icons: { src: string }[] };
   return {
     'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`,
-    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(r => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}\n</urlset>\n`,
+    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map(r => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}\n</urlset>\n`,
     _headers: `# Cloudflare Pages. Written by site/render.ts: the shared rules come from portal/_headers.\n${shared}\n\n# Named by a hash of their contents, so a copy never goes stale.\n${['/assets/*', '/portal/apps/*', '/portal/ci/*'].map(p => `${p}\n${LONG}`).join('')}`,
     _redirects: `${['/homes', '/homes/', '/family', '/family/'].map(p => `${p} / 302\n`).join('')}${['favicon.ico', 'apple-touch-icon.png'].map(f => `/${f} /portal/icons/${f} 302\n`).join('')}${[...shortLinks].map(([from, to]) => `${from} ${to} 302\n`).join('')}`,
     'app-links.tsv': `${['app', 'appId', 'place', 'room', 'story', 'listing', 'priceModel', 'alternatives', 'filmId', 'question', 'privacyTip', 'privacyLabel', 'checked'].join('\t')}\n${appStories.map(s => sceneStories.get(s.id) ?? s).map(s =>

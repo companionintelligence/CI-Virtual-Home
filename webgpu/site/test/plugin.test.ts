@@ -5,7 +5,7 @@ import { resolveConfig } from 'vite';
 import { expect, test } from 'vitest';
 import { APP } from '../data/repo.ts';
 import { answers, site } from '../plugin.ts';
-import { CAMPAIGN, files, routes, shortLinks } from '../render.ts';
+import { CAMPAIGN, files, routes, shortLinks } from '../publish.ts';
 import { tagsOf } from './pages.ts';
 
 test('every page, short link and file of the site is answered', () => {

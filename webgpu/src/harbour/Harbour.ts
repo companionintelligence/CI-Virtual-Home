@@ -91,7 +91,7 @@ export class Harbour {
   private trail = new Festival();
   private encounters = new Encounters();
   private readonly guide = new QuayGuide();
-  private readonly homeLink = h('a', { class: 'quay-home', href: './', 'aria-label': 'Virtual Homes front page' },
+  private readonly homeLink = h('a', { class: 'quay-home', href: './', 'aria-label': 'Virtual Homes gallery' },
     h('img', { src: './brand/ci-mark.svg', alt: '', width: 24, height: 24 }));
   private readonly guideButton = button('guide', 'Guide', 'quay-help');
   private duet?: Duet;
@@ -1097,7 +1097,7 @@ export class Harbour {
         links.append(link);
       };
       outside(stage.url, stage.product);
-      outside('./village', 'Village guide');
+      links.append(h('a', { href: './' }, 'Gallery'));
       if (this.demo && stage.url !== 'https://ci.computer/hub')
         outside('https://ci.computer/hub', 'Explore Companion Hub');
       if (this.trail.done && this.trail.choices[7] === 0) {

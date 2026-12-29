@@ -58,7 +58,7 @@ const pins = (ctx: Ctx, of: readonly Place[], sheet: { w: number; h: number }): 
   return lead ? html`<li><a href="${at(ctx, lead.path)}" data-campaign${where}>${inner}</a></li>` : html`<li><span${where}>${inner}</span></li>`;
 })}`;
 
-export function countyMap(ctx: Ctx): Html {
+export function countyDrawing(): Html {
   const coast = curve(land.coast), shore = `${coast}L1500 -90L60 -90z`;
   const draw = `<svg viewBox="0 0 ${SHEET.w} ${SHEET.h}" aria-hidden="true">${SYMBOLS}<clipPath id="c-land"><path d="${shore}"/></clipPath>
 <path d="${shore}" fill="none" stroke="#bfe0e2" stroke-width="44"/><path d="${shore}" fill="none" stroke="#d3ebe9" stroke-width="20"/><path d="${shore}" fill="#d7e6c8" stroke="#f1e2bd" stroke-width="7"/>
@@ -70,17 +70,21 @@ export function countyMap(ctx: Ctx): Html {
 <g fill="none"><path d="${curve(land.rail)}" stroke="#4a2f26" stroke-width="3"/><path d="${curve(land.rail)}" stroke="#4a2f26" stroke-width="11" stroke-dasharray="2 11"/></g>
 <g fill="none" stroke="#4a2f26" stroke-width="3"><path d="M626 802q24-26 52 0M618 802h68M634 802v-10M646 802v-15M658 802v-15M670 802v-10"/></g>
 ${scatter()}</svg>`.replace(/(\.\d)00"/g, '$1"');
-  return html`<div class="map-frame" tabindex="0" role="group" aria-label="A map of the county" data-map><div class="map map-county">${raw(draw)}
+  return raw(draw);
+}
+
+export function countyMap(ctx: Ctx): Html {
+  return html`<div class="map-frame" tabindex="0" role="group" aria-label="A map of the county" data-map><div class="map map-county">${countyDrawing()}
   <a class="map-city" href="#dunmere-map" style="left:30.4%;top:75.2%">${raw(blocks())}<span><b>Dunmere</b> the city</span></a>
   <ul>${pins(ctx, places.filter(q => !q.city), SHEET)}</ul></div></div>`;
 }
 /** The city from afar: a heap of roofs and one crane. */
-const blocks = (): string => {
+export const blocks = (): string => {
   const box = (x: number, y: number, h: number, roof: string): string => `<path d="M${x} ${y}v${-h}l14 6v${h}z" fill="#efeae2"/><path d="M${x + 14} ${y + 6}v${-h}l14-6v${h}z" fill="#d6d1c6"/><path d="m${x} ${y - h} 14-6 14 6-14 6z" fill="${roof}"/>`;
   return `<svg viewBox="0 0 170 92" aria-hidden="true">${[[52, 40, 20, '#2f8a87'], [84, 36, 30, '#26787a'], [112, 44, 16, '#2f8a87'], [30, 54, 16, '#26787a'], [66, 54, 24, '#765a24'], [98, 58, 20, '#2f8a87'], [128, 60, 14, '#26787a'], [14, 68, 12, '#2f8a87'], [48, 72, 18, '#2f8a87'], [82, 74, 14, '#bc3e0e'], [114, 76, 12, '#26787a']].map(b => box(...b as [number, number, number, string])).join('')}<path d="M24 66V22M10 28 24 18l34 8M24 22l34 4M10 28h14" stroke="#4a2f26" stroke-width="2.4" fill="none"/></svg>`;
 };
 
-export function cityMap(ctx: Ctx): Html {
+export function cityDrawing(): Html {
   const city = places.filter(q => q.city), rows: string[] = [];
   // Streets of small roofs between the addresses, on a slanted grid.
   const taken = city.map(ground), water = [...samples(town.canal), ...samples(town.tram)], crane = town.crane;
@@ -99,5 +103,9 @@ ${rows.join('')}
 <g transform="translate(${town.tower.join(' ')})"><path d="M-8 26v-60l8 3v60z" fill="#f3eee5"/><path d="M0 29v-60l8-4v60z" fill="#d6d1c6"/><path d="m-8-34 8-20 8 19-8 4z" fill="#2f8a87"/><circle cx="-4" cy="-22" r="3" fill="#4a2f26"/></g>
 <g transform="translate(${town.cathedral.join(' ')})"><path d="M-46 14v-22L16 14v24z" fill="#f3eee5"/><path d="M16 38V14l22-12v24z" fill="#ddd7cb"/><path d="m-46-8 22-24L38 2 16 14z" fill="#26787a"/><path d="M-58 12v-58l12 4v58zM-46 16v-58l10-5v58z" fill="#e6e0d4"/><path d="m-58-46 10-28 12 27-10 5z" fill="#1f6668"/></g>
 <g transform="translate(${crane.join(' ')})" fill="none" stroke="#4a2f26" stroke-width="5"><path d="M-14 8-6-92M14 8 6-92M-12-20h24M-10-50h20M-8-80h16"/><path d="m-46-96 52-22 104 26M-46-96H6l104 4M6-118v26" stroke-width="4"/><path d="M92-92v46" stroke-width="2"/></g></svg>`;
-  return html`<div class="map-frame" tabindex="0" role="group" aria-label="A map of Dunmere" data-map id="dunmere-map"><div class="map map-town">${raw(draw)}<ul>${pins(ctx, city, CITY)}</ul></div></div>`;
+  return raw(draw);
+}
+
+export function cityMap(ctx: Ctx): Html {
+  return html`<div class="map-frame" tabindex="0" role="group" aria-label="A map of Dunmere" data-map id="dunmere-map"><div class="map map-town">${cityDrawing()}<ul>${pins(ctx, places.filter(q => q.city), CITY)}</ul></div></div>`;
 }

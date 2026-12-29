@@ -26,7 +26,7 @@ try {
       unexpected.add(url.origin === origin ? url.pathname : url.hostname);
   });
   const page = await context.newPage();
-  for (const route of ['/', '/village', '/apps?scope=alternatives', '/tour?harbour=village', '/tour?harbour=city']) {
+  for (const route of ['/', '/map', '/?type=office', '/tour?harbour=village', '/tour?harbour=city']) {
     const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded', timeout: 90000 });
     assert.equal(response.status(), 200, route);
     const headers = response.headers();

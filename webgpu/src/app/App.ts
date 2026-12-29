@@ -5,6 +5,7 @@ import type { TierStore } from '../core/QualityManager';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { Hours } from '../life/Hours';
 import { Things } from '../life/Things';
+import { galleryWay } from '../player/cards';
 import { TourPlayer } from '../player/TourPlayer';
 import { loadStories, loadStory, placeAfter, placeOf, stopFor, type Place, type Story, type StoryIndex } from '../player/story';
 import { needsOf } from '../scene/FoliageImpostorSystem';
@@ -104,7 +105,7 @@ export class App implements Disposable {
       planner.dispose();
       nursery.dispose();
       tell('tour:failed');
-      cover.fail(`This ${what} cannot be shown in 3D here`, `The page needs WebGPU or WebGL 2, which this browser does not offer or has turned off. The ${what} and its ${what === 'office' ? 'stories' : 'story'} can also be read.`, waysFor(cover, id, what));
+      cover.fail(`This ${what} cannot be shown in 3D here`, `The page needs WebGPU or WebGL 2, which this browser does not offer or has turned off. You can still browse the gallery.`, [galleryWay(what)]);
       throw error;
     }
     app.stories = await stories;
@@ -127,7 +128,7 @@ export class App implements Disposable {
       this.tour = null;
       tell('tour:failed');
       const { office, home } = readAddress(location.search);
-      cover.fail('The picture stopped', 'The graphics device was taken back, which can happen when it is busy elsewhere.', waysFor(cover, office ?? home ?? this.id), { retry: () => location.reload() });
+      cover.fail('The picture stopped', 'The graphics device was taken back, which can happen when it is busy elsewhere.', [galleryWay(cover.whatOf(office ?? home ?? this.id, office ? 'office' : 'home'))], { retry: () => location.reload() });
     }));
     engine.start();
     if (readAddress(location.search).embed) { this.watchView(); return; }
@@ -231,14 +232,14 @@ export class App implements Disposable {
       if (showing.kind === 'own') { this.coming = cover.up; throw error; }
       if (!cover.up) throw error;
       tell('tour:failed');
-      const id = 'id' in showing ? showing.id : null, what = whatOf(showing), ways = waysFor(cover, id, what);
+      const what = whatOf(showing), ways = [galleryWay(what)];
       if (!(error instanceof MissingHome || (error instanceof PlanError && error.missing))) {
         // What is wrong with its file is named here as well as for a file of a visitor: otherwise nobody learns why, a Core without a place for example.
         const problems = error instanceof PlanError ? error.problems.map(plainly) : [];
         console.error(error, ...problems);
         cover.fail(`This ${what} could not be opened`, error instanceof Error ? error.message : String(error), ways, { problems, retry: () => { if (error instanceof PartError) location.reload(); else void this.load(showing, place, address); } });
-      } else if (place) cover.fail(`This ${what} is not open in 3D`, 'What happens in it can be read on its own page.', ways);
-      else cover.fail(`There is no ${what} at this address`, `It may have moved. Every ${what} is listed on the ${what === 'office' ? 'offices' : 'front'} page.`, ways);
+      } else if (place) cover.fail(`This ${what} is not open in 3D`, 'Choose another place in the gallery.', ways);
+      else cover.fail(`There is no ${what} at this address`, 'It may have moved. Choose another place in the gallery.', ways);
     }
   }
 
@@ -339,7 +340,7 @@ export class App implements Disposable {
     const way = (to: Place | null | undefined): HudWay | null => (to ? { name: to.name, href: this.wayTo(to), what: to.kind === 'office' ? 'office' : 'home' } : null);
     hud.setPlace({
       name, what: whatOf(this.showing), line: story ? (story.kind === 'family' ? `Home of ${story.title.replace(/^The /, 'the ')}.` : story.tagline) : null, label: story?.label ?? null, next: way(next), previous: way(previous),
-      story: story && { href: story.page, label: story.kind === 'family' ? 'Read the family’s story' : 'About this office' }, small: story?.small ?? [], links: { ...LINKS, ...stories?.links },
+      small: story?.small ?? [], links: { ...LINKS, ...stories?.links },
     });
     hud.setHome(plan);
     if (story && stories) {
@@ -474,14 +475,9 @@ export class App implements Disposable {
 class MissingHome extends Error {}
 /** Where this page sends a visitor. The stories bring the first four along as well. */
 export const LINKS = { site: 'https://ci.computer', core: 'https://ci.computer/core', download: 'https://ci.computer/download', docs: 'https://docs.ci.computer/docs/apps-available/first-party-apps', privacy: 'https://ci.computer/privacy-policy', terms: 'https://ci.computer/terms-of-service' };
-const HOME_WAYS: readonly Way[] = [{ href: 'tour', label: 'Open the coastal home' }, { href: './', label: 'All homes' }];
+const HOME_WAYS: readonly Way[] = [{ href: 'tour', label: 'Open the coastal home' }, galleryWay('home')];
 
 const whatOf = ({ kind }: Showing): What => (kind === 'office' ? 'office' : 'home');
-
-function waysFor(cover: Cover, id: string | null, what = cover.whatOf(id)): Way[] {
-  const story = id === null ? null : cover.storyOf(id), office = what === 'office';
-  return [...(story ? [{ href: story, label: office ? 'About this office' : 'Read the family’s story' }] : office ? [{ href: 'workplace', label: 'All offices' }] : []), ...(id !== null && !office && cover.nameOf(id) ? [{ href: `homes/${id}`, label: 'See the home’s page' }] : []), { href: './', label: 'All homes' }];
-}
 
 /** The room an address leads to. One that the family does not live in is no place to go, and a stop of a story says more than a room. */
 function roomOf(plan: HomePlan, address: Address | null): PlanRoom | null {

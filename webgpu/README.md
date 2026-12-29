@@ -33,7 +33,8 @@ Then open <http://localhost:5199> for the site, or go straight to a home:
 | `tour?harbour=village#uncloud-rose` | Rose’s example and [one-time Hub lookups](docs/HARBOUR.md#one-lookup-at-a-time). Try the same fragment in the port district. |
 | `node scripts/quay-privacy-qa.mjs` | Check the deployed site for third-party requests, tracking tags and analytics cookies. Repeat with `--phone` for touch navigation. |
 | `node scripts/quay-ollama-pair.mjs gemma4:e4b` | [Launch a local Ollama window](docs/VISITOR-AI.md#pair-a-local-ollama-window) if this browser cannot make direct requests to the model. |
-| `apps?scope=alternatives` | Compare tasks and disclosures and follow the links to Hub. |
+| `/` or `/?type=office` | Full-window [gallery](site/README.md) of homes and offices. Each picture opens a tour. |
+| `/map` | County and Dunmere maps with [matching tour links](site/test/gallery.test.ts). |
 | `tour?home=aurora` | A home. Also `office=garage-lab`, or neither for the coastal home |
 | `&view=dollhouse`, `floors` or `cut` | It without its roof, with its floors apart, or cut open |
 | `&tod=17.9` | Another hour |
