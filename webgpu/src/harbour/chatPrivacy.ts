@@ -48,14 +48,21 @@ export function chatPrivacyAnswer(text: string, mode: ChatMode): string | undefi
 
 // A hosted turn can only receive public scene facts. The same limit belongs
 // in the system prompt for a visitor-selected provider.
-export const dialogueLimits = 'Residents can suggest words, but cannot access Hub accounts, files or recordings. Only the visitor can approve a public catalogue lookup. For an intro, speak the requested line.';
+export const dialogueLimits = 'Residents cannot access Hub accounts or share visitor files. Approval only shows a public app listing. Suggest what the visitor could share. Speak requested intros.';
 
-// Keep first-person file retrieval claims out of captions, speech and XR.
+// Keep first-person file access and sharing claims out of captions, speech and XR.
 // Visitors can still hear about fictional work, or how to use their own Hub.
 export function claimsHubAccess(reply: string): boolean {
+  // Sharing advice and fictional props is fine. A visitor’s own media is
+  // never available, even when the same sentence mentions a public listing.
+  const transfer = /\b(?:i|we)(?:'ve|'ll| have| can| will)? (?:just |already )?(?:shared?|send|sent|pull(?:ed)?|fetch(?:ed)?|retriev(?:e|ed)|read|download(?:ed)?|upload(?:ed)?|post(?:ed)?|select(?:ed)?|pick(?:ed)?|open(?:ed)?|access(?:ed)?) /g;
+  const media = /^(?:[^,;.!?]{1,72} (?:from|in|of) )?your (?:(?:private|family|photo|own) ){0,2}(?:albums?|files?|accounts?|recordings?|photos?|images?|clips?|videos?)\b(?! app\b)/;
   const action = /\b(?:i|we)(?:'ve|'ll| have| can| will)? (?:just |already )?(?:pull(?:ed)?|fetch(?:ed)?|retriev(?:e|ed)|download(?:ed)?|open(?:ed)?|access(?:ed)?|check(?:ed)?|read|have access to|got)\b/;
   const target = /\b(?:your (?:private )?(?:files?|account|recordings?|photos?)|(?:(?:my|the|your|our) )?(?:companion )?hub)\b/;
-  return reply.toLowerCase().replaceAll('’', "'").split(/[.!?;\n]/).some(sentence => {
+  return reply.toLowerCase().replaceAll('’', "'").replace(/[^\S\n]+/g, ' ').split(/[.!?;\n]/).some(sentence => {
+    for (const verb of sentence.matchAll(transfer)) {
+      if (media.test(sentence.slice(verb.index + verb[0].length))) return true;
+    }
     const claim = action.exec(sentence);
     if (!claim) return false;
     const object = sentence.slice(claim.index + claim[0].length, claim.index + claim[0].length + 96);
