@@ -26,8 +26,8 @@ This guide describes the checkout. New tour previews, resident examples and **Ch
 | [Find an alternative](https://homes.ci.computer/apps?scope=alternatives) | [App stories](docs/app-stories.md) connect rooms and desks to specific tasks. Check the app’s data practices in the [Hub store](https://hub.ci.computer/store?category=alternatives). |
 | [Visit Lantern Quay](https://homes.ci.computer/village) | [Six residents](webgpu/docs/HARBOUR.md) stage a festival and a broadcast. Try a fictional permission decision before choosing whether to send a real message. |
 | [Try the Hub tools in this checkout](webgpu/docs/HARBOUR.md#one-lookup-at-a-time) | Give a resident one lookup in a dated public catalog. Read the app’s privacy label, compare alternatives, check costs or see setup requirements. |
-| [Bring your own AI](webgpu/docs/VISITOR-AI.md) | Choose the destination for a question. [Memory sync](docs/lantern-quay-memory.md) is a separate choice for resuming the story across devices. |
-| [Build a world](docs/agent-worlds.md) | See how a Three.js host supplies the environment and connects OpenCompanion’s actors, conversations and notebooks. |
+| [Bring your own AI](webgpu/docs/VISITOR-AI.md) | Choose a model for a visit. A resident can answer a question or draft a caption from a fictional brief. |
+| [Build a world](docs/agent-worlds.md) | See how a Three.js host supplies the environment and connects OpenCompanion’s actors, conversations and story choices. |
 
 **Run the site locally** with `cd webgpu && pnpm install --frozen-lockfile && pnpm dev` from a checkout. Open [the site](http://localhost:5199) or [the village](http://localhost:5199/tour?harbour=village). A guest visit needs no account. See [setup and tests](webgpu/README.md) and the [documentation index](docs/README.md).
 
@@ -853,7 +853,7 @@ published glTF stay in CI-Common.
 | Published pages | Families, office jobs, the app directory and village guide | [Site](webgpu/site/README.md) |
 | 3D player | Navigation, lighting, guided scenes, desktop, mobile and headset controls | [WebGPU package](webgpu/README.md) |
 | Interactive cast | Routines, conversations, witnesses and physical exchanges | [OpenCompanion integration](docs/agent-worlds.md) |
-| Optional services | Dialogue inference and cross-device game saves have different permissions | [AI](webgpu/docs/VISITOR-AI.md) and [Memory](docs/lantern-quay-memory.md) |
+| Optional services | Choose a model for dialogue or approve a single public app lookup | [Visitor AI](webgpu/docs/VISITOR-AI.md) and [Hub tools](docs/agent-worlds.md#one-time-hub-permissions) |
 
 ```mermaid
 flowchart LR
@@ -863,8 +863,8 @@ flowchart LR
   Tour --> Family["Homes and offices"]
   Tour --> Harbour["Lantern Quay host"]
   Harbour <--> Cast["OpenCompanion cast"]
-  Harbour -->|guest| Notebook["Browser notebook"]
-  Harbour -->|optional sync| Save["Companion Memory"]
+  Harbour -->|progress| Story["Story choices in this browser"]
+  Harbour -->|allow once| Info["Public Hub snapshot"]
   Harbour -->|optional chat| AI["Selected model"]
 ```
 

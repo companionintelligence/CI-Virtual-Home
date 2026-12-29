@@ -1,11 +1,10 @@
 import { createChatProvider, VisitorAIError, type ChatProvider } from '../../packages/opencompanion-worlds';
-import { homesOrigin } from './memoryLink';
 import { residentProvider, type VisitorAI } from './visitorAI';
 
 // The local launcher opens Homes. Homes never scans ports or talks to a
 // companion window until the visitor presses Pair in this document.
 const localWindow = 'http://127.0.0.1:41886';
-export const canPair = () => location.origin === homesOrigin && !!window.opener;
+export const canPair = () => location.origin === 'https://homes.ci.computer' && !!window.opener;
 const stopped = 'Local Ollama stopped. Open a district from your local window and pair again.';
 const cancelled = () => new DOMException('Cancelled', 'AbortError');
 

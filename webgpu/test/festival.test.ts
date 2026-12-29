@@ -37,16 +37,36 @@ it('keeps only valid village destinations through the tour address writer', () =
     expect(addressOf({}, base + hash)).toBe(base + hash);
     expect(linkTo({}, base + hash)).toBe(base + hash);
   }
-  expect(linkTo({}, base + '#festival-notes')).toBe(base);
+  for (const hash of ['#festival-notes', '#sync', '#uncloud-nell?message=secret']) {
+    expect(addressOf({}, base + hash)).toBe(base);
+    expect(linkTo({}, base + hash)).toBe(base);
+  }
   expect(linkTo({}, 'https://homes.ci.computer/tour#festival')).toBe('https://homes.ci.computer/tour');
 });
 
-it('keeps only the six resident invitations and drops unknown fragments', () => {
+it('keeps the six resident invitations and their examples and drops unknown fragments', () => {
   const base = 'https://homes.ci.computer/tour?harbour=village';
   for (const host of new Set(festival.map((chapter) => chapter.host))) {
-    const url = base + '#meet-' + host;
-    expect(addressOf({}, url)).toBe(url);
-    expect(linkTo({}, url)).toBe(url);
+    for (const path of ['meet', 'uncloud']) {
+      const url = base + '#' + path + '-' + host;
+      expect(addressOf({}, url)).toBe(url);
+      expect(linkTo({}, url)).toBe(url);
+    }
   }
   expect(linkTo({}, base + '#meet-nell?message=secret')).toBe(base);
+});
+
+it('offers a playable example in every chapter and keeps the product outcomes with their prompts', () => {
+  for (const { demo } of festival) {
+    expect(demo.prompt).toBeTruthy();
+    expect(demo.actions.length).toBeGreaterThan(0);
+    for (const option of demo.actions) {
+      if (option.id.startsWith('product:')) expect(option.result).toBeTruthy();
+    }
+  }
+  for (const [stop, product] of [['market', 'Hub'], ['shed', 'Core'], ['bakery', 'DIY Stick']]) {
+    const chapter = festival.find(scene => scene.stop === stop)!;
+    expect(chapter.product).toContain(product);
+    expect(chapter.demo.actions[0].result).toContain(product);
+  }
 });

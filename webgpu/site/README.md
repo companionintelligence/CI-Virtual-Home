@@ -17,7 +17,7 @@ flowchart TD
     Village --> Person["Resident at work"]
     Person --> Choice["Fictional permission choice"]
     Person -->|explicit opt-in| Chat["Ask a real model"]
-    Person -->|separate approval| Sync["Resume a saved story"]
+    Person -->|allow once| Lookup["Read a public Hub snapshot"]
 ```
 
 | Visitor action | Owning code | Check |
@@ -26,7 +26,7 @@ flowchart TD
 | Follow `/s/<id>` or download `/app-links.tsv` | [Routes and generated files](render.ts) | [Build](test/build.test.ts) and [pages](test/pages.test.ts) |
 | Explore a guided example | [Player preview](../src/player/access.ts) | [Examples and privacy labels](../test/tourAccess.test.ts) |
 | Meet the cast at `/village` | [Guide](pages/village.ts), [map](components/lantern.ts), [permission choices](../src/harbour/uncloud.ts) and [workplaces](../src/harbour/villageLife.ts) | [Guide and player agree](test/village.test.ts) |
-| Send a real question or save progress | The [player](../docs/HARBOUR.md) owns [model selection](../docs/VISITOR-AI.md) and [Memory consent](../../docs/lantern-quay-memory.md). | [Model selection](../test/quayVisitorAI.test.ts) and [popup](../test/quayPopup.test.ts) |
+| Ask a question or check an app | The [player](../docs/HARBOUR.md) handles [model selection](../docs/VISITOR-AI.md) and [one-time lookups](../docs/HARBOUR.md#one-lookup-at-a-time). | [Model selection](../test/quayVisitorAI.test.ts) and [Hub permissions](../test/quayHubTools.test.ts) |
 
 Keep the distinction visible in copy. A fictional task can show an assistant preparing a draft for human approval. An external listing can describe a real app. Neither authorizes an action on a visitor’s account. Use [the editorial workflow](../../docs/app-stories.md) when an app or disclosure changes.
 
@@ -129,7 +129,7 @@ They are public, as they were on the site before. The owner decided so on 25 Dec
 | Here | From |
 | --- | --- |
 | `styles/tokens.css` | CI-Common `styles/tokens/src/tokens.css`, tokens 1.6.0, commit 9469f73ccfd9498d2e009604c4a4833ebd6b78a9 |
-| `public/brand/ci-lockup.svg`, `ci-mark.svg`, `hub-wordmark.svg`, `memory-wordmark.svg` | CI-Common, same commit: `assets/logos/lockup-on-light.svg`, `mark-tight.svg`, `product/companion-hub-color-wordmark.svg`, `product/companion-memory-color-wordmark.svg` |
+| `public/brand/ci-lockup.svg`, `ci-mark.svg`, `hub-wordmark.svg` | CI-Common, same commit: `assets/logos/lockup-on-light.svg`, `mark-tight.svg`, `product/companion-hub-color-wordmark.svg` |
 | `public/brand/ci-lockup-white.svg` | CI-Public-Website `apps/site/public/ci-logo-white-banner.svg`, commit bbdf203f4d312a55fc10f648aad0c24acb465472 |
 | `public/brand/fonts/` | CI-Public-Website, same commit: Manrope, SIL Open Font Licence (text beside the file) |
 | `public/brand/*.webp` | CI-Public-Website `apps/site/public/`, same commit, made smaller: `home/ci/core-silver-cut`, `core-black-angle-cut`, `hub-devices-light`; `stick/usb-hero`; `scan/stills/scan-cafe-after-tags`; `compass/stills/palermo-card` |

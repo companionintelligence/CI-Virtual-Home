@@ -18,7 +18,7 @@ import { shotsOf } from '../components/cards.ts';
 import { icon } from '../components/icons.ts';
 import { closing, pageLd } from '../components/layout.ts';
 import type { Page } from '../components/layout.ts';
-import { appsAround, coreBand, hubBand, memoryBand, toolsBand } from '../components/products.ts';
+import { appsAround, coreBand, hubBand, toolsBand } from '../components/products.ts';
 import { storyCard, storyDialog } from '../components/stories.ts';
 import { button, section } from '../components/ui.ts';
 
@@ -53,7 +53,6 @@ export function appsPage(ctx: Ctx): Page {
 ${section({ id: 'real', eyebrow: 'Real software', title: 'What the apps look like', cls: 'apps-band', lede: claim('hub-count'), aside: html`<p class="actions">${button(links.store, 'Browse the store')}</p>` }, html`<div class="shots rail">${shotsOf(ctx, ['ci-planning', 'grist', 'hortusfox', 'drawio', 'inkscape', 'pairdrop'], 6)}</div>`)}
 ${hubBand(ctx)}
 ${coreBand(ctx, { title: 'One small computer runs them all', picture: 'charcoal', honest: 'claim' })}
-${memoryBand(ctx)}
 ${toolsBand(ctx)}
 ${closing({ body: 'Keep the apps you like. Run them on a computer you own.' })}
 ${storyDialog()}`;

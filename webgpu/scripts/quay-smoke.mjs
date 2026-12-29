@@ -2,6 +2,7 @@
 // From webgpu, run pnpm exec playwright install webkit and then node scripts/quay-smoke.mjs [desktop|phone].
 // Use QUAY_SOFTWARE=1 on software renderers for lower pixel density and longer waits at the same CSS dimensions.
 import './help.mjs';
+import { quayControls } from './quay-controls.mjs';
 import assert from 'node:assert/strict';
 import { webkit } from 'playwright';
 
@@ -35,62 +36,53 @@ try {
   const page = await context.newPage();
   page.setDefaultTimeout(software ? 90000 : 20000);
   page.on('pageerror', (e) => errors.push(e.message));
-  const panel = page.locator('html[data-live] .quay');
-  const button = (id) => panel.locator('[data-act="' + id + '"]').first();
-  const activate = (target) => phone ? target.tap() : target.click();
-  const press = (id) => activate(button(id));
+  const { panel, button, activate, reveal, press, ready: openPanel, checkPrivacy } = quayControls(page, phone);
   const visit = async (id) => {
     await press('tab:People');
     await press('select:' + id);
   };
   const chat = panel.locator('.quay-output');
   const ready = async () => {
-    await panel.waitFor({ timeout: software ? 180000 : 120000 });
-    if (await panel.evaluate((el) => el.classList.contains('compact'))) await press('toggle');
+    await openPanel(software ? 180000 : 120000);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Page overflows');
   };
 
   console.log('Opening the live village in WebKit', mode);
-  await page.goto(origin + '/tour?harbour=village#sync', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.goto(origin + '/tour?harbour=village', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await ready();
-  await button('sync:connect').waitFor();
-  console.log('WebKit', browser.version(), mode, '· Sync entry available');
+  await checkPrivacy();
+  console.log('WebKit', browser.version(), mode, '· Guest entry');
   for (const id of people) {
     await visit(id);
-    assert.equal(await button('server').innerText(), 'Use live AI');
+    assert.equal(await (await reveal('server')).innerText(), 'Use live AI');
     await panel.locator('form input').fill('My test boat is Quay-' + id + '.');
     await activate(panel.locator('form button'));
-    await button('read-last').waitFor();
-    console.log(id, '· chat recorded');
+    await chat.filter({ hasText: 'Written reply' }).waitFor();
+    assert((await chat.innerText()).includes('Quay-' + id));
+    await checkPrivacy('Quay-' + id);
+    console.log(id, '· guest reply');
   }
 
   await press('tab:Village');
-  const decisions = [];
-  for (const [i, id] of ['nell', 'rose', 'felix', 'hugo', 'nadia', 'nell', 'liv', 'rose'].entries()) {
+  for (let i = 0; i < 8; i++) {
     if (i > 0 || await button('chapter').isVisible()) await press('chapter');
     const key = 'festival:' + i + '-' + (i % 2);
-    decisions.push({ id, text: await button(key).innerText() });
+    const decision = await button(key).innerText();
     await press(key);
-    console.log(id, decisions[i].text);
+    console.log(i + 1, decision);
   }
-  await button('fresh').waitFor();
+  await reveal('fresh');
   console.log('Reloading the completed festival');
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
   await ready();
-  await button('fresh').waitFor();
+  await reveal('fresh');
   for (const id of people) {
     await visit(id);
-    await press('read-last');
-    const saved = await chat.innerText();
-    for (const other of people) assert.equal(saved.includes('Quay-' + other), id === other, id + ' chat');
-    await press('recall-choices');
-    const recap = await chat.innerText();
-    assert.match(recap, /Familiar face/);
-    for (const decision of decisions) assert.equal(recap.includes(decision.text), id === decision.id, decision.text);
-    console.log(id, '· chat, decisions and relationship restored');
+    await checkPrivacy(...people.map(name => 'Quay-' + name));
+    assert(!(await chat.innerText()).includes('Quay-' + id));
   }
   assert.deepEqual(errors, []);
-  console.log('Passed · six guest conversations and eight festival decisions survived reload');
+  console.log('Passed · six transient guest chats and eight festival decisions checked across reload');
 } finally {
   await browser.close();
 }

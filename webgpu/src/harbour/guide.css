@@ -1,0 +1,126 @@
+/* The guide sits on the edge of the scene. Native modal focus and Escape
+   also suppress world input while the visitor chooses a destination. */
+body:has(.quay-guide[open]) :is(.hud, #sticks, .marks) { visibility: hidden; }
+.quay-guide {
+  --green: #0a6158;
+  --muted: #496463;
+  position: fixed;
+  inset: 0;
+  margin: auto auto auto max(3vw, var(--safe-l));
+  width: min(410px, 44vw);
+  max-height: calc(100dvh - 2 * var(--edge) - var(--safe-t) - var(--safe-b));
+  padding: 20px 27px 28px;
+  border-radius: 22px;
+  background: #fffdf7;
+  color: #112f34;
+  letter-spacing: normal;
+  box-shadow: 0 22px 80px #091e2444, 0 3px 16px #091e241a;
+  font: 500 15px/1.46 var(--font);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+.quay-guide::backdrop { background: linear-gradient(90deg, #0c232e59, #10273109 75%); }
+.guide-bar, .guide-brand, .guide-text, .guide-label, .guide-chapter, .guide-start {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-bar { justify-content: space-between; margin: -6px -8px 17px 0; }
+.guide-brand { color: var(--green); font-size: 13px; font-weight: 800; }
+.guide-text {
+  min-height: 44px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+  gap: 4px;
+}
+.guide-text:first-child { margin-left: -8px; }
+.guide-text .icon { width: 17px; }
+.guide-text:hover { background: #0c655310; }
+.guide-label { gap: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; font-weight: 800; color: var(--green); }
+.guide-label span { display: flex; gap: 4px; }
+.guide-label i { width: 23px; height: 4px; border-radius: 4px; background: var(--green); }
+[data-step='welcome'] .guide-label i + i { opacity: .22; }
+.quay-guide h2 {
+  font: 400 clamp(32px, 3.2vw, 40px)/1.08 Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 10px 0;
+}
+.guide-body > p { color: var(--muted); margin: 0 0 22px; text-wrap: pretty; }
+.guide-option, .guide-person {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  text-align: left;
+  border: 1px solid #d1dfd8;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 13px;
+  color: #133d3e;
+}
+.guide-option + .guide-option { margin-top: 9px; }
+.guide-option > .icon { width: 18px; }
+.guide-option:hover, .guide-person:hover { border-color: var(--green); background: #edf5f0; }
+.guide-symbol, .guide-faces { display: flex; align-items: center; justify-content: center; }
+.guide-symbol { background: #e4f1ec; width: 44px; height: 44px; border-radius: 50%; color: var(--green); }
+.guide-symbol .icon { width: 24px; height: 24px; }
+.guide-face { display: block; width: 44px; height: 44px; border-radius: 50%; background: #edcf9e; }
+.guide-faces .guide-face { width: 32px; height: 32px; border: 2px solid white; }
+.guide-faces img + img { margin-left: -13px; margin-top: 11px; background: #b0d2c9; }
+.guide-body strong, .guide-body small { display: block; }
+.guide-body strong { font-weight: 800; line-height: 1.3; font-size: 16px; }
+.guide-body small { color: var(--muted); margin-top: 3px; font-size: 13px; line-height: 1.4; }
+.guide-cast { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.guide-person { grid-template-columns: 40px 1fr; padding: 10px; gap: 8px; }
+.guide-person .guide-face { width: 40px; height: 40px; }
+.guide-person small { font-size: 12px; }
+.guide-chapter { gap: 12px; padding-top: 16px; border-top: 1px solid #d1dfd8; }
+.guide-body blockquote { margin: 16px 0 22px; font: 20px/1.36 Georgia, serif; }
+.guide-start, .guide-option[data-act='guide:festival'] { background: var(--green); color: white; border-color: transparent; }
+.guide-start:hover, .guide-option[data-act='guide:festival']:hover { background: #084f49; }
+.guide-start { width: 100%; justify-content: space-between; padding: 14px 18px; font-size: 16px; font-weight: 750; border-radius: 12px; }
+.guide-option[data-act='guide:festival'] .guide-symbol { color: #ffdf9d; background: #ffffff17; }
+.guide-option[data-act='guide:festival'] small { color: #e1f6ef; }
+.guide-body ul { margin-block: 18px; }
+.guide-body li { display: grid; grid-template-columns: 62px 1fr; border-top: 1px solid #d1dfd8; padding-block: 12px; color: var(--muted); }
+.guide-body li strong { color: var(--green); }
+@media (max-width: 767px) and (orientation: portrait) {
+  .quay-guide {
+    inset: auto var(--safe-r) max(12px, var(--safe-b)) var(--safe-l);
+    margin: auto;
+    width: min(440px, calc(100vw - 24px - var(--safe-r) - var(--safe-l)));
+    padding: 13px 19px 19px;
+  }
+  .quay-guide::backdrop { background: linear-gradient(0deg, #0c232e66, transparent 76%); }
+  .guide-bar { margin-bottom: 5px; }
+  .guide-option { padding: 10px; gap: 9px; }
+  .guide-body > p { margin-bottom: 16px; }
+  .guide-cast { grid-template-columns: repeat(3, 1fr); }
+  .guide-person { display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 4px; }
+  .guide-person small { font-size: 11px; }
+}
+@media (max-height: 520px) {
+  .quay-guide { width: min(410px, 62vw); margin-left: max(12px, var(--safe-l)); padding: 8px 16px 14px; font-size: 14px; }
+  .guide-bar { margin: 0; }
+  .guide-label { position: absolute; top: 22px; left: 42%; }
+  .guide-label span, .guide-brand { display: none; }
+  .guide-bar { justify-content: flex-end; }
+  .guide-text:first-child { margin-right: auto; }
+  .quay-guide h2 { font-size: 28px; margin: 4px 0; }
+  .guide-body > p { margin-bottom: 9px; }
+  .guide-option, .guide-person { min-height: 52px; padding: 7px 9px; gap: 6px; }
+  .guide-option + .guide-option { margin-top: 6px; }
+}
+@media (max-width: 360px) {
+  .quay-guide { padding-inline: 12px; }
+  .guide-brand { font-size: 12px; }
+  .guide-option { grid-template-columns: 40px 1fr; }
+  .guide-option > .icon { display: none; }
+}

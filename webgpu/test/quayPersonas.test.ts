@@ -45,7 +45,7 @@ it('answers the six work prompts offline, including a second question in differe
       const reply = await life.chat(id, question, { hour: 15 }, undefined, visit.name);
       expect(reply.source).toBe('local');
       expect(reply.text, id).toMatch(evidence);
-      expect(life.memories(id)[0].text).toContain(reply.text);
+      expect(life.memories(id).some(m => m.kind === 'conversation')).toBe(false);
     }
     const followUp = await life.chat(id, 'Why?', { hour: 15 }, undefined, visit.name);
     expect(followUp.text.toLowerCase()).toContain(personas[id].confidant);
@@ -65,26 +65,32 @@ it('uses only the written route and public ticket answers, even with AI enabled'
       const reply = await life.chat(id, visit.question, { ...options, hour: 15 });
       expect(reply).toEqual({ source: 'local', text: visit.answer });
       expect(reply.text).toMatch(id === 'nadia' ? /level market road/ : /repair ticket.*letter sealed/);
-      const turns = life.memories(id).filter(row => row.kind === 'conversation');
-      expect(turns).toHaveLength(1);
-      expect(turns[0].text).toContain(visit.answer);
-      expect(turns[0].text).not.toMatch(/822|flooded stairs/);
+      expect(reply.text).not.toMatch(/822|flooded stairs/);
+      expect(life.memories(id).some(m => m.kind === 'conversation')).toBe(false);
     }
   }
   expect(post).not.toHaveBeenCalled();
 });
 
-it('keeps private note commands, corrections and recall distinct from workplace questions', async () => {
+it('declines personal note requests locally with any provider, including SDK command variants', async () => {
+  vi.stubGlobal('location', { origin: 'https://homes.ci.computer' });
+  const post = vi.fn();
+  vi.stubGlobal('fetch', post);
   const life = new VillageLife(null);
-  const chat = (text: string) => life.chat('felix', text, { hour: 12 }, undefined, visits.felix.name);
-  await chat('Remember that my letter is called Zinnia.');
-  const note = life.memories('felix').find(({ kind }) => kind === 'note')!;
-  expect(note.text).toContain('Zinnia');
-  life.correct('felix', note.id, 'My letter is called Larkspur.');
-  expect((await chat('What did I tell you about my letter?')).text).toContain('Larkspur');
-  const replacement = life.memories('felix').find(({ kind }) => kind === 'note')!;
-  life.forget('felix', replacement.id);
-  expect((await chat('Do you remember my letter?')).text).not.toMatch(/Zinnia|Larkspur/);
+  const questions = [
+    'Remember that my letter is called Zinnia.', 'My name is Zinnia.', 'Call   me Zinnia.',
+    'I  prefer Zinnia.', 'What did I tell you about my letter?', 'Do you remember my letter?',
+  ];
+  for (const options of [{ hosted: true }, { endpoint: '/api/harbour/chat' }, {}]) {
+    for (const text of questions) {
+      const reply = await life.chat('felix', text, { hour: 12, ...options }, undefined, visits.felix.name);
+      expect(reply.source, text).toBe('local');
+      expect(reply.text, text).toMatch(/don’t save/i);
+      expect(reply.text).not.toMatch(/Zinnia|ticket/);
+    }
+  }
+  expect(post).not.toHaveBeenCalled();
+  expect(life.memories('felix')).toEqual([]);
   const ctl = new AbortController();
   ctl.abort();
   await expect(

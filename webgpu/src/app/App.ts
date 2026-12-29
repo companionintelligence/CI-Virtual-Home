@@ -291,6 +291,7 @@ export class App implements Disposable {
     tell('tour:ready');
     if (later) void this.brighten(later, plan, this.sent!.signal);
     const lifted = cover.lift();
+    this.harbour?.ready();
     this.tour?.greet();
     if (apart) void this.views.gather(TOGETHER, lifted);
     await lifted;

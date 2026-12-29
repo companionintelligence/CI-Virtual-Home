@@ -70,11 +70,9 @@ function castCard(ctx:Ctx, id:keyof typeof callers):Html {
   </li>`;
 }
 const tools = [
-  ['Companion Hub',links.hub,'nell','Who needs the invitation? Help Nell decide whether to ask the family or the whole quay.'],
-  ['Companion Scan',links.scan,'rose','Compare two views of the slipway with Rose. Find the brass case in each frame.'],
-  ['Companion Memory',links.memory,'felix','Leave Felix a note, then use Sync to pick up the conversation on your other devices.'],
-  ['Companion Compass',links.compass,'nadia','Walk down to Tide & Sound. Ask Nadia about a level route to the pier when the steps flood.'],
-  ['OpenCompanion','https://opencompanion.org/?gallery=scenes','liv','Listen to Liv and Felix settle a debt from her first radio show. Decide who takes the microphone.'],
+  ['Companion Core',links.core,'felix','Felix keeps repair slips on his own computer. Find the missing lantern without opening Nell’s letter.'],
+  ['Companion Hub',links.hub,'rose','Hub runs apps on your hardware. Help Rose write a poster while the family album stays in ' + jobs.rose.app + '.'],
+  ['DIY Stick',links.stick,'nell','Install Hub and local AI models on a PC you own. See how Nell uses the bakery computer to plan the night shift.'],
 ] as const;
 
 export function villagePage(ctx:Ctx):Page {
@@ -85,8 +83,8 @@ export function villagePage(ctx:Ctx):Page {
       <p class="eyebrow">The last ferry festival</p>
       <h1 class="display" id="quay-name">${name}</h1>
       <p class="quay-pitch">The whole village is waiting for the light on the pier. Grandad’s lantern is missing.</p>
-      <p>Follow the clues with six neighbours. Help them use open software and decide which details to give a personal AI.</p>
-      <div class="actions">${button(festivalAt(ctx),'Join Nell in 3D',{icon:'cube'})}${button(at(ctx,'tour?harbour=village'),'Explore the harbour',{look:'link'})}</div>
+      <p>On your first visit, the Guide helps you meet a neighbour, join the festival or explore on your own.</p>
+      <div class="actions">${button(at(ctx,'tour?harbour=village'),'Enter the village',{icon:'cube'})}${button(festivalAt(ctx),'Join the festival',{look:'link'})}</div>
       <a class="quay-sampler" href="#neighbours"><span>${residents.slice(0,3).map(id=>portrait(ctx,id))}</span>Hear the neighbours</a>
       ${fictional()}
     </div>
@@ -97,9 +95,7 @@ export function villagePage(ctx:Ctx):Page {
       <h2 class="title" id="night-title">What will the ferry see?</h2>
       <p class="lede">Your choices shape the light in the window, the route people take and the sound that carries over the water.</p>
       <div class="quay-trailer">${button(at(ctx,'quay/lantern-quay.mp4'),'Watch the cast · 32s',{look:'secondary',icon:'play',campaign:false})}</div>
-      <p class="quay-note">Play as a guest on this device or connect your Companion Memory. Open Sync on another device to return to the same chapter, conversations and friendships. Connect before entering XR.</p>
-      <div class="actions">${button(at(ctx,'tour?harbour=village#sync'),'Continue with Memory',{look:'secondary'})}</div>
-      <p class="quay-note">Choose a postcard ending to download a keepsake and copy an invitation.</p>
+      <p class="quay-note">When the ferry comes in, choose a postcard to download and share, or keep the last reel in the family.</p>
     </div>
     <ol>
       <li><h3>Two frames of film</h3><p>Rose spots a brass case by the slipway. In the next frame it’s under a blue awning. Ask Felix at the Blue Oar boat shed.</p></li>
@@ -114,21 +110,22 @@ export function villagePage(ctx:Ctx):Page {
     <button type="button" data-close>Back to the guide</button></div>
   </dialog>
   <section class="quay-cast section" aria-labelledby="cast-title" id="neighbours"><div class="wrap">
-    <p class="eyebrow">${claim('signoff')}</p>
+    <p class="eyebrow">Six neighbours, six tasks</p>
     <h2 id="cast-title" class="title">What would you let an agent read?</h2>
     <p class="lede">Pick a neighbour and try their task in 3D. Compare two drafts using fictional details. You can try both without connecting an account or opening your files.</p>
     <div class="actions">${button(links.alternatives,'Compare open alternatives',{look:'link'})}</div>
-    <p class="quay-note">The voices are synthetic. For spoken chat replies, select <strong>Play voice</strong> to download a voice pack from OpenCompanion. Your device reads the reply aloud. Each scene has captions. You can forget a choice in the resident’s Memories.</p>
+    <p class="quay-note">The voices are synthetic. To hear replies, open <strong>Voice &amp; AI</strong> in a chat and choose <strong>Play voice</strong>. Your device downloads a voice pack from OpenCompanion and reads replies aloud.</p>
     <ul>${residents.map(id=>castCard(ctx,id))}</ul>
-    <p class="quay-note">Written replies are available by default. In a chat, <strong>Choose my AI</strong> connects to your Ollama model or a compatible gateway. It gets the current question and a public character description. <strong>Use live AI</strong> sends your question, that neighbour’s notes, recent chat and story context to OpenCompanion. Check your provider’s settings before sharing personal details.</p>
+    <p class="quay-note">Live AI is optional. In <strong>Voice &amp; AI</strong>, <strong>Choose my AI</strong> connects to Ollama or your gateway. When you ask, it gets your question and a public character profile. <strong>Use live AI</strong> sends the question and scene context to OpenCompanion. Homes leaves out previous chats and keeps replies only for this visit. Providers may retain requests.</p>
   </div></section>
   <section class="quay-tools section" aria-labelledby="tools-title"><div class="wrap">
     <p class="eyebrow">Companion Intelligence</p>
-    <h2 id="tools-title" class="title">From the quay to your home</h2>
-    <p class="lede">Try an idea in the village, then explore the real app. The scenes use fictional clues. Your photos, scans and family letters can stay at home.</p>
+    <h2 id="tools-title" class="title">${claim('signoff')}</h2>
+    <p class="lede">What could you run at home? Try each task with a neighbour’s fictional data, then explore the hardware and software behind it.</p>
     <ul>${tools.map(([label,url,id,line])=>html`<li>${button(url,label,{look:'link'})}<p>${line}</p>
-      ${button(id==='nell'?festivalAt(ctx):visit(ctx,id),'Join '+callers[id][0],{look:'secondary',small:true})}</li>`)}</ul>
-    <div class="actions">${button(festivalAt(ctx),'Join the festival')}${button(at(ctx,'tour?harbour=city'),'Visit the city harbour',{look:'link'})}</div>
+      ${button(at(ctx,'tour?harbour=village#uncloud-'+id),'Join '+callers[id][0],{look:'secondary',small:true})}</li>`)}</ul>
+    <p class="quay-note"><strong>Explore in XR.</strong> Open the village or city harbour on a supported device. In the player, choose <strong>More</strong> and look for <strong>Enter VR</strong> or <strong>View in AR</strong>.</p>
+    <div class="actions">${button(at(ctx,'tour?harbour=village'),'Enter the village')}${button(at(ctx,'tour?harbour=city'),'Visit the city harbour',{look:'link'})}</div>
   </div></section>
   ${neighbours(ctx)}
   ${coreBand(ctx, { title: 'A closer look at Companion Core', picture: 'chalk' })}

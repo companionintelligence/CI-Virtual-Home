@@ -29,7 +29,7 @@ it('grounds casual visits in the film and the papers the visitor can actually se
   expect(briefing('felix')).toContain('Nell’s sealed letter');
 });
 
-it('passes only the selected speaker’s recent conversation and public facts into hosted turns', async () => {
+it('sends public facts and the current question without the previous turn, visitor notes or private progress', async () => {
   vi.stubGlobal('location', { origin: 'https://homes.ci.computer' });
   const post = vi.fn(async (_url: string, init: RequestInit) =>
     Response.json({ id: JSON.parse(String(init.body)).id, text: 'I will meet you by the awning.' })
@@ -40,6 +40,7 @@ it('passes only the selected speaker’s recent conversation and public facts in
   trail.choices = [0, 1];
   life.remember('liv', 'ONLY LIV KNOWS');
   life.remember('felix', 'My skiff is named Violet.');
+  life.recordMilestone('felix', 'Keep this project private.');
   const opts = { hosted: true, hour: 13 };
   const answer = await life.chat('felix', 'Where was it?', opts, trail);
   expect(answer.source).toBe('hosted');
@@ -48,15 +49,32 @@ it('passes only the selected speaker’s recent conversation and public facts in
   expect(init.credentials).toBe('omit');
   const sent = JSON.parse(String(init.body));
   expect(sent.question).toBe('And then?');
-  expect(sent.history.join()).toContain('Where was it?');
+  expect(sent.history).toEqual([]);
   expect(
     sent.memories.some((m: { kind: string; text: string }) => m.kind === 'witness' && m.text.includes('brass'))
   ).toBe(true);
-  expect(JSON.stringify(sent)).toContain('Violet');
-  expect(JSON.stringify(sent)).not.toContain('ONLY LIV');
+  expect(JSON.stringify(sent)).not.toMatch(/Where was it|meet you by the awning|Violet|ONLY LIV|project private/);
   expect(life.memories('felix').map((m) => m.kind)).not.toContain('witness');
   life.reset();
   expect(life.memories('felix')).toEqual([]);
+});
+
+it('builds each local model request without personal notes or the previous exchange', async () => {
+  vi.stubGlobal('location', new URL('https://homes.ci.computer/tour'));
+  const post = vi.fn(async (_url: string, _init: RequestInit) =>
+    Response.json({ choices: [{ message: { content: 'We could film the blue sail.' } }] })
+  );
+  vi.stubGlobal('fetch', post);
+  const life = new VillageLife(null);
+  life.remember('rose', 'My skiff is named Violet.');
+  life.recordMilestone('rose', 'Private workshop step');
+  const options = { endpoint: '/api/harbour/chat', hour: 10 };
+  expect((await life.chat('rose', 'What would make a good opening shot?', options)).source).toBe('server');
+  expect((await life.chat('rose', 'And then?', options)).source).toBe('server');
+  expect(post).toHaveBeenCalledTimes(2);
+  const payload = String(post.mock.calls[1][1].body);
+  expect(payload).toContain('And then?');
+  expect(payload).not.toMatch(/Violet|opening shot|blue sail|Private workshop step/);
 });
 
 it('keeps remote calls opt-in, labels written fallbacks and drops replies when the visitor leaves', async () => {
@@ -92,18 +110,20 @@ it('uses the visit instead of the regular shift when asked about work and wherea
       addr
     );
     expect(reply.text).toContain(addr);
-    expect(life.memories(id)[0].text).toContain(addr);
+    expect(life.memories(id).some(m => m.kind === 'conversation')).toBe(false);
   }
 });
 
-it('keeps the branch-dependent line out of the next chat history', async () => {
+it('gives the same directions on either branch without saving the exchange', async () => {
   const strings = [];
   for (const choice of [0, 1] as const) {
     const life = new VillageLife(null);
     const trail = new Festival();
     trail.choices = [choice];
-    await life.chat('rose', 'Where are you?', { hour: 15 }, trail, 'Film studio');
-    strings.push(life.memories('rose')[0].text);
+    const answer = await life.chat('rose', 'Where are you?', { hour: 15 }, trail, 'Film studio');
+    expect(answer.text).toContain('Film studio');
+    strings.push(answer.text);
+    expect(life.memories('rose').some(m => m.kind === 'conversation')).toBe(false);
   }
   expect(strings[0]).toBe(strings[1]);
 });

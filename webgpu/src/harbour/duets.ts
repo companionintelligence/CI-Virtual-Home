@@ -1,7 +1,8 @@
-import { encountersKey as key } from './checkpoint';
 import type { Resident } from '@opencompanion/harbour';
 import { personas } from './personas';
 import tracks from './voiceLevels.json';
+
+const key = 'lantern-quay:encounters:1';
 
 export type Ending = 0 | 1;
 type Take = 'aside' | 'reply' | Ending;
@@ -27,11 +28,6 @@ export class Encounters {
   last(id: Resident) {
     const choice = this.choices[id];
     return choice === undefined ? undefined : personas[id].choices[choice];
-  }
-  recall(id: Resident) {
-    const choice = this.choices[id];
-    if (choice === undefined) return;
-    return personas[id].choices[choice] + ' · “' + personas[id].outcomes[choice] + '”';
   }
   choose(id: Resident, choice: Ending) {
     this.choices[id] = choice;

@@ -4,15 +4,15 @@ What to check before a release, and how to bring your own homes and models. All 
 
 ## Visitor privacy and agent worlds
 
-Use fresh browser profiles and fictional data. Record the commit, build origin, browser, device and result for each check. Label simulated endpoints and emulated headsets explicitly. Keep tokens, personal prompts, Memory addresses and private account details out of reports.
+Use fresh browser profiles and fictional data. Record the commit, build origin, browser, device and result for each check. Label simulated endpoints and emulated headsets explicitly. Keep tokens, personal prompts, model endpoints and private account details out of reports.
 
 | Check | Expected result | Reproduce |
 | --- | --- | --- |
 | Home and office | The story link reaches the intended place. Compare agent context without starting a model request. Review the disclosure and open the Hub alternatives page. | [Tour access](../test/tourAccess.test.ts), [directory](../site/test/directory.test.ts) |
-| Village and port | Each of the six residents is reachable. Try the permission examples, chat, a workplace vignette and both districts. Compare recall after reload. | [Cast guide](HARBOUR.md), [guest walkthrough](../scripts/quay-smoke.mjs) |
+| First visit | Skip the introduction, switch districts and reopen **Guide**. Try meeting a resident, joining the festival and exploring independently. Check keyboard and touch. | [First visit](HARBOUR.md#try-a-visit), [desktop and touch walkthrough](../scripts/quay-provider-qa.mjs) |
+| Village and port | Each of the six residents is reachable. Try the permission examples, chat, a workplace vignette and both districts. Reload and check that the story choice survives and the chat disappears. | [Cast guide](HARBOUR.md), [guest walkthrough](../scripts/quay-smoke.mjs) |
 | Personal provider | Selecting a model alone sends nothing. Send a fictional question. Check the selected destination, test rejection and disconnect. A failed request must stay off other providers. | [Simulated browser walkthrough](HARBOUR.md#check-browser-requests-with-a-simulated-provider), [installed model](HARBOUR.md#exercise-an-installed-ollama-model), [provider instructions](VISITOR-AI.md) |
-| Offline and recovery | Restore cannot write into guest history. Check retry, conflict, disconnect and a remote erase with simulated Memory. | `pnpm run qa:quay` after `pnpm exec playwright install chromium webkit` |
-| Real handoff | Use an empty test save. Resume the same story in a second profile and on a headset. Confirm only the intended resident recalls the test note. Remove only the newly created test story. | [Memory release steps](../../docs/lantern-quay-memory.md#release-and-verification) |
+| Hub lookups | Deny a lookup, try again and allow once. Check the dated result and confirm that no question goes to a model for this lookup. | [Consent walkthrough](HARBOUR.md#one-lookup-at-a-time) |
 
 Run `pnpm run typecheck`, `pnpm run typecheck:site`, `pnpm test` and `pnpm build` before collecting device results. The [manual deployment workflow](../../README.md#deploying) uses the CI artifact for the current main revision.
 

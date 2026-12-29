@@ -4,7 +4,7 @@ import { html } from '../html.ts';
 import type { Html, Part } from '../html.ts';
 import { at } from '../context.ts';
 import type { Ctx } from '../context.ts';
-import { accountShot, appMedia, appName, hubShot } from '../data/apps.ts';
+import { accountShot, appName, hubShot } from '../data/apps.ts';
 import { claim, disclosure } from '../data/claims.ts';
 import type { Family, Home } from '../data/homes.ts';
 import { links } from '../data/links.ts';
@@ -25,7 +25,7 @@ export const corePicture = (ctx: Ctx, which: keyof typeof CORE, sizes: string, c
   return html`<img class="${cls}" src="${at(ctx, `brand/${c.file}`)}" srcset="${at(ctx, `brand/${c.small}`)} 640w, ${at(ctx, `brand/${c.file}`)} 1200w" sizes="${sizes}" alt="${c.alt}" width="${c.width}" height="${c.height}" loading="lazy" decoding="async">`;
 };
 const points = (items: Part[]): Html => html`<ul class="points">${items.map(t => html`<li>${t}</li>`)}</ul>`;
-const wordmark = (ctx: Ctx, which: 'hub' | 'memory'): Html => html`<img class="wordmark" src="${at(ctx, `brand/${which}-wordmark.svg`)}" alt="${which === 'hub' ? 'Companion Hub' : 'Companion Memory'}" width="${which === 'hub' ? 132 : 150}" height="${which === 'hub' ? 68 : 61}" loading="lazy" decoding="async">`;
+const hubLogo = (ctx: Ctx): Html => html`<img class="wordmark" src="${at(ctx, 'brand/hub-wordmark.svg')}" alt="Companion Hub" width="132" height="68" loading="lazy" decoding="async">`;
 
 /** Where the Core sits in a home: "The Core sits in the library." With the home's name where the page is not about that home alone. */
 export const coreSpot = (h: Home, named = true): string => {
@@ -65,34 +65,22 @@ const STEPS = [
   ['home', 'Open it in your browser', 'Your apps sit together on one page, on your own hardware.'],
 ] as const;
 export const hubBand = (ctx: Ctx): Html => html`<section class="section hub" id="hub" aria-labelledby="hub-title"><div class="wrap">
-  <header class="head"><div>${wordmark(ctx, 'hub')}<h2 class="title" id="hub-title">It installs the apps and keeps them running</h2></div>
+  <header class="head"><div>${hubLogo(ctx)}<h2 class="title" id="hub-title">It installs the apps and keeps them running</h2></div>
     <div class="head-side"><p class="lede">${claim('hub-what')}</p><p class="actions">${button(links.download, 'Download Companion Hub')}${button(links.hub, 'About Companion Hub', { look: 'link' })}</p></div></header>
   <ol class="steps rail">${STEPS.map(([id, title, text]) => html`<li><h3>${title}</h3><p>${text}</p>${shot(ctx, hubShot(id))}</li>`)}</ol>
   ${points([claim('hub-no-api-bill'), claim('hub-alternatives'), claim('hub-sandboxed')])}
 </div></section>`;
 
-export const memoryBand = (ctx: Ctx): Html => {
-  const picture = appMedia('ci-memory')?.shot;
-  return html`<section class="section memory" id="memory" aria-labelledby="memory-title"><div class="wrap split">
-  <div class="split-copy">${wordmark(ctx, 'memory')}<h2 class="title" id="memory-title">The context stays with you</h2>
-    <p class="lede">${claim('memory-file')}</p>
-    ${points([claim('memory-graph'), claim('memory-optin'), claim('memory-agents')])}
-    <p class="actions">${button(links.memory, 'See Companion Memory')}</p></div>
-  <div class="split-media">${picture && shot(ctx, picture)}</div>
-</div></section>`;
-};
-
-/** Hub and Memory side by side, for the pages that tell one home's story. */
 export const softwareBand = (ctx: Ctx): Html => {
-  const picture = appMedia('ci-memory')?.shot;
   return html`<section class="section software" id="software" aria-labelledby="software-title"><div class="wrap">
-  <header class="head"><div><p class="eyebrow">The software on it</p><h2 class="title" id="software-title">Hub runs the apps. Memory keeps the context.</h2></div>
-    <div class="head-side"><p class="lede">${claim('hub-firstparty')}</p></div></header>
-  <div class="duo"><div class="duo-card">${wordmark(ctx, 'hub')}<p>${claim('hub-what')}</p>
-      <img class="duo-pic" src="${at(ctx, 'brand/hub-devices.webp')}" srcset="${at(ctx, 'brand/hub-devices-720.webp')} 720w, ${at(ctx, 'brand/hub-devices.webp')} 1400w" sizes="(max-width: 900px) 88vw, 40vw" alt="Companion Hub on a desktop display, a laptop and a phone" width="1400" height="1000" loading="lazy" decoding="async">
+  <header class="head"><div><p class="eyebrow">At home</p><h2 class="title" id="software-title">Run Hub on a Core or a spare PC</h2></div>
+    <div class="head-side"><p class="lede">${claim('hub-alternatives')}</p></div></header>
+  <div class="duo"><div class="duo-card">${hubLogo(ctx)}<p>${claim('hub-what')}</p>
+      <figure class="duo-pic"><img src="${at(ctx, 'brand/hub-devices.webp')}" srcset="${at(ctx, 'brand/hub-devices-720.webp')} 720w, ${at(ctx, 'brand/hub-devices.webp')} 1400w" sizes="(max-width: 900px) 88vw, 40vw" alt="Companion Hub on a desktop display, a laptop and a phone" width="1400" height="1000" loading="lazy" decoding="async"><figcaption class="small">Example Hub setup. Not a recording of this family.</figcaption></figure>
       <p class="actions">${button(links.download, 'Download Companion Hub')}${button(links.hub, 'About Companion Hub', { look: 'link' })}</p></div>
-    <div class="duo-card">${wordmark(ctx, 'memory')}<p>${claim('memory-file')}</p>${picture && shot(ctx, picture)}<p>${claim('memory-optin')}</p>
-      <p class="actions">${button(links.memory, 'See Companion Memory', { look: 'secondary' })}</p></div></div>
+    <div class="duo-card"><h3>DIY Stick</h3><p>The installer puts Companion Hub and local AI models on a PC you already own.</p>
+      <img class="duo-pic" src="${at(ctx, 'brand/stick.webp')}" alt="Yellow USB drive labelled Companion OS Installer" width="900" height="675" loading="lazy" decoding="async">
+      <p class="actions">${button(links.stick, 'Explore the DIY Stick', { look: 'secondary' })}${button(at(ctx, 'tour?harbour=village#uncloud-nell'), 'Visit Nell’s bakery', { look: 'link' })}</p></div></div>
 </div></section>`;
 };
 
@@ -113,12 +101,12 @@ interface Tool {
 }
 const TOOLS: Tool[] = [
   { id: 'scan', name: 'Companion Scan', text: 'Capture a room in 3D, with the things in it tagged. Scan is in pre-release.', href: links.scan, action: 'Explore Scan', image: 'scan.webp', width: 540, height: 1170, simulated: true, alt: 'A simulation of the Scan app: a café corner, with tags on two chairs, a table, a lamp and a picture' },
-  { id: 'compass', name: 'Companion Compass', text: 'Hold up your phone to see the hills, towns and landmarks around you. Connect your Memory and its places and events appear too. Compass reads from Memory and never writes to it.', href: links.compass, action: 'Explore Compass', image: 'compass.webp', width: 540, height: 1169, simulated: true, alt: 'A simulation of the Compass app: a park in Palermo, with the names of landmarks over it and Palermo Cathedral picked out' },
-  { id: 'stick', name: 'Server on a stick', text: 'An installer that puts Companion Hub and local AI models on a PC you already own.', href: links.stick, action: 'See the stick', image: 'stick.webp', width: 900, height: 675, alt: 'A yellow USB drive labelled Companion OS Installer' },
+  { id: 'compass', name: 'Companion Compass', text: 'Hold up your phone to see the hills, towns and landmarks around you.', href: links.compass, action: 'Explore Compass', image: 'compass.webp', width: 540, height: 1169, simulated: true, alt: 'A simulation of the Compass app: a park in Palermo, with the names of landmarks over it and Palermo Cathedral picked out' },
+  { id: 'stick', name: 'DIY Stick', text: 'An installer that puts Companion Hub and local AI models on a PC you already own.', href: links.stick, action: 'See the DIY Stick', image: 'stick.webp', width: 900, height: 675, alt: 'A yellow USB drive labelled Companion OS Installer' },
 ];
 export const toolsBand = (ctx: Ctx): Html => html`<section class="section tools-band" id="tools" aria-labelledby="tools-title"><div class="wrap">
-  <header class="head"><div><p class="eyebrow">Around the Core</p><h2 class="title" id="tools-title">More ways to bring your world in</h2></div>
-    <div class="head-side"><p class="lede">Companion Memory fills from what you bring in: supported importers, browser extensions, your own exports, or Companion Capture, a desktop app that is still pre-release. Two phone apps cover the places around you.</p></div></header>
+  <header class="head"><div><p class="eyebrow">Around the Core</p><h2 class="title" id="tools-title">Find the missing lantern</h2></div>
+    <div class="head-side"><p class="lede">Help Rose compare two scans, check the view from Nadia’s pier and choose a computer for Nell’s bakery. The neighbours need to find a missing lantern before the last ferry arrives. ${button(at(ctx, 'tour?harbour=village'), 'Explore Lantern Quay', { look: 'link' })}</p></div></header>
   <ul class="tools">${TOOLS.map(t => html`<li class="tool tool-${t.id}"><img src="${at(ctx, `brand/${t.image}`)}" alt="${t.alt}" width="${t.width}" height="${t.height}" loading="lazy" decoding="async">
     <div><h3>${t.name}</h3><p>${t.text}</p>${t.simulated && html`<p class="small">The picture is a simulation of the app.</p>`}${button(t.href, t.action, { look: 'link' })}</div></li>`)}</ul>
   <p class="small">Each has its own page on <a href="${links.site}">ci.computer</a>, with where it stands today.</p>
@@ -130,7 +118,7 @@ export const startBand = (): Html => html`<section class="section start" id="sta
     <div class="head-side"><p class="lede">${claim('core-hardware-page')}</p></div></header>
   <ol class="ways">
     <li><h3>Companion Hub</h3><p>Download it to a Mac, Windows or Linux computer you already own.</p>${button(links.download, 'Download Companion Hub')}</li>
-    <li><h3>Server on a stick</h3><p>Plug it into a PC you already own. It installs Companion Hub and local AI models.</p>${button(links.stick, 'See the stick', { look: 'secondary' })}</li>
+    <li><h3>DIY Stick</h3><p>Plug it into a PC you already own. It installs Companion Hub and local AI models.</p>${button(links.stick, 'See the DIY Stick', { look: 'secondary' })}</li>
     <li><h3>Companion Core</h3><p>${claim('core-drive-fitted')}</p>${button(links.core, 'Buy Companion Core', { look: 'secondary' })}</li>
   </ol>
 </div></section>`;

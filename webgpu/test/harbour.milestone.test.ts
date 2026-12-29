@@ -1,25 +1,24 @@
 import { HarbourLife, residents } from '@opencompanion/harbour';
-import { expect, it, vi } from 'vitest';
-import { blankCheckpoint, parseCheckpoint, QuayStorage } from '../src/harbour/checkpoint';
+import { expect, it } from 'vitest';
+import { quayStorage } from './quayStorage';
 import { VillageLife } from '../src/harbour/villageLife';
 
 const at = Date.UTC(2026, 11, 1, 12);
 const first = 'We checked the lamp from the back row.';
 const second = 'We moved the lamp below the rosemary.';
 
-it('saves one private milestone per resident through the ordinary Quay checkpoint and reset', () => {
-  const changed = vi.fn();
-  const storage = new QuayStorage(blankCheckpoint(), changed);
+it('saves one private milestone per resident in local game progress and clears it on reset', () => {
+  const storage = quayStorage();
   const life = new VillageLife(storage, at);
   for (const id of residents) expect(life.recordMilestone(id, first)).toBe(true);
-  expect(changed).toHaveBeenCalledTimes(residents.length);
-  const resumed = new QuayStorage(parseCheckpoint(storage.snapshot()), () => {});
-  const restored = new VillageLife(resumed, at);
+  expect(storage.setItem).toHaveBeenCalledTimes(residents.length);
+  const restored = new VillageLife(storage, at);
   for (const id of residents) {
     expect(restored.memories(id)[0]).toEqual({ id: expect.any(String), kind: 'private', text: first });
   }
   restored.reset();
-  expect(resumed.snapshot().life).toBeNull();
+  expect(storage.removeItem).toHaveBeenCalledWith('lantern-quay:game:1');
+  expect(storage.length).toBe(0);
   for (const id of residents) expect(restored.memories(id).some(row => row.kind === 'private')).toBe(false);
 });
 
@@ -41,15 +40,15 @@ it('never turns a typed or corrected visitor note into progress or a public repo
 });
 
 it('rejects duplicate, blank, stale or forgotten steps without saving or invalidating dialogue', () => {
-  const changed = vi.fn();
-  const life = new HarbourLife(new QuayStorage(blankCheckpoint(), changed), at);
+  const storage = quayStorage();
+  const life = new VillageLife(storage, at);
   expect(life.recordMilestone('nell', first)).toBe(true);
   const before = life.revision;
   expect(life.recordMilestone('nell', '  ' + first + '\n')).toBe(false);
   expect(life.recordMilestone('nell', '  ', first)).toBe(false);
   expect(life.recordMilestone('nell', second, 'stale')).toBe(false);
   expect(life.revision).toBe(before);
-  expect(changed).toHaveBeenCalledTimes(1);
+  expect(storage.setItem).toHaveBeenCalledTimes(1);
   expect(life.recordMilestone('nell', second, first)).toBe(true);
   expect(life.revision).toBeGreaterThan(before);
   life.forget('nell', life.memories('nell')[0].id);

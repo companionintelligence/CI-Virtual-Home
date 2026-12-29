@@ -7,7 +7,7 @@ This package builds [homes.ci.computer](https://homes.ci.computer), including 36
 | Follow one task from a cloud service to a self-hosted alternative | [App stories](../docs/app-stories.md) and [how the worlds work](../docs/agent-worlds.md) |
 | Add characters and physical interactions | [Harbour](docs/HARBOUR.md) and the [OpenCompanion package](vendor/opencompanion-harbour/README.md) |
 | Use Ollama or a compatible provider | [Visitor AI](docs/VISITOR-AI.md) |
-| Move a story across devices | [Memory setup, recovery and test profiles](../docs/lantern-quay-memory.md) |
+| Find a resident or join the festival | [Start in Lantern Quay](docs/HARBOUR.md#try-a-visit) |
 | Find a design rule, editorial contract or test | [Documentation index](../docs/README.md) |
 
 - [docs/START.md](docs/START.md): how to design a home, what to read first and which commands to use.
@@ -58,7 +58,7 @@ flowchart LR
     Artifact -->|approved main revision| PagesHost["Cloudflare Pages"]
 ```
 
-The [release workflows](../README.md#deploying) publish the CI build. The local Vite Ollama bridge stays on the developer’s computer. Memory approval starts only at the [published origin](https://homes.ci.computer/tour?harbour=village#sync).
+The [release workflows](../README.md#deploying) publish the CI build. The local Vite Ollama bridge stays on the developer’s computer.
 
 ## Quality levels
 
@@ -82,7 +82,7 @@ The [release workflows](../README.md#deploying) publish the CI build. The local 
 | `src/navigation`, `src/xr` | Orbit, walking, flights, photo mode; headset, teleport, table model |
 | `src/player` | The guided tours |
 | `src/acts`, `src/life`, `src/people` | Acted scenes, tour captions, cast and daily schedules |
-| `src/harbour` | Lantern Quay’s navigation, story, provider choices, speech and Memory client |
+| `src/harbour` | Lantern Quay’s navigation, story, provider choices, speech and Hub permissions |
 | `packages/opencompanion-worlds` | Browser chat adapter for a visitor-selected model, usable independently of Three.js |
 | `vendor/opencompanion-harbour`, `public/opencompanion` | Linked cast library and the assets it loads |
 | `src/app`, `src/ui` | The page around the picture: views, dial, settings, room names |

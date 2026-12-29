@@ -7,10 +7,10 @@ const PREFIX = 'quay:act:';
 /** A long reply can be read a few lines at a time while the menu is closed. */
 function passages(speech: string, review: boolean): string[] {
   const parts: string[] = [];
-  // The canvas wraps by word, so preserve section breaks in briefs and recaps.
+  // The canvas wraps by word, so preserve section breaks in briefs and permissions.
   const tokens = speech.trim().replace(/\s*\n\s*/g, ' · ').split(/\s+/);
   // Bound long identifiers in the dock. An ellipsis must never hide the end of
-  // a reviewed excerpt or a gateway name behind the approval button.
+  // a Hub disclosure behind the approval button.
   for (const word of review ? tokens.flatMap(token => token.match(/.{1,16}/gu) ?? []) : tokens) {
     const last = parts.at(-1);
     if (last && last.length + word.length < (review ? 64 : 110)) parts[parts.length - 1] = `${last} ${word}`;
@@ -33,14 +33,14 @@ export class QuayPanel {
   content(base: PanelContent, title: string, actions: readonly { id: string; label: string }[], speech = ''): PanelContent {
     const menu = JSON.stringify(actions.map(({ id }) => id));
     if (menu !== this.menu) { this.menu = menu; this.page = 0; }
-    const review = actions.some(item => item.id.startsWith('recap-send:'));
+    const review = actions.some(item => item.id.startsWith('hub-allow:'));
     if (speech !== this.speech) { this.speech = speech; this.parts = passages(speech, review); this.part = 0; }
     this.shown.clear();
     if (this.home) return { ...base, rows: [{ items: [{ id: 'quay:story', label: 'Lantern Quay' }] }, ...base.rows] };
 
     this.pages = Math.max(1, Math.ceil(actions.length / PAGE));
     const items = actions.slice(this.page * PAGE, (this.page + 1) * PAGE).map(({ id, label }) => {
-      if (id.startsWith('recap-send:') && this.part + 1 < this.parts.length)
+      if (id.startsWith('hub-allow:') && this.part + 1 < this.parts.length)
         return { id: 'quay:read', label: 'Read on' };
       this.shown.add(id);
       return { id: PREFIX + id, label };

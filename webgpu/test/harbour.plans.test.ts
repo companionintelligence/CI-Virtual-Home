@@ -1,13 +1,11 @@
 import { residents, type Resident } from '@opencompanion/harbour';
 import { expect, it } from 'vitest';
-import { blankCheckpoint, parseCheckpoint, QuayStorage } from '../src/harbour/checkpoint';
+import { quayStorage } from './quayStorage';
 import { VillageLife } from '../src/harbour/villageLife';
 import { completePlan, nextPlan, partnerPlan, planFor, progress, projects } from '../src/harbour/plans';
 
-const book = () => new QuayStorage(blankCheckpoint(), () => {});
-
 it.each(residents)('gives %s three distinct goals with one relationship visible to both participants', async id => {
-  let storage = book();
+  const storage = quayStorage();
   let life = new VillageLife(storage);
   const { partner, steps, ties } = planFor(life, id);
   const goal = (target: Resident) => life.chat(target, 'What are your plans for today?', { hour: 8 });
@@ -22,23 +20,22 @@ it.each(residents)('gives %s three distinct goals with one relationship visible 
     expect(reply.text).not.toContain('Do not share');
     expect(completePlan(life, state)).toBe(true);
     expect(completePlan(life, state)).toBe(false);
-    storage = new QuayStorage(parseCheckpoint(storage.snapshot()), () => {});
     life = new VillageLife(storage);
     expect(partnerPlan(life, partner)).toMatchObject({ id, count: n + 1, bond: ties[n + 1] });
     expect(life.memories(id).filter(m => m.kind === 'private')).toHaveLength(1);
     expect(life.memories(partner).some(m => m.text === step[2])).toBe(false);
-    expect(life.relationship(id)).toBe('New acquaintance');
+    expect(life.memories(id).some(m => m.kind === 'conversation' || m.kind === 'note')).toBe(false);
   }
   expect(planFor(life, id).done).toBe(true);
   expect(completePlan(life, planFor(life, id))).toBe(false);
   expect((await goal(id)).text).toBe(steps[2][2]);
   life.forget(id, life.memories(id).find(m => m.kind === 'private')!.id);
   expect(partnerPlan(life, partner)?.count).toBe(0);
-  expect(life.memories(id).some(m => m.kind === 'note')).toBe(true);
+  expect(progress(new VillageLife(storage), id)).toBe(0);
 });
 
 it('shares the day fairly, respects shifts and unavailable neighbours, and stops once everyone is finished', () => {
-  const life = new VillageLife(book());
+  const life = new VillageLife(quayStorage());
   expect(nextPlan(life, 2)).toBeUndefined();
   expect(nextPlan(life, 10)?.id).toBe('rose');
   expect(nextPlan(life, 18)?.id).toBe('nell');
