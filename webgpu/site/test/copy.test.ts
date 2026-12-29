@@ -38,8 +38,16 @@ describe('claims.json', () => {
     for (const c of held) { expect(() => claim(c.id)).toThrow(/on hold/); for (const [route, text] of words) expect(text.includes(c.text), `${route}: ${c.id}`).toBe(false); }
   });
   test('the promises stand on the front page as they were approved', () => {
-    for (const id of ['rent-line', 'signoff', 'turn', 'plug-pair-walk', 'local-by-default', 'os-job', 'hub-what', 'hub-count', 'hub-no-api-bill', 'memory-file', 'memory-optin', 'agents-local', 'promise-small-team']) expect(words.get(''), id).toContain(claim(id));
+    for (const id of ['rent-line', 'signoff', 'turn', 'plug-pair-walk', 'local-by-default', 'os-job', 'hub-what', 'hub-count', 'hub-no-api-bill', 'hub-sandboxed', 'core-size', 'agents-local', 'promise-small-team']) expect(words.get(''), id).toContain(claim(id));
     expect(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(pages.get('')!)![1].replace(/<[^>]+>/g, '')).toBe(claim('rent-line'));
+  });
+  test('the product panels feature the DIY Stick and XR apps without a Memory promotion', () => {
+    for (const route of ['', 'apps', ...homes.map(h => 'homes/' + h.id)]) {
+      const text = words.get(route)!;
+      for (const product of ['Companion Core', 'Companion Hub', 'DIY Stick', 'Companion Scan', 'Companion Compass']) expect(text, route).toContain(product);
+      expect(text, route).not.toContain(claim('memory-optin'));
+      expect(pages.get(route), route).not.toMatch(/id="memory"|See Companion Memory|Connect your Memory/);
+    }
   });
   test.each(read)('/%s says once what a Core is not', (route) => {
     const text = words.get(route)!, times = [claim('not-frontier'), disclosure('not-frontier')].map(t => text.split(t).length - 1);

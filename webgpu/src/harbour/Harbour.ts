@@ -13,12 +13,11 @@ import type { Engine, FrameContext } from '../core/Engine';
 import type { ViewControl } from '../ui/ViewControl';
 import type { PanelContent } from '../xr/panelLayout';
 import { QuayPanel } from '../xr/quayPanel';
-import { StorySync } from './storySync';
-import type { Bookmark, QuayStorage } from './checkpoint';
-import { tabGrant } from './memoryLink';
+import { h } from '../ui/dom';
+import { QuayGuide } from './guide';
+import { renderActions } from './actionGroups';
 import { isWorkFact, visits } from './villageLife';
 import { draftPrompt, draftWarning, jobs, type Scope } from './uncloud';
-import { excerpts, followUp, nextQuestion, pastChats, type Excerpt } from './recap';
 import { hubConversation, hubQuestions } from './hubConversation';
 import { QuayKeyboard } from '../xr/quayKeyboard';
 import { hubActions, HubTools } from './hubTools';
@@ -46,9 +45,9 @@ const laneNames: Record<Lane, string> = {
   bakery: 'Last Crumb',
 };
 const lane = (id: string): id is Lane => Object.hasOwn(laneNames, id);
-const tabs = ['Story', 'Village', 'People', 'Places', 'Sync'] as const;
+const tabs = ['Story', 'Village', 'People', 'Places'] as const;
 
-type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Memory' | 'Invite' | 'Plan' | 'Sync' | 'Uncloud' | 'Provider';
+type Tab = 'Village' | 'Story' | 'People' | 'Places' | 'Talk' | 'Invite' | 'Plan' | 'Uncloud' | 'Provider';
 type Action = { id: string; label: string };
 const phases: Record<string, string> = {
   Meeting: 'Walking to the workbench',
@@ -91,9 +90,10 @@ export class Harbour {
   private poster = signage(this.root);
   private trail = new Festival();
   private encounters = new Encounters();
-  private readonly sync: StorySync;
-  private bookmark: Bookmark;
-  private syncNote = element('small', '', 'quay-sync-status');
+  private readonly guide = new QuayGuide();
+  private readonly homeLink = h('a', { class: 'quay-home', href: './', 'aria-label': 'Virtual Homes front page' },
+    h('img', { src: './brand/ci-mark.svg', alt: '', width: 24, height: 24 }));
+  private readonly guideButton = button('guide', 'Guide', 'quay-help');
   private duet?: Duet;
   private restoreMap = false;
   private lights = festivalLights(this.root);
@@ -118,7 +118,6 @@ export class Harbour {
   private editor = element('form');
   private field = element('input');
   private controls = element('div', '', 'quay-actions');
-  private feature = element('div', '', 'quay-feature');
   private caption = element('p');
   private heading = element('h2');
   private tabs = element('nav');
@@ -137,15 +136,9 @@ export class Harbour {
   private readonly keyboard = new QuayKeyboard();
   private askingHub = false;
   private invitation?: { invitation: string; lead: string };
-  private review?: {
-    id: Resident; provider: VisitorAI; ticket: string; question: string; draft: string;
-    options: Excerpt[]; index: number; revision: number;
-  };
-  private reviewNumber = 0;
-  private get reviewing() { return !!this.review || this.askingHub || !!this.hub.current; }
+  private get reviewing() { return this.askingHub || !!this.hub.current; }
   private answered = false;
   private sending?: AbortController;
-  private editing?: string;
   private wasNear = false;
   private locked: boolean;
   private actions: Action[] = [];
@@ -164,8 +157,7 @@ export class Harbour {
   private title = '';
   private line = '';
   private compact = false;
-  private immersiveSync = false;
-  private confirmingReset = false;
+  private immersiveSetup = false;
   constructor(
     private session: HomeSession,
     engine: Engine,
@@ -187,28 +179,9 @@ export class Harbour {
           this.say(id, text);
       }
     );
-    this.bookmark = { district: this.mode, view: 'story', resident: 'rose' };
-    let wasStale = false;
-    this.sync = new StorySync(
-      () => {
-        const stale = this.sync.stale;
-        const refreshChat = this.tab === 'Talk' && stale !== wasStale;
-        wasStale = stale;
-        if (stale && (this.server || this.provider || this.setup)) {
-          this.server = false;
-          this.disconnectProvider();
-          this.dismissSetup();
-          if (this.sending) this.output.textContent = 'Live AI paused. Open Sync to check your save.';
-          this.sending?.abort();
-        }
-        if (this.tab === 'Sync' || this.tab === 'Memory' || this.tab === 'Uncloud' || this.tab === 'Provider' || refreshChat) this.draw();
-        else this.syncStatus();
-      },
-      store => this.restore(store),
-      () => this.bookmark,
-    );
-    this.syncNote.setAttribute('role', 'status');
+    if (this.map?.open) this.map.fold(false);
     this.head.type = 'button';
+    this.head.setAttribute('aria-expanded', 'true');
     this.head.dataset.act = 'toggle';
     this.head.append(element('span', 'Lantern Quay'), this.time, element('i', '⌃'));
     this.tabs.setAttribute('aria-label', 'Explore Lantern Quay');
@@ -216,34 +189,31 @@ export class Harbour {
     this.field.type = 'text';
     this.field.maxLength = 384;
     this.field.autocomplete = 'off';
-    this.field.setAttribute('aria-label', 'Speak or leave a memory');
+    this.field.setAttribute('aria-label', 'Talk to a neighbour');
     this.editor.append(this.field, element('button', 'Send'));
     this.editor.onsubmit = (e) => {
       e.preventDefault();
       const text = this.field.value.trim();
-      if (!text || this.sending || this.sync.locked || this.reviewing || this.duet) return;
+      if (!text || this.sending || this.reviewing || this.duet) return;
       this.field.value = '';
-      if (this.tab === 'Memory') {
-        if (this.editing) this.actors.life.correct(this.selected, this.editing, text);
-        else this.actors.life.remember(this.selected, text);
-        this.editing = undefined;
-        this.output.textContent = '';
-        this.draw();
-      } else if (this.tab === 'Talk') void this.ask(text, true);
+      if (this.tab === 'Talk') void this.ask(text, true);
     };
     this.output.setAttribute('aria-live', 'polite');
     this.voiceStatus.setAttribute('role', 'status');
     this.progress.setAttribute('aria-label', 'Rehearsal progress');
-    this.body.append(this.tabs, this.heading, this.feature, this.caption, this.progress, this.output, this.voiceStatus, this.editor, this.controls, this.syncNote);
+    this.body.append(this.tabs, this.heading, this.caption, this.progress, this.output, this.voiceStatus, this.editor, this.controls);
     this.card.setAttribute('aria-label', 'Lantern Quay');
     this.heading.tabIndex = -1;
-    this.card.append(this.head, this.body);
+    const bar = element('div', '', 'quay-bar');
+    this.guideButton.setAttribute('aria-haspopup', 'dialog');
+    bar.append(this.homeLink, this.head, this.guideButton);
+    this.card.append(bar, this.body);
     this.card.onclick = (e) => {
       const target = (e.target as Element).closest('button')?.dataset.act;
       if (!target) return;
       this.run(target);
       // Keyboard and assistive activation enter the editor. A tap must not open the phone keyboard.
-      if (e.detail === 0 && (target.startsWith('select:') || target === 'tab:Talk' || target === 'tab:Memory'))
+      if (e.detail === 0 && (target.startsWith('select:') || target === 'tab:Talk'))
         this.field.focus();
     };
     this.card.onkeydown = (e) => {
@@ -263,14 +233,38 @@ export class Harbour {
       const point = hash.slice('festival-'.length);
       if (lane(point)) this.entry = point;
     }
-    if (hash === 'sync' || this.sync.locked) this.tab = 'Sync';
     this.draw();
     session.animators.add(this.frame);
     session.living.add(this.living);
   }
-  private mark(view: Bookmark['view'], resident = this.selected) {
-    this.bookmark = { district: this.mode, view, resident };
-    this.sync.mark(this.bookmark);
+  private welcome = false;
+  ready() {
+    if (this.welcome && !this.session.immersive) this.openGuide();
+    this.welcome = false;
+  }
+  private openGuide() {
+    if (this.reviewing || this.sending || this.duet || this.actors.exchange || this.setup) return;
+    const first = this.welcome;
+    this.guide.open(this.mode, this.trail, (path) => {
+      if (path === 'skip') {
+        if (first) this.visit(this.actors.life.story().place);
+        return;
+      }
+      if (path === 'walk') {
+        if (first) this.visit(this.actors.life.story().place);
+        this.show('Places');
+        this.collapse(true);
+        this.head.focus({ preventScroll: true });
+        return;
+      }
+      this.collapse(false);
+      if (path === 'festival') this.beginChapter();
+      else {
+        this.selected = path;
+        this.run('workplace');
+      }
+      this.heading.focus({ preventScroll: true });
+    });
   }
 
   private goToDistrict(district: District) {
@@ -280,87 +274,12 @@ export class Harbour {
     location.assign(url);
   }
 
-  private continueStory() {
-    const { view, resident } = this.bookmark;
-    this.collapse(false);
-    if (view === 'festival') this.beginChapter();
-    else if (view === 'workplace') {
-      this.selected = resident;
-      this.run('workplace');
-      this.run('read-last');
-    } else {
-      this.show('Story');
-      this.visit(this.actors.life.story().place);
-    }
-  }
-
-  // Recall is local, even with hosted AI enabled. Don't add private scene
-  // decisions to the dialogue history or make them another resident's news.
-  private choicesWith(id: Resident) {
-    const workplace = this.encounters.recall(id);
-    const broadcast = this.actors.life.memories(id).find(row => row.kind === 'choice');
-    return [
-      ...(workplace ? [workplace] : []),
-      ...this.trail.recall(id),
-      ...(broadcast ? [broadcast.text] : []),
-    ].join('\n');
-  }
-
-  private recall(title: string, text?: string) {
-    if (!text || this.sending || this.duet || this.tab !== 'Talk') return;
-    this.speech.stop();
-    this.actors.stopSpeaking();
-    this.lastReply = undefined;
-    this.answered = true;
-    this.previousLine = title + '\n' + text;
-    this.output.textContent = this.previousLine;
-    // The button can be far down a phone's scrolling panel. Re-anchor the
-    // full recollection, including its heading, below the sticky title.
-    this.card.scrollTop = 0;
-    this.revealReply();
-  }
-
-  private restore(storage?: QuayStorage) {
-    if (this.disposed) return;
-    this.leaveDuet();
-    this.sending?.abort();
-    this.sending = undefined;
-    this.server = this.voices = this.onTrail = false;
-    this.disconnectProvider();
-    this.speech.dispose();
-    this.storyResult = this.previousLine = '';
-    this.selected = 'rose';
-    this.visiting = undefined;
-    this.atChapter = -1;
-    this.actors.resume(storage);
-    this.trail = new Festival(storage);
-    this.encounters = new Encounters(storage);
-    this.bookmark = storage?.snapshot().bookmark ?? { district: this.mode, view: 'story', resident: 'rose' };
-    this.show('Sync');
-    this.collapse(false);
-    if (storage) {
-      if (this.bookmark.district !== this.mode && !this.session.immersive && tabGrant()) {
-        this.goToDistrict(this.bookmark.district);
-        return;
-      }
-      this.continueStory();
-    }
-  }
-
-  private syncStatus() {
-    const status = this.sync.status;
-    this.syncNote.hidden = !status || this.tab === 'Sync' || !!this.duet;
-    if (this.syncNote.textContent !== status) this.syncNote.textContent = status;
-    const toggle = this.tabs.querySelector<HTMLButtonElement>('[data-act="tab:Sync"]')!;
-    toggle.title = status || 'Connect Companion Memory';
-    toggle.dataset.state = !status ? 'guest' : status === 'Saved to Memory' ? 'saved' : 'pending';
-  }
-
   private land(id: Lane) {
     const { feet: inside, target } = laneStops[id];
     const feet: [number, number, number] = [inside[0], inside[1], inside[2] - Math.sign(inside[2]) * 0.8];
+    const side = !this.session.immersive && innerWidth > innerHeight ? Math.sign(inside[2]) * 0.26 : 0;
     void this.session.nav
-      .visit(feet, [target[0], target[1] + (innerWidth < innerHeight ? 0.68 : 0.2), target[2]])
+      .visit(feet, [target[0] + side, target[1] + (innerWidth < innerHeight ? 0.68 : 0.2), target[2]])
       .then((ok) => {
         if (!ok && !this.disposed) this.output.textContent = 'Walk west past the cinema to reach this address.';
       });
@@ -377,7 +296,6 @@ export class Harbour {
   }
   private beginChapter() {
     const { stop, host } = this.trail.current;
-    this.mark('festival', host);
     this.onTrail = true;
     this.show('Village');
     this.visitWith(host, stop);
@@ -386,7 +304,6 @@ export class Harbour {
     this.draw();
   }
   arrive() {
-    if (this.tab === 'Sync' || this.sync.locked || this.sync.store) return;
     const job = residents.find(id => location.hash === '#uncloud-' + id);
     if (job) {
       this.selected = job;
@@ -405,6 +322,7 @@ export class Harbour {
       return;
     }
     const { place } = this.actors.life.story();
+    this.welcome = !this.guide.seen;
     this.visit(place);
     if (innerWidth < 610 || innerHeight < 480) this.collapse(true);
   }
@@ -439,8 +357,8 @@ export class Harbour {
       this.clockSeconds = 0;
       this.session.setTime((this.session.hour + 0.5) % 24, false);
     }
-    if ((this.tab === 'Sync' || this.tab === 'Provider') && this.immersiveSync !== this.session.immersive) this.draw();
-    if (!this.sync.locked) this.actors.update(delta, !this.sync.stale && this.tab !== 'Sync' && !this.sending);
+    if (this.tab === 'Provider' && this.immersiveSetup !== this.session.immersive) this.draw();
+    this.actors.update(delta, !this.sending);
     if (this.actors.exchange) this.progress.value = this.actors.exchange.seconds / HANDOFF_SECONDS;
     else if (this.actors.work) this.progress.value = this.actors.work.seconds / HANDOFF_SECONDS;
     const story = this.actors.life.story();
@@ -467,24 +385,22 @@ export class Harbour {
     const closeUp = this.tab === 'Village' || this.tab === 'Plan' || this.visiting !== undefined;
     const portrait = innerWidth < innerHeight && place !== 'home' && (place !== 'yard' || closeUp);
     const bench = this.tab === 'Plan' && !portrait && !this.session.immersive;
+    // Keep the host beside the panel. In portrait the welcome sheet is at
+    // the bottom, whereas the in-game dialogue sits above the action.
+    const offset = this.session.immersive || bench ? 0 : portrait ? (closeUp ? 0.35 : 0) :
+      this.welcome ? 0.52 : closeUp ? 0.75 : 0.22;
     void this.session.nav
       .visit(bench ? [x, y, z + 3.02] : portrait ? [x, y, feet[2] + 1.45] : feet, [
-        x,
-        y + (bench ? 1.09 : portrait && closeUp ? 1.95 : 1.24),
+        x - offset,
+        y + (bench ? 1.09 : this.welcome && portrait ? 0.24 : portrait && closeUp ? 1.95 : 1.24),
         z + 0.4,
       ])
       .then((ok) => {
         if (!ok) this.output.textContent = 'There is no safe landing here. Try the nearby terrace.';
       });
   }
-  private markConversation(id: Resident) {
-    const festival = this.onTrail && this.trail.current.host === id && this.atChapter === this.trail.next;
-    this.mark(festival ? 'festival' : 'workplace', id);
-  }
   private select(id: Resident) {
-    if (this.sync.locked) return;
     this.selected = id;
-    this.markConversation(id);
     this.show('Talk');
     this.collapse(false);
     const a = this.actors;
@@ -497,14 +413,13 @@ export class Harbour {
   }
   private endReview() {
     this.hub.cancel();
-    this.review = this.invitation = undefined;
+    this.invitation = undefined;
     this.askingHub = false;
     this.keyboard.close();
   }
   private show(tab: Tab) {
     this.endReview();
     this.watching = undefined;
-    this.sync.cancelPrompt();
     this.dismissSetup();
     this.scope = undefined;
     this.leaveDuet();
@@ -512,9 +427,7 @@ export class Harbour {
     this.lastReply = undefined;
     this.sending?.abort();
     this.sending = undefined;
-    this.editing = undefined;
     this.field.value = '';
-    this.confirmingReset = false;
     this.answered = false;
     this.asked = '';
     const stays =
@@ -537,6 +450,7 @@ export class Harbour {
       (location.hash.startsWith('#festival') || location.hash.startsWith('#meet-') || location.hash.startsWith('#uncloud-'))
     )
       history.replaceState(null, '', location.pathname + location.search);
+    this.controls.querySelectorAll('details').forEach(el => { el.open = false; });
     this.tab = tab;
     this.card.scrollTop = 0;
     this.output.textContent = '';
@@ -546,6 +460,7 @@ export class Harbour {
   }
   private collapse(value: boolean) {
     this.compact = value;
+    this.card.scrollTop = 0;
     this.body.hidden = value;
     this.head.querySelector('span')!.textContent = value
       ? this.tab === 'Story'
@@ -562,8 +477,7 @@ export class Harbour {
       this.pauseDuet();
       if (this.voices) this.speech.stop();
       this.field.blur();
-      this.confirmingReset = false;
-    }
+      }
   }
   private pauseDuet() {
     if (!this.duet) return;
@@ -636,36 +550,10 @@ export class Harbour {
     this.draw();
     return true;
   }
-  private reviewChat(draft: string) {
-    const id = this.selected, provider = this.provider, life = this.actors.life;
-    if (!provider || this.tab !== 'Talk' || this.reviewing || this.duet || this.sending ||
-        this.sync.stale || this.sync.locked) return;
-    const question = draft || nextQuestion[id];
-    this.clearReply();
-    if (isNotebookQuestion(question) || isWorkFact(id, question)) {
-      this.field.value = draft;
-      this.output.textContent = 'This question stays in the village. Choose Send to ask it here.';
-    } else if (this.askHub(question)) {
-      this.field.value = '';
-      return;
-    } else {
-      const options = excerpts(life, id, this.trail.recall(id), question);
-      if (options.length) {
-        this.field.value = '';
-        this.review = { id, question, draft, provider, options, index: 0,
-          ticket: String(++this.reviewNumber), revision: life.revision };
-      } else {
-        this.field.value = draft;
-        this.output.textContent = 'No excerpt fits. Try a shorter question or start a new conversation.';
-      }
-    }
-    this.draw();
-  }
   private async ask(text: string, typed = false) {
-    if (this.sending || this.sync.locked || this.reviewing || this.duet || this.tab !== 'Talk') return;
+    if (this.sending || this.reviewing || this.duet || this.tab !== 'Talk') return;
     if (typed && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) {
       if (this.askHub(text)) return;
-      if (this.provider && followUp(text) && this.hasRecap()) return this.reviewChat(text);
     }
     if (this.provider && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) return this.askProvider(text, false, typed);
     if (this.voices) this.speech.stop();
@@ -693,15 +581,13 @@ export class Harbour {
           hour: a.hour,
           place: stop ? (lane(stop) ? 'market' : stop) : a.people.get(id)?.place,
           signal: controller.signal,
-          hosted: this.hosted && this.server && !this.sync.stale,
+          hosted: this.hosted && this.server,
           endpoint: this.server && !this.hosted ? '/api/harbour/chat' : undefined,
         },
         this.onTrail ? this.trail : undefined,
         venue
       );
       if (!controller.signal.aborted) {
-        a.life.connectWith(id);
-        this.markConversation(id);
         this.say(
           id,
           reply.text,
@@ -724,13 +610,12 @@ export class Harbour {
     }
   }
   private disconnectProvider() {
-    this.review = undefined;
     this.keyboard.close();
     this.provider?.disconnect?.();
     this.provider = undefined;
   }
   private async pairLocal() {
-    if (!this.setup || this.pairing || this.sync.locked || this.sync.stale || this.session.immersive || !canPair()) return;
+    if (!this.setup || this.pairing || this.session.immersive || !canPair()) return;
     const attempt = this.pairing = new AbortController();
     this.output.textContent = 'Waiting for your local Ollama window…';
     try {
@@ -740,7 +625,7 @@ export class Harbour {
         this.output.textContent = 'Ollama disconnected. Open a district from the local window to pair again.';
         this.draw();
       });
-      if (attempt.signal.aborted || this.tab !== 'Provider' || this.sync.locked || this.sync.stale || this.session.immersive) {
+      if (attempt.signal.aborted || this.tab !== 'Provider' || this.session.immersive) {
         provider.disconnect?.();
         return;
       }
@@ -761,11 +646,10 @@ export class Harbour {
     this.setup?.remove();
     this.setup = undefined;
   }
-  // Only an explicit button can send a sample brief. A sample response stays
-  // in this panel, while an ordinary conversation follows normal story sync.
-  private async askProvider(text: string, sample: boolean, typed = false, excerpt?: string) {
+  // Only an explicit button can send a sample brief. Replies stay on screen.
+  private async askProvider(text: string, sample: boolean, typed = false) {
     const provider = this.provider;
-    if (!provider || this.sync.locked || this.sync.stale || this.sending) return;
+    if (!provider || this.sending) return;
     const id = this.selected, life = this.actors.life, revision = life.revision;
     const controller = this.sending = new AbortController();
     if (this.voices) this.speech.stop();
@@ -777,8 +661,8 @@ export class Harbour {
     this.card.scrollTop = 0;
     this.draw();
     try {
-      const reply = sample ? await provider.draft(id, text, controller.signal) : await provider.ask(id, text, controller.signal, excerpt);
-      if (controller.signal.aborted || this.provider !== provider || this.sync.stale) return;
+      const reply = sample ? await provider.draft(id, text, controller.signal) : await provider.ask(id, text, controller.signal);
+      if (controller.signal.aborted || this.provider !== provider) return;
       if (life !== this.actors.life || life.revision !== revision) {
         this.output.textContent = 'The story changed. Ask again to continue.';
         return;
@@ -792,16 +676,13 @@ export class Harbour {
         this.output.textContent = 'AI draft · ' + provider.label + '\nCheck the facts against your example.\n' + reply;
         this.actors.speak(id, reply);
       } else {
-        life.recordTurn(id, text, reply);
-        life.connectWith(id);
-        this.markConversation(id);
-        this.say(id, reply, provider.label + (excerpt ? ' · Memory used once' : ''));
+        this.say(id, reply, provider.label);
       }
     } catch (error) {
       if (!controller.signal.aborted) {
         this.output.textContent = error instanceof VisitorAIError ? error.message : 'Could not reach your AI. Check the server and allowed origins.';
         if (typed && this.provider === provider && !this.field.value && this.tab === 'Talk' &&
-            this.selected === id && !this.sync.stale) this.field.value = text;
+            this.selected === id) this.field.value = text;
       }
     } finally {
       if (this.sending === controller) {
@@ -828,10 +709,6 @@ export class Harbour {
     if (bounds.bottom > bottom || bounds.top < top)
       this.card.scrollTop += Math.min(bounds.top - top, Math.max(0, bounds.bottom - bottom));
   }
-  private hasRecap() {
-    return this.trail.recall(this.selected).length > 0 ||
-      pastChats(this.actors.life, this.selected).length > 0;
-  }
   private draw() {
     if (this.disposed) return;
     const a = this.actors,
@@ -841,30 +718,23 @@ export class Harbour {
     let title = '',
       line = '';
     const add = (id: string, label: string) => list.push(action(id, label));
-    if (a.missing.length && !this.sync.locked) add('retry', 'Retry loading ' + a.missing.map((id) => profiles[id].name).join(', '));
-    if (this.tab !== 'Sync') this.sync.address.hidden = true;
-    if (this.tab === 'Sync') {
-      title = 'Companion Memory';
-      this.immersiveSync = this.session.immersive;
-      line = this.sync.menu(add, this.immersiveSync);
-      if (!this.sync.locked) add('resume-view', this.sync.store ? 'Back to the story' : 'Back to guest story');
-    } else if (this.tab === 'Provider') {
+    if (a.missing.length) add('retry', 'Retry loading ' + a.missing.map((id) => profiles[id].name).join(', '));
+    if (this.tab === 'Provider') {
       title = 'Choose my AI';
-      this.immersiveSync = this.session.immersive;
-      if (this.immersiveSync || this.sync.stale) {
+      this.immersiveSetup = this.session.immersive;
+      if (this.immersiveSetup) {
         this.dismissSetup();
-        line = this.sync.stale ? 'Check your save in Sync first.' : 'Set up your model in the browser before entering XR.';
+        line = 'Set up your model in the browser before entering XR.';
       } else {
-        line = 'Use a model on this device or a trusted gateway for all six neighbours. Allow this site on your server.\n' +
-          'Your AI receives your question and a public character profile. You can review and share one chat or festival choice per turn. Notes stay out. Your provider may keep requests or charge for them.\n' +
-          'Chat saves to your story, including Memory if connected. Later, hosted AI can see recent chat. Reload to clear these settings.';
+        line = 'Use your device or a trusted gateway for all six neighbours. Allow this site on your server.\n' +
+          'Your AI receives this question and a public character profile. Your provider may keep requests or charge for them. Reload to disconnect.';
         if (canPair()) {
           line += '\nIf you launched this tab from the local Ollama window, pair below instead of filling in the form.';
           add('pair-ollama', 'Pair local Ollama');
         }
         if (!this.setup) {
           this.setup = providerForm(provider => {
-            if (this.tab !== 'Provider' || this.sync.locked || this.sync.stale || this.session.immersive) return;
+            if (this.tab !== 'Provider' || this.session.immersive) return;
             this.server = false;
             this.provider = provider;
             this.show('Talk');
@@ -874,18 +744,6 @@ export class Harbour {
         }
       }
       add('tab:Talk', 'Back to chat');
-    } else if (this.tab === 'Talk' && this.review) {
-      const { provider, question, options, index, ticket } = this.review;
-      const excerpt = options[index];
-      title = 'Continue with ' + person.name;
-      line = person.name + ' · Can I use this in my reply?\nTo ' + provider.model + ' at ' + new URL(provider.endpoint).host + ' · one turn with the public profile' +
-        '\n\nYour question\n' + question + '\n\n' +
-        (this.sync.store ? 'Companion Memory' : 'Guest story') + ' · ' + excerpt.title + '\n' + excerpt.text +
-        '\n\nThe provider may keep this. Your question and reply save to your story.';
-      add('recap-send:' + ticket, 'Send once');
-      add('recap-cancel', 'Cancel');
-      add('recap-skip', 'Ask without Memory');
-      if (options.length > 1) add('recap-next', 'Change excerpt · ' + (index + 1) + '/' + options.length);
     } else if (this.tab === 'Talk' && this.askingHub) {
       title = 'Ask ' + person.name + ' about ' + jobs[this.selected].app;
       line = 'Pick a question. ' + person.name + ' will ask before looking anything up.';
@@ -915,15 +773,15 @@ export class Harbour {
     } else if (this.tab === 'Uncloud') {
       const job = jobs[this.selected];
       title = job.task;
-      line = person.name + ' · ' + job.app + ' for this job\nCompare with ' + job.service + '\n\n';
+      line = person.name + ' · ' + job.app + ' or ' + job.service + '?\n\n';
       if (this.scope === undefined) {
-        line += '“' + job.request + '”\n\nFictional example · Pick what the agent can read.';
+        line += visits[this.selected].setup + '\n“' + job.request + '”\n\nFictional example · Pick what the agent can read.';
         job.views.forEach((view, index) => add('scope:' + index, view.label));
       } else {
         const view = job.views[this.scope];
         line += 'Agent sees\n' + view.input + '\n\nKept out\n' + job.withheld +
           '\n\nSample draft\n“' + view.draft + '”';
-        if (this.provider && !this.sync.stale) {
+        if (this.provider) {
           line += '\n\nTo ' + new URL(this.provider.endpoint).host + ' with the public name and role if you choose to send\n' +
             draftPrompt(this.selected, this.scope);
           if (!this.sending) add('draft', 'Send example to my AI');
@@ -935,7 +793,7 @@ export class Harbour {
         for (const item of hubActions) add('hub:' + item.tool, item.label);
       }
       add('tab:Talk', 'Talk to ' + person.name);
-      if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');
+      if (!this.provider) add('tab:Provider', 'Choose my AI');
     } else if (this.tab === 'Story') {
       title = story.title;
       line = story.choices.length
@@ -982,50 +840,19 @@ export class Harbour {
         line = 'Finish the rehearsal or leave it to join the festival.';
         add('tab:Story', 'Return to rehearsal');
       } else if (this.demo) {
+        line = stage.product + ' · Story demo\n' + stage.demo.prompt;
         add('demo', 'Return to the story');
+        for (const item of stage.demo.actions) add(item.id, item.label);
       } else if (trail.done) {
         if (trail.choices[7] === 0) add('postcard', 'Copy a festival invitation');
         add('fresh', this.confirmed ? 'Confirm new festival' : 'Play another festival');
       } else if (this.atChapter !== trail.next || !this.insideStop) add('chapter', 'Go to ' + where);
       else stage.choices.forEach((text, i) => add('festival:' + trail.next + '-' + i, text));
-      if (!a.exchange) {
-        if (!this.demo) {
-          add('demo', 'Try ' + stage.product);
-          add('uncloud', 'Try ' + jobs[stage.host].app + ' with ' + profiles[stage.host].name);
-          if (this.atChapter === trail.next && this.insideStop)
-            add('select:' + stage.host, 'Talk to ' + profiles[stage.host].name);
-        }
-        if (this.demo) {
-          const examples = [
-            'Build a festival kit. Choose one job to start with.',
-            'Switch frames. Watch the hook on the left and the brass case.',
-            'Look up this story’s notes. Only your festival decisions are saved here.',
-            'Preview a lantern colour, then choose the one Hugo should use in the story.',
-            'Visit the chart table, then compare the path with the view from the pier.',
-            'Read the decision Nell kept from the market and choose a detail to carry forward.',
-            'Meet Liv. Ask for news or invite another neighbour into the conversation.',
-            'Check the festival notes or use the village guide to walk through a family home.',
-          ];
-          line = 'Fictional demonstration  ·  ' + stage.product + '\n' + examples[trail.done ? 7 : trail.next];
-          if (trail.next === 0) {
-            add('product:scan', 'Compare visits');
-            add('product:memory', 'Recall a decision');
-          }
-          if (trail.next === 1) {
-            add('frame:0', 'Earlier frame');
-            add('frame:1', 'Later frame');
-          }
-          if (trail.next === 2 || trail.next === 5 || trail.done) add('recall', 'Recall festival notes');
-          if (trail.next === 3) {
-            add('tint:0', 'Preview amber');
-            add('tint:1', 'Preview sea green');
-          }
-          if (trail.next === 4) {
-            add('pier', 'Go to the pier');
-            add('chapter', 'Return to chart table');
-          }
-          if (trail.next === 6) add('select:liv', 'Talk with Liv');
-        }
+      if (!a.exchange && !this.demo) {
+        add('demo', 'Try ' + stage.product);
+        add('uncloud', 'Try ' + jobs[stage.host].app + ' with ' + profiles[stage.host].name);
+        if (this.atChapter === trail.next && this.insideStop)
+          add('select:' + stage.host, 'Talk to ' + profiles[stage.host].name);
       }
     } else if (this.tab === 'Places') {
       title = this.mode === 'city' ? 'Port district' : 'Fishing village';
@@ -1058,7 +885,6 @@ export class Harbour {
         if (result) line += '\n' + result;
         if (!project.done) line += '\n“' + project.step[0] + '”';
         if (a.exchange) add('tab:Story', 'Return to rehearsal');
-        else if (this.sync.stale) add('tab:Sync', 'Check your save to continue');
         else add('watch-plan', work ? 'Join them at the bench' : project.done ? 'Watch again' : 'Watch them work');
       }
       add('select:' + id, 'Talk to ' + person.name);
@@ -1087,7 +913,7 @@ export class Harbour {
         scene.pair.choices.forEach((choice, i) => add('duet-choice:' + i, choice));
       } else {
         line = scene.pair.choices[scene.stage] + ' · ' +
-          (this.sync.store ? this.sync.status : this.encounters.saved ? 'Saved in this browser' : 'This visit only');
+          (this.encounters.saved ? 'Saved in this browser' : 'This visit only');
         add('duet-visit', 'Visit ' + guest);
       }
       add('duet-end', 'Back to ' + person.name);
@@ -1113,22 +939,15 @@ export class Harbour {
       else if (this.onTrail && this.trail.current.host === this.selected && this.atChapter === this.trail.next)
         line = this.trail.current.name + ' · Last Ferry festival';
       if (!a.exchange && !this.sending) add('uncloud', 'Try ' + jobs[this.selected].app + ' with ' + person.name);
-      if (this.sync.stale) {
-        line += '\nLive AI is paused. Open Sync to check your save.';
-      } else if (this.provider) {
+      if (this.provider) {
         line += '\n' + this.provider.label + ' · ' + this.provider.model + ' at ' + new URL(this.provider.endpoint).host +
-          '\nOnly this question and a public profile unless you approve an excerpt. Chat saves to your story.';
-        if (!this.sending && this.hasRecap()) list.unshift(action('recap', 'Continue with Memory'));
+          '\nOnly this question and a public profile are sent.';
         add('provider-off', 'Disconnect my AI');
       } else if (this.hosted) {
-        line +=
-          '\n' +
-          (this.server
-            ? 'Live AI is on for this visit. Your question includes this resident’s notes, recent chat and story context.'
-            : 'Live AI sends your question, this resident’s notes, recent chat and story context to OpenCompanion when you ask.');
+        if (this.server) line += '\nLive AI · OpenCompanion receives this question and story context.';
         add('server', this.server ? 'Disconnect live AI' : 'Use live AI');
       }
-      if (!this.provider && !this.sync.stale) add('tab:Provider', 'Choose my AI');
+      if (!this.provider) add('tab:Provider', 'Choose my AI');
       if (!this.sending) {
         add('hub-menu', 'Ask about ' + jobs[this.selected].app);
         add('work-question', visit.ask);
@@ -1137,8 +956,6 @@ export class Harbour {
           const joint = partnerPlan(a.life, this.selected);
           if (joint?.count) add('partner-plan', 'With ' + profiles[joint.id].name + ' · ' + joint.bond);
         }
-        if (a.life.memories(this.selected).some(row => row.kind === 'conversation')) add('read-last', 'Read last chat');
-        if (this.choicesWith(this.selected)) add('recall-choices', 'What did we decide?');
         add('clue', 'Ask for a clue');
       }
       add('voice', this.voices ? 'Mute voice' : 'Play voice · 70 MB');
@@ -1159,34 +976,13 @@ export class Harbour {
       add('news', 'Ask for news');
       add('plans', 'Ask about plans');
       if (!a.exchange) add('tab:Invite', 'Invite a neighbour');
-      add('tab:Memory', 'Memories');
-      if (!this.provider && !this.sync.stale && !this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
-        line +=
-          '\n' +
-          (this.server
-            ? 'AI uses this resident’s memories on this computer.'
-            : 'Local AI can use this chat and this resident’s memories on this computer.');
+      if (!this.provider && !this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
+        if (this.server) line += '\nLocal AI · This question and story context go to the local model.';
         add('server', this.server ? 'Disconnect local AI' : 'Use local AI');
       }
-    } else {
-      title = person.name + '’s memories';
-      line = a.life.relationship(this.selected) + '\n' +
-        (this.sync.store ? this.sync.status + '. ' : 'Notes are stored in this browser. ') +
-        'Hosted AI can see recent notes when enabled. Your own provider gets no saved notes. Editing or forgetting a note clears this resident’s chat history.';
-      add('tab:Talk', 'Back to chat');
-      if (this.encounters.last(this.selected)) add('duet-forget', 'Forget this choice');
-      add('tab:Sync', this.sync.store ? 'Manage sync' : 'Sync across devices');
-      if (!this.sync.store) add('reset', this.confirmingReset ? 'Confirm clearing both districts' : 'Clear all harbour history');
-      if (this.confirmingReset)
-        line = 'This removes every resident’s memories and your story progress in both districts on this browser.';
     }
-    if (!this.encounters.saved && (this.tab === 'Memory' || this.tab === 'People'))
+    if (!this.encounters.saved && (this.tab === 'People'))
       line += '\nBrowser storage unavailable. Changes to workplace choices may be lost on reload.';
-    if (a.life.temporary && (this.tab === 'Memory' || this.tab === 'Talk'))
-      line += '\nStorage unavailable. Note changes or deletions may not survive a reload.';
-    if (this.sync.address.hidden) this.sync.address.remove();
-    else if (!this.sync.address.isConnected) this.controls.before(this.sync.address);
-    this.syncStatus();
     this.title = title;
     if (this.reviewing && this.line !== line) this.caption.setAttribute('aria-live', 'polite');
     if (!this.reviewing) this.caption.removeAttribute('aria-live');
@@ -1197,6 +993,9 @@ export class Harbour {
     const retain = (roster || this.tab === 'Plan') && this.renderedTab === this.tab &&
       this.actions.length === list.length &&
       list.every(({ id, label }, i) => this.actions[i].id === id && this.actions[i].label === label);
+    if (this.reviewing) this.homeLink.remove();
+    else if (!this.homeLink.parentElement) this.head.before(this.homeLink);
+    this.guideButton.hidden = !!(this.reviewing || this.sending || this.duet || a.exchange || this.setup);
     this.renderedTab = this.tab;
     this.actions = list;
     this.time.textContent = clock(a.hour);
@@ -1204,15 +1003,6 @@ export class Harbour {
     this.caption.textContent = line;
     this.caption.classList.toggle('quay-brief', this.tab === 'Uncloud' || this.reviewing);
     this.card.classList.toggle('quay-confirm', this.reviewing);
-    this.card.classList.toggle('quay-review', !!this.review);
-    if (this.review) {
-      this.caption.replaceChildren();
-      for (const block of line.split('\n\n')) {
-        const [label, ...value] = block.split('\n');
-        if (value.length) this.caption.append(element('strong', label), element('span', value.join('\n')));
-        else this.caption.append(element('small', label));
-      }
-    }
     if (this.tab === 'Uncloud' && this.scope !== undefined && !this.hub.current) {
       // Give the same script that XR reads aloud visible section labels.
       this.caption.replaceChildren();
@@ -1229,26 +1019,24 @@ export class Harbour {
     const watching = this.tab === 'Plan' && this.watching === this.selected && a.work?.plan.id === this.selected;
     this.progress.hidden = !watching && (!a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place));
     this.progress.setAttribute('aria-label', watching ? 'Work progress' : 'Rehearsal progress');
-    this.editor.hidden = this.reviewing || !!this.duet || (this.tab !== 'Talk' && this.tab !== 'Memory');
-    this.field.placeholder = this.tab === 'Memory' ? 'Leave a private note' : 'Talk to ' + person.name + '…';
-    this.editor.querySelector('button')!.textContent = this.tab === 'Memory' ? 'Save' : 'Send';
+    this.editor.hidden = this.reviewing || !!this.duet || this.tab !== 'Talk';
+    this.field.placeholder = 'Talk to ' + person.name + '…';
     this.editor.querySelector('button')!.disabled = !!this.sending;
     for (const n of this.tabs.querySelectorAll('button')) {
-      n.disabled = this.sync.locked;
       n.setAttribute(
         'aria-pressed',
         String(
           n.textContent === this.tab ||
-            (n.textContent === 'People' && ['Talk', 'Invite', 'Memory', 'Plan', 'Uncloud', 'Provider'].includes(this.tab))
+            (n.textContent === 'People' && ['Talk', 'Invite', 'Plan', 'Uncloud', 'Provider'].includes(this.tab))
         )
       );
     }
-    const focused = this.card.querySelector<HTMLButtonElement>('.quay-actions button:focus-visible, .quay-feature button:focus-visible')?.dataset.act;
+    const focused = this.card.querySelector<HTMLButtonElement>('.quay-actions button:focus-visible')?.dataset.act;
     if (!retain) {
-      this.feature.replaceChildren();
-      this.controls.replaceChildren(...list.filter(({id}) => id !== 'duet').map(({ id, label }) => button(id, label)));
-      const listen = list.find(item => item.id === 'duet');
-      if (listen) this.feature.append(button(listen.id, listen.label));
+      const chat = this.tab === 'Talk' && !this.duet && !this.reviewing;
+      renderActions(this.controls, list, chat ? 'chat' : this.tab, button,
+        !this.server && list.some(item => item.id === 'server') ?
+          (this.hosted ? 'OpenCompanion' : 'Your local model') + ' receives your question and the current scene when you ask.' : '');
     }
     if (this.tab === 'Plan') {
       const pair = element('span', '', 'quay-pair');
@@ -1298,7 +1086,7 @@ export class Harbour {
       const stage = this.trail.current;
       const note = element(
         'small',
-        this.sync.store ? this.sync.status : this.trail.saved ? 'Local story · Choices stay in this browser' : 'Temporary story · Storage unavailable'
+        this.trail.saved ? 'Local story · Choices stay in this browser' : 'Temporary story · Storage unavailable'
       );
       const links = element('div', '', 'quay-links');
       const outside = (href: string, label: string) => {
@@ -1314,25 +1102,26 @@ export class Harbour {
         outside('https://ci.computer/hub', 'Explore Companion Hub');
       if (this.trail.done && this.trail.choices[7] === 0) {
         const save = element('a', 'Save illustrated postcard');
+        save.className = 'quay-postcard';
         save.href = './lantern-quay.jpg';
         save.download = 'Lantern-Quay.jpg';
-        links.append(save);
+        this.controls.append(save);
       }
-      this.controls.append(links);
-      if (!this.sync.store) this.controls.append(note);
+      const more = this.controls.querySelector('[data-group="festival"] div');
+      (more ?? this.controls).append(links, note);
     }
-    if (this.tab === 'Talk' && !this.reviewing && this.visiting === this.selected) {
+    if (this.tab === 'Talk' && !this.duet && !this.reviewing && this.visiting === this.selected) {
       const visit = visits[this.selected];
       const links = element('div', '', 'quay-links');
       const link = element(
         'a',
-        'Explore ' + (visit.product === 'OpenCompanion' ? '' : 'Companion ') + visit.product + ' ↗'
+        'Explore ' + (['OpenCompanion', 'DIY Stick'].includes(visit.product) ? '' : 'Companion ') + visit.product + ' ↗'
       );
       link.href = visit.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       links.append(link);
-      this.controls.append(links);
+      (this.controls.querySelector('[data-group="story"] div') ?? this.controls).append(links);
     }
     if ((this.tab === 'Uncloud' && !this.hub.current) || this.hub.current?.phase === 'done') {
       const job = jobs[this.selected];
@@ -1349,17 +1138,6 @@ export class Harbour {
       }
       this.controls.append(links);
     }
-    if (this.tab === 'Memory') {
-      const last = this.encounters.last(this.selected);
-      if (last)
-        this.controls.append(element('article', 'Workplace choice · ' + last +
-          (this.sync.store ? '' : this.encounters.saved ? ' · Only in this browser' : ' · This visit only')));
-      for (const row of a.life.memories(this.selected)) {
-        const p = element('article', row.text);
-        p.append(button('edit:' + row.id, 'Edit'), button('forget:' + row.id, 'Forget'));
-        this.controls.append(p);
-      }
-    }
     // A reply or change of scene replaces the action buttons. Keep the reader in this panel.
     if (focused && !this.compact) {
       const next = Array.from(this.card.querySelectorAll('button')).find(
@@ -1374,20 +1152,14 @@ export class Harbour {
     const a = this.actors,
       id = this.selected,
       p = a.people.get(id)!;
-    if (this.sync.locked && key !== 'sync' && key !== 'toggle') return;
     switch (key) {
-      case 'sync':
-        void this.sync.act(value, this.session.immersive);
-        return;
-      case 'resume-view':
-        this.continueStory();
+      case 'guide':
+        this.openGuide();
         return;
       case 'toggle':
         this.collapse(!this.compact);
         break;
       case 'tab':
-        if (value === 'Story') this.mark('story', a.life.story().host);
-        if (value === 'Village') this.mark('festival', this.trail.current.host);
         this.show(value as Tab);
         break;
       case 'select':
@@ -1406,35 +1178,8 @@ export class Harbour {
       case 'write':
         if (this.session.immersive && this.canWrite()) this.keyboard.open(this.field.value);
         return;
-      case 'recap':
-        this.reviewChat(this.field.value.trim());
-        return;
-      case 'recap-next':
-        if (!this.review) return;
-        this.review.index = (this.review.index + 1) % this.review.options.length;
-        this.review.ticket = String(++this.reviewNumber);
-        this.card.scrollTop = 0;
-        break;
-      case 'recap-send':
-      case 'recap-skip':
-      case 'recap-cancel': {
-        const pending = this.review;
-        if (!pending || this.tab !== 'Talk' || this.sending || this.sync.stale ||
-            pending.provider !== this.provider || pending.id !== id ||
-            (key === 'recap-send' && pending.ticket !== value)) return;
-        this.review = undefined;
-        this.card.scrollTop = 0;
-        if (key === 'recap-cancel' || pending.revision !== a.life.revision) {
-          this.field.value = pending.draft;
-          if (key !== 'recap-cancel') this.output.textContent = 'The story changed. Review it again.';
-          break;
-        }
-        void this.askProvider(pending.question, false, true,
-          key === 'recap-send' ? pending.options[pending.index].text : undefined);
-        return;
-      }
       case 'hub-menu':
-        if (this.tab !== 'Talk' || this.duet || this.review || this.sending) return;
+        if (this.tab !== 'Talk' || this.duet || this.sending) return;
         this.endReview();
         this.clearReply();
         this.askingHub = true;
@@ -1512,8 +1257,6 @@ export class Harbour {
         const actor = this.trail.current.host;
         const response = this.trail.choose(step, n);
         if (!response) break;
-        a.life.connectWith(actor);
-        this.mark('festival', this.trail.current.host);
         this.demo = false;
         this.lights.preview(undefined);
         this.say(actor, response);
@@ -1543,12 +1286,15 @@ export class Harbour {
         this.previousLine = '';
         this.lights.preview(undefined);
         break;
-      case 'product':
-        this.output.textContent =
-          value === 'scan'
-            ? 'Meet Rose at the film studio to compare two frames.'
-            : 'Find Felix’s repair ticket at the boat shed.';
+      case 'product': {
+        if (!this.demo || this.tab !== 'Village') break;
+        const task = this.trail.current.demo.actions.find(item => item.id === act);
+        if (task?.result) {
+          this.output.textContent = task.result;
+          this.card.scrollTop = 0;
+        }
         break;
+      }
       case 'festival-news': {
         const choices = this.trail.choices;
         let line = this.trail.done
@@ -1574,11 +1320,6 @@ export class Harbour {
       case 'tint':
         this.lights.preview(value === '1' ? 'green' : 'amber');
         this.output.textContent = value === '1' ? 'Sea green on Market Lane' : 'Amber on Market Lane';
-        break;
-      case 'recall':
-        this.output.textContent = this.trail.choices
-          .map((x, i) => profiles[festival[i].host].name + ' · ' + festival[i].choices[x])
-          .join('\n');
         break;
       case 'postcard': {
         if (!this.trail.done || this.trail.choices[7] !== 0) break;
@@ -1611,15 +1352,7 @@ export class Harbour {
         break;
       case 'switch': {
         const target = this.mode === 'city' ? 'village' : 'city';
-        if (!this.sync.store) this.goToDistrict(target);
-        else {
-          this.sync.mark({ ...this.bookmark, district: target });
-          void this.sync.canLeave().then(ok => {
-            if (this.disposed) return;
-            if (ok) this.goToDistrict(target);
-            else this.show('Sync');
-          });
-        }
+        this.goToDistrict(target);
         break;
       }
       case 'start':
@@ -1632,8 +1365,6 @@ export class Harbour {
         const host = a.life.story().host,
           result = a.choose(value === '0' ? 0 : 1);
         if (result) {
-          a.life.connectWith(host);
-          this.mark('story', a.life.story().host);
           this.storyResult = result;
           this.say(host, result);
         }
@@ -1647,7 +1378,6 @@ export class Harbour {
       case 'restart':
         this.previousLine = '';
         a.life.restartStory();
-        this.mark('story', a.life.story().host);
         this.storyResult = '';
         this.output.textContent = '';
         break;
@@ -1684,7 +1414,7 @@ export class Harbour {
         } else this.speech.dispose();
         break;
       case 'server':
-        if (this.sync.stale || this.provider) return;
+        if (this.provider) return;
         if (this.voices) this.speech.stop();
         this.lastReply = undefined;
         this.sending?.abort();
@@ -1698,7 +1428,6 @@ export class Harbour {
       case 'workplace': {
         if (a.exchange) break;
         this.atChapter = -1;
-        this.mark('workplace', id);
         this.visiting = id;
         this.laterFrame = false;
         this.show('Talk');
@@ -1706,12 +1435,6 @@ export class Harbour {
         this.say(id, visits[id].welcome);
         break;
       }
-      case 'read-last':
-        this.recall('Last conversation', a.life.memories(id).find(row => row.kind === 'conversation')?.text);
-        break;
-      case 'recall-choices':
-        this.recall(profiles[id].name + ' · ' + a.life.relationship(id), this.choicesWith(id));
-        break;
       case 'work-question':
         void this.ask(visits[id].question);
         break;
@@ -1735,9 +1458,6 @@ export class Harbour {
         break;
       case 'duet-choice':
         if (this.duet?.decide(value, this.encounters)) {
-          a.life.connectWith(id);
-          a.life.connectWith(this.duet.pair.confidant);
-          this.mark('workplace', id);
           this.playLine();
         }
         break;
@@ -1761,9 +1481,6 @@ export class Harbour {
           this.run('workplace');
         }
         break;
-      case 'duet-forget':
-        this.encounters.forget(id);
-        break;
       case 'news':
         void this.ask('What news have you heard around the harbour?');
         break;
@@ -1781,7 +1498,7 @@ export class Harbour {
         return;
       }
       case 'watch-plan': {
-        if (this.tab !== 'Plan' || this.sync.stale) break;
+        if (this.tab !== 'Plan') break;
         const work = a.arrange(id);
         if (!work) break;
         this.watching = id;
@@ -1794,43 +1511,20 @@ export class Harbour {
         if (this.watching === id && a.work?.plan.id === id) a.endWork();
         this.show('Plan');
         return;
-      case 'reset':
-        if (this.sync.store) break;
-        if (!this.confirmingReset) {
-          this.confirmingReset = true;
-          break;
-        }
-        a.cancel();
-        a.clearPlans();
-        a.life.reset();
-        this.trail.clear();
-        this.encounters.forget();
-        this.mark('story', 'rose');
-        this.onTrail = false;
-        this.storyResult = '';
-        this.previousLine = '';
-        this.server = false;
-        this.speech.dispose();
-        this.voices = false;
-        this.show(this.encounters.saved && !a.life.temporary ? 'Story' : 'Memory');
-        break;
-      case 'edit':
-        a.clearPlans();
-        this.editing = value;
-        this.field.value = a.life.memories(id).find((m) => m.id === value)?.text ?? '';
-        this.field.focus();
-        break;
-      case 'forget':
-        a.clearPlans();
-        a.life.forget(id, value);
-        this.field.value = '';
-        this.editing = undefined;
-        break;
     }
     this.draw();
   }
   private canWrite() {
-    return this.tab === 'Talk' && !this.reviewing && !this.duet && !this.sending && !this.sync.locked;
+    return this.tab === 'Talk' && !this.reviewing && !this.duet && !this.sending;
+  }
+  private xrCaption() {
+    if (this.reviewing) return this.line;
+    if (this.tab === 'Uncloud' || this.demo) return this.output.textContent || this.line;
+    if (this.tab !== 'Talk' || this.duet) return this.previousLine || this.line;
+    if (!this.answered && this.provider) return this.line;
+    if (!this.answered && this.hosted && !this.server)
+      return (this.output.textContent || this.line) + ' · If you turn on live AI, OpenCompanion receives your question and scene context.';
+    return this.output.textContent || this.line;
   }
   extend(base: PanelContent) {
     if (this.keyboard.active) return this.keyboard.content(profiles[this.selected].name);
@@ -1838,15 +1532,10 @@ export class Harbour {
     return this.xr.content(
       base,
       this.title,
-      this.sync.locked ? this.actions : [...actions, ...tabs
+      [...actions, ...tabs
         .filter(tab => !this.actions.some(item => item.id === 'tab:' + tab))
         .map(tab => action('tab:' + tab, tab))],
-      this.reviewing ? this.line : this.tab === 'Uncloud' ? this.output.textContent || this.line :
-      this.tab !== 'Talk' || this.duet
-        ? this.previousLine || this.line
-        : (this.provider || this.hosted && !this.server) && !this.answered
-          ? this.line
-          : this.output.textContent || this.line
+      this.xrCaption()
     );
   }
   press(id: string) {
@@ -1864,7 +1553,6 @@ export class Harbour {
     this.endReview();
     this.dismissSetup();
     this.disconnectProvider();
-    this.sync.dispose();
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.leaveDuet();
     this.sending?.abort();
@@ -1876,6 +1564,7 @@ export class Harbour {
     this.poster.dispose();
     this.actors.dispose();
     this.root.removeFromParent();
+    this.guide.dispose();
     this.card.remove();
   }
 }

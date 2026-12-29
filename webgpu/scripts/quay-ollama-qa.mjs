@@ -44,5 +44,5 @@ for (const provider of providers) {
   }
 }
 const total = providers.length * residents.length;
-console.log(passed + '/' + total + ' local replies. Browser permissions and account sync are separate checks.');
+console.log(passed + '/' + total + ' local replies. Check browser permissions separately.');
 assert.equal(passed, total);

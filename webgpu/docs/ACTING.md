@@ -1,6 +1,6 @@
 # Scenes: how people act out a story
 
-This guide covers authored sequences and their branching endings. The [tour access preview](../../docs/app-stories.md) lets a visitor compare a fictional prompt at an app stop. [Lantern Quay](HARBOUR.md) uses a separate cast with optional model replies and [cross-device saves](../../docs/lantern-quay-memory.md). See [the host integration](../../docs/agent-worlds.md) before adding live dialogue to another world.
+This guide covers authored sequences and their branching endings. The [tour access preview](../../docs/app-stories.md) lets a visitor compare a fictional prompt at an app stop. [Lantern Quay](HARBOUR.md) uses a separate cast with [optional model replies](VISITOR-AI.md) and browser-local story choices. See [the host integration](../../docs/agent-worlds.md) before adding live dialogue to another world.
 
 A scene is half a minute to a minute of theatre in a home or an office. Somebody comes in, sits down, takes a thing in the hand, shows it, disagrees and hands it on. Then the visitor decides how it ends. Scenes come out of the lives in `content/lives`: the people, their work and what is unsettled between them are written there. Most scenes show one app and what good came of it, some show none.
 

@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { HANDOFF_SECONDS, HarbourLife, residents, type Place } from '@opencompanion/harbour';
+import { HANDOFF_SECONDS, residents, type Place } from '@opencompanion/harbour';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Group, Vector3 } from 'three/webgpu';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { HomeSession } from '../src/app/HomeSession';
 import { Residents } from '../src/harbour/Residents';
 import { planFor, progress } from '../src/harbour/plans';
-import { blankCheckpoint, QuayStorage } from '../src/harbour/checkpoint';
+import { VillageLife } from '../src/harbour/villageLife';
+import { quayStorage } from './quayStorage';
 import { view, type District } from '../src/harbour/layout';
 import { waterfront } from '../src/harbour/waterfront';
 import { Site } from '../src/navigation/Site';
@@ -45,12 +46,7 @@ afterEach(() => {
 
 it.each(['village', 'city'] as const)('plays and remembers the five exchanges on the %s waterfront', async (mode: District) => {
   localCast();
-  const storage = new Map<string, string>();
-  vi.stubGlobal('localStorage', {
-    getItem: (key: string) => storage.get(key) ?? null,
-    setItem: (key: string, value: string) => storage.set(key, value),
-    removeItem: (key: string) => storage.delete(key),
-  });
+  vi.stubGlobal('localStorage', quayStorage());
   const plan = waterfront(mode, 2), site = new Site(plan, createGround(plan.ground));
   site.ways.prepare();
   const viewer = new Vector3(), unpick = vi.fn(), report = vi.fn();
@@ -112,7 +108,7 @@ it.each(['village', 'city'] as const)('plays and remembers the five exchanges on
       expect(actors.choose(answer)).not.toBe('');
       expect(actors.choose(answer)).toBe('');
       expect(actors.life.story().step).toBe(step + 1);
-      expect(new HarbourLife().story()).toEqual(actors.life.story());
+      expect(new VillageLife().story()).toEqual(actors.life.story());
 
       if (step === 0) {
         const hugo = actors.people.get('hugo')!;
@@ -127,14 +123,14 @@ it.each(['village', 'city'] as const)('plays and remembers the five exchanges on
         expect(hugo.place).toBe('studio');
         expect(news()?.text).toContain(answer ? 'paper sleeves' : 'coat sleeves');
         expect(report).toHaveBeenCalledWith('rose', expect.stringContaining('Hugo, '));
-        expect(new HarbourLife().memories('hugo')).toContainEqual(news());
+        expect(new VillageLife().memories('hugo')).toContainEqual(news());
       }
     }
     expect(actors.life.story()).toMatchObject({ choices: [], title: answer ? 'The late bulletin' : 'The bell on time' });
     actors.start();
     expect(actors.exchange).toBeUndefined();
     actors.life.restartStory();
-    expect(new HarbourLife().story()).toMatchObject({ step: 0, place: 'studio' });
+    expect(new VillageLife().story()).toMatchObject({ step: 0, place: 'studio' });
     expect(actors.life.memories('liv').filter(m => m.kind === 'choice')).toHaveLength(5);
     visit('studio');
     actors.start();
@@ -148,7 +144,7 @@ it.each(['village', 'city'] as const)('plays and remembers the five exchanges on
 
 it.each(['village', 'city'] as const)('walks six pairs to the bench and earns progress only after the handoff in %s', async mode => {
   localCast();
-  const storage = new QuayStorage(blankCheckpoint(), () => {});
+  const storage = quayStorage();
   const plan = waterfront(mode, 2), site = new Site(plan, createGround(plan.ground));
   site.ways.prepare();
   const viewer = new Vector3(), room = new Group();
@@ -187,13 +183,12 @@ it.each(['village', 'city'] as const)('walks six pairs to the bench and earns pr
       expect(progress(actors.life, id)).toBe(1);
       expect(actors.life.story().step).toBe(0);
     }
-    const saved = storage.snapshot();
     actors.arrange('rose');
-    actors.resume(new QuayStorage(blankCheckpoint(), () => {}));
+    actors.resume(quayStorage());
     expect(actors.work).toBeUndefined();
     expect(actors.result).toBeUndefined();
     expect(progress(actors.life, 'rose')).toBe(0);
-    actors.resume(new QuayStorage(saved, () => {}));
+    actors.resume(storage);
     for (const id of residents) expect(planFor(actors.life, id).count).toBe(1);
   } finally {
     actors.dispose();

@@ -1,6 +1,7 @@
 // Run a real walkthrough against a local dev server or built preview.
 // pnpm exec node scripts/harbour-qa.mjs http://127.0.0.1:5199/tour city phone
 import './help.mjs';
+import { quayControls } from './quay-controls.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -29,24 +30,43 @@ page.on('response', (res) => {
 const shot = async (name) => {
   if (pictures) await page.screenshot({ path: join(pictures, district + '-' + device + '-' + name + '.jpg'), quality: 94 });
 };
-const overlay = page.locator('.quay');
-const btn = (id) => overlay.locator('[data-act="' + id + '"]');
-const use = async (locator) => {
-  if (touch) await locator.tap();
-  else await locator.click();
-};
-const press = async (id) => use(btn(id));
-const expand = async () => {
-  if (await overlay.evaluate((n) => n.classList.contains('compact'))) await press('toggle');
-};
-const ready = async () => {
-  await page.waitForSelector('html[data-live] .quay', { timeout: 100000 });
+const { panel: overlay, button: btn, activate: use, press, expand, skip, checkPrivacy } = quayControls(page, touch);
+const ready = async (firstVisit = false) => {
+  await overlay.waitFor({ state: 'attached', timeout: 100000 });
+  if (firstVisit) {
+    await skip.waitFor();
+    await shot('guide');
+    await use(skip);
+    await skip.waitFor({ state: 'hidden' });
+  }
+  assert(!(await skip.isVisible()), 'Guide reappeared without a request');
   await page.waitForTimeout(2900);
 };
 try {
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
-  await ready();
+  await ready(true);
   await shot('arrival');
+  const guide = page.locator('dialog.quay-guide');
+  const step = async (action, expected) => {
+    await use(page.locator('[data-act="guide:' + action + '"]'));
+    assert.equal(await guide.getAttribute('data-step'), expected);
+    assert(await guide.evaluate(el =>
+      el.scrollWidth <= el.clientWidth && el.contains(document.activeElement)), 'Keep guide content and focus inside the sheet');
+  };
+  await press('guide');
+  await step('festival', 'festival');
+  await shot('invitation');
+  await step('back', 'welcome');
+  await step('people', 'people');
+  assert.equal(await guide.locator('.guide-person').count(), 6);
+  await shot('neighbours');
+  await step('back', 'welcome');
+  await step('walk', 'walk');
+  await use(guide.locator('[data-act="guide:start:walk"]'));
+  assert.equal(await btn('toggle').getAttribute('aria-expanded'), 'false');
+  await press('guide');
+  await page.keyboard.press('Escape');
+  await guide.waitFor({ state: 'detached' });
   if (touch) {
     await page.locator('.nav-stick').waitFor({ state: 'visible' });
     // Body centre of the visitor's left-hand companion at the studio landing.
@@ -56,6 +76,7 @@ try {
     await press('tab:Story');
   }
   await expand();
+  await press('tab:Story');
   await press('start');
   await page.waitForFunction(() => document.querySelector('.quay progress').value > 0.26, null, { timeout: 40000 });
   await shot('exchange');
@@ -85,24 +106,24 @@ try {
     }), 'Rose’s answer should be visible without a swipe');
     return overlay.locator('.quay-output').innerText();
   };
-  await send('Remember that I repair the lighthouse lenses before sunrise.');
-  const reply = await send('Which job did I tell you about?');
+  const visitor = 'I repair the lighthouse lenses before sunrise.';
+  await send(visitor);
+  const reply = await send('What can we see from the lighthouse?');
   if (touch && process.env.QUAY_CHAT !== '1') await send('I was on the far side of the harbour when we met, ' +
     'watching the last of the boats unload their catch at the market and the families at the pier light their lanterns. ' +
-    'It was nearly dark when we finished talking. Can you remind me what I said I do before sunrise?');
+    'It was nearly dark when we finished talking. What would you film on the pier before sunrise?');
   console.log(reply);
   if (process.env.QUAY_CHAT === '1') assert.match(reply, /Local AI/);
   await shot('reply');
+  await checkPrivacy(visitor);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await ready();
   await expand();
   assert.match(await overlay.innerText(), /2 \/ 5/);
   await press('tab:People');
   await press('select:rose');
-  await press('tab:Memory');
-  const note = overlay.locator('article').filter({ hasText: 'I repair the lighthouse lenses before sunrise.' }).last();
-  await use(note.locator('[data-act^="forget:"]'));
-  assert.doesNotMatch(await overlay.innerText(), /I repair the lighthouse lenses/);
+  await checkPrivacy(visitor);
+  assert(!(await overlay.innerText()).includes(visitor));
   await press('tab:Places');
   for (const id of ['pier', 'inside', 'go:market', 'go:screen', 'go:yard']) {
     await press(id);

@@ -1,54 +1,57 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { residents } from '@opencompanion/harbour';
+import { HarbourLife, residents } from '@opencompanion/harbour';
 import { activity, presets, ResidentVoice } from '../src/harbour/voices';
+import { quayStorage } from './quayStorage';
 import { VillageLife } from '../src/harbour/villageLife';
 
 afterEach(() => vi.unstubAllGlobals());
 
-function notebook() {
-  const rows = new Map<string, string>();
-  return {
-    get length() { return rows.size; },
-    key: (index: number) => Array.from(rows.keys())[index] ?? null,
-    clear: () => rows.clear(),
-    setItem: vi.fn((key: string, value: string) => { rows.set(key, value); }),
-    getItem: (key: string) => rows.get(key) ?? null,
-    removeItem: vi.fn((key: string) => { rows.delete(key); }),
-  };
-}
+it('never opens, overwrites or removes legacy personal data, even when game progress is reset', async () => {
+  const storage = quayStorage(), time = Date.UTC(2026, 9, 1, 12);
+  const legacy = 'opencompanion.lantern-quay.life.v1';
+  const game = 'lantern-quay:game:1';
+  // Produce a valid notebook with the unmodified SDK, as an earlier build did.
+  const old = new HarbourLife(storage, time);
+  for (const id of residents) {
+    old.remember(id, 'Skiff-' + id);
+    old.recordTurn(id, 'What did I name it?', 'Skiff-' + id);
+  }
+  const before = storage.getItem(legacy);
+  expect(before).toContain('Skiff-rose');
+  storage.getItem.mockClear();
+  storage.setItem.mockClear();
 
-it('keeps six separate notebooks through visits, edits, deletion and a new day', () => {
-  const storage = notebook(), time = Date.now();
-  const a = new VillageLife(storage, time);
+  const life = new VillageLife(storage, time);
   for (const id of residents) {
-    a.recordTurn(id, 'My boat is called Skiff-' + id, 'Noted.');
-    a.remember(id, 'Skiff-' + id);
-    a.recordTurn(id, 'What did I name it?', 'Skiff-' + id);
+    life.remember(id, 'Shell-' + id);
+    life.recordTurn(id, 'Where?', 'Shell-' + id);
+    const answer = await life.chat(id, 'Can you see the Shell-' + id + '?', { hour: 8 });
+    expect(answer.text).not.toContain('Skiff-');
+    expect(life.recordMilestone(id, 'We checked the film.')).toBe(true);
   }
-  const b = new VillageLife(storage, time + 86400000);
+  const later = new VillageLife(storage, time + 86400000);
   for (const id of residents) {
-    const rows = b.memories(id);
-    expect(rows.filter(r => r.kind === 'note').map(r => r.text)).toEqual(['Skiff-' + id]);
-    b.correct(id, rows.find(r => r.kind === 'note')!.id, 'Second-' + id);
-    expect(JSON.stringify(b.memories(id))).not.toContain('Skiff-');
+    const rows = later.memories(id);
+    expect(rows.some(row => row.kind === 'note' || row.kind === 'conversation')).toBe(false);
+    expect(rows.some(row => row.kind === 'private' && row.text === 'We checked the film.')).toBe(true);
   }
-  const c = new VillageLife(storage, time + 86400000);
-  for (const id of residents) {
-    const note = c.memories(id).find(r => r.kind === 'note')!;
-    expect(note.text).toBe('Second-' + id);
-    c.forget(id, note.id);
+  later.reset();
+  expect(storage.getItem.mock.calls.every(([key]) => key === game)).toBe(true);
+  for (const [key, text] of storage.setItem.mock.calls) {
+    expect(key).toBe(game);
+    expect(text).not.toMatch(/Skiff-|Shell-/);
   }
-  const d = new VillageLife(storage, time + 86400000);
-  for (const id of residents) expect(d.memories(id).some(r => r.kind === 'note')).toBe(false);
+  expect(storage.removeItem.mock.calls).toEqual([[game]]);
+  expect(storage.getItem(legacy)).toBe(before);
 });
 
 it('reports a failed save or erasure instead of claiming it persisted', () => {
-  const storage = notebook();
+  const storage = quayStorage();
   const life = new VillageLife(storage);
   storage.setItem.mockImplementationOnce(() => { throw Error('quota exceeded'); });
-  life.remember('rose', 'A rose');
+  life.recordMilestone('rose', 'Checked the reel.');
   expect(life.temporary).toBe(true);
-  life.remember('liv', 'A shell');
+  life.recordMilestone('liv', 'Set up the microphone.');
   expect(life.temporary).toBe(false);
   storage.removeItem.mockImplementationOnce(() => { throw Error('blocked'); });
   life.reset();

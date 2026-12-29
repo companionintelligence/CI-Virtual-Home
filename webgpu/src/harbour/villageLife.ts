@@ -1,11 +1,11 @@
 import { HarbourLife, converse, type Resident, type Memory, type DialogueOptions } from '@opencompanion/harbour';
 import { type Festival, type Stop } from './festival';
-import { QuayStorage, relationshipKey } from './checkpoint';
 import { personas } from './personas';
 import { planAnswer, planFor } from './plans';
 
 export const visits = {
   nell: {
+    setup: 'Nell used a DIY Stick to install Companion Hub on the bakery’s spare PC. The family recipes now live there.',
     welcome: 'One tray left. Have a taste while it’s hot. Would you take a lemon bun on a crossing?',
     stop: 'bakery',
     name: 'Last Crumb',
@@ -15,10 +15,11 @@ export const visits = {
     answer: 'Lemon buns for the crew. Oat cakes travel better, but a warm bun makes the whole cabin smell like home.',
     why: 'On my first night here I missed supper. Hugo waited on the pier with a bowl of soup and two spoons.',
     topic: /\b(bak(?:e|ed|ing)|buns?|oat cakes?|tray|supper|lemon)\b/i,
-    product: 'Memory',
-    url: 'https://ci.computer/memory',
+    product: 'DIY Stick',
+    url: 'https://ci.computer/store/p/server-on-a-stick',
   },
   rose: {
+    setup: 'Rose keeps the family album on Companion Hub. She wants just one still for the festival poster.',
     welcome: 'Look at the hook on the left. Same hook, same tide mark. Now watch the brass case.',
     stop: 'studio',
     name: 'Film studio',
@@ -32,6 +33,7 @@ export const visits = {
     url: 'https://ci.computer/scan',
   },
   felix: {
+    setup: 'The repair log lives on the workshop’s Companion Core. Felix can share a ticket and leave the family letter sealed.',
     welcome: 'Two notes on the bench. The one with the oil stain is ours to read. Want a look?',
     stop: 'shed',
     name: 'The Blue Oar',
@@ -41,10 +43,11 @@ export const visits = {
     answer: 'The repair ticket is ours to read. I’d leave Nell’s letter sealed. Even the steam from my kettle makes me nervous.',
     why: 'Rose taught me to look for the stamp on the back of a picture. Sometimes you can find its owner that way.',
     topic: /\b(letter|sealed|repair|ticket|envelope|papers?|public note)\b/i,
-    product: 'Memory',
-    url: 'https://ci.computer/memory',
+    product: 'Core',
+    url: 'https://ci.computer/core',
   },
   hugo: {
+    setup: 'Hugo stages the greenhouse in OpenCompanion to try the lights before the audience arrives.',
     welcome: 'I’ve grown two lights under glass. Which one catches your eye from the water?',
     stop: 'garden',
     name: 'Glass Garden',
@@ -58,6 +61,7 @@ export const visits = {
     url: 'https://opencompanion.org/?gallery=scenes',
   },
   nadia: {
+    setup: 'Nadia checks the pier in Companion Compass before she sends anyone down the steps.',
     welcome: 'The tide just took another step. Walk the route with me once before we announce it.',
     stop: 'charts',
     name: 'Tide & Sound',
@@ -71,6 +75,7 @@ export const visits = {
     url: 'https://ci.computer/compass',
   },
   liv: {
+    setup: 'Liv keeps the raw recordings on her Hub. She wants a ten-second cue for the ferry.',
     welcome: 'Ten seconds. One microphone. Want to hear how the children did on their first take?',
     stop: 'yard',
     name: 'Broadcast yard',
@@ -86,6 +91,7 @@ export const visits = {
 } as const satisfies Record<
   Resident,
   {
+    setup: string;
     welcome: string;
     stop: Stop;
     name: string;
@@ -118,13 +124,13 @@ export function briefing(id: Resident, trail?: Festival) {
 }
 
 // These two buttons give directions and identify a document the visitor
-// may read. Keep the answer fixed before a request or a notebook write.
+// may read. Keep the answer fixed before a request or a model call.
 export function isWorkFact(id: Resident, text: string) {
   return (id === 'nadia' || id === 'felix') && text.trim() === visits[id].question;
 }
 
 // The work starter also works outside a visit. At a workplace, accept the same question
-// in the visitor's own words. Leave personal memories and attributed news to the SDK.
+// in the visitor's own words. Leave attributed news to the SDK.
 function written(id: Resident, text: string, trail?: Festival, venue?: string) {
   const visit = visits[id];
   if (text === visit.question) return visit.answer;
@@ -152,9 +158,15 @@ function browserStorage() {
   try { return globalThis.localStorage ?? null; } catch { return null; }
 }
 
-// The SDK can continue in memory when the browser refuses a write. Track that
-// condition without changing its storage layout or probing with extra writes.
-function notebook(storage: Storage | null) {
+// Refuse requests for personal recall locally, including the SDK's note starters.
+export function isNotebookQuestion(text: string) {
+  return /^(?:please\s+)?(?:remember\b|my name is\b|call me\b|i prefer\b)|\b(?:remember|memor(?:y|ies)|my name|last time|last visit|what did i|told you)\b/i.test(text.trim().replace(/\s+/g, ' '));
+}
+
+// Use a dedicated game slot. Never open an older SDK notebook, which may
+// contain private chats. Festival branches and workplace endings are separate.
+const key = 'lantern-quay:game:1';
+function gameSlot(storage: Storage | null) {
   const state = { temporary: !storage };
   if (!storage) return { state, store: null };
   function access<T>(op: () => T) {
@@ -168,93 +180,60 @@ function notebook(storage: Storage | null) {
     }
   }
   const store: Storage = {
-    get length() { return storage!.length; },
-    key: i => storage.key(i),
-    getItem: key => access(() => storage.getItem(key)),
-    setItem: (key, text) => access(() => storage.setItem(key, text)),
-    removeItem: key => access(() => storage.removeItem(key)),
-    clear: () => { throw Error('Only individual harbour records can be removed'); },
+    get length() { return storage.getItem(key) === null ? 0 : 1; },
+    key: i => i === 0 ? key : null,
+    getItem: () => access(() => storage.getItem(key)),
+    setItem: (_, text) => access(() => storage.setItem(key, text)),
+    removeItem: () => access(() => storage.removeItem(key)),
+    clear: () => access(() => storage.removeItem(key)),
   };
   return { state, store };
 }
 
-// Use the SDK's normal turn, consent, memory and cancellation path. One
-// temporary recollection supplies the scene to this resident alone. Never
-// write authored context into the personal notebook, gossip or storage.
 export class VillageLife extends HarbourLife {
   private readonly persistence: { temporary: boolean };
-  private readonly scores: Partial<Record<Resident, number>> = {};
-  private readonly records: Storage | null;
   constructor(storage: Storage | null = browserStorage(), now?: number) {
-    const { state, store } = notebook(storage);
+    const { state, store } = gameSlot(storage);
     super(store, now);
     this.persistence = state;
-    this.records = storage;
-    try {
-      const saved = JSON.parse(storage?.getItem(relationshipKey) ?? '{}');
-      for (const resident of Object.keys(visits) as Resident[]) {
-        const score = saved?.[resident];
-        if (Number.isInteger(score) && score > 0 && score <= 9999) this.scores[resident] = score;
-      }
-    } catch { state.temporary = true; }
-  }
-  relationship(id: Resident) {
-    const count = this.scores[id] ?? 0;
-    return count >= 10 ? 'Trusted friend' : count >= 5 ? 'Friend' : count >= 2 ? 'Familiar face' :
-      count ? 'Just met' : 'New acquaintance';
-  }
-  connectWith(id: Resident) {
-    this.scores[id] = Math.min(9999, 1 + (this.scores[id] ?? 0));
-    try {
-      if (this.records instanceof QuayStorage) this.records.connectWith(id);
-      else this.records?.setItem(relationshipKey, JSON.stringify(this.scores));
-    } catch { this.persistence.temporary = true; }
-  }
-  override reset() {
-    super.reset();
-    for (const resident of Object.keys(visits) as Resident[]) delete this.scores[resident];
-    try { this.records?.removeItem(relationshipKey); } catch { this.persistence.temporary = true; }
   }
   get temporary() {
     return this.persistence.temporary;
   }
-  override forget(id: Resident, memoryId: string) {
-    // A visitor can save a note after first mentioning a detail in chat.
-    // The SDK clears later turns. Also clear earlier ones for the same resident
-    // so a correction or deletion cannot be undone by the next chat prompt.
-    const rows = super.memories(id);
-    const note = rows.find(row => row.id === memoryId)?.kind === 'note';
-    super.forget(id, memoryId);
-    if (note) {
-      const oldest = rows.findLast(row => row.kind === 'conversation');
-      if (oldest) super.forget(id, oldest.id);
-    }
-  }
+  // converse() calls these hooks after an answer. Only authored game
+  // milestones, character events and branch choices belong in this world.
+  override remember(_id: Resident, _text: string) {}
+  override recordTurn(_id: Resident, _question: string, _reply: string) {}
   private active?: { id: Resident; fact: Memory };
   override memories(id: Resident): Memory[] {
     const saved = super.memories(id);
-    return this.active?.id === id ? [this.active.fact, ...saved] : saved;
+    if (this.active?.id !== id) return saved;
+    // Both SDK transports build their context synchronously. Only public
+    // character events may accompany the scene, including on the local bridge.
+    const events = saved.filter(row => row.kind === 'gossip' || row.kind === 'witness' || row.kind === 'choice');
+    return [this.active.fact, ...events];
   }
   chat(id: Resident, text: string, options: DialogueOptions, trail?: Festival, venue?: string) {
+    if (isNotebookQuestion(text)) {
+      options.signal?.throwIfAborted();
+      return Promise.resolve({ source: 'local' as const, text: 'I don’t save personal notes or chats. Shall we get back to the festival?' });
+    }
     const asksAboutPlan = /^(?:what are your plans(?: for today)?|what are you planning|who are you working with)[?!.]*$/i.test(text.trim());
     const answer = (isWorkFact(id, text) || (!options.hosted && !options.endpoint)) &&
       (asksAboutPlan ? planAnswer(this, id) : written(id, text.trim(), trail, venue));
     if (answer) {
       options.signal?.throwIfAborted();
-      this.recordTurn(id, text, answer);
       return Promise.resolve({ source: 'local' as const, text: answer });
     }
     const here = venue ? 'Meeting the visitor now at ' + venue + '. ' : '';
-    const bond = this.scores[id] ? ' Visitor: ' + this.relationship(id) + '.' : '';
-    // Supply only the authored request. The stored milestone and partner's
-    // notebook are private and never go in another resident's prompt.
+    // Send the authored scene, never the text of an earlier conversation.
     const plan = asksAboutPlan ? planFor(this, id) : undefined;
     const context = plan && !plan.done ? 'Next request: “' + plan.step[0] + '” ' : '';
-    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: context + here + briefing(id, trail) + bond } };
+    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: context + here + briefing(id, trail) } };
     this.active = turn;
     try {
       // The SDK builds its two prompts synchronously. Drop the temporary fact
-      // before yielding so even a notebook opened during a request is clean.
+      // before yielding so it cannot appear in later turns.
       return converse(this, id, text, options);
     } finally {
       if (this.active === turn) this.active = undefined;

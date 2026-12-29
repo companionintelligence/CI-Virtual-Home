@@ -7,6 +7,7 @@ import { mayCompare } from '../data/pairs.ts';
 import { homeById } from '../data/homes.ts';
 import { actOf } from '../data/acts.ts';
 import { links } from '../data/links.ts';
+import { claim } from '../data/claims.ts';
 import { listed } from '../render.ts';
 import { pages, tagsOf, wordsOf } from './pages.ts';
 
@@ -43,11 +44,32 @@ test('the four stops, the start of the story and the other harbour work without 
   for(const entrance of ['festival','festival-bakery','festival-garden','festival-charts','festival-shed'])
     expect(jumps).toContain('./tour?harbour=village#'+entrance);
   expect(jumps).toContain('./tour?harbour=city');
-  expect(jumps).toContain('./tour?harbour=village#sync');
+  expect(jumps).not.toContain('./tour?harbour=village#sync');
   expect(festival).toHaveLength(8);
   const words=wordsOf(main);
   for(const host of new Set(festival.map(chapter=>chapter.host))) expect(words.toLowerCase()).toContain(host);
-  for(const product of [links.memory,links.hub,links.scan,links.compass,'https://opencompanion.org/?gallery=scenes'])expect(jumps).toContain(product);
+});
+
+test('the first invitation leads to the guide, with the festival still one click away', () => {
+  const hero = main.split('</section>')[0]!;
+  expect(hrefs(hero).slice(0, 2)).toEqual(['./tour?harbour=village', './tour?harbour=village#festival']);
+  expect(wordsOf(hero)).toContain('Guide');
+  expect(wordsOf(main)).not.toMatch(/Companion Memory|Continue with Memory|resident’s Memories|\bSync\b/);
+  expect(hrefs(page)).not.toContain(links.memory);
+  expect(wordsOf(page)).not.toContain(claim('memory-optin'));
+  expect(wordsOf(page)).toContain(claim('core-size'));
+});
+
+test('the hardware and Hub examples go straight to the relevant task, with XR instructions', () => {
+  const tools = main.slice(main.indexOf('class="quay-tools ')).split('</section>')[0]!;
+  const rows = tools.match(/<li>[\s\S]*?<\/li>/g)!;
+  expect(rows.map(hrefs)).toEqual([
+    [links.core, './tour?harbour=village#uncloud-felix'],
+    [links.hub, './tour?harbour=village#uncloud-rose'],
+    [links.stick, './tour?harbour=village#uncloud-nell'],
+  ]);
+  for (const label of ['Companion Core', 'Companion Hub', 'DIY Stick', 'More', 'Enter VR', 'View in AR'])
+    expect(wordsOf(tools)).toContain(label);
 });
 
 test('the neighbouring families and teams lead to their own rooms', () => {
@@ -64,7 +86,8 @@ test('the six residents have direct, opt-in work visits',()=>{
   const links=hrefs(main);
   for(const host of new Set(festival.map(chapter=>chapter.host)))
     expect(links).toContain('./tour?harbour=village#meet-'+host);
-  expect(wordsOf(main)).toContain('Use live AI');
+  for (const label of ['Voice & AI', 'Choose my AI', 'Use live AI', 'previous chats'])
+    expect(wordsOf(main)).toContain(label);
 });
 
 test('each cast introduction matches its voice, portrait and workplace',()=>{

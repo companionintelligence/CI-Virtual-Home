@@ -2,6 +2,7 @@
 // Uses the real loopback pairing page and disposable browser profiles. Homes and
 // Ollama are intercepted. No accounts, installed models or remote hosts needed.
 import './help.mjs';
+import { quayControls } from './quay-controls.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { realpath } from 'node:fs/promises';
@@ -17,7 +18,7 @@ const homes = 'https://homes.ci.computer';
 const local = 'http://127.0.0.1:41886';
 const endpoint = 'http://127.0.0.1:11434/api/chat';
 const model = 'gemma3:1b';
-const secret = 'Private guest note 4136';
+const secret = 'I brought a green sailboat named Sea-Wren-4136.';
 const first = 'Give the fictional festival a name.';
 const reply = 'The evening of the silver gull.';
 const second = 'Suggest a colour for the festival banner.';
@@ -81,7 +82,7 @@ async function walk(browser, stop) {
     ]);
     assert.match(data.messages[0].content, /Rose/);
     for (const word of [secret, reply, 'Hub snapshot', ...(question === second ? [first] : [])])
-      assert(!JSON.stringify(data).includes(word), 'Previous chat, notes or lookup shared with Ollama');
+      assert(!JSON.stringify(data).includes(word), 'Previous chat or lookup shared with Ollama');
   };
   try {
     await helper.goto(local);
@@ -91,23 +92,19 @@ async function walk(browser, stop) {
       helper.getByText(stop ? 'Open village' : 'Open port', { exact: true }).click(),
     ]);
     await page.waitForURL(url => url.origin === homes && url.searchParams.get('harbour') === district);
-    const panel = page.locator('html[data-live] .quay');
+    const { panel, button, press, reveal, ready, checkPrivacy } = quayControls(page);
     const output = panel.locator('.quay-output');
-    const button = id => panel.locator('[data-act="' + id + '"]').first();
-    const press = id => button(id).click();
     const send = async text => {
-      await panel.locator('input[aria-label="Speak or leave a memory"]').fill(text);
+      await panel.locator('input[aria-label="Talk to a neighbour"]').fill(text);
       await panel.locator('form:not(.quay-provider) button').click();
     };
     const storage = target => target.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
-    await panel.waitFor({ timeout: 120000 });
-    if (await panel.evaluate(el => el.classList.contains('compact'))) await press('toggle');
+    await ready(120000);
     await press('tab:People');
     await press('select:rose');
-    await press('tab:Memory');
     await send(secret);
-    assert((await storage(page)).includes(secret));
-    await press('tab:Talk');
+    await output.filter({ hasText: 'Written reply' }).waitFor();
+    await checkPrivacy(secret);
     await press('tab:Provider');
     const pair = panel.getByRole('button', { name: 'Pair local Ollama' });
     await pair.waitFor();
@@ -115,10 +112,8 @@ async function walk(browser, stop) {
     await helper.getByRole('status').filter({ hasText: 'Waiting' }).waitFor();
     await pair.click();
     await helper.getByRole('status').filter({ hasText: 'Paired with Lantern Quay' }).waitFor();
-    await button('provider-off').waitFor();
+    await reveal('provider-off');
     assert.equal(await button('server').count(), 0);
-    await send('What did I tell you last time?');
-    await output.filter({ hasText: secret }).waitFor();
     assert.equal(calls.length, 0);
     assert.deepEqual(errors, []);
 
@@ -139,23 +134,20 @@ async function walk(browser, stop) {
     await press('tab:Talk');
 
     // Revoke while the model is still working. The stale answer must not
-    // replace the last completed conversation or reach the guest notebook.
+    // appear on the page or reach browser storage.
     expected = second;
     await Promise.all([helper.waitForRequest(r => r.url() === endpoint && r.method() === 'POST'), send(second)]);
     if (stop) await helper.getByText('Stop sharing', { exact: true }).click();
     else await press('provider-off');
-    await button('tab:Provider').waitFor();
+    await reveal('tab:Provider');
     await helper.getByRole('status').filter({ hasText: 'Sharing stopped' }).waitFor();
     release.resolve();
     verify(second);
-    await press('read-last');
-    await output.filter({ hasText: reply }).waitFor();
     await send('Which flag should I choose?');
-    await button('read-last').waitFor();
+    await output.filter({ hasText: 'Written reply' }).waitFor();
     assert.equal(calls.length, 2);
     assert.equal(await button('provider-off').count(), 0);
-    const saved = await storage(page);
-    for (const word of [late, second, model, endpoint]) assert(!saved.includes(word), 'Cancelled turn or connection saved');
+    await checkPrivacy(secret, first, second, reply, late, model, endpoint);
     assert(!(await panel.innerText()).includes(late));
     assert.equal(await storage(helper), '[{},{}]');
     assert.deepEqual(errors, []);

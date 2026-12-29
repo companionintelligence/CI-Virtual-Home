@@ -39,17 +39,17 @@ it('sends once, rejects hidden keys, drops a cancelled draft and supports correc
 it('requires reading the current XR preview and invalidates the previous action', () => {
   const panel = new QuayPanel(), send = vi.fn();
   const render = (n: number) => panel.content({ title: '', rows: [] }, 'Review',
-    [{ id: 'recap-send:' + n, label: 'Send once' }], 'Read this ' + 'a'.repeat(176) + ' ' + n);
+    [{ id: 'hub-allow:' + n, label: 'Allow once' }], 'Read this ' + 'a'.repeat(176) + ' ' + n);
   let view = render(1);
   for (let i = 0; i < 8 && view.rows[0].items[0].id === 'quay:read'; i++) {
-    panel.press('quay:act:recap-send:1', send);
+    panel.press('quay:act:hub-allow:1', send);
     expect(send).not.toHaveBeenCalled();
     panel.press('quay:read', send);
     view = render(1);
   }
-  panel.press('quay:act:recap-send:1', send);
+  panel.press('quay:act:hub-allow:1', send);
   render(2);
-  panel.press('quay:act:recap-send:1', send);
-  panel.press('quay:act:recap-send:2', send);
-  expect(send.mock.calls).toEqual([['recap-send:1']]);
+  panel.press('quay:act:hub-allow:1', send);
+  panel.press('quay:act:hub-allow:2', send);
+  expect(send.mock.calls).toEqual([['hub-allow:1']]);
 });

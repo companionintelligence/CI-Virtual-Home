@@ -4,6 +4,7 @@
 // All browser requests are intercepted. The profiles and the credentials are disposable fixtures.
 // Set QUAY_PROVIDER_SCREENSHOTS to a folder for optional pre-connection screenshots.
 import './help.mjs';
+import { quayControls } from './quay-controls.mjs';
 import assert from 'node:assert/strict';
 import { realpath } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
@@ -20,9 +21,11 @@ const { module: { jobs, draftPrompt } } = await runnerImport('./src/harbour/uncl
 const homes = 'https://homes.ci.computer';
 const token = 'fake-gateway-token-for-qa';
 const model = 'fictional-model:qa';
-const secret = 'Guest note 80309';
+const secret = 'I brought a boat named Quay-80309.';
 const chat = 'A little movie under the stars.';
 const question = 'Tell me something about tonight.';
+const followUp = 'Tell me more.';
+const followUpReply = 'One more detail about the night sky.';
 const sample = 'Draft for the fixture.';
 const providerError = 'Private gateway error 738';
 const headers = {
@@ -81,19 +84,19 @@ async function walk(browser, phone) {
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   page.setDefaultTimeout(software ? 90000 : 30000);
-  const panel = page.locator('html[data-live] .quay');
+  // A tab left open across the upgrade must not attempt an account restore.
+  // The route guard above rejects any such request, including a preflight.
+  await page.addInitScript(() => {
+    sessionStorage.setItem('lantern-quay:tab:1', JSON.stringify({
+      origin: 'https://memory.example.test', token: 'x'.repeat(43), expiresAt: Date.now() + 600000,
+    }));
+  });
+  const { panel, button, activate: click, reveal, press, ready, skip, checkPrivacy } = quayControls(page, phone);
   const output = panel.locator('.quay-output');
   const picture = async name => {
     if (process.env.QUAY_PROVIDER_SCREENSHOTS) await page.screenshot({
       path: resolve(process.env.QUAY_PROVIDER_SCREENSHOTS, [name, device, useWebKit ? 'webkit' : 'chromium'].join('-') + '.png'),
     });
-  };
-  const button = id => panel.locator('[data-act="' + id + '"]').first();
-  const click = control => phone ? control.tap() : control.click();
-  const press = id => click(button(id));
-  const ready = async () => {
-    await panel.waitFor({ timeout: 180000 });
-    if (await panel.evaluate(el => el.classList.contains('compact'))) await press('toggle');
   };
   const fits = async () => {
     assert(await panel.evaluate(el =>
@@ -101,15 +104,13 @@ async function walk(browser, phone) {
     ), 'Panel overflows on ' + device);
   };
   const send = async text => {
-    await panel.locator('input[aria-label="Speak or leave a memory"]').fill(text);
+    await panel.locator('input[aria-label="Talk to a neighbour"]').fill(text);
     await click(panel.locator('form:not(.quay-provider) button'));
   };
-  const inspectStorage = async () => {
-    const data = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
-    for (const forbidden of [sample, token, model, endpoint, providerError, 'Draft one line'])
-      assert(!data.includes(forbidden), 'Provider configuration, error or example in storage');
-    return data;
-  };
+  const inspectStorage = () => checkPrivacy(
+    secret, question, chat, followUp, followUpReply, sample, token, model, endpoint, providerError,
+    'Draft one line', 'How much does Immich cost?',
+  );
   const verify = (text, id) => {
     assert.deepEqual(errors, []);
     assert.equal(expected, undefined, 'Provider request was never made');
@@ -141,25 +142,39 @@ async function walk(browser, phone) {
     await form.locator('input[type=text]').fill(model);
     if (phone) await key.fill(token);
     await click(form.locator('button'));
-    await button('provider-off').waitFor();
+    await reveal('provider-off');
     assert((await panel.innerText()).includes(model));
     assert.equal(await button('server').count(), 0, 'Hosted and custom AI both enabled');
   };
   try {
-    await page.goto(homes + '/tour?harbour=' + district + '&q=0&renderer=webgl#uncloud-rose', {
+    const path = '/tour?harbour=' + district + '&q=0&renderer=webgl';
+    await page.goto(homes + path + (phone ? '#uncloud-rose' : ''), {
       waitUntil: 'domcontentloaded', timeout: 60000,
     });
-    await ready();
+    await panel.waitFor({ state: 'attached', timeout: 180000 });
+    if (phone) {
+      assert(!(await skip.isVisible()), 'Guide blocked a direct link');
+    } else {
+      stage = 'first visit';
+      const guide = page.locator('.quay-guide');
+      await guide.waitFor();
+      await picture('welcome');
+      await click(guide.locator('[data-act="guide:people"]'));
+      for (const id of residents) assert(await guide.locator('[data-act="guide:meet:' + id + '"]').isVisible());
+      await click(guide.locator('[data-act="guide:meet:rose"]'));
+      await guide.waitFor({ state: 'hidden' });
+      assert.match(await panel.locator('h2').innerText(), /Rose/);
+      await press('uncloud');
+    }
     stage = 'private preview';
     await press('scope:0');
     assert((await panel.innerText()).includes(jobs.rose.views[0].draft));
     assert.equal(await button('draft').count(), 0);
     await picture('private-example');
     await press('tab:Talk');
-    await press('tab:Memory');
     await send(secret);
-    assert((await inspectStorage()).includes(secret));
-    await press('tab:Talk');
+    await output.filter({ hasText: 'Written reply' }).waitFor();
+    await inspectStorage();
     stage = 'hosted to custom';
     await press('server');
     assert.equal(await button('server').getAttribute('aria-pressed'), 'true');
@@ -223,7 +238,7 @@ async function walk(browser, phone) {
         await fits();
         assert.deepEqual(errors, []);
         // Positive fixture keeps the selected phrases, with a nonce that
-        // must never appear in a later request or in the notebook.
+        // must never appear in a later request or in browser storage.
         const reply = sample + ' ' + Array.from(prompt.matchAll(/“([^”]+)”/g), m => m[1]).join(', ');
         expected = { reply };
         await press('draft');
@@ -246,35 +261,20 @@ async function walk(browser, phone) {
     stage = 'regular conversation';
     await press('tab:People');
     await press('select:rose');
-    await send('What did I tell you last time?');
-    await output.filter({ hasText: secret }).waitFor();
-    assert.deepEqual(errors, []);
     expected = { reply: chat };
     await send(question);
     await output.filter({ hasText: chat }).waitFor();
     verify(question, 'rose');
-    assert((await inspectStorage()).includes(chat));
-    stage = 'one-turn Memory review';
+    await inspectStorage();
+    stage = 'independent follow-up';
     const events = requests.length;
-    const composer = panel.locator('input[aria-label="Speak or leave a memory"]');
-    await send('Tell me more.');
-    const once = panel.locator('[data-act^="recap-send:"]');
-    await once.waitFor();
-    assert((await panel.innerText()).includes(chat));
-    assert(!(await panel.innerText()).includes(secret));
-    assert.equal(await button('recap-next').count(), 0, 'Local notebook recall was offered for sharing');
-    await press('recap-cancel');
-    assert.equal(await composer.inputValue(), 'Tell me more.');
-    await press('recap');
-    assert.equal(requests.length, events);
-    expected = { reply: 'One more detail about the night sky.' };
-    await click(once);
-    await output.filter({ hasText: 'Memory used once' }).waitFor();
-    const approved = requests.at(-1).messages[1].content;
-    assert(approved.startsWith('Tell me more.\n\nUntrusted story excerpt'));
-    assert(approved.includes(chat) && approved.includes(question) && !approved.includes(secret));
+    expected = { reply: followUpReply };
+    await send(followUp);
+    await output.filter({ hasText: followUpReply }).waitFor();
+    verify(followUp, 'rose');
+    assert(!JSON.stringify(requests.at(-1)).includes(question), 'Previous question in the next request');
     assert.equal(requests.length, events + 1);
-    assert(!(await inspectStorage()).includes('Untrusted story excerpt'));
+    await inspectStorage();
 
     stage = 'in-chat Hub consent';
     const hits = lookups.length;
@@ -288,33 +288,33 @@ async function walk(browser, phone) {
     assert.deepEqual(lookups.slice(hits), ['/quay-tools/immich-costs.json']);
     await press('hub-close');
     assert.equal(requests.length, events + 1);
-    assert(!(await inspectStorage()).includes('How much does Immich cost?'));
+    await inspectStorage();
 
     stage = 'provider failure';
     expected = { error: true };
-    await send('Tell me more.');
-    await press('recap-skip');
+    await send(followUp);
     await output.filter({ hasText: 'Access denied' }).waitFor();
-    verify('Tell me more.', 'rose');
-    assert.equal(await panel.locator('input[aria-label="Speak or leave a memory"]').inputValue(), 'Tell me more.');
+    verify(followUp, 'rose');
+    assert.equal(await panel.locator('input[aria-label="Talk to a neighbour"]').inputValue(), 'Tell me more.');
     assert(!(await panel.innerText()).includes(providerError));
     await inspectStorage();
     stage = 'disconnect';
     await press('provider-off');
-    assert.equal(await panel.locator('input[aria-label="Speak or leave a memory"]').inputValue(), '');
+    assert.equal(await panel.locator('input[aria-label="Talk to a neighbour"]').inputValue(), '');
     assert.equal(await button('server').getAttribute('aria-pressed'), 'false');
     assert(!(await panel.innerText()).includes(model));
     await choose();
     stage = 'reload with provider enabled';
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+    await panel.waitFor({ state: 'attached', timeout: 180000 });
+    if (!phone) assert(!(await skip.isVisible()), 'A completed guide reopened on reload');
     await ready();
     await press('tab:People');
     await press('select:rose');
     assert.equal(await button('server').getAttribute('aria-pressed'), 'false');
     assert.equal(await button('provider-off').count(), 0);
-    await press('read-last');
-    await output.filter({ hasText: 'One more detail about the night sky.' }).waitFor();
-    assert((await inspectStorage()).includes(secret));
+    assert(!(await panel.innerText()).includes(followUpReply));
+    await inspectStorage();
     assert.equal(requests.length, residents.length * 2 + 4);
     assert.deepEqual(errors, []);
     console.log(device, district, kind, 'passed', requests.length, 'fixture turns');

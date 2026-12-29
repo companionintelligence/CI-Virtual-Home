@@ -36,9 +36,11 @@ export interface Page {
 const shows = (page: Page): { families: boolean; companies: boolean } => ({ families: !!page.fine?.includes('fictional-family'), companies: !!page.fine?.includes('fictional-company') });
 
 /** The phrases the gold bar carries: approved lines only, in the words of claims.json. */
-const TICKER = [claim('hub-count'), claim('local-by-default'), claim('memory-optin'), SIGNOFF];
+const TICKER = [claim('hub-count'), claim('local-by-default')];
 const ticker = (page: Page): Html => {
-  const { families, companies } = shows(page), all = [families && disclosure('fictional-family'), companies && disclosure('fictional-company'), families && count, ...TICKER].filter(Boolean);
+  const { families, companies } = shows(page);
+  const product = claim('core-size');
+  const all = [families && disclosure('fictional-family'), companies && disclosure('fictional-company'), families && count, ...TICKER, product, SIGNOFF].filter(Boolean);
   const run = (hidden: boolean): Html => html`<ul class="ticker-run"${hidden && raw(' aria-hidden="true"')}>${all.map(t => html`<li>${t}</li>`)}</ul>`;
   return html`<div class="ticker" role="region" aria-label="In short"><div class="ticker-track">${run(false)}${run(true)}</div>
   <button class="ticker-pause needs-js" type="button" data-ticker aria-pressed="false" aria-label="Pause the moving text">${icon('pause')}${icon('play')}</button></div>`;
@@ -87,7 +89,7 @@ function footer(ctx: Ctx, page: Page): Html {
       <div class="foot-brand"><img src="${at(ctx, 'brand/ci-lockup-white.svg')}" alt="${COMPANY}" width="190" height="60" loading="lazy">
         <p>${claim('promise-small-team')}</p>
         <ul class="foot-social">${SOCIAL.map(([id, label, href]) => html`<li><a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${mark(id)}</a></li>`)}</ul></div>
-      ${column('Products', [['Companion Core', links.core], ['Companion Hub', links.hub], ['Companion Memory', links.memory], ['Companion Scan', links.scan], ['Companion Compass', links.compass], ['Server on a stick', links.stick]])}
+      ${column('Products', [['Companion Core', links.core], ['Companion Hub', links.hub], ['Companion Scan', links.scan], ['Companion Compass', links.compass], ['DIY Stick', links.stick]])}
       ${column('Explore', [['Virtual homes', at(ctx, '')], ['Find somebody like you', at(ctx, 'people')], ['The county', at(ctx, 'county')], ['Apps and what they do', at(ctx, 'apps')], ...(shownLives.some(l => l.userStories.length) ? [['What each of them was after', at(ctx, 'user-stories')] as [string, string]] : []), ...(OFFICES_PUBLIC ? [['Offices', at(ctx, 'workplace')] as [string, string]] : []), ['Companion Hub store', links.store]])}
       ${column(COMPANY, [['ci.computer', links.site], ['Docs', links.docs], ['Privacy', links.privacy], ['Terms', links.terms]])}
     </div>

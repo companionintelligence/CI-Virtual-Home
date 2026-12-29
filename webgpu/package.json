@@ -14,7 +14,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --testTimeout=60000",
-    "qa:quay": "pnpm run typecheck && vite build --outDir test/qa/dist/quay && node scripts/quay-recovery-qa.mjs test/qa/dist/quay --webkit && node scripts/quay-recovery-qa.mjs test/qa/dist/quay",
+    "qa:quay": "pnpm run typecheck && vite build --outDir test/qa/dist/quay && node scripts/quay-provider-qa.mjs test/qa/dist/quay --webkit && node scripts/quay-provider-qa.mjs test/qa/dist/quay",
     "bake:impostors": "node scripts/bake-impostors.mjs",
     "build:wasm": "node scripts/build-wasm.mjs",
     "bake:light": "node scripts/bake-light.mjs",

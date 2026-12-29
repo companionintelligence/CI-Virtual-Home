@@ -10,7 +10,7 @@
 # If a file is ever given a content hash in its name, that file (and only that one) can be cached for a long time.
 # Preserve the HTML as built, including on zones with automatic Web Analytics.
 # Allow local scripts, inline boot code and generated blob modules. Remote scripts
-# are unnecessary. Visitors can still explicitly connect Memory and a chat provider.
+# are unnecessary. Visitors can still choose their own chat provider.
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   Content-Security-Policy: frame-ancestors 'self' https://ci.computer https://*.ci.computer; script-src-elem 'self' 'unsafe-inline' blob:

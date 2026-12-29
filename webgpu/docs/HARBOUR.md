@@ -2,8 +2,6 @@
 
 Open [the village guide](http://localhost:5199/village), visit a workplace and decide what a resident should let an agent see. These examples and **Choose my AI** describe the source checkout. Check the [release workflow](../../README.md#deploying) before testing them in production. The [world architecture](../../docs/agent-worlds.md) explains the simulation. [Visitor AI](VISITOR-AI.md) covers real Ollama and compatible chat requests.
 
-For [Companion Memory sync](../../docs/lantern-quay-memory.md), open the [published village](https://homes.ci.computer/tour?harbour=village#sync). The local server runs guest stories and cannot request a production Memory grant. See [the origin checks](../test/quayMemorySync.test.ts).
-
 For local development, run these commands from the `webgpu` directory of CI-Virtual-Home.
 
 ```sh
@@ -11,20 +9,37 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Use [the fishing village](http://localhost:5199/tour?harbour=village) or [the port district](http://localhost:5199/tour?harbour=city). Both use the furnished Modern Coastal Hillside Residence. The two links show different streets around the same house and share the cast’s history in this browser. The original [coastal tour](http://localhost:5199/tour) remains available. See [the entrance checks](../site/test/pages.test.ts) and [the routes](../test/navigation.harbour.test.ts).
+Use [the fishing village](http://localhost:5199/tour?harbour=village) or [the port district](http://localhost:5199/tour?harbour=city). Both use the furnished Modern Coastal Hillside Residence. The two links show different streets around the same house and share story progress in this browser when storage is available. The original [coastal tour](http://localhost:5199/tour) remains available. See [the entrance checks](../site/test/pages.test.ts) and [the routes](../test/navigation.harbour.test.ts).
 
 ## Try a visit
 
+On your first visit, choose **Meet a neighbour**, **Join the festival** or **Explore on my own**. You can skip the introduction and reopen it from **Guide**. With browser storage enabled, finishing or skipping it applies to both districts. A [direct invitation to Rose’s studio](http://localhost:5199/tour?harbour=village#meet-rose) takes you straight there.
+
 1. Open **Story**, join Rose and Liv at the studio and wait for them to pass the reel. Pick the sound for an awkward handshake. Find the broadcast yard, cinema and record shop to hear what your cut changes. Both characters must be present. Walking away pauses the rehearsal.
-2. Use WASD and drag to look. On a phone, drag the stick or tap the floor. Tap a resident to talk. In **People**, choose someone, find them or invite another resident over. Try asking for news after the two meet.
+2. Use WASD and drag to look. On a phone, drag the stick or tap the floor. Tap a resident to talk. To invite someone else, open **Around the quay** in the chat and select **Invite a neighbour**. Ask for news after the two meet.
 3. Use **Places** to reach the pier or living room, advance four hours or stop the clock. Walk from the kitchen through the sliding doors and follow the terrace to the steps on the west. The doorways of the film studio and record shop are open. Upper street façades, boats and the lighthouse are scenery.
-4. On a supported WebXR browser served over HTTPS or localhost, enter VR. Use controller rays to select residents, teleport on the floor and make choices in the menu. **More** pages through actions. **Home controls** returns to the regular room and light controls. Use the preset news and plans questions in a headset. Free text uses the page form.
+4. On a supported WebXR browser served over HTTPS or localhost, open **More** and choose **Enter VR** or **View in AR**. In VR, use controller rays to select residents, teleport on the floor and make choices in the menu. **More** pages through actions. **Home controls** returns to the regular room and light controls. In a chat, choose **Write** to type with the controllers or pick a suggested question.
 
 See [gameplay](../test/harbour.play.test.ts), [controller tests](../test/navigation.controller.test.ts), [XR tests](../test/xr.test.ts) and [the Playwright walkthrough](../scripts/harbour-qa.mjs).
 
+### Follow the missing lantern
+
+Choose **Join the festival** or [go straight to the market](http://localhost:5199/tour?harbour=village#festival). Nell’s lantern has vanished. Try a demo at a stop, then return to the story and decide what to do next.
+
+| Stop | Try this in the [festival](../src/harbour/festival.ts) |
+| --- | --- |
+| Market and outdoor cinema · [Companion Hub](https://ci.computer/hub) | Decide who to ask for help and whether to invite others at the end. |
+| Studio · [Companion Scan](https://ci.computer/scan) | Compare two frames. What moved under the blue awning? |
+| Boat shed · [Companion Core](https://ci.computer/core) | Find the handover clue on Felix’s repair ticket without opening the letter. |
+| Garden and broadcast yard · [OpenCompanion](https://opencompanion.org/?gallery=scenes) | Preview a lantern colour and help Liv choose the sound the ferry will hear. |
+| Chart table · [Companion Compass](https://ci.computer/compass) | Check which route stays above the tide. |
+| Bakery · [DIY Stick](https://ci.computer/store/p/server-on-a-stick) | Help Nell plan a tray for the night crew. |
+
+The [village guide](http://localhost:5199/village) also links directly to Felix’s repair slips on Core, Rose’s photo app in Hub and Nell’s bakery computer with DIY Stick. The demos use fictional materials. You can finish the story on a phone, desktop or headset without connecting a model, installing software or sharing files.
+
 ## Six residents, six decisions
 
-In **People**, choose a resident and try their app example. Change which fictional details the assistant receives, then compare the drafts. A larger prompt can improve the answer while still leaving something useful out. The resident keeps control of the final action.
+In **People**, choose a resident and open **Stories & activities** to try their app example. Change which fictional details the assistant receives, then compare the drafts. A larger prompt can improve the answer while still leaving something useful out. The resident keeps control of the final action.
 
 | Resident and workplace | Tool | See what changes | Keep private or under human control |
 | --- | --- | --- | --- |
@@ -35,11 +50,11 @@ In **People**, choose a resident and try their app example. Change which fiction
 | [Nadia, Tide & Sound](http://localhost:5199/tour?harbour=village#uncloud-nadia) | Grist | Include the path survey to suggest a dry route | Volunteers’ contact details |
 | [Liv, broadcast yard](http://localhost:5199/tour?harbour=village#uncloud-liv) | AudioMass | Add the cut times to plan a ten-second cue | Raw audio and children’s voices |
 
-The examples use [authored inputs](../src/harbour/uncloud.ts). They neither inspect real files nor install apps. Follow the [Hub alternatives link](https://hub.ci.computer/store?category=alternatives) for current software listings. The same resident links work with `harbour=city`. If you connect a provider, review the destination and selected input before using **Send example to my AI**. A normal chat reply becomes part of your story and can appear in a later hosted AI turn if you then enable that mode.
+The examples use [authored inputs](../src/harbour/uncloud.ts). They neither inspect real files nor install apps. Follow the [Hub alternatives link](https://hub.ci.computer/store?category=alternatives) for current software listings. The same resident links work with `harbour=city`. If you connect a provider, review the destination and selected input before using **Send example to my AI**.
 
 ### One lookup at a time
 
-Open **People → Rose → Try Immich with Rose**. Choose **Check app privacy**. Read the prompt and choose **Deny**. The job stays open. Ask again and choose **Allow once** to see the data categories listed by Hub and the date they were checked. Try **Find alternatives** to compare Immich with other apps listed as alternatives to Google Photos. The same controls appear in XR. Use **More** and **Read on** to page through the choices and results.
+Open **People → Rose → Stories & activities → Try Immich with Rose**. Choose **Check app privacy**. Read the prompt and choose **Deny**. The job stays open. Ask again and choose **Allow once** to see the data categories listed by Hub and the date they were checked. Try **Find alternatives** to compare Immich with other apps listed as alternatives to Google Photos. The same controls appear in XR. Use **More** and **Read on** to page through the choices and results.
 
 Choose **Check Hub costs** to separate the Hub price from possible hosting and hardware costs. With Hugo, try **Check app setup** to see which server processors the Home Assistant package lists and why some hardware integrations need extra configuration. Each lookup shows its own source date. Nothing probes your device.
 
@@ -52,35 +67,29 @@ Choose **Check Hub costs** to separate the Hub price from possible hosting and h
 | Allow a setup check | The catalog package tag, server architectures and listed hardware restrictions | Show the package requirements for you to compare with your Core |
 | Cancel while loading | A request may already have reached Homes | Discard any late result |
 
-The [tool controller](../src/harbour/hubTools.ts) reads public files on the Homes site. A request identifies the app and lookup in its path. It omits cookies and the referring page. No tool result enters a chat, notebook or model request. Selecting a store link in the browser opens Hub separately. A privacy label describes listed data categories. It cannot establish how an individual installation is configured.
+The [tool controller](../src/harbour/hubTools.ts) reads public files on the Homes site. A request identifies the app and lookup in its path. It omits cookies and the referring page. The panel shows the result without passing it to a model. Selecting a store link in the browser opens Hub separately. A privacy label describes listed data categories. It cannot establish how an individual installation is configured.
 
 The [generator](../scripts/build-stories.mjs) produces four files per job. Privacy, alternatives and price use [Hub listings](../../content/story/hub-listings.json). Setup uses the [package catalog](../../content/story/catalog-apps.json). Run `node scripts/build-stories.mjs` after changing the source, then `node scripts/build-stories.mjs --check` from `webgpu/`. Run `pnpm test test/quayHubSnapshot.test.ts test/quayHubTools.test.ts` and, after building, `node scripts/quay-provider-qa.mjs dist` to exercise consent with a provider configured. See the [world design guide](../../docs/agent-worlds.md#one-time-hub-permissions) for the trust boundary.
 
-## Conversations and memory
+## Conversations
 
-| Mode | What happens |
+Choose **People → Rose** or tap a resident. Ask a question or choose **Ask about Immich** with Rose to try a [one-time Hub lookup](#one-lookup-at-a-time). Open **Voice & AI** in chat for the optional controls. Set up your model before entering XR.
+
+| Choice | What happens |
 | --- | --- |
-| Preview a permission decision | The player uses a written example. **Send example to my AI** sends the selected brief with the resident’s name, role and drafting instructions. It omits the longer backstory and the other option. The returned draft stays out of the notebook. |
-| Ask a resident without connecting a provider | Written answers and available on-device replies work with guest progress. |
-| **Choose my AI** | Pick Ollama or an OpenAI-compatible gateway, enter a model and choose **Use for this visit**. Ordinary questions include one message and public character facts. Notebook commands stay local. A successful conversation becomes part of the active story. **Disconnect my AI** ends that connection. |
-| **Continue with Memory** | Review a chat or festival choice from this resident and the bond label. [Send once](VISITOR-AI.md#follow-a-conversation) attaches this excerpt to a personal provider request. |
-| **Ask about an app** | Ask directly about price, setup, alternatives or privacy. [The local matcher](../test/quayHubConversation.test.ts) proposes a single Hub read, which requires confirmation. |
-| **Use live AI** | The hosted OpenCompanion turn can include the selected resident’s notes and recent chat. |
-| **Sync** | Sign into your own Memory appliance to resume across devices. Approving the game save gives no model automatic access to it. |
+| Leave AI disconnected | Residents use written replies or an available on-device model. |
+| [Choose my AI](VISITOR-AI.md) | Select Ollama or an OpenAI-compatible gateway. A chat request includes the question and public character information. **Send example to my AI** shares the selected fictional brief with the resident’s name, role and drafting instructions. |
+| **Use live AI** on [the published site](https://homes.ci.computer/tour?harbour=village#meet-rose) | OpenCompanion receives the question, resident and story context. Check the reply label to see whether a fallback answered. |
+| **Use local AI** in development | The [local relay](../test/harbour.chat.test.ts) sends questions to Ollama on the same computer. Start with `HARBOUR_MODEL=gemma4:e4b pnpm dev` using an installed model. Pass the same variable to both build and preview for a local production build. |
+| **Play voice** | Download the [speech model](../src/harbour/voices.ts) and synthesize replies in the browser. A local English voice or captions can take over if needed. |
 
-Set up the provider and Memory in the regular browser before entering immersive mode. See the [player](../src/harbour/Harbour.ts), [personal provider adapter](../src/harbour/visitorAI.ts) and [transport tests](../test/quayVisitorAI.test.ts).
+Try “Give me a title for a film about a lantern lost at sea.” A model can make mistakes. The [player](../src/harbour/Harbour.ts) controls physical exchanges, decisions and permissions. **Disconnect my AI** or **Disconnect live AI** stops further requests. Reloading clears the model selection.
 
-On [the public site](https://homes.ci.computer/tour?harbour=village), choose **People → Rose → Use live AI**. When you ask a question the page sends it, the selected resident’s notes, public recollections and last two exchanges to OpenCompanion for inference. Live AI and Memory sync have separate controls. Turning on AI alone leaves your guest save in the browser. **Disconnect live AI** stops further requests. A page reload clears the opt-in. If inference is unavailable the reply label indicates which fallback answered. See `packages/harbour/src/visitor.node.test.ts` in companion-avatar.
-
-A supported browser can answer with its available on-device language model. Otherwise the app offers written replies. To use a locally installed Ollama model, start the server with its name, for example `HARBOUR_MODEL=gemma4:e4b pnpm dev`. On the same computer choose **People → Rose → Use local AI**. For a local production preview, pass the same environment variable to both `pnpm build` and `pnpm preview`. A static file host has no Ollama bridge. The bridge accepts only same-origin browser requests on loopback. It never takes a model, tools or destination from a visitor. See [the relay tests](../test/harbour.chat.test.ts).
-
-Try “Remember that I repair the lighthouse lenses before sunrise.” Reload and ask that resident what you told them. Compare the result with a different resident. Check the reply label for its source. A model may make mistakes. **Play voice** downloads [the speech model](../src/harbour/voices.ts) and synthesizes replies in the browser. If it is unavailable the player can use a local English voice or captions. Choice outcomes and physical transfers are controlled by the simulation.
-
-Use **Memories** to review, correct or forget notes. A correction or deletion clears the resident’s chat history too. For guests, **Clear all harbour history** clears this browser’s guest story and notes after confirmation. The remembered Memory address is separate. Without browser storage, guest progress lasts for this visit only. For a connected story, **Sync → Disconnect** returns to the guest copy. **Erase saved story** removes the account save across both districts on all devices after confirmation. See [the sync controls](../src/harbour/storySync.ts). Only public news can pass between residents through gossip. See [the resident and dialogue API](../vendor/opencompanion-harbour/README.md), `packages/harbour/src/life.node.test.ts` in companion-avatar and [the host tests](../test/harbour.play.test.ts).
+Homes keeps [story progress](../src/harbour/villageLife.ts) in this browser when storage is available. It does not save visitor chats or transfer progress between devices. A provider may keep what you send. See the [request tests](../test/quayVisitorAI.test.ts) and [data flow](../../docs/agent-worlds.md#who-sees-what).
 
 ## Follow a neighbour’s plans
 
-Choose **People → Rose → A wave for Nell → Watch them work**. Rose and Nell walk to the film studio, open the cabinet and examine a frame. Once the cabinet closes, reopen the plan from either neighbour to see how their relationship changed. **Leave plan** interrupts the task without awarding a step. The broadcast rehearsal and guided workplace scenes take priority. See the [walkthrough](../scripts/quay-plans-qa.mjs) and [both district tests](../test/harbour.play.test.ts).
+Choose **People → Rose → Stories & activities → A wave for Nell → Watch them work**. Rose and Nell walk to the film studio, open the cabinet and examine a frame. Once the cabinet closes, reopen the plan from either neighbour to see how their relationship changed. **Leave plan** interrupts the task without awarding a step. The broadcast rehearsal and guided workplace scenes take priority. See the [walkthrough](../scripts/quay-plans-qa.mjs) and [both district tests](../test/harbour.play.test.ts).
 
 During a visit, the [scheduler](../src/harbour/plans.ts) invites pairs to the bench between 06:00 and 23:00 village time. It prefers the nearest shift among pairs with the least progress. You can bring a meeting forward or arrange it after hours. Off-camera work uses the same physical completion check. Closing the tab stops the simulation.
 
@@ -93,13 +102,13 @@ During a visit, the [scheduler](../src/harbour/plans.ts) invites pairs to the be
 | Liv and Felix | The other side | Record |
 | Felix and Rose | A face without a name | Photo sleeve |
 
-Each project has three steps. A pair shares one milestone in the host’s private notebook. Forgetting it removes progress for both. Visitor notes cannot grant credit. Check the [relationship tests](../test/harbour.plans.test.ts), [storage tests](../test/harbour.milestone.test.ts) and [prop checks](../test/harbour.planProps.test.ts).
+Each project has three steps. Completing the physical task advances the pair’s project. Check the [relationship tests](../test/harbour.plans.test.ts), [storage tests](../test/harbour.milestone.test.ts) and [prop checks](../test/harbour.planProps.test.ts).
 
-After running the [recovery check](../../docs/lantern-quay-memory.md#check-recovery-before-publication), run these commands from `webgpu` to test the same local build with temporary desktop and phone profiles.
+Run these commands after `pnpm build` in `webgpu` to test desktop and phone profiles.
 
 ```sh
-node scripts/quay-plans-qa.mjs test/qa/dist/quay
-node scripts/quay-plans-qa.mjs test/qa/dist/quay --webkit
+node scripts/quay-plans-qa.mjs dist
+node scripts/quay-plans-qa.mjs dist --webkit
 ```
 
 **A step-free route?** and **Which note is public?** give the written story answers from Nadia and Felix even with a model connected. The [dialogue tests](../test/quayPersonas.test.ts) cover these exact prompts. Free-form replies still come from your selected provider and can be wrong.
@@ -133,7 +142,7 @@ pnpm build
 
 ### Check browser requests with a simulated provider
 
-After `pnpm build`, run the [provider walkthrough](../scripts/quay-provider-qa.mjs) against your local build. It intercepts browser requests and uses disposable guest profiles. It checks the village on desktop with the Ollama format and the port on a touch viewport with the compatible gateway format.
+Run `pnpm run qa:quay` to build and check both browsers, or run the [provider walkthrough](../scripts/quay-provider-qa.mjs) against an existing build. It intercepts browser requests and uses disposable guest profiles. It checks the first visit on desktop, a direct link on a touch viewport and all six residents with simulated AI providers. The [privacy checks](../scripts/quay-controls.mjs) inspect browser storage for test prompts and replies.
 
 ```sh
 pnpm exec playwright install chromium webkit
@@ -150,7 +159,7 @@ QUAY_OLLAMA_MODEL=gemma3:1b node scripts/quay-ollama-qa.mjs
 QUAY_OLLAMA_MODEL=qwen3.5:4b node scripts/quay-ollama-qa.mjs --native
 ```
 
-The first command asks all six residents a fictional free-form question over both `/api/chat` and `/v1/chat/completions` on `127.0.0.1:11434`. Expect 12 usable responses. The second command checks six native replies, useful when a reasoning model exhausts the compatibility endpoint’s token budget. The script checks format and length. Review the content separately in the browser. Node cannot establish browser origin access, XR support or Memory handoff. Use the [provider setup](VISITOR-AI.md) and [device checklist](CHECKLIST.md) for those checks.
+The first command asks all six residents a fictional free-form question over both `/api/chat` and `/v1/chat/completions` on `127.0.0.1:11434`. Expect 12 usable responses. The second command checks six native replies, useful when a reasoning model exhausts the compatibility endpoint’s token budget. The script checks format and length. Review the content separately in the browser. Node cannot establish browser origin access or XR support. Use the [provider setup](VISITOR-AI.md) and [device checklist](CHECKLIST.md) for those checks.
 
 ### Walk through the districts
 

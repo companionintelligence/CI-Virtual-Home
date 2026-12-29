@@ -3,6 +3,7 @@
 // Set QUAY_PLAN_SCREENSHOT or QUAY_PLAN_PHONE_SCREENSHOT to save Rose’s handoff.
 // Each run uses fresh guest profiles and locally routed assets. No live services or credentials.
 import './help.mjs';
+import { quayControls } from './quay-controls.mjs';
 import assert from 'node:assert/strict';
 import { realpath } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
@@ -60,9 +61,7 @@ async function walk(browser, phone) {
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   page.setDefaultTimeout(software ? 90000 : 30000);
-  const panel = page.locator('html[data-live] .quay');
-  const button = id => panel.locator('[data-act="' + id + '"]').first();
-  const press = id => phone ? button(id).tap() : button(id).click();
+  const { panel, button, press, ready } = quayControls(page, phone);
   const checkFraming = async () => {
     assert(await panel.evaluate(el => {
       const box = el.getBoundingClientRect();
@@ -72,10 +71,6 @@ async function walk(browser, phone) {
     const box = await panel.boundingBox();
     assert(leave && box && leave.y >= box.y && leave.y + leave.height <= box.y + box.height + 1 &&
       (!phone || leave.height >= 44), 'Leave plan is clipped or too small on ' + device);
-  };
-  const ready = async () => {
-    await panel.waitFor({ timeout: 180000 });
-    if (await panel.evaluate(el => el.classList.contains('compact'))) await press('toggle');
   };
   const openPlan = async id => {
     await press('tab:People');

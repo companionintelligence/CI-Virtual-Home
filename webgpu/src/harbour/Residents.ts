@@ -518,7 +518,7 @@ export class Residents {
           const recorded = !plan.done && completePlan(this.life, plan);
           this.result = {
             id: a,
-            line: recorded || plan.done ? plan.step[2] : 'We finished, but couldn’t save this step. Check Memories.',
+            line: recorded || plan.done ? plan.step[2] : 'We finished, but couldn’t save this step. Check browser storage.',
           };
           this.endWork();
           this.refresh();

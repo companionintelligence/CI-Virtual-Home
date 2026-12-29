@@ -1,6 +1,7 @@
 // Check the published site for unwanted network requests in a disposable guest profile.
 // From webgpu run node scripts/quay-privacy-qa.mjs [--phone]. No accounts or model are used.
 import './help.mjs';
+import { quayControls } from './quay-controls.mjs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
@@ -34,13 +35,8 @@ try {
     const markup = await response.text();
     assert.doesNotMatch(markup, /googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|cloudflareinsights\.com|data-cf-beacon|\bgtag\s*\(/i, route);
     if (route.startsWith('/tour')) {
-      const panel = page.locator('html[data-live] .quay');
-      await panel.waitFor({ timeout: 120000 });
-      const press = async key => {
-        const target = panel.locator('[data-act="' + key + '"]').first();
-        await (phone ? target.tap() : target.click());
-      };
-      if (await panel.evaluate(el => el.classList.contains('compact'))) await press('toggle');
+      const { ready, press } = quayControls(page, phone);
+      await ready(120000);
       await press('tab:People');
       await press('select:rose');
       await press('uncloud');

@@ -1,5 +1,6 @@
 // node scripts/festival-qa.mjs phone http://127.0.0.1:4173
 import './help.mjs';
+import { quayControls } from './quay-controls.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
@@ -36,13 +37,7 @@ let browser, page;
   const snap = async (name) => {
     if (P) await page.screenshot({ path: P + '/' + mode + '-' + name + '.jpg', quality: 90, timeout: 21000 });
   };
-  const btn = (act) => page.locator('.quay [data-act="' + act + '"]');
-  const act = async (a) => {
-    const b = btn(a).first();
-    if (mobile) await b.tap({ timeout: 15500 });
-    else await b.click({ timeout: 15500 });
-  };
-  const card = page.locator('.quay');
+  const { panel: card, button: btn, reveal, press: act } = quayControls(page, mobile);
   await page.goto(base + '/village', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('h1');
   assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'), /\/lantern-quay\.jpg$/);
@@ -58,26 +53,39 @@ let browser, page;
   }
   await snap('market');
   console.log('READY', await card.innerText());
+  const hub = { 'product:hub': /Immich/, 'product:mealie': /Mealie/ };
+  const demos = {
+    0: hub,
+    1: { 'frame:1': /blue awning/i },
+    2: { 'product:core': /repair ticket/i, 'product:letter': /addressed to Nell/i },
+    3: { 'tint:1': /sea green/i },
+    5: { 'product:stick': /spare PC/i, 'product:shop': /till/i },
+    7: hub,
+    finale: hub,
+  };
+  const tryDemo = async (index) => {
+    await act('demo');
+    if (index === 1) assert.match(await card.locator('.quay-print').getAttribute('aria-label'), /Earlier/);
+    for (const [action, outcome] of Object.entries(demos[index])) {
+      await act(action);
+      assert.match(await card.locator('.quay-output').innerText(), outcome, action);
+    }
+    if (index === 1) assert.match(await card.locator('.quay-print').getAttribute('aria-label'), /Later/);
+    await snap('try' + index);
+    await act('demo');
+  };
   for (let i = 0; i < 8; i++) {
     const n = mobile ? 1 : 0;
     const choice = 'festival:' + i + '-' + n;
     await btn(choice).waitFor({ timeout: 35000 });
-    if (i === 1 || i === 2 || i === 3 || i === 5) {
-      await act('demo');
-      if (i === 1) assert.match(await card.locator('.quay-print').getAttribute('aria-label'), /Earlier/);
-      await act(i === 1 ? 'frame:1' : i === 3 ? 'tint:1' : 'recall');
-      assert((await card.locator('.quay-output').innerText()).length > 10);
-      if (i === 1) assert.match(await card.locator('.quay-print').getAttribute('aria-label'), /Later/);
-      await snap('try' + i);
-      await act('demo');
-    }
+    if (demos[i]) await tryDemo(i);
     const t = await card.locator('h2').innerText();
     assert((await card.locator('.quay-links a').count()) >= 2);
     await act(choice);
     console.log('STEP', i, t, (await card.locator('.quay-output').innerText()).slice(0, 90));
     if (i < 7) await act('chapter');
   }
-  await btn('fresh').waitFor();
+  await reveal('fresh');
   assert((await card.innerText()).includes(mobile ? 'sea green' : 'amber'));
   assert.equal(await btn('postcard').count(), mobile ? 0 : 1);
   const jpg = card.locator('a[download]');
@@ -88,8 +96,9 @@ let browser, page;
     assert.equal(await save.failure(), null);
   }
   await snap('ending');
+  await tryDemo('finale');
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await btn('fresh').waitFor({ timeout: 120000 });
+  await reveal('fresh', { timeout: 120000 });
   assert((await card.innerText()).includes(mobile ? 'oat cakes' : 'lemon buns'));
   await act('fresh');
   await act('fresh');
@@ -99,15 +108,14 @@ let browser, page;
     await act('select:nell');
     assert(!(await focused(card.locator('input'))), 'A tap should not summon the software keyboard');
   } else {
-    await btn('select:nell').press('Enter');
+    await (await reveal('select:nell')).press('Enter');
     assert(await focused(card.locator('input')), 'Start typing after selecting a speaker');
     await page.keyboard.press('Escape');
     assert.equal(await btn('toggle').getAttribute('aria-expanded'), 'false');
     assert(await focused(btn('toggle')), 'Keep keyboard focus on the collapsed panel');
     await page.keyboard.press('Enter');
-    await btn('tab:Memory').press('Enter');
-    assert(await focused(card.locator('input')), 'Start typing a memory');
-    await btn('tab:Talk').press('Enter');
+    await (await reveal('uncloud')).press('Enter');
+    await (await reveal('tab:Talk')).press('Enter');
     assert(await focused(card.locator('input')), 'Resume typing in chat');
   }
   await act('festival-news');

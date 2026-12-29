@@ -1,10 +1,18 @@
-import { festivalKey as key } from './checkpoint';
 import type { Resident } from '@opencompanion/harbour';
+
+const key = 'lantern-quay.festival.v1';
 
 export type Lane = 'shed' | 'charts' | 'bakery' | 'garden';
 export type Stop = Lane | 'market' | 'studio' | 'screen' | 'yard';
 export type Branch = 0 | 1;
+type DemoAction = { id: string; label: string; result?: string };
+const hubTasks: DemoAction[] = [
+  { id: 'product:hub', label: 'Find pictures with Immich', result: 'Rose picks the slipway photo in Immich on the Hub. Only the picture she chose goes on the poster.' },
+  { id: 'product:mealie', label: 'Plan supper with Mealie', result: 'Nell scales the recipe in Mealie for eight deckhands. She sends the crew a shopping list and keeps the family recipe at home.' },
+];
+
 export interface Chapter {
+  demo: { prompt: string; actions: DemoAction[] };
   stop: Stop;
   name: string;
   host: Resident;
@@ -24,6 +32,10 @@ export const festival: readonly Chapter[] = [
     host: 'nell',
     product: 'Companion Hub',
     url: 'https://ci.computer/hub',
+    demo: {
+      prompt: 'Nell needs a poster and a supper list. Which app should she open on her Hub?',
+      actions: hubTasks,
+    },
     scene:
       'Grandad hung his lantern here for the last ferry. My first night in charge and the hook’s bare. Who do we ask?',
     clue: 'Rose filmed the slipway yesterday. Start with the hook on the left.',
@@ -39,6 +51,13 @@ export const festival: readonly Chapter[] = [
     host: 'rose',
     product: 'Companion Scan',
     url: 'https://ci.computer/scan',
+    demo: {
+      prompt: 'Rose lines up two visits in Companion Scan. Switch frames and watch the hook and the brass case.',
+      actions: [
+        { id: 'frame:0', label: 'Earlier frame' },
+        { id: 'frame:1', label: 'Later frame' },
+      ],
+    },
     scene:
       'The hook’s bare in both frames. Morning, the brass case is on the slipway. Afternoon, under a blue awning. What can we say for certain?',
     clue: 'Look at the stripes on the awning. Felix works under one just like it at the boat shed.',
@@ -52,8 +71,17 @@ export const festival: readonly Chapter[] = [
     stop: 'shed',
     name: 'Under the blue awning',
     host: 'felix',
-    product: 'Companion Memory',
-    url: 'https://ci.computer/memory',
+    product: 'Companion Core',
+    url: 'https://ci.computer/core',
+    demo: {
+      prompt: 'Felix keeps the boatyard’s repair archive on Companion Core. Which page can he show the crew?',
+      actions: [
+        { id: 'product:core', label: 'Show the repair ticket',
+          result: 'Felix opens Paperless-ngx on the workshop’s Core. The repair ticket says “new wick”. He leaves Nell’s letter sealed.' },
+        { id: 'product:letter', label: 'Check the sealed letter',
+          result: 'Felix slides the letter back. “It’s addressed to Nell. The workshop copy is on our Core.”' },
+      ],
+    },
     scene:
       'The case held a spare lens. Nell left a repair ticket and a sealed letter on my bench. Which do we read?',
     clue: 'The ticket is public. The last line says where the lamp went after the glass was fitted.',
@@ -69,6 +97,13 @@ export const festival: readonly Chapter[] = [
     host: 'hugo',
     product: 'OpenCompanion',
     url: 'https://opencompanion.org/?gallery=scenes',
+    demo: {
+      prompt: 'Join Hugo in OpenCompanion. Preview both lantern colours in the garden before you choose one for the ferry.',
+      actions: [
+        { id: 'tint:0', label: 'Preview amber' },
+        { id: 'tint:1', label: 'Preview sea green' },
+      ],
+    },
     scene:
       'Here’s the lantern. The wick’s worn down to a thread. Two electric lights from my seed bench fit the glass. Which shall we try?',
     clue: 'Try each light against the nursery window. Nadia can check the view from the quay.',
@@ -84,6 +119,13 @@ export const festival: readonly Chapter[] = [
     host: 'nadia',
     product: 'Companion Compass',
     url: 'https://ci.computer/compass',
+    demo: {
+      prompt: 'Nadia wants to check her route in Companion Compass. Compare the chart with the view from the pier.',
+      actions: [
+        { id: 'pier', label: 'Go to the pier' },
+        { id: 'chapter', label: 'Return to chart table' },
+      ],
+    },
     scene:
       'High tide. The lower steps have gone. Do I mark the level market road or put out chairs in the cinema courtyard?',
     clue: 'At high tide the steps disappear. Check where the procession can stop and still see the pier.',
@@ -97,8 +139,17 @@ export const festival: readonly Chapter[] = [
     stop: 'bakery',
     name: 'A place at the table',
     host: 'nell',
-    product: 'Companion Memory',
-    url: 'https://ci.computer/memory',
+    product: 'DIY Stick',
+    url: 'https://ci.computer/store/p/server-on-a-stick',
+    demo: {
+      prompt: 'Nell has an old PC and a DIY Stick. Can she turn the spare computer into a kitchen server?',
+      actions: [
+        { id: 'product:stick', label: 'Use the spare PC',
+          result: 'The DIY Stick installs Companion Hub on the spare PC. Nell opens Mealie in the kitchen and keeps the recipes on her own machine.' },
+        { id: 'product:shop', label: 'Use the working till',
+          result: '“My till is still in use!” Nell sets it aside. She wants an empty spare PC for the installer.' },
+      ],
+    },
     scene: 'Last year the crew got crumbs. I’ve set a whole tray aside tonight. What goes in the book for next year?',
     clue: 'Nell saves one tray for the night shift. Pick the treat the crew should get next year.',
     choices: ['Save the lemon buns', 'Save the oat cakes'],
@@ -113,6 +164,12 @@ export const festival: readonly Chapter[] = [
     host: 'liv',
     product: 'OpenCompanion',
     url: 'https://opencompanion.org/',
+    demo: {
+      prompt: 'Meet Liv. Ask for news or invite another neighbour into the conversation.',
+      actions: [
+        { id: 'select:liv', label: 'Talk with Liv' },
+      ],
+    },
     scene:
       'Ten seconds to air. I’ve got three rings of the harbour bell and ten children counting down. What should the ferry hear?',
     clue: 'The bell has a long echo. Listen for the small voice that comes in late on the countdown.',
@@ -128,6 +185,10 @@ export const festival: readonly Chapter[] = [
     host: 'rose',
     product: 'Companion Hub',
     url: 'https://ci.computer/hub',
+    demo: {
+      prompt: 'Rose is making a picture board for the ferry crew. Which part of the festival kit should she open?',
+      actions: hubTasks,
+    },
     scene: 'Look at the edge of the film. That’s Grandad waving. Shall I draw a postcard of the pier for visitors or end the show here?',
     clue: 'The film stays with Nell either way. The postcard can invite a friend to start their own story.',
     choices: ['A festival postcard', 'A private family ending'],
@@ -168,13 +229,6 @@ export class Festival {
   }
   get colour() {
     return this.choices[3] === 1 ? 'sea green' : 'amber';
-  }
-  recall(id: Resident) {
-    return this.choices.flatMap((choice, step) => {
-      const stage = festival[step];
-      if (!stage || stage.host !== id) return [];
-      return [stage.choices[choice] + ' · “' + stage.after[choice] + '”'];
-    });
   }
   line() {
     const a = this.choices;
