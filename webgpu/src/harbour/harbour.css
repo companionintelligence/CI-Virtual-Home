@@ -295,6 +295,25 @@ body:has([data-photo]) .quay {
   background: var(--sun);
 }
 
+/* While watching a project, keep the actors and the prop clear of the panel. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .quay:has([data-act='leave-plan']):not(.compact) {
+    width: calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-height: calc(43dvh - 65px - env(safe-area-inset-top));
+    font-size: 13px;
+    line-height: 1.35;
+    scroll-padding-block: 44px;
+  }
+  .quay:has([data-act='leave-plan']) section { padding: 0 10px 8px; }
+  .quay:has([data-act='leave-plan']) :is(h2, p, progress, .quay-output) { margin-block: 4px; }
+  .quay:has([data-act='leave-plan']) .quay-actions {
+    position: sticky;
+    bottom: 0;
+    background: #132d31;
+  }
+  .quay:has([data-act='leave-plan']) .quay-actions button { width: auto; padding-inline: 5px; }
+}
+
 /* Leave the centre of the portrait view and the movement stick clear. */
 @media (max-width: 767px) and (orientation: portrait) {
   .quay.festival:not(.compact) {

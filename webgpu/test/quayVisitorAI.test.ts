@@ -86,6 +86,20 @@ it('sends just the chosen resident’s public facts and current question to Olla
   expect(getItem).not.toHaveBeenCalled();
 });
 
+it('asks for the selected task instead of giving a small model a quoted title to repeat', () => {
+  for (const id of residents) {
+    for (const scope of [0, 1] as const) {
+      expect(draftPrompt(id, scope)).not.toContain(jobs[id].task);
+      expect(draftPrompt(id, scope)).toContain(jobs[id].views[scope].input);
+      expect(draftPrompt(id, scope).length).toBeLessThanOrEqual(384);
+    }
+  }
+  expect(draftPrompt('liv', 0)).not.toMatch(/seconds|rings/i);
+  expect(draftPrompt('liv', 1)).toContain('seconds');
+  expect(draftPrompt('nell', 0)).not.toMatch(/tray/i);
+  expect(draftPrompt('nell', 1)).toContain('tray');
+});
+
 it('isolates all twelve example briefs from the public backstory, wider view and withheld details', async () => {
   mockFetch().mockImplementation(async () => Response.json({ message: { content: 'A line.' } }));
   const provider = createVisitorAI(ollama);
@@ -179,6 +193,14 @@ it('does not send note commands, direct recall, the bearer key or invalid questi
   expect(request).not.toHaveBeenCalled();
 });
 
+it('keeps sound effects out of the spoken conversation and preserves ordinary asides', async () => {
+  const provider = createVisitorAI(ollama);
+  for (const text of ['Liv: (Sound of the harbour bell) Last ferry!', '[SFX: Bell] Liv: Last ferry!', '(At noon) Last ferry!']) {
+    mockFetch().mockResolvedValueOnce(Response.json({ message: { content: text } }));
+    expect(await provider.ask('liv', 'Open the broadcast.')).toBe(text.startsWith('(At') ? text : 'Last ferry!');
+  }
+});
+
 it('bounds plain speech and discards private reasoning and speaker labels', async () => {
   const provider = createVisitorAI(ollama);
   mockFetch().mockResolvedValueOnce(Response.json({ message: { content: ' <think>Private.\n</think> Liv:  Back\non air.  ' } }))
@@ -244,7 +266,7 @@ it('aborts a stalled request after 30 seconds and removes the parent listener', 
   mockFetch().mockImplementationOnce((_, init) => new Promise((_, reject) => {
     init!.signal!.addEventListener('abort', () => reject(Error('internal details')));
   }));
-  const result = expect(createVisitorAI(ollama).ask('hugo', 'Ready?', parent.signal)).rejects.toThrow(/timed out/);
+  const result = expect(createVisitorAI(ollama).ask('hugo', 'Ready?', parent.signal)).rejects.toThrow(/timed out.*local network permission/i);
   await vi.advanceTimersByTimeAsync(30000);
   await result;
   expect(remove).toHaveBeenCalledWith('abort', expect.any(Function));

@@ -3,6 +3,8 @@
 export type VisitorAIConfig = { kind: 'ollama' | 'openai'; endpoint: string; model: string; token?: string };
 export class VisitorAIError extends Error {}
 
+const isLoopback = (hostname: string) => ['127.0.0.1', 'localhost', '[::1]'].includes(hostname);
+
 function address(endpoint: string, kind: VisitorAIConfig['kind']) {
   const suffix = kind === 'ollama' ? '/api/chat' : '/chat/completions';
   const raw = endpoint.trim().replace(/\/$/, '');
@@ -12,7 +14,7 @@ function address(endpoint: string, kind: VisitorAIConfig['kind']) {
   let url: URL;
   try { url = new URL(raw); } catch { throw invalid; }
   if (raw.toLowerCase() !== (url.origin + url.pathname).toLowerCase()) throw invalid;
-  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+  const loopback = isLoopback(url.hostname);
   if (url.protocol !== 'https:' && !loopback)
     throw new VisitorAIError('Use HTTPS, or HTTP on localhost, 127.0.0.1 or [::1] on this device.');
   return url.href;
@@ -107,7 +109,12 @@ export function createChatProvider(config: VisitorAIConfig) {
       return reply;
     } catch (error) {
       if (signal?.aborted) throw cancelled;
-      if (controller.signal.aborted) throw new VisitorAIError('The provider request timed out. Check the model and retry.');
+      if (controller.signal.aborted) {
+        const local = isLoopback(new URL(endpoint).hostname);
+        throw new VisitorAIError(local
+          ? 'The request timed out. Check local network permission for this site, the server’s allowed origins and the model on this device.'
+          : 'The provider request timed out. Check the model and retry.');
+      }
       if (error instanceof VisitorAIError) throw error;
       throw new VisitorAIError('Could not reach the provider. Check its address, allowed origins and browser permissions.');
     } finally {

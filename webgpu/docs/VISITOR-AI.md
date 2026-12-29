@@ -84,7 +84,8 @@ Use an HTTPS endpoint ending in `/chat/completions` that accepts the OpenAI-comp
 | Request | Two messages, system and user. Non-streaming. The browser sends the optional token as a bearer credential to the chosen endpoint. |
 | Response | JSON with `message.content` or `choices[0].message.content` for the selected format. Text only. |
 | Limits | 384-character question, 30-second request deadline, 64 KiB response body, up to 384 displayed characters. A failure never retries at a different provider. |
-| Troubleshooting | For a 401 or 403 check the token, origin and preflight. For empty reasoning replies use native Ollama or a concise chat model. For a timeout warm up the model or select a smaller one. |
+| Troubleshooting | For a 401 or 403 check the token, origin and preflight. For empty reasoning replies use native Ollama or a concise chat model. If the browser times out and the local server saw no request, check the site’s local network permission. A browser can load the Ollama landing page while preventing a different site from sending a chat. If the request reached the server, warm up the model or select a smaller one. |
+| Review a draft | Compare the reply with the visible brief. Small models can invent details or get quantities wrong. A draft never performs an action. The [prompt tests](../test/quayVisitorAI.test.ts) check what leaves the browser, and the [walkthrough](../scripts/quay-provider-qa.mjs) checks the reminder and storage boundary. |
 
 ## Demo account and shared devices
 

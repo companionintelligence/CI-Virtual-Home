@@ -35,13 +35,13 @@ export function appsPage(ctx: Ctx): Page {
   const description = 'Compare Hub apps with familiar cloud services. Try an example in a 3D room and check costs and privacy before you install.';
   const body = html`<section class="list-hero apps-hero" aria-labelledby="apps-title"><div class="wrap">${appsAround(ctx)}
   <p class="eyebrow">Companion Hub store</p><h1 class="display" id="apps-title">${name}</h1>
-  <p class="lede">Which subscription would you like to drop? Search for a service you use. Try the task in a home${OFFICES_PUBLIC && ' or office'}, then check the app’s price and privacy label.</p>
+  <p class="lede">Which subscription would you like to drop? <span class="needs-js">Search for a service you use.</span><noscript>All stories are listed below. Use your browser’s Find on Page to look up a service.</noscript> Try the task in a home${OFFICES_PUBLIC && ' or office'}, then check the app’s price and privacy label.</p>
   <form class="find find-apps needs-js" role="search" data-stories>
     <label class="find-text">${icon('search')}<span class="vh">Search by app, task or service</span><input type="search" name="q" placeholder="Try Google Photos or Slack" autocomplete="off"></label>
     <label class="find-topic"><span class="vh">Choose a home${OFFICES_PUBLIC && ' or office'}</span><select name="place"><option value="">All places</option><optgroup label="Homes">${homes.map(h => html`<option value="${h.id}">${h.name}</option>`)}</optgroup>${OFFICES_PUBLIC && html`<optgroup label="Offices">${offices.map(o => html`<option value="${o.id}">${o.name}</option>`)}</optgroup>`}</select></label>
     <label class="find-topic"><span class="vh">Filter stories</span><select name="scope"><option value="">All stories</option><option value="alternatives">Cloud alternatives</option>${sceneStories.size > 0 && html`<option value="scenes">From somebody’s year</option>`}<option value="films">Video stories</option><option value="homes">At home</option><option value="work">At work</option></select></label>
   </form>
-  <p class="quick"><span>Rented today:</span>${strip.map(s => html`<a href="${at(ctx, `apps?${new URLSearchParams({ q: s.service.name })}`)}" data-quick="${s.service.name}" data-campaign>${s.service.name}</a>`)}</p>
+  <p class="quick needs-js"><span>Rented today:</span>${strip.map(s => html`<a href="${at(ctx, `apps?${new URLSearchParams({ q: s.service.name })}`)}" data-quick="${s.service.name}" data-campaign>${s.service.name}</a>`)}</p>
 </div></section>
 <section class="section stories-band" id="stories" aria-labelledby="stories-title"><div class="wrap">
   <header class="list-head"><h2 class="vh" id="stories-title">The stories</h2><p class="find-count" role="status">${String(appStories.length)} stories</p><button type="button" class="text-button" data-clear hidden>Clear filters</button>${sceneStories.size > 0 && button(at(ctx, 'user-stories'), 'What each of them was after', { look: 'link' })}${button(hubAlternatives, `${compareLabel} on Companion Hub`, { look: 'link' })}</header>

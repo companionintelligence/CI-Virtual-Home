@@ -1,6 +1,6 @@
 // Walk through all six Lantern Quay plans by mouse and by touch.
 // From webgpu, run node scripts/quay-plans-qa.mjs [dist] [--webkit] against a Vite build.
-// Set QUAY_PLAN_SCREENSHOT to an optional output PNG path for Rose’s handoff.
+// Set QUAY_PLAN_SCREENSHOT or QUAY_PLAN_PHONE_SCREENSHOT to save Rose’s handoff.
 // Each run uses fresh guest profiles and locally routed assets. No live services or credentials.
 import './help.mjs';
 import assert from 'node:assert/strict';
@@ -63,6 +63,16 @@ async function walk(browser, phone) {
   const panel = page.locator('html[data-live] .quay');
   const button = id => panel.locator('[data-act="' + id + '"]').first();
   const press = id => phone ? button(id).tap() : button(id).click();
+  const checkFraming = async () => {
+    assert(await panel.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return box.bottom <= innerHeight * .44 || box.right <= innerWidth * .35;
+    }), 'Plan covers the handoff on ' + device);
+    const leave = await button('leave-plan').boundingBox();
+    const box = await panel.boundingBox();
+    assert(leave && box && leave.y >= box.y && leave.y + leave.height <= box.y + box.height + 1 &&
+      (!phone || leave.height >= 44), 'Leave plan is clipped or too small on ' + device);
+  };
   const ready = async () => {
     await panel.waitFor({ timeout: 180000 });
     if (await panel.evaluate(el => el.classList.contains('compact'))) await press('toggle');
@@ -97,9 +107,10 @@ async function walk(browser, phone) {
       await press('watch-plan');
       await button('leave-plan').waitFor();
       assert.match(await panel.innerText(), /On the way|At work/);
+      await checkFraming();
       // Watch one project through a real meeting and work cycle. All other
       // visits exercise cancellation without waiting for another whole cycle.
-      if (!phone && id === 'rose') {
+      if (id === 'rose') {
         roseProgress = 'Work together · ' + (Number(counter[1]) + 1) + ' / 3';
         stage = 'Rose and Nell meet';
         await panel.filter({ hasText: 'Lifting the film frame' }).waitFor({ timeout: software ? 480000 : 120000 });
@@ -107,12 +118,13 @@ async function walk(browser, phone) {
         console.log('Rose and Nell met at the workbench');
         stage = 'Rose passes the frame';
         await panel.filter({ hasText: 'Passing it across' }).waitFor();
+        await checkFraming();
         // Replacing this control between animation phases can drop an in-flight click or tap.
         assert(await button('leave-plan').evaluate((current, previous) => current === previous, leave),
           'Leave plan was replaced during the handoff');
         await leave.dispose();
-        if (process.env.QUAY_PLAN_SCREENSHOT)
-          await page.screenshot({ path: process.env.QUAY_PLAN_SCREENSHOT });
+        const shot = phone ? process.env.QUAY_PLAN_PHONE_SCREENSHOT : process.env.QUAY_PLAN_SCREENSHOT;
+        if (shot) await page.screenshot({ path: shot });
         stage = 'Rose and Nell finish';
         await panel.filter({ hasText: roseProgress }).waitFor({ timeout: software ? 480000 : 120000 });
         await button('watch-plan').waitFor();

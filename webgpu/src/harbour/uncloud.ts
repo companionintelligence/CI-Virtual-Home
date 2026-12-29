@@ -29,7 +29,7 @@ export const jobs = {
     views: [
       { label: 'Just the head count', input: 'One bun per deckhand. Eight deckhands.',
         draft: 'Put eight buns in the tin for the night shift.' },
-      { label: 'Add the tray size', input: 'Eight deckhands need one bun each. One tray makes six buns.',
+      { label: 'Add the tray size', input: 'Eight deckhands need one bun each. Two trays of six make twelve buns. Four are spare.',
         draft: 'Bake two trays. Pack eight buns for the crew and leave four for the counter.' },
     ],
   },
@@ -85,9 +85,20 @@ export const jobs = {
 
 export type Scope = 0 | 1;
 
+// A short instruction per view lets a small model use the approved details
+// without repeating a quoted chapter title or learning the other view.
+const directions: Record<Resident, [string, string]> = {
+  rose: ['Caption the sketch. Mention the lantern and where it stands.', 'Invite visitors to the pier. Include when the ferry arrives.'],
+  nell: ['Tell the night baker how many buns to pack and for whom.', 'Tell the baker how many full trays to bake and how many buns to pack.'],
+  felix: ['Write the lantern number and the completed repair. Leave out the cause.', 'Write a handover note naming who collected the lantern and why.'],
+  hugo: ['Suggest one available lamp colour for the nursery.', 'Suggest a colour that contrasts with the pier and explain why.'],
+  nadia: ['Warn visitors which steps to avoid and when.', 'Name the dry road and the hazard. Omit directions and turns.'],
+  liv: ['Tell the radio producer which clip to play by name.', 'Give the radio producer a timed cue. Include how many rings and how many seconds they take.'],
+};
+
 // A short, inspectable request. The UI renders this exact text before a
 // visitor can send it. No other view or withheld field is interpolated.
 export function draftPrompt(id: Resident, scope: Scope) {
   const job = jobs[id];
-  return 'Draft one line for “' + job.task + '” using only this fictional material. ' + job.views[scope].input;
+  return 'Draft one line using only this fictional material. ' + job.views[scope].input + ' ' + directions[id][scope];
 }

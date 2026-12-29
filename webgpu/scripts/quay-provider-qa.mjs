@@ -214,6 +214,7 @@ async function walk(browser, phone) {
         expected = { reply: sample };
         await press('draft');
         await output.filter({ hasText: sample }).waitFor();
+        assert((await output.innerText()).includes('Check the facts against your example.'));
         verify(prompt, id);
       }
       await inspectStorage();
