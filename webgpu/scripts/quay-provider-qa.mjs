@@ -39,7 +39,7 @@ async function walk(browser, phone) {
     viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
     deviceScaleFactor: software ? 0.5 : 1, isMobile: phone, hasTouch: phone, serviceWorkers: 'block',
   });
-  const errors = [], requests = [];
+  const errors = [], requests = [], lookups = [];
   let expected, stage = 'load';
   await context.routeWebSocket('**/*', socket => {
     errors.push('Blocked unexpected WebSocket');
@@ -68,6 +68,11 @@ async function walk(browser, phone) {
     if (url.origin !== homes || request.method() !== 'GET' || url.pathname.startsWith('/api/'))
       return refuse(route, 'Blocked ' + request.method() + ' ' + url.origin + url.pathname);
     const path = url.pathname === '/tour' ? '/tour.html' : decodeURIComponent(url.pathname);
+    if (path.startsWith('/quay-tools/')) {
+      if (request.headers().authorization || request.headers().cookie || request.headers().referer || url.search)
+        return refuse(route, 'Unexpected data in Hub request');
+      lookups.push(path);
+    }
     const file = await realpath(resolve(build, '.' + path)).catch(() => null);
     if (!file?.startsWith(build + sep)) return refuse(route, 'Missing local file ' + path);
     return route.fulfill({ path: file });
@@ -181,6 +186,23 @@ async function walk(browser, phone) {
         const link = panel.locator('a[href="' + href + '"]');
         assert.match(await link.getAttribute('rel'), /noreferrer/);
       }
+      for (const tool of ['privacy', 'alternatives']) {
+        stage = id + ' ' + tool;
+        const before = lookups.length;
+        await press('hub:' + tool);
+        assert((await panel.innerText()).includes(profiles[id].name));
+        assert.equal(await panel.locator('a').count(), 0);
+        await press('hub-close');
+        await press('hub:' + tool);
+        assert.equal(lookups.length, before, 'Read before approval');
+        await click(panel.getByRole('button', { name: 'Allow once', exact: true }));
+        await panel.getByText(/Hub snapshot · /).waitFor();
+        assert.deepEqual(lookups.slice(before), ['/quay-tools/' + job.slug + '-' + tool + '.json']);
+        assert((await panel.innerText()).includes(tool === 'privacy' ? job.app : job.service));
+        await fits();
+        await press('hub-close');
+        assert.deepEqual(errors, []);
+      }
       for (const scope of [0, 1]) {
         stage = id + ' scope ' + scope;
         await press('scope:' + scope);
@@ -195,7 +217,7 @@ async function walk(browser, phone) {
         verify(prompt, id);
       }
       await inspectStorage();
-      console.log(device, district, id, 'both examples');
+      console.log(device, district, id, 'both Hub permissions and both examples');
     }
     stage = 'regular conversation';
     await press('tab:People');

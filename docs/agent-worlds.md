@@ -42,6 +42,34 @@ flowchart TD
 | How people walk to props, pass them and present a choice | [Acted scenes](../webgpu/docs/ACTING.md) and [blocking](../webgpu/src/acts/blocking.ts) | [Scene tests](../webgpu/test/acts.test.ts) |
 | Where a resident goes, who sees a handoff and who can recall it | [Residents](../webgpu/src/harbour/Residents.ts), [festival](../webgpu/src/harbour/festival.ts) and [workplace choices](../webgpu/src/harbour/duets.ts) | [Physical interactions](../webgpu/test/harbour.play.test.ts), [festival](../webgpu/test/festival.test.ts) and [duets](../webgpu/test/duets.test.ts) |
 
+## One-time Hub permissions
+
+The world owns the permission prompt. In Lantern Quay, the [controller](../webgpu/src/harbour/hubTools.ts) accepts two actions on a [resident’s featured app](../webgpu/src/harbour/uncloud.ts). The host displays those choices on the page and the XR panel. No model can supply a destination or grant itself permission. The tool reads a dated, public catalog file from Homes. A Hub login, the visitor’s installed apps and changes to their Core are outside this permission.
+
+```mermaid
+sequenceDiagram
+    participant V as Visitor
+    participant H as World host
+    participant P as Permission prompt
+    participant S as Homes public snapshot
+    V->>H: Choose resident and lookup
+    H->>P: Bind one prompt to this resident and action
+    alt Deny or leave
+        P-->>H: Drop the prompt
+    else Allow once
+        P->>H: Consume the current approval
+        H->>S: Read one app label or comparison
+        alt Still active and valid
+            S-->>H: Dated public result
+            H-->>V: Show result and optional store links
+        else Cancelled or invalid
+            H-->>V: Return to job or offer a fresh attempt
+        end
+    end
+```
+
+See [permission tests](../webgpu/test/quayHubTools.test.ts), [catalog tests](../webgpu/test/quayHubSnapshot.test.ts) and [the visitor walkthrough](../webgpu/docs/HARBOUR.md#one-lookup-at-a-time). For a future tool that touches private data, require an account-side authorization check for the exact capability and resource. This local prompt alone is sufficient only for public information.
+
 ## Building another world
 
 Use the [OpenCompanion Harbour package](../webgpu/vendor/opencompanion-harbour/README.md) for an existing Three.js host. It supplies a specific cast, motion clips, workbenches and story logic. The room builder, navigation, input and consent screens live in the host. A new cast needs matching actor IDs, models, profiles, animations and save validation. A new route alone cannot create a new cast.
