@@ -7,7 +7,8 @@ const PREFIX = 'quay:act:';
 /** A long reply can be read a few lines at a time while the menu is closed. */
 function passages(speech: string): string[] {
   const parts: string[] = [];
-  for (const word of speech.trim().split(/\s+/)) {
+  // The canvas wraps by word, so preserve section breaks in briefs and recaps.
+  for (const word of speech.trim().replace(/\s*\n\s*/g, ' · ').split(/\s+/)) {
     const last = parts.at(-1);
     if (last && last.length + word.length < 110) parts[parts.length - 1] = `${last} ${word}`;
     else if (word) parts.push(word);

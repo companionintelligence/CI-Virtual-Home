@@ -63,6 +63,12 @@ describe('Lantern Quay in the headset', () => {
     expect(show().title).toContain('3/3');
     expect(panel.content(base, 'Dock', choices.slice(0, 2)).rows[0]!.items[0]!.label).toBe('Talk');
   });
+  it('keeps boundaries between labels and values when the XR caption wraps', () => {
+    const panel = new QuayPanel();
+    const result = panel.content(base, 'Brief', choices, 'Kept out\nNames and addresses\n\nSample draft\nTake the market road.');
+    expect(result.caption).toBe('Kept out · Names and addresses · Sample draft · Take the market road.');
+  });
+
   it('keeps a long reply readable across menu refreshes, starting a new one at the beginning', () => {
     const panel = new QuayPanel(), reply = 'The quay was busy when the first ferry came. '.repeat(6) + 'Then it went quiet.';
     const read = () => panel.content(base, 'Dock', choices, reply);

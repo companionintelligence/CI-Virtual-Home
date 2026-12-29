@@ -668,7 +668,7 @@ export class Harbour {
         return;
       }
       if (sample) {
-        this.output.textContent = 'AI draft · ' + provider.label + '\n' + reply;
+        this.output.textContent = 'AI draft · ' + provider.label + '\nCheck the facts against your example.\n' + reply;
         this.actors.speak(id, reply);
       } else {
         life.recordTurn(id, text, reply);

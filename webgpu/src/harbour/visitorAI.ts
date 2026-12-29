@@ -41,7 +41,10 @@ export function createVisitorAI(config: VisitorAIConfig): VisitorAI {
       const system = 'You are ' + name + ', ' + role + ' at the fictional Lantern Quay. ' + visits[id].work + ' ' + motive +
         ' Speak as yourself in one or two short sentences without speaker labels or stage directions. ' +
         'You only know these public facts and the current question. Never claim to know private details, use tools or carry out actions.';
-      const answer = (await provider.ask(system, question, signal)).replace(/^(Rose|Liv|Nell|Hugo|Felix|Nadia)\s*:\s*/i, '');
+      const speaker = /^(Rose|Liv|Nell|Hugo|Felix|Nadia)\s*:\s*/i;
+      const sound = /^(?:\((?:sound of |SFX\b)[^)]{1,160}\)|\[(?:sound of |SFX\b)[^\]]{1,160}\])\s*/i;
+      const answer = (await provider.ask(system, question, signal))
+        .replace(speaker, '').replace(sound, '').replace(speaker, '');
       if (!answer) throw new VisitorAIError('No spoken reply. Ask a different question.');
       return answer;
     },

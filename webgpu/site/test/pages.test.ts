@@ -42,6 +42,15 @@ describe('what there is a page of', () => {
     const store = readJson<{ apps: { id: string }[] }>('content/story/hub-listings.json').apps.map(a => a.id);
     expect([...listed].sort()).toEqual([...store].sort());
   });
+  test('the app directory offers browser Find instead of inactive search links without JavaScript', () => {
+    const page = pages.get('apps')!;
+    const search = tags.get('apps')!.find(t => 'data-stories' in t.at)!;
+    expect(search.at.class.split(' ')).toContain('needs-js');
+    const quick = /<p class="quick needs-js">([\s\S]*?)<\/p>/.exec(page)?.[1] ?? '';
+    expect(quick).toContain('data-quick=');
+    expect(quick.match(/data-quick=/g)).toEqual(page.match(/data-quick=/g));
+    expect(page).toMatch(/<noscript>[^<]*Find on Page[^<]*<\/noscript>/);
+  });
   test('opens a scene for almost every resident and for each office team', () => {
     let without = 0;
     for (const { id, family } of homes) {
