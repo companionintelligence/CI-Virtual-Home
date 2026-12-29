@@ -13,7 +13,8 @@ import type { Engine, FrameContext } from '../core/Engine';
 import type { ViewControl } from '../ui/ViewControl';
 import type { PanelContent } from '../xr/panelLayout';
 import { QuayPanel } from '../xr/quayPanel';
-import { h } from '../ui/dom';
+import { h, icon, type IconName } from '../ui/dom';
+import { appLogo, comparison } from '../ui/appMarks';
 import { QuayGuide } from './guide';
 import { renderActions } from './actionGroups';
 import { isWorkFact, visits } from './villageLife';
@@ -22,6 +23,7 @@ import { hubConversation, hubQuestions } from './hubConversation';
 import { QuayKeyboard } from '../xr/quayKeyboard';
 import { hubActions, HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
+import { claimsHubAccess } from './chatPrivacy';
 import { chatPrivacyAnswer, isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
 import { providerForm } from './providerForm';
 import { canPair, pairOllama } from './ollamaPair';
@@ -75,8 +77,19 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', css =
 function action(id: string, label: string): Action {
   return { id, label };
 }
+const controlsByAction: Record<string, IconName> = {
+  'tab:Story': 'book', 'tab:Village': 'home', 'tab:People': 'scene', 'tab:Places': 'pin',
+  'tab:Talk': 'chat', 'tab:Invite': 'scene', 'tab:Provider': 'tune', guide: 'help',
+  'hub-menu': 'apps', 'hub-allow': 'check', 'work-question': 'chat', 'duet-next': 'arrow',
+  'watch-plan': 'play', 'duet-repeat': 'replay', 'duet-visit': 'walk', 'leave-plan': 'left',
+  uncloud: 'apps', voice: 'sound', server: 'cloud', retry: 'replay', draft: 'send', find: 'pin',
+  start: 'play', restart: 'replay', chapter: 'book', demo: 'play', workplace: 'walk',
+  news: 'chat', plans: 'list', plan: 'list', time: 'sun', inside: 'home', pier: 'walk', cancel: 'close',
+};
 function button(id: string, label: string, css = '') {
   const b = element('button', label, css);
+  const symbol = controlsByAction[id] ?? controlsByAction[id.split(':')[0]];
+  if (symbol) b.prepend(icon(symbol));
   b.dataset.act = id;
   b.type = 'button';
   return b;
@@ -190,7 +203,7 @@ export class Harbour {
     this.field.maxLength = 384;
     this.field.autocomplete = 'off';
     this.field.setAttribute('aria-label', 'Talk to a neighbour');
-    this.editor.append(this.field, element('button', 'Send'));
+    this.editor.append(this.field, h('button', { type: 'submit' }, icon('send'), 'Send'));
     this.editor.onsubmit = (e) => {
       e.preventDefault();
       const text = this.field.value.trim();
@@ -550,6 +563,14 @@ export class Harbour {
     this.draw();
     return true;
   }
+  private holdClaim(id: Resident, reply: string, source: string, draft = false) {
+    if (!claimsHubAccess(reply)) return false;
+    const label = source + ' · AI reply withheld';
+    const message = 'I can suggest words or help you check a public Hub listing. I can’t open accounts, private files or recordings.';
+    if (draft) this.output.textContent = label + '\n' + message;
+    else this.say(id, message, label);
+    return true;
+  }
   private async ask(text: string, typed = false) {
     if (this.sending || this.reviewing || this.duet || this.tab !== 'Talk') return;
     const mode = this.provider ?? (!this.server ? 'device' : this.hosted ? 'hosted' : 'bridge');
@@ -599,17 +620,15 @@ export class Harbour {
         venue
       );
       if (!controller.signal.aborted) {
-        this.say(
-          id,
-          reply.text,
-          {
-            local: personal ? 'Answered here · No message sent' :
-              hosted ? 'Live AI unavailable · Written reply' : 'Written reply',
-            browser: 'On-device AI',
-            server: 'Local AI',
-            hosted: 'Live AI',
-          }[reply.source]
-        );
+        const source = {
+          local: personal ? 'Answered here · No message sent' :
+            hosted ? 'Live AI unavailable · Written reply' : 'Written reply',
+          browser: 'On-device AI',
+          server: 'Local AI',
+          hosted: 'Live AI',
+        }[reply.source];
+        if (reply.source !== 'local' && this.holdClaim(id, reply.text, source)) return;
+        this.say(id, reply.text, source);
       }
     } catch {
       if (!controller.signal.aborted) this.output.textContent = 'The conversation ended. Please try again.';
@@ -679,6 +698,7 @@ export class Harbour {
         this.output.textContent = 'The story changed. Ask again to continue.';
         return;
       }
+      if (this.holdClaim(id, reply, provider.label, sample)) return;
       if (sample) {
         const warning = draftWarning(id, text, reply);
         if (warning) {
@@ -785,7 +805,7 @@ export class Harbour {
     } else if (this.tab === 'Uncloud') {
       const job = jobs[this.selected];
       title = job.task;
-      line = person.name + ' · ' + job.app + ' or ' + job.service + '?\n\n';
+      line = person.name + ' · ' + job.app + ', alternative to ' + job.service + '\n\n';
       if (this.scope === undefined) {
         line += visits[this.selected].setup + '\n“' + job.request + '”\n\nFictional example · Pick what the agent can read.';
         job.views.forEach((view, index) => add('scope:' + index, view.label));
@@ -1012,7 +1032,12 @@ export class Harbour {
     this.actions = list;
     this.time.textContent = clock(a.hour);
     this.heading.textContent = title;
-    this.caption.textContent = line;
+    if (this.tab === 'Uncloud' && this.scope === undefined && !this.reviewing) {
+      // Render the spoken comparison with the same local artwork as the tours.
+      const job = jobs[this.selected];
+      const pair = h('span', { class: 'quay-app' }, person.name + ' · ', appLogo(job.slug), job.app, comparison(job.service));
+      this.caption.replaceChildren(pair, line.slice(line.indexOf('\n')));
+    } else this.caption.textContent = line;
     this.caption.classList.toggle('quay-brief', this.tab === 'Uncloud' || this.reviewing);
     this.card.classList.toggle('quay-confirm', this.reviewing);
     if (this.tab === 'Uncloud' && this.scope !== undefined && !this.hub.current) {
@@ -1141,8 +1166,10 @@ export class Harbour {
       const apps = this.hub.current?.result.apps ?? [{ id: job.slug, name: job.app }];
       const destinations = apps.map(app => ['https://hub.ci.computer/store/' + app.id, app.name + ' in Hub']);
       destinations.push([hubAlternatives, 'Compare alternatives']);
-      for (const [href, label] of destinations) {
+      for (const [index, [href, label]] of destinations.entries()) {
         const link = element('a', label + ' ↗');
+        const mark = apps[index] ? appLogo(apps[index].id) : icon('apps');
+        if (mark) link.prepend(mark);
         link.href = href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';

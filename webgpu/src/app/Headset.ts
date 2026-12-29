@@ -52,9 +52,12 @@ export class Headset implements Disposable {
     this.scope.defer(manager.onChange(() => {
       const modes = (['vr', 'ar'] as const).filter((mode) => manager.support[mode] !== 'unsupported');
       // The same buttons stay, with the keyboard on them.
-      if (modes.join() === shown) return;
-      shown = modes.join();
-      hud.setImmersive(modes.map((mode) => ({ icon: mode, label: NAMES[mode], press: () => void enter(mode) })));
+      if (modes.join() !== shown) {
+        shown = modes.join();
+        hud.setImmersive(modes.map((mode) => ({ icon: mode, label: NAMES[mode], press: () => void enter(mode) })));
+      }
+      // A queued click would lose user activation. Only offer a click that can request the next session immediately.
+      hud.setImmersiveBusy(manager.state !== 'idle');
     }));
   }
 

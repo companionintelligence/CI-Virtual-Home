@@ -2,16 +2,6 @@
   "$comment": "What every companion says alike in the homes and offices. What each says for itself is in own.json beside this file. {name}: the companion. {person}: whom it is there for. {household}: 'the Halvorsen family'. webgpu/scripts/build-companions.mjs fills these in, holds every sentence to content/story/claims.json and writes webgpu/public/companions/ and said.txt, which lists all of it for a reader.",
   "scripted": "Written beforehand. No model answers here.",
   "about": "Companions live on a screen, a speaker or a headset. Here you see one as a light.",
-  "greetings": [
-    "Hello. I am {name}, {person}’s companion.",
-    "Good to see you. I am {name}. I am here for {person}.",
-    "I am {name}, {person}’s companion. Do look around.",
-    "Welcome in. {name} is my name. I am {person}’s companion."
-  ],
-  "officeGreetings": [
-    "Hello. I am {name}, the companion of {person} here.",
-    "Good to see you. I am {name}. I am here for {person}."
-  ],
   "kind": "I am software. My name is the family’s idea.",
   "officeKind": "I am software. My name is the team’s idea.",
   "questions": {

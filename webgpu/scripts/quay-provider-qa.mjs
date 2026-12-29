@@ -107,18 +107,26 @@ async function walk(browser, phone) {
     await panel.locator('input[aria-label="Talk to a neighbour"]').fill(text);
     await click(panel.locator('form:not(.quay-provider) button'));
   };
+  const privacyQuestions = [
+    'If my repair tickets are on Companion Core, does that mean this live chat stays entirely on my own computer?',
+    'Will what I type be used to train a model?',
+    'How long do you retain my messages?',
+    'Is this chat encrypted end to end?',
+  ];
   const privacyReply = async destination => {
     const before = [requests.length, lookups.length];
-    await send('If my repair tickets are on Companion Core, does that mean this live chat stays entirely on my own computer?');
-    await output.filter({ hasText: destination }).waitFor();
-    const reply = await output.innerText();
-    assert.match(reply, /Answered here · No message sent/);
-    assert(!reply.includes(endpoint) && !reply.includes(token));
+    for (const prompt of privacyQuestions) {
+      await send(prompt);
+      await output.filter({ hasText: prompt }).filter({ hasText: destination }).waitFor();
+      const reply = await output.innerText();
+      assert.match(reply, /Answered here · No message sent/);
+      assert(!reply.includes(endpoint) && !reply.includes(token));
+    }
     assert.deepEqual([requests.length, lookups.length], before);
     assert.deepEqual(errors, []);
   };
   const inspectStorage = () => checkPrivacy(
-    secret, question, chat, followUp, followUpReply, sample, token, model, endpoint, providerError,
+    ...privacyQuestions, secret, question, chat, followUp, followUpReply, sample, token, model, endpoint, providerError,
     'Draft one line', 'How much does Immich cost?',
   );
   const verify = (text, id) => {
@@ -311,6 +319,16 @@ async function walk(browser, phone) {
     assert.equal(requests.length, events + 1);
     await inspectStorage();
 
+    stage = 'claim of private file access';
+    const unsupported = 'I fetched your private files from Hub.';
+    expected = { reply: unsupported };
+    await send(followUp);
+    await output.filter({ hasText: 'AI reply withheld' }).waitFor();
+    const warning = await output.innerText();
+    assert(warning.includes('I can’t open accounts') && !warning.includes(unsupported));
+    assert.equal(lookups.length, hits + 1);
+    verify(followUp, 'rose');
+
     stage = 'provider failure';
     expected = { error: true };
     await send(followUp);
@@ -336,7 +354,7 @@ async function walk(browser, phone) {
     assert.equal(await button('provider-off').count(), 0);
     assert(!(await panel.innerText()).includes(followUpReply));
     await inspectStorage();
-    assert.equal(requests.length, residents.length * 2 + 4);
+    assert.equal(requests.length, residents.length * 2 + 5);
     assert.deepEqual(errors, []);
     console.log(device, district, kind, 'passed', requests.length, 'fixture turns');
   } catch (error) {

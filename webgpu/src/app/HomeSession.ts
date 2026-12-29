@@ -365,14 +365,18 @@ export class HomeSession implements Disposable {
 
   /** Builds, lights and draws the home unseen. The quality may change meanwhile, and then it starts over. */
   private async construct(progress: (share: number) => void): Promise<void> {
-    let key: string;
+    let key: string, refresh: boolean;
     do {
       key = built(this.features);
       await this.build(this.features, progress);
       // The shaders of the picture are built while the rooms are captured, which need their own and hardly any time of the processor.
+      // If all artwork is in the first capture, avoid recapturing six faces per room on the first interactive frames.
+      let painted = false;
+      void this.home!.ready.then(() => { painted = true; });
       const shaders = this.rehearse();
       shaders.catch(() => {});
       await this.entire(() => this.home!.probes.prepare(this.engine.scene));
+      refresh = !painted;
       await this.bake((share) => progress(0.35 + share * 0.6));
       await shaders;
       if (key !== built(this.features)) continue;
@@ -382,7 +386,7 @@ export class HomeSession implements Disposable {
     progress(1);
     // Pictures and rugs are painted while the home is on show already. The rooms' reflections take them in once they are there.
     const home = this.home!;
-    void home.ready.then(() => { if (this.home === home) home.probes.invalidate(); });
+    if (refresh) void home.ready.then(() => { if (this.home === home) home.probes.invalidate(); });
   }
 
   /** In steps with a frame between them, so that the page answers meanwhile. */
@@ -488,7 +492,8 @@ export class HomeSession implements Disposable {
     if (engine.renderer.xr.isPresenting) for (let i = 0; i < 30 && this.frames < drawn + 6; i++) await frame();
     // The light in the viewer's room is measured meanwhile, see ProbeManager.
     // Effects that gather over many frames get several of them in the time of one, as nobody sees these.
-    else for (let i = 0, all = Math.max(8, settling(this.features)), once = Math.max(1, Math.round(all / 10)); i < all; i++) {
+    // Tier 0 and 1 have no temporal history. Extra hidden redraws stall the first interaction on WebKit.
+    else for (let i = 0, all = settling(this.features), once = Math.max(1, Math.round(all / 10)); i < all; i++) {
       engine.renderer.info.reset();
       this.rig!.lighting.update(0.016);
       this.home!.update(i / 60, nav.viewer, engine.camera.getWorldDirection(this.toward));

@@ -482,11 +482,13 @@ body:has([data-photo]) .quay {
 .quay-provider summary { min-height:44px; align-content:center; color:var(--sun); cursor:pointer; }
 .quay .quay-brief strong { display:block; color:#a0f0cf; font-size:13px; margin-block:10px 2px; }
 .quay .quay-brief strong:first-of-type { color:var(--sun); }
-.quay .quay-brief span { display:block; }
-.quay .quay-brief span:last-child { color:var(--paper); }
+.quay .quay-brief strong + span { display:block; }
+.quay .quay-brief strong + span:last-child { color:var(--paper); }
 @media(max-width:767px) and (orientation:portrait) {
   .quay:has(.quay-brief):not(.compact) { max-height:min(41dvh,344px); width:calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
   .quay .quay-brief { font-size:13px; line-height:1.37; }
+  /* Keep the first scope choices in reach without expanding ordinary chats. */
+  .quay:has(.quay-app):not(.compact) { max-height: min(52dvh, 430px); }
 }
 .quay-provider label { display:grid; gap:5px; color:var(--paper); font-size:13px; min-width:0; }
 .quay-provider :is(input,select) {
@@ -596,3 +598,17 @@ body:has(.panel:not([hidden])) .quay { visibility: hidden; }
 .quay-actions button[data-act='switch'] { width: 100%; }
 
 .quay.quay-confirm .quay-bar .quay-head { padding-inline: 15px; }
+
+.quay button > .icon, .quay-links .icon {
+  width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; pointer-events: none;
+}
+.quay nav button > .icon { display: block; margin: 0 auto 3px; }
+.quay .quay-app .app-comparison { display: inline; }
+.quay .quay-app .service-name { white-space: nowrap; }
+.quay .quay-app .app-logo, .quay .quay-links .app-logo {
+  background: white; border-radius: 5px; width: 21px; height: 21px; padding: 2px;
+  margin-right: 6px; object-fit: contain; vertical-align: -5px;
+}
+@media (max-height: 560px) {
+  .quay nav button > .icon { display: none; }
+}

@@ -1,5 +1,6 @@
 import { h, icon, link } from '../ui/dom';
-import { against, type AccessGuide, type AppMark, type Beat, type Story } from './story';
+import { appLogo, comparison } from '../ui/appMarks';
+import type { AccessGuide, AppMark, Beat, Story } from './story';
 
 /** A question that needs no private records, and a boundary worth checking for that job.
  * Keep these tied to the matching descriptions and caveats in content/story/catalog-apps.json.
@@ -38,8 +39,8 @@ export function accessCard(guide: AccessGuide | undefined, story: Story, beat: B
   const prompt = h('p', { class: 'access-prompt' });
   const consequence = h('p', { class: 'access-result', role: 'status', 'aria-atomic': 'true' });
   let remote = false, include = false;
-  const local = h('button', { type: 'button', on: { click: () => { remote = false; update(); } } }, 'Local model');
-  const provider = h('button', { type: 'button', on: { click: () => { remote = true; update(); } } }, 'Cloud provider');
+  const local = h('button', { type: 'button', on: { click: () => { remote = false; update(); } } }, icon('device'), 'Local model');
+  const provider = h('button', { type: 'button', on: { click: () => { remote = true; update(); } } }, icon('cloud'), 'Cloud provider');
   const scene = h('button', { type: 'button', class: 'access-include', on: { click: () => { include = !include; update(); } } }, icon('check'), 'Include scene text');
   function update(): void {
     local.setAttribute('aria-pressed', String(!remote));
@@ -63,7 +64,7 @@ export function accessCard(guide: AccessGuide | undefined, story: Story, beat: B
       const label = beat.examples?.find((e) => e.app.id === app.id) ?? guide.labels[app.id];
       const compared = (i === 0 && beat.against) || label?.against;
       return h('div', { class: 'access-app' },
-        h('p', null, link(`${guide.store}/${encodeURIComponent(app.id)}`, app.name, { class: 'more-link', icon: 'out', rel: 'noopener noreferrer', 'aria-label': `${app.name} in Companion Hub (opens in a new tab)` }), compared && `, ${against(compared)}`),
+        h('p', { class: 'access-listing' }, appLogo(app.id), h('span', null, link(`${guide.store}/${encodeURIComponent(app.id)}`, app.name, { class: 'more-link', icon: 'out', rel: 'noopener noreferrer', 'aria-label': `${app.name} in Companion Hub (opens in a new tab)` }), comparison(compared))),
         questions[app.id] && h('p', null, questions[app.id][1]),
         h('p', { class: 'fine' }, label?.privacy ?? 'Check the Hub listing before connecting your data.'));
     }),

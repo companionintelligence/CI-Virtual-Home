@@ -6,6 +6,9 @@ import { TellCard } from '../src/life/TellCard';
 import { accessCard } from '../src/player/access';
 import { stopCard } from '../src/player/cards';
 import type { Beat, Story, StoryIndex } from '../src/player/story';
+import { appLogo, comparison } from '../src/ui/appMarks';
+import hubLogos from '../src/ui/hubLogos.json';
+import serviceLogos from '../src/ui/serviceLogos.json';
 import { openPage } from './support/page';
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(import.meta.dirname, '../public/stories', name + '.json'), 'utf8'));
@@ -22,6 +25,36 @@ beforeEach(() => { openPage(); });
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe('who gets access in a guided tour', () => {
+  it('keeps the Hub and alternative names readable and decorative marks local', () => {
+    const notion = comparison('Confluence or Notion') as HTMLElement;
+    expect(notion.textContent).toBe(', alternative to Confluence or Notion');
+    const logos = notion.querySelectorAll('img');
+    expect(logos).toHaveLength(1);
+    expect(logos[0].getAttribute('src')).toBe('portal/services/notion.svg');
+    expect(logos[0].getAttribute('alt')).toBe('');
+    expect(appLogo('https://unlisted.invalid')).toBeNull();
+    expect(appLogo('constructor')).toBeNull();
+    expect((comparison('Unlisted') as HTMLElement).querySelector('img')).toBeNull();
+  });
+
+  it('only shows exact, enabled comparison marks with approved files', () => {
+    const services = read<{services: { name: string; id: string; aliases: string[]; mark: {
+      mode: string; logoAllowed: boolean; cleared: boolean; ownedKind: string;
+    } }[]}>('../../../content/story/services').services;
+    const allowed = services.filter(({ mark }) => mark.mode === 'logo' && mark.logoAllowed && mark.cleared && mark.ownedKind === 'exact');
+    expect(serviceLogos).toEqual(Object.fromEntries(allowed.flatMap(s =>
+      [s.name, ...s.aliases].map(name => [name, 'portal/services/' + s.id + '.svg']))));
+    for (const path of new Set(Object.values(serviceLogos))) {
+      const svg = readFileSync(join(import.meta.dirname, '../..', path), 'utf8');
+      expect(svg).not.toMatch(/<(?:script|image|foreignObject)|\bhref\s*=|\bon\w+\s*=/i);
+    }
+    for (const path of Object.values(hubLogos)) {
+      expect(path).toMatch(/^(?:portal\/apps|app-icons)\/[\w./-]+\.webp$/);
+      const root = path.startsWith('portal/') ? '../..' : '../public';
+      expect(readFileSync(join(import.meta.dirname, root, path)).toString('ascii', 8, 12)).toBe('WEBP');
+    }
+  });
+
   it('retains the actual Hub label including tracking for every named app in every home and office', () => {
     expect(stories.filter((s) => s.kind === 'family')).toHaveLength(36);
     expect(stories.filter((s) => s.kind === 'office')).toHaveLength(8);
@@ -33,6 +66,8 @@ describe('who gets access in a guided tour', () => {
         const apps = [...card.querySelectorAll('.access-app')];
         expect(apps).toHaveLength(beat.apps!.length);
         beat.apps!.forEach((app, i) => {
+          expect(Object.hasOwn(hubLogos, app.id), app.id).toBe(true);
+          expect(apps[i]!.querySelector('img.app-logo')?.getAttribute('alt')).toBe('');
           expect(labels.has(app.id), app.id).toBe(true);
           expect(apps[i]!.textContent, app.id).toContain(labels.get(app.id)!);
           expect(apps[i]!.querySelector('a')!.href).toBe(`${links.store}/${encodeURIComponent(app.id)}`);

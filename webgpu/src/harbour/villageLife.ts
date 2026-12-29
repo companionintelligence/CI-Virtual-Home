@@ -2,14 +2,15 @@ import { HarbourLife, converse, type Resident, type Memory, type DialogueOptions
 import { type Festival, type Stop } from './festival';
 import { personas } from './personas';
 import { planAnswer, planFor } from './plans';
+import { chatPrivacyAnswer, dialogueLimits } from './chatPrivacy';
 
 export const visits = {
   nell: {
     setup: 'Nell used a DIY Stick to install Companion Hub on the bakery’s spare PC. The family recipes now live there.',
-    welcome: 'One tray left. Have a taste while it’s hot. Would you take a lemon bun on a crossing?',
+    welcome: 'One tray left for the night shift. Can you help me pick something that’ll survive a crossing?',
     stop: 'bakery',
     name: 'Last Crumb',
-    work: 'Nell bakes lemon buns and oat cakes at Last Crumb. Hugo always saves her a seat.',
+    work: 'Nell runs the market and bakes at Last Crumb. Lemon buns are warm now. Oat cakes travel better.',
     ask: 'What is baking?',
     question: 'What would you bake for the ferry crew at Last Crumb, and why?',
     answer: 'Lemon buns for the crew. Oat cakes travel better, but a warm bun makes the whole cabin smell like home.',
@@ -48,10 +49,10 @@ export const visits = {
   },
   hugo: {
     setup: 'Hugo stages the greenhouse in OpenCompanion to try the lights before the audience arrives.',
-    welcome: 'I’ve grown two lights under glass. Which one catches your eye from the water?',
+    welcome: 'The rosemary’s stolen the front row. Crouch down here. Which light stands out through the leaves?',
     stop: 'garden',
     name: 'Glass Garden',
-    work: 'Hugo tests amber and sea green lights at the Glass Garden. Nadia checks the view from a bench.',
+    work: 'Hugo tests two lights in the Glass Garden. Amber stands out. Sea green melts into the rosemary.',
     ask: 'Which light and why?',
     question: 'Which of your two lights would you put in the Glass Garden window and why?',
     answer: 'I’d go for amber. Sea green looks lovely, but in this window it’s competing with half an acre of leaves.',
@@ -65,7 +66,7 @@ export const visits = {
     welcome: 'The tide just took another step. Walk the route with me once before we announce it.',
     stop: 'charts',
     name: 'Tide & Sound',
-    work: 'Nadia checks the route for Liv’s broadcast. High tide covers the steps. The market road is level.',
+    work: 'Nadia checks Liv’s route before the broadcast. High tide covers the steps. The market road is level.',
     ask: 'A step-free route?',
     question: 'How would you guide a wheelchair user past the steps at high tide in this story?',
     answer: 'Take the level market road from the bakery. Two turns. I’ll check the width by the stalls before Liv reads it out.',
@@ -76,13 +77,13 @@ export const visits = {
   },
   liv: {
     setup: 'Liv keeps the raw recordings on her Hub. She wants a ten-second cue for the ferry.',
-    welcome: 'Ten seconds. One microphone. Want to hear how the children did on their first take?',
+    welcome: 'Ten seconds to catch the ferry skipper’s ear. A ring of the bell or ten voices counting down?',
     stop: 'yard',
     name: 'Broadcast yard',
-    work: 'Liv can open with the harbour bell or a children’s countdown. Felix lent her first record.',
+    work: 'Liv opens with the bell or a children’s countdown. If asked for an intro, say the actual line as if on air.',
     ask: 'Open the show',
     question: 'Improvise your opening line for our ferry broadcast. Which recording would you use?',
-    answer: '“Last ferry, can you hear us? Ten little voices have been waiting all day for you.” Then straight into the countdown.',
+    answer: '“Last ferry, look to the pier. That bell’s for you. Give us a blast if you can see our lantern!”',
     why: 'Felix taped my first show. I’ve still got the bit where I forgot my own name. The kids deserve a first too.',
     topic: /\b(opening|play first|recordings?|radio|air|broadcast|countdown|children|bell)\b/i,
     product: 'Hub',
@@ -214,9 +215,15 @@ export class VillageLife extends HarbourLife {
     // Keep setup separate from the scene so the SDK's per-fact limit
     // cannot truncate the product details on long festival turns.
     const setup: Memory = { id: 'workplace-setup', kind: 'witness', text: visits[id].setup };
-    return [this.active.fact, setup, ...events];
+    const limits: Memory = { id: 'dialogue-limits', kind: 'witness', text: dialogueLimits };
+    return [this.active.fact, setup, limits, ...events];
   }
   chat(id: Resident, text: string, options: DialogueOptions, trail?: Festival, venue?: string) {
+    const disclosure = chatPrivacyAnswer(text, options.hosted ? 'hosted' : options.endpoint ? 'bridge' : 'device');
+    if (disclosure) {
+      options.signal?.throwIfAborted();
+      return Promise.resolve({ source: 'local' as const, text: disclosure });
+    }
     if (isNotebookQuestion(text)) {
       options.signal?.throwIfAborted();
       return Promise.resolve({ source: 'local' as const, text: 'I don’t save personal notes or chats. Shall we get back to the festival?' });

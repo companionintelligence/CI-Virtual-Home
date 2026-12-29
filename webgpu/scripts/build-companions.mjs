@@ -47,18 +47,21 @@ for (const story of stories) {
     : (team?.members ?? []).filter((m) => m.companion).map((m) => ({ id: m.id, name: named(m.id) ?? lines.officePeople[m.title], companion: m.companion, room: m.room, level: null, runtime: m.runtime }));
   if (people.length === 0) { problems.push(`${story.id}: nobody has a companion`); continue; }
   const household = story.title.replace(/^The /, 'the ').replace(/ of .*$/, ''), where = (p, what) => `${story.placeName} / ${p.companion} / ${what}`;
-  const bodies = new Set(), companions = people.map((p, i) => {
+  // A guide in human form and a resident can stand in the same room.
+  const residents = Object.values(json(`content/acts/${story.place}.json`).cast);
+  const bodies = new Set(residents.filter(r => r.body).map(r => `rb-${r.body}`)), companions = people.map((p, i) => {
     if (family && family.members.find((m) => m.id === p.id).age < 18) problems.push(`${p.name} is too young for a companion`);
     const mine = own[`${team?.slug ?? story.id}/${p.id}`];
     if (!mine || !p.name || !p.runtime) { problems.push(`${story.id}: ${p.id} has no words of its own in content/people/own.json, or no name or runtime`); return null; }
-    if (bodies.has(mine.body)) problems.push(`${story.id}: two companions with the body ${mine.body}`);
+    if (bodies.has(mine.body)) problems.push(`${story.id}: two characters with the body ${mine.body}`);
     bodies.add(mine.body);
+    if (!mine.greeting?.includes(p.name) || !mine.greeting.includes(p.companion)) problems.push(`${story.id}: introduce ${p.companion} and ${p.name} in the greeting`);
     const words = { name: p.companion, person: p.name, household }, seed = (seedOf(p.companion) + i) >>> 0, q = lines.questions;
     const stop = ({ at, title, line, holds }, what) => { if (holds && !HOLDS.has(holds)) problems.push(`${where(p, what)}: nobody can hold a "${holds}"`); return { title: say(title, where(p, what)), line: say(line, where(p, what)), ...wish(at, where(p, what)), ...(holds && { holds }) }; };
     const place = stop(mine.place, 'at a place'), tale = stop(mine.story, 'tells');
     return {
       name: p.companion, person: { id: p.id, name: p.name }, body: mine.body, room: p.room, ...(p.level && { level: p.level }), ...(life && { day: hoursOf(life, p.companion) }),
-      greeting: say(fill(pick(office ? lines.officeGreetings : lines.greetings, seed), words), where(p, 'greeting')),
+      greeting: say(mine.greeting, where(p, 'greeting')),
       answers: {
         do: [say(mine.do, where(p, q.do.ask)), say(office ? q.do.afterOffice : q.do.after, where(p, q.do.ask))],
         hears: [...q.hears.answer, q.hears.runtime[p.runtime], ...(office ? [] : [q.hears.children])].map((a) => say(fill(a, words), where(p, q.hears.ask))),

@@ -92,6 +92,18 @@ describe('the heading of the page', () => {
   });
 });
 
+it('holds both headset entry points through a mode change, then restores the same buttons', async () => {
+  const { hud, ui, show } = start();
+  await show();
+  hud.setImmersive([{ icon: 'vr', label: 'Enter VR', press: vi.fn() }, { icon: 'ar', label: 'View in AR', press: vi.fn() }]);
+  const controls = ui.querySelectorAll('button[data-xr]');
+  expect(controls.map((b) => b.getAttribute('aria-label') ?? b.textContent)).toEqual(['Enter VR', 'View in AR', 'Enter VR', 'View in AR']);
+  for (const busy of [true, false]) {
+    hud.setImmersiveBusy(busy);
+    for (const control of controls) expect(element(control)).toHaveProperty('disabled', busy);
+  }
+});
+
 describe('full screen', () => {
   /** The buttons for it, and what they say. */
   const offered = (ui: Piece): string[] => ui.querySelectorAll('button').filter((b) => !b.hidden).map((b) => `${b.attributes.class}: ${b.getAttribute('aria-label') ?? b.textContent}`).filter((b) => /full screen/i.test(b));

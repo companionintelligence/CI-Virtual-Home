@@ -1,3 +1,4 @@
+import { appLogo, comparison } from '../ui/appMarks';
 import { accessCard } from '../player/access';
 import type { AccessGuide, Beat, Story } from '../player/story';
 import { h, icon, type Child } from '../ui/dom';
@@ -25,7 +26,7 @@ export class TellCard {
     this.expand = access ? 'Read & explore' : 'Read it';
     const full = h('div', { class: 'told-full', id: `full-${beat.id}`, hidden: true },
       talk ? h('div', { class: 'told-talk' }, ...told.captions.map((_, i) => said(i, true))) : h('p', { class: 'told-text' }, beat.body),
-      app && h('p', { class: 'told-app' }, app.logo && h('img', { class: 'app-logo', src: app.logo, alt: '', width: 32, height: 32, decoding: 'async' }), h('span', null, h('b', null, app.name))),
+      app && h('p', { class: 'told-app' }, appLogo(app.id), h('span', null, h('b', null, app.name), comparison(beat.against))),
       line(told.agent && !talk ? `${told.agent.name}, ${whose(told.agent.whose)} companion, prepared this.` : undefined), line(told.approval && `Approved by ${told.approval}.`), line(told.why),
       told.xr && h('p', { class: 'hint' }, h('b', null, told.xr.product), ` ${told.xr.sees}`), ...(told.print ?? []).map((text) => line(text, 'fine')), access);
     this.toggle = h('button', { type: 'button', class: 'more-toggle told-more', 'aria-expanded': 'false', 'aria-controls': full.id, on: { click: () => this.read(this.toggle.getAttribute('aria-expanded') !== 'true') } }, h('span', null, this.expand), icon('less'));

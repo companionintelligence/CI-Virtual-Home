@@ -151,7 +151,35 @@ for (const life of lives.values()) { const lost = designs[life.place] && !lifeAt
 
 const { items, siteItems, zones, zoneRooms, rooms, kindNames, home } = json('content/story/roles.json');
 const written = new Map(), stories = [...homes.map((h) => lifeStory(h, `family/${h.family.slug}`) ?? familyStory(h, written)), ...offices.map((o) => lifeStory(o, `workplace?space=${o.id}`) ?? officeStory(o))];
-for (const story of stories) written.set(`${story.id}.json`, JSON.stringify(lean(story)));
+// Give the short app tours the same editorial treatment as a walk through a year.
+// The visitor can still jump to every stop. Keep the original order, IDs, camera
+// and narration, including the first stop for each member of the household.
+const appTours = json('webgpu/scripts/lives/app-tours.json');
+for (const story of stories) {
+  if (!story.life) {
+    const edit = appTours[story.place];
+    if (!edit) throw new Error(`Missing app tour for ${story.place}`);
+    const { walk, tagline, about, closing, tasks } = edit;
+    for (const id of walk) {
+      if (!story.beats.some(b => b.id === id)) throw new Error(`Missing stop ${story.place}/${id}`);
+    }
+    Object.assign(story, { tagline, about, closing });
+    // The tour and stage scripts can give the same character different careers.
+    // Name the task the visitor will join instead of assigning two job titles.
+    for (const person of story.people ?? []) {
+      if (!tasks?.[person.id]) throw new Error(`Missing task for ${story.place}/${person.id}`);
+      person.work = tasks[person.id];
+    }
+    const keep = new Set(['ftue-delivery', 'ftue-hello', 'outro-street', ...walk, ...(story.people ?? []).map(p => p.start)]);
+    for (const beat of story.beats) {
+      if (beat.wakes || beat.activity) continue;
+      // The office's default first three questions per station may give way to
+      // a more telling example from farther down the same list.
+      beat.aside = !keep.has(beat.id);
+    }
+  }
+  written.set(`${story.id}.json`, JSON.stringify(lean(story)));
+}
 // A stop with no app example (notably a captioned walk) still needs the Hub disclosure.
 // Fill those gaps once, using the same availability and comparison checks as the site.
 const uncovered = new Set(stories.flatMap((s) => s.beats.flatMap((b) => (b.apps ?? []).filter((a) => !b.examples?.some((e) => e.app.id === a.id)).map((a) => a.id))));

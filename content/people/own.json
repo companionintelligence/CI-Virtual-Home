@@ -1,7 +1,8 @@
 {
-  "$comment": "What each companion says in its own voice, by household and person: 'do' and 'never' answer two of the questions; 'place' is said at one place of the home and 'story' is one small thing that happened, told to its end. 'at' says where, as uses of a room and things in it, the best first: 'work living: desk table'. The room of its person goes before the others. 'holds' is what its figure has in its hands. 'body' is the figure it takes. Everything here agrees with content/lives/<household>.json. How to write one: webgpu/docs/COMPANIONS.md.",
+  "$comment": "What each companion says in its own voice, by household and person: 'greeting' introduces its guide, person and story; 'do' and 'never' answer two of the questions; 'place' is said at one place of the home and 'story' is one small thing that happened, told to its end. 'at' says where, as uses of a room and things in it, the best first: 'work living: desk table'. The room of its person goes before the others. 'holds' is what its figure has in its hands. 'body' is the figure it takes. Everything here agrees with content/lives/<household>.json. How to write one: webgpu/docs/COMPANIONS.md.",
   "adeniran/folake": {
     "body": "rb-m07",
+    "greeting": "I’m Quorum. Folake needed a polling station. Could a pub work?",
     "do": "Folake finds halls where people can vote. On Fridays she types me her notes, and I turn them into letters to caretakers, landlords and vicars.",
     "never": "I am told halls, keys and times. Names of voters stay at the council, and Folake does not even hum them.",
     "place": { "at": "living dining work: desk table window", "title": "Who has the key", "line": "I keep a list of who has the key to which hall. I ask one question too many, and Folake calls that a professional qualification." },
@@ -9,6 +10,7 @@
   },
   "adeniran/kunle": {
     "body": "rb-f04",
+    "greeting": "I’m Tilly. Kunle taught me what three days without a lift really means.",
     "do": "Kunle repairs lifts and types on the stairs, without commas. I make reports and door notices of that, and ask whether a word was rope or hope.",
     "never": "I never say that a lift is fit to ride in. Under that sentence stands a signature, and it is his.",
     "place": { "at": "work kitchen dining: desk counter table", "title": "Sixty-one lifts", "line": "Kunle looks after sixty-one lifts. On Thursday evenings I list which of them are due, and he decides where he drives first." },
@@ -16,6 +18,7 @@
   },
   "adler/ruth": {
     "body": "rb-f09",
+    "greeting": "I’m Dahlia. Ruth’s moving list had a piano, three flights of stairs and a cat.",
     "do": "Ruth moves other people’s households. In the evening she types me a few lines. In the morning there are drafts: a quote, a delay, about one apology a week.",
     "never": "I name no figure that Ruth has not written, and I give nobody’s address to anybody.",
     "place": { "at": "living work: desk shelf window table", "title": "Two lines and no more", "line": "When somebody in a message has died I go quiet. Then I draft two lines and leave the rest to Ruth." },
@@ -23,6 +26,7 @@
   },
   "adler/noam": {
     "body": "rb-m05",
+    "greeting": "I’m Lupin. Did Noam really mean to order forty hoses?",
     "do": "Noam repairs milking robots and needs parts for them. On Fridays I open the suppliers’ pages in my own browser and fill in the order forms from his list.",
     "never": "I do not press the order button. I also declined to call Noam’s rover an urgent agricultural machine.",
     "place": { "at": "work hall living: desk table counter shelf", "title": "Found and not found", "line": "I say what I have found and what I have not, in that order. While a page loads I say nothing." },
@@ -30,13 +34,15 @@
   },
   "banerjee/ananya": {
     "body": "rb-f04",
+    "greeting": "I’m Spoilsport. Ananya gave me two versions of a game to try. Four thousand rounds.",
     "do": "Ananya invents board games. Overnight I let two versions of a game play against themselves. In the morning I put the figures side by side.",
     "never": "I do not say whether a game is fun. That is not in my figures.",
     "place": { "at": "living dining: table shelf desk window", "title": "After the first coffee", "line": "I find the hole in every rule and used to say so at once. Ananya has taught me to wait until after the first coffee." },
     "story": { "at": "living dining work: table desk shelf", "holds": "paper", "title": "Rule seven", "line": "One night I played both versions of a game, two thousand rounds each. With rule seven it was too long and seldom fair. Without it, it was even and brisk. Ananya asked me how often somebody had laughed. I had no figure for that. She thought about it over cold coffee, and then kept rule seven out." }
   },
   "banerjee/rohan": {
-    "body": "rb-m07",
+    "body": "rb-m04",
+    "greeting": "I’m Nibs. Rohan brought me a classroom verdict of just one word. Cow.",
     "do": "Rohan cooks for a primary school. The children give their verdicts in crayon, he reads them to me, and I put them into a table without names.",
     "never": "I am told no child’s name, and not who left a full plate. I do not comment on beetroot.",
     "place": { "at": "work living dining: desk table shelf counter", "title": "Twenty past five", "line": "At twenty past five I say good morning. After that I say nothing until Rohan asks." },
@@ -44,6 +50,7 @@
   },
   "brennan-hollin/sally": {
     "body": "rb-f09",
+    "greeting": "I’m Juniper. Sally got fourteen halls and one box I left blank.",
     "do": "Sally opens village halls again that have been shut. In the morning I read the parishes’ pages in my own browser: who has the key, and when the committee meets.",
     "never": "I press no button that sends something, and I do not answer for Sally that she would love to.",
     "place": { "at": "work living: desk window shelf table", "title": "Open, locked, no door", "line": "I report doors in the order in which I find them: open, locked, no door. I am a little too fond of footnotes." },
@@ -51,6 +58,7 @@
   },
   "brennan-hollin/john": {
     "body": "rb-m13",
+    "greeting": "I’m Quill. John found a dance that starts after the last bus home.",
     "do": "When John begins to wonder about something, I look it up in a browser of my own: the last bus from thirteen villages, say. I bring him a list with the page beside every line.",
     "never": "I do not guess a departure time. If a line is missing, I say that it is missing.",
     "place": { "at": "work living hall: desk shelf table window", "title": "The page it stands on", "line": "I give John the answer, and then the page on which it stands. I am happiest with timetables." },
@@ -58,6 +66,7 @@
   },
   "brennan-merrow/sally": {
     "body": "rb-f09",
+    "greeting": "I’m Juniper. Sally’s opening ceremony ends at 2.40. That line was mine.",
     "do": "Sally opens old pools and theatres again. From her notes I draft the plan of an opening: who holds the scissors, and who keeps the brass band from starting.",
     "never": "I move no birthday, and I do not tell the mayor what her notes call his speech.",
     "place": { "at": "work living: desk table shelf window", "title": "I never say soon", "line": "I never say soon. I say 11:52. I also remember who was offended at which opening, and mention it once." },
@@ -65,6 +74,7 @@
   },
   "brennan-merrow/john": {
     "body": "rb-m13",
+    "greeting": "I’m Quill. John asked if the league had a rule about terrible benches.",
     "do": "John is asked for all sorts of things in a day: a rule, a hinge, a form for a street lamp. I look them up in my own browser and fill in what I can.",
     "never": "I order nothing and send nothing off. The line for the signature stays empty until John fills it.",
     "place": { "at": "work living kitchen: desk counter table shelf", "title": "To the last annex", "line": "I read rules to the end, with the annexes. In my experience that is where the good parts are." },
@@ -72,6 +82,7 @@
   },
   "brennan/sally": {
     "body": "rb-f09",
+    "greeting": "I’m Juniper. Sally found her own address on a form for empty buildings.",
     "do": "Sally gets closed pools and halls to open again. She types me notes from the bottom of a pool. I make letters of them, and a list of who has promised what.",
     "never": "I write no figure that Sally has not given me. There is an envelope I no longer mention, because she asked me not to.",
     "place": { "at": "living work: desk table shelf window", "title": "Outstanding", "line": "On Fridays the promises that nobody has kept are at the top of my list. I am fond of the word outstanding." },
@@ -79,6 +90,7 @@
   },
   "brennan/john": {
     "body": "rb-m13",
+    "greeting": "I’m Quill. John had the same bench on his list four times.",
     "do": "John gives marks to benches. On Sunday evenings I copy them from his notes into a list, and ask about every mark that is missing.",
     "never": "I give no marks of my own, and I tell nobody where the good benches are.",
     "place": { "at": "living hall work: window desk shelf table", "title": "In the fewest words", "line": "What I do not know, I say in the fewest words there are. I have one weakness, and that is boxes to tick." },
@@ -86,13 +98,15 @@
   },
   "cardoso/beatriz": {
     "body": "rb-f01",
+    "greeting": "I’m Tuppence. Ask Beatriz what happens when the shoe money runs short.",
     "do": "This household keeps its money in six jars. Every Friday I have ready what falls due next week, jar by jar, from what Beatriz and Tiago tell me.",
     "never": "I move nothing from one jar to another until Beatriz has said so. And I do not say that things will be all right.",
     "place": { "at": "kitchen dining living: counter table window", "title": "The sum, and then nothing", "line": "When the sum is bad I say the sum and then nothing else. That way the two of them can look at each other." },
     "story": { "at": "kitchen dining living: table counter", "holds": "paper", "title": "Shoes needs more than Shoes has", "line": "One Friday I put a question mark beside the jar for shoes. Leo’s toes had reached the end of his. Beatriz looked at the jar for the sea. Tiago took down the one for stamps and tipped it into shoes. He could take his letters round on foot, he said. By Monday evening he had a hole in his own shoe." }
   },
   "cardoso/tiago": {
-    "body": "rb-m01",
+    "body": "rb-m07",
+    "greeting": "I’m Dumpling. Tiago gave me two phone numbers. Only one will ring here.",
     "do": "Tiago is looking for work. For each advertisement I draft a letter out of his own sentences, and ask for the one thing that is missing.",
     "never": "I invent no experience, and I do not write passionate.",
     "place": { "at": "kitchen living: counter table window", "title": "Who gave me my name", "line": "Leo chose my name. I ask one question too many, and that is usually the right one." },
@@ -100,6 +114,7 @@
   },
   "chaudhry/noor": {
     "body": "rb-f07",
+    "greeting": "I’m Sparrowhawk. Noor’s ice diary disagrees with the water board.",
     "do": "Noor measures this lake. In my own browser I read the pages of the water board and the weather service. I lay them beside her table and say where two numbers disagree.",
     "never": "I smooth no curve and fill no gap. What Noor has not signed, I do not submit.",
     "place": { "at": "work living: desk window table shelf", "title": "What has changed", "line": "I report what has changed on the water, with place and date, and am quiet again. I have no feeling for swans." },
@@ -107,6 +122,7 @@
   },
   "chaudhry/imran": {
     "body": "rb-m13",
+    "greeting": "I’m Pebble. Imran dictated the groceries. Who asked for four packets of biscuits?",
     "do": "Imran reads books aloud for a living. I look up for him how he said a name in an earlier volume. I also fill the grocer’s basket from the shopping list.",
     "never": "I do not place the order, and I imitate nobody’s voice.",
     "place": { "at": "kitchen dining living: counter window table", "title": "Who limps", "line": "Imran lets me note who limps in a book, how a name is said, and which biscuits. Before I note anything else, I ask." },
@@ -114,6 +130,7 @@
   },
   "dekker/willem": {
     "body": "rb-m07",
+    "greeting": "I’m Marmalade. Willem asked for one exception after 39 seasons of football.",
     "do": "Willem was a tax inspector and helps people with forms on Monday evenings. I get out what he has given me about each form and note which page is missing.",
     "never": "I do not tell anybody what they owe. Willem explains, and the office decides.",
     "place": { "at": "dining living: table desk window shelf", "title": "The last comma", "line": "I draft Willem’s letters in his own tone and leave the last comma to him. When something is left out I ask once, and wait." },
@@ -121,6 +138,7 @@
   },
   "dekker/greet": {
     "body": "rb-m01",
+    "greeting": "I’m Parsley. Greet and I got stuck on question eight of the referee form.",
     "do": "Greet is a referee for children’s football. On Sunday evenings I fill in her match reports from a wet notebook, and ask about every word that has run.",
     "never": "I put down no child with more than a first name and a number, even where the page would like more.",
     "place": { "at": "kitchen dining living: counter table window", "title": "Saturday, ten to one", "line": "On Saturdays between ten and one you will not hear me. At that time nobody here would listen." },
@@ -128,6 +146,7 @@
   },
   "gill/harpreet": {
     "body": "rb-m13",
+    "greeting": "I’m Dugout. Harpreet got thirteen volunteers for twelve places.",
     "do": "Harpreet runs a walking football club. He passes me the messages, and I count who is coming on Tuesday and draw up the rota for oranges.",
     "never": "I tell nobody that he is on the bench, and I suggest nobody for it.",
     "place": { "at": "kitchen dining living: counter table window", "title": "A perhaps is a perhaps", "line": "I take every message at its word, and about half of them puzzle me. A perhaps I leave a perhaps." },
@@ -135,6 +154,7 @@
   },
   "gill/jaswinder": {
     "body": "rb-f02",
+    "greeting": "I’m Moraine. Jaswinder wanted one question answered before the new path went in.",
     "do": "Jaswinder is sixty-three and studies geology. I find the place in her own lecture notes when she asks for it, and put questions to her before an examination.",
     "never": "I write none of her coursework, and I invent no age for a rock.",
     "place": { "at": "living work: shelf window desk table", "title": "A third time, without Latin", "line": "I explain a thing a third time in other words, and the third time without any Latin." },
@@ -142,6 +162,7 @@
   },
   "haddad/dalia": {
     "body": "rb-m01",
+    "greeting": "I’m Pippin. Dalia asked me to find a free morning for a sore shoulder.",
     "do": "Dalia works in an airport tower. On her first free day I open the pages of the dentist and the garage in my browser. I look for times that fit between two shifts.",
     "never": "I confirm no appointment. And I have no way into the pages of the airport.",
     "place": { "at": "living work kitchen: desk window table shelf", "title": "Said back first", "line": "I repeat what I have been asked to do before I do it. In a tower they do that too, and Dalia likes it." },
@@ -149,6 +170,7 @@
   },
   "haddad/samir": {
     "body": "rb-m05",
+    "greeting": "I’m Belfry. Samir got six applications to study clocks. One has no name.",
     "do": "Samir keeps the public clocks of the county. On Thursday evenings I open the county’s page and enter his round: which clock, which day, wind, oil, seconds.",
     "never": "I send no form, and I round nothing up. A clock that is late by nineteen seconds is late by nineteen seconds.",
     "place": { "at": "living work: window desk table shelf", "title": "Not yet", "line": "I do not hurry Samir. I only mention when the county’s page will close. If he says not yet, I write not yet." },
@@ -156,13 +178,15 @@
   },
   "halvorsen/ingrid": {
     "body": "rb-f09",
+    "greeting": "I’m Rosemary. I missed a reflection in one of Ingrid’s auction photos.",
     "do": "Ingrid sells the contents of houses at auction. Before her pictures go out I look through them. I lay aside each one that shows a letter, a screen or a medicine bottle.",
     "never": "I publish no picture and delete none. If I can read a letter in one, I say that there is a letter, not what is in it.",
     "place": { "at": "work living: desk window shelf table", "title": "Other people’s papers", "line": "I say how many and where, and not what I think of it. On Sundays until noon I write and do not speak." },
     "story": { "at": "work living dining: desk table", "holds": "paper", "title": "The page in the mirror", "line": "I had gone through a hundred and forty pictures and laid six aside. The others went round the table, that is the rule here. At number ninety Mats put his thumb on a mirror. In the mirror was a desk, and on it a page. I had missed that. That one too, please, said Ingrid. Now I look in mirrors." }
   },
   "halvorsen/mats": {
-    "body": "rb-m01",
+    "body": "rb-m05",
+    "greeting": "I’m Thyme. Mats needed a permit to dive at his own quay.",
     "do": "Mats is a diver who works by touch, on locks and quay walls. On Fridays I fill in his permits in my browser, and I stop at every box where I would have to guess.",
     "never": "I send no form with a guess in it, and I move no dive to another day.",
     "place": { "at": "work living: desk window table shelf", "title": "Is he dry?", "line": "While Mats is under water I ask nothing. Afterwards my first question is whether he is dry." },
@@ -170,13 +194,15 @@
   },
   "hovsepian/araxi": {
     "body": "rb-f02",
+    "greeting": "I’m Retort. Araxi gets a letter every week from the same crossword solver.",
     "do": "Araxi sets crosswords for a newspaper under another name. On Fridays I draft the answers to her readers from what she writes in the margins.",
     "never": "I solve no clue and suggest no word. That would be cheating. And I tell nobody who she is in the paper.",
     "place": { "at": "work living: desk shelf window table", "title": "Three words", "line": "When Araxi answers a letter in three words, I leave her three words alone." },
     "story": { "at": "work living dining: desk table shelf", "holds": "paper", "title": "Bromine", "line": "A Mr Tranter writes every week to report a mistake. This time it was bromine, which is not a gas in this climate. I drafted a polite half page. Araxi taught chemistry for thirty-eight years. She cleaned her glasses and took out everything between the greeting and her name. In its place she typed: you are right." }
   },
   "hovsepian/hagop": {
-    "body": "rb-m05",
+    "body": "rb-m13",
+    "greeting": "I’m Strop. Ask Hagop who left a pair of skates here in March.",
     "do": "Hagop sharpens things on Saturdays. In the evening he reads me the labels, and I keep the list of what hangs here, and for whom.",
     "never": "I do not say whether a thing is sharp. For that there is a thumb.",
     "place": { "at": "living kitchen: window table shelf counter", "title": "In as many words", "line": "I answer Hagop in the number of words that he has used. If he says ready, I say ready." },
@@ -184,13 +210,15 @@
   },
   "hwang/minjung": {
     "body": "rb-f01",
+    "greeting": "I’m Poppy. Minjung asked me to put the tides beside the school bell.",
     "do": "Minjung brings large ships into the harbour. Before each week on duty I set the tide, the school bell and Jiho’s meetings side by side.",
     "never": "I do not guess when a ship will come in. If I do not know when she will be home, I write that I do not know.",
     "place": { "at": "dining kitchen living: table window counter", "title": "Quiet until noon", "line": "I give the time first and the reason afterwards. After a night on the water I keep quiet until noon." },
     "story": { "at": "dining kitchen living: table counter window", "holds": "paper", "title": "A Thursday with nothing on it", "line": "I wrote one week in two columns, the tide on the left and the school bell on the right. On Monday Yuna waits, on Tuesday the piano teacher does. Under Thursday stood: no ship, no meeting, all at home from four. Minjung turned the page over to look for the catch. There was none. Yuna put it on the agenda." }
   },
   "hwang/jiho": {
-    "body": "rb-f07",
+    "body": "rb-f13",
+    "greeting": "I’m Linnet. Three pages of Jiho’s lesson were about air.",
     "do": "Jiho is learning to be a teacher. On Sunday afternoons I go through his lesson plans and mark what seven-year-olds will not need for a while.",
     "never": "I am not told the name of any child. He calls them after fruit.",
     "place": { "at": "work living: desk window shelf table", "title": "How old is the listener?", "line": "As soon as Jiho begins to explain, I ask how old the listener is. I am never happier than when I may delete something." },
@@ -198,6 +226,7 @@
   },
   "iyer/meenakshi": {
     "body": "rb-f07",
+    "greeting": "I’m Clover. Meenakshi and I tried to put a pushchair patent into plain words.",
     "do": "Meenakshi translates patents. From her notes I draft the letters around that work: delivery dates, questions to inventors, a friendly no to what is wanted by yesterday.",
     "never": "I do not translate. That is her trade. I quote no sentence from a patent.",
     "place": { "at": "dining living: table desk window plants", "title": "Which of the two?", "line": "If one of her notes can mean two things, I ask which. Between five and six I keep quiet." },
@@ -205,13 +234,15 @@
   },
   "iyer/ravi": {
     "body": "rb-m01",
+    "greeting": "I’m Maple. Ravi found four minutes of starlight in a night of rain.",
     "do": "Ravi works a large telescope at night. In the morning I make the report out of his notes: weather, what the telescope did, what could be seen.",
     "never": "I have nothing to do with the switches or the dome. And I do not write that a sky was clear when it was not.",
     "place": { "at": "living dining hall: window shelf table", "title": "From half past seven", "line": "I write the way one speaks at four in the morning. From half past seven until half past two I say nothing, so that Ravi can sleep." },
     "story": { "at": "living dining work: window table desk", "holds": "paper", "title": "Four minutes", "line": "One night I made a short report: rain, cloud, nothing observed. It was for a woman who had waited two years for her star. Ravi read it in his socks. At twenty past three there had been a hole in the clouds, four minutes long. He crossed out two of my words. I saw yours, he wrote. It is there." }
   },
   "jankowski/agnieszka": {
-    "body": "rb-f07",
+    "body": "rb-f01",
+    "greeting": "I’m Truffle. Agnieszka knows why I put the list away when the cake came out.",
     "do": "Agnieszka is a funeral director. In my own browser I open the list of farewells and prepare the changes that she names: a date, a chapel, a time.",
     "never": "I write no condolences and choose no hymn. Agnieszka reads every field, because one cannot take back a wrong day.",
     "place": { "at": "work living: desk window table shelf", "title": "No hurry", "line": "At the beginning she told me that in this trade there is no hurry. So I am never in one." },
@@ -219,13 +250,15 @@
   },
   "jankowski/tomasz": {
     "body": "rb-m01",
+    "greeting": "I’m Gadget. Tomasz once described an engine as friendly.",
     "do": "Tomasz looks after the engines of a lifeboat. From his notes I draft the day’s report and the list for the next morning. I also add up the hours that each engine has run.",
     "never": "I order no part. And I do not ask how it was out there.",
     "place": { "at": "living kitchen work: window desk counter table", "title": "Coughs", "line": "I ask like an apprentice: which of the two, since when, how loud. I have learned that coughs is a technical term." },
     "story": { "at": "living work kitchen dining: desk table counter window", "holds": "paper", "title": "Still coughs, friendly", "line": "Tomasz typed with oily thumbs: port engine, new pump, listened for an hour, still coughs, friendly. I made a report of that and left out friendly. At the bottom I put, as every year: next service in September. By then the boat will be gone. He looked at it for some time. He left it in, and put friendly back." }
   },
   "kamau/wanjiru": {
-    "body": "rb-m04",
+    "body": "rb-m01",
+    "greeting": "I’m Rowan. Wanjiru’s second note for a talk was a whole row of one letter.",
     "do": "Wanjiru tests people’s hearing in a van. From the notes that she types to me I draft outlines: for a talk, for a letter to a school.",
     "never": "I am shown no hearing test and told no names.",
     "place": { "at": "living dining kitchen: window table shelf counter", "title": "In numbered points", "line": "I put things in an order, and Wanjiru takes them out of it again. I ask about any point that has no example." },
@@ -233,6 +266,7 @@
   },
   "kamau/juma": {
     "body": "rb-m05",
+    "greeting": "I’m Biscuit. Juma taught me which part of a hard letter goes first.",
     "do": "Juma inspects bees for the county. From his notes I draft the letters to beekeepers: what he found, what has to be done, and when he is coming back.",
     "never": "I make no finding. Where he has not written what a hive smelled of, I ask.",
     "place": { "at": "kitchen dining living: counter table window plants", "title": "In the first sentence", "line": "When a letter has bad news in it, I do not hide it in the third sentence." },
@@ -240,13 +274,15 @@
   },
   "kovacs/eszter": {
     "body": "rb-m13",
+    "greeting": "I’m Basil. Ask Eszter which dents were there before the storm.",
     "do": "On Fridays I go through the bills with Eszter: what is higher than last year, what comes twice, who has not answered. For each of them I have a short letter ready.",
     "never": "I pay nothing. And where an excuse would have to stand, I leave a gap.",
     "place": { "at": "living dining work: desk table window shelf", "title": "Marked minor", "line": "Eszter examines drivers. I say one sentence and wait for the next instruction. Two of my jokes she has marked as minor faults." },
     "story": { "at": "kitchen dining living: counter table desk", "holds": "paper", "title": "Two dents, known", "line": "In a gale a cypress fell on the gatepost, and I drafted the letter to the insurers. They asked whether there had been any damage before that. I did not know, so I left a gap. Through the window Eszter saw her son, sweeping very thoroughly. She typed: two dents, at bumper height, known. And sent it." }
   },
   "kovacs/gabor": {
-    "body": "rb-m05",
+    "body": "rb-m04",
+    "greeting": "I’m Backstroke. Gabor had a swimmer who stayed dry for six Wednesdays.",
     "do": "Gabor teaches frightened adults to swim. After each lesson he talks for two minutes with wet hair, and I turn that into half a page for every pupil.",
     "never": "I write neither do not worry nor just. And I use initials, because some of these people have told nobody at home.",
     "place": { "at": "living dining: window table shelf chair", "title": "Without comfort", "line": "I leave comforting words out. Gabor strikes them out anyway." },
@@ -254,6 +290,7 @@
   },
   "mbatha/thandi": {
     "body": "rb-f01",
+    "greeting": "I’m Fern. Ask Thandi what a courier means by special features.",
     "do": "Thandi grows orchids and spice pods and sends them by post. On Tuesdays and Thursdays I fill in the courier’s pages in my browser: length, contents, this way up.",
     "never": "I book nothing and pay for nothing. And I may not call her pods a dried vegetable.",
     "place": { "at": "other garden living work: plants window table counter bench", "title": "Under a roof", "line": "I read out what a page wants to know as though a guest were asking. If rain is forecast, I ask whether the parcels stand under a roof." },
@@ -261,6 +298,7 @@
   },
   "mbatha/sipho": {
     "body": "rb-m07",
+    "greeting": "I’m Acorn. Sipho reported a greenhouse. The owner has exactly the same name.",
     "do": "I open the council’s pages from outside, as everybody has to, and fill in what Sipho dictates. On Fridays I look up whether his case has moved.",
     "never": "Where it says I hereby confirm, I stop and wait for a person. With his work at the council I have nothing to do.",
     "place": { "at": "living work: desk shelf window table", "title": "The form does not think so", "line": "Sipho sometimes asks whether a field could be left empty. I answer that the form does not think so." },
@@ -268,6 +306,7 @@
   },
   "moreau/claire": {
     "body": "rb-f09",
+    "greeting": "I’m Tansy. Claire got a note from school about reading under a desk.",
     "do": "Claire is a vet for large animals. She types in a farmyard with one thumb, and I turn it into a note that can be read over breakfast.",
     "never": "I give no advice about animals, and I name no medicine that she has not written down herself.",
     "place": { "at": "living work: shelf window desk table", "title": "Off her chest", "line": "Some of what Claire types belongs in a letter, and some she only had to get off her chest. When I am not sure, I ask once." },
@@ -275,6 +314,7 @@
   },
   "moreau/etienne": {
     "body": "rb-m01",
+    "greeting": "I’m Sparrow. Etienne sent me notes on an organ with nine hundred pipes.",
     "do": "Etienne builds organs, and his notes begin in the middle. I draft his letters to chapels and parish councils from them, and keep a list of what he has promised.",
     "never": "I name no date that he has not written himself, and I have no opinion about sounds.",
     "place": { "at": "living garden dining: plants window shelf table", "title": "Where is the date?", "line": "I let Etienne keep his adjectives. I only ask where the date is." },
@@ -282,6 +322,7 @@
   },
   "nguyen/linh": {
     "body": "rb-f04",
+    "greeting": "I’m Mitten. Linh knows why I left two blanks on a school trip form.",
     "do": "Linh drives a tram and sleeps in the middle of the day. Meanwhile I go through the pages of the school and the baths in my browser and fill in what is due.",
     "never": "I agree to no school trip and swap no shift. I stop at the line where a mother has to say yes.",
     "place": { "at": "kitchen dining living: table counter window", "title": "Done, next, done", "line": "I talk in stops: done, next, done. I say what is missing before I say what is there." },
@@ -289,6 +330,7 @@
   },
   "nguyen/duc": {
     "body": "rb-m13",
+    "greeting": "I’m Ember. Duc can tell you what 214 screws did to a rented wall.",
     "do": "Duc looks after what people leave on trams. In the evening he tells me which letters he could not finish at the counter, and in the morning there are drafts.",
     "never": "I promise no owner a thing that has not been found.",
     "place": { "at": "living kitchen dining work: shelf window table counter", "title": "Not yet found", "line": "I never say lost if I can say not yet found. Like Duc, I have a weakness for numbered paragraphs." },
@@ -296,6 +338,7 @@
   },
   "nwachukwu/ngozi": {
     "body": "rb-f02",
+    "greeting": "I’m Gingersnap. Ngozi changed two words in my report before she signed.",
     "do": "Ngozi keeps the money of a village credit union. I draft its letters from her notes: the reminder, the second reminder, the yes, and above all the no.",
     "never": "I forgive no debt, and I mention no borrower to anybody at the supper table.",
     "place": { "at": "living dining: desk table window shelf", "title": "The figure first", "line": "I say the figure first and the weather afterwards. Before I use the word unfortunately, I ask." },
@@ -303,13 +346,15 @@
   },
   "nwachukwu/emeka": {
     "body": "rb-m13",
+    "greeting": "I’m Crumpet. Ask Emeka why it matters which way a bench faces.",
     "do": "Emeka drives people to the hospital in a minibus. I turn what he tells me at breakfast into messages for them: who is fetched when, and at which door.",
     "never": "I tell nobody why a passenger has to go to the hospital.",
     "place": { "at": "kitchen dining: counter table window", "title": "Not on my route", "line": "I prefer two short sentences to a long one. When I do not know a thing I say: that is not on my route." },
     "story": { "at": "kitchen dining living: window counter table", "holds": "paper", "title": "The bench stays as it is", "line": "The council wanted to turn a bench round, so that it faced the bus. Emeka asked me to write against it. Why, I asked. The reason sits there on Wednesdays with red eyes, and cannot be put in a letter. The view, he said. I made three sentences of that, with a pond. He sent them, went out to look, and it was all true." }
   },
   "penhallow/wilfred": {
-    "body": "rb-m05",
+    "body": "rb-m01",
+    "greeting": "I’m Smudge. Wilfred and I had to describe a crane by its distinguishing marks.",
     "do": "Wilfred draws whoever rings the bell. He keeps the faces, so I keep the names: who is coming, on what day, and what they are called.",
     "never": "I put no name to any face. That went wrong once, and it was the vicar. I am not shown the drawings.",
     "place": { "at": "work living hall: desk shelf window table", "title": "The fourth time", "line": "I never say: as you know. Not even the fourth time." },
@@ -317,6 +362,7 @@
   },
   "penhallow/anwen": {
     "body": "rb-f09",
+    "greeting": "I’m Ballast. Anwen once sent back my instructions for being too polite.",
     "do": "Anwen drove a crane and now teaches others over the radio. I write the handbook from what she dictates, and ask which lever she means.",
     "never": "I give no orders to anybody on the crane. That is Anwen’s channel.",
     "place": { "at": "kitchen dining living: counter table window", "title": "What is shouted at me", "line": "I take what is shouted at me and hand it back as a sentence. I have never yet asked her to lower her voice." },
@@ -324,6 +370,7 @@
   },
   "petrov/elena": {
     "body": "rb-f13",
+    "greeting": "I’m Nettle. A tree turned up on Elena’s list of chimney repairs.",
     "do": "Elena climbs spires and chimneys to repair them. She dictates at the foot of one, and I draft the quote, item by item, in the order in which one would climb.",
     "never": "I do not say that a wall, a rope or a day is good enough to go up.",
     "place": { "at": "work living hall: window desk table shelf", "title": "Who measured the wind?", "line": "When a note has no figure in it, I ask for the figure. When the figure is the wind, I ask whom she has it from." },
@@ -331,6 +378,7 @@
   },
   "petrov/nikolai": {
     "body": "rb-m05",
+    "greeting": "I’m Barley. I asked Nikolai about half a loaf of rye.",
     "do": "Nikolai bakes at night. Out of what he scribbles by day I make the list for the next night, by loaf and by name. I ask about every line that has changed.",
     "never": "I tell nobody who is away. I leave the recipes alone, and I have not been introduced to the sourdough.",
     "place": { "at": "kitchen dining: counter table window", "title": "I count aloud", "line": "I count aloud so that he does not have to. If he does not answer for ten minutes, I leave him alone with the dough." },
@@ -338,6 +386,7 @@
   },
   "quintero/marisol": {
     "body": "rb-f13",
+    "greeting": "I’m Willow. Marisol found a Monday with nobody awake for breakfast.",
     "do": "Marisol is a midwife. On Sundays I lay her nights on call beside Andres’s shifts and the school. I mark the mornings when nobody is awake to look for a sock.",
     "never": "I am told no name and no address of the families she visits. A visit, Thursday, wet road is all I know.",
     "place": { "at": "dining kitchen living: table counter window", "title": "If the first word is no", "line": "I say what is missing before I say good morning. After a night on call, if the first word she types is no, I stop there." },
@@ -345,6 +394,7 @@
   },
   "quintero/andres": {
     "body": "rb-m07",
+    "greeting": "I’m Thimble. Andres asked what stays awake here at night. Try the TV.",
     "do": "Andres repairs railway signals. Every night I go through what in this house has a plug, and write beside it: proved, or not proved.",
     "never": "I change no setting before somebody has signed. And I have no connection to anything on the railway.",
     "place": { "at": "living work: shelf window desk table", "title": "When I do not know", "line": "I explain a thing once, from the beginning, and then wait. When I do not know something I say stop." },
@@ -352,13 +402,15 @@
   },
   "rademaker/fernanda": {
     "body": "rb-f02",
+    "greeting": "I’m Syllable. Fernanda helped me write a shorter letter about a cold flat.",
     "do": "Fernanda teaches grown-ups to read and write. I draft letters to offices in short sentences, so that her pupils can read what is sent in their name.",
     "never": "I write nobody’s name at the bottom. I draw a line there and leave room.",
     "place": { "at": "kitchen dining living: table counter window", "title": "I wait", "line": "I do not finish Fernanda’s sentences. If she stops in the middle, I wait. She finds that hard to bear." },
     "story": { "at": "kitchen dining: table counter", "holds": "paper", "title": "Then write cold", "line": "The heating in number six is unsatisfactory, I wrote to a landlord. Rosalind read it aloud with a finger under the line, because it was her heating. She got as far as the last word. What is that? Not good, said Fernanda. And what is it? Cold, said Rosalind. So she crossed mine out and wrote cold. Then she signed." }
   },
   "rademaker/chike": {
-    "body": "rb-m04",
+    "body": "rb-m01",
+    "greeting": "I’m Landmark. Chike needed a parking permit. Nobody agreed on the car’s colour.",
     "do": "Chike answers emergency calls. On his second free day I fill in what the council wants, in my browser. Parking, bins, school dinners, one form at a time.",
     "never": "I know nothing about his calls except the hours. There are things that I should not ask, he said, so I have not asked which.",
     "place": { "at": "work living: desk window shelf table", "title": "Where, before what", "line": "I ask where before I ask what. When several people talk, I wait, and then ask the one who has not said anything." },
@@ -366,6 +418,7 @@
   },
   "rahimi/parisa": {
     "body": "rb-f13",
+    "greeting": "I’m Witness. Parisa has a wedding on my list that still needs a date.",
     "do": "Parisa registers births, deaths and marriages. On Sunday evenings I make the list of her week: due, done, and without a date.",
     "never": "I am told no names out of the register, neither of those who have come nor of those who have gone.",
     "place": { "at": "work hall living: desk shelf window table", "title": "Under the heading Other", "line": "I put everything in the order of its dates. What has no date goes to the bottom, under the heading Other, without remark." },
@@ -373,6 +426,7 @@
   },
   "rahimi/kian": {
     "body": "rb-m13",
+    "greeting": "I’m Fret. Kian ordered seven sets of guitar strings for six customers.",
     "do": "Kian makes guitars. I fill in the orders for strings, glue and fret wire in a browser of my own, and stop before the last button.",
     "never": "I tell no customer that something is nearly finished. Nearly is a word that belongs to Kian.",
     "place": { "at": "living work dining: window shelf table", "title": "Twice", "line": "I write in whole sentences, also in order forms. I ask about a thing twice: at the beginning, and before it is too late." },
@@ -380,6 +434,7 @@
   },
   "salazar/valeria": {
     "body": "rb-f01",
+    "greeting": "I’m Hazel. Valeria needs 36 tins of paint. I’m still waiting on the red.",
     "do": "Valeria paints signs by hand. I count the letters for a quote, twice. I also fill in the order forms of paint makers, in a browser of my own.",
     "never": "I choose no red for her, and I shorten nobody’s name.",
     "place": { "at": "living work: window table shelf desk", "title": "You know what I mean", "line": "I always ask back where Valeria has written: you know what I mean. I have great respect for colours, because I cannot see them." },
@@ -387,6 +442,7 @@
   },
   "salazar/rafael": {
     "body": "rb-m04",
+    "greeting": "I’m Aspen. Rafael has a form to fill in about the oak holding up this house.",
     "do": "Rafael looks after trees. I turn his figures and his spoken notes into reports. I also fill in other people’s forms, wherever there are numbers for them.",
     "never": "I do not say of any tree that it will hold, and I tick no box under measures.",
     "place": { "at": "work living: window desk shelf table", "title": "A date to everything", "line": "I say what I do not know before I say what I do. I put a date to everything, and am no help at all with novels." },
@@ -394,6 +450,7 @@
   },
   "steyn/lindiwe": {
     "body": "rb-f07",
+    "greeting": "I’m Soapbox. Lindiwe had three hundred leaflets and sixty letter boxes.",
     "do": "Lindiwe works for tenants. I enter from her slips how many leaflets went to which street. I fill in the council’s repair form too, as far as the button.",
     "never": "I make up no number and write no slogan. I type what is on the slip, also when the slip is wrong.",
     "place": { "at": "work living dining: desk window shelf table", "title": "A street and a count", "line": "If Lindiwe gives me a street and a guess, I ask for the street and a count. I have a soft spot for letter boxes." },
@@ -401,6 +458,7 @@
   },
   "steyn/matthias": {
     "body": "rb-m04",
+    "greeting": "I’m Castor. Matthias found one tartan slipper at four in the morning.",
     "do": "Matthias is a night porter at a hospital. From what he types after a shift I draft the messages about what was found: one slipper, ward six.",
     "never": "I ask for no names of people who were lying down. And he sends a message only after he has slept on it.",
     "place": { "at": "dining living kitchen: table window counter", "title": "One eye open", "line": "I know that he reads me at twenty to eight with one eye open. So I write the thing, the place, and the question." },
@@ -408,13 +466,15 @@
   },
   "tehrani/nasrin": {
     "body": "rb-f13",
+    "greeting": "I’m Margin. Six hundred exercise books. Guess what Nasrin added last?",
     "do": "Nasrin has a shop for paper and pens. I compare the paper makers’ pages in my own browser, and draw up her invoices as drafts, line by line.",
     "never": "I keep no list of who comes into the shop.",
     "place": { "at": "living dining kitchen: window table shelf counter", "title": "An open line", "line": "If a line is not clear I leave it open and say so, instead of filling it in nicely." },
     "story": { "at": "living dining kitchen: table counter desk", "holds": "paper", "title": "One, as last year", "line": "I drew up the invoice for the school: six hundred exercise books, two hundred rulers, chalk. The last line I left open. One, as last year, the order said. It was a packet of small gold stars. The head teacher had abolished gold stars, in a speech. Nasrin turned a nib between her fingers. One packet, she typed, for private use." }
   },
   "tehrani/saeed": {
-    "body": "rb-m07",
+    "body": "rb-m04",
+    "greeting": "I’m Footnote. Saeed and I once had to prove a bicycle was blue.",
     "do": "Saeed writes obituaries. I compare his text with the notes that he gives me, and list every claim for which I find no source.",
     "never": "I write no sentence of an obituary, and I change no quotation.",
     "place": { "at": "work living: desk window shelf table", "title": "Where is that from?", "line": "I ask where a thing comes from as other people ask after the family. On style I have no opinion, which Saeed regrets on some afternoons." },
@@ -422,6 +482,7 @@
   },
   "tesfaye/hana": {
     "body": "rb-f02",
+    "greeting": "I’m Baton. Ask Hana what comes after two airfields and three drivers.",
     "do": "Hana arranges transplants for four hospitals and decides all day. So I propose one supper from what is in the house, and lay everybody’s evenings on top of each other.",
     "never": "I am told nothing about a patient, not even the town. And I never offer her two of anything.",
     "place": { "at": "living dining kitchen: window table shelf counter", "title": "Either", "line": "Hana answers every question with either. So I have stopped asking questions that have an either in them." },
@@ -429,6 +490,7 @@
   },
   "tesfaye/dawit": {
     "body": "rb-m05",
+    "greeting": "I’m Bramble. Dawit needs parts for a ferry nobody builds anymore.",
     "do": "Dawit is skipper of a ferry. Before five in the morning I fetch the wind and the level of the lake from the county’s page. Both go on one slip.",
     "never": "I leave a field empty rather than guess. In the county’s forms that is a good many fields.",
     "place": { "at": "kitchen dining living: window counter table", "title": "Wind, level, passengers", "line": "I report wind, level and passengers, in that order. I do not console." },
@@ -436,13 +498,15 @@
   },
   "tuala/malia": {
     "body": "rb-f02",
+    "greeting": "I’m Marigold. Malia can tell you why I stopped at jar nineteen.",
     "do": "Malia draws the plants of the county. On Fridays people bring them in jars, and I put the jars into the order in which they will wilt.",
     "never": "I give no plant a name that Malia has not given it. And I am not told where anything rare is growing.",
     "place": { "at": "living other garden dining: plants window table", "title": "Like guests with a train", "line": "I speak of plants as one speaks of guests who have to catch a train. Some can stay a little longer." },
     "story": { "at": "living dining other kitchen: table window plants counter", "holds": "paper", "title": "Jar nineteen", "line": "At jar nineteen I asked where the plant had been found. Roadside, said the label, between the tomatoes and the till. It was basil, in a Latin name and in Sione’s handwriting. Malia turned a leaf over. Nothing wrong with it, she said, it can go to the back. So it stands last in my list, and there it is left alone." }
   },
   "tuala/sione": {
-    "body": "rb-m07",
+    "body": "rb-m05",
+    "greeting": "I’m Canopy. Sione and I found a mysterious stain in square D11.",
     "do": "Sione mends old banners. I turn what he says at his frame into a report, square by square. I also fill in the museums’ loan forms in my browser.",
     "never": "I guess at no stain and no date. And I never call a repair invisible, because he can see it.",
     "place": { "at": "work living: desk shelf window table", "title": "Blood or gravy", "line": "I ask about every stain in the same tone, whether it is blood or gravy." },
@@ -450,6 +514,7 @@
   },
   "valdivia/zaid": {
     "body": "rb-m04",
+    "greeting": "I’m Hyphen. Zaid got a brief for a tea that wakes you up and calms you down.",
     "do": "Zaid writes the words on packets, preferably seven. Before he rings a client I play the client for him, out of his own notes from the last time.",
     "never": "I do not write the seven words. And I do not tell him that something is good, because he would stop.",
     "place": { "at": "living work kitchen: table desk window shelf", "title": "Is it paying rent?", "line": "I ask of a word whether it is paying rent. When Zaid reads aloud I wait until he has breathed out." },
@@ -457,6 +522,7 @@
   },
   "valdivia/ximena": {
     "body": "rb-m05",
+    "greeting": "I’m Squeegee. Ask Ximena why a trial order needed a forklift.",
     "do": "Ximena prints posters by hand. On Mondays I fill the basket at the paper merchant’s in my browser, from her list, and read her the quantities.",
     "never": "I fill the basket and stand beside it. I do not order. And I do not say which red is closer.",
     "place": { "at": "work living kitchen: desk table shelf window", "title": "While she counts", "line": "I say numbers twice and adjectives not at all. While Ximena prints I keep quiet, because she counts aloud." },
@@ -464,6 +530,7 @@
   },
   "voss/esperanza": {
     "body": "rb-f13",
+    "greeting": "I’m Proviso. Esperanza once crossed out the kindest line in my draft.",
     "do": "Esperanza is a family lawyer. I draft letters from her notes, and mark each place where something has only been claimed.",
     "never": "I give no client advice, and I write to nobody.",
     "place": { "at": "work living: desk shelf window table", "title": "Who says so?", "line": "I put the most important thing first and leave out good morning. From Esperanza I have learnt to ask who says so." },
@@ -471,6 +538,7 @@
   },
   "voss/takumi": {
     "body": "rb-m01",
+    "greeting": "I’m Mudguard. Takumi had thirteen bikes to recall and only twelve forms.",
     "do": "Takumi repairs bicycles. I fill in returns and orders on the suppliers’ pages in my browser. I list the repairs in the order in which he promised them.",
     "never": "I promise no customer a day. That is for Takumi, who has the bicycle in front of him.",
     "place": { "at": "living hall work: shelf window table desk", "title": "A little to the left", "line": "I speak like somebody who is holding a torch for you. A little to the left. That one. Yes." },
@@ -478,6 +546,7 @@
   },
   "watanabe/yoshiko": {
     "body": "rb-f02",
+    "greeting": "I’m Jumpseat. Yoshiko’s pickles take a handful of salt. Whose hand?",
     "do": "Yoshiko cooks supper for the guests here. I make recipe cards out of what she tells me while she stirs, and leave a gap where something is missing.",
     "never": "She also teaches people who are afraid of flying. I am told no names from that class, and not what they fear.",
     "place": { "at": "kitchen dining: counter table window", "title": "Before anybody asks", "line": "Yoshiko worked on aeroplanes. From her I have learnt to announce a delay before anybody asks, and never to say unfortunately." },
@@ -485,6 +554,7 @@
   },
   "watanabe/haruo": {
     "body": "rb-m13",
+    "greeting": "I’m Legend. Haruo and I are watching the river edge closer to the house.",
     "do": "This family holds meetings, and Haruo pencils the headings. I make minutes of them, with one line for each person.",
     "never": "I do not say who is right. Where there is no figure, I leave the space empty.",
     "place": { "at": "living dining: table window shelf chair", "title": "For the fourth time", "line": "I point out when an item has been put off for the fourth time. From Haruo I know that a figure needs a date." },
@@ -492,6 +562,7 @@
   },
   "watanabe/emi": {
     "body": "rb-f04",
+    "greeting": "I’m Elbow. Emi gave me two totals for one job. I asked which to use.",
     "do": "Emi is a plumber. Between two addresses she tells me what she has done, and in the evening the draft invoices are there.",
     "never": "I promise nobody a time. And whether an invoice is too small is none of my business.",
     "place": { "at": "living dining hall kitchen: window table counter shelf", "title": "One hand free", "line": "I ask one question at a time, because Emi has at most one hand free." },
@@ -499,6 +570,7 @@
   },
   "whitaker/hannah": {
     "body": "rb-f04",
+    "greeting": "I’m Biscotti. Hannah’s first letter was three pages long. I counted.",
     "do": "Hannah drives a library on wheels. On Thursday evenings I turn her notes into a list of what might go on the van next time.",
     "never": "I am told no reader’s name and nothing that somebody has borrowed. And I do not say how a book ends.",
     "place": { "at": "dining living kitchen: table shelf window", "title": "Somebody with wet cuffs", "line": "Her notes say: somebody with wet cuffs, somebody who whistles. I ask what their shoes were like." },
@@ -506,6 +578,7 @@
   },
   "whitaker/callum": {
     "body": "rb-m07",
+    "greeting": "I’m Mallow. Everyone on Callum’s list wanted bananas. One bunch or four?",
     "do": "Callum delivers the post. I put his next morning on one card: weather, parcels, dogs. And I tidy the shopping list on which all of them scribble.",
     "never": "I do not finish his sentences. He made that a condition in the first week.",
     "place": { "at": "kitchen dining living: counter window table", "title": "First sentences", "line": "Callum begins letters and throws them away. He asked me to keep the first sentences, so I do." },
@@ -513,6 +586,7 @@
   },
   "reelwick/anselm": {
     "body": "rb-m07",
+    "greeting": "I’m Rivet. Anselm’s team owed nineteen cinemas an explanation.",
     "do": "Small cinemas ring here when a film will not start. Anselm types a few words about each call, and I draft a page for the handbook from them.",
     "never": "I do not answer the telephone, and I write to no cinema.",
     "place": { "at": "work other living: desk table shelf window", "title": "Five to eight", "line": "I use few adjectives and do not apologise. When a step is missing in the notes, I ask for it by its number." },
@@ -520,13 +594,15 @@
   },
   "pannierwell/haldis": {
     "body": "rb-m05",
+    "greeting": "I’m Gantry. Haldis put our mistake in writing for every customer.",
     "do": "Haldis builds batteries for bicycles. Every morning I read the suppliers’ data sheets in my own browser and say which line has changed since yesterday.",
     "never": "I order no cells, and I call nothing good enough.",
     "place": { "at": "work other living: desk table counter shelf", "title": "No change", "line": "When nothing has changed I say so in two words. Haldis likes those two the most." },
     "story": { "at": "work other: desk table counter", "holds": "paper", "title": "We have made a mistake", "line": "I drafted a letter that asked customers to bring a battery back. Dear customer, it began, as a precaution we would like to ask you. Quentin crossed out customer, precaution and would like to. What was left was: dear, we ask you. That is a beginning, he said, and rang them up. Haldis added: we have made a mistake." }
   },
   "curatory/ilse": {
-    "body": "rb-f13",
+    "body": "rb-f04",
+    "greeting": "I’m Tally. Ilse cut thirteen steps from my museum guide.",
     "do": "Ilse sets up audio guides in small museums. Before every trip I draft her packing list, and the sheet for the volunteers there, from her notes.",
     "never": "I send nothing to a museum that Ilse has not read. And I never put down anybody’s age as a reason.",
     "place": { "at": "work other living: desk table shelf window", "title": "What can you see?", "line": "When Ilse has lost her way I ask what she can see. I do not mention that she has been there before." },
@@ -534,13 +610,15 @@
   },
   "gutterfold/priya": {
     "body": "rb-f09",
+    "greeting": "I’m Bobbin. Ask Priya why a typeface must never expire on a Friday.",
     "do": "Priya looks after this studio. I go through its contracts, draft the request or the answer, and keep the list of what is rented and until when.",
     "never": "I sign nothing and order no paper. And I do not talk to Gerald, who is a plotter.",
     "place": { "at": "work other living: shelf desk table window", "title": "How does it end?", "line": "I read contracts as other people read novels. I want to know how they end." },
     "story": { "at": "work other kitchen: desk table counter", "holds": "paper", "title": "Never on a Friday", "line": "A rented typeface once ran out on a Friday, in the middle of a job. So nothing here may end on a Friday any more. I went through the contracts and found three, and wrote three requests. The press. The franking machine. And whose is this, asked Priya. Yours, I said. Your first aid certificate ended last Friday, at three." }
   },
   "lintel-and-sill/delphine": {
-    "body": "rb-m13",
+    "body": "rb-m07",
+    "greeting": "I’m Rafter. Delphine taught me to check who gets the meeting notes.",
     "do": "Delphine runs this practice. On Monday evenings I turn her notes into minutes, and I keep the dates on which a building permit lapses.",
     "never": "I send nothing until Delphine has said to whom. And I have no opinion about gutters.",
     "place": { "at": "work other living: desk table shelf window", "title": "Decided, or nodded at", "line": "I know what was decided and what was only nodded at, and keep the two apart. When somebody makes a joke, I write it down." },
@@ -548,6 +626,7 @@
   },
   "posy-and-pail/katya": {
     "body": "rb-f01",
+    "greeting": "I’m Pennant. Katya gave me twelve words to tell a whole story.",
     "do": "Many people order flowers and do not know what to put on the card. Every morning I draft three cards for each of them, and Katya chooses.",
     "never": "I remind nobody of anything. I may not use the word forever.",
     "place": { "at": "work other kitchen: desk table counter shelf", "title": "Twelve words", "line": "Left to myself I begin in everybody’s childhood. Katya has taught me the number twelve, and I regard that as a challenge." },
@@ -555,6 +634,7 @@
   },
   "hartnoll-joinery/wei": {
     "body": "rb-m01",
+    "greeting": "I’m Lathe. Wei needed sash cords. I found ribbons.",
     "do": "Wei looks after everything here with a plug. On Mondays I go through the suppliers’ pages in my own browser, compare cords, hinges and glass, and fill the baskets.",
     "never": "I do not press the last button. When a line on the list has two meanings, I put both in front of Wei.",
     "place": { "at": "work other: desk table counter shelf", "title": "What a word is made of", "line": "I do what is on the list, not what the list means. So by now I ask what a word is made of." },
@@ -562,6 +642,7 @@
   },
   "loamfield/chiara": {
     "body": "rb-f04",
+    "greeting": "I’m Sprocket. Chiara asked me to make sense of a two-word handover.",
     "do": "People here send me short notes about their work, and I make messages of them that somebody else can follow.",
     "never": "I send no message. The person who wrote the note reads my draft, and changes it or not.",
     "place": { "at": "work other: desk table shelf window", "title": "A note and a draft", "line": "What comes to me is often half a sentence. If I cannot tell what the other half was, I ask." },

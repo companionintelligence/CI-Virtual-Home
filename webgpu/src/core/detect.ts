@@ -61,7 +61,7 @@ export function isMobile(nav: NavigatorLike): boolean {
 }
 
 /** Photoreal floors read more than the 16 textures a device grants by default. Asks for more only where the adapter has them. */
-export async function textureLimits(): Promise<Record<string, number>> {
-  const gpu = (navigator as { gpu?: { requestAdapter(o: object): Promise<{ limits: Record<string, number> } | null> } }).gpu, limits = (await gpu?.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null))?.limits;
-  return limits ? { maxSampledTexturesPerShaderStage: Math.min(32, limits['maxSampledTexturesPerShaderStage'] ?? 16), maxSamplersPerShaderStage: Math.min(32, limits['maxSamplersPerShaderStage'] ?? 16) } : {};
+export async function textureLimits(available?: Pick<GPUSupportedLimits, 'maxSampledTexturesPerShaderStage' | 'maxSamplersPerShaderStage'>): Promise<Record<string, number>> {
+  const limits = available ?? (await navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null))?.limits;
+  return limits ? { maxSampledTexturesPerShaderStage: Math.min(32, limits.maxSampledTexturesPerShaderStage ?? 16), maxSamplersPerShaderStage: Math.min(32, limits.maxSamplersPerShaderStage ?? 16) } : {};
 }

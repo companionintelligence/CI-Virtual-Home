@@ -1,9 +1,8 @@
 import { button, h, icon, link, type Child } from '../ui/dom';
 import { accessCard } from './access';
-import { against, type AccessGuide, type AppMark, type Beat, type Example, type Links, type Person, type Place, type Story } from './story';
+import { appLogo, comparison } from '../ui/appMarks';
+import type { AccessGuide, Beat, Example, Links, Person, Place, Story } from './story';
 
-/** Logos and other pictures of the site are named from its root, where this page is as well. */
-const logo = (app: AppMark): Child => app.logo && h('img', { class: 'app-logo', src: app.logo, alt: `${app.name} logo`, width: 32, height: 32, decoding: 'async' });
 const paragraph = (text: string | undefined, kind?: string): Child => text && h('p', { class: kind }, text);
 /** Words with a hyphen, such as Wi-Fi, stay on one line. */
 const whole = (text: string): Child[] => text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? h('span', { class: 'whole' }, part) : part));
@@ -15,7 +14,7 @@ export const kicker = (name: string, where?: string): HTMLElement => h('p', { cl
 function appLine({ apps = [], against: services }: Beat): Child {
   if (apps.length === 0) return null;
   const [first, ...others] = apps;
-  return h('ul', { class: 'apps', 'aria-label': 'Apps' }, h('li', { class: 'app' }, logo(first!), h('span', null, h('b', null, first!.name), services && `, ${against(services)}`)), ...others.map((app) => h('li', { class: 'app' }, logo(app), h('span', null, h('b', null, app.name)))));
+  return h('ul', { class: 'apps', 'aria-label': 'Apps' }, h('li', { class: 'app' }, appLogo(first!.id), h('span', null, h('b', null, first!.name), comparison(services))), ...others.map((app) => h('li', { class: 'app' }, appLogo(app.id), h('span', null, h('b', null, app.name)))));
 }
 
 /** One small job an app can do. The result shows when it is asked for. */
@@ -24,8 +23,8 @@ function exampleOf(example: Example, links: Links, asked: boolean): HTMLElement 
   const facts = h('details', { class: 'example-facts' }, h('summary', null, 'Privacy and costs'), h('p', null, privacy), h('p', null, 'Free on Hub. Hardware, hosting, licenses and connected services can cost extra.'), license && h('p', null, `License: ${license}`), legacy && h('p', null, 'Legacy listing. See OpenCode for new installs.'));
   const store = link(`${links.store}/${app.id}`, `${app.name} on Companion Hub`, { class: 'more-link', icon: 'out', rel: 'noopener noreferrer' });
   if (!asked) return h('div', { class: 'example' }, store, facts);
-  const go = h('button', { type: 'button', class: 'btn', on: { click: () => { result.replaceChildren(h('p', null, outcome), ...(tip ? [h('p', { class: 'hint' }, tip)] : [])); go.hidden = true; } } }, h('span', null, action));
-  return h('div', { class: 'example' }, h('p', { class: 'example-head' }, logo(app), h('span', null, h('b', null, app.name), example.against && `, ${against(example.against)}`)), h('p', { class: 'example-hook' }, hook), go, result, store, facts);
+  const go = h('button', { type: 'button', class: 'btn', on: { click: () => { result.replaceChildren(h('p', null, outcome), ...(tip ? [h('p', { class: 'hint' }, tip)] : [])); go.hidden = true; } } }, icon('play'), h('span', null, action));
+  return h('div', { class: 'example' }, h('p', { class: 'example-head' }, appLogo(app.id), h('span', null, h('b', null, app.name), comparison(example.against))), h('p', { class: 'example-hook' }, hook), go, result, store, facts);
 }
 
 export interface StopActions { links: Links; access?: AccessGuide; /** Opens what there is to try. */ activity(): void; /** Extra reading was opened or closed. */ more(open: boolean): void }
@@ -94,7 +93,7 @@ export function startCard(story: Story, from: Beat | null, actions: StartActions
       voiced && h('button', { type: 'button', class: 'btn primary', on: { click: () => actions.start(true) } }, icon('sound'), h('span', null, `${main} with sound`)),
       h('button', { type: 'button', class: voiced ? 'btn' : 'btn primary', on: { click: () => actions.start(false) } }, icon('play'), h('span', null, voiced ? 'With captions only' : main)),
       actions.watch && h('button', { type: 'button', class: 'btn', on: { click: () => actions.watch!() } }, icon('scene'), h('span', null, 'Watch a scene')),
-      h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, h('span', null, 'Look around')),
+      h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, icon('orbit'), h('span', null, 'Look around')),
       h('span', { class: 'card-length' }, `${stops} stops`)));
 }
 
@@ -111,7 +110,7 @@ function lifeStart(story: Story, from: Beat | null, actions: StartActions): HTML
       h('details', { class: 'about-story' }, h('summary', null, 'How they came to be here'), ...about.map((text) => h('p', null, text)), ...story.fine.map((t) => paragraph(t, 'hint')))),
     h('div', { class: 'card-actions' },
       h('button', { type: 'button', class: 'btn primary', on: { click: () => actions.start(false) } }, icon('play'), h('span', null, from ? 'Begin here' : 'Walk through the year')),
-      h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, h('span', null, 'Look around')),
+      h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, icon('orbit'), h('span', null, 'Look around')),
       h('span', { class: 'card-length' }, 'About five minutes')));
 }
 

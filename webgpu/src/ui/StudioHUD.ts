@@ -154,9 +154,14 @@ export class StudioHUD implements Disposable {
 
   /** Buttons for the headsets and phones that can use them; an empty list takes them away. */
   setImmersive(entries: readonly { icon: IconName; label: string; press(): void }[]): void {
-    fill(this.xr, ...entries.map(({ icon: mark, label, press }) => button({ icon: mark, label, class: 'tool', press })));
+    fill(this.xr, ...entries.map(({ icon: mark, label, press }) => button({ icon: mark, label, class: 'tool', 'data-xr': true, press })));
     this.panels.get('more')?.body.querySelectorAll('[data-xr]').forEach((row) => row.remove());
     this.full.row.after(...entries.map(({ icon: mark, label, press }) => h('button', { type: 'button', class: 'row', 'data-xr': true, on: { click: () => { this.panels.close(); press(); } } }, icon(mark), h('span', null, label))));
+  }
+
+  /** Do not offer a second session while the first is handing the screen back. Includes More on phones. */
+  setImmersiveBusy(busy: boolean): void {
+    this.root.querySelectorAll<HTMLButtonElement>('button[data-xr]').forEach((button) => { button.disabled = busy; });
   }
 
   /** Under the cover nothing here can be reached, and the heading of the page is the one of the cover. */
@@ -194,6 +199,8 @@ export class StudioHUD implements Disposable {
     fill(this.about,
       h('div', { class: 'about-ways' }, link(links.core, 'Buy Companion Core', { class: 'btn primary', icon: 'out' }), link(links.download, 'Download Companion', { icon: 'out' }), link(links.docs, 'Read the docs', { icon: 'out' }), link(gallery.href, gallery.label, { icon: 'arrow' }), link(links.site, 'ci.computer', { icon: 'out' })),
       ...small.map((text) => h('p', { class: 'fine' }, text)),
+      !small.some(text => text.includes('Product names, logos and brands')) &&
+        h('p', { class: 'fine' }, 'Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.'),
       h('p', { class: 'about-legal' }, link(links.privacy, 'Privacy', { class: 'more-link' }), link(links.terms, 'Terms', { class: 'more-link' })),
       h('h3', { class: 'keys-title' }, 'Keyboard'), h('dl', { class: 'keys' }, ...keysFor(document.fullscreenEnabled, next !== null, what).flatMap(([keys, use]) => [h('dt', null, h('kbd', null, keys)), h('dd', null, use)])),
       h('h3', null, 'Your own home'), h('p', { class: 'hint' }, 'Drop a HomeSpec JSON file on the page, paste its text, or choose it here. It is read on this device and sent nowhere.'), file, h('label', { class: 'btn', for: 'spec-file' }, icon('plus'), h('span', null, 'Choose a file')));

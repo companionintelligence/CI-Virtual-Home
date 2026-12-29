@@ -1,6 +1,7 @@
 import { profiles, type Resident } from '@opencompanion/harbour';
 import { personas } from './personas';
 import { draftPrompt } from './uncloud';
+import { chatPrivacyAnswer, dialogueLimits } from './chatPrivacy';
 import { isNotebookQuestion, isWorkFact, visits } from './villageLife';
 import { createChatProvider, type VisitorAIConfig, VisitorAIError } from '../../packages/opencompanion-worlds';
 
@@ -14,25 +15,7 @@ export type VisitorAI = {
   draft(id: Resident, prompt: string, signal?: AbortSignal): Promise<string>;
 };
 
-export { isNotebookQuestion };
-
-// The destination is a property of the current connection, never of a
-// resident's fictional equipment. Keep generic app questions on the Hub path.
-type ChatMode = 'device' | 'hosted' | 'bridge' | Pick<VisitorAI, 'endpoint'>;
-export function chatPrivacyAnswer(text: string, mode: ChatMode): string | undefined {
-  const line = text.toLowerCase().replace(/\s+/g, ' ');
-  const chat = /\b(?:chats?|conversation[s]?|live ai|(?:my|our|this|these|the) (?:questions?|messages?|prompts?|replies|words))\b/.test(line);
-  const privacy = /\b(?:private|privacy|local(?:ly)?|offline|cloud|device|computer|server|hosted|opencompanion|provider|leaves?|sent|send|sends|shared?|save[ds]?|store[ds]?|keep|logs?|recorded|read|see|receives?|where|who gets|access)\b/.test(line);
-  if (!chat || !privacy) return;
-  if (mode === 'device')
-    return 'Live AI is off. Questions stay on this device. Homes uses written replies or AI in your browser and doesn’t save chats.';
-  if (mode === 'hosted')
-    return 'Live AI is on. For AI replies, OpenCompanion receives your question and public story context. Homes doesn’t save chats.';
-  if (mode === 'bridge')
-    return 'Local AI is on. Your question and public story context go through the development server to its configured model. Homes doesn’t save chats.';
-  return 'Your chosen AI at ' + new URL(mode.endpoint).host +
-    ' receives your question and the resident’s public profile. Homes doesn’t save chats. Your provider may retain requests.';
-}
+export { chatPrivacyAnswer, isNotebookQuestion };
 
 const voices: Record<Resident, string> = {
   rose: 'Use a film archivist’s eye for small visual details.',
@@ -45,10 +28,10 @@ const voices: Record<Resident, string> = {
 
 function dialoguePrompt(id: Resident, question: string) {
   const { role, motive } = personas[id];
-  const character = 'You are ' + profiles[id].name + ', ' + role + ' at the fictional Lantern Quay. ' + voices[id] + ' ' + visits[id].setup;
+  const character = 'You are ' + profiles[id].name + ', ' + role + ' at the fictional Lantern Quay. ' + voices[id] + ' ' + visits[id].setup + ' ' + dialogueLimits;
   // A current scene may replace the public one. For example, Felix can
   // answer a question about a fictional handover without reading a letter.
-  const creative = /\b(?:invent|imagine|(?:suggest|create|give|write)\b.*\b(?:name|title|caption|opening line)|nickname|what title|what would you name)\b/i.test(question);
+  const creative = /\b(?:invent|imagine|(?:suggest|create|give|write)\b.*\b(?:name|title|caption|intro|opening line)|nickname|what title|what would you name)\b/i.test(question);
   if (creative) {
     return character + '\nKeep the visitor’s exact names and details. Give only the requested original words in one short line of plain speech.' +
       ' No explanation, stage directions, speaker labels, claims of private knowledge or actions.';
@@ -90,6 +73,11 @@ export function residentProvider(provider: ReturnType<typeof createChatProvider>
       const user = question.trim();
       if (!question.trim() || user.length > 384)
         throw new VisitorAIError('Enter a question. Keep the full request within 384 characters.');
+      const disclosure = chatPrivacyAnswer(user, provider);
+      if (disclosure) {
+        signal?.throwIfAborted();
+        return disclosure;
+      }
       const system = dialoguePrompt(id, question);
       const speaker = /^(Rose|Liv|Nell|Hugo|Felix|Nadia)\s*:\s*/i;
       const sound = /^[\[(](?:sound of |SFX\b|(?:harbour )?bell (?:rings|sound)\b)[^\])]{0,160}[\])]\s*/i;

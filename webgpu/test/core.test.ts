@@ -7,7 +7,7 @@ import { kelvinToLinear } from '../src/scene/atmosphere';
 import { PerformanceMonitor } from '../src/core/PerformanceMonitor';
 import { ResourceScope } from '../src/core/ResourceScope';
 import { findMetricViolations } from '../src/core/units';
-import { detectTier, isHeadset, isMobile, type DeviceSignals } from '../src/core/detect';
+import { detectTier, isHeadset, isMobile, textureLimits, type DeviceSignals } from '../src/core/detect';
 import { resolveFeatures } from '../src/core/features';
 import { TIERS } from '../src/core/tiers';
 import { QualityManager } from '../src/core/QualityManager';
@@ -24,6 +24,14 @@ describe('detectTier', () => {
     ['small limits', { maxTextureDimension2D: 4096 }, 0], ['5K display', { devicePixelRatio: 2 }, 1], ['four cores', { cores: 4 }, 1], ['little memory', { memory: 4 }, 1],
   ] as const)('%s', (_name, change, tier) => { expect(detectTier({ ...desktop, ...change }).tier).toBe(tier); });
 
+  it('uses the selected GPU’s limits without probing again, and requests at most 32 per stage', async () => {
+    const requestAdapter = vi.fn();
+    vi.stubGlobal('navigator', { gpu: { requestAdapter } });
+    try {
+      expect(await textureLimits({ maxSampledTexturesPerShaderStage: 64, maxSamplersPerShaderStage: 16 })).toEqual({ maxSampledTexturesPerShaderStage: 32, maxSamplersPerShaderStage: 16 });
+      expect(requestAdapter).not.toHaveBeenCalled();
+    } finally { vi.unstubAllGlobals(); }
+  });
   it('recognises an iPad behind a Mac user agent, and headsets', () => {
     const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';
     expect(isMobile({ userAgent: mac, maxTouchPoints: 5 })).toBe(true);
