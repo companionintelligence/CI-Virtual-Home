@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { QuayKeyboard } from '../src/xr/quayKeyboard';
-import { buttonAt, layoutPanel, TARGET } from '../src/xr/panelLayout';
+import { buttonAt, layoutDock, layoutPanel, TARGET } from '../src/xr/panelLayout';
 import { QuayPanel } from '../src/xr/quayPanel';
 
 it('keeps keys, cancel and exit reachable at every input size', () => {
@@ -53,3 +53,33 @@ it('requires reading the current XR preview and invalidates the previous action'
   panel.press('quay:act:hub-allow:2', send);
   expect(send.mock.calls).toEqual([['hub-allow:1']]);
 });
+
+it.each(['Let Rose read the Hub privacy label for Immich?', 'Let Hugo read the Hub privacy label for Home Assistant?'])(
+  'keeps the privacy statement intact when XR offers approval for %s', question => {
+    const panel = new QuayPanel(), send = vi.fn();
+    const privacy = 'No account, private files, chat or AI model involved.';
+    const prompt = question + '\n\nOne lookup in the public Hub snapshot on Homes. ' + privacy;
+    const render = (ticket: number) => panel.content({ title: '', rows: [] }, 'App privacy',
+      [{ id: 'hub-allow:' + ticket, label: 'Allow once' }, { id: 'hub-close', label: 'Deny' }], prompt);
+    let view = render(1);
+    const captions: string[] = [];
+    while (view.rows[0].items[0].id === 'quay:read' && captions.length < 8) {
+      captions.push(view.caption!);
+      panel.press('quay:read', send);
+      view = render(1);
+    }
+    expect(captions.join(' ')).toContain(question);
+    expect(captions.join(' ')).toContain('One lookup in the public Hub snapshot on Homes.');
+    expect(view.rows[0].items[0].id).toBe('quay:act:hub-allow:1');
+    expect(view.caption).toContain('Hub');
+    expect(view.caption).toContain(privacy);
+    expect(view.caption!.length).toBeLessThanOrEqual(64);
+    for (const target of Object.values(TARGET)) {
+      const dock = layoutDock(view.dock ?? [], view.caption, target, (text, size) => text.length * size * 0.58);
+      expect(dock.lines.map(line => line.text).join(' ')).toBe(view.caption);
+    }
+    expect(render(2).rows[0].items[0].id).toBe('quay:read');
+    panel.press('quay:act:hub-allow:2', send);
+    expect(send).not.toHaveBeenCalled();
+  }
+);

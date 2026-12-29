@@ -22,7 +22,7 @@ import { hubConversation, hubQuestions } from './hubConversation';
 import { QuayKeyboard } from '../xr/quayKeyboard';
 import { hubActions, HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
-import { isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
+import { chatPrivacyAnswer, isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
 import { providerForm } from './providerForm';
 import { canPair, pairOllama } from './ollamaPair';
 import { Duet, Encounters } from './duets';
@@ -552,10 +552,21 @@ export class Harbour {
   }
   private async ask(text: string, typed = false) {
     if (this.sending || this.reviewing || this.duet || this.tab !== 'Talk') return;
-    if (typed && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) {
-      if (this.askHub(text)) return;
+    const mode = this.provider ?? (!this.server ? 'device' : this.hosted ? 'hosted' : 'bridge');
+    const privacy = chatPrivacyAnswer(text, mode);
+    if (privacy) {
+      this.clearReply();
+      this.asked = text;
+      this.say(this.selected, privacy, 'Answered here · No message sent');
+      this.draw();
+      this.revealReply();
+      return;
     }
-    if (this.provider && !isNotebookQuestion(text) && !isWorkFact(this.selected, text)) return this.askProvider(text, false, typed);
+    const personal = isNotebookQuestion(text);
+    const written = personal || isWorkFact(this.selected, text);
+    if (!written && typed && this.askHub(text)) return;
+    if (!written && this.provider) return this.askProvider(text, false, typed);
+    const hosted = !written && this.hosted && this.server;
     if (this.voices) this.speech.stop();
     this.lastReply = undefined;
     const id = this.selected,
@@ -581,8 +592,8 @@ export class Harbour {
           hour: a.hour,
           place: stop ? (lane(stop) ? 'market' : stop) : a.people.get(id)?.place,
           signal: controller.signal,
-          hosted: this.hosted && this.server,
-          endpoint: this.server && !this.hosted ? '/api/harbour/chat' : undefined,
+          hosted,
+          endpoint: !written && this.server && !this.hosted ? '/api/harbour/chat' : undefined,
         },
         this.onTrail ? this.trail : undefined,
         venue
@@ -592,7 +603,8 @@ export class Harbour {
           id,
           reply.text,
           {
-            local: this.hosted && this.server && !isWorkFact(id, text) ? 'Live AI unavailable · Written reply' : 'Written reply',
+            local: personal ? 'Answered here · No message sent' :
+              hosted ? 'Live AI unavailable · Written reply' : 'Written reply',
             browser: 'On-device AI',
             server: 'Local AI',
             hosted: 'Live AI',
@@ -941,10 +953,10 @@ export class Harbour {
       if (!a.exchange && !this.sending) add('uncloud', 'Try ' + jobs[this.selected].app + ' with ' + person.name);
       if (this.provider) {
         line += '\n' + this.provider.label + ' · ' + this.provider.model + ' at ' + new URL(this.provider.endpoint).host +
-          '\nOnly this question and a public profile are sent.';
+          '\nFor AI replies, only your question and a public profile are sent.';
         add('provider-off', 'Disconnect my AI');
       } else if (this.hosted) {
-        if (this.server) line += '\nLive AI · OpenCompanion receives this question and story context.';
+        if (this.server) line += '\nLive AI · For AI replies, OpenCompanion receives your question and scene context.';
         add('server', this.server ? 'Disconnect live AI' : 'Use live AI');
       }
       if (!this.provider) add('tab:Provider', 'Choose my AI');
@@ -977,7 +989,7 @@ export class Harbour {
       add('plans', 'Ask about plans');
       if (!a.exchange) add('tab:Invite', 'Invite a neighbour');
       if (!this.provider && !this.hosted && import.meta.env.VITE_QUAY_AI === 'yes') {
-        if (this.server) line += '\nLocal AI · This question and story context go to the local model.';
+        if (this.server) line += '\nLocal AI · For AI replies, your question and scene context go to the local model.';
         add('server', this.server ? 'Disconnect local AI' : 'Use local AI');
       }
     }

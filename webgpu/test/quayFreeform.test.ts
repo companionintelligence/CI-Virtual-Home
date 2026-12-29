@@ -3,7 +3,7 @@ import { residents } from '@opencompanion/harbour';
 import { personas } from '../src/harbour/personas';
 import { draftPrompt } from '../src/harbour/uncloud';
 import { visits } from '../src/harbour/villageLife';
-import { residentProvider, VisitorAIError } from '../src/harbour/visitorAI';
+import { chatPrivacyAnswer, residentProvider, VisitorAIError } from '../src/harbour/visitorAI';
 
 const ask = vi.fn(async (_system: string, _user: string, _signal?: AbortSignal) => 'A reply.');
 const actor = residentProvider({ endpoint: 'http://127.0.0.1:11434/api/chat', model: 'gemma4:e4b', label: 'Ollama', ask });
@@ -69,4 +69,36 @@ it('keeps earlier stories and personal recall out of every provider request', as
 it('removes a leading radio effect without erasing spoken detail', async () => {
   ask.mockResolvedValueOnce('Liv: (Harbour bell rings) Welcome to Lantern Quay.');
   expect(await actor.ask('liv', 'Open the broadcast.')).toBe('Welcome to Lantern Quay.');
+});
+
+it('answers privacy questions about the current conversation without confusing Hub app privacy with chat privacy', () => {
+  const custom = { endpoint: 'https://gateway.example.test:8443/private/tenant?secret=example' };
+  for (const question of [
+    'If my repair tickets are on Companion Core, does that mean this live chat stays entirely on my own computer?',
+    'Who can read our conversation?', 'Where does my question go?', 'Is this chat private?',
+    'Do you keep my messages?', 'Do my prompts leave this device?', 'Does Live AI run locally?',
+  ]) {
+    expect(chatPrivacyAnswer(question, 'device')).toMatch(/stay on this device/);
+    expect(chatPrivacyAnswer(question, 'hosted')).toContain('OpenCompanion receives your question and public story context');
+    expect(chatPrivacyAnswer(question, 'bridge')).toContain('development server');
+    const reply = chatPrivacyAnswer(question, custom);
+    expect(reply).toContain('gateway.example.test:8443');
+    expect(reply).not.toMatch(/private|tenant|secret|https:|OpenCompanion/);
+  }
+  for (const question of [
+    'What about privacy?', 'Does Immich collect my data?', 'Check the app privacy label.',
+    'Which data does this app collect?', 'Who is sending the ferry signal?', 'Can I ask a question?',
+    'What short sound could you offer them while keeping callers private?',
+  ]) expect(chatPrivacyAnswer(question, 'hosted')).toBeUndefined();
+});
+
+it('gives each provider the resident’s public setup on normal turns while keeping drafts scoped', async () => {
+  for (const id of residents) {
+    await actor.ask(id, 'How do you use your equipment?');
+    const prompt = ask.mock.calls.at(-1)![0];
+    expect(prompt).toContain(visits[id].setup);
+    for (const other of residents.filter(other => other !== id)) expect(prompt).not.toContain(visits[other].setup);
+    await actor.draft(id, draftPrompt(id, 0));
+    expect(ask.mock.calls.at(-1)![0]).not.toContain(visits[id].setup);
+  }
 });

@@ -211,7 +211,10 @@ export class VillageLife extends HarbourLife {
     // Both SDK transports build their context synchronously. Only public
     // character events may accompany the scene, including on the local bridge.
     const events = saved.filter(row => row.kind === 'gossip' || row.kind === 'witness' || row.kind === 'choice');
-    return [this.active.fact, ...events];
+    // Keep setup separate from the scene so the SDK's per-fact limit
+    // cannot truncate the product details on long festival turns.
+    const setup: Memory = { id: 'workplace-setup', kind: 'witness', text: visits[id].setup };
+    return [this.active.fact, setup, ...events];
   }
   chat(id: Resident, text: string, options: DialogueOptions, trail?: Festival, venue?: string) {
     if (isNotebookQuestion(text)) {

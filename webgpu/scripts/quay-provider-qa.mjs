@@ -107,6 +107,16 @@ async function walk(browser, phone) {
     await panel.locator('input[aria-label="Talk to a neighbour"]').fill(text);
     await click(panel.locator('form:not(.quay-provider) button'));
   };
+  const privacyReply = async destination => {
+    const before = [requests.length, lookups.length];
+    await send('If my repair tickets are on Companion Core, does that mean this live chat stays entirely on my own computer?');
+    await output.filter({ hasText: destination }).waitFor();
+    const reply = await output.innerText();
+    assert.match(reply, /Answered here · No message sent/);
+    assert(!reply.includes(endpoint) && !reply.includes(token));
+    assert.deepEqual([requests.length, lookups.length], before);
+    assert.deepEqual(errors, []);
+  };
   const inspectStorage = () => checkPrivacy(
     secret, question, chat, followUp, followUpReply, sample, token, model, endpoint, providerError,
     'Draft one line', 'How much does Immich cost?',
@@ -172,12 +182,22 @@ async function walk(browser, phone) {
     assert.equal(await button('draft').count(), 0);
     await picture('private-example');
     await press('tab:Talk');
+    await privacyReply('Questions stay on this device');
     await send(secret);
     await output.filter({ hasText: 'Written reply' }).waitFor();
     await inspectStorage();
     stage = 'hosted to custom';
     await press('server');
     assert.equal(await button('server').getAttribute('aria-pressed'), 'true');
+    stage = 'local privacy reply while hosted chat is on';
+    await privacyReply('OpenCompanion receives your question and public story context');
+    await send('Remember that ' + secret);
+    await output.filter({ hasText: 'I don’t save personal notes or chats.' }).waitFor();
+    assert.doesNotMatch(await output.innerText(), /Live AI unavailable/);
+    assert.match(await output.innerText(), /Answered here/);
+    await inspectStorage();
+    assert.deepEqual(errors, []);
+    stage = 'hosted to custom';
     await choose();
     assert.equal(requests.length, 0);
     assert.deepEqual(errors, []);
@@ -187,6 +207,7 @@ async function walk(browser, phone) {
       stage = id + ' setup';
       await press('tab:People');
       await press('select:' + id);
+      if (id === 'felix') await privacyReply(new URL(endpoint).host);
       if (id === 'felix' || id === 'nadia') {
         const before = requests.length;
         await press('work-question');
