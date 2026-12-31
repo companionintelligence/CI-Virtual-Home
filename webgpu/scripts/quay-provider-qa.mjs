@@ -373,6 +373,16 @@ async function walk(browser, phone) {
     assert.equal(await button('server').getAttribute('aria-pressed'), 'false');
     assert(!(await panel.innerText()).includes(model));
     await choose();
+    stage = 'explicit local-only request';
+    const beforeOptOut = [requests.length, lookups.length];
+    await send('Do not send the following question to the AI.');
+    await output.filter({ hasText: 'Live AI is off' }).waitFor();
+    assert.equal(await button('provider-off').count(), 0);
+    assert.equal(await button('server').getAttribute('aria-pressed'), 'false');
+    await send('Tell me about tonight.');
+    await output.filter({ hasText: /Written reply|On-device AI/ }).waitFor();
+    assert.deepEqual([requests.length, lookups.length], beforeOptOut);
+    await choose();
     stage = 'restoring a page from the back-forward cache';
     await field.fill('Private unsent draft');
     await page.evaluate(() => {
