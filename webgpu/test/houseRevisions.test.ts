@@ -11,6 +11,16 @@ const rooms = (id: string) => home(id).levels.flatMap(level => level.rooms ?? []
 const pieces = (id: string, name: string) => rooms(id).find(r => r.name === name)?.items?.map(item => item.type) ?? [];
 
 describe('Occupied floor plans', () => {
+  it('keeps the Mirage pendant over the copy desk and clear of the two guides', () => {
+    const items = rooms('mirage').find(r => r.name === 'Chart room')!.items!;
+    const desk = items.find(i => i.type === 'writing-desk')!;
+    const lamp = items.find(i => i.type === 'enamel-lamp')!;
+    expect(Math.abs(lamp.at[0] - desk.at[0])).toBeLessThan(desk.w! / 2);
+    expect(Math.abs(lamp.at[1] - desk.at[1])).toBeLessThan(desk.d! / 2);
+    // The enamel shade defaults to a metre of drop when only h is supplied.
+    expect(Number('drop' in lamp ? lamp.drop : 1)).toBeLessThanOrEqual(0.5);
+  });
+
   it('starts the guide at the entrance even when the balcony is closer to the camera', () => {
     const plan = planHouse(home('payorote'), { texelsPerMetre: 2 });
     const { space } = new Site(plan, () => 0);
