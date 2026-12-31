@@ -35,9 +35,9 @@ export interface Clip { file: string; ms: number; words?: [string, number, numbe
 
 /** What a tour says, one file for each family and office: public/stories/<id>.json, written by scripts/build-stories.mjs. */
 export interface Story {
-  id: string; kind: 'family' | 'office'; /** The home or office it is told in. */ place: string; placeName: string; title: string; /** That it is made up. */ label: string;
-  tagline: string; about: string; address?: string; /** Its page on the site. */ page: string;
-  people?: Person[]; chapters: Chapter[]; beats: Beat[]; closing: string; fine: string[]; small: string[]; /** By beat, by `<beat>.say`, and `closing`. */ clips?: Record<string, Clip>;
+  id: string; kind: 'family' | 'office'; /** The home or office it is told in. */ place: string; placeName: string; title: string; /** Credit for a family story. */ label?: string;
+  tagline: string; about?: string; address?: string; /** Its page on the site. */ page: string;
+  people?: Person[]; chapters: Chapter[]; beats: Beat[]; closing: string; fine?: string[]; small: string[]; /** By beat, by `<beat>.say`, and `closing`. */ clips?: Record<string, Clip>;
   /** Only where the home shows the life of content/lives. */ life?: LifeStory;
 }
 export interface Place { id: string; name: string; kind: 'family' | 'office'; story: string; title: string }

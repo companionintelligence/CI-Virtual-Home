@@ -149,6 +149,9 @@ export class Companions implements PeopleSystem {
       return { being: { id: w.name.toLowerCase(), role: 'companion', body: w.body ?? 'orb', day: slots[i]! }, words: w, orb, hue: characters[i]!.hue, day: slots[i]!, spot: null, stroll: null, by: null, flight: null, next: STROLLS[0] + i * 9, greeted: false, known: false, looks: 0, speaks: 0, greeting: null, away: false, heard: 0, elsewhere: null, room: OPEN_SKY, blend: 1, figure: null, shaped: false, presence: 0, stand: null, halts: false, stuck: 0, asked: false, ...options.memory?.each.get(w.name.toLowerCase()), feet: [0, 0, 0], turn: 0 };
     });
     const update = (context: FrameContext): boolean => this.update(context), living = (): boolean => this.moves;
+    this.scope.defer(() => {
+      for (const c of this.all) if (c.figure) home.probes.excluded.delete(c.figure.group);
+    });
     session.animators.add(update);
     session.living.add(living);
     this.scope.defer(() => { session.animators.delete(update); session.living.delete(living); unlit(home.materials.zones); for (const f of floating) f.value.set(0, 0, 0, 0); session.wake(); });
@@ -195,7 +198,7 @@ export class Companions implements PeopleSystem {
     const entry: Act[] = decision ? [{ id: 'companion:story', label: this.choice === undefined ? 'Choose an ending' : 'Your ending', first: true }] : [];
     const base = {
       name, whose: words.kind === 'home' ? `${person.name}’s companion` : `The companion of ${person.name}`, hue: who.hue, title, says,
-      small: [decision && !session.immersive ? 'Written beforehand. Using your model requires a separate request.' : words.scripted, words.label],
+      small: [decision && !session.immersive ? 'Written beforehand. Using your model requires a separate request.' : words.scripted, ...(words.kind === 'home' && words.label ? [words.label] : [])],
     };
     if (decision && meeting.story) {
       const choosing = meeting.story === 'choose';
@@ -206,7 +209,10 @@ export class Companions implements PeopleSystem {
           { id: 'companion:replay', label: 'Try another ending' },
           { id: 'companion:ask-decides', label: words.asks.decides },
         ],
-        ways: [{ id: 'companion:chat', label: 'Back to questions' }],
+        ways: [
+          ...(choosing ? [{ id: 'companion:hint', label: says === decision.hint ? 'Repeat the question' : 'Give me a hint' }] : []),
+          { id: 'companion:chat', label: 'Back to questions' },
+        ],
       };
     }
     const going: Act[] = phase === 'leads' ? [...(meeting.along && !session.immersive ? [] : [{ id: 'companion:along', label: 'Take me there', first: true as const }]), { id: 'companion:stop', label: 'Stop here' }] : phase === 'there' ? [...(more ? [{ id: 'companion:next', label: 'Go on', first: true as const }] : []), { id: 'companion:talk', label: more ? 'Stop here' : 'Ask something' }] : [];
@@ -260,17 +266,38 @@ export class Companions implements PeopleSystem {
     this.lend(who);
     return true;
   }
-  /** Fetches a body for one that has none yet. */
+  // Serialize guide loans. A fast switch must not let two pending loads
+  // compete for the last slot or install a late figure for a closed card.
+  private lending = Promise.resolve();
   private lend(who: Companion): void {
-    if (this.options.sculptor && !who.figure) void this.options.sculptor(who.being).then((figure) => {
+    const { sculptor, session } = this.options;
+    if (!sculptor || who.figure) return;
+    const wanted = () => !this.scope.disposed && (this.meeting?.who === who || who.shaped);
+    this.lending = this.lending.then(async () => {
+      if (!wanted() || who.figure) return;
+      if (this.meeting?.who === who) {
+        // Keep residents in place. Prefer a guide that is already a light.
+        const other = this.all.find((c) => !c.shaped && c.figure?.atCapacity)
+          ?? this.all.find((c) => c.figure?.atCapacity);
+        if (other?.figure) {
+          session.home!.probes.excluded.delete(other.figure.group);
+          this.scope.release(other.figure);
+          other.figure = null;
+          other.shaped = false;
+          other.presence = 0;
+          other.stand = null;
+          other.halts = false;
+        }
+      }
+      const figure = await sculptor(who.being);
       if (!figure) return;
-      if (this.scope.disposed) { figure.dispose(); return; }
+      if (!wanted()) { figure.dispose(); return; }
       who.figure = this.scope.own(figure);
       figure.group.visible = false;
-      this.options.session.home!.group.add(figure.group);
-      this.options.session.home!.probes.excluded.add(figure.group);
+      session.home!.group.add(figure.group);
+      session.home!.probes.excluded.add(figure.group);
       this.tell();
-    }, () => { who.shaped = false; });
+    }).catch(() => { who.shaped = false; });
   }
 
   /** A guide can offer either ending. The person who witnessed the original
@@ -282,6 +309,10 @@ export class Companions implements PeopleSystem {
       meeting.story = undefined;
       meeting.title = null;
       this.speak(meeting.who.words.back);
+    } else if (action === 'hint' && meeting.story === 'choose') {
+      const repeat = meeting.says === decision.hint;
+      meeting.title = repeat ? 'What would you do?' : 'A hint';
+      this.speak(repeat ? decision.question : decision.hint);
     } else if (action === 'ending' && meeting.story === 'result') {
       const teller = this.all[0], original = teller.words.show[0];
       if (meeting.who !== teller && !this.meet(teller.being.id)) return;
@@ -315,7 +346,7 @@ export class Companions implements PeopleSystem {
     if (!meeting) return;
     const { who } = meeting, { words } = this.options;
     meeting.silent = 0;
-    if (['story', 'pick-0', 'pick-1', 'ending', 'replay', 'chat'].includes(what)) { this.story(meeting, what); return; }
+    if (['story', 'hint', 'pick-0', 'pick-1', 'ending', 'replay', 'chat'].includes(what)) { this.story(meeting, what); return; }
     if (meeting.story) { meeting.story = undefined; meeting.title = null; }
     if (what === 'ask-show') this.set(meeting, [who.words.show[who.heard++ % who.words.show.length]!], words.shows);
     else if (what === 'round') this.set(meeting, who.words.round.stops, who.words.round.start);

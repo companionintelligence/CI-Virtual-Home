@@ -13,7 +13,7 @@ export interface CompanionWords {
 }
 /** All that is said in a home or office: public/companions/<id>.json, written by scripts/build-companions.mjs. */
 export interface Words {
-  place: string; kind: 'home' | 'office'; /** That the people are made up. */ label: string; /** That no model answers. */ scripted: string; about: string; self: string;
+  place: string; kind: 'home' | 'office'; /** Family credit. */ label?: string; /** That no model answers. */ scripted: string; about: string; self: string;
   asks: Record<Ask, string>; lost: string; waits: string; shows: string; next: string; /** To somebody in its way. */ pass: string; /** Called from another room. */ coming: string; /** To a newcomer. */ invite: { says: string; press: string; close: string }; shape: { figure: string; light: string }; companions: CompanionWords[];
 }
 

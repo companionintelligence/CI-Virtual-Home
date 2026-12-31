@@ -339,7 +339,7 @@ export class App implements Disposable {
     const next = this.next = stories ? placeAfter(stories, place?.id ?? null) : null, previous = stories?.places.find((p) => placeAfter(stories, p.id) === (place ?? next)), nextHref = next && this.wayTo(next);
     const way = (to: Place | null | undefined): HudWay | null => (to ? { name: to.name, href: this.wayTo(to), what: to.kind === 'office' ? 'office' : 'home' } : null);
     hud.setPlace({
-      name, what: whatOf(this.showing), line: story ? (story.kind === 'family' ? `Home of ${story.title.replace(/^The /, 'the ')}.` : story.tagline) : null, label: story?.label ?? null, next: way(next), previous: way(previous),
+      name, what: whatOf(this.showing), line: story ? (story.kind === 'family' ? `Home of ${story.title.replace(/^The /, 'the ')}.` : story.tagline) : null, label: story?.kind === 'family' ? story.label ?? null : null, next: way(next), previous: way(previous),
       small: story?.small ?? [], links: { ...LINKS, ...stories?.links },
     });
     hud.setHome(plan);

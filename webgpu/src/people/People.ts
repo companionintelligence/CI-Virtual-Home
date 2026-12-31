@@ -289,6 +289,9 @@ export class People implements PeopleSystem {
     this.scope.defer(() => { home.probes.excluded.delete(this.shades.mesh); });
   }
 
+  /** Residents and guides share the same device-specific figure limit. */
+  get atCapacity(): boolean { return this.persons.size >= this.options.most; }
+
   /** Bodies that may be chosen. */
   get bodies(): string[] { return Object.entries(this.listing.bodies).flatMap(([id, b]) => (b.held ? [] : [id])); }
 

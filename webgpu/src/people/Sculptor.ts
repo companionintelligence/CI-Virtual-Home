@@ -39,6 +39,7 @@ class Lent implements Figure {
   }
   get feet(): Readonly<Vec3> { return this.person.walker.at; }
   get facing(): number { return this.person.walker.yaw * 180 / Math.PI; }
+  get atCapacity(): boolean { return this.people.atCapacity; }
   get height(): number { return this.person.figure.height; }
 
   update(seconds: number, { at, turn, doing, look, speaking, presence, still, place = null, holds = null }: Bearing): boolean {

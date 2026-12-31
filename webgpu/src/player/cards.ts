@@ -77,7 +77,7 @@ const spoken = (text: string): Child[] => text.split(/(\s+)/).map((part) => (/\S
 export function momentCard(story: Story, beat: Beat, watch: () => void, close: () => void): HTMLElement {
   const chapter = story.chapters.find((c) => c.id === beat.chapter), person = story.people?.find((p) => p.id === beat.person);
   return h('article', { class: 'card glass card-moment', 'aria-labelledby': `moment-${beat.id}`, style: person && `--person:var(--chart-${person.colour})` },
-    h('div', { class: 'card-scroll' }, kicker(beat.wakes ? 'Companion Core' : person?.name ?? chapter?.title ?? story.title, beat.wakes || person ? chapter?.title : undefined), h('h2', { id: `moment-${beat.id}`, tabindex: -1 }, ...whole(beat.title)), h('p', { class: 'card-text' }, ...whole(beat.body)), paragraph(story.label, 'fiction')),
+    h('div', { class: 'card-scroll' }, kicker(beat.wakes ? 'Companion Core' : person?.name ?? chapter?.title ?? story.title, beat.wakes || person ? chapter?.title : undefined), h('h2', { id: `moment-${beat.id}`, tabindex: -1 }, ...whole(beat.title)), h('p', { class: 'card-text' }, ...whole(beat.body)), story.kind === 'family' && story.label && paragraph(story.label, 'fiction')),
     h('div', { class: 'card-actions' }, h('button', { type: 'button', class: 'btn primary', on: { click: watch } }, icon('play'), h('span', null, 'Watch this moment')), h('button', { type: 'button', class: 'btn', on: { click: close } }, h('span', null, 'Close'))));
 }
 
@@ -101,10 +101,10 @@ export function startCard(story: Story, from: Beat | null, actions: StartActions
     h('div', { class: 'card-scroll' },
       h('p', { class: 'kicker' }, h('b', null, story.kind === 'office' ? 'Office tour' : story.title), routeLength(story, from)),
       h('h2', { id: 'start-title', class: 'hook', tabindex: -1 }, ...whole(from ? from.title : story.tagline)),
-      paragraph(story.label, 'fiction'),
+      story.kind === 'family' && story.label && paragraph(story.label, 'fiction'),
       from ? paragraph(from.body, 'card-text') : null,
       people.length > 0 && peopleOf(people, 'Start with one person', actions),
-      h('details', { class: 'about-story' }, h('summary', null, story.kind === 'family' ? 'About the family' : 'About the team'), h('p', null, story.about), ...story.fine.map((t) => paragraph(t, 'hint')))),
+      story.kind === 'family' && story.about && h('details', { class: 'about-story' }, h('summary', null, 'About the family'), h('p', null, story.about), ...(story.fine ?? []).map((t) => paragraph(t, 'hint')))),
     h('div', { class: 'card-actions' },
       voiced && h('button', { type: 'button', class: 'btn primary', on: { click: () => actions.start(true) } }, icon('sound'), h('span', null, `${main} with sound`)),
       h('button', { type: 'button', class: voiced ? 'btn' : 'btn primary', on: { click: () => actions.start(false) } }, icon('play'), h('span', null, voiced ? 'Captions only' : main)),
@@ -114,7 +114,7 @@ export function startCard(story: Story, from: Beat | null, actions: StartActions
 
 /** The same for a life: who they are, in one sentence, and two ways through their year. */
 function lifeStart(story: Story, from: Beat | null, actions: StartActions): HTMLElement {
-  const people = story.people ?? [], about = story.about.split(/\n\s*\n/);
+  const people = story.people ?? [], about = (story.about ?? '').split(/\n\s*\n/);
   return h('article', { class: 'card glass card-start card-life', 'aria-labelledby': 'start-title' },
     h('div', { class: 'card-scroll' },
       h('h2', { id: 'start-title', class: 'hook', tabindex: -1 }, ...whole(from ? from.title : story.title)),
@@ -122,7 +122,7 @@ function lifeStart(story: Story, from: Beat | null, actions: StartActions): HTML
       paragraph(from ? from.told?.when : story.tagline, 'card-text'),
       people.length > 1 && h('h3', { class: 'life-people' }, 'Follow someone'),
       people.length > 1 && peopleOf(people, 'Follow someone through the year', actions),
-      h('details', { class: 'about-story' }, h('summary', null, 'Their backstory'), ...about.map((text) => h('p', null, text)), ...story.fine.map((t) => paragraph(t, 'hint')))),
+      h('details', { class: 'about-story' }, h('summary', null, 'Their backstory'), ...about.map((text) => h('p', null, text)), ...(story.fine ?? []).map((t) => paragraph(t, 'hint')))),
     h('div', { class: 'card-actions' },
       h('button', { type: 'button', class: 'btn primary', on: { click: () => actions.start(false) } }, icon('play'), h('span', null, from ? 'Start here' : 'Start the year')),
       h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, icon('orbit'), h('span', null, 'Explore'))));
@@ -140,7 +140,7 @@ export function endCard(story: Story, links: Links, next: Place | null, nextHref
     h('div', { class: 'card-scroll' },
       kicker(story.title),
       h('h2', { id: 'end-title', class: 'hook', tabindex: -1 }, 'UnCloud your life.'),
-      paragraph(story.label, 'fiction'),
+      story.kind === 'family' && story.label && paragraph(story.label, 'fiction'),
       paragraph(story.closing, 'card-text'),
       h('div', { class: 'end-ways' }, link(links.core, 'Buy Companion Core', { class: 'btn primary', icon: 'out' }), link(links.download, 'Download Companion', { icon: 'out' }), link(links.docs, 'Read the docs', { icon: 'out' }), link(gallery.href, gallery.label, { icon: 'arrow' })),
       next && nextHref && h('a', { class: 'end-next', href: nextHref, 'data-home': true, 'data-campaign': true }, h('span', null, story.kind === 'family' ? 'Next home' : 'Next office'), h('b', null, next.name), next.title !== next.name && h('span', null, next.title), icon('arrow')),

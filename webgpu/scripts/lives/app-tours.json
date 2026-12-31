@@ -1,7 +1,6 @@
 {
   "agency-printworks": {
     "tagline": "Can the poster reach the printer before the fair?",
-    "about": "Gutterfold has one deadline for a poster, a stall and a stack of orders. Follow the artwork from the first proof to the pickup list.",
     "closing": "The printer has a PDF with the crop marks intact. A buyer collecting a print at the fair can skip the delivery questions.",
     "walk": ["desk-dropgate", "desk-cloudreve", "desk-opnform", "table-mixpost", "studio-sdwebui", "server-hermitstash", "server-cyberchef"]
   },
@@ -42,7 +41,6 @@
   },
   "contractor-yard": {
     "tagline": "Which drawer goes on the left?",
-    "about": "At Hartnoll Joinery a sketch leaves room for two interpretations. The team needs the right drawing, the right timber and a record of the customer’s choice.",
     "closing": "An arrow settles the shallow drawer. When the team needs the agreed handles, the original exchange is still there.",
     "walk": ["desk-asciiflow", "desk-medusa", "desk-docmost", "table-campfire", "table-mailarchiver", "studio-tweakcad", "server-samba"]
   },
@@ -55,7 +53,6 @@
   },
   "dev-shop-unit": {
     "tagline": "Why did the museum guide call a compass a clock?",
-    "about": "Curatory’s new sign draws people to the guide. Now a brass compass has the wrong name and the tour skips a stop. Follow the clues before the next group arrives.",
     "closing": "The team can retrace the compass answer and test the jump from stop nine to ten before another visitor gets lost.",
     "walk": ["desk-plausible", "desk-langfuse", "desk-opencode", "table-synapse", "table-mobilerun", "studio-openedai-speech", "server-lunalytics"]
   },
@@ -75,7 +72,6 @@
   },
   "garage-lab": {
     "tagline": "Will the cargo bike fit before Friday’s demo?",
-    "about": "A drawing, a booking and an old parts label all need checking at Pannierwell. Follow one test ride from the workbench to the range chart.",
     "closing": "The workshop has the wider drawing. The team can check who has the bike and where the motor worked hardest on the test ride.",
     "walk": ["desk-seafile", "desk-fizzy", "table-mattermost", "table-budibase", "studio-paddle-ocr", "server-influxdb", "server-termix"]
   },
@@ -88,7 +84,6 @@
   },
   "hub-courtyard": {
     "tagline": "Did the sensor notice the watering can?",
-    "about": "Loamfield’s growers arrive after the morning talk. The team needs to show exactly how a damp window box becomes a dot on a chart.",
     "closing": "The growers can follow a reading from planter to display. The team can check why the two clocks disagree by a minute.",
     "walk": ["desk-indico", "desk-pi-web", "table-wikijs", "table-mqttx-web", "studio-excalidraw-mcp", "server-influxdb2", "server-chrony"]
   },
@@ -143,7 +138,6 @@
   },
   "practice-townhouse": {
     "tagline": "Which drawing should the builder take to site?",
-    "about": "Lintel & Sill has two roof models, an old clock tower and a builder asking for just the stairs. Follow the drawings from archive to site tablet.",
     "closing": "The builder gets two staircase sheets. The team keeps the full model and can check the courtyard revision on site.",
     "walk": ["desk-minio", "desk-bentopdf", "desk-owncloud", "table-plugnmeet", "table-colanode", "studio-hunyuan3d-rocm", "server-netbird"]
   },
@@ -163,13 +157,11 @@
   },
   "shop-backoffice": {
     "tagline": "Were the aisle bows ivory or white?",
-    "about": "The wedding is close. Posy & Pail needs to check the colour, place the tall arrangements and cover the inbox while the team is away.",
     "closing": "The team can check the agreed colour and see where the tall flowers belong. New enquiries have someone to answer them.",
     "walk": ["desk-umami", "desk-collabora-online", "desk-modoboa", "table-element", "table-stoat", "studio-espocrm", "server-mailu"]
   },
   "startup-loft": {
     "tagline": "What happens when the last cinema seat sells?",
-    "about": "A customer reaches a full house. Reelwick needs to offer another showing and answer a question about the centre aisle before doors open.",
     "closing": "A sold-out screening now points back to another time. The team can trace a seat enquiry without making the customer start again.",
     "walk": ["desk-mermaid-live", "desk-matomo", "table-chatwoot", "table-plane", "studio-drawio", "server-oneuptime", "server-graylog"]
   },

@@ -20,6 +20,8 @@ export interface Bearing {
 /** A companion with a body. */
 export interface Figure extends Disposable {
   readonly group: Object3D;
+  /** A different guide needs this slot before it can borrow a body. */
+  readonly atCapacity?: boolean;
   /** Metres. */ readonly height: number;
   /** Where its light is worn while it has a body, over the feet: before the chest. */ readonly heart: Readonly<Vec3>;
   /** Where its feet are by now, and the degrees it faces. */ readonly feet: Readonly<Vec3>; readonly facing: number;

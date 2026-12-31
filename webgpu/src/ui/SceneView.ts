@@ -69,7 +69,7 @@ export class SceneView implements Disposable {
     fill(this.below, ...(ask ? [h('p', { class: 'scene-ask' }, ask.text), h('div', { class: 'scene-answers' }, ...ask.answers.map((a, i) => h('button', { type: 'button', class: 'btn primary', 'data-id': `scene:answer:${i}`, on: { click: () => this.press(`scene:answer:${i}`) } }, h('span', null, a))))]
       : end ? [end.app && h('p', { class: 'scene-app' }, appLogo(end.app.id), h('span', null, h('b', null, end.app.name), comparison(end.service))),
         h('div', { class: 'scene-answers' }, h('button', { type: 'button', class: 'btn', on: { click: () => this.press('scene:again') } }, icon('replay'), h('span', null, 'Try the other way')), end.next ? h('button', { type: 'button', class: 'btn primary', on: { click: () => this.press('scene:next') } }, h('span', null, 'Next scene'), icon('arrow')) : null), h('p', { class: 'fine' }, told.label)]
-        : [h('p', { class: 'fine' }, chosen && line ? `You chose: ${chosen}` : told.label)]));
+        : [chosen && line ? h('p', { class: 'fine' }, `You chose: ${chosen}`) : told.label && h('p', { class: 'fine' }, told.label)]));
     if (held) this.below.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
   }
   private hue(who: string): number { let i = this.voices.indexOf(who); if (i < 0) i = this.voices.push(who) - 1; return HUES[i % HUES.length]!; }

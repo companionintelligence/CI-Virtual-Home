@@ -115,8 +115,8 @@ function familyStory(home, written) {
       };
     }),
     closing: tidy(file.closing.body),
-    fine: [disclosure('scripted-scenes'), ...(clips ? [disclosure('synthetic-voice')] : []), disclosure('stylised-art')],
-    small: ['fictional-family', 'scripted-scenes', 'stylised-art', 'launch-not-offer', 'not-frontier', 'internet-steps', 'attribution-agents', 'names-logos-owners'].map(disclosure), clips,
+    fine: clips ? [disclosure('synthetic-voice')] : [],
+    small: ['fictional-family', 'launch-not-offer', 'not-frontier', 'internet-steps', 'attribution-agents', 'names-logos-owners'].map(disclosure), clips,
   };
 }
 
@@ -125,15 +125,15 @@ const PER_DESK = 3;
 function officeStory(office) {
   const { stories: all, stage } = fittingOffice(office, questionsIn(office.id)), desks = Object.keys(stationNames).filter((id) => all.some((s) => s.beat === id));
   return {
-    id: office.id, kind: 'office', place: office.id, placeName: office.name, title: office.name, label: disclosure('fictional-company'),
-    tagline: `${office.look}.`, about: 'Every stop is one small job, and the app from the Companion Hub store that does it.', page: `workplace?space=${office.id}`, people: [],
+    id: office.id, kind: 'office', place: office.id, placeName: office.name, title: office.name,
+    tagline: `${office.look}.`, page: `workplace?space=${office.id}`, people: [],
     chapters: desks.map((id) => ({ id, title: stationNames[id], kind: 'room' })),
     beats: desks.flatMap((id) => all.filter((s) => s.beat === id).map((s, i) => ({
       id: `${id}-${s.id}`, chapter: id, title: s.hook, body: s.outcome, note: s.tip, apps: [app(s.id, s.name)], against: example(s).against, tags: [],
       anchor: { role: id, nth: i % PER_DESK }, place: stage[`${id}-${s.id}`]?.at, camera: { ...cameraFor(stage[`${id}-${s.id}`], { framing: i === 0 ? 'wide' : 'medium' }), at: cameras[office.id]?.[`${id}-${s.id}`] }, hour: stage[`${id}-${s.id}`]?.hour, aside: i >= PER_DESK, examples: [example(s)],
     }))),
-    closing: 'Start with one job your team rents a service for today.', fine: [disclosure('scripted-scenes'), disclosure('stylised-art')],
-    small: ['fictional-company', 'scripted-scenes', 'stylised-art', 'launch-not-offer', 'not-frontier', 'apps-availability', 'names-logos-owners'].map(disclosure), clips: null,
+    closing: 'Start with one job your team rents a service for today.',
+    small: ['launch-not-offer', 'not-frontier', 'apps-availability', 'names-logos-owners'].map(disclosure), clips: null,
   };
 }
 
@@ -163,7 +163,8 @@ for (const story of stories) {
     for (const id of walk) {
       if (!story.beats.some(b => b.id === id)) throw new Error(`Missing stop ${story.place}/${id}`);
     }
-    Object.assign(story, { tagline, about, closing });
+    Object.assign(story, { tagline, closing });
+    if (story.kind === 'family') story.about = about;
     // The tour and stage scripts can give the same character different careers.
     // Name the task the visitor will join instead of assigning two job titles.
     for (const person of story.people ?? []) {

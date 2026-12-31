@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Color, Group, PerspectiveCamera, Vector3, Vector4 } from 'three/webgpu';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { Company } from '../src/app/Company';
 import type { HomeSession } from '../src/app/HomeSession';
 import { NavigationController } from '../src/navigation/NavigationController';
 import { doorstep, placesOf } from '../src/people/places';
@@ -117,6 +118,59 @@ describe('the companions of a home', () => {
     company.meet(first);
     expect(company.talk!.says).toContain(words.companions[0]!.back);
     company.dispose();
+  });
+
+  it('hands the last figure slot to the current guide without dropping a resident', async () => {
+    const residents = ['resident-1', 'resident-2'], used = new Set(residents), make = standIn();
+    const sculptor: Sculptor = async (being) => {
+      if (used.size >= 3) return null;
+      const figure = (await make(being))!, dispose = figure.dispose.bind(figure);
+      used.add(being.id);
+      Object.defineProperty(figure, 'atCapacity', { get: () => used.size === 3 });
+      figure.dispose = () => { used.delete(being.id); dispose(); };
+      return figure;
+    };
+    const { company, stand, first, run, excluded } = home({ sculptor });
+    const second = company.present[1]!.id, baseline = excluded.size;
+    await stand(first, 2.5);
+    for (const id of [first, second, first]) {
+      company.meet(id); await run(0.5);
+      expect(company.talk!.ways.map((action) => action.id)).toContain('companion:shape');
+      expect([...used]).toEqual([...residents, id]);
+      expect(excluded.size).toBe(baseline + 1);
+      company.press('companion:shape'); await run(1);
+      if (id === first) company.press('companion:shape');
+    }
+    company.dispose();
+    expect([...used]).toEqual(residents);
+    expect(excluded.size).toBe(0);
+  });
+
+  it('discards a late figure after a quick switch and keeps both guides when there is space', async () => {
+    const make = standIn(), released: string[] = [];
+    let finish!: () => void;
+    const gate = new Promise<void>((resolve) => { finish = resolve; });
+    const sculptor: Sculptor = async (being) => {
+      const figure = (await make(being))!, dispose = figure.dispose.bind(figure);
+      figure.dispose = () => { released.push(being.id); dispose(); };
+      await gate;
+      return figure;
+    };
+    const { company, stand, first, run, excluded } = home({ sculptor });
+    const second = company.present[1]!.id, baseline = excluded.size;
+    await stand(first, 2.5);
+    company.meet(first); await run(0.2);
+    company.meet(second); finish(); await run(1);
+    expect(released).toEqual([first]);
+    expect(company.talk!.ways.some((item) => item.id === 'companion:shape')).toBe(true);
+    expect(excluded.size).toBe(baseline + 1);
+    company.press('companion:shape'); await run(1);
+    company.meet(first); await run(1);
+    expect(company.memory.each.get(second)?.shaped).toBe(true);
+    expect(excluded.size).toBe(baseline + 2);
+    company.dispose();
+    expect(released.sort()).toEqual([first, second, first].sort());
+    expect(excluded.size).toBe(0);
   });
 
   it('take a shape when asked, where there are bodies, and are lights again after', async () => {
@@ -237,6 +291,36 @@ describe('the companions of a home', () => {
 });
 
 describe('making a choice with a guide', () => {
+  it('keeps XR guide controls in view and restores the room menu after Close', async () => {
+    calm = true;
+    const { company, run, stand, first } = home();
+    await stand(first, 2.5); await run(0.5);
+    const panel: Company = Object.assign(Object.create(Company.prototype), { companions: company, card: { closeAI: () => {} } });
+    const base = { title: 'Home', rows: [{ title: 'Rooms', items: [{ id: 'room:hall', label: 'Hall' }] }] };
+    const shown = () => panel.extend(base);
+    const actions = () => shown().rows.flatMap(row => row.items.map(item => item.id));
+    expect(actions()).toContain('room:hall');
+    company.meet(first);
+    expect(actions()).not.toContain('room:hall');
+    panel.press('companion:story');
+    const question = shown().caption;
+    expect(actions()).toContain('companion:hint');
+    panel.press('companion:hint');
+    expect(shown().caption).not.toBe(question);
+    expect(shown().rows[0].items.some(item => item.label === 'Repeat the question')).toBe(true);
+    panel.press('companion:hint');
+    expect(shown().caption).toBe(question);
+    panel.press('companion:pick-0');
+    expect(actions()).toContain('companion:replay');
+    panel.press('companion:replay');
+    expect(shown().caption).toBe(question);
+    expect(shown().dock?.some(item => item.id === 'company:close')).toBe(true);
+    panel.press('company:close');
+    expect(shown().rows[0]).toEqual(base.rows[0]);
+    expect(actions()).not.toContain('companion:hint');
+    company.dispose();
+  });
+
   it('frames a requested avatar above a phone panel without tracking or moving the visitor', async () => {
     calm = true;
     const { company, run, stand, first, nav } = home({ sculptor: standIn([]) });
@@ -263,6 +347,16 @@ describe('making a choice with a guide', () => {
     expect(company.talk!.asks[0].id).toBe('companion:story');
     company.press('companion:story');
     expect(company.talk!.says).toContain('photo 90');
+    const question = company.talk!.says;
+    const choices = company.talk!.asks;
+    expect(company.talk!.ways[0].id).toBe('companion:hint');
+    company.press('companion:hint');
+    expect(company.talk!.says).toContain('reflection');
+    expect(company.talk!.asks).toEqual(choices);
+    expect(company.talk!.guide).toBeUndefined();
+    company.press('companion:hint');
+    expect(company.talk!.says).toBe(question);
+    company.press('companion:hint');
     company.press('companion:pick-0');
     const crop = company.talk!.says;
     expect(crop).toContain('crop');

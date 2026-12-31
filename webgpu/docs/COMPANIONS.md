@@ -4,9 +4,9 @@ The companions described here are scripted guides. For the six interactive resid
 
 Each guide follows a daily routine and offers four questions and a guided walk. Choose **Show avatar** when available to meet the character in person. **Show as a light** restores the smaller marker. The [companion tests](../test/people.companions.test.ts) cover avatar switching and walking.
 
-Choose **Choose an ending** to help with the local story. The [44 decisions](../src/people/storyChoices.ts) have [88 possible endings](../test/people.storyChoices.test.ts). Select **Try another ending** to compare them or follow the first guide to hear the original anecdote. No AI connection is needed.
+Open **Choose an ending**. Ask **Give me a hint** for a clue, then use **Repeat the question** or choose either ending. The [hint leaves the decision open](../test/people.companions.test.ts). The [44 decisions](../src/people/storyChoices.ts) have [88 possible endings](../test/people.storyChoices.test.ts). Select **Try another ending** to compare them or follow the first guide to hear the original anecdote. No AI connection is needed.
 
-**Try your AI model** opens a [separate, optional writing exercise](VISITOR-AI.md#try-a-guide-variation). Review the public question before sending. A generated line cannot change the tour or its scripted ending.
+**Try your AI model** opens a [separate, optional writing exercise](VISITOR-AI.md#try-a-guide-variation). Review the public question and the hint in the instruction before sending. A generated line cannot change the tour or its scripted ending.
 
 ## How it works
 
