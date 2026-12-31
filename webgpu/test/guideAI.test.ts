@@ -22,10 +22,14 @@ it('previews exactly one canonical public prompt per ordinary location with no r
     expect(brief, place).toBeTruthy();
     expect(brief!.question).toBe(storyChoice(place)!.question);
     expect(brief!.question.length).toBeLessThanOrEqual(384);
+    const hint = storyChoice(place)!.hint;
+    expect(hint.length).toBeGreaterThan(30);
+    expect(brief!.system).toContain(hint);
     expect(brief!.system.length).toBeLessThan(1500);
     expect(Object.keys(brief!).sort()).toEqual(['question', 'system']);
     expect(JSON.stringify(brief)).not.toContain('Private');
-    for (const [, ending] of storyChoice(place)!.options) expect(JSON.stringify(brief)).not.toContain(ending);
+    for (const text of storyChoice(place)!.options.flat())
+      expect(JSON.stringify(brief).toLowerCase(), place).not.toContain(text.toLowerCase());
     unique.add(brief!.question);
   }
   expect(unique.size).toBe(44);
@@ -44,4 +48,31 @@ it('withholds unsupported access, contact details, instructions to paste credent
   for (const reply of ['I’ve copied the picture from your private album.', 'This stays between us.', 'Please send me your password.', 'Email test@example.invalid for the next step.', 'Here is a link https://example.invalid/', ' ', 'OpenCompanion never stores your messages.'])
     expect(safeVariation(reply), reply).toBe(false);
   expect(safeVariation('I’d have Ilse set the handset down and listen for the anvil with her eyes closed.')).toBe(true);
+});
+
+it('anchors ambiguous prompts in the public situation without relying on a visitor’s choice', () => {
+  for (const [place, cue] of [
+    ['starter18k', /afford|money|savings/i],
+    ['contractor-yard', /pulley|counterweight/i],
+    ['onestory', /letter|email/i],
+    ['valleyview', /players|squad|team/i],
+    ['cocoon', /cereal/i],
+    ['practice-townhouse', /recipient|who should|who gets/i],
+    ['garage-lab', /first line|opening line|first sentence/i],
+    ['familyhouse-nora', /leave out|without|keep.*private/i],
+  ] as const) {
+    const reviewed = guideBrief(fixture(place))!;
+    expect(reviewed.question, place).toMatch(cue);
+    for (const [label] of storyChoice(place)!.options)
+      expect(JSON.stringify(reviewed)).not.toContain(label);
+  }
+});
+
+it('keeps Mateo’s scene about quiet cutlery and withholds generated cooking directions', () => {
+  const { question } = guideBrief(fixture('cocoon'))!;
+  expect(question).toMatch(/spoons/);
+  expect(safeVariation('Use a low-noise griddle for pancakes.', 'cocoon')).toBe(false);
+  expect(safeVariation('Turn on the oven.', 'cocoon')).toBe(false);
+  expect(safeVariation('Try setting the spoons on a folded towel.', 'cocoon')).toBe(true);
+  expect(safeVariation('The old stove has a family story.', 'lakecabin')).toBe(true);
 });

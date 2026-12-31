@@ -26,7 +26,7 @@ A loopback address reaches the device running the browser. On a phone or headset
 
 ## Try a guide variation
 
-The [home and office guides](COMPANIONS.md) use written stories by default. For a separate writing exercise, open a guide card, choose **Try your AI model**, select your server, and press **Review request**. Inspect the endpoint, model, instruction and published question. **Keep this offline** discards the setup. **Send once** sends the two displayed messages plus model settings and any temporary token to your chosen server.
+The [home and office guides](COMPANIONS.md) use written stories by default. For a separate writing exercise, open a guide card, choose **Try your AI model**, select your server, and press **Review request**. Inspect the endpoint, model, instruction and published question. The instruction includes the same [written hint](../src/people/storyChoices.ts) for both endings. **Keep this offline** discards the setup. **Send once** sends the two displayed messages plus model settings and any temporary token to your chosen server.
 
 The [guide adapter](../src/harbour/guideAI.ts) checks the question against the [public story list](../src/people/storyChoices.ts). It does not send your chosen ending, the script’s other endings, your conversation, the tour URL or the guide’s personal profile. It offers no free-form input, upload, tools or hosted fallback. The provider can see request metadata and may retain the request. The optional result appears as plain text. The authored story remains unchanged.
 

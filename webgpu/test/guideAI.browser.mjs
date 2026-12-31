@@ -73,6 +73,8 @@ try {
     if (kind === 'openai') await password.fill(token);
     await action('Review request').click();
     await action('Send once').waitFor();
+    const actions = page.getByRole('group', { name: 'Send this request?' });
+    assert.deepEqual(await actions.locator('button').allTextContents(), ['Keep this offline', 'Send once']);
     const [system, question] = await page.locator('strong + p').allTextContents();
     assert.equal(question, storyChoice(place).question);
     assert(system?.includes('fictional guide'));

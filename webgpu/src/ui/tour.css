@@ -955,7 +955,9 @@ dialog form { margin-top: 18px; }
   min-height: 44px; padding: 9px 14px; text-align: center; background: var(--act);
   color: var(--on-act); font-size: .91rem; line-height: 1.25; font-weight: 650; border-radius: 10px;
 }
-.guide-ai button + button { background: var(--wash); color: var(--act); }
+.guide-consent { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px; }
+.guide-consent button { padding-inline: 8px; white-space: normal; }
+.guide-consent button:first-child { background: var(--wash); color: var(--act); }
 @media (max-width: 767px), (max-height: 500px), (pointer: coarse) {
   .company-card[data-review] { bottom: var(--guide-keyboard, 0px); }
   .company-card[data-review] .card { max-height: min(86dvh, calc(var(--guide-space, 100dvh) - var(--safe-t) - 8px)); }

@@ -11,18 +11,22 @@ export interface Guide {
   question: string;
 }
 
-const instruction = 'You are a fictional guide. Suggest one fresh next step for the person in this scene. Use one concrete detail from the question. Speak in one or two short sentences. No links, private knowledge, tool use or claims of actions.';
+const instruction = 'You are a fictional guide beside the visitor. Answer with one concrete suggestion from the clue, in one friendly sentence. Lead with the detail. Skip “I think” and “you should”. Never offer to do it yourself. No preamble, links, private knowledge, tool use or claims of actions.';
 
 // Select by public location ID, never from the current line of dialogue.
 // The one-shot adapter has no visitor text field, history or story branch.
 export function guideBrief(guide: Guide) {
-  const question = storyChoice(guide.place)?.question;
+  const story = storyChoice(guide.place);
+  const question = story?.question;
   if (!question || question !== guide.question || requestsLocalChat(question) || chatPrivacyAnswer(question, 'device'))
     return;
-  return Object.freeze({ system: instruction, question });
+  return Object.freeze({ system: instruction + '\nPublic clue — ' + story.hint, question });
 }
 
-export function safeVariation(text: string) {
+export function safeVariation(text: string, place?: string) {
+  // A previous model turned Mateo’s quiet breakfast into unsupervised cooking.
+  if (place === 'cocoon' && /\b(?:cook(?:ing)?|heat(?:ing)?|hot|stove(?:top)?|griddle|oven|microwave|hob|kettle|toaster|boil(?:ing)?|fry(?:ing)?|knife|knives|burner|flame)s?\b/i.test(text))
+    return false;
   return !!text.trim() && !containsPrivateDetails(text) && !claimsChatPrivacy(text) && !claimsHubAccess(text)
     && !/(?:https?:\/\/|www\.)/i.test(text);
 }
@@ -72,7 +76,7 @@ export function mountGuideAI(root: HTMLElement, guide: Guide): () => void {
     let text: string;
     try {
       const reply = await server.ask(brief.system, brief.question, controller.signal);
-      text = safeVariation(reply) ? reply : 'Reply withheld. This guide cannot use private files, collect credentials or verify provider privacy.';
+      text = safeVariation(reply, guide.place) ? reply : 'Reply withheld. Choose an ending to hear the scripted story.';
     } catch {
       text = 'No variation received. Check the server, model ID and allowed browser origins. The scripted story is still available.';
     }
@@ -95,7 +99,8 @@ export function mountGuideAI(root: HTMLElement, guide: Guide): () => void {
       h('strong', null, 'Instruction'), h('p', null, brief.system),
       h('strong', null, 'Public question'), h('p', null, brief.question),
       h('p', null, 'This sends both messages, model settings and any token you entered. The server may keep or charge for requests.'),
-      action('Send once', send, true), action('Keep this offline', cancel));
+      h('div', { class: 'guide-consent', role: 'group', 'aria-label': 'Send this request?' },
+        action('Keep this offline', cancel), action('Send once', send, true)));
   }, 'guide');
   display('A fresh idea for ' + guide.name,
     h('p', null, 'Choose a server to improvise on one public question. Your choices stay here. Review the request before sending.'),

@@ -119,6 +119,59 @@ describe('the companions of a home', () => {
     company.dispose();
   });
 
+  it('hands the last figure slot to the current guide without dropping a resident', async () => {
+    const residents = ['resident-1', 'resident-2'], used = new Set(residents), make = standIn();
+    const sculptor: Sculptor = async (being) => {
+      if (used.size >= 3) return null;
+      const figure = (await make(being))!, dispose = figure.dispose.bind(figure);
+      used.add(being.id);
+      Object.defineProperty(figure, 'atCapacity', { get: () => used.size === 3 });
+      figure.dispose = () => { used.delete(being.id); dispose(); };
+      return figure;
+    };
+    const { company, stand, first, run, excluded } = home({ sculptor });
+    const second = company.present[1]!.id, baseline = excluded.size;
+    await stand(first, 2.5);
+    for (const id of [first, second, first]) {
+      company.meet(id); await run(0.5);
+      expect(company.talk!.ways.map((action) => action.id)).toContain('companion:shape');
+      expect([...used]).toEqual([...residents, id]);
+      expect(excluded.size).toBe(baseline + 1);
+      company.press('companion:shape'); await run(1);
+      if (id === first) company.press('companion:shape');
+    }
+    company.dispose();
+    expect([...used]).toEqual(residents);
+    expect(excluded.size).toBe(0);
+  });
+
+  it('discards a late figure after a quick switch and keeps both guides when there is space', async () => {
+    const make = standIn(), released: string[] = [];
+    let finish!: () => void;
+    const gate = new Promise<void>((resolve) => { finish = resolve; });
+    const sculptor: Sculptor = async (being) => {
+      const figure = (await make(being))!, dispose = figure.dispose.bind(figure);
+      figure.dispose = () => { released.push(being.id); dispose(); };
+      await gate;
+      return figure;
+    };
+    const { company, stand, first, run, excluded } = home({ sculptor });
+    const second = company.present[1]!.id, baseline = excluded.size;
+    await stand(first, 2.5);
+    company.meet(first); await run(0.2);
+    company.meet(second); finish(); await run(1);
+    expect(released).toEqual([first]);
+    expect(company.talk!.ways.some((item) => item.id === 'companion:shape')).toBe(true);
+    expect(excluded.size).toBe(baseline + 1);
+    company.press('companion:shape'); await run(1);
+    company.meet(first); await run(1);
+    expect(company.memory.each.get(second)?.shaped).toBe(true);
+    expect(excluded.size).toBe(baseline + 2);
+    company.dispose();
+    expect(released.sort()).toEqual([first, second, first].sort());
+    expect(excluded.size).toBe(0);
+  });
+
   it('take a shape when asked, where there are bodies, and are lights again after', async () => {
     const log: Bearing[] = [], { company, run, stand, first } = home({ sculptor: standIn(log) });
     await stand(first, 2.5); await run(0.5);
@@ -263,6 +316,16 @@ describe('making a choice with a guide', () => {
     expect(company.talk!.asks[0].id).toBe('companion:story');
     company.press('companion:story');
     expect(company.talk!.says).toContain('photo 90');
+    const question = company.talk!.says;
+    const choices = company.talk!.asks;
+    expect(company.talk!.ways[0].id).toBe('companion:hint');
+    company.press('companion:hint');
+    expect(company.talk!.says).toContain('reflection');
+    expect(company.talk!.asks).toEqual(choices);
+    expect(company.talk!.guide).toBeUndefined();
+    company.press('companion:hint');
+    expect(company.talk!.says).toBe(question);
+    company.press('companion:hint');
     company.press('companion:pick-0');
     const crop = company.talk!.says;
     expect(crop).toContain('crop');
