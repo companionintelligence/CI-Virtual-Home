@@ -90,7 +90,7 @@ describe('the companions of a home', () => {
     }
     words.companions[0]!.round.stops.forEach((s, i) => expect(heard[i]).toContain(s.line));
     company.press('companion:talk');
-    expect(company.talk!.asks).toHaveLength(5);
+    expect(company.talk!.asks.map(a => a.id)).toEqual(['companion:story', 'companion:ask-do', 'companion:ask-hears', 'companion:ask-never', 'companion:ask-decides', 'companion:ask-show']);
     company.dispose();
   }, 60_000);
 
@@ -233,5 +233,53 @@ describe('the companions of a home', () => {
     expect(before).toBe(words.companions.length);
     company.dispose();
     expect([group.children.filter((c) => c.name.startsWith('orb.')).length, excluded.size, views.size, session.animators.size, session.living.size]).toEqual([0, 0, 0, 0, 0]);
+  });
+});
+
+describe('making a choice with a guide', () => {
+  it('frames a requested avatar above a phone panel without tracking or moving the visitor', async () => {
+    calm = true;
+    const { company, run, stand, first, nav } = home({ sculptor: standIn([]) });
+    await stand(first, 2.5);
+    company['options'].free = () => ({ x: 0, y: 0.6 });
+    company.meet(first);
+    await run(1);
+    const feet = nav.standing()!.feet;
+    company.press('companion:shape');
+    await run(0.4);
+    expect(nav.standing()!.feet).toEqual(feet);
+    expect(nav.view.pitch).toBeLessThan(-0.15);
+    company.dispose();
+  });
+
+  it('keeps the choice in this visit, allows a replay and leads to the original with its teller', async () => {
+    calm = true;
+    const { company, run, stand, first } = home();
+    await stand(first, 2.5); await run(0.5);
+    company.meet(company.present[1].id);
+    const greeting = company.talk!.says;
+    company.press('companion:pick-1');
+    expect(company.talk!.says).toBe(greeting);
+    expect(company.talk!.asks[0].id).toBe('companion:story');
+    company.press('companion:story');
+    expect(company.talk!.says).toContain('photo 90');
+    company.press('companion:pick-0');
+    const crop = company.talk!.says;
+    expect(crop).toContain('crop');
+    company.press('companion:pick-1');
+    expect(company.talk!.says).toBe(crop);
+    company.press('companion:replay');
+    company.press('companion:pick-1');
+    expect(company.talk!.says).toContain('robin');
+    company.part();
+    company.meet(first);
+    company.press('companion:story');
+    expect(company.talk!.says).toContain('robin');
+    company.press('companion:ending');
+    await run(60, () => company.talk?.asks.some(a => a.id === 'companion:talk') ?? false);
+    expect(company.talk!.says).toBe(words.companions[0].show[0].line);
+    company.press('companion:talk');
+    expect(company.talk!.asks[0].id).toBe('companion:story');
+    company.dispose();
   });
 });

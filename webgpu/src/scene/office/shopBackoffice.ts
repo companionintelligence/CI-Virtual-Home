@@ -22,7 +22,9 @@ export const shopBackoffice: Office = {
       footprint: [{ x: -7.6, z: -5.75, w: 11, d: 11.5, material: 'brick', color: BRICK }, { x: 3.4, z: -5.75, w: 4.2, d: 11.5, material: 'brick', color: '#a5735f' }],
       openings: [
         ...[-5.4, 1.2].map((x) => opening('S', x, 'glass', 3.4, 2.55, 0.42, { ...shop, transom: 0.45, canopy: { kind: 'awning', depth: 1.15, color: NAVY, extend: 0.12 } })), opening('S', -2.1, 'door', 1.8, 2.4, 0, { style: 'entry', leaf: 'french', transom: 0.5, color: NAVY, id: 'front', ...shop }),
-        opening('S', 5.5, 'glass', 2.9, 2.55, 0.42, { frame: '#5b5450', grid: 'vertical', blinds: { color: '#d8cfbd', drop: 0.34 } }),
+        // The ceramics shop has its own street entrance. The party wall stays intact.
+        opening('S', 4.4, 'door', 1.05, 2.4, 0, { leaf: 'glazed', color: LAKE, transom: 0.52, frame: LAKE }),
+        opening('S', 6.2, 'glass', 1.95, 2.55, 0.42, { frame: LAKE, grid: 'vertical', blinds: { color: '#d8cfbd', drop: 0.18 } }),
         opening('N', -5.8, 'window', 1.4, 1.75, 1.25, wood), opening('N', 1.4, 'window', 2.4, 1.9, 1.15, wood), opening('N', 5.5, 'window', 1.6, 1.8, 1, { ...wood, blinds: { color: '#d8cfbd', drop: 0.96 } }), opening('N', -1.15, 'door', 0.95, 2.4, 0, { leaf: 'single', color: NAVY }), opening('W', 3.4, 'window', 1.6, 2.1, 0.8, wood),
       ],
       partitions: [
@@ -55,7 +57,7 @@ export const shopBackoffice: Office = {
           by('N', -5.75, 5.5, 'display-table', { w: 2, d: 0.8 }), put('wood-stool', [5.35, -4.45], 190), put('cooking-pot', [5.0, -5.3], 0, { y: 0.86 }), put('vase', [5.95, -5.35], 0, { y: 0.86, color: OCHER }), by('E', 7.6, -4.5, 'potting-bench', { w: 1.1 }), by('W', 3.4, -4.4, 'framed-poster', { colors: ['#f3ead8', LAKE, OCHER, '#c4553d'], variant: 0, w: 0.8, h: 1.1 }),
           by('W', 3.4, 4.0, 'mural', { w: 3, h: 2.4, colors: ['#f0e6d2', OCHER, LAKE, '#c4553d', '#8fb5a8', '#2c4a52'] }), by('W', 3.4, 1.3, 'display-table', { w: 1.8, d: 0.6 }), ...[0.65, 1.3, 1.95].map((z, i) => put('vase', [3.8, z], 0, { y: 0.86, color: [LAKE, '#c4553d', OCHER][i] })),
           put('display-table', [5.85, 2.1], 90, { w: 1.8, d: 0.9 }), put('ceramic-bowl', [5.7, 1.55], 0, { y: 0.86, color: '#c4553d' }), put('ceramic-bowl', [6.05, 1.95], 0, { y: 0.86, color: LAKE }), put('ceramic-bowl', [5.7, 2.35], 0, { y: 0.86, color: OCHER }), put('plate-stack', [5.95, 2.75], 90, { y: 0.86 }),
-          put('patterned-rug', [5.8, 2.1], 0, { w: 2.2, d: 2.9, pattern: 'stripe', color: LAKE }), put('plinth', [4.1, 5.0], 0, { h: 1.2, show: 'amphora' }), put('plinth', [7.0, 5.0], 0, { h: 1, show: 'column' }), by('E', 7.6, 0.4, 'olive-tree-pot'), by('E', 7.6, 3.6, 'framed-print', { w: 0.7, h: 0.9, motif: 'botanical' }),
+          put('patterned-rug', [5.8, 2.1], 0, { w: 2.2, d: 2.9, pattern: 'stripe', color: LAKE }), put('door-mat', [4.4, 5.12], 180, { w: 1.1, d: 0.7 }), put('plinth', [5.8, 5.0], 0, { h: 1.2, show: 'amphora' }), put('plinth', [6.8, 5.0], 0, { h: 1, show: 'column' }), by('E', 7.6, 0.4, 'olive-tree-pot'), by('E', 7.6, 3.6, 'framed-print', { w: 0.7, h: 0.9, motif: 'botanical' }),
           ...[1.1, 3.1].map((z) => put('enamel-lamp', [5.85, z], 0, { drop: 1.2, color: LAKE })),
         ]),
         room('08', 'Shop Front', [-7.6, 6, 7.6, 8.4], { program: 'outdoor', floorOffset: -0.11, lock: true }, [
@@ -66,7 +68,7 @@ export const shopBackoffice: Office = {
     roofs: [{ over: { x: -7.6, z: -5.75, w: 15.2, d: 11.5 }, y: 3.8, type: 'flat', parapet: 0.8, overhang: 0, color: '#5b5450', trim: '#e6dcc8', finish: 'membrane' }],
     facade: { zones: [], bands: [{ y: 3.2, h: 0.55, material: 'timber', color: NAVY, proud: 0.09, sides: ['S'] }, { y: 3.95, h: 0.16, material: 'concrete', color: '#e6dcc8', proud: 0.08 }] },
     site: [
-      { type: 'planter', at: [-7.2, 6.35], w: 0.7, d: 0.6, color: NAVY }, { type: 'planter', at: [-3.45, 6.3], w: 0.7, d: 0.5, color: NAVY }, { type: 'planter', at: [-0.75, 6.3], w: 0.7, d: 0.5, color: NAVY }, { type: 'path', path: [[-2.1, 6], [-2.1, 9]], w: 2, surface: 'brick', color: '#a98a76' }, { type: 'tree', at: [-9.2, 7.3], species: 'cherry', h: 4.6 }, { type: 'tree', at: [8.9, 7.3], species: 'cherry', h: 4.8 },
+      { type: 'planter', at: [-7.2, 6.35], w: 0.7, d: 0.6, color: NAVY }, { type: 'planter', at: [-3.45, 6.3], w: 0.7, d: 0.5, color: NAVY }, { type: 'planter', at: [-0.75, 6.3], w: 0.7, d: 0.5, color: NAVY }, { type: 'path', path: [[-2.1, 6], [-2.1, 9.5]], w: 2, surface: 'brick', color: '#a98a76' }, { type: 'path', path: [[4.4, 6], [4.4, 9.5]], w: 1.5, surface: 'brick', color: '#a98a76' }, { type: 'tree', at: [-9.2, 7.3], species: 'cherry', h: 4.6 }, { type: 'tree', at: [8.9, 7.3], species: 'cherry', h: 4.8 },
       { type: 'patio', at: [-2, -7.4], w: 8, d: 3, surface: 'brick', color: '#a98a76' }, { type: 'wall-low', path: [[-9.6, 5], [-9.6, -9], [9.6, -9], [9.6, 5]], t: 0.28, h: 2, surface: 'brick', color: BRICK, cap: '#e6dcc8' }, { type: 'bicycle', at: [0.8, -6.5], rot: 90 },
     ],
     entry: { level: 'l1', side: 'S', at: -2.1 },

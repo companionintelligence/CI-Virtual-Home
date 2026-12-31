@@ -22,7 +22,7 @@ export const agencyPrintworks: Office = {
         id: 'l1', name: 'Studio', y: 0, height: 3.52, floor: 'oak', interior: PLASTER, trimColor: INK,
         footprint: [{ x: -8, z: -5.5, w: 3.6, d: 11, material: 'brick', color: '#6a5a58' }, { x: -4.4, z: -5.5, w: 12.4, d: 11, material: 'brick', color: BRICK }],
         openings: [
-          opening('S', -6.2, 'door', 2, 2.4, 0, { style: 'entry', leaf: 'french', transom: 0.62, color: INK, id: 'front', lantern: true, ...steel }),
+          opening('S', -6.2, 'door', 2, 2.4, 0, { style: 'entry', leaf: 'french', transom: 0.62, color: INK, id: 'front', lantern: true, canopy: { kind: 'awning', depth: 1.3, color: PINK, extend: 0.4 }, ...steel }),
           ...[-2.3, 1.9].map((x) => opening('S', x, 'window', 2.8, 2.5, 0.55, steel)), opening('S', 6, 'window', 2.2, 2.3, 0.75, steel),
           opening('E', 3.5, 'window', 2, 2.1, 0.95, steel), opening('E', -0.2, 'window', 2, 2.3, 0.75, steel), opening('E', -3.8, 'window', 1.6, 1.4, 1.65, steel),
           opening('N', 6, 'window', 1.8, 1.4, 1.65, steel), opening('N', 2.6, 'window', 1.6, 2.2, 0.85, steel), opening('W', 3.6, 'window', 1.7, 2.1, 0.85, steel), opening('W', 0.6, 'window', 1, 1.75, 1.2, steel),
@@ -87,8 +87,9 @@ export const agencyPrintworks: Office = {
       { over: { x: -4.4, z: -5.5, w: 12.4, d: 11 }, y: 6.82, type: 'flat', parapet: 0.7, overhang: 0, color: '#3f4244', trim: '#8d8882', finish: 'membrane', skylights: [{ at: [-1.8, 1.6], w: 2.6, d: 1.3 }, { at: [2, 1.6], w: 2.6, d: 1.3 }] },
     ],
     facade: { zones: [], bands: [{ y: 3.42, h: 0.22, material: 'concrete', color: '#a7a198', proud: 0.05 }, { y: 6.6, h: 0.18, material: 'concrete', color: '#a7a198', proud: 0.05 }] },
+    features: [{ type: 'wall-text', level: 'l2', side: 'S', at: 1.9, text: 'PRINT WORKS', size: 0.23, y: 2.89, color: '#fff3d2' }],
     site: [
-      { type: 'path', path: [[-6.2, 5.6], [-6.2, 9]], w: 2.4, surface: 'concrete', color: '#a19c92' }, { type: 'planter', at: [-2.3, 6.3], w: 2.2, d: 0.6, color: INK }, { type: 'planter', at: [1.9, 6.3], w: 2.2, d: 0.6, color: INK }, { type: 'bicycle', at: [5.2, 6.2], rot: 90 }, { type: 'bicycle', at: [6.9, 6.25], rot: 86 },
+      { type: 'path', path: [[-6.2, 5.6], [-6.2, 9.5]], w: 2.4, surface: 'concrete', color: '#a19c92' }, { type: 'planter', at: [-2.3, 6.3], w: 2.2, d: 0.6, color: INK }, { type: 'planter', at: [1.9, 6.3], w: 2.2, d: 0.6, color: INK }, { type: 'bicycle', at: [5.4, 6.9], rot: 0 }, { type: 'bicycle', at: [6.3, 6.9], rot: 180 },
       { type: 'tree', at: [-9.9, 7], species: 'birch', h: 6.4 }, { type: 'tree', at: [10, 7], species: 'birch', h: 7 }, { type: 'wall-low', path: [[-11.4, -8.6], [11.4, -8.6]], t: 0.3, h: 2.4, surface: 'brick', color: BRICK, cap: '#a7a198' }, { type: 'patio', at: [0, -7.1], w: 16, d: 2.6, surface: 'concrete', color: '#a7a39a' }, { type: 'bench', at: [2, -7.9], rot: 0 },
     ],
     hero: { level: 'l1', at: [-6.2, -5.28], rot: 0, device: 'chalk', pose: 'prone', surface: 'shelf', shelfHeight: 1, shelfWidth: 1.3, surfaceColor: OAK },

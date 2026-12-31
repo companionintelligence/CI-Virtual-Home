@@ -68,7 +68,7 @@ export function openOutside(house: House): void {
     const { run, sill, head, yard, kind, beyond } = h, normal = OUTWARD[run.side], leaf = leafOf(h), clear = kind === 'window' || kind === 'slider' || kind === 'glass' || (kind === 'door' && leaf !== 'single' && leaf !== 'double');
     if (!h.room || kind === 'bay') continue;
     for (const { room, at, w } of behind(house, h)) {
-      if (kind === 'door' || kind === 'slider') house.openings.push({ rooms: [room.zone, yard], center: wallPoint(run, at, (sill + head) / 2), normal, halfWidth: w / 2 });
+      if (kind === 'door' || kind === 'slider') house.openings.push({ rooms: [room.zone, yard], center: wallPoint(run, at, (sill + head) / 2), normal, halfWidth: w / 2, ...(h.entry && { entry: true }) });
       if (clear && !beyond) house.glazing.push({ center: wallPoint(run, at, (sill + head) / 2, 0.1), width: Math.max(0.1, w - 0.12), height: Math.max(0.1, head - sill - 0.12), outward: normal, zone: room.zone });
     }
   }

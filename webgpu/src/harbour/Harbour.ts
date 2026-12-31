@@ -24,7 +24,8 @@ import { QuayKeyboard } from '../xr/quayKeyboard';
 import { hubActions, HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
 import { claimsChatPrivacy, claimsHubAccess, containsPrivateDetails, requestsLocalChat } from './chatPrivacy';
-import { chatPrivacyAnswer, isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
+import { chatPrivacyAnswer, isNotebookQuestion, residentProvider, type VisitorAI, VisitorAIError } from './visitorAI';
+import { chooseLine, startsWorkScene, workScenes, type WorkCue } from './workScenes';
 import { providerForm } from './providerForm';
 import { canPair, pairOllama } from './ollamaPair';
 import { Duet, Encounters } from './duets';
@@ -80,7 +81,7 @@ function action(id: string, label: string): Action {
 const controlsByAction: Record<string, IconName> = {
   'tab:Story': 'book', 'tab:Village': 'home', 'tab:People': 'scene', 'tab:Places': 'pin',
   'tab:Talk': 'chat', 'tab:Invite': 'scene', 'tab:Provider': 'tune', guide: 'help',
-  'hub-menu': 'apps', 'hub-allow': 'check', 'work-question': 'chat', 'duet-next': 'arrow',
+  respond: 'chat', 'hub-menu': 'apps', 'hub-allow': 'check', 'work-question': 'chat', 'duet-next': 'arrow',
   'watch-plan': 'play', 'duet-repeat': 'replay', 'duet-visit': 'walk', 'leave-plan': 'left',
   uncloud: 'apps', voice: 'sound', server: 'cloud', retry: 'replay', draft: 'send', find: 'pin',
   start: 'play', restart: 'replay', chapter: 'book', demo: 'play', workplace: 'walk',
@@ -108,6 +109,7 @@ export class Harbour {
     h('img', { src: './brand/ci-mark.svg', alt: '', width: 24, height: 24 }));
   private readonly guideButton = button('guide', 'Guide', 'quay-help');
   private duet?: Duet;
+  private workCue?: WorkCue;
   private restoreMap = false;
   private lights = festivalLights(this.root);
   private insideStop = false;
@@ -463,7 +465,9 @@ export class Harbour {
       id,
       this.onTrail && this.trail.current.host === id && this.atChapter === this.trail.next
         ? this.trail.line()
-        : a.life.greet(id, a.hour, a.people.get(id)?.place)
+        : a.life.memories(id).some(entry => entry.kind === 'choice' || entry.kind === 'gossip')
+          ? a.life.greet(id, a.hour, a.people.get(id)?.place)
+          : visits[id].welcome
     );
   }
   private endReview() {
@@ -473,6 +477,7 @@ export class Harbour {
     this.keyboard.close();
   }
   private show(tab: Tab) {
+    this.workCue = undefined;
     this.endReview();
     this.watching = undefined;
     this.dismissSetup();
@@ -590,6 +595,7 @@ export class Harbour {
     this.output.append(element('span', this.previousLine, 'quay-answer'), element('small', '  ·  ' + source));
   }
   private clearReply() {
+    this.workCue = undefined;
     this.asked = '';
     this.speech.stop();
     this.actors.stopSpeaking();
@@ -639,6 +645,29 @@ export class Harbour {
     if (!this.server) return 'device' as const;
     return this.hosted ? 'hosted' as const : 'bridge' as const;
   }
+  // Work scenes keep only the current fork for the active speaker. A new
+  // topic, tab or provider discards it. No prompt or game save is needed.
+  private get choices() {
+    if (this.workCue === undefined || this.server || this.provider || !this.canWrite()) return;
+    const { branches } = workScenes[this.selected];
+    return this.workCue === 'start' ? branches : branches[this.workCue].options;
+  }
+  private respond(index: 0 | 1) {
+    const pick = this.choices?.[index];
+    if (!pick) return;
+    const id = this.selected;
+    const first = this.workCue === 'start';
+    this.clearReply();
+    this.asked = pick.label;
+    if (first) {
+      this.workCue = index;
+      if (this.visiting === 'rose') this.laterFrame = index === 1;
+      if (this.visiting === 'hugo') this.lights.preview(index === 0 ? 'amber' : 'green');
+    }
+    this.say(id, pick.line, 'Written reply');
+    this.draw();
+    this.revealReply();
+  }
   private async ask(text: string, typed = false) {
     if (this.sending || this.reviewing || this.duet || this.tab !== 'Talk') return;
     // An opt-out can refer to the next message. Disarm both routes until
@@ -658,6 +687,12 @@ export class Harbour {
       this.revealReply();
       return;
     }
+    const choices = this.choices;
+    if (typed && choices) {
+      const index = chooseLine(choices, text);
+      if (index !== undefined) return this.respond(index);
+    }
+    this.workCue = undefined;
     const personal = isNotebookQuestion(text);
     const written = personal || isWorkFact(this.selected, text);
     if (!written && typed && this.askHub(text)) return;
@@ -703,6 +738,8 @@ export class Harbour {
           hosted: 'Live AI',
         }[reply.source];
         if (reply.source !== 'local' && this.holdClaim(id, reply.text, source)) return;
+        if (!this.server && !this.provider && reply.source === 'local' &&
+            (text === visits[id].question || startsWorkScene(text))) this.workCue = 'start';
         this.say(id, reply.text, source);
       }
     } catch {
@@ -857,8 +894,7 @@ export class Harbour {
         this.dismissSetup();
         line = 'Set up your model in the browser before entering XR.';
       } else {
-        line = 'Use your device or a trusted gateway for all six neighbours. Allow this site on your server.\n' +
-          'Your AI receives this question and a public character profile. Your provider may keep requests or charge for them. Reload to disconnect.';
+        line = 'One model for six neighbours. Setup sends nothing. Your AI gets the question and a public profile. It may save requests or charge for them. Reload to disconnect.';
         if (canPair()) {
           line += '\nIf you launched this tab from the local Ollama window, pair below instead of filling in the form.';
           add('pair-ollama', 'Pair local Ollama');
@@ -867,7 +903,7 @@ export class Harbour {
           this.setup = providerForm(provider => {
             if (this.tab !== 'Provider' || this.session.immersive) return;
             this.server = false;
-            this.provider = provider;
+            this.provider = residentProvider(provider);
             this.show('Talk');
             this.heading.focus();
           });
@@ -1061,6 +1097,7 @@ export class Harbour {
           placeNames[p.place] +
           '.';
       const visit = visits[this.selected];
+      this.choices?.forEach((choice, i) => add('respond:' + this.workCue + '-' + i, choice.label));
       if (this.visiting === this.selected) {
         const last = this.encounters.last(this.selected);
         line = 'With you at ' + visit.name + '.' + (last ? '\nLast time · ' + last : '');
@@ -1080,8 +1117,8 @@ export class Harbour {
       }
       if (!this.provider) add('tab:Provider', 'Choose my AI');
       if (!this.sending) {
-        add('hub-menu', 'Ask about ' + jobs[this.selected].app);
         add('work-question', visit.ask);
+        add('hub-menu', 'Ask about ' + jobs[this.selected].app);
         if (!a.exchange) {
           add('plan', projects[this.selected].title);
           const joint = partnerPlan(a.life, this.selected);
@@ -1173,7 +1210,8 @@ export class Harbour {
     const focused = this.card.querySelector<HTMLButtonElement>('.quay-actions button:focus-visible')?.dataset.act;
     if (!retain) {
       const chat = this.tab === 'Talk' && !this.duet && !this.reviewing;
-      renderActions(this.controls, list, chat ? 'chat' : this.tab, button,
+      const view = chat ? (this.choices ? 'choices' : 'chat') : this.tab;
+      renderActions(this.controls, list, view, button,
         !this.server && list.some(item => item.id === 'server') ?
           (this.hosted ? 'OpenCompanion' : 'Your local model') + ' receives your question and the current scene when you ask.' : '');
     }
@@ -1308,6 +1346,13 @@ export class Harbour {
     const a = this.actors,
       id = this.selected,
       p = a.people.get(id)!;
+    if (key === 'respond') {
+      // Ignore a stale second click after the next pair has appeared.
+      if (value === this.workCue + '-0' || value === this.workCue + '-1')
+        this.respond(value.endsWith('0') ? 0 : 1);
+      return;
+    }
+    if (key !== 'toggle' && key !== 'voice' && key !== 'write') this.workCue = undefined;
     switch (key) {
       case 'guide':
         this.openGuide();

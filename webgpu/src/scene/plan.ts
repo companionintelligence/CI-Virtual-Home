@@ -45,7 +45,7 @@ export interface PlanRoom {
 }
 /** The leaf of an inner door: from its hinge to its edge, over the floor. */
 export interface Leaf { from: Vec2; to: Vec2; y: number; high: number }
-export interface PlanOpening { rooms: readonly [Zone, Zone]; center: Vec3; /** Horizontal unit normal from the first room toward the second. */ normal: Vec3; halfWidth: number }
+export interface PlanOpening { rooms: readonly [Zone, Zone]; center: Vec3; /** Horizontal unit normal from the first room toward the second. */ normal: Vec3; halfWidth: number; /** Author-designated main entrance, when known. */ entry?: boolean }
 export interface Glazing { center: Vec3; width: number; height: number; /** Unit normal pointing outdoors. */ outward: Vec3; zone: Zone }
 
 /** Level floor at `y`, or with `rise` a stair or ramp climbing evenly from `y` at the low end of the axis to `y1` at its high end. */

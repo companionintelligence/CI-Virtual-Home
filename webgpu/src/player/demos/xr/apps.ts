@@ -39,7 +39,7 @@ export const APPS: readonly AppEntry[] = [
     needs: 'A room of adults with some furniture', rooms: ['work', 'living', 'dining', 'kitchen'], offices: ['work', 'living', 'kitchen'], load: () => import('./scan'),
   },
   {
-    id: 'avatar', app: 'Companion Avatar', title: 'Talk to a companion', about: 'Talk or type to a character that answers aloud.', status: 'Real answers need a language model you connect.', checked: '2026-12-25', href: 'https://ci.computer/avatar',
+    id: 'avatar', app: 'Companion Avatar', title: 'Talk to a companion', about: 'Talk or type to a character that answers aloud.', status: 'This guide uses a local script. No AI service receives your choices.', checked: '2026-12-25', href: 'https://ci.computer/avatar',
     needs: 'Companions', rooms: ['living', 'work', 'dining', 'kitchen'], offices: ['work', 'living', 'kitchen'], load: () => import('./avatar'),
   },
   {

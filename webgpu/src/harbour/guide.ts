@@ -62,7 +62,7 @@ export class QuayGuide {
             'Explore on my own', 'Learn to move, look and talk.'));
       } else if (step === 'people') {
         heading.textContent = 'Who’s your first stop?';
-        body.append(h('p', null, 'Choose a neighbour to visit and start a chat.'),
+        body.append(h('p', null, 'Visit a neighbour and ask “How can I help?” You can play without connecting AI.'),
           h('div', { class: 'guide-cast' }, ...residents.map(id =>
             control('meet:' + id, 'guide-person', () => finish(id), face(id),
               h('span', null, h('strong', null, profiles[id].name), h('small', null, personas[id].role))))));

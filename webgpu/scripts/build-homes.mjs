@@ -3,6 +3,7 @@ import './help.mjs';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { adaptHome } from './lived-in.mjs';
+import { reviseHouse } from './house-revisions.mjs';
 import { factsOf, readDesigns, stopsOf } from './designs.mjs';
 
 const root = join(import.meta.dirname, '..', '..'), out = join(import.meta.dirname, '..', 'public', 'homes'), { displayName } = await import(join(root, 'assets', 'home-names.ts')), { unitOf } = await import(join(root, 'scripts', 'apartment-unit.mts'));
@@ -266,6 +267,7 @@ for (const file of readdirSync(join(root, 'content', 'houses')).sort()) {
   adaptHome(spec);
   furnish(spec);
   TOLD[spec.id]?.(pieceOf(spec), spec);
+  reviseHouse(spec);
   shareOut(spec);
   spec.stage = [...ARRIVAL, ...stageOf(spec.id)];
   write(spec);

@@ -20,6 +20,7 @@ import type { Bearing, Figure, Sculptor } from './shape';
 import type { Place as OwnPlace } from './places';
 import { fitting, hover, spotsOf, type Place, type Wish } from './Spots';
 import type { Being, Doing, PeopleSystem, Slot } from './types';
+import { storyChoice } from './storyChoices';
 import { readingTime, type Ask, type CompanionWords, type Stop, type Words } from './words';
 
 /** Something to press. */
@@ -31,6 +32,8 @@ export interface Talk {
   /** Where on its round it is, in words. */ step: string | null;
   asks: readonly Act[]; ways: readonly Act[];
   /** What has to be said with it, in small print. */ small: readonly string[];
+  /** Fixed, published prompt only, independent of the visitor's replies. */
+  guide?: { name: string; place: string; question: string; role: string };
   /** Where more about it can be read. */ link?: { href: string; label: string };
 }
 /** What stands over a companion's light in the picture. `greeting` while it says who it is. */
@@ -38,7 +41,8 @@ export interface Tag { id: string; name: string; doing: string; at: Vector3; gre
 /** What companions keep when their home is built again, with another picture quality say: whom they know, what they wear, and the conversation. */
 export interface Memory {
   each: ReadonlyMap<string, Pick<Companion, 'greeted' | 'known' | 'shaped' | 'away' | 'heard'>>; greeted: number;
-  meeting: Pick<Meeting, 'phase' | 'says' | 'title' | 'stops' | 'index'> & { id: string } | null;
+  choice?: 0 | 1;
+  meeting: Pick<Meeting, 'phase' | 'says' | 'title' | 'stops' | 'index' | 'story'> & { id: string } | null;
 }
 
 export interface CompanionsOptions {
@@ -47,6 +51,7 @@ export interface CompanionsOptions {
   /** The person a tour is telling about, and where; null while no tour runs. */ told(): { person: string | null; at: Vec3 | null } | null;
   /** The part of the picture that nothing lies over: its middle, from -1 to 1 to the right and up. */ free(): { x: number; y: number };
   sculptor?: Sculptor | null;
+  /** Do not time out a guide while its visitor reviews a model request. */ reviewing?(): boolean;
   /** The feet of everybody who is here with a body: a light hangs beside them and not in them. */ bodies?(): Iterable<Readonly<Vec3>>;
   /** From before the home was built again. */ memory?: Memory | null;
 }
@@ -98,7 +103,7 @@ interface Companion {
   room: number; blend: number; figure: Figure | null; shaped: boolean; presence: number; feet: Vec3; turn: number; /** Where its body is to stand. */ stand: Vec3 | null; /** It waits for whom it leads. */ halts: boolean; /** Seconds that it has not come on, and whether it has asked to be let by. */ stuck: number; asked: boolean;
 }
 type Phase = 'talk' | 'leads' | 'there';
-interface Meeting { who: Companion; phase: Phase; says: string; title: string | null; stops: Stop[]; index: number; /** Where it leads to, and where the visitor stops. */ goal: { /** What the visitor looks at there. */ at: Vec3; feet: Vec3; place: Place | null } | null; silent: number; waited: number; ready: boolean; /** The visitor goes along by themselves. */ along: boolean; /** Seconds until a visitor who follows a figure looks again where it is. */ again: number; /** They were set off after a figure. */ taken: boolean; /** What it says once it is here. */ then: string | null; resolve: (() => void) | null }
+interface Meeting { story?: 'choose' | 'result'; who: Companion; phase: Phase; says: string; title: string | null; stops: Stop[]; index: number; /** Where it leads to, and where the visitor stops. */ goal: { /** What the visitor looks at there. */ at: Vec3; feet: Vec3; place: Place | null } | null; silent: number; waited: number; ready: boolean; /** The visitor goes along by themselves. */ along: boolean; /** Seconds until a visitor who follows a figure looks again where it is. */ again: number; /** They were set off after a figure. */ taken: boolean; /** What it says once it is here. */ then: string | null; resolve: (() => void) | null }
 
 /** The companions of a home: where each is at this hour, whom they greet, what they say, and where they lead. */
 export class Companions implements PeopleSystem {
@@ -111,6 +116,8 @@ export class Companions implements PeopleSystem {
   private readonly space;
   private readonly rooms: readonly PlanRoom[];
   private meeting: Meeting | null = null;
+  /** One fictional choice per visit. Kept through a quality change, never written to storage. */
+  private choice?: 0 | 1;
   /** Whose light hangs by a story of a tour, and by which. */
   private toured: { who: Companion; key: string } | null = null;
   private view: HomeView | null = null;
@@ -155,10 +162,11 @@ export class Companions implements PeopleSystem {
   /** What is to be kept when the home is built again. */
   get memory(): Memory {
     const { meeting } = this;
-    return { each: new Map(this.all.map(({ being, greeted, known, shaped, away, heard }) => [being.id, { greeted, known, shaped, away, heard }])), greeted: this.greeted, meeting: meeting && { id: meeting.who.being.id, phase: meeting.phase, says: meeting.says, title: meeting.title, stops: meeting.stops, index: meeting.index } };
+    return { choice: this.choice, each: new Map(this.all.map(({ being, greeted, known, shaped, away, heard }) => [being.id, { greeted, known, shaped, away, heard }])), greeted: this.greeted, meeting: meeting && { id: meeting.who.being.id, phase: meeting.phase, says: meeting.says, title: meeting.title, stops: meeting.stops, index: meeting.index, story: meeting.story } };
   }
   /** Goes on where it was before the home was built again: in the middle of a sentence, and in the shape it had. */
-  private recall({ meeting, greeted }: Memory): void {
+  private recall({ meeting, greeted, choice }: Memory): void {
+    this.choice = choice;
     this.greeted = greeted > 0 ? 1e-3 : 0;
     for (const c of this.all) if (c.shaped) this.lend(c);
     const who = meeting && this.all.find((c) => c.being.id === meeting.id);
@@ -183,12 +191,30 @@ export class Companions implements PeopleSystem {
     const { meeting, options: { words, session } } = this;
     if (!meeting) return null;
     const { who, phase, says, title, stops, index } = meeting, { name, person } = who.words, more = index + 1 < stops.length, many = stops.length > 1;
+    const decision = phase === 'talk' && storyChoice(words.place);
+    const entry: Act[] = decision ? [{ id: 'companion:story', label: this.choice === undefined ? 'Choose an ending' : 'Your ending', first: true }] : [];
+    const base = {
+      name, whose: words.kind === 'home' ? `${person.name}’s companion` : `The companion of ${person.name}`, hue: who.hue, title, says,
+      small: [decision && !session.immersive ? 'Written beforehand. Using your model requires a separate request.' : words.scripted, words.label],
+    };
+    if (decision && meeting.story) {
+      const choosing = meeting.story === 'choose';
+      return {
+        ...base, step: null,
+        asks: choosing ? decision.options.map(([label], i) => ({ id: `companion:pick-${i}`, label })) : [
+          { id: 'companion:ending', label: `Follow ${this.all[0].words.name} to the original ending`, first: true },
+          { id: 'companion:replay', label: 'Try another ending' },
+          { id: 'companion:ask-decides', label: words.asks.decides },
+        ],
+        ways: [{ id: 'companion:chat', label: 'Back to questions' }],
+      };
+    }
     const going: Act[] = phase === 'leads' ? [...(meeting.along && !session.immersive ? [] : [{ id: 'companion:along', label: 'Take me there', first: true as const }]), { id: 'companion:stop', label: 'Stop here' }] : phase === 'there' ? [...(more ? [{ id: 'companion:next', label: 'Go on', first: true as const }] : []), { id: 'companion:talk', label: more ? 'Stop here' : 'Ask something' }] : [];
     return {
-      name, whose: words.kind === 'home' ? `${person.name}’s companion` : `The companion of ${person.name}`, hue: who.hue, title, says, step: many && phase !== 'talk' ? `${index + 1} of ${stops.length}` : null,
-      asks: phase === 'talk' ? (['do', 'hears', 'never', 'decides', 'show'] as const).map((id) => ({ id: `companion:ask-${id}`, label: words.asks[id] })) : going,
-      ways: phase === 'talk' ? [{ id: 'companion:round', label: 'Show me around' }, ...(who.figure ? [{ id: 'companion:shape', label: who.shaped ? 'Be a light again' : 'Take a shape' }] : []), ...this.all.filter((c) => c !== who).slice(0, 2).map((c) => ({ id: `companion:meet-${c.being.id}`, label: `Call ${c.words.name}` })), { id: 'companion:away', label: 'That is all' }] : [],
-      small: [words.scripted, words.label],
+      ...(decision && { guide: { name, place: words.place, role: base.whose, question: decision.question } }),
+      ...base, step: many && phase !== 'talk' ? `${index + 1} of ${stops.length}` : null,
+      asks: phase === 'talk' ? [...entry, ...(['do', 'hears', 'never', 'decides', 'show'] as const).map((id) => ({ id: `companion:ask-${id}`, label: words.asks[id] }))] : going,
+      ways: phase === 'talk' ? [{ id: 'companion:round', label: 'Show me around' }, ...(who.figure ? [{ id: 'companion:shape', label: who.shaped ? 'Show as a light' : 'Show avatar' }] : []), ...this.all.filter((c) => c !== who).slice(0, 2).map((c) => ({ id: `companion:meet-${c.being.id}`, label: `Call ${c.words.name}` })), { id: 'companion:away', label: 'That is all' }] : [],
     };
   }
 
@@ -247,6 +273,40 @@ export class Companions implements PeopleSystem {
     }, () => { who.shaped = false; });
   }
 
+  /** A guide can offer either ending. The person who witnessed the original
+   * takes over for the walk, so the first-person account stays in character. */
+  private story(meeting: Meeting, action: string): void {
+    const words = this.options.words, decision = storyChoice(words.place);
+    if (!decision || meeting.phase !== 'talk') return;
+    if (action === 'chat' && meeting.story) {
+      meeting.story = undefined;
+      meeting.title = null;
+      this.speak(meeting.who.words.back);
+    } else if (action === 'ending' && meeting.story === 'result') {
+      const teller = this.all[0], original = teller.words.show[0];
+      if (meeting.who !== teller && !this.meet(teller.being.id)) return;
+      const telling = this.meeting!;
+      telling.story = undefined;
+      telling.then = null;
+      this.set(telling, [original], words.shows);
+      // A visitor can also hear it where they are if the path is blocked.
+      if (telling.phase === 'talk') {
+        telling.title = original.title;
+        this.speak(original.line);
+      }
+    } else {
+      if (action === 'pick-0' || action === 'pick-1') {
+        if (meeting.story !== 'choose') return;
+        this.choice = action === 'pick-0' ? 0 : 1;
+      } else if (action !== 'story' && !(action === 'replay' && meeting.story === 'result')) return;
+      const ending = this.choice !== undefined && action !== 'replay' ? decision.options[this.choice] : null;
+      meeting.story = ending ? 'result' : 'choose';
+      meeting.title = ending ? `Your ending · ${ending[0]}` : 'What would you do?';
+      this.speak(ending ? ending[1] : decision.question);
+    }
+    this.tell();
+  }
+
   /** Something was pressed, on the page or in a headset. */
   press(id: string): void {
     if (this.meeting) this.meeting.then = null;
@@ -255,13 +315,15 @@ export class Companions implements PeopleSystem {
     if (!meeting) return;
     const { who } = meeting, { words } = this.options;
     meeting.silent = 0;
+    if (['story', 'pick-0', 'pick-1', 'ending', 'replay', 'chat'].includes(what)) { this.story(meeting, what); return; }
+    if (meeting.story) { meeting.story = undefined; meeting.title = null; }
     if (what === 'ask-show') this.set(meeting, [who.words.show[who.heard++ % who.words.show.length]!], words.shows);
     else if (what === 'round') this.set(meeting, who.words.round.stops, who.words.round.start);
     else if (what.startsWith('ask-')) { this.think(); this.speak(who.words.answers[what.slice(4) as Exclude<Ask, 'show'>].join(' ')); }
     else if (what === 'next') { meeting.index++; this.depart(meeting, words.next); }
     else if (what === 'along') this.follow(meeting, true);
     else if (what === 'stop' || what === 'talk') { meeting.phase = 'talk'; meeting.stops = []; meeting.title = null; meeting.goal = null; meeting.resolve?.(); this.speak(what === 'stop' ? words.waits : words.about); this.come(who); }
-    else if (what === 'shape') { who.shaped = !who.shaped; this.speak(who.shaped ? words.shape.figure : words.shape.light); this.come(who); }
+    else if (what === 'shape') { who.shaped = !who.shaped; this.speak(who.shaped ? words.shape.figure : words.shape.light); this.come(who, true); }
     else if (what === 'away') this.dismiss();
     this.tell();
   }
@@ -532,11 +594,25 @@ export class Companions implements PeopleSystem {
   private fly(c: Companion, way: readonly Vec3[], to: Vec3, pace?: number): void { c.elsewhere = null; c.flight = new Flight(way.length > 1 ? way : [way[0]!, way[0]!], c.orb.at.toArray(), to, pace); }
 
   /** Comes to the visitor to talk. */
-  private come(c: Companion): void {
+  private come(c: Companion, requested = false): void {
     const at = this.before(c), from = this.under(c.orb.at), end = this.under(at), far = c.orb.at.distanceTo(at);
     c.stand = null;
     if (this.meeting?.who === c && (c.shaped || this.turned)) this.watch(this.meeting);
-    if (calm()) { c.flight = null; c.elsewhere = at.toArray(); return; }
+    if (calm()) {
+      c.flight = null;
+      c.elsewhere = at.toArray();
+      // No tracking under reduced motion. On an explicit avatar request, frame
+      // the face once above the panel, without moving the visitor or an XR view.
+      const { session } = this.options, { nav } = session;
+      if (requested && c.shaped && end && !session.immersive && nav.mode === 'walk') {
+        const feet = nav.standing()?.feet;
+        if (feet) {
+          const look = this.aim([end[0], end[1] + (c.figure?.height ?? 1.7) * 0.85, end[2]], feet);
+          nav.stand({ feet, yaw: Math.atan2(feet[0] - look[0], feet[2] - look[2]), pitch: Math.atan2(look[1] - feet[1] - EYE, 3) });
+        }
+      }
+      return;
+    }
     const way = from && end && far > 2 ? this.space.path(from, end) : null;
     if (way && way.length > 1 && long(way) < 9 && this.sees(c.orb.at)) this.fly(c, way, at.toArray(), CALLED);
     else if (far > 2.4) { c.flight = null; c.elsewhere = at.toArray(); }
@@ -714,7 +790,7 @@ export class Companions implements PeopleSystem {
       return;
     }
     if (meeting.then && far < 3) { const says = meeting.then; meeting.then = null; this.speak(says); this.tell(); }
-    meeting.silent = who.speaks > 0 ? 0 : meeting.silent + dt;
+    meeting.silent = who.speaks > 0 || this.options.reviewing?.() ? 0 : meeting.silent + dt;
     if (meeting.silent > SILENCE) { this.part(); return; }
     // Whoever walks on takes it along; whoever leaves the room for good has said enough.
     if (phase === 'talk' && !who.flight && !who.elsewhere && far > LEFT && !moved) { if (far > 9) this.part(); else this.come(who); }

@@ -75,7 +75,7 @@ const desk4 = boat.room('Roof room with the tall window', [-BOAT, N, BOAT, S], {
 eaves.void([LANE + 0.09, 4.6, SPINE - 0.09, S - 0.1]);
 
 // Ways ---------------------------------------------------------------------------------------------------------
-hall.frontDoor('S', at(-WIDE), { w: 0.95, h: 1.98, color: OAK, frame: OAK } as never);
+hall.frontDoor('S', at(-WIDE), { w: 0.95, h: 1.98, color: BLUE, frame: OAK, canopy: { kind: 'shed', depth: 0.86, extend: 0.26, supports: 'brackets', color: SLATE } } as never);
 hall.door(kitch, at(0.65), { w: 0.86 }); kitch.door(flour, at(-0.85), { w: 0.8 }); hall.door(wash, at(2.75), { w: 0.76 }); hall.door(porch, at(0.65), { w: 0.92 });
 porch.outside('W', at(0.45), { type: 'door', leaf: 'none', w: 1.9, h: 2.02 } as never);
 hall.stairs(first, 'E', RUN, 'S', FLIGHT); flights.stairs(eaves, 'W', RUN, 'N', FLIGHT); upper.stairs(boat, 'E', RUN, 'S', FLIGHT);
@@ -85,10 +85,10 @@ table.outside('N', at(0.1), { leaf: 'glazed', w: 0.9, h: 1.98, color: OAK, frame
 landing.door(bath3, at(-1.75), { w: 0.76, h: 1.9 }); landing.door(bed, at(0.02), { w: 0.76, h: 1.9 }); landing.door(mila, at(0.1), { w: 0.76, h: 1.9 });
 
 // Windows ------------------------------------------------------------------------------------------------------
-kitch.window('S', at(0), { w: 0.6, h: 0.45, sill: 1, grid: 'none', frame: BLUE, shutters: { style: 'board', color: BLUE }, lantern: 'gooseneck' }); kitch.window('S', at(WIDE), { sill: 0.92, h: 1.1 });
+kitch.window('S', at(0), { w: 0.6, h: 0.45, sill: 1, grid: 'none', frame: BLUE, shutters: { style: 'board', color: BLUE }, lantern: 'gooseneck' }); kitch.window('S', at(WIDE), { sill: 0.92, h: 1.1, shutters: { style: 'board', color: BLUE } });
 kitch.window('N', at(2.4), { w: 0.8, h: 0.95, sill: 1 }); kitch.window('E', at(0.2), { sill: 0.95, h: 1.1 }); kitch.window('E', at(3), { sill: 0.95, h: 1.1 }); wash.window('S', at(-4.9), { w: 0.5, h: 0.6, sill: 1.3 });
 flights.window('S', at(-BAY)); sofa.window('S', at(BAY)); table.window('N', at(2.4)); table.window('E', at(-1.9)); sofa.window('E', at(3)); corner.window('W', at(-2.3), { sill: 0.98, h: 1.05 });
-const dark = bed.window('N', at(0), { h: 1.15, shutters: { style: 'board', color: OAK } }); upper.window('S', at(-BAY), { w: 0.8, h: 1.05, sill: 0.8 }); mila.window('S', at(BAY), { w: 0.8, h: 1.05, sill: 0.8 }); mila.dormer('E', at(3.4), 1.75, 'gable');
+const dark = bed.window('N', at(0), { h: 1.15, shutters: { style: 'board', color: OAK } }); upper.window('S', at(-BAY), { w: 0.8, h: 1.05, sill: 0.8, shutters: { style: 'board', color: BLUE } }); mila.window('S', at(BAY), { w: 0.8, h: 1.05, sill: 0.8, shutters: { style: 'board', color: BLUE } }); mila.dormer('E', at(3.4), 1.75, 'gable');
 desk4.window('N', at(0), { w: 1, h: 2, sill: 0.3, grid: '2x5' as never });
 
 // The hearth in the middle of the house ------------------------------------------------------------------------
@@ -188,7 +188,7 @@ desk4.put('chest', [1.5, 2.95], 270, { w: 0.95, h: 0.46, d: 0.46, color: '#5c6b6
 // Outside ------------------------------------------------------------------------------------------------------
 const g = garden(h);
 g.terrace([-6.8, 5.95, 4.3, 8.95], { surface: 'setts' }); g.terrace([-11.9, -3.2, LEAN - 0.25, 5.5], { surface: 'setts' });
-g.drive([-11, 4.8, -7.5, 14], { surface: 'setts', car: false }); g.steps([-WIDE, 11], 'N', 4, { w: 1.5, rail: 'none' }); g.path([[-WIDE, 11.1], [-WIDE, 14]], { w: 1.5, surface: 'setts' });
+g.drive([-11, 4.8, -7.5, 14], { surface: 'setts', car: false }); g.steps([-WIDE, 11], 'N', 4, { w: 1.5, rail: { style: 'timber', color: '#574534' } }); g.path([[-WIDE, 11.1], [-WIDE, 14]], { w: 1.5, surface: 'setts' });
 // Twenty-two steps from the walled garden to the living floor, and the rope that Elena spliced for them.
 h.site.push({ type: 'stair', from: [-6.9, -4.45, LAWN], to: [-0.55, -4.45, 2.44], w: 1.1, style: 'stone', rail: { style: 'rope', side: 'left' }, color: RUBBLE } as never, { type: 'terrace', poly: [[-0.55, -5], [0.75, -5], [0.75, -3.84], [-0.55, -3.84]], y: 2.44, surface: 'flagstone', edge: { kind: 'rail', material: 'stone', rail: 'rope', railColor: '#ece6d8' } } as never);
 h.site.push(part({ type: 'weathercock', at: [0, 5.2], bird: 'hen', rot: 135, h: 1.7, color: '#8a5a3c', west: '#74a896' } as never));
@@ -210,6 +210,8 @@ g.path([[-7.5, -5.6], [-5.6, -7.6], [-2.6, -9.6], [-1.5, -10.9]], { w: 0.75, sur
 // What a wall on a moor is for: apples trained along its sunny side, and something green at the foot of the others.
 for (const [x0, x1] of [[-11.4, -3.2], [0.2, 5.2]] as const) h.site.push(part({ type: 'espalier', from: [x0, -13.24], to: [x1, -13.24], h: 1.3, shape: 'tiers', tree: 'apple', old: 0.6 } as never));
 g.border([[-12.4, -4.05], [-8.6, -4.05]], 0.8, { mix: { kinds: ['fern', 'vinca', 'dry-grass'], weights: [3, 2, 2] } }); g.border([[12.45, -4.4], [12.45, -8.2]], 0.9, { mix: { kinds: ['bare-viburnum', 'artemisia', 'dry-grass', 'lavender'], weights: [2, 2, 3, 2] } }); g.put('wheelbarrow', [11.75, -11.9], 200);
+// A windbreak beyond the bakehouse, clear of the flour delivery apron.
+g.tree('conical', [8.7, 3.5], 6.8); g.tree('conical', [10.9, 5.6], 4.9); g.tree('conical', [6.8, 6], 3.4);
 // Along the lane the plants lean on the terrace wall, out of the wind.
 const moor = { kinds: ['lavender', 'artemisia', 'dry-grass', 'fescue', 'rosemary'], weights: [4, 3, 3, 2, 1] };
 g.border([[4.5, 9.4], [-1.45, 9.4]], 0.7, { mix: moor }); g.border([[-3.3, 9.4], [-6.9, 9.4]], 0.7, { mix: moor }); g.border([[-11.1, 13.4], [-11.1, 6.4]], 0.8, { mix: moor });
