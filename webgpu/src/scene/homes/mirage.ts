@@ -125,7 +125,9 @@ const copy = desk(chart, 'N', at(4.95), { id: 'copy-desk', w: 1.9, d: 0.72, chai
 for (const [i, y] of [0.06, 0.54, 1.02].entries()) { const board = chart.hang('E', at(-13.32), 'plain-shelf', y, { w: 1.36, d: 0.3, h: 0.16 }); chart.on(board, 'volumes', 0, 0, { ...(i === 1 && { id: 'logbooks', gap: 11 }), n: 21, flat: true, w: 1.2, h: 0.29, d: 0.26, color: '#8d8c82', back: '#7b796c', text: Array.from({ length: 21 }, (_, k) => String(1885 + (i * 21 + k) * 2)) }); }
 chart.hang('E', at(-13.3), 'wall-sheet', 1.55, { w: 1.1, h: 0.66, n: 3 }); chart.hang('N', at(3.55), 'framed-print', 1.25, { id: 'elephant-picture', w: 0.44, h: 0.4, print: 'animal' });
 const ledge = chart.hang('W', at(-13.2), 'core-shelf', 1.12, { w: 1.1, d: 0.26 }); companionCore(chart, ledge, { id: 'core', side: 0.05 }); chart.on(ledge, 'lantern', -0.42, 0, { h: 0.34, w: 0.15, d: 0.15 }); chart.hang('W', at(-14.1), 'barometer', 1.45);
-chart.hang('W', at(-12.15), 'on-hooks', 0.9, { w: 0.5, wears: ['jacket', 'hat'], colors: ['#2b3a4a', '#22282e'] }); chart.by('S', at(5.98), 'small-stove', { id: 'cabin-stove', look: 'round', lit: true, sock: true, pipe: 0 }); lamp(chart, [4.7, -13.1], GREEN, 0.5);
+chart.hang('W', at(-12.15), 'on-hooks', 0.9, { w: 0.5, wears: ['jacket', 'hat'], colors: ['#2b3a4a', '#22282e'] }); chart.by('S', at(5.98), 'small-stove', { id: 'cabin-stove', look: 'round', lit: true, sock: true, pipe: 0 });
+// Light the copy desk without hanging the shade between the visitor and a guide.
+chart.over([4.95, -14.38], 'enamel-lamp', { h: 0.42, drop: 0.42, color: GREEN });
 
 // Kitchen: the counter ends at the window, and the telegraph is bolted to the end of it.
 const fronts = { color: '#3b6353', top: 'concrete' } as const, made = kitchen(cook, { walls: [{ side: 'S', units: 'dish sink . .', from: 1.45, to: 6.3 }], ...fronts, uppers: 'none', things: ['kettle-and-mug', 'dish-rack', 'bread-bin', 'tin-cups'] });
