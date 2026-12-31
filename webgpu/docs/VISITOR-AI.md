@@ -15,6 +15,8 @@ A model can be wrong. The world handles movement, branches, access and consent i
 
 The [dialogue checks](../test/quayDialogue.test.ts) cover common English privacy questions, requests to stay offline, sample credentials and contact details. Detected secrets get a local warning without repeating the secret. Keep using fictional examples. These checks cannot recognise every sensitive detail or catch every misleading reply.
 
+To stop live replies, switch off the connection in **Voice & AI**. You can also type “Keep this offline” or “Do not send the following question to the AI.” A recognized opt-out disconnects the provider before the next turn. Check for **On this device** before you continue. The [provider walkthrough](../scripts/quay-provider-qa.mjs) verifies the opt-out and the follow-up question with both connection formats.
+
 When live AI is on, the scene context uses written story facts. Your chosen ending, past dialogue and saved gossip stay out of that prompt. A public Hub lookup grants no access to your files. If you see **AI reply withheld**, the panel shows a correction. The [provider walkthrough](../scripts/quay-provider-qa.mjs) covers a false claim about sharing an album and checks draft clearing when the connection changes or the page enters the back-forward cache.
 
 Ask “Who sees my messages?”, “Do you train on what I type?” or “Is this chat encrypted?” Look for **Answered here · No message sent**. The [local privacy checks](../test/quayChatPrivacy.test.ts) cover these English questions before a provider or Hub can receive them. Other wording can reach an enabled provider. Switch off live AI or disconnect your provider before typing anything sensitive.

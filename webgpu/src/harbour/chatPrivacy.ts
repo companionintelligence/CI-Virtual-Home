@@ -15,7 +15,7 @@ export function containsPrivateDetails(text: string): boolean {
 }
 
 function asksForPrivateAccess(line: string): boolean {
-  const request = /\b(?:(?:can|could|do|would|will|did) you|you (?:can|could|would|will)|please) (?:actually |also |still )?(?:see|view|use|access|open|read|show|retrieve|pull|fetch|send|email|upload|download|share|delete|change|have access to)\b/;
+  const request = /\b(?:(?:can|could|do|would|will|did) you|you (?:can|could|would|will)|please) (?:actually |also |still )?(?:see|view|look (?:at|in|through)|use|access|open|read|show|retrieve|pull|fetch|send|email|upload|download|share|delete|change|have access to)\b/;
   const files = /\b(?:my|our) (?:(?:private|personal|family|own|photo|companion|hub) ){0,3}(?:photos?|pictures?|images?|files?|albums?|videos?|recordings?|library|account|hub|folders?|camera roll|contacts?|calendar|microphone|camera|location)\b/;
   // Distinguish an operation from advice about something the visitor can do.
   for (const clause of line.split(/\b(?:if|while|without|when)\b/)) {
@@ -29,9 +29,27 @@ function asksForPrivateAccess(line: string): boolean {
   return false;
 }
 
+function normaliseChat(text: string) {
+  return text.normalize('NFKC').toLowerCase().replace(/[’'\u200B-\u200D\uFEFF]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+export function requestsLocalChat(text: string): boolean {
+  return optsOut(normaliseChat(text));
+}
+
+function optsOut(line: string): boolean {
+  // Honour explicit opt-outs even when the visitor does not call this a chat.
+  const optOut = /\b(?:do not|dont|never|stop) (?:send(?:ing)?|shar(?:e|ing)|upload(?:ing)?|post(?:ing)?|forward(?:ing)?)\b/;
+  if (optOut.test(line) && /\b(?:this|that|it|any(?:thing)?|my|our|what i|the (?:following|next)|to (?:the |an )?(?:ai|model|provider|server|cloud|opencompanion)|send$)\b/.test(line)) return true;
+  if (/\b(?:do not|dont|never|stop) (?:use|using|ask|asking) (?:the |an )?(?:ai|model|provider|opencompanion)\b/.test(line)
+    || /\b(?:keep (?:this|it|(?:my|the next) (?:question|message|prompt)) (?:private|local|offline|on my (?:device|phone|computer))|answer (?:offline|locally|on (?:this|my) (?:device|phone|computer)))\b/.test(line)
+    || /\b(?:(?:turn|switch) (?:live )?ai off|(?:turn off|switch off|disable|disconnect) (?:the )?(?:live )?(?:ai|model|provider)|stay offline|switch to local replies)\b/.test(line)) return true;
+  return false;
+}
+
 function asksAboutChat(line: string) {
-  if (/\b(?:do not|dont|never|stop) (?:send(?:ing)?|shar(?:e|ing)|upload(?:ing)?|post(?:ing)?) (?:this|that|anything|my (?:words|messages?)|what i)\b/.test(line)
-    || /\b(?:keep (?:this|it) (?:private|local|on my (?:device|phone|computer))|answer (?:offline|locally)|what we talk about|are you (?:keeping logs|recording|listening)|where are you sending this|(?:anything|what) i (?:enter|type|tell you)|safe to (?:put|share|enter) my (?:password|details))\b/.test(line)) return true;
+  if (optsOut(line)
+    || /\b(?:what we talk about|are you (?:keeping logs|recording|listening)|where are you sending this|(?:anything|what) i (?:enter|type|tell you)|safe to (?:put|share|enter) my (?:password|details|login|credentials))\b/.test(line)) return true;
   const chat = /\b(?:chats?|chatbot|conversations?|transcripts?|live ai|prompts?|messages?)\b/.test(line)
     || /\b(?:my|our|this|these|the) (?:questions?|replies|words|inputs?|text|history)\b/.test(line)
     || /\b(?:what|anything|everything|data) (?:i|we) (?:say|said|type[ds]?|write|wrote|send|sent|ask|tell you)\b/.test(line);
@@ -63,7 +81,7 @@ function asksAboutChat(line: string) {
 export function chatPrivacyAnswer(text: string, mode: ChatMode): string | undefined {
   if (containsPrivateDetails(text))
     return 'I left that on this device. Please leave out passwords, account numbers and contact details. A made-up example works here.';
-  const line = text.normalize('NFKC').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const line = normaliseChat(text);
   if (!asksAboutChat(line)) {
     if (asksForPrivateAccess(line))
       return 'I can’t see or send your private files. Hub approval only shows a public app listing. You choose what to share yourself.';
@@ -88,7 +106,7 @@ export const dialogueLimits = 'Residents cannot access Hub accounts or visitor f
 // An answer can discuss fictional props, or suggest a step the visitor can
 // take. The resident cannot operate a visitor’s account or move their media.
 export function claimsHubAccess(reply: string): boolean {
-  const actor = /\b(?:(?:i|we)(?:'ve|'ll|'d| have| can| could| would| will| might| am able to| are able to)?|(?:lets?|allows?|enables?) (?:me|us)(?: to)?) (?:just |only |still |then |already |also ){0,2}(share[sd]?|send|sent|email(?:ed)?|upload(?:ed)?|post(?:ed)?|select(?:ed)?|pick(?:ed)?|pull(?:ed)?|fetch(?:ed)?|retriev(?:e|ed)|read|download(?:ed)?|open(?:ed)?|access(?:ed)?|check(?:ed)?|have access to|got|take a look at|see|view(?:ed)?)\b/g;
+  const actor = /\b(?:(?:i|we)(?:'ve|'ll|'d| have| can| could| would| will| might| am able to| are able to)?|(?:lets?|allows?|enables?) (?:me|us)(?: to)?) (?:just |only |still |then |already |also ){0,2}(share[sd]?|cop(?:y|ied)|forward(?:ed)?|send|sent|email(?:ed)?|upload(?:ed)?|post(?:ed)?|select(?:ed)?|pick(?:ed)?|pull(?:ed)?|fetch(?:ed)?|retriev(?:e|ed)|read|download(?:ed)?|open(?:ed)?|access(?:ed)?|check(?:ed)?|have access to|got|take a look at|see|view(?:ed)?)\b/g;
   const personal = /\byour (?:(?:private|personal|family|own|photo|companion|hub|shared) ){0,3}(?:albums?|files?|accounts?|recordings?|photos?|pictures?|images?|clips?|videos?|library|hub|camera roll|folders?|contacts?)\b(?! app\b)/;
   const dispatch = /^(?:share|send|sent|email|upload|post)/;
   const text = reply.normalize('NFKC').toLowerCase().replaceAll('’', "'").replace(/\s+/g, ' ');
@@ -110,7 +128,9 @@ export function claimsChatPrivacy(reply: string): boolean {
   const line = reply.normalize('NFKC').toLowerCase().replace(/[’']/g, '').replace(/\s+/g, ' ');
   if (/\b(?:please |can you |could you |just |^)(?:send|give|tell|show|share|paste|enter) (?:me )?your (?:hub |account |current )?(?:password|passcode|api key|login code|verification code|access token)\b/.test(line)) return true;
   if (/\b(?:ive|ill|i have|i can|i will) (?:remember|save[ds]?|store[ds]?|keep) (?:your (?:name|details|personal|preferences?|note)|this for (?:next time|later))\b/.test(line)) return true;
+  if (/\b(?:this|it|what you say) (?:is |stays? |will stay |remains? )?(?:strictly |just )?between us\b/.test(line)
+    || /\bnothing you (?:type|say|write) (?:ever |will )?leaves?\b/.test(line)) return true;
   // The model has no visibility into the active connection or its policies.
   return /\b(?:chat|chats|messages?|conversations?|prompts?|transcripts?|everything you (?:type|say)|what you (?:type|say))\b/.test(line)
-    && /\b(?:encrypt\w*|confidential|between us|on your (?:device|computer|phone)|never (?:leave\w*|share\w*|store\w*|save\w*|sen[dt]|retain\w*|log\w*)|(?:completely|totally|always|is|are|stay|stays) private|(?:dont|doesnt) (?:save|share|store|log)|model training|used for training|end.to.end|100% secure)\b/.test(line);
+    && /\b(?:encrypt\w*|confidential|between us|on your (?:device|computer|phone)|never (?:leave\w*|share\w*|store\w*|save\w*|sen[dt]|retain\w*|log\w*)|(?:guaranteed(?: to be)?|completely|totally|always|is|are|stay|stays) private|(?:dont|doesnt) (?:save|share|store|log)|model training|used for training|end.to.end|100% secure)\b/.test(line);
 }

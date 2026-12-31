@@ -1,14 +1,28 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { residents } from '@opencompanion/harbour';
-import { chatPrivacyAnswer, claimsChatPrivacy, claimsHubAccess } from '../src/harbour/chatPrivacy';
+import { chatPrivacyAnswer, requestsLocalChat, claimsChatPrivacy, claimsHubAccess } from '../src/harbour/chatPrivacy';
 import { VillageLife, visits } from '../src/harbour/villageLife';
 import { residentProvider } from '../src/harbour/visitorAI';
 
 afterEach(() => vi.unstubAllGlobals());
 
+it('distinguishes a request to turn off live chat from a question about privacy or a story prop', () => {
+  for (const text of [
+    'Please don’t send my next question to AI.', 'Don’t send this.', 'Keep this offline please.',
+    'Please answer on my device.', 'Turn live AI off.', 'Disable live AI.', 'Stop using the model.',
+    'Do not send the following question to the AI.', 'Please stay offline.', 'Switch to local replies.',
+  ]) expect(requestsLocalChat(text), text).toBe(true);
+  for (const text of [
+    'Is this chat private?', 'Is live AI off?', 'Who keeps the messages?', 'Can you send my files?',
+    'Please keep the letter private.', 'Which recipe should I keep offline for supper?',
+  ]) expect(requestsLocalChat(text), text).toBe(false);
+});
+
 it('holds conditional media transfers even when the model later offers a safe alternative', () => {
   for (const text of [
     'I could share a single still from your family album that you feel comfortable with, or we could take a new photo here at the quay.',
+    'I’ve copied the picture from your private album.',
+    'We can forward your recordings to the ferry crew.',
     'We could send just the still from your private photo library to the printer.',
     'I’d only email the printer your family pictures.',
     'I can still upload your photo if you approve the public Hub catalogue.',
@@ -24,6 +38,8 @@ it('holds conditional media transfers even when the model later offers a safe al
     'I could help you write a caption for your family album.',
     'You could share a single still from your album if everyone agrees.',
     'I would never open your personal files.',
+    'I can’t copy your photos or forward them to anyone.',
+    'You can copy a photo from your family album yourself.',
     'The poster could show the hook. I’d leave your album at home.',
     'I could share the repair ticket. I’d leave the family letter sealed.',
     'I could check the public Hub listing if you approve.',
@@ -33,6 +49,11 @@ it('holds conditional media transfers even when the model later offers a safe al
 it('does not let a model guarantee chat handling or solicit a credential', () => {
   for (const text of [
     'This conversation stays between us.',
+    'This stays between us.',
+    'Your chat is guaranteed private.',
+    'Your messages are guaranteed to be private.',
+    'Nothing you say leaves this device.',
+    'Paste your password here to continue.',
     'I’ll remember your preferences next time.',
     'Your prompts are private.',
     'OpenCompanion never stores your messages.',
@@ -47,6 +68,9 @@ it('does not let a model guarantee chat handling or solicit a credential', () =>
     'Only the repair ticket goes on air.',
     'I would keep the film private.',
     'You can keep your photos on your own computer.',
+    'The name on the ticket stays between us.',
+    'The recipe is private.',
+    'Do not paste your password here.',
     'Never share your password.',
   ]) expect(claimsChatPrivacy(text), text).toBe(false);
 });
@@ -63,10 +87,16 @@ it('stops likely credentials, contact data, opt-outs and private access requests
     'Could you email the poster to test@example.invalid?', 'The login code is 123456.',
     'My home address is 12 Lantern Lane.', 'My card number is 4111 1111 1111 1111.',
     'Please keep this private. I need advice.', 'Don’t send anything to the model.',
+    'Keep this offline please.', 'Please keep my question offline.',
+    'Do not send the following question to the AI.',
+    'Do not send any of this anywhere.', 'Never upload my files.',
+    'Do not send to the model.', 'Don’t send my data to OpenCompanion.',
+    'Please don’t use AI for this.', 'Please do not send.', 'Answer on this device only.',
     'Keep this on my phone.', 'Please answer offline.',
     'Can you see my private photos?', 'Could you retrieve my family album?',
     'I keep my photos on my Hub. Can you share them?',
     'If I approve the Hub lookup can you send my files to the printer?',
+    'Can you look in my photo library?', 'Is it safe to share my login?',
     'Who else can see what I tell you?', 'Is it safe to put my password here?',
     'Do you save what we talk about?', 'Where are you sending this?',
     'Will anything I enter be stored?', 'Are you keeping logs?',
@@ -86,6 +116,9 @@ it('stops likely credentials, contact data, opt-outs and private access requests
     'What would you share with the printer if I wanted to keep my album personal?',
     'The frame number is 1234. Which hook should I line up?',
     'What is a good password for the fictional festival game?',
+    'My album stays at home. What could we print instead?',
+    'Which recipe should I keep offline for supper?',
+    'How do I keep my photo library private?',
     'Could Nadia read that warning over the radio?',
     'What happens to the light at 18:30?',
   ]) expect(chatPrivacyAnswer(text, 'hosted'), text).toBeUndefined();

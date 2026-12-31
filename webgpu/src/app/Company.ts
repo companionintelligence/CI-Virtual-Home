@@ -58,7 +58,8 @@ export class Company implements Disposable {
     this.box.checked = this.on;
     hud.panels.get('picture')!.body.prepend(h('h3', null, 'Company'), h('label', { class: 'switch' }, h('span', null, 'Companions'), this.box));
     hud.panels.get('about')!.body.append(this.apps[0]);
-    hud.panels.get('more')!.body.append(this.apps[1]);
+    // Put the existing conversation action within reach after the invitation closes.
+    hud.panels.get('more')!.body.prepend(this.apps[1]);
     hud.company.addEventListener('click', () => void this.call());
     this.scope.listen(window, 'keydown', (e) => this.key(e as KeyboardEvent), { capture: true });
     this.scope.defer(session.nav.onCommand((command) => this.command(command)));
@@ -197,7 +198,9 @@ export class Company implements Disposable {
   /** Rows under More, where one finds them who looks for something to do. */
   private offer(): void {
     const all = this.offers();
-    for (const list of this.apps) list.replaceChildren(...(all.length ? [h('h3', null, 'Try an app here'), ...all.map((a) => h('button', { type: 'button', class: 'row', on: { click: () => { this.options.hud.panels.close(); void this.start(a.id); } } }, icon(a.id === 'scan' ? 'ar' : 'companion'), h('span', null, a.title, h('small', null, a.app))))] : []));
+    // Preserve the catalogue order in About. On a phone the dock has no talk button.
+    const mobile = all.filter(a => a.id === 'avatar').concat(all.filter(a => a.id !== 'avatar'));
+    for (const [index, list] of this.apps.entries()) list.replaceChildren(...(all.length ? [h('h3', null, 'Try an app here'), ...(index === 1 ? mobile : all).map((a) => h('button', { type: 'button', class: 'row', on: { click: () => { this.options.hud.panels.close(); void this.start(a.id); } } }, icon(a.id === 'scan' ? 'ar' : 'companion'), h('span', null, a.title, h('small', null, a.app))))] : []));
   }
 
   private async start(id: string): Promise<void> {

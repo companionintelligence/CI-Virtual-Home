@@ -23,7 +23,7 @@ import { hubConversation, hubQuestions } from './hubConversation';
 import { QuayKeyboard } from '../xr/quayKeyboard';
 import { hubActions, HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
-import { claimsChatPrivacy, claimsHubAccess, containsPrivateDetails } from './chatPrivacy';
+import { claimsChatPrivacy, claimsHubAccess, containsPrivateDetails, requestsLocalChat } from './chatPrivacy';
 import { chatPrivacyAnswer, isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
 import { providerForm } from './providerForm';
 import { canPair, pairOllama } from './ollamaPair';
@@ -641,10 +641,18 @@ export class Harbour {
   }
   private async ask(text: string, typed = false) {
     if (this.sending || this.reviewing || this.duet || this.tab !== 'Talk') return;
+    // An opt-out can refer to the next message. Disarm both routes until
+    // the visitor explicitly reconnects, including when using the XR keyboard.
+    const localOnly = typed && requestsLocalChat(text);
+    if (localOnly) {
+      this.server = false;
+      this.disconnectProvider();
+      this.dismissSetup();
+    }
     const privacy = chatPrivacyAnswer(text, this.chatMode());
     if (privacy) {
       this.clearReply();
-      this.asked = containsPrivateDetails(text) ? '' : text;
+      this.asked = localOnly || containsPrivateDetails(text) ? '' : text;
       this.say(this.selected, privacy, 'Answered here · No message sent');
       this.draw();
       this.revealReply();
