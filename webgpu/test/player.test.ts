@@ -64,8 +64,15 @@ describe('the stories', () => {
     for (const place of index.places) expect(stories.some((s) => s.id === place.story && s.place === place.id)).toBe(true);
   });
 
-  it('says that every family and company is made up', () => {
-    for (const story of stories) expect(story.label).toBe(story.kind === 'family' ? 'Fictional family. Real software.' : 'Fictional company. Real software.');
+  it('keeps family credits and omits repeated notices and office introductions from tour data', () => {
+    for (const story of stories) {
+      if (story.kind === 'family') expect(story.label).toBe('Fictional family. Real software.');
+      else {
+        expect(story.label).toBeUndefined();
+        expect(story.about).toBeUndefined();
+      }
+      expect(JSON.stringify(story)).not.toMatch(/Fictional company|Curatory’s new sign|Scenes are written for this site|Companion Core is drawn as a stylised illustration/);
+    }
   });
 
   it('never compares a pair that is on hold, says that an app replaces another, or ships an internal note', () => {

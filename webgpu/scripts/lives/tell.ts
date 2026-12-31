@@ -153,10 +153,10 @@ export function tell(life: Life, options: TellOptions): Telling {
   return {
     missing,
     story: {
-      id: life.slug, kind: family ? 'family' : 'office', place: life.place, placeName: options.placeName, title: calledOf(life.slug), label: print(family ? 'fictional-family' : 'fictional-company'),
+      id: life.slug, kind: family ? 'family' : 'office', place: life.place, placeName: options.placeName, title: calledOf(life.slug), ...(family && { label: print('fictional-family') }),
       tagline: life.logline, about: life.story, page: options.page, people, chapters, beats, closing: life.thread.beats[life.thread.beats.length - 1]!.what,
-      fine: [print('scripted-scenes'), print('stylised-art')],
-      small: [family ? 'fictional-family' : 'fictional-company', 'scripted-scenes', 'stylised-art', 'launch-not-offer', 'not-frontier', 'internet-steps', 'attribution-agents', 'names-logos-owners'].map(print),
+      fine: [],
+      small: [...(family ? ['fictional-family'] : []), 'launch-not-offer', 'not-frontier', 'internet-steps', 'attribution-agents', 'names-logos-owners'].map(print),
       life: lifeOf(life, rooms, places, (t) => tellAt(t, t.room), known, cameras),
     },
   };

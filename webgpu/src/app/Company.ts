@@ -105,7 +105,8 @@ export class Company implements Disposable {
   /** What a headset shows of it, before everything else. */
   extend(content: PanelContent): PanelContent {
     const { talk, companions } = this, others = companions?.present ?? [], items = (acts: Talk['asks']) => acts.map(({ id, label, first }) => ({ id, label, active: first === true }));
-    if (talk) return { ...content, caption: `${talk.name}: ${talk.says}${talk.small[0] ? ` (${talk.small[0]})` : ''}`, dock: [...items(talk.asks), { id: 'company:close', label: 'Close' }], rows: [{ title: `${talk.name}, ${talk.whose}`, items: items([...talk.asks, ...talk.ways]) }, ...content.rows] };
+    // Keep the guide within reach. Closing the conversation restores the room controls.
+    if (talk) return { ...content, caption: `${talk.name}: ${talk.says}${talk.small[0] ? ` (${talk.small[0]})` : ''}`, dock: [...items(talk.asks), { id: 'company:close', label: 'Close' }], rows: [{ title: `${talk.name}, ${talk.whose}`, items: items([...talk.asks, ...talk.ways]) }] };
     return { ...content, rows: [...content.rows, ...(others.length ? [{ title: 'Companions', items: others.map((o) => ({ id: `companion:meet-${o.id}`, label: o.name })) }] : []), ...(this.here ? [{ title: 'Try in this room', items: this.offers().map((a) => ({ id: `app:${a.id}`, label: a.title })) }] : [])] };
   }
 

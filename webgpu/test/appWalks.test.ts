@@ -45,6 +45,11 @@ it('opens every tour with a story and leaves only actions in the button row', ()
     const card = startCard(story, null, actions);
     expect(card.querySelector('h2')!.textContent).toBe(story.life ? story.title : story.tagline);
     expect(card.querySelector('.card-length')!.textContent).toBe(`${story.beats.filter(b => !b.aside).length} stops`);
+    expect(card.textContent).not.toMatch(/About the team|Curatory’s new sign|Scenes are written for this site|Companion Core is drawn as a stylised illustration/);
+    if (story.kind === 'office') {
+      expect(card.querySelector('.about-story')).toBeNull();
+      expect(card.querySelector('.fiction')).toBeNull();
+    }
     const buttons = card.querySelector('.card-actions')!;
     expect(buttons.querySelector('.card-length')).toBeNull();
     expect(buttons.querySelector('.primary')!.textContent).toBe(story.life ? 'Start the year' : 'Start tour');

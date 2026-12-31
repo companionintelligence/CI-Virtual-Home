@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Color, Group, PerspectiveCamera, Vector3, Vector4 } from 'three/webgpu';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { Company } from '../src/app/Company';
 import type { HomeSession } from '../src/app/HomeSession';
 import { NavigationController } from '../src/navigation/NavigationController';
 import { doorstep, placesOf } from '../src/people/places';
@@ -290,6 +291,36 @@ describe('the companions of a home', () => {
 });
 
 describe('making a choice with a guide', () => {
+  it('keeps XR guide controls in view and restores the room menu after Close', async () => {
+    calm = true;
+    const { company, run, stand, first } = home();
+    await stand(first, 2.5); await run(0.5);
+    const panel: Company = Object.assign(Object.create(Company.prototype), { companions: company, card: { closeAI: () => {} } });
+    const base = { title: 'Home', rows: [{ title: 'Rooms', items: [{ id: 'room:hall', label: 'Hall' }] }] };
+    const shown = () => panel.extend(base);
+    const actions = () => shown().rows.flatMap(row => row.items.map(item => item.id));
+    expect(actions()).toContain('room:hall');
+    company.meet(first);
+    expect(actions()).not.toContain('room:hall');
+    panel.press('companion:story');
+    const question = shown().caption;
+    expect(actions()).toContain('companion:hint');
+    panel.press('companion:hint');
+    expect(shown().caption).not.toBe(question);
+    expect(shown().rows[0].items.some(item => item.label === 'Repeat the question')).toBe(true);
+    panel.press('companion:hint');
+    expect(shown().caption).toBe(question);
+    panel.press('companion:pick-0');
+    expect(actions()).toContain('companion:replay');
+    panel.press('companion:replay');
+    expect(shown().caption).toBe(question);
+    expect(shown().dock?.some(item => item.id === 'company:close')).toBe(true);
+    panel.press('company:close');
+    expect(shown().rows[0]).toEqual(base.rows[0]);
+    expect(actions()).not.toContain('companion:hint');
+    company.dispose();
+  });
+
   it('frames a requested avatar above a phone panel without tracking or moving the visitor', async () => {
     calm = true;
     const { company, run, stand, first, nav } = home({ sculptor: standIn([]) });

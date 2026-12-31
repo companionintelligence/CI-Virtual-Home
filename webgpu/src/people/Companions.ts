@@ -198,7 +198,7 @@ export class Companions implements PeopleSystem {
     const entry: Act[] = decision ? [{ id: 'companion:story', label: this.choice === undefined ? 'Choose an ending' : 'Your ending', first: true }] : [];
     const base = {
       name, whose: words.kind === 'home' ? `${person.name}’s companion` : `The companion of ${person.name}`, hue: who.hue, title, says,
-      small: [decision && !session.immersive ? 'Written beforehand. Using your model requires a separate request.' : words.scripted, words.label],
+      small: [decision && !session.immersive ? 'Written beforehand. Using your model requires a separate request.' : words.scripted, ...(words.kind === 'home' && words.label ? [words.label] : [])],
     };
     if (decision && meeting.story) {
       const choosing = meeting.story === 'choose';
