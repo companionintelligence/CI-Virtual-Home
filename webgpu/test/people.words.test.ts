@@ -22,7 +22,14 @@ describe('what companions say', () => {
     const told = readdirSync(join(root, 'stories')).filter((f) => f !== 'index.json').map((f) => read<{ place: string }>(`stories/${f}`).place);
     expect(new Set(all.map((w) => w.place))).toEqual(new Set(told));
     for (const w of all) {
-      expect(w.scripted).toMatch(/written beforehand/i); expect(w.self).toMatch(/I am software/); expect(w.label).toMatch(/^Fictional/);
+      expect(w.scripted).toMatch(/written beforehand/i);
+      expect(w.self).toMatch(/I am software/);
+      if (w.kind === 'home') expect(w.label).toBe('Fictional family. Real software.');
+      else {
+        expect(w.kind).toBe('office');
+        expect(w.label).toBeUndefined();
+        expect(JSON.stringify(w)).not.toContain('Fictional company. Real software.');
+      }
       expect(w.companions.length).toBeGreaterThan(0);
       for (const c of w.companions) { expect(c.greeting).toContain(c.name); expect(c.greeting).toContain(c.person.name); expect(c.round.stops).toHaveLength(3); expect(new Set(c.round.stops.map((s) => s.line)).size).toBe(3); }
     }
