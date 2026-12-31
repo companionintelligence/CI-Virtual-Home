@@ -524,7 +524,7 @@ dialog form { margin-top: 18px; }
 .company-tag:is([data-greets], :hover, :focus-visible) span { opacity: 1; translate: -50% 0; }
 .company-tag:focus-visible { outline: none; }
 .company-tag:focus-visible i { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--act); }
-[data-company] .company-tags, [data-tour='on'] .company-tags { visibility: hidden; }
+[data-company] :is(.company-tags, .things), [data-tour='on'] .company-tags { visibility: hidden; }
 .company-card { position: absolute; z-index: 4; left: calc(var(--edge) + var(--safe-l)); bottom: calc(var(--edge) + var(--safe-b)); width: 392px; max-width: calc(100vw - 2 * var(--edge)); }
 .company-card .card { max-height: calc(100dvh - 60px - var(--edge) * 4); }
 .company-head { display: flex; align-items: center; gap: 12px; flex: none; padding: 12px 8px 0 20px; }
@@ -538,7 +538,12 @@ dialog form { margin-top: 18px; }
 .company-says { min-height: 2.8em; font-size: 1.16rem; line-height: 1.42; text-wrap: pretty; white-space: pre-line; }
 .company-asks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
 .company-asks .btn { justify-content: space-between; min-height: 44px; padding-inline: 10px; font-size: .82rem; text-align: left; }
-.company-asks .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.company-asks .btn:last-child:nth-child(odd):not([data-id="companion:ask-decides"]),
+.company-asks .btn[data-id="companion:story"]:not(:has(+ [data-id="companion:shape"])),
+.company-asks .btn:is([data-id="companion:ending"], [data-id="companion:ask-show"]) { grid-column: 1 / -1; }
+.company-asks .btn[data-id^="companion:pick-"] { justify-content: center; text-align: center; text-wrap: balance; color: var(--act); }
+.company-asks .btn[data-id="companion:ending"] { padding-inline: 14px; font-size: .92rem; }
+.company-card .fine .more-link { display: inline-flex; align-items: center; min-height: 44px; }
 .company-invite { position: absolute; z-index: 3; left: 50%; bottom: calc(var(--bar) + var(--edge) * 2 + var(--safe-b)); translate: -50% 0; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 2 * var(--edge)); padding: 8px 6px 8px 14px; border-radius: var(--radius-card, 16px); font-weight: 600; }
 .company-invite p { font-size: 1rem; line-height: 1.3; text-wrap: balance; }
 .company-invite .btn { min-height: 44px; white-space: nowrap; }
@@ -644,7 +649,7 @@ dialog form { margin-top: 18px; }
   .scan-screen { border-radius: 0; }
   .scan-line { left: 12px; top: 70px; }
   .scan-plan { right: 12px; bottom: 12px; width: 104px; }
-  [data-company] :is(.hud-title, .hud-dock) { visibility: hidden; }
+  [data-company] :is(.hud-title, .hud-dock, .hud-ways) { visibility: hidden; }
 }
 
 /* A panel with more than it can show fades out where it goes on. */
@@ -914,4 +919,48 @@ dialog form { margin-top: 18px; }
   .card-stop { --title: 1.1rem; --text: .96rem; }
   .card .card-actions { flex-wrap: wrap; }
   .card-stop .stop-head .kicker b { letter-spacing: .1em; }
+}
+
+/* Optional one-question model review. Keep the scripted card intact underneath. */
+.company-card .guide-ai-open {
+  width: 100%; min-height: 44px; margin-top: 8px; color: var(--act);
+  font-size: .89rem; border-radius: 10px; background: var(--wash);
+}
+.company-card[data-review] .card-scroll { scroll-padding-block-start: 60px; }
+.company-card[data-review] .card-scroll > :not(.guide-ai-open, .guide-ai-slot) { display: none; }
+.company-card[data-review] .guide-ai-open {
+  position: sticky; top: 0; z-index: 1; justify-content: start; margin: 0 0 8px;
+  background: #e6f0ed; box-shadow: 0 -12px 0 #f9fbfa;
+}
+.company-card .guide-ai-slot { font-size: .92rem; overflow-wrap: anywhere; }
+.company-card .guide-ai, .guide-ai .quay-provider { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.company-card .guide-ai h3 { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.guide-ai p { line-height: 1.43; white-space: pre-line; }
+.guide-ai [role="status"]:not(:empty), .guide-ai .quay-destination {
+  color: var(--ink); display: block; border-radius: 9px; background: var(--wash);
+  padding: 10px 12px; white-space: pre-line; font-size: .88rem; line-height: 1.45;
+}
+.guide-ai .quay-provider :is(details, label, summary) { color: var(--ink); font-size: .86rem; }
+.guide-ai .quay-provider summary { color: var(--act); min-height: 44px; cursor: pointer; align-content: center; font-weight: 650; }
+.guide-ai .quay-provider label { display: grid; gap: 4px; min-width: 0; font-weight: 600; }
+.guide-ai .quay-provider :is(select, input) {
+  font: 16px/1.4 var(--font); width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
+  border: 1px solid rgb(7 54 56 / .35); background: white; color: var(--ink); border-radius: 8px;
+}
+.guide-ai .quay-provider input::placeholder { color: var(--soft); font-size: .9rem; }
+.guide-ai .quay-provider select:focus-visible { outline-color: var(--act); }
+.guide-ai .quay-provider small:not(:empty) { color: #96330c; }
+.guide-ai .quay-provider small:empty, .guide-ai [role="status"]:empty { display: none; }
+.guide-ai button {
+  min-height: 44px; padding: 9px 14px; text-align: center; background: var(--act);
+  color: var(--on-act); font-size: .91rem; line-height: 1.25; font-weight: 650; border-radius: 10px;
+}
+.guide-ai button + button { background: var(--wash); color: var(--act); }
+@media (max-width: 767px), (max-height: 500px), (pointer: coarse) {
+  .company-card[data-review] { bottom: var(--guide-keyboard, 0px); }
+  .company-card[data-review] .card { max-height: min(86dvh, calc(var(--guide-space, 100dvh) - var(--safe-t) - 8px)); }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .company-card[data-review] .card { max-height: calc(var(--guide-space, 100dvh) - var(--safe-t) - var(--safe-b) - 2 * var(--edge)); }
 }

@@ -6,6 +6,7 @@ import type { Act, Tag, Talk } from '../people/Companions';
 /** Pixels around a light in which it can be pressed, at least. */
 const HAND = 48;
 const topic: Record<string, IconName> = {
+  'companion:chat': 'left', 'companion:replay': 'list',
   'companion:ask-do': 'list', 'companion:ask-hears': 'sound', 'companion:ask-never': 'shield',
   'companion:ask-decides': 'check', 'companion:ask-show': 'play', 'companion:round': 'walk', 'companion:shape': 'companion',
 };
@@ -23,9 +24,13 @@ export class CompanionCard implements Disposable {
   private readonly asks = h('div', { class: 'company-asks' });
   private readonly ways = h('div', { class: 'company-ways' });
   private readonly small = h('p', { class: 'fine' });
+  private guide: Talk['guide'];
+  private readonly optional = button({ label: 'Try your AI model', text: true, icon: 'chat', class: 'btn guide-ai-open', hidden: true,
+    'aria-expanded': 'false', press: () => this.reviewing ? this.closeAI() : void this.openAI() });
+  private request?: { host: HTMLElement; scroll: number; byline: string; dispose?: () => void };
   private readonly orb = h('i', { class: 'company-orb', 'aria-hidden': 'true' });
   private readonly card: HTMLElement;
-  private readonly conversation = h('div', { class: 'card-scroll' }, this.title, this.says, this.asks, this.ways, this.small);
+  private readonly conversation = h('div', { class: 'card-scroll' }, this.title, this.says, this.asks, this.ways, this.small, this.optional);
   private asked: HTMLElement | null = null;
   private before: Element | null = null;
   private pressed = '';
@@ -57,6 +62,9 @@ export class CompanionCard implements Disposable {
   /** Shows what there is to say, or with null nothing. */
   show(talk: Talk | null, focus = false): void {
     const { card, holder, parent } = this;
+    if (!talk?.guide || this.guide?.name !== talk.guide.name || this.guide.place !== talk.guide.place || this.guide.question !== talk.guide.question) this.closeAI();
+    this.guide = talk?.guide;
+    this.optional.hidden = !this.guide;
     if (!talk) {
       if (!this.open) return;
       const back = this.focused ? this.before : null;
@@ -68,7 +76,7 @@ export class CompanionCard implements Disposable {
     const fresh = !this.open, held = this.asks.contains(document.activeElement) || this.ways.contains(document.activeElement);
     const newReply = fresh || this.head.textContent !== talk.name || this.says.textContent !== talk.says || this.title.textContent !== (talk.title ?? '');
     this.head.textContent = talk.name;
-    this.whose.textContent = [talk.whose, 'Scripted guide', talk.step].filter(Boolean).join(' · ');
+    this.whose.textContent = [talk.whose, this.reviewing ? 'Optional AI' : 'Scripted guide', talk.step].filter(Boolean).join(' · ');
     card.style.setProperty('--hue', String(talk.hue));
     this.title.hidden = talk.title === null;
     this.title.textContent = talk.title ?? '';
@@ -77,23 +85,82 @@ export class CompanionCard implements Disposable {
     const key = JSON.stringify([talk.asks, talk.ways, talk.small, talk.link]);
     if (key !== this.pressed || fresh) {
       this.pressed = key;
-      fill(this.asks, ...talk.asks.map((a) => this.act(a)));
-      fill(this.ways, ...talk.ways.map((a) => this.act(a)));
-      fill(this.small, talk.small.join(' '), talk.link && ' ', talk.link && link(talk.link.href, talk.link.label, { class: 'more-link' }));
+      // Keep the two ways to start together, even on a short phone. The
+      // headset still gets the original, separately grouped controls.
+      const shape = talk.asks[0]?.id === 'companion:story' ? talk.ways.find(a => a.id === 'companion:shape') : undefined;
+      const asks = shape ? [talk.asks[0], shape, ...talk.asks.slice(1)] : talk.asks;
+      const ways = talk.ways.filter(a => a !== shape);
+      fill(this.asks, ...asks.map((a) => this.act(a)));
+      fill(this.ways, ...ways.map((a) => this.act(a)));
+      fill(this.small, talk.small.join(' '), talk.link && ' ', talk.link && link(talk.link.href, talk.link.label, { class: 'more-link', icon: 'out', target: '_blank', rel: 'noopener noreferrer' }));
       this.asks.hidden = talk.asks.length === 0;
-      this.ways.hidden = talk.ways.length === 0;
+      this.ways.hidden = ways.length === 0;
     }
     if (fresh) { this.before = document.activeElement; holder.append(card); parent.dataset.company = ''; }
     // A question can be several screens below its answer on a phone.
     // Redraws of the same reply must leave the reader where they are.
-    if (newReply) this.conversation.scrollTop = 0;
+    if (newReply && !this.reviewing) this.conversation.scrollTop = 0;
     // The button that had the keyboard may be gone; the next to be pressed gets it.
     if (focus || (held && !this.focused)) (fresh ? this.head : stops(this.asks)[0] ?? this.head).focus({ preventScroll: true });
   }
+  get reviewing(): boolean { return !!this.request; }
+
+  private readonly fitKeyboard = (): void => {
+    const view = window.visualViewport;
+    if (!view || !this.reviewing) return;
+    this.holder.style.setProperty('--guide-space', view.height + 'px');
+    this.holder.style.setProperty('--guide-keyboard', Math.max(0, innerHeight - view.height - view.offsetTop) + 'px');
+  };
+
+  /** The UI is loaded on demand. Keep the original card and its scroll position
+   * while the visitor reviews the single public question. A different guide,
+   * close, quality rebuild or XR session invalidates any outstanding import. */
+  private async openAI(): Promise<void> {
+    const guide = this.guide;
+    if (!this.open || !guide || this.request || document.hidden) return;
+    const host = h('div', { class: 'guide-ai-slot' }, 'Loading model settings…');
+    this.request = { host, scroll: this.conversation.scrollTop, byline: this.whose.textContent ?? '' };
+    this.whose.textContent = guide.role + ' · Optional AI';
+    this.optional.setAttribute('aria-expanded', 'true');
+    fill(this.optional, icon('left'), 'Back to guide');
+    this.holder.dataset.review = '';
+    window.visualViewport?.addEventListener('resize', this.fitKeyboard);
+    window.visualViewport?.addEventListener('scroll', this.fitKeyboard);
+    this.fitKeyboard();
+    this.conversation.append(host);
+    this.conversation.scrollTop = 0;
+    host.addEventListener('guide-ai-close', () => { if (this.request?.host === host) this.closeAI(); });
+    try {
+      const { mountGuideAI } = await import('../harbour/guideAI');
+      if (this.request?.host !== host) return;
+      if (!this.open || document.hidden) { this.closeAI(); return; }
+      host.replaceChildren();
+      this.request.dispose = mountGuideAI(host, guide);
+    } catch {
+      if (this.request?.host === host) host.textContent = 'Model setup is unavailable. Return to your guide to continue offline.';
+    }
+  }
+
+  closeAI(): void {
+    const pending = this.request;
+    if (!pending) return;
+    this.request = undefined;
+    window.visualViewport?.removeEventListener('resize', this.fitKeyboard);
+    window.visualViewport?.removeEventListener('scroll', this.fitKeyboard);
+    pending.dispose?.();
+    pending.host.remove();
+    this.whose.textContent = pending.byline;
+    delete this.holder.dataset.review;
+    this.optional.setAttribute('aria-expanded', 'false');
+    fill(this.optional, icon('chat'), 'Try your AI model');
+    this.conversation.scrollTop = pending.scroll;
+    this.optional.focus({ preventScroll: true });
+  }
+
   private act({ id, label, first }: Act): HTMLElement { return h('button', { type: 'button', class: first ? 'btn primary' : 'btn', 'data-id': id, on: { click: () => this.on.press(id) } }, !first && topic[id] && icon(topic[id]), h('span', null, label), first && icon('arrow')); }
 
   /** Goes to the button above or below, for a gamepad. */
-  step(by: 1 | -1): void { const list = [...stops(this.asks), ...stops(this.ways)], at = list.indexOf(document.activeElement as HTMLElement); list[at < 0 ? 0 : (at + by + list.length) % list.length]?.focus(); }
+  step(by: 1 | -1): void { const list = stops(this.conversation), at = list.indexOf(document.activeElement as HTMLElement); list[at < 0 ? 0 : (at + by + list.length) % list.length]?.focus(); }
   /** Presses the one that has the keyboard. */
   choose(): boolean { const { activeElement: e } = document; if (!(e instanceof HTMLButtonElement) || !this.card.contains(e)) return false; e.click(); return true; }
 

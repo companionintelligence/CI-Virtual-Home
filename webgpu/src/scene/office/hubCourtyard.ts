@@ -82,10 +82,15 @@ export const hubCourtyard: Office = {
       { over: { x: -11, z: -2.5, w: 6.5, d: 9.2 }, y: 3.52, type: 'flat', parapet: 0.28, overhang: 0, color: '#5b6660', trim: DEEP, finish: 'membrane', planted: 'sedum' }, { over: { x: 6, z: -2.5, w: 5, d: 9.2 }, y: 3.52, type: 'flat', parapet: 0.28, overhang: 0, color: '#5b6660', trim: DEEP, finish: 'membrane', planted: 'sedum' },
     ],
     site: [
-      { type: 'patio', at: [0.75, 2.1], w: 10.3, d: 9.1, surface: 'stone', color: '#b5ae9e' }, { type: 'path', path: [[0.6, 6.7], [0.6, 13]], w: 2, surface: 'concrete', color: '#b8b4a9' }, { type: 'pergola', at: [2.9, 1.1], w: 3.6, d: 3.4, h: 2.6, color: LARCH },
-      { type: 'tree', at: [-2.7, 2.6], species: 'birch', h: 5.2 }, { type: 'bed', at: [-2.7, 2.4], w: 2.2, d: 3, plants: 'grass', density: 5 }, { type: 'bed', at: [4.6, 5.9], w: 2, d: 1.2, plants: 'mixed', density: 6 },
+      { type: 'patio', at: [0.75, 2.1], w: 10.3, d: 9.1, surface: 'stone', color: '#b5ae9e' }, { type: 'path', path: [[0.6, 6.55], [0.6, 15]], w: 2.2, surface: 'stone', color: '#b5ae9e' }, { type: 'pergola', at: [2.9, 1.1], w: 3.6, d: 3.4, h: 2.6, color: LARCH },
+      { type: 'tree', at: [-2.7, 2.9], species: 'birch', h: 4.6 }, { type: 'bed', at: [-2.7, 2.4], w: 2.2, d: 3, plants: 'grass', density: 5 }, { type: 'bed', at: [4.6, 5.9], w: 2, d: 1.2, plants: 'mixed', density: 6 },
       { type: 'planting', kind: 'foundation', along: [[-10.8, 7.4], [-4.7, 7.4]], depth: 1, layers: 2, mix: 'meadow' }, { type: 'planting', kind: 'foundation', along: [[6.2, 7.4], [10.8, 7.4]], depth: 1, layers: 2, mix: 'meadow' },
       { type: 'tree', at: [-13.4, 9.4], species: 'maple', h: 6.8 }, { type: 'tree', at: [13.6, 9], species: 'birch', h: 7 }, { type: 'tree', at: [13.6, -6], species: 'maple', h: 7.4 }, { type: 'tree', at: [-13.6, -8], species: 'birch', h: 7.8 }, { type: 'hedge', path: [[-16, -12.6], [16, -12.6]], h: 1.5, w: 0.8 },
+      // The courtyard walk widens into a cycle bay. The demonstration plots flank
+      // the path so the crops can be checked on the way to the soil bench.
+      { type: 'patio', at: [3.65, 8.25], w: 4.1, d: 3.1, surface: 'stone', color: '#b5ae9e' },
+      { type: 'bed', at: [4.55, 11.55], w: 3.6, d: 1.5, plants: 'mixed', density: 6 },
+      { type: 'bed', at: [-3.35, 11.55], w: 3.6, d: 1.5, plants: 'grass', density: 6 },
       { type: 'bicycle', at: [5.2, 8.4], rot: 0 }, { type: 'bicycle', at: [4.5, 8.4], rot: 0 }, { type: 'bicycle', at: [3.8, 8.4], rot: 0 },
     ],
     entry: { level: 'l1', side: 'E', at: -0.75 },

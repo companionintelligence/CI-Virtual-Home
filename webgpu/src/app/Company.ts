@@ -61,10 +61,20 @@ export class Company implements Disposable {
     // Put the existing conversation action within reach after the invitation closes.
     hud.panels.get('more')!.body.prepend(this.apps[1]);
     hud.company.addEventListener('click', () => void this.call());
+    this.scope.listen(window, 'pagehide', () => this.card.closeAI());
+    this.scope.listen(document, 'visibilitychange', () => { if (document.hidden) this.card.closeAI(); });
     this.scope.listen(window, 'keydown', (e) => this.key(e as KeyboardEvent), { capture: true });
     this.scope.defer(session.nav.onCommand((command) => this.command(command)));
     // What is written over the picture goes with it, frame by frame.
-    const place = (): boolean => { if (this.demo && this.options.tour()?.director.running) this.stop(); if (this.companions && !session.immersive) { camera.updateMatrixWorld(); this.card.place(this.demo && this.demo.entry.id !== 'avatar' ? [] : this.companions.tags(), camera, picture.clientWidth, picture.clientHeight); } return false; };
+    const place = (): boolean => {
+      if (session.immersive && this.card.reviewing) this.card.closeAI();
+      if (this.demo && this.options.tour()?.director.running) this.stop();
+      if (this.companions && !session.immersive) {
+        camera.updateMatrixWorld();
+        this.card.place(this.demo && this.demo.entry.id !== 'avatar' ? [] : this.companions.tags(), camera, picture.clientWidth, picture.clientHeight);
+      }
+      return false;
+    };
     session.animators.add(place);
     this.scope.defer(() => { session.animators.delete(place); });
     // The home is about to be built again: they go with it, and come back into the new one.
@@ -100,6 +110,7 @@ export class Company implements Disposable {
   }
 
   press(id: string): void {
+    this.card.closeAI();
     if (id === 'company:close') this.close();
     else if (id.startsWith('app:')) void this.start(id.slice(4));
     else if (this.demo) { if (id === 'try:again') void this.start(this.demo.entry.id); else this.demo.run.press(id); this.show(); }
@@ -160,7 +171,7 @@ export class Company implements Disposable {
       const places = words && session.home && session.nav.site ? await placesIn(session.home.plan, session.nav.site.space) : [];
       if (turn !== this.turn || !words || !session.home || this.companions) return;
       const player = tour(), moments = player?.moments ?? [], companions = this.companions = new Companions({
-        places, session, camera, words, sculptor, memory, free: () => this.card.free(),
+        places, session, camera, words, sculptor, memory, reviewing: () => this.card.reviewing, free: () => this.card.free(),
         ...(bodies && { bodies }), told: () => { const t = tour(); if (!t?.director.running || t.director.state.astray) return null; const m = moments.find((o) => o.index === t.director.state.index); return { person: m?.person ?? null, at: m?.at ?? null }; },
       });
       companions.offstage = this.off;
@@ -173,6 +184,7 @@ export class Company implements Disposable {
   private off = false;
   /** `talking`: its card stays, as the conversation goes on in a moment. */
   private empty(talking = false): void {
+    this.card.closeAI();
     this.turn++;
     this.stop(false);
     this.companions?.dispose();

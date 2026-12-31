@@ -158,6 +158,10 @@ describe('who gets access in a guided tour', () => {
     expect(pane.scrollTop).toBe(180);
     card.show({ ...talk, says: 'I find the receipts for the workshop.' });
     expect(pane.scrollTop).toBe(0);
+    const start = { id: 'companion:story', label: 'Choose an ending' }, avatar = { id: 'companion:shape', label: 'Show avatar' };
+    card.show({ ...talk, asks: [start, ...talk.asks], ways: [avatar] });
+    expect([...host.querySelector('.company-asks')!.querySelectorAll('button')].map(b => b.textContent)).toEqual(['Choose an ending', 'Show avatar', 'What do you do?']);
+    expect([...host.querySelectorAll('button')].filter(b => b.getAttribute('data-id') === 'companion:shape')).toHaveLength(1);
     expect(host.querySelector('.company-whose')!.textContent).toContain('Scripted');
   });
 

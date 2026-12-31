@@ -84,9 +84,11 @@ export const contractorYard: Office = {
     ],
     facade: { zones: [], bands: [{ y: 3.72, h: 0.7, material: 'timber', color: DEEP, proud: 0.07, sides: ['S'] }] },
     site: [
-      { type: 'patio', at: [4.9, 9.58], w: 15.4, d: 8.76, surface: 'concrete', color: '#a5a39b' }, { type: 'driveway', at: [4.9, 13.2], w: 6.4, d: 2, color: '#a5a39b' }, { type: 'path', path: [[-5.35, 5.2], [-5.35, 13]], w: 1.6, surface: 'concrete', color: '#b3b0a7' },
-      { type: 'planting', kind: 'foundation', along: [[-13.8, 5.7], [-7, 5.7]], depth: 0.9, layers: 2, mix: 'modern' }, { type: 'tree', at: [-10.8, 9.6], species: 'maple', h: 6.4 }, { type: 'tree', at: [-15.8, 2], species: 'birch', h: 7.2 }, { type: 'tree', at: [15.6, -6], species: 'birch', h: 7.6 },
-      { type: 'fence', path: [[14.6, 13], [14.6, -9.4], [-17, -9.4], [-17, 13]], style: 'slat-h', h: 1.9, color: '#8b7a62' }, { type: 'bicycle', at: [-7.9, 6.4], rot: 90 }, { type: 'bicycle', at: [-8.8, 6.4], rot: 90 },
+      { type: 'patio', at: [4.9, 9.58], w: 15.4, d: 8.76, surface: 'concrete', color: '#a5a39b' }, { type: 'driveway', at: [4.9, 13.2], w: 6.4, d: 2, color: '#a5a39b' }, { type: 'path', path: [[-5.35, 5.2], [-5.35, 14]], w: 1.8, surface: 'concrete', color: '#b3b0a7' },
+      { type: 'planting', kind: 'foundation', along: [[-13.8, 5.7], [-7, 5.7]], depth: 0.9, layers: 2, mix: 'modern' }, { type: 'tree', at: [-13.2, 10.1], species: 'maple', h: 5.9 }, { type: 'tree', at: [-15.8, 2], species: 'birch', h: 7.2 }, { type: 'tree', at: [15.6, -6], species: 'birch', h: 7.6 },
+      { type: 'fence', path: [[14.6, 13], [14.6, -9.4], [-17, -9.4], [-17, 13]], style: 'slat-h', h: 1.9, color: '#8b7a62' }, // Keep the cycle stand out of the shrubs and give it a paved link to reception.
+      { type: 'patio', at: [-7.45, 8.05], w: 2.6, d: 2.7, surface: 'concrete', color: '#b3b0a7' },
+      { type: 'bicycle', at: [-8.2, 8.05], rot: 0 }, { type: 'bicycle', at: [-7.3, 8.05], rot: 180 },
     ],
     entry: { level: 'l1', side: 'S', at: -5.35 },
   },

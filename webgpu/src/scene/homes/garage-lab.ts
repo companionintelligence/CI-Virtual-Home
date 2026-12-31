@@ -66,7 +66,7 @@ const booth = range.room('Telephone booth', [BOOTH, HILL, END, NOOK], { use: 'st
 // Ways ------------------------------------------------------------------------------------------------------------------------------------
 const fold = (to: 'left' | 'right', open: number) => ({ type: 'slider', w: 3.2, h: 3, color: ORANGE, frame: ORANGE, grid: '2x4', folding: { to, leaves: 4, open } }) as never;
 bikes.open(bay); desk.open(nook);
-entry.frontDoor('S', 0.25, { leaf: 'glazed', w: 1, h: 2.3, color: ORANGE });
+entry.frontDoor('S', 0.25, { leaf: 'glazed', w: 1, h: 2.3, color: ORANGE, lantern: true });
 bay.outside('S', at(AXIS), fold('left', 0)); bikes.outside('S', at(3.8), fold('right', 0));
 bay.outside('N', at(AXIS), { ...fold('right', 0) as object, w: 3 } as never);
 entry.door(bay, at(5.4), { style: 'glazed' }); entry.door(lockers, at(-3.95)); lockers.door(wash, at(-3.95)); lockers.door(bay, at(3.5));
@@ -125,7 +125,11 @@ h.feature({ type: 'wall-text', level: 'l1', side: 'W', at: 3.2, text: 'TREADGOLD
 h.feature({ type: 'wall-text', level: 'l1', side: 'W', at: 1.75, text: 'COACHBUILDERS', size: 0.38, y: 2.82, color: '#95a3ae' } as never);
 const g = garden(h);
 g.put('canopy', [AXIS + 0.8, S + 0.24 + 2.4], 0, { w: 12, d: 4.8, h: 3.35, roof: 'flat', posts: 'front', apart: 11.3, post: 'round', color: ORANGE, roofColor: STEEL, soffit: '#f3f1ea', finish: 'membrane', lamps: 5 });
-g.drive([W - 0.4, S + 0.3, FAR + 0.4, 14], { surface: 'concrete', color: '#a9a8a2', car: false }); 
+g.drive([W - 0.4, S + 0.3, FAR + 0.4, 14], { surface: 'concrete', color: '#a9a8a2', car: false });
+// The test track joins the forecourt to the west of the canopy. Keep the queue for
+// charging clear of the marked pedestrian lane from the road to the orange door.
+g.path([[-8.4, 11.6], [-5.9, 11.6]], { w: 1.7, surface: 'concrete', color: '#8f908c' });
+for (const x of [-5.4, -4.1]) g.path([[x, 9.05], [x, 13.85]], { w: 0.08, surface: 'concrete', color: '#fff4d6' });
 Object.assign(g.steps([AXIS, -1.35], 'N', 7, { w: 3, style: 'stone', color: '#9a958b' }), { from: [AXIS, -1.35], to: [AXIS, -3.45] });
 g.put('canopy', [AXIS, -2.4], 0, { w: 6.4, d: 4, h: 2.9, roof: 'mono', pitch: 5, posts: 'none', finish: 'glass', color: BLACK });
 g.path([[-8.4, 11.6], [-8.4, 4], [-8.4, -3.6], [-9.2, -5.9], [-10.3, -6.7], [-11.4, -5.9], [-12.1, -3.6], [-12.1, -1], [-12.1, 1.5]], { w: 1.7, surface: 'concrete', color: '#8f908c', smooth: true });

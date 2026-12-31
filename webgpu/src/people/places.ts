@@ -243,9 +243,9 @@ export function placesIn(plan: SpotPlan & Pick<HomePlan, 'openings' | 'viewpoint
   return own;
 }
 
-/** Just inside the front door: the outer door that lies nearest to where the home is looked at from. */
+/** Prefer the marked entrance. A street camera above the trees can be closer to a balcony than to the front steps. */
 export function doorstep({ openings, rooms, viewpoint }: Pick<HomePlan, 'openings' | 'rooms' | 'viewpoint'>, space: WalkSpace): Vec3 | null {
-  const kinds = new Map(rooms.map((r) => [r.id, r])), doors = openings.filter(({ rooms: [a, b] }) => kinds.get(a)?.indoor !== kinds.get(b)?.indoor && [a, b].every((id) => !kinds.get(id)?.whose)).map((o) => ({ ...o, away: Math.hypot(o.center[0] - viewpoint.eye[0], o.center[2] - viewpoint.eye[2]) + Math.abs(o.center[1] - viewpoint.eye[1]) * 2 + (o.halfWidth > 0.8 ? 3 : 0) })).sort((a, b) => a.away - b.away);
+  const kinds = new Map(rooms.map((r) => [r.id, r])), doors = openings.filter(({ rooms: [a, b] }) => kinds.get(a)?.indoor !== kinds.get(b)?.indoor && [a, b].every((id) => !kinds.get(id)?.whose)).map((o) => ({ ...o, away: Math.hypot(o.center[0] - viewpoint.eye[0], o.center[2] - viewpoint.eye[2]) + Math.abs(o.center[1] - viewpoint.eye[1]) * 2 + (o.halfWidth > 0.8 ? 3 : 0) })).sort((a, b) => Number(!!b.entry) - Number(!!a.entry) || a.away - b.away);
   for (const { center, normal, rooms: [first] } of doors) {
     const into = kinds.get(first)?.indoor ? -1 : 1, floor = space.floorBelow(center[0] + normal[0] * into * 0.7, center[2] + normal[2] * into * 0.7, center[1]), at = floor === null ? null : space.landing([center[0] + normal[0] * into * 0.7, floor, center[2] + normal[2] * into * 0.7], 0.6);
     if (at) return at;

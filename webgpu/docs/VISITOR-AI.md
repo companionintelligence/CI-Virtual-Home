@@ -5,11 +5,32 @@ Try the [village example on your development server](http://localhost:5199/tour?
 ## A first visit
 
 1. In Rose’s film studio, choose **Pier sketch only**. Read the caption. Choose **Include the ferry time** to compare. The two samples use [fictional material](../src/harbour/uncloud.ts) and work without a model. The Hub links open the actual app listing and [open alternatives](https://hub.ci.computer/store?category=alternatives).
-2. Choose **People → Rose → Voice & AI → Choose my AI**. Select a chat format. Enter the full endpoint and model. Check the destination, then select **Use for this visit**. Setup makes no model request. It selects the same provider for the six neighbours in this tab.
+2. Choose **People → Rose → Voice & AI → Choose my AI**. Choose a server preset. Check the full endpoint and enter the model ID. Check the destination, then select **Use for this visit**. Setup makes no model request. It selects the same provider for the six neighbours in this tab.
 3. Open **Stories & activities → Try Immich with Rose**, pick a scope and read the proposed request. **Send example to my AI** makes a real request. Compare the result with the written draft. No poster is published and no Immich account is connected.
 4. Select **Talk to Rose**. Ask “What title would you give a film about the last ferry?” Use **Voice & AI → Disconnect my AI** to stop using the provider. Configure before entering XR. In XR choose **Write** to type with the controllers or use a prepared question.
 
 A model can be wrong. The world handles movement, branches, access and consent in code. Model text cannot approve a connection, access another file, send a message or operate the village lights.
+
+## Choose where replies come from
+
+For [a story without a model](HARBOUR.md#play-without-a-model), leave **On this device** selected and ask “How can I help?” To use a model, open **Voice & AI**. **Use live AI** selects OpenCompanion. **Choose my AI** opens the [server form](../src/harbour/providerForm.ts) for your own model. The examples are editable. Use the address and model name from your running server.
+
+| Server preset | Example address in Homes | Request format |
+| --- | --- | --- |
+| Ollama | `http://127.0.0.1:11434/api/chat` | Ollama |
+| LM Studio | `http://127.0.0.1:1234/v1/chat/completions` | OpenAI-compatible |
+| llama.cpp | `http://127.0.0.1:8080/v1/chat/completions` | OpenAI-compatible |
+| OpenAI-compatible gateway | Enter the full HTTPS chat completions address | OpenAI-compatible |
+
+A loopback address reaches the device running the browser. On a phone or headset, that address cannot reach a laptop. The server needs to allow this site’s origin. Use the destination shown above **Use for this visit** to review the host. Changing the address clears a temporary token. A saved selection does not prove the server is available. Try a fictional question, then use **Disconnect my AI** to return to local replies. The [preset tests](../test/quayWorkScenes.test.ts) and [provider walkthrough](../scripts/quay-provider-qa.mjs) cover the setup and transport boundaries.
+
+## Try a guide variation
+
+The [home and office guides](COMPANIONS.md) use written stories by default. For a separate writing exercise, open a guide card, choose **Try your AI model**, select your server, and press **Review request**. Inspect the endpoint, model, instruction and published question. **Keep this offline** discards the setup. **Send once** sends the two displayed messages plus model settings and any temporary token to your chosen server.
+
+The [guide adapter](../src/harbour/guideAI.ts) checks the question against the [public story list](../src/people/storyChoices.ts). It does not send your chosen ending, the script’s other endings, your conversation, the tour URL or the guide’s personal profile. It offers no free-form input, upload, tools or hosted fallback. The provider can see request metadata and may retain the request. The optional result appears as plain text. The authored story remains unchanged.
+
+**Cancel request** aborts the browser operation. It cannot undo a request that already reached a server. Closing the card, changing guides or hiding the page discards the setup. A fresh suggestion requires another review. The [unit checks](../test/guideAI.test.ts) validate the public prompts. From `webgpu`, run `node test/guideAI.browser.mjs` to compare each of the 44 previews with the two messages in an intercepted request. The [card tests](../test/guideCard.test.ts) check teardown.
 
 ## Ask about chat privacy
 

@@ -113,6 +113,21 @@ node scripts/quay-plans-qa.mjs dist --webkit
 
 **A step-free route?** and **Which note is public?** give the written story answers from Nadia and Felix even with a model connected. The [dialogue tests](../test/quayPersonas.test.ts) cover these exact prompts. Free-form replies still come from your selected provider and can be wrong.
 
+## Play without a model
+
+Check for **On this device** under a resident’s name. Ask “How can I help?” or choose their work question. Each resident has two first moves and two ways to finish each one. Use the buttons or type a short answer such as “first”, “second” or “sea green”. With Hugo, try the two colours at the Glass Garden. In Rose’s studio, compare **Earlier frame** and **Later frame** under **Stories & activities**.
+
+| Resident | Try one move | Then choose |
+| --- | --- | --- |
+| Rose | Rewind to the hook | Keep the full frame or crop the postcard |
+| Nell | Pack lemon buns | Finish them with peel or sugar |
+| Felix | Read the repair ticket | Tell Nell or find Hugo |
+| Hugo | Try sea green | Move the pot or add a pale backdrop |
+| Nadia | Check the market road | Measure the gap or check the sightline |
+| Liv | Ring the bell | Call the skipper or wait for the horn |
+
+The [scene script](../src/harbour/workScenes.ts) uses a single temporary fork in the conversation. Ask a different question, change speakers or turn on live AI to leave it. You can try another ending without changing festival progress. Ask each person “What could we do with three spare lanterns?” to compare how they solve the same problem. The [scene tests](../test/quayWorkScenes.test.ts) check all 24 endings and the short replies.
+
 ## Library boundary
 
 [The host](../src/harbour/Harbour.ts) owns the renderer, time, controls, UI, world and routes. [Residents](../src/harbour/Residents.ts) passes metre positions and yaw to the package, advances exchanges after both residents reach their marks and supplies nearby witnesses. [The waterfront](../src/harbour/waterfront.ts) extends the existing coastal plan before it is packed. The ordinary tour skips the cast import.

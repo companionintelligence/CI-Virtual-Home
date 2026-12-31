@@ -1,6 +1,7 @@
-import { HarbourLife, converse, type Resident, type Memory, type DialogueOptions } from '@opencompanion/harbour';
+import { HarbourLife, profiles, converse, type Resident, type Memory, type DialogueOptions } from '@opencompanion/harbour';
 import { type Festival, type Stop } from './festival';
 import { personas } from './personas';
+import { startsWorkScene, workScenes } from './workScenes';
 import { planAnswer } from './plans';
 import { chatPrivacyAnswer, dialogueLimits } from './chatPrivacy';
 
@@ -91,9 +92,9 @@ export const visits = {
     url: 'https://ci.computer/compass',
   },
   liv: {
-    setup: 'Liv keeps her raw recordings on her Hub. Her ten-second ferry cue can use just the bell. When asked for an intro, speak the line directly.',
+    setup: 'Liv keeps raw recordings on her Hub. Her ten-second ferry cue is an unpublished draft. She can suggest the bell alone to keep callers anonymous.',
     welcome: 'Ten seconds to catch the ferry skipper’s ear. A ring of the bell or ten voices counting down?',
-    voice: 'Use the beat of a radio host. For an intro, start on air with the actual words. Never imitate a recording or narrate stage directions.',
+    voice: 'For an intro, start with “Last ferry,” and speak directly to the skipper. Give just the line. For a question about sound, suggest the bell. Never assume permission to release a recording.',
     situation: /\b(?:anonymous|anonymity|private|callers?|sponsors?|voices?|consent)\b/i,
     advice: 'Just the bell. Three rings and a breath, then “Last ferry, can you see our light?” The voices stay off air.',
     stop: 'yard',
@@ -168,6 +169,15 @@ function written(id: Resident, text: string, trail?: Festival, venue?: string) {
     if (!trail) return 'Nell is missing a lantern. Ask her about the empty hook at the market.';
     return trail.done ? 'The ferry answered. Rose keeps the film at the woodland cinema.' : trail.current.clue;
   }
+  if (/^(?:hi|hello|hey|good (?:morning|afternoon|evening))[!.?]*$/i.test(text)) return visit.welcome;
+  if (/^(?:who are you|what do you do|tell me about yourself)[!.?]*$/i.test(text))
+    return 'I’m ' + profiles[id].name + ', the ' + personas[id].role.toLowerCase() + '. ' +
+      'You’ll find me at ' + (id === 'rose' || id === 'liv' ? 'the ' + visit.name.toLowerCase() : visit.name) +
+      '. ' + personas[id].quote;
+  if (startsWorkScene(text)) return workScenes[id].offer;
+  if (/\b(?:spare|extra|leftover) (?:paper )?lanterns?\b/i.test(text)) return workScenes[id].spares;
+  if (id === 'liv' && /\b(?:write|say|give me|improvise|draft|perform)\b.*\b(?:intro|opening line|introduction)\b/i.test(text))
+    return visit.answer;
   if (visit.situation.test(text)) return visit.advice;
   if (visit.topic.test(text)) return visit.answer;
   if (/^(why|how come|why does (that|this|it) matter( to you)?|what matters to you|tell me more|what made you decide that)[?!.]*$/i.test(text)) return visit.why;

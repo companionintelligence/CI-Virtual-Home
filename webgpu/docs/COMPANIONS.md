@@ -2,7 +2,11 @@
 
 The companions described here are scripted guides. For the six interactive residents, see [Lantern Quay](HARBOUR.md). For adding optional chat to another host, see the [OpenCompanion integration](../../docs/agent-worlds.md#building-another-world).
 
-Many adults of the households, and one person in each office, have a companion: a light that is somewhere in the rooms, does what its day asks for, greets once, answers four questions, shows something and shows somebody around. Whoever likes can have it take a figure. All that it says is written beforehand. No model answers on this page, and every card says so.
+Each guide follows a daily routine and offers four questions and a guided walk. Choose **Show avatar** when available to meet the character in person. **Show as a light** restores the smaller marker. The [companion tests](../test/people.companions.test.ts) cover avatar switching and walking.
+
+Choose **Choose an ending** to help with the local story. The [44 decisions](../src/people/storyChoices.ts) have [88 possible endings](../test/people.storyChoices.test.ts). Select **Try another ending** to compare them or follow the first guide to hear the original anecdote. No AI connection is needed.
+
+**Try your AI model** opens a [separate, optional writing exercise](VISITOR-AI.md#try-a-guide-variation). Review the public question before sending. A generated line cannot change the tour or its scripted ending.
 
 ## How it works
 
@@ -92,7 +96,7 @@ A demo is something a visitor tries in the home itself: today the room scan and 
 
 Neither in words nor in a picture:
 
-- that a model answers here, or that a companion understands what is typed or said on this page;
+- that the scripted tour listens to visitors or uses AI for its prepared answers,
 - that companions listen to a room or watch it; they read what somebody sends or has connected;
 - that nothing leaves the home, that it works without internet, or that it is safe, private or secure in general. A web page that is opened is visited, and a chat app that somebody chose carries the messages;
 - that a companion sends, signs, books or pays by itself, or begins something without being asked;

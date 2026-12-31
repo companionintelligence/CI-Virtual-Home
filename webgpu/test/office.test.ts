@@ -53,6 +53,47 @@ describe.each(OFFICES.map((o) => [o.id, o] as const))('%s', (id, { name }) => {
     expect(plan.batches.filter((m) => flaws(m) > 0).map((m) => `${m.level} ${m.kind}: ${flaws(m)}`)).toEqual([]);
     expect(plan.rooms.length).toBeLessThanOrEqual(63);
   });
+  if (!spec.asDrawn) it('connects the main approach to the public walk, including through the lab courtyard', () => {
+    const approach = spec.site?.find((p) => p.type === 'path' && (p.w ?? 0) >= 1.5 && p.path?.some(([, z]) => Math.abs(z - spec.lot.d / 2) < 0.05));
+    expect(approach, 'The walk should reach the pavement').toBeDefined();
+    if (spec.entry.side === 'S') expect(approach!.path![0]![0]).toBeCloseTo(spec.entry.at);
+    else {
+      const [x, z] = approach!.path![0]!;
+      const court = spec.site?.find((p) => p.type === 'patio' && p.at && Math.abs(x - p.at[0]) < p.w! / 2 && Math.abs(z - p.at[1]) <= p.d! / 2);
+      expect(court, 'The courtyard paving should meet the path').toBeDefined();
+    }
+  });
+  if (id === 'shop-backoffice' || id === 'startup-loft') it('gives both tenants a pedestrian entrance with space to step inside', () => {
+    const ground = spec.levels[0]!, unit = ground.rooms!.find((r) => r.name.startsWith('Neighbor'))!.bounds;
+    const doors = ground.openings!.filter((d) => d.side === 'S' && d.type === 'door' && d.w >= 0.9 && !d.sill);
+    expect(doors.some((d) => d.at === spec.entry.at)).toBe(true);
+    expect(doors.some((d) => d.at - d.w / 2 >= unit.x && d.at + d.w / 2 <= unit.x + unit.w)).toBe(true);
+    for (const door of doors) {
+      // The passage may be off-centre through a double door. Project the actual
+      // staged pieces onto its width for the first 1.15 m of the lobby.
+      const limit = unit.z + unit.d;
+      const blocked = plan.items.flatMap(({ level, at: [x, y, z], turn, size: [w, h, d] }) => {
+        if (level !== ground.id || y + h < 0.1 || y > 1.95) return [];
+        const angle = turn * Math.PI / 180, s = Math.abs(Math.sin(angle)), c = Math.abs(Math.cos(angle));
+        const dx = (w * c + d * s) / 2, dz = (w * s + d * c) / 2;
+        return z - dz < limit && z + dz > limit - 1.15 ? [[x - dx, x + dx] as const] : [];
+      });
+      const right = door.at + door.w / 2;
+      let left = door.at - door.w / 2, widest = 0;
+      for (const [start, end] of blocked.sort(([a], [b]) => a - b)) {
+        widest = Math.max(widest, Math.min(start, right) - left);
+        left = Math.max(left, end);
+      }
+      expect(Math.max(widest, right - left), `door at ${door.at}`).toBeGreaterThanOrEqual(0.8);
+    }
+  });
+  if (id === 'dev-shop-unit') it('parks the entire visitor car on the driveway, off the footpath and clear of the terrace', () => {
+    const drive = spec.site!.find((s) => s.type === 'driveway')!;
+    const { at: [x, , z], size: [w, , d] } = plan.items.find((p) => p.type === 'car')!;
+    expect(Math.abs(x - drive.at![0]) + w / 2).toBeLessThan(drive.w! / 2);
+    expect(Math.abs(z - drive.at![1]) + d / 2).toBeLessThan(drive.d! / 2);
+    expect(z + d / 2).toBeLessThan(spec.lot.d / 2);
+  });
   it('has rooms of 3.0 to 3.6 m, doors of 2.4 m, and a room for its Core without a window', () => {
     // One designed with the kit is built to its real heights: a workshop may be higher, a store lower, and a door of less than 0.7 m is that of a cupboard, which may be under a stair.
     const drawn = (spec as HouseSpec).asDrawn === true, [low, high, door] = drawn ? [2.3, 5.5, 2] : [2.99, 3.61, 2.4];

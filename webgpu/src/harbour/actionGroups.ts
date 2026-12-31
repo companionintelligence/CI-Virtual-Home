@@ -14,10 +14,11 @@ type Group = keyof typeof menus;
 // Only secondary actions belong in a disclosure. Consent, replies and
 // the next actual story decision stay visible. XR has its own paging.
 function groupFor(view: string, id: string): Group | undefined {
-  if (view === 'chat') {
+  if (view === 'chat' || view === 'choices') {
+    if (id.startsWith('respond:')) return;
     if (['server', 'voice', 'tab:Provider', 'provider-off'].includes(id)) return 'settings';
     if (['find', 'news', 'plans', 'tab:Invite', 'festival-news', 'chapter'].includes(id)) return 'people';
-    if (!['retry', 'work-question', 'hub-menu'].includes(id)) return 'story';
+    if (id !== 'retry' && (view === 'choices' || !['work-question', 'hub-menu'].includes(id))) return 'story';
   }
   if (view === 'Village' && id === 'uncloud') return 'festival';
   if (view === 'Places') {

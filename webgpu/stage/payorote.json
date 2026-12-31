@@ -19,7 +19,7 @@
       "why": "three libraries to check: three flagged handbooks at his bookshelf"
     },
     "nook-model": {
-      "at": "sleigh-bed@-3,5.2,0",
+      "at": "single-bed@-3,5.3,0",
       "set": [
         { "thing": "card-rows", "n": 3 }
       ],
@@ -64,9 +64,9 @@
       "camera": { "framing": "close", "eye": "standing" },
       "why": "the nearly empty oil bottle, lemons and their list"
     },
-    "kitchen-chores": { "at": "fridge@5,5.2,0", "set": [{"thing": "waste-bins", "n": 1}], "camera": {"framing": "close", "eye": "standing"}, "why": "recycling and compost wait on the floor by the fridge" },
+    "kitchen-chores": { "at": "counter-run@5,2.8,0", "set": [{"thing": "waste-bins", "n": 1}], "camera": {"framing": "close", "eye": "standing"}, "why": "recycling and compost wait on the floor by the counter beside the fridge" },
     "loft-lines": {
-      "at": "cube-storage@-2.7,3.2,1",
+      "at": "cube-storage@-1.9,3.1,1",
       "set": [
         { "thing": "sketch", "n": 73 }
       ],
@@ -74,16 +74,16 @@
       "why": "her pencil sketch, and the clean line traced from it"
     },
     "loft-photos": {
-      "at": "cube-storage@-2.9,0.3,1",
+      "at": "cube-storage@-3.4,1.1,1",
       "set": [
         { "thing": "picture-stand", "n": 1 }
       ],
       "camera": { "framing": "close", "eye": "standing" },
       "why": "one canvas photographed, then made smaller twice"
     },
-    "loft-shop": { "at": "writing-desk@-3.2,1.2,1", "set": [{"thing": "open-book", "n": 81}], "camera": {"framing": "medium", "eye": "standing"}, "why": "her desk by the shelf, the catalog open at two pages" },
-    "loft-hazel": { "at": "writing-desk@-3.2,1.2,1", "set": [{"thing": "wood-samples", "n": 1}], "camera": {"framing": "close", "eye": "seated"}, "why": "six frame samples on her list of six prints" },
-    "loft-notes": { "at": "easel@-0.9,1.5,1", "set": [{"thing": "low-seat", "n": 2}], "camera": {"framing": "medium", "eye": "standing"}, "why": "her notes on a stool beside the easel, where she mixes the green" },
+    "loft-shop": { "at": "writing-desk@-3.2,2.4,1", "set": [{"thing": "open-book", "n": 81}], "camera": {"framing": "medium", "eye": "standing"}, "why": "her desk by the shelf, the catalog open at two pages" },
+    "loft-hazel": { "at": "writing-desk@-3.2,2.4,1", "set": [{"thing": "wood-samples", "n": 1}], "camera": {"framing": "close", "eye": "seated"}, "why": "six frame samples on her list of six prints" },
+    "loft-notes": { "at": "easel@-0.4,3,1", "camera": {"framing": "medium", "eye": "standing"}, "why": "the easel where she mixes the green recorded in her notes" },
     "garden-statement": {
       "at": "planter@-3.9,8,0",
       "set": [
