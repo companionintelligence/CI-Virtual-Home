@@ -28,6 +28,7 @@ test.each(['', 'map'])('both views of /%s list the same locations and link direc
     'aria-label': 'Find a place', 'aria-expanded': 'false', 'aria-controls': 'find-place',
   });
   expect(tags.find(t => t.at.id === 'find-place')?.at).toMatchObject({ type: 'search', autocomplete: 'off' });
+  expect(tags.find(t => t.at.id === 'next-match')?.at).toMatchObject({ 'aria-label': 'Show next place on map' });
   expect(html).toContain('Clear filters');
   const links = tags.filter(t => t.name === 'a').map(t => t.at);
   const views = links.filter(a => !a['data-kind']);
@@ -43,6 +44,8 @@ test.each(['', 'map'])('both views of /%s list the same locations and link direc
   const destinations = new Map(tiles.map(t => [t['data-id'], t]));
   for (const marker of markers) {
     const tile = destinations.get(marker['data-location'])!;
+    const region = places.find(p => p.id === marker['data-location'])!.city ? 'Dunmere' : 'County';
+    expect(tile['data-area']).toBe(region);
     expect(marker.href).toBe(tile.href);
     expect(marker['data-kind']).toBe(tile['data-kind']);
     expect(marker['aria-label']).toBe(tile['aria-label']);

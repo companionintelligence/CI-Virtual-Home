@@ -1,4 +1,5 @@
 import { all } from './dom.ts';
+import { placeLabels } from './mapLabels.ts';
 
 type Point = { x: number; y: number };
 type Position = Point & { area: string; zoom: number };
@@ -11,6 +12,8 @@ export function initLocationMap(root: HTMLElement) {
   const regions = all<HTMLButtonElement>('[data-region]', root);
   const city = root.querySelector<HTMLButtonElement>('.map-dunmere')!;
   const zoomButtons = all<HTMLButtonElement>('[data-zoom]', root);
+  const panX = view.querySelector<HTMLElement>('.map-pan-x')!;
+  const panY = view.querySelector<HTMLElement>('.map-pan-y')!;
   let sheet = sheets[0];
   let w = 0, h = 0, baseW = 1, baseH = 1;
   let x = 0, y = 0, scale = 1;
@@ -18,12 +21,44 @@ export function initLocationMap(root: HTMLElement) {
   const min = 1, max = 3;
   const markers = (el: Element) => all('.place-marker:not([hidden])', el);
 
+  // Cache bounds on layout. Panning only changes the transform and visibility,
+  // so a finger drag never has to measure every building on every frame.
+  function readLabels() {
+    return all('.place-marker:not([hidden]), .map-dunmere:not([hidden])', sheet).map(pin => {
+      const label = pin.querySelector('span')!;
+      return { pin, label, x: pin.offsetLeft, y: pin.offsetTop,
+        width: pin.offsetWidth, height: pin.offsetHeight, left: label.offsetLeft, top: label.offsetTop,
+        nameWidth: label.offsetWidth, nameHeight: label.offsetHeight };
+    });
+  }
+  let labels: ReturnType<typeof readLabels> = [];
+
   function render() {
     x = clamp(x, w - baseW * scale, 0);
     y = clamp(y, h - baseH * scale, 0);
     sheet.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
     // Let the illustration grow faster than its labels when zooming in.
-    sheet.style.setProperty('--marker-size', String(Math.pow(scale, -.65)));
+    const markerSize = Math.pow(scale, -.65);
+    sheet.style.setProperty('--marker-size', String(markerSize));
+    const size = markerSize * scale;
+    const pins = labels.map(p => {
+      const left = (x + p.x * scale) / size - p.width / 2;
+      const top = (y + p.y * scale) / size - p.height / 2;
+      return {
+        building: { x: left, y: top, width: p.width, height: p.height },
+        name: { x: left + p.left, y: top + p.top, width: p.nameWidth, height: p.nameHeight },
+      };
+    });
+    placeLabels(pins, w / size, h / size).forEach((slot, index) => {
+      const { pin, label } = labels[index];
+      const { name } = pins[index];
+      pin.classList.toggle('at-edge', !slot);
+      label.style.translate = slot && slot !== name ? (slot.x - name.x) + 'px ' + (slot.y - name.y) + 'px' : '';
+    });
+    panX.hidden = baseW * scale <= w;
+    panY.hidden = baseH * scale <= h;
+    panX.style.transform = 'translateX(' + (-x * w / (baseW * scale)) + 'px) scaleX(' + w / (baseW * scale) + ')';
+    panY.style.transform = 'translateY(' + (-y * h / (baseH * scale)) + 'px) scaleY(' + h / (baseH * scale) + ')';
     for (const button of zoomButtons) {
       button.disabled = button.dataset.zoom === 'out' ? scale <= min : button.dataset.zoom === 'in' && scale >= max;
     }
@@ -36,14 +71,14 @@ export function initLocationMap(root: HTMLElement) {
     }
     const focusX = (w / 2 - x) / (baseW * scale), focusY = (h / 2 - y) / (baseH * scale);
     w = view.clientWidth;
-    // Leave a strip of water for the controls when panned to the southern edge.
-    h = Math.max(1, view.clientHeight - 48);
+    h = view.clientHeight;
     const urban = sheet.dataset.sheet === 'city';
     baseW = Math.max(w, urban ? 1020 : 1180, h * (urban ? 1.45 : 1.08));
     baseH = Math.max(h, urban ? 540 : 580, w / (urban ? 2.6 : 2.3));
     sheet.classList.toggle('dense', !urban && (baseW < 1340 || baseH < 825));
     sheet.style.width = baseW + 'px';
     sheet.style.height = baseH + 'px';
+    labels = readLabels();
     if (reset) {
       scale = 1;
       const shown = markers(sheet);
@@ -64,21 +99,39 @@ export function initLocationMap(root: HTMLElement) {
     for (const button of regions) button.setAttribute('aria-pressed', String(button.dataset.region === sheet.dataset.sheet));
     layout(true);
   }
+  // Switching sheets should not undo a pinch or pan. A new search always
+  // starts on a matching place instead of restoring a now-hidden address.
+  const saved = new Map<HTMLElement, Position>();
+  function switchRegion(next: HTMLElement) {
+    if (sheet === next) return;
+    saved.set(sheet, position());
+    const camera = saved.get(next);
+    if (camera) restore(camera);
+    else show(next);
+  }
   function filter() {
-    for (const [i, layer] of sheets.entries()) regions[i].disabled = !markers(layer).length;
+    saved.clear();
+    view.querySelector('[data-result]')?.removeAttribute('data-result');
+    for (const [i, layer] of sheets.entries()) {
+      const count = markers(layer).length;
+      regions[i].disabled = !count;
+      regions[i].querySelector('.map-count')!.textContent = String(count);
+      regions[i].title = count + (count === 1 ? ' place' : ' places');
+    }
     city.hidden = regions[1].disabled;
     show(markers(sheet).length ? sheet : sheets.find(layer => markers(layer).length) ?? sheets[0]);
   }
   for (const [i, button] of regions.entries()) {
-    button.onclick = () => show(sheets[i]);
+    button.onclick = () => switchRegion(sheets[i]);
     // The drawing can be wider or taller than the physical screen.
     sheets[i].querySelector('svg')!.setAttribute('preserveAspectRatio', 'none');
   }
-  city.onclick = () => { show(sheets[1]); view.focus({ preventScroll: true }); };
+  city.onclick = () => { switchRegion(sheets[1]); view.focus({ preventScroll: true }); };
   root.addEventListener('map-visible', () => layout(!w));
   root.addEventListener('map-filter', filter);
   new ResizeObserver(() => layout(!w)).observe(view);
   filter();
+  void document.fonts.ready.then(() => layout(!w));
 
   function zoom(factor: number, at: Point = { x: w / 2, y: h / 2 }) {
     const next = clamp(scale * factor, min, max);
@@ -108,13 +161,16 @@ export function initLocationMap(root: HTMLElement) {
       default: return;
     }
     e.preventDefault();
-    render();
+    if (e.target !== view) view.focus({ preventScroll: true });
+    if (e.key.startsWith('Arrow')) render();
   });
   view.addEventListener('focusin', e => {
     const target = e.target as HTMLElement;
     if (target === view || !target.matches(':focus-visible')) return;
     const box = target.getBoundingClientRect(), screen = view.getBoundingClientRect();
-    if (box.left < screen.left + 110 || box.right > screen.right - 110 || box.top < screen.top + 12 || box.bottom > screen.bottom - 128) {
+    const name = target.querySelector('span')!.getBoundingClientRect();
+    if (Math.min(box.left, name.left) < screen.left + 6 || Math.max(box.right, name.right) > screen.right - 6 ||
+        Math.min(box.top, name.top) < screen.top + 6 || Math.max(box.bottom, name.bottom) > screen.bottom - 6) {
       x = w / 2 - target.offsetLeft * scale;
       y = h / 2 - target.offsetTop * scale;
       render();
@@ -126,7 +182,8 @@ export function initLocationMap(root: HTMLElement) {
   let dragged = false;
   view.addEventListener('pointerdown', e => {
     if (e.button !== 0 || pointers.size > 1) return;
-    if (!pointers.size) dragged = false;
+    // Two fingers are a pinch, even if one lifts before the first move.
+    dragged = pointers.size > 0;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   });
   view.addEventListener('pointermove', e => {
@@ -163,18 +220,27 @@ export function initLocationMap(root: HTMLElement) {
   }, true);
 
   // Use a point on the drawing so Back also works after rotating a phone.
-  return {
-    position(): Position {
-      return { area: sheet.dataset.sheet!, zoom: scale, x: (w / 2 - x) / (baseW * scale), y: (h / 2 - y) / (baseH * scale) };
-    },
-    restore(position: Position) {
-      const area = sheets.find(layer => layer.dataset.sheet === position.area);
-      if (!area || !markers(area).length || ![position.x, position.y, position.zoom].every(Number.isFinite)) return;
-      show(area);
-      scale = clamp(position.zoom, min, max);
-      x = w / 2 - position.x * baseW * scale;
-      y = h / 2 - position.y * baseH * scale;
-      render();
-    },
-  };
+  function position(): Position {
+    return { area: sheet.dataset.sheet!, zoom: scale, x: (w / 2 - x) / (baseW * scale), y: (h / 2 - y) / (baseH * scale) };
+  }
+  function restore(camera: Position) {
+    const area = sheets.find(layer => layer.dataset.sheet === camera.area);
+    if (!area || !markers(area).length || ![camera.x, camera.y, camera.zoom].every(Number.isFinite)) return;
+    show(area);
+    scale = clamp(camera.zoom, min, max);
+    x = w / 2 - camera.x * baseW * scale;
+    y = h / 2 - camera.y * baseH * scale;
+    render();
+  }
+  function reveal(pin: HTMLElement) {
+    const area = pin.closest<HTMLElement>('[data-sheet]');
+    if (!area) return;
+    switchRegion(area);
+    view.querySelector('[data-result]')?.removeAttribute('data-result');
+    pin.setAttribute('data-result', '');
+    x = w / 2 - pin.offsetLeft * scale;
+    y = h / 2 - pin.offsetTop * scale;
+    render();
+  }
+  return { position, restore, reveal };
 }

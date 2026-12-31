@@ -12,10 +12,14 @@ const find = document.querySelector<HTMLButtonElement>('#find')!;
 const finder = document.querySelector<HTMLElement>('.finder')!;
 const field = document.querySelector<HTMLInputElement>('#find-place')!;
 const count = finder.querySelector('output')!;
+const next = document.querySelector<HTMLButtonElement>('#next-match')!;
 const empty = document.querySelector<HTMLElement>('.empty')!;
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const names = new Map([...gallery.querySelectorAll<HTMLElement>('.tile')].map(tile =>
-  [tile.dataset.id, fold(tile.querySelector('strong')!.textContent + ' ' + tile.querySelector('small')!.textContent)]));
+const names = new Map([...gallery.querySelectorAll<HTMLElement>('.tile')].map(tile => {
+  const place = fold(tile.querySelector('strong')!.textContent!);
+  const town = fold(tile.querySelector('small')!.textContent!);
+  return [tile.dataset.id, { place, town, text: place + ' ' + town + ' ' + fold(tile.dataset.area!) }];
+}));
 let previous = '';
 
 function searchOpen(open: boolean) {
@@ -26,15 +30,33 @@ function searchOpen(open: boolean) {
 }
 
 function showCount(matches: number) {
+  count.removeAttribute('aria-label');
   count.value = matches + (matches === 1 ? ' place' : ' places');
+  next.hidden = map.hidden || matches < 2;
 }
 
+// A search can span both sheets. Let people reach each result without
+// guessing which way to pan or leaving the map for the gallery.
+next.onclick = () => {
+  if (!controller) return;
+  const matches = [...map.querySelectorAll<HTMLElement>('.place-marker:not([hidden])')];
+  if (!matches.length) return;
+  const index = (matches.findIndex(pin => pin.hasAttribute('data-result')) + 1) % matches.length;
+  controller.reveal(matches[index]);
+  count.value = (index + 1) + ' of ' + matches.length;
+  count.setAttribute('aria-label', count.value + '. ' + matches[index].getAttribute('aria-label'));
+};
+
 function filterResults() {
-  const words = fold(field.value).split(' ');
+  const query = fold(field.value);
+  const words = query.split(' ');
+  // A complete address takes priority over partial hits in another region.
+  const exact = [...names.values()].some(name => name.place === query || name.town === query);
   let matches = 0;
   for (const el of places) {
     const name = names.get(el.dataset.id ?? el.dataset.location)!;
-    el.hidden = (!!kind.value && el.dataset.kind !== kind.value) || !words.every(word => name.includes(word));
+    const match = exact ? name.place === query || name.town === query : words.every(word => name.text.includes(word));
+    el.hidden = (!!kind.value && el.dataset.kind !== kind.value) || !match;
     if (el.dataset.id && !el.hidden) matches++;
   }
   showCount(matches);
@@ -66,6 +88,7 @@ function showView() {
     filterResults();
     previous = kind.value;
   }
+  if (!finder.hidden) showCount(gallery.querySelectorAll('.tile:not([hidden])').length);
   if (onMap) {
     controller ??= initLocationMap(map);
     map.dispatchEvent(new Event('map-visible'));
@@ -113,6 +136,7 @@ find.addEventListener('click', () => {
     field.focus();
   } else {
     if (field.value) { field.value = ''; search(); }
+    map.querySelector('[data-result]')?.removeAttribute('data-result');
     searchOpen(false);
     find.focus();
   }

@@ -6,6 +6,7 @@ import { TellCard } from '../src/life/TellCard';
 import { accessCard } from '../src/player/access';
 import { stopCard } from '../src/player/cards';
 import type { Beat, Story, StoryIndex } from '../src/player/story';
+import { CompanionCard } from '../src/ui/CompanionCard';
 import { appLogo, comparison } from '../src/ui/appMarks';
 import hubLogos from '../src/ui/hubLogos.json';
 import serviceLogos from '../src/ui/serviceLogos.json';
@@ -120,6 +121,44 @@ describe('who gets access in a guided tour', () => {
     expect(toggle.textContent).toBe(label);
     expect(request).not.toHaveBeenCalled();
     expect(save).not.toHaveBeenCalled();
+  });
+
+  it('keeps the privacy switch in reach and restores the place in the story', () => {
+    const story = stories.find(s => s.id === 'agency-printworks')!;
+    const card = render(story, story.beats.find(b => b.id === 'desk-dropgate')!, vi.fn());
+    const area = card.querySelector<HTMLElement>('.card-scroll')!;
+    const toggle = card.querySelector<HTMLButtonElement>('.more-toggle')!;
+    expect(area.contains(toggle)).toBe(false);
+    const app = card.querySelector<HTMLElement>('.stop-app')!;
+    expect(app.hidden).toBe(true);
+    area.scrollTop = 136;
+    toggle.click();
+    expect(area.scrollTop).toBe(0);
+    expect(toggle.textContent).toBe('Back to story');
+    expect(app.hidden).toBe(false);
+    expect(app.textContent).toBe('Dropgate');
+    expect(card.querySelector('.more-body')!.hasAttribute('hidden')).toBe(false);
+    area.scrollTop = 380;
+    toggle.click();
+    expect(area.scrollTop).toBe(136);
+    expect(toggle.textContent).toBe('Apps & privacy');
+  });
+
+  it('brings new guide replies into view but preserves the reader’s position on redraw', () => {
+    const host = document.createElement('main');
+    document.body.append(host);
+    const card = new CompanionCard(host, { press: vi.fn(), close: vi.fn(), meet: vi.fn() });
+    const talk = { name: 'Kit', whose: 'Sam’s companion', title: 'The workshop', says: 'Hello', hue: 160,
+      step: null, asks: [{ id: 'companion:ask-do', label: 'What do you do?' }], ways: [], small: ['Written dialogue'] };
+    card.show(talk);
+    const pane = host.querySelector<HTMLElement>('.card-scroll')!;
+    Object.defineProperty(host.querySelector('.card')!, 'isConnected', { value: true });
+    pane.scrollTop = 180;
+    card.show(talk);
+    expect(pane.scrollTop).toBe(180);
+    card.show({ ...talk, says: 'I find the receipts for the workshop.' });
+    expect(pane.scrollTop).toBe(0);
+    expect(host.querySelector('.company-whose')!.textContent).toContain('Scripted');
   });
 
   it('leaves older tour indexes and scenes without software alone', () => {

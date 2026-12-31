@@ -25,6 +25,7 @@ export class CompanionCard implements Disposable {
   private readonly small = h('p', { class: 'fine' });
   private readonly orb = h('i', { class: 'company-orb', 'aria-hidden': 'true' });
   private readonly card: HTMLElement;
+  private readonly conversation = h('div', { class: 'card-scroll' }, this.title, this.says, this.asks, this.ways, this.small);
   private asked: HTMLElement | null = null;
   private before: Element | null = null;
   private pressed = '';
@@ -34,7 +35,7 @@ export class CompanionCard implements Disposable {
   constructor(private readonly parent: HTMLElement, private readonly on: { press(id: string): void; close(): void; meet(id: string): void }) {
     this.card = h('section', { class: 'card glass', role: 'dialog', 'aria-labelledby': 'company-name' },
       h('header', { class: 'company-head' }, this.orb, h('div', null, this.head, this.whose), button({ icon: 'close', label: 'Close', class: 'tool', press: () => on.close() })),
-      h('div', { class: 'card-scroll' }, this.title, this.says, this.asks, this.ways, this.small));
+      this.conversation);
     parent.append(this.root);
   }
 
@@ -65,11 +66,12 @@ export class CompanionCard implements Disposable {
       return;
     }
     const fresh = !this.open, held = this.asks.contains(document.activeElement) || this.ways.contains(document.activeElement);
+    const newReply = fresh || this.head.textContent !== talk.name || this.says.textContent !== talk.says || this.title.textContent !== (talk.title ?? '');
     this.head.textContent = talk.name;
-    this.whose.textContent = talk.step ? `${talk.whose}, ${talk.step}` : talk.whose;
+    this.whose.textContent = [talk.whose, 'Scripted guide', talk.step].filter(Boolean).join(' · ');
     card.style.setProperty('--hue', String(talk.hue));
     this.title.hidden = talk.title === null;
-    this.title.textContent = talk.title;
+    this.title.textContent = talk.title ?? '';
     if (this.says.textContent !== talk.says) this.says.textContent = talk.says;
     this.says.hidden = talk.says === '';
     const key = JSON.stringify([talk.asks, talk.ways, talk.small, talk.link]);
@@ -82,13 +84,16 @@ export class CompanionCard implements Disposable {
       this.ways.hidden = talk.ways.length === 0;
     }
     if (fresh) { this.before = document.activeElement; holder.append(card); parent.dataset.company = ''; }
+    // A question can be several screens below its answer on a phone.
+    // Redraws of the same reply must leave the reader where they are.
+    if (newReply) this.conversation.scrollTop = 0;
     // The button that had the keyboard may be gone; the next to be pressed gets it.
     if (focus || (held && !this.focused)) (fresh ? this.head : stops(this.asks)[0] ?? this.head).focus({ preventScroll: true });
   }
   private act({ id, label, first }: Act): HTMLElement { return h('button', { type: 'button', class: first ? 'btn primary' : 'btn', 'data-id': id, on: { click: () => this.on.press(id) } }, !first && topic[id] && icon(topic[id]), h('span', null, label), first && icon('arrow')); }
 
   /** Goes to the button above or below, for a gamepad. */
-  step(by: 1 | -1): void { const list = [...stops(this.asks), ...stops(this.ways)], at = list.indexOf(document.activeElement as HTMLElement); list[at < 0 ? 0 : (at + by + list.length) % list.length]?.focus({ preventScroll: true }); }
+  step(by: 1 | -1): void { const list = [...stops(this.asks), ...stops(this.ways)], at = list.indexOf(document.activeElement as HTMLElement); list[at < 0 ? 0 : (at + by + list.length) % list.length]?.focus(); }
   /** Presses the one that has the keyboard. */
   choose(): boolean { const { activeElement: e } = document; if (!(e instanceof HTMLButtonElement) || !this.card.contains(e)) return false; e.click(); return true; }
 
