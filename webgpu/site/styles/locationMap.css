@@ -5,7 +5,8 @@
   color: #132e33;
   background: #a9d6dc;
   --map-teal: #0b5553;
-  --map-edge: clamp(12px, 2vw, 28px);
+  --map-edge: clamp(6px, 1.4vw, 18px);
+  --map-bottom: max(var(--map-edge), env(safe-area-inset-bottom));
 }
 .location-map [hidden] { display: none !important; }
 .location-map button {
@@ -18,7 +19,7 @@
 }
 .map-window {
   position: absolute;
-  inset: 0;
+  inset: 0 0 calc(var(--map-bottom) + 56px);
   overflow: clip;
   cursor: grab;
   touch-action: none;
@@ -27,6 +28,17 @@
 }
 .map-window:focus-visible { outline: 3px solid var(--map-teal); outline-offset: -3px; }
 .map-window.dragging, .map-window.dragging * { cursor: grabbing; }
+.map-pan-x, .map-pan-y {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: top left;
+  background: #154f4eb0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #ffffff85;
+}
+.map-pan-x { width: 100%; height: 3px; bottom: 2px; }
+.map-pan-y { width: 3px; height: 100%; right: 2px; }
 .map-plane {
   position: absolute;
   inset: 0 auto auto 0;
@@ -71,6 +83,7 @@
   color: #132e33;
   background: #fffefa;
 }
+.map-plane .at-edge:not(:focus-visible) > span { visibility: hidden; }
 .place-marker[data-side="below"] > span { top: 92%; }
 .place-marker[data-side="left"] > span { right: 100%; }
 .place-marker[data-side="right"] > span { left: 100%; }
@@ -82,10 +95,10 @@
 .map-dunmere span { display: flex; align-items: center; gap: 5px; top: 91%; background: #ffda87; }
 .map-dunmere span svg { width: 15px; height: 15px; }
 :is(.place-marker, .map-dunmere):is(:hover, :focus-visible) { z-index: 1; }
-.place-marker:is(:hover, :focus-visible) small { display: block; }
-.location-map :is(.place-marker, .map-dunmere):is(:hover, :focus-visible) > span { color: white; background: #132e33; }
+.place-marker:is(:hover, :focus-visible, [data-result]) small { display: block; }
+.location-map :is(.place-marker, .map-dunmere):is(:hover, :focus-visible, [data-result]) > span { color: white; background: #132e33; }
 .location-map :is(.place-marker, .map-dunmere):focus-visible { outline: none; }
-.location-map :is(.place-marker, .map-dunmere):focus-visible > span { outline: 3px solid #de9639; outline-offset: 2px; }
+.location-map :is(.place-marker, .map-dunmere):is(:focus-visible, [data-result]) > span { outline: 3px solid #de9639; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .place-marker > :is(img,svg), .map-dunmere > svg { transition: transform .16s ease-out; }
   :is(.place-marker, .map-dunmere):is(:hover,:focus-visible) > :is(img,svg) { transform: translateY(-4px) scale(1.12); }
@@ -94,7 +107,7 @@
   display: flex;
   position: absolute;
   z-index: 2;
-  bottom: max(var(--map-edge), env(safe-area-inset-bottom));
+  bottom: var(--map-bottom);
   gap: 2px;
   padding: 4px;
   color: #132e33;
@@ -116,16 +129,26 @@
   justify-content: center;
   gap: 8px;
 }
-.location-map .map-switch button { padding-inline: 14px; }
+.location-map .map-switch button { padding-inline: 12px; }
+.map-count {
+  min-width: 22px;
+  padding-inline: 4px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  background: #edf1ee;
+}
+.map-switch [aria-pressed="true"]:enabled .map-count { background: #fff3; }
 .location-map :is(.map-scale,.map-switch) button:enabled:hover { background: #e5eeeb; }
 .location-map .map-switch button[aria-pressed="true"]:enabled { background: var(--map-teal); color: white; }
 .location-map :is(.map-scale,.map-switch) button:focus-visible { outline: 3px solid #b87422; outline-offset: -2px; }
 .map-scale button:disabled, .map-switch button:disabled { opacity: .5; cursor: default; }
-@media (max-width: 460px) {
+@media (max-width: 540px) {
   .map-switch svg { display: none; }
-  .location-map .map-switch button { padding-inline: 9px; font-size: 13px; }
+  .location-map .map-switch button { gap: 5px; padding-inline: 8px; font-size: 13px; }
 }
-@media (max-width: 350px) {
-  .location-map { --map-edge: 6px; }
-  .location-map .map-switch button { padding-inline: 5px; }
+@media (max-width: 374px) {
+  .location-map .map-switch button { flex-direction: column; gap: 0; padding-inline: 6px; }
+  .map-count { background: none !important; line-height: 16px; font-size: 11px; opacity: .85; }
 }

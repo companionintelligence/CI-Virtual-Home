@@ -23,7 +23,7 @@ import { hubConversation, hubQuestions } from './hubConversation';
 import { QuayKeyboard } from '../xr/quayKeyboard';
 import { hubActions, HubTools } from './hubTools';
 import { hubAlternatives } from '../../../assets/story/uncloud';
-import { claimsHubAccess } from './chatPrivacy';
+import { claimsChatPrivacy, claimsHubAccess, containsPrivateDetails } from './chatPrivacy';
 import { chatPrivacyAnswer, isNotebookQuestion, type VisitorAI, VisitorAIError } from './visitorAI';
 import { providerForm } from './providerForm';
 import { canPair, pairOllama } from './ollamaPair';
@@ -134,6 +134,9 @@ export class Harbour {
   private caption = element('p');
   private heading = element('h2');
   private tabs = element('nav');
+  private settings = h('button', {
+    type: 'button', class: 'quay-settings', 'aria-label': 'Voice and AI settings', title: 'Voice and AI settings',
+  }, icon('tune'));
   private clockSeconds = 0;
   private elapsed = 0;
   private tab: Tab = 'Story';
@@ -202,6 +205,12 @@ export class Harbour {
     this.field.type = 'text';
     this.field.maxLength = 384;
     this.field.autocomplete = 'off';
+    this.field.spellcheck = false;
+    this.field.setAttribute('autocorrect', 'off');
+    this.field.enterKeyHint = 'send';
+    this.field.addEventListener('focus', this.fitKeyboard);
+    window.visualViewport?.addEventListener('resize', this.fitKeyboard);
+    window.visualViewport?.addEventListener('scroll', this.fitKeyboard);
     this.field.setAttribute('aria-label', 'Talk to a neighbour');
     this.editor.append(this.field, h('button', { type: 'submit' }, icon('send'), 'Send'));
     this.editor.onsubmit = (e) => {
@@ -212,14 +221,31 @@ export class Harbour {
       if (this.tab === 'Talk') void this.ask(text, true);
     };
     this.output.setAttribute('aria-live', 'polite');
+    this.output.setAttribute('aria-atomic', 'true');
+    this.settings.hidden = true;
+    this.settings.onclick = () => {
+      const group = this.controls.querySelector<HTMLDetailsElement>('[data-group="settings"]');
+      if (!group) return;
+      group.open = true;
+      group.querySelector('summary')?.focus({ preventScroll: true });
+      this.readFrom(group);
+    };
+    // A redraw can restore an open details group. Only scroll when a
+    // visitor actually opens it, or the old settings cover the new reply.
+    this.controls.addEventListener('click', event => {
+      const group = (event.target as Element).closest('summary')?.parentElement;
+      if (group instanceof HTMLDetailsElement && this.card.classList.contains('quay-chat'))
+        requestAnimationFrame(() => { if (group.isConnected && group.open) this.readFrom(group); });
+    });
     this.voiceStatus.setAttribute('role', 'status');
     this.progress.setAttribute('aria-label', 'Rehearsal progress');
     this.body.append(this.tabs, this.heading, this.caption, this.progress, this.output, this.voiceStatus, this.editor, this.controls);
     this.card.setAttribute('aria-label', 'Lantern Quay');
     this.heading.tabIndex = -1;
     const bar = element('div', '', 'quay-bar');
+    this.guideButton.title = 'Guide';
     this.guideButton.setAttribute('aria-haspopup', 'dialog');
-    bar.append(this.homeLink, this.head, this.guideButton);
+    bar.append(this.homeLink, this.settings, this.head, this.guideButton);
     this.card.append(bar, this.body);
     this.card.onclick = (e) => {
       const target = (e.target as Element).closest('button')?.dataset.act;
@@ -240,6 +266,7 @@ export class Harbour {
     };
     document.body.append(this.card);
     document.addEventListener('visibilitychange', this.onVisibility);
+    window.addEventListener('pagehide', this.endChatSession);
     const hash = location.hash.slice(1);
     if (hash === 'festival' || hash.startsWith('festival-')) {
       this.tab = 'Village';
@@ -340,6 +367,21 @@ export class Harbour {
     if (innerWidth < 610 || innerHeight < 480) this.collapse(true);
   }
   private living = () => !document.hidden;
+  // A cached page can resume with its JS heap, including an approved
+  // provider and a draft. End those on navigation, not on a tab switch.
+  private endChatSession = () => {
+    this.sending?.abort();
+    this.sending = undefined;
+    this.server = false;
+    this.disconnectProvider();
+    this.dismissSetup();
+    this.field.value = '';
+    this.endReview();
+    if (this.tab === 'Talk' || this.tab === 'Provider' || this.tab === 'Uncloud') {
+      this.clearReply();
+      this.show('Talk');
+    }
+  };
   private onVisibility = () => {
     if (document.hidden) {
       this.pauseDuet();
@@ -465,7 +507,7 @@ export class Harbour {
       history.replaceState(null, '', location.pathname + location.search);
     this.controls.querySelectorAll('details').forEach(el => { el.open = false; });
     this.tab = tab;
-    this.card.scrollTop = 0;
+    this.card.scrollTop = this.body.scrollTop = 0;
     this.output.textContent = '';
     this.previousLine = '';
     this.actors.talk = tab === 'Talk' || tab === 'Uncloud' ? this.selected : undefined;
@@ -473,7 +515,7 @@ export class Harbour {
   }
   private collapse(value: boolean) {
     this.compact = value;
-    this.card.scrollTop = 0;
+    this.card.scrollTop = this.body.scrollTop = 0;
     this.body.hidden = value;
     this.head.querySelector('span')!.textContent = value
       ? this.tab === 'Story'
@@ -481,6 +523,11 @@ export class Harbour {
         : this.tab
       : 'Lantern Quay';
     this.head.setAttribute('aria-expanded', String(!value));
+    if (this.card.classList.contains('quay-chat')) {
+      this.head.setAttribute('aria-label', value ? 'Open conversation' : 'Collapse conversation');
+      if (value) this.head.parentElement!.prepend(this.homeLink);
+      else this.tabs.prepend(this.homeLink);
+    }
     this.card.classList.toggle('compact', value);
     if (value) {
       if (this.reviewing || this.keyboard.active) {
@@ -490,7 +537,7 @@ export class Harbour {
       this.pauseDuet();
       if (this.voices) this.speech.stop();
       this.field.blur();
-      }
+    }
   }
   private pauseDuet() {
     if (!this.duet) return;
@@ -512,7 +559,7 @@ export class Harbour {
     const id = scene.speaker, words = scene.words;
     this.previousLine = profiles[id].name + ' · ' + words;
     this.output.textContent = this.previousLine;
-    this.card.scrollTop = 0;
+    this.card.scrollTop = this.body.scrollTop = 0;
     this.actors.speak(id, words, scene.activity.length * 0.04, scene.activity);
     scene.play(
       seconds => this.actors.speak(id, words, seconds, scene.activity),
@@ -532,10 +579,15 @@ export class Harbour {
     if (this.voices && !document.hidden) void this.speech.speak(id, text);
     else this.actors.speak(id, text);
     this.previousLine = profiles[id].name + ' · ' + text;
-    this.output.textContent =
-      (source && this.asked ? 'You · ' + this.asked + '\n' : '') +
-      this.previousLine +
-      (source ? '  ·  ' + source : '');
+    if (!source || this.tab !== 'Talk') {
+      this.output.textContent = this.previousLine + (source ? '  ·  ' + source : '');
+      return;
+    }
+    // Keep plain text and separators for the headset caption. Never interpret
+    // the visitor's words or model output as markup.
+    this.output.replaceChildren();
+    if (this.asked) this.output.append(element('span', 'You · ' + this.asked + '\n', 'quay-question'));
+    this.output.append(element('span', this.previousLine, 'quay-answer'), element('small', '  ·  ' + source));
   }
   private clearReply() {
     this.asked = '';
@@ -545,7 +597,7 @@ export class Harbour {
     this.previousLine = '';
     this.output.textContent = '';
     this.answered = false;
-    this.card.scrollTop = 0;
+    this.card.scrollTop = this.body.scrollTop = 0;
   }
   private askHub(text: string) {
     const offer = hubConversation(this.selected, text);
@@ -564,7 +616,8 @@ export class Harbour {
     return true;
   }
   private holdClaim(id: Resident, reply: string, source: string, draft = false) {
-    if (!claimsHubAccess(reply)) return false;
+    const misleading = claimsChatPrivacy(reply);
+    if (!misleading && !claimsHubAccess(reply)) return false;
     const label = source + ' · AI reply withheld';
     const next = {
       rose: 'Let’s caption the pier sketch and keep the album private.',
@@ -574,18 +627,24 @@ export class Harbour {
       nadia: 'We can plan the route from the tide row alone.',
       liv: 'I can write a bell cue from the title alone.',
     } satisfies Record<Resident, string>;
-    const message = 'I can’t open accounts or send your files. Hub approval only shows a public listing. ' + next[id];
+    const message = misleading
+      ? chatPrivacyAnswer('Is this chat private?', this.chatMode())!
+      : 'I can’t open accounts or send your files. Hub approval only shows a public listing. ' + next[id];
     if (draft) this.output.textContent = label + '\n' + message;
     else this.say(id, message, label);
     return true;
   }
+  private chatMode() {
+    if (this.provider) return this.provider;
+    if (!this.server) return 'device' as const;
+    return this.hosted ? 'hosted' as const : 'bridge' as const;
+  }
   private async ask(text: string, typed = false) {
     if (this.sending || this.reviewing || this.duet || this.tab !== 'Talk') return;
-    const mode = this.provider ?? (!this.server ? 'device' : this.hosted ? 'hosted' : 'bridge');
-    const privacy = chatPrivacyAnswer(text, mode);
+    const privacy = chatPrivacyAnswer(text, this.chatMode());
     if (privacy) {
       this.clearReply();
-      this.asked = text;
+      this.asked = containsPrivateDetails(text) ? '' : text;
       this.say(this.selected, privacy, 'Answered here · No message sent');
       this.draw();
       this.revealReply();
@@ -601,9 +660,9 @@ export class Harbour {
     const id = this.selected,
       a = this.actors,
       controller = (this.sending = new AbortController());
-    this.asked = text;
+    this.asked = personal ? '' : text;
     this.answered = false;
-    this.card.scrollTop = 0;
+    this.card.scrollTop = this.body.scrollTop = 0;
     this.output.textContent = profiles[id].name + ' is listening…';
     this.draw();
     try {
@@ -697,7 +756,7 @@ export class Harbour {
     this.asked = text;
     this.previousLine = '';
     this.output.textContent = profiles[id].name + ' is listening…';
-    this.card.scrollTop = 0;
+    this.card.scrollTop = this.body.scrollTop = 0;
     this.draw();
     try {
       const reply = sample ? await provider.draft(id, text, controller.signal) : await provider.ask(id, text, controller.signal);
@@ -732,29 +791,46 @@ export class Harbour {
       }
     }
   }
-  // Scroll only the conversation. On short screens a sticky composer can
-  // cover the reply, and a long question can fill the entire reading area.
-  private revealReply() {
-    if (this.disposed || this.compact || this.tab !== 'Talk' || this.duet) return;
-    const text = this.output.firstChild;
-    if (!(text instanceof Text)) return;
-    const reply = document.createRange();
-    reply.selectNodeContents(text);
-    if (this.answered) reply.setStart(text, Math.max(0, text.data.lastIndexOf(this.previousLine)));
-    const bounds = reply.getBoundingClientRect();
-    const pinned = getComputedStyle(this.heading).position === 'sticky';
-    const top = this.head.getBoundingClientRect().bottom + (pinned ? this.heading.offsetHeight : 0) + 8;
-    const bottom = Math.min(this.card.getBoundingClientRect().bottom, this.editor.getBoundingClientRect().top) - 8;
-    // Leave as much of the question in view as possible. For long replies,
-    // start with the speaker's name, keeping keyboard focus where it was.
-    if (bounds.bottom > bottom || bounds.top < top) {
-      let offset = Math.max(0, bounds.bottom - bottom);
-      // Avoid leaving a fragment of the scene caption under the speaker.
-      // Scrolling back still reveals the complete disclosure.
-      const caption = this.caption.getBoundingClientRect();
-      if (pinned && caption.top - offset < top) offset = Math.max(offset, caption.bottom + 8 - top);
-      this.card.scrollTop += Math.min(bounds.top - top, offset);
+  // Safari can shrink and pan the visual viewport without resizing the page.
+  private fitKeyboard = () => {
+    const view = window.visualViewport;
+    // A press on Send blurs the input before the click is dispatched. Only
+    // reposition on actual viewport changes, never on that intermediate blur.
+    const typing = !!view && view.scale === 1 && view.height < document.documentElement.clientHeight - 60 &&
+      (document.activeElement === this.field || this.card.classList.contains('quay-typing'));
+    this.card.classList.toggle('quay-typing', typing);
+    if (typing) {
+      this.card.style.setProperty('--chat-height', view.height + 'px');
+      this.card.style.setProperty('--chat-top', view.offsetTop + 'px');
     }
+  };
+  private readFrom(item: HTMLElement) {
+    this.body.scrollTop += item.getBoundingClientRect().top - this.body.getBoundingClientRect().top - 6;
+  }
+  private revealReply() {
+    if (this.disposed || this.compact || this.tab !== 'Talk' || this.duet || this.reviewing) return;
+    const answer = this.output.querySelector<HTMLElement>('.quay-answer') ?? this.output;
+    const fits = this.output.offsetHeight + 12 <= this.body.clientHeight;
+    this.readFrom(fits ? this.output : answer);
+  }
+  // The scrollable transcript sits between a stable identity row and a
+  // separate composer. Only move the input when entering or leaving chat.
+  private layoutChat(chat: boolean) {
+    if (chat === this.card.classList.contains('quay-chat')) return;
+    this.card.classList.toggle('quay-chat', chat);
+    this.settings.hidden = !chat;
+    if (chat) this.head.setAttribute('aria-label', this.compact ? 'Open conversation' : 'Collapse conversation');
+    else this.head.removeAttribute('aria-label');
+    if (chat) {
+      if (!this.compact) this.tabs.prepend(this.homeLink);
+      this.settings.before(this.heading);
+      this.card.append(this.editor);
+    } else {
+      if (!this.reviewing) this.head.parentElement!.prepend(this.homeLink);
+      this.tabs.after(this.heading);
+      this.controls.before(this.editor);
+    }
+    this.body.scrollTop = 0;
   }
   private draw() {
     if (this.disposed) return;
@@ -1041,7 +1117,7 @@ export class Harbour {
       this.actions.length === list.length &&
       list.every(({ id, label }, i) => this.actions[i].id === id && this.actions[i].label === label);
     if (this.reviewing) this.homeLink.remove();
-    else if (!this.homeLink.parentElement) this.head.before(this.homeLink);
+    else if (!this.homeLink.parentElement) this.head.parentElement!.prepend(this.homeLink);
     this.guideButton.hidden = !!(this.reviewing || this.sending || this.duet || a.exchange || this.setup);
     this.renderedTab = this.tab;
     this.actions = list;
@@ -1074,6 +1150,7 @@ export class Harbour {
     this.progress.hidden = !watching && (!a.exchange || a.completed || this.tab !== 'Story' || !a.near(story.place));
     this.progress.setAttribute('aria-label', watching ? 'Work progress' : 'Rehearsal progress');
     this.editor.hidden = this.reviewing || !!this.duet || this.tab !== 'Talk';
+    this.layoutChat(!this.editor.hidden);
     this.field.placeholder = 'Talk to ' + person.name + '…';
     this.editor.querySelector('button')!.disabled = !!this.sending;
     for (const n of this.tabs.querySelectorAll('button')) {
@@ -1112,7 +1189,10 @@ export class Harbour {
         const destination = this.provider ? new URL(this.provider.endpoint).host :
           this.server ? (this.hosted ? 'OpenCompanion' : 'Development server') : '';
         const speaker = element('span', title, 'quay-speaker');
-        if (destination) speaker.append(element('small', 'AI · ' + destination));
+        const mode = element('small', destination ? 'AI · ' + destination : 'On this device');
+        mode.title = mode.textContent!;
+        speaker.append(mode);
+        this.settings.classList.toggle('connected', !!destination);
         this.heading.replaceChildren(speaker);
       }
       this.heading.prepend(photo);
@@ -1264,7 +1344,7 @@ export class Harbour {
         if (this.tab !== 'Uncloud' || this.sending || this.hub.current) return;
         this.hub.request(id, value);
         this.output.textContent = '';
-        this.card.scrollTop = 0;
+        this.card.scrollTop = this.body.scrollTop = 0;
         break;
       case 'hub-allow':
         if ((this.tab !== 'Uncloud' && this.tab !== 'Talk') || !this.hub.current) return;
@@ -1278,7 +1358,7 @@ export class Harbour {
           }
           this.draw();
         });
-        this.card.scrollTop = 0;
+        this.card.scrollTop = this.body.scrollTop = 0;
         break;
       case 'hub-close': {
         const denied = this.invitation && this.hub.current?.phase === 'confirm';
@@ -1291,7 +1371,7 @@ export class Harbour {
         if (this.tab !== 'Uncloud' || this.sending || (value !== '0' && value !== '1')) return;
         this.scope = value === '0' ? 0 : 1;
         this.output.textContent = '';
-        this.card.scrollTop = 0;
+        this.card.scrollTop = this.body.scrollTop = 0;
         a.speak(id, jobs[id].views[this.scope].draft);
         if (id === 'hugo') this.lights.preview(this.scope ? 'green' : 'amber');
         break;
@@ -1328,7 +1408,7 @@ export class Harbour {
         this.demo = false;
         this.lights.preview(undefined);
         this.say(actor, response);
-        this.card.scrollTop = 0;
+        this.card.scrollTop = this.body.scrollTop = 0;
         a.guideTo();
         if (this.trail.done) {
           this.session.setTime(18, false);
@@ -1348,7 +1428,7 @@ export class Harbour {
         break;
       case 'demo':
         this.demo = !this.demo;
-        this.card.scrollTop = 0;
+        this.card.scrollTop = this.body.scrollTop = 0;
         this.laterFrame = false;
         this.output.textContent = '';
         this.previousLine = '';
@@ -1359,7 +1439,7 @@ export class Harbour {
         const task = this.trail.current.demo.actions.find(item => item.id === act);
         if (task?.result) {
           this.output.textContent = task.result;
-          this.card.scrollTop = 0;
+          this.card.scrollTop = this.body.scrollTop = 0;
         }
         break;
       }
@@ -1487,8 +1567,12 @@ export class Harbour {
         this.lastReply = undefined;
         this.sending?.abort();
         this.sending = undefined;
+        // Never turn a local draft into a remote message (including an XR draft).
+        this.keyboard.close();
+        this.field.value = '';
+        this.asked = '';
         this.server = !this.server;
-        this.card.scrollTop = 0;
+        this.card.scrollTop = this.body.scrollTop = 0;
         this.answered = false;
         this.previousLine = '';
         this.output.textContent = '';
@@ -1622,6 +1706,9 @@ export class Harbour {
     this.dismissSetup();
     this.disconnectProvider();
     document.removeEventListener('visibilitychange', this.onVisibility);
+    window.removeEventListener('pagehide', this.endChatSession);
+    window.visualViewport?.removeEventListener('resize', this.fitKeyboard);
+    window.visualViewport?.removeEventListener('scroll', this.fitKeyboard);
     this.leaveDuet();
     this.sending?.abort();
     this.speech.dispose();

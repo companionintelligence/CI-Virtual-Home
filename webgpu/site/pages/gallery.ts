@@ -25,7 +25,7 @@ function catalogue(ctx: Ctx) {
     const photo = (item.kind === 'office' && picture(item.id, 'inside')) || picture(item.id, 'wide');
     const place = placeById.get(item.id);
     if (!photo || !place) throw new Error(`Missing gallery photo or location for ${item.id}`);
-    return { ...item, photo, town: place.town };
+    return { ...item, photo, town: place.town, area: place.city ? 'Dunmere' : 'County' };
   });
 }
 
@@ -53,8 +53,9 @@ ${!map && html`<script data-cfasync="false">${raw(frontRedirect)}</script>`}
 <header class="toolbar">
   <h1><img src="${at(ctx, 'brand/ci-mark.svg')}" width="34" height="34" alt=""><span>Virtual Homes</span></h1>
   <div class="finder" role="search" hidden>
-    <input id="find-place" type="search" placeholder="Place or town" aria-label="Find a place or town" autocomplete="off" maxlength="80">
+    <input id="find-place" type="search" placeholder="Place, town or area" aria-label="Find a place, town or area" autocomplete="off" maxlength="80">
     <output for="find-place" aria-live="polite"></output>
+    <button type="button" id="next-match" aria-label="Show next place on map" title="Show next place on map" hidden>${icon('M4 12h16m-7-7 7 7-7 7')}</button>
   </div>
   <nav aria-label="View">
     <a id="gallery-link" href="${at(ctx, '')}"${attrs({ 'aria-current': !map && 'page' })}>${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}Gallery</a>
@@ -78,7 +79,7 @@ ${!map && html`<script data-cfasync="false">${raw(frontRedirect)}</script>`}
 </header>
 <main>
   <section id="gallery-view" aria-label="Gallery"${attrs({ hidden: map })}>
-    ${items.map(({ id, kind, href, photo, name, town }, i) => html`<a class="tile" data-id="${id}" data-kind="${kind}" href="${href}" aria-label="${name}, ${town}. Explore ${kind} in 3D">
+    ${items.map(({ id, kind, href, photo, name, town, area }, i) => html`<a class="tile" data-id="${id}" data-kind="${kind}" data-area="${area}" href="${href}" aria-label="${name}, ${town}. Explore ${kind} in 3D">
       <img src="${at(ctx, photo.src)}" srcset="${photo.set.map(s => at(ctx, s.src) + ' ' + s.width + 'w').join(', ')}"
         sizes="(min-width: 1680px) 25vw, (min-width: 1000px) 33.34vw, (min-width: 620px) 50vw, 100vw"
         width="${photo.width}" height="${photo.height}" loading="${!map && i < 3 ? 'eager' : 'lazy'}" decoding="async" alt="">

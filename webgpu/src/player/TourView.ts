@@ -20,7 +20,7 @@ export class TourView implements Disposable {
   private readonly playButton: HTMLButtonElement;
   private readonly soundButton: HTMLButtonElement;
   private readonly scrubber: HTMLInputElement;
-  private readonly count = h('span', { class: 'tour-count' });
+  private readonly count = h('span', { class: 'tour-count', id: 'tour-position' });
   private readonly chapterName = h('span', null);
   private readonly progress = h('i', { class: 'tour-progress', 'aria-hidden': 'true' });
   private readonly voice = h('p', { class: 'vh', 'aria-live': 'polite' });
@@ -40,16 +40,16 @@ export class TourView implements Disposable {
   constructor(private readonly parent: HTMLElement, private readonly story: Story, panels: Panels, controls: TourControls) {
     this.told = story.beats.flatMap((b, i) => (b.aside ? [] : [i]));
     this.playButton = button({ icon: 'pause', label: 'Pause', class: 'tool tour-play', press: () => controls.toggle() });
-    this.soundButton = button({ icon: 'mute', label: 'Turn sound on', class: 'tool', press: () => controls.sound() });
+    this.soundButton = button({ icon: 'mute', label: 'Turn sound on', class: 'tool tour-audio', press: () => controls.sound() });
     this.soundButton.hidden = !story.clips;
-    const chaptersButton = h('button', { type: 'button', class: 'btn tour-chapters', 'aria-label': 'Chapters' }, icon('list'), this.chapterName);
+    const chaptersButton = h('button', { type: 'button', class: 'btn tour-chapters', 'aria-label': 'Chapters', 'aria-describedby': 'tour-position' }, this.count, icon('list'), this.chapterName);
     this.scrubber = h('input', { type: 'range', class: 'range tour-scrub', min: 0, max: this.told.length - 1, step: 1, 'aria-label': 'Stop', style: `--ticks:${this.ticks()}` });
     // Dragging shows where it would go; the camera moves when the thumb is let go.
     this.scrubber.addEventListener('input', () => this.name(this.told[this.scrubber.valueAsNumber]!));
     this.scrubber.addEventListener('change', () => controls.goTo(this.told[this.scrubber.valueAsNumber]!));
     this.bar = h('div', { class: 'tour-bar glass', role: 'group', 'aria-label': 'Tour', hidden: true }, this.progress,
       button({ icon: 'back', label: 'Previous stop', class: 'tool', press: () => controls.back() }), this.playButton, button({ icon: 'next', label: 'Next stop', class: 'tool', press: () => controls.next() }),
-      this.scrubber, this.count, chaptersButton, this.soundButton, button({ icon: 'close', label: 'Leave the tour', class: 'tool', press: () => controls.leave() }));
+      this.scrubber, chaptersButton, this.soundButton, button({ icon: 'close', label: 'Leave the tour', class: 'tool', press: () => controls.leave() }));
     this.lead.setAttribute('class', 'lead'); this.lead.setAttribute('aria-hidden', 'true');
     this.lead.append(this.line);
     this.root = h('div', { class: 'tour' }, this.voice, this.pin, this.holder, this.bar);

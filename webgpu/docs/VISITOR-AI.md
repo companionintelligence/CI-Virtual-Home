@@ -13,6 +13,10 @@ A model can be wrong. The world handles movement, branches, access and consent i
 
 ## Ask about chat privacy
 
+The [dialogue checks](../test/quayDialogue.test.ts) cover common English privacy questions, requests to stay offline, sample credentials and contact details. Detected secrets get a local warning without repeating the secret. Keep using fictional examples. These checks cannot recognise every sensitive detail or catch every misleading reply.
+
+When live AI is on, the scene context uses written story facts. Your chosen ending, past dialogue and saved gossip stay out of that prompt. A public Hub lookup grants no access to your files. If you see **AI reply withheld**, the panel shows a correction. The [provider walkthrough](../scripts/quay-provider-qa.mjs) covers a false claim about sharing an album and checks draft clearing when the connection changes or the page enters the back-forward cache.
+
 Ask “Who sees my messages?”, “Do you train on what I type?” or “Is this chat encrypted?” Look for **Answered here · No message sent**. The [local privacy checks](../test/quayChatPrivacy.test.ts) cover these English questions before a provider or Hub can receive them. Other wording can reach an enabled provider. Switch off live AI or disconnect your provider before typing anything sensitive.
 
 The answer identifies the active connection. An HTTPS address describes the connection to that endpoint. Homes cannot verify what the provider retains, whether it trains models with requests or whether the entire exchange has end-to-end encryption. The [provider walkthrough](../scripts/quay-provider-qa.mjs) also checks that a reply claiming to have fetched private Hub files is withheld. The original question still reached the chosen provider.

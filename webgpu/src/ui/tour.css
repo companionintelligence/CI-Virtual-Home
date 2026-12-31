@@ -237,20 +237,22 @@ button[data-xr]:disabled { opacity: .45; cursor: progress; }
 
 /* The tour */
 .tour { position: absolute; inset: 0; }
-.tour-card { position: absolute; z-index: 3; left: calc(24px + var(--safe-l)); top: calc((100% + 60px - var(--bar)) / 2); translate: 0 -50%; width: clamp(420px, 32vw, 560px); opacity: 0; visibility: hidden; transition: opacity .26s, visibility .26s; }
+.tour-card { position: absolute; z-index: 3; left: calc(24px + var(--safe-l)); top: calc((100% + 60px - var(--bar) + var(--safe-t) - var(--safe-b)) / 2); translate: 0 -50%; width: clamp(420px, 32vw, 560px); opacity: 0; visibility: hidden; transition: opacity .26s, visibility .26s; }
 .tour-card[data-shown='true'] { opacity: 1; visibility: visible; transition: opacity .26s, visibility 0s; }
 .tour-card:has(.card-start, .card-end) { width: clamp(420px, 37vw, 600px); }
 /* The card of a moment takes the place of the little house. */
 @media (min-width: 768px) and (min-height: 501px) { .tour-card:has(.card-moment) { left: auto; right: calc(var(--edge) + var(--safe-r)); top: auto; bottom: calc(var(--edge) + var(--safe-b)); translate: none; width: clamp(380px, 28vw, 460px); } }
-.card { display: flex; flex-direction: column; max-height: calc(100dvh - 2 * (60px + var(--edge) * 2 + 8px)); overflow: hidden; overflow-wrap: break-word; }
+.card { display: flex; flex-direction: column; max-height: calc(100dvh - 2 * (60px + var(--edge) * 2 + 8px) - var(--safe-t) - var(--safe-b)); overflow: hidden; overflow-wrap: break-word; }
 .card-scroll { overflow: auto; overscroll-behavior: contain; padding: 24px 28px 26px; scrollbar-width: thin; }
 /* A card with more words than it can show fades out where it goes on. */
 .card-scroll { --fade: 40px; --clear: 0px; }
 .card-scroll[data-more] { mask-image: linear-gradient(#000 calc(100% - var(--fade) - var(--clear)), transparent calc(100% - var(--clear))); }
 .card[data-tight] .card-scroll { display: flex; flex-direction: column; padding: 18px 24px 22px; }
 .card[data-tight] .card-scroll > * { flex: none; order: 2; }
-.card[data-tight] .card-scroll > :is(.kicker, h2) { order: 0; }
-.card[data-tight] .card-scroll > .apps { order: 1; margin-top: 12px; }
+.card[data-tight] .stop-story { display: flex; flex-direction: column; }
+.card[data-tight] .stop-story > * { order: 2; }
+.card[data-tight] .stop-story > h2 { order: 0; }
+.card[data-tight] .stop-story > .apps { order: 1; margin-top: 12px; }
 .kicker { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin-bottom: 10px; font-size: .78rem; line-height: 1.5; }
 .kicker b { font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--person, var(--act)); }
 .kicker span { color: var(--soft); font-weight: 600; }
@@ -272,8 +274,7 @@ button[data-xr]:disabled { opacity: .45; cursor: progress; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .tags span { padding: 3px 9px; border-radius: 3px; background: var(--wash); font-size: .82rem; font-weight: 600; }
 .card .hint { margin-top: 12px; font-size: .9rem; }
-.card-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 6px 0 -12px; }
-.card-line:has(.card-try) { margin: 18px 0 0; }
+.card-line { margin: 18px 0 0; }
 .more-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .92rem; font-weight: 600; color: var(--act); }
 .more-toggle .icon { width: 18px; height: 18px; transition: rotate .18s; }
 .more-toggle[aria-expanded='true'] .icon { rotate: 180deg; }
@@ -358,7 +359,7 @@ details[open] > summary::after { rotate: 225deg; margin-top: 3px; }
 @media (hover: hover) { .tour-play:hover { background: var(--phthalo-hover); } }
 .tour-scrub { width: clamp(140px, 24vw, 380px); margin-inline: 8px; --track: var(--ticks), linear-gradient(var(--act), var(--act)) 0 / var(--at, 0%) 100% no-repeat, rgb(10 34 46 / .22); }
 .tour-count { min-width: 58px; font-size: .84rem; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
-.tour-chapters { max-width: 220px; background: none; }
+.tour-chapters { max-width: 264px; gap: 8px; padding-inline: 10px; border-radius: 12px; }
 .tour-chapters span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Things to try */
@@ -461,17 +462,16 @@ dialog form { margin-top: 18px; }
   [data-tour='on'] .tour-card { bottom: calc(var(--bar) + var(--safe-b)); }
   [data-tour='on'] .card { max-height: 40dvh; }
   [data-tour='on'] .card:has(.more-toggle[aria-expanded='true']), [data-tour='on'] .card-demo { max-height: 55dvh; }
-  /* The thumb of the scrubber reaches over the edge of the bar. */
-  [data-tour='on'] .card-scroll { --clear: 14px; padding-bottom: 28px; }
-  .card[data-tight] .card-scroll { padding: 12px 16px 26px; }
+  [data-tour='on'] .card-scroll { padding-bottom: 16px; }
+  .card[data-tight] .card-scroll { padding: 12px 16px 16px; }
   .card[data-tight] .kicker { margin-bottom: 2px; }
-  .card[data-tight] .card-text, .card[data-tight] .card-scroll > .apps { margin-top: 8px; }
+  .card[data-tight] .card-text, .card[data-tight] .stop-story > .apps { margin-top: 8px; }
   .card[data-tight] :is(blockquote, .phone) { margin-top: 12px; }
   [data-tour='on'] .tour-bar { left: 0; right: 0; bottom: 0; min-height: calc(var(--bar) + var(--safe-b)); padding: 6px 6px calc(6px + var(--safe-b)); border-radius: 0; overflow: visible; z-index: 4; }
-  .tour-scrub { position: absolute; left: 12px; top: -22px; width: calc(100% - 24px); margin: 0; }
+  .tour-scrub { flex: 1 1 0; width: 0; min-width: 44px; margin: 0 4px; }
   .tour-progress { display: none; }
   .tour-chapters { min-width: 44px; padding: 8px; }
-  .tour-chapters span { display: none; }
+  .tour-chapters span:not(.tour-count) { display: none; }
   .tour-chapters .icon { width: 22px; height: 22px; }
   .end-ways { gap: 6px; margin-top: 14px; }
   .end-ways .btn { padding-inline: 2px; font-size: .9rem; }
@@ -696,13 +696,13 @@ dialog form { margin-top: 18px; }
   .tour-card:has(.card-told) { left: 0; right: 0; translate: none; width: auto; bottom: calc(var(--bar) + var(--safe-b)); }
   .told-head { padding: 12px 10px 0 16px; gap: 8px; }
   .card-told h2 { font-size: 1.16rem; }
-  .told-captions { padding: 4px 16px 28px; }
+  .told-captions { padding: 4px 16px 16px; }
   .told-line { font-size: 1.12rem; line-height: 1.38; }
   .told-line:not([data-now]) { font-size: .98rem; }
-  .card-told .card-scroll { padding: 6px 16px 28px; }
+  .card-told .card-scroll { padding: 6px 16px 16px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .tour-card:has(.card-told) { left: 50%; right: auto; top: auto; translate: -50% 0; width: min(700px, calc(100vw - 2 * var(--edge))); bottom: calc(var(--bar) + var(--edge) * 1.5 + var(--safe-b)); }
+  .tour-card:has(.card-told) { left: calc(var(--edge) + var(--safe-l)); right: auto; top: auto; translate: none; width: min(700px, calc(100vw - 2 * var(--edge) - var(--safe-l) - var(--safe-r))); bottom: calc(var(--bar) + var(--edge) * 1.5 + var(--safe-b)); }
   .told-head { padding: 6px 8px 0 16px; align-items: center; }
   .told-head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
   .card-told h2 { order: -1; font-size: 1.02rem; }
@@ -831,4 +831,87 @@ dialog form { margin-top: 18px; }
   .card-start .card-actions { gap: 6px; }
   .card-start .btn:not(.primary) .icon { display: none; }
   .card-start { --hook: 1.42rem; }
+}
+
+
+/* Reading the story and inspecting the apps share one panel. Keep the way back
+   above the scrolling content so the controls never cover the last lines. */
+.stop-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px 6px; min-height: 54px; }
+.stop-app { display: flex; gap: 9px; align-items: center; font-size: .96rem; line-height: 1.24; overflow-wrap: anywhere; min-width: 0; }
+.stop-head .kicker { min-width: 0; margin: 0; line-height: 1.24; overflow-wrap: anywhere; }
+.card-stop .stop-head .more-toggle, .card-told .told-more {
+  flex: none; justify-content: center; margin: 0; border-radius: 11px; padding: 6px 10px;
+  background: var(--wash); max-width: 50%; line-height: 1.25;
+}
+.stop-head .more-toggle[aria-expanded='true'] .icon { order: -1; rotate: 90deg; }
+.told-head .more-toggle[aria-expanded='true'] .icon { order: -1; rotate: -90deg; }
+.card-stop .card-scroll, .card-stop[data-tight] .card-scroll { padding: 8px 24px 20px; min-height: 0; --fade: 18px; }
+.card-stop .more-body, .more-body > .access:first-child { margin-top: 0; }
+.card-stop .app, .told-app, .told-app span, .access-listing, .access-listing a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.card-stop .app, .access, .access-prompt, .access-route, .access-route button { border-radius: 10px; }
+.access-route button { line-height: 1.25; white-space: normal; }
+.card-stop .apps { gap: 6px; }
+.card-stop .app { font-size: .94rem; gap: 8px; padding: 5px 10px 5px 7px; }
+.company-card .company-asks .btn, .company-card .company-ways .btn { border-radius: 10px; }
+.company-card .card-scroll { min-height: 0; scroll-padding: 8px; }
+.company-asks .btn span { min-width: 0; overflow-wrap: anywhere; }
+.company-asks .btn .icon, .company-ways .btn .icon { width: 17px; height: 17px; }
+.company-asks .btn:not(.primary) { justify-content: flex-start; }
+.company-asks .btn:last-child:nth-child(odd) { justify-content: center; }
+.company-says { min-height: 0; text-wrap: pretty; }
+.company-card .company-head { padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
+
+/* Thumb controls and the seek slider share one row, entirely below the sheet.
+   In landscape a bar sized by the active chapter could cover the card. */
+@media (max-width: 767px), (max-height: 500px) {
+  .card-stop, .card-told { --title: 1.38rem; --text: 1.03rem; }
+  .card-stop h2 { letter-spacing: -.025em; line-height: 1.18; }
+  .card-stop .card-text { margin-top: 8px; line-height: 1.43; }
+  .card-stop .stop-head, .card-told .told-head { padding: 8px 14px; gap: 8px; align-items: center; }
+  .card-stop .stop-head .more-toggle, .card-told .told-more { font-size: .84rem; gap: 4px; padding-inline: 8px; }
+  .stop-app { font-size: .87rem; gap: 6px; }
+  .card-stop .stop-head .kicker { font-size: .75rem; gap: 3px 10px; margin-bottom: 0; }
+  .card-stop .card-scroll, .card-stop[data-tight] .card-scroll { padding: 3px 15px 14px; }
+  .card-stop .more-body { font-size: 1rem; }
+  .card-stop .apps { margin-top: 10px; }
+  .card-stop .app { font-size: .88rem; }
+  .card-stop .app-logo, .told-app .app-logo { width: 27px; height: 27px; }
+  .access { padding: 12px; }
+  .access-route button { font-size: .83rem; }
+  .card-told .told-text, .card-told .told-talk .told-line { font-size: 1rem; }
+  .card-told .told-head h2 { font-size: 1.07rem; }
+  .card-told .told-when { font-size: .77rem; }
+  .tour-bar > .tool { flex: none; border-radius: 11px; }
+  .tour-bar .tour-count { min-width: 0; font-size: .8rem; }
+  .tour-bar .tour-chapters { flex: none; gap: 5px; }
+  .company-card .company-whose { font-size: .8rem; line-height: 1.3; }
+  .company-card .company-says { font-size: 1rem; }
+  .company-card .company-asks .btn { padding: 8px; gap: 5px; }
+  .company-card .company-ways .btn { padding-inline: 10px; }
+  .company-card .company-head .tool { flex: none; }
+}
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) {
+  [data-tour='on'] .card:is(.card-stop,.card-told) { border-radius: 19px 19px 0 0; max-height: 43dvh; }
+  [data-tour='on'] .card:is(.card-stop,.card-told):has(.more-toggle[aria-expanded='true']) { max-height: min(60dvh, calc(100dvh - 146px - var(--safe-t) - var(--safe-b))); }
+  .company-card .card { border-radius: 19px 19px 0 0; max-height: 58dvh; }
+  [data-tour='on'] .tour-bar { border-top: 1px solid var(--hair); padding-inline: max(6px, var(--safe-l)) max(6px, var(--safe-r)); }
+}
+@media (max-width: 380px) {
+  [data-tour='on'] .tour-bar { gap: 0; }
+  .tour-bar .tour-chapters { padding-inline: 5px; gap: 3px; }
+  .tour-bar .tour-chapters .icon { width: 17px; height: 17px; }
+  .tour-bar:has(.tour-audio:not([hidden])) .tour-chapters .icon { display: none; }
+  .tour-bar:has(.tour-audio:not([hidden])) .tour-scrub { margin: 0; }
+  .card-stop, .card-told { --title: 1.2rem; --text: .97rem; }
+  .card-told .told-line { font-size: 1rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  [data-tour='on'] .tour-bar { width: min(780px, calc(100vw - 2 * var(--edge) - var(--safe-r) - var(--safe-l))); left: calc(var(--edge) + var(--safe-l)); translate: none; top: auto; padding: 4px 6px; gap: 4px; }
+  .tour-bar .tour-chapters span:not(.tour-count) { display: none; }
+  .tour-bar .tour-scrub { min-width: 44px; flex: 1 1 auto; }
+  .card-stop[data-tight] .card-scroll { padding-inline: 12px; }
+  .card-stop .stop-head, .card-told .told-head { padding: 6px 12px; }
+  .card-stop { --title: 1.1rem; --text: .96rem; }
+  .card .card-actions { flex-wrap: wrap; }
+  .card-stop .stop-head .kicker b { letter-spacing: .1em; }
 }

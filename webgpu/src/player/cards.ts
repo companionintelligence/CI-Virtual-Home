@@ -40,27 +40,35 @@ export function stopCard(story: Story, beat: Beat, actions: StopActions): HTMLEl
     ...examples.map((e) => exampleOf(e, actions.links, e.hook !== beat.title)),
   ].filter(Boolean) as Child[];
   const body = h('div', { class: 'more-body', id: `more-${beat.id}`, hidden: true }, ...extra), label = h('span', null, expand);
+  const summary = h('div', { class: 'stop-story' },
+    h('h2', { id: `stop-${beat.id}`, tabindex: -1 }, ...whole(beat.title)),
+    h('p', { class: 'card-text' }, ...spoken(beat.body)),
+    beat.quote && h('blockquote', null, h('p', null, '“', ...spoken(beat.quote.text), '”'), h('cite', null, beat.quote.by)),
+    beat.steps && h('div', { class: 'phone' }, h('h3', null, beat.steps.title), h('ol', null, ...beat.steps.rows.map((row) => h('li', null, row)))),
+    appLine(beat),
+    beat.tags && h('p', { class: 'tags' }, ...beat.tags.map((t) => h('span', null, t))),
+    paragraph(beat.note, 'hint'),
+    beat.activity && h('div', { class: 'card-line' }, h('button', { type: 'button', class: 'btn primary card-try', on: { click: () => actions.activity() } }, icon('plus'), h('span', null, beat.activity.action))));
+  const area = h('div', { class: 'card-scroll' }, summary, extra.length > 0 && body);
+  // Keep the same switch under the thumb while reading a long app listing.
+  // Only one pane is visible. Returning to the story restores its scroll.
+  const app = access && beat.apps?.[0];
+  const owner = kicker(person?.name ?? chapter?.title ?? story.title, person ? chapter?.title : undefined);
+  const subject = app && h('p', { class: 'stop-app', hidden: true }, appLogo(app.id), h('b', null, app.name));
+  let resume = 0;
   const toggle = h('button', { type: 'button', class: 'more-toggle', 'aria-expanded': 'false', 'aria-controls': body.id, on: { click: () => {
-    body.hidden = !body.hidden;
-    toggle.setAttribute('aria-expanded', String(!body.hidden));
-    label.textContent = body.hidden ? expand : 'Less';
-    // In a card that cannot grow any more, what was opened comes up to be read.
-    const area = toggle.closest('.card-scroll');
-    if (area && !body.hidden && area.scrollHeight > area.clientHeight) area.scrollTo({ top: area.scrollTop + toggle.getBoundingClientRect().top - area.getBoundingClientRect().top - 32, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    actions.more(!body.hidden);
+    const open = !!body.hidden;
+    if (open) resume = area.scrollTop;
+    if (subject) { owner.hidden = open; subject.hidden = !open; }
+    summary.hidden = open;
+    body.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Back to story' : expand;
+    area.scrollTop = open ? 0 : resume;
+    actions.more(open);
   } } }, label, icon('more'));
   return h('article', { class: 'card glass card-stop', 'aria-labelledby': `stop-${beat.id}`, style: person && `--person:var(--chart-${person.colour})` },
-    h('div', { class: 'card-scroll' },
-      kicker(person?.name ?? chapter?.title ?? story.title, person ? chapter?.title : undefined),
-      h('h2', { id: `stop-${beat.id}`, tabindex: -1 }, ...whole(beat.title)),
-      h('p', { class: 'card-text' }, ...spoken(beat.body)),
-      beat.quote && h('blockquote', null, h('p', null, '“', ...spoken(beat.quote.text), '”'), h('cite', null, beat.quote.by)),
-      beat.steps && h('div', { class: 'phone' }, h('h3', null, beat.steps.title), h('ol', null, ...beat.steps.rows.map((row) => h('li', null, row)))),
-      appLine(beat),
-      beat.tags && h('p', { class: 'tags' }, ...beat.tags.map((t) => h('span', null, t))),
-      paragraph(beat.note, 'hint'),
-      (beat.activity || extra.length > 0) && h('div', { class: 'card-line' }, beat.activity && h('button', { type: 'button', class: 'btn primary card-try', on: { click: () => actions.activity() } }, icon('plus'), h('span', null, beat.activity.action)), extra.length > 0 && toggle),
-      extra.length > 0 && body));
+    h('header', { class: 'stop-head' }, owner, subject, extra.length > 0 && toggle), area);
 }
 /** Each word on its own, so the one being spoken can be lit. */
 const spoken = (text: string): Child[] => text.split(/(\s+)/).map((part) => (/\S/.test(part) ? h('span', { class: 'word' }, part) : part));

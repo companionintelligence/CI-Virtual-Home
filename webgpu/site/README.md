@@ -16,7 +16,7 @@ flowchart LR
 | Action | Implementation | Verification |
 | --- | --- | --- |
 | Browse All places, Homes or Offices | [Gallery](pages/gallery.ts) and [view state](client/gallery.ts) use `?type=home` or `?type=office`. Both views fill the window, with a browser full-screen button where supported. | [Gallery tests](test/gallery.test.ts) and [touch checks](scripts/targets.mjs) |
-| Move around the map | [County and Dunmere](components/locationMap.ts) use [pan, pinch, wheel and keyboard controls](client/locationMap.ts). Focus the drawing to pan with arrow keys, zoom with + and − and reset with 0. Tab moves between places. | [Map and gallery destinations](test/gallery.test.ts) |
+| Move around the map | [County and Dunmere](components/locationMap.ts) use [pan, pinch, wheel and keyboard controls](client/locationMap.ts). Focus the drawing to pan with arrow keys, zoom with + and − and reset with 0. Tab moves between places. Search by place, town or area and use the arrow beside the result count to step through matches. County and Dunmere keep separate camera positions until the filter changes. | [Destinations](test/gallery.test.ts), [edge labels](test/mapLabels.test.ts) and [touch and return checks](scripts/targets.mjs) |
 | Follow a saved address | [Compatibility pages](pages/galleryRedirect.ts) take old home, family and office addresses into the player. `/county` goes to the map and `/village` opens the festival district. | [Redirect tests](test/galleryRedirect.test.ts) |
 | Return from a tour | [Player controls](../src/ui/StudioHUD.ts) and [story cards](../src/player/cards.ts) offer the gallery. | [Player tests](../test/app.test.ts) and [controls](../test/controls.test.ts) |
 

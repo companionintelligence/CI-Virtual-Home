@@ -50,7 +50,8 @@ export class TellCard {
     element.toggleAttribute('data-full', open);
     area.hidden = area.firstElementChild!.toggleAttribute('hidden', !open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.firstElementChild!.textContent = open ? 'Less' : this.expand;
+    toggle.firstElementChild!.textContent = open ? 'Back to story' : this.expand;
+    if (open) area.scrollTop = 0;
     this.actions.read(open);
   }
 }

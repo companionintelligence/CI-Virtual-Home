@@ -73,7 +73,7 @@ The [generator](../scripts/build-stories.mjs) produces four files per job. Priva
 
 ## Conversations
 
-Choose **People → Rose** or tap a resident. Ask a question or choose **Ask about Immich** with Rose to try a [one-time Hub lookup](#one-lookup-at-a-time). Open **Voice & AI** in chat for the optional controls. Set up your model before entering XR.
+Choose **People → Rose** or tap a resident. Ask a question or choose **Ask about Immich** with Rose to try a [one-time Hub lookup](#one-lookup-at-a-time). Use the sliders beside the resident’s name to reach **Voice & AI**. The name and destination stay visible as you scroll. Switch connections before typing, since a switch clears any unsent draft. See the [phone and desktop checks](../scripts/quay-provider-qa.mjs). Set up your model before entering XR.
 
 | Choice | What happens |
 | --- | --- |

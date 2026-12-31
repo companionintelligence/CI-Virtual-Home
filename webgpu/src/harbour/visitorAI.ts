@@ -17,18 +17,9 @@ export type VisitorAI = {
 
 export { chatPrivacyAnswer, isNotebookQuestion };
 
-const voices: Record<Resident, string> = {
-  rose: 'Use a film archivist’s eye for small visual details.',
-  nell: 'Be warm and practical, like a baker greeting a late arrival.',
-  felix: 'Be dry and precise, with an ear for a good record.',
-  hugo: 'Speak gently, with a gardener’s eye for colour and texture.',
-  nadia: 'Speak plainly and precisely, like a producer giving a cue.',
-  liv: 'Keep a lively rhythm with crisp phrasing.',
-};
-
 function dialoguePrompt(id: Resident, question: string) {
   const { role, motive } = personas[id];
-  const character = 'You are ' + profiles[id].name + ', ' + role + ' at the fictional Lantern Quay. ' + voices[id] + ' ' + visits[id].setup + ' ' + dialogueLimits;
+  const character = 'You are ' + profiles[id].name + ', ' + role + ' at the fictional Lantern Quay. ' + visits[id].voice + ' ' + visits[id].setup + ' ' + dialogueLimits;
   // A current scene may replace the public one. For example, Felix can
   // answer a question about a fictional handover without reading a letter.
   const creative = /\b(?:invent|imagine|(?:suggest|create|give|write)\b.*\b(?:name|title|caption|intro|opening line)|nickname|what title|what would you name)\b/i.test(question);
@@ -69,7 +60,6 @@ export function residentProvider(provider: ReturnType<typeof createChatProvider>
     },
     async ask(id: Resident, question: string, signal?: AbortSignal) {
       if (isWorkFact(id, question)) throw new VisitorAIError('This question has a written answer in the village.');
-      if (isNotebookQuestion(question)) throw new VisitorAIError('Conversations are not saved here.');
       const user = question.trim();
       if (!question.trim() || user.length > 384)
         throw new VisitorAIError('Enter a question. Keep the full request within 384 characters.');
@@ -78,6 +68,7 @@ export function residentProvider(provider: ReturnType<typeof createChatProvider>
         signal?.throwIfAborted();
         return disclosure;
       }
+      if (isNotebookQuestion(question)) throw new VisitorAIError('Conversations are not saved here.');
       const system = dialoguePrompt(id, question);
       const speaker = /^(Rose|Liv|Nell|Hugo|Felix|Nadia)\s*:\s*/i;
       const sound = /^[\[(](?:sound of |SFX\b|(?:harbour )?bell (?:rings|sound)\b)[^\])]{0,160}[\])]\s*/i;

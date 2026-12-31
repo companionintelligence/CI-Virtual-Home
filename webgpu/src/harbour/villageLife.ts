@@ -1,13 +1,16 @@
 import { HarbourLife, converse, type Resident, type Memory, type DialogueOptions } from '@opencompanion/harbour';
 import { type Festival, type Stop } from './festival';
 import { personas } from './personas';
-import { planAnswer, planFor } from './plans';
+import { planAnswer } from './plans';
 import { chatPrivacyAnswer, dialogueLimits } from './chatPrivacy';
 
 export const visits = {
   nell: {
-    setup: 'Nell used a DIY Stick to install Companion Hub on the bakery’s spare PC. The family recipes now live there.',
+    setup: 'Nell used a DIY Stick to install Companion Hub on the bakery’s spare PC. The till stays open. Her Mealie recipes stay private while the crew gets a menu.',
     welcome: 'One tray left for the night shift. Can you help me pick something that’ll survive a crossing?',
+    voice: 'Talk like a baker on a busy shift. Give a practical answer with one kitchen detail.',
+    situation: /\b(?:diy stick|till|spare pc|recipes?|mealie|menu)\b/i,
+    advice: 'I put Hub on my spare PC with the DIY Stick so I could keep the till open. The crew gets the menu. Gran keeps her recipes.',
     stop: 'bakery',
     name: 'Last Crumb',
     work: 'Nell runs the market and bakes at Last Crumb. Lemon buns are warm now. Oat cakes travel better.',
@@ -20,8 +23,11 @@ export const visits = {
     url: 'https://ci.computer/store/p/server-on-a-stick',
   },
   rose: {
-    setup: 'Rose keeps the family album on Companion Hub. She wants just one still for the festival poster.',
+    setup: 'Rose keeps her own family album on Companion Hub. For a poster she can caption a sketch of the empty pier. A visitor’s album stays out of reach.',
     welcome: 'Look at the hook on the left. Same hook, same tide mark. Now watch the brass case.',
+    voice: 'Pick one detail a film archivist would notice. For a poster, suggest the pier sketch and leave the visitor’s photos alone.',
+    situation: /\b(?:posters?|albums?|printers?|portraits?|family photos?)\b/i,
+    advice: 'Keep the album at home. See how the pier bends towards the lantern? I’d sketch that curve for the poster.',
     stop: 'studio',
     name: 'Film studio',
     work: 'Rose aligns frames by the hook. The brass case moves from the slipway to the blue awning. Neither frame shows who moved it.',
@@ -34,8 +40,11 @@ export const visits = {
     url: 'https://ci.computer/scan',
   },
   felix: {
-    setup: 'The repair log lives on the workshop’s Companion Core. Felix can share a ticket and leave the family letter sealed.',
+    setup: 'The workshop’s Companion Core holds the repair log. Felix can read out the lantern job. Nell’s letter stays sealed.',
     welcome: 'Two notes on the bench. The one with the oil stain is ours to read. Want a look?',
+    voice: 'Give a dry, precise answer. At the boat shed, distinguish the repair ticket from the sealed letter.',
+    situation: /\b(?:log|lamp|repair|ticket|envelope|papers?|letter|blue oar)\b/i,
+    advice: 'The repair ticket, just the line about the lantern lens. Nell’s letter stays sealed. Even the kettle’s too nosy for my liking.',
     stop: 'shed',
     name: 'The Blue Oar',
     work: 'At the Blue Oar the only paper Felix can read aloud is the lantern lens repair ticket. Nell’s sealed letter stays private.',
@@ -48,8 +57,11 @@ export const visits = {
     url: 'https://ci.computer/core',
   },
   hugo: {
-    setup: 'Hugo stages the greenhouse in OpenCompanion to try the lights before the audience arrives.',
+    setup: 'Hugo tests the lights in an OpenCompanion greenhouse before the show. From the low bench he can see which colour stands out against the rosemary.',
     welcome: 'The rosemary’s stolen the front row. Crouch down here. Which light stands out through the leaves?',
+    voice: 'Talk gently, like a gardener showing a visitor where to stand. Refer to what they can see through the leaves.',
+    situation: /\b(?:lights?|lighting|lamps?|greenhouse|garden|bench|rosemary|opencompanion)\b/i,
+    advice: 'Come sit on the low bench. I’ll try amber first, then sea green. See how the leaves swallow the second light?',
     stop: 'garden',
     name: 'Glass Garden',
     work: 'Hugo tests two lights in the Glass Garden. Amber stands out. Sea green melts into the rosemary.',
@@ -62,8 +74,11 @@ export const visits = {
     url: 'https://opencompanion.org/?gallery=scenes',
   },
   nadia: {
-    setup: 'Nadia checks the pier in Companion Compass before she sends anyone down the steps.',
+    setup: 'Nadia checks the pier in Companion Compass. She walks the level market road to check for obstructions before Liv announces it.',
     welcome: 'The tide just took another step. Walk the route with me once before we announce it.',
+    voice: 'Sound like a radio producer checking facts before going on air. Name the route and what needs checking.',
+    situation: /\b(?:compass|tide|route|roads?|map|steps|accessible|detour|wheelchair)\b/i,
+    advice: 'At high tide I’d check the level market road on Compass, then walk it. One stall in the wrong spot can block the way.',
     stop: 'charts',
     name: 'Tide & Sound',
     work: 'Nadia checks Liv’s route before the broadcast. High tide covers the steps. The market road is level.',
@@ -76,8 +91,11 @@ export const visits = {
     url: 'https://ci.computer/compass',
   },
   liv: {
-    setup: 'Liv keeps the raw recordings on her Hub. She wants a ten-second cue for the ferry.',
+    setup: 'Liv keeps her raw recordings on her Hub. Her ten-second ferry cue can use just the bell. When asked for an intro, speak the line directly.',
     welcome: 'Ten seconds to catch the ferry skipper’s ear. A ring of the bell or ten voices counting down?',
+    voice: 'Use the beat of a radio host. For an intro, start on air with the actual words. Never imitate a recording or narrate stage directions.',
+    situation: /\b(?:anonymous|anonymity|private|callers?|sponsors?|voices?|consent)\b/i,
+    advice: 'Just the bell. Three rings and a breath, then “Last ferry, can you see our light?” The voices stay off air.',
     stop: 'yard',
     name: 'Broadcast yard',
     work: 'Liv opens with the bell or a children’s countdown. If asked for an intro, say the actual line as if on air.',
@@ -93,6 +111,9 @@ export const visits = {
   Resident,
   {
     setup: string;
+    voice: string;
+    situation: RegExp;
+    advice: string;
     welcome: string;
     stop: Stop;
     name: string;
@@ -124,10 +145,12 @@ export function briefing(id: Resident, trail?: Festival) {
   return 'Last Ferry festival at Lantern Quay. ' + visits[id].work + ' ' + personas[id].motive + ' ' + current;
 }
 
-// These two buttons give directions and identify a document the visitor
-// may read. Keep the answer fixed before a request or a model call.
+const planQuestion = /^(?:what are your plans(?: for today)?|what are you planning|who are you working with)[?!.]*$/i;
+
+// The plan uses private progress. The other two prompts identify a document
+// and a route. All three need the authored answer before a model call.
 export function isWorkFact(id: Resident, text: string) {
-  return (id === 'nadia' || id === 'felix') && text.trim() === visits[id].question;
+  return planQuestion.test(text.trim()) || (id === 'nadia' || id === 'felix') && text.trim() === visits[id].question;
 }
 
 // The work starter also works outside a visit. At a workplace, accept the same question
@@ -145,9 +168,10 @@ function written(id: Resident, text: string, trail?: Festival, venue?: string) {
     if (!trail) return 'Nell is missing a lantern. Ask her about the empty hook at the market.';
     return trail.done ? 'The ferry answered. Rose keeps the film at the woodland cinema.' : trail.current.clue;
   }
-  if (!venue) return;
-  if (/^(why|how come|why does (that|this|it) matter( to you)?|what matters to you)[?!.]*$/i.test(text)) return visit.why;
+  if (visit.situation.test(text)) return visit.advice;
   if (visit.topic.test(text)) return visit.answer;
+  if (/^(why|how come|why does (that|this|it) matter( to you)?|what matters to you|tell me more|what made you decide that)[?!.]*$/i.test(text)) return visit.why;
+  if (!venue) return;
   if (/\babout yourself\b/i.test(text)) return personas[id].quote;
   if (/\b(where|working|doing|busy|today|plans?|shift)\b/i.test(text)) {
     const work = trail && !trail.done && trail.current.host === id ? trail.current.scene : visit.welcome;
@@ -161,12 +185,15 @@ function browserStorage() {
 
 // Refuse requests for personal recall locally, including the SDK's note starters.
 export function isNotebookQuestion(text: string) {
-  return /^(?:please\s+)?(?:remember\b|my name is\b|call me\b|i prefer\b)|\b(?:remember|memor(?:y|ies)|my name|last time|last visit|what did i|told you)\b/i.test(text.trim().replace(/\s+/g, ' '));
+  return /^(?:please\s+)?(?:remember\b|my name is\b|call me\b|i prefer\b|(?:save|store|make|keep|write) (?:this |a |my )?(?:personal )?note\b|make a note of\b|(?:save|store) this for (?:later|next time)\b)|\b(?:remember|memor(?:y|ies)|my name|last time|last visit|what did i|told you)\b/i.test(text.trim().replace(/\s+/g, ' '));
 }
 
 // Use a dedicated game slot. Never open an older SDK notebook, which may
 // contain private chats. Festival branches and workplace endings are separate.
 const key = 'lantern-quay:game:1';
+// The SDK expects a chapter and relationship even on a stateless request.
+// Use its opening values instead of exposing past choices or a derived bond.
+const opening = new HarbourLife(null).story();
 function gameSlot(storage: Storage | null) {
   const state = { temporary: !storage };
   if (!storage) return { state, store: null };
@@ -206,17 +233,19 @@ export class VillageLife extends HarbourLife {
   override remember(_id: Resident, _text: string) {}
   override recordTurn(_id: Resident, _question: string, _reply: string) {}
   private active?: { id: Resident; fact: Memory };
+  override story(): ReturnType<HarbourLife['story']> {
+    return this.active ? { ...opening, choices: [] } : super.story();
+  }
   override memories(id: Resident): Memory[] {
-    const saved = super.memories(id);
-    if (this.active?.id !== id) return saved;
-    // Both SDK transports build their context synchronously. Only public
-    // character events may accompany the scene, including on the local bridge.
-    const events = saved.filter(row => row.kind === 'gossip' || row.kind === 'witness' || row.kind === 'choice');
-    // Keep setup separate from the scene so the SDK's per-fact limit
-    // cannot truncate the product details on long festival turns.
-    const setup: Memory = { id: 'workplace-setup', kind: 'witness', text: visits[id].setup };
-    const limits: Memory = { id: 'dialogue-limits', kind: 'witness', text: dialogueLimits };
-    return [this.active.fact, setup, limits, ...events];
+    if (this.active?.id !== id) return super.memories(id);
+    // Never copy entries out of browser storage into a provider request.
+    // The two SDK transports read the current authored facts synchronously.
+    return [
+      this.active.fact,
+      { id: 'workplace-setup', kind: 'witness', text: visits[id].setup },
+      { id: 'dialogue-limits', kind: 'witness', text: dialogueLimits },
+      { id: 'voice', kind: 'witness', text: visits[id].voice + ' Answer the question first. One or two short spoken sentences.' },
+    ];
   }
   chat(id: Resident, text: string, options: DialogueOptions, trail?: Festival, venue?: string) {
     const disclosure = chatPrivacyAnswer(text, options.hosted ? 'hosted' : options.endpoint ? 'bridge' : 'device');
@@ -228,23 +257,27 @@ export class VillageLife extends HarbourLife {
       options.signal?.throwIfAborted();
       return Promise.resolve({ source: 'local' as const, text: 'I don’t save personal notes or chats. Shall we get back to the festival?' });
     }
-    const asksAboutPlan = /^(?:what are your plans(?: for today)?|what are you planning|who are you working with)[?!.]*$/i.test(text.trim());
-    const answer = (isWorkFact(id, text) || (!options.hosted && !options.endpoint)) &&
-      (asksAboutPlan ? planAnswer(this, id) : written(id, text.trim(), trail, venue));
+    const answer = planQuestion.test(text.trim()) ? planAnswer(this, id)
+      : (isWorkFact(id, text) || (!options.hosted && !options.endpoint)) && written(id, text.trim(), trail, venue);
     if (answer) {
       options.signal?.throwIfAborted();
       return Promise.resolve({ source: 'local' as const, text: answer });
     }
     const here = venue ? 'Meeting the visitor now at ' + venue + '. ' : '';
-    // Send the authored scene, never the text of an earlier conversation.
-    const plan = asksAboutPlan ? planFor(this, id) : undefined;
-    const context = plan && !plan.done ? 'Next request: “' + plan.step[0] + '” ' : '';
-    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: context + here + briefing(id, trail) } };
+    const turn = { id, fact: { id: 'festival-scene', kind: 'witness' as const, text: here + briefing(id, trail) } };
     this.active = turn;
     try {
       // The SDK builds its two prompts synchronously. Drop the temporary fact
       // before yielding so it cannot appear in later turns.
-      return converse(this, id, text, options);
+      return converse(this, id, text, options).then(reply => {
+        if (reply.source !== 'local') return reply;
+        // A failed network turn otherwise drops straight into unrelated
+        // stock banter. Prefer this resident’s task, even after “hello”.
+        const fallback = written(id, text.trim(), trail, venue);
+        if (fallback) return { ...reply, text: fallback };
+        if (/\b(?:gossip|news|rumou?rs?|heard|happened|hello|hi|hey|bye|goodbye)\b/i.test(text)) return reply;
+        return { ...reply, text: visits[id].welcome };
+      });
     } finally {
       if (this.active === turn) this.active = undefined;
     }

@@ -69,7 +69,36 @@ async function checkReturn() {
   }
   await page.goto(origin + '/map');
   await page.waitForSelector('.filter');
-  await page.locator('[data-region="city"]').tap();
+  const area = name => page.locator('[data-region="' + name + '"]');
+  await page.locator('[data-zoom="in"]').tap();
+  await page.locator('.map-window').press('ArrowRight');
+  const camera = () => page.locator('[data-sheet="county"]').evaluate(e => e.getBoundingClientRect().x);
+  const countyX = await camera();
+  await area('city').tap();
+  await area('county').tap();
+  assert.ok(Math.abs(await camera() - countyX) < 1, 'Switching areas must restore the pan and zoom');
+  await page.locator('#find').tap();
+  // Lowmere is also a substring of Hollowmere in the other area.
+  await page.locator('#find-place').fill('lowmere');
+  assert.deepEqual(await page.locator('.map-count').allTextContents(), ['0', '1']);
+  assert.equal(await page.locator('.place-marker:visible').getAttribute('data-location'), 'starter18k');
+  await page.locator('#find-place').fill('mere');
+  assert.ok(await page.locator('.tile:not([hidden])').count() > 1);
+  await page.locator('#find-place').fill('Dunmere');
+  await page.selectOption('#kind', 'office');
+  assert.deepEqual(await page.locator('.map-count').allTextContents(), ['0', '3']);
+  const seen = new Set();
+  for (let n = 0; n < 3; n++) {
+    await page.locator('#next-match').tap();
+    const name = page.locator('[data-result] span');
+    const box = await name.boundingBox();
+    assert.ok(box && box.x >= 0 && box.x + box.width <= 390, 'A place name should fit after advancing');
+    seen.add(await name.innerText());
+  }
+  assert.equal(seen.size, 3);
+  await page.selectOption('#kind', '');
+  await page.locator('#find').tap();
+  await area('city').tap();
   await visit(page.locator('[data-location="corner-penthouse"]'));
   assert.equal(await page.locator('[data-region="city"]').getAttribute('aria-pressed'), 'true');
   await page.locator('#gallery-link').tap();

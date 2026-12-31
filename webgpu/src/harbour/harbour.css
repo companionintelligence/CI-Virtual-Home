@@ -636,19 +636,6 @@ body:has(.panel:not([hidden])) .quay { visibility: hidden; }
   .quay.quay-result section { padding-bottom: 0; }
   .quay.quay-result .quay-links { margin-bottom: 8px; }
 }
-@media (any-pointer: coarse) and (min-height: 521px), (max-width: 767px) and (min-height: 521px) {
-  .quay.conversation:not(.compact):has(.quay-speaker) { scroll-padding-block: 110px 60px; }
-  .quay h2:has(.quay-speaker) {
-    position: sticky;
-    top: 44px;
-    z-index: 1;
-    padding-block: 7px;
-    margin-block: 0;
-    background: #132d31;
-    font-size: 18px;
-  }
-  .quay h2:has(.quay-speaker) .quay-face { width: 36px; height: 36px; flex-shrink: 0; }
-}
 @media (max-width: 767px) and (orientation: portrait) and (max-height: 720px) {
   /* Small phones need a reading area between the speaker and composer.
      Leave the lower screen open for movement and the tour toolbar. */
@@ -658,4 +645,112 @@ body:has(.panel:not([hidden])) .quay { visibility: hidden; }
   }
   .quay.quay-confirm h2:has(.quay-face) { margin-block: 5px; font-size: 18px; }
   .quay.quay-confirm h2 .quay-face { width: 32px; height: 32px; }
+}
+/* The chat, its settings and the disclosure share one scroll area.
+   The speaker and composer are siblings, so neither can cover the text. */
+.quay-chat:not(.compact):not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #10292ef7;
+  font-size: 14px;
+  line-height: 1.42;
+}
+.quay-chat.compact > form, .quay-chat.compact .quay-bar :is(h2,.quay-settings) { display: none; }
+.quay-chat:not(.compact) .quay-bar {
+  flex: none;
+  position: static;
+  background: #153739;
+  padding: 6px 5px 6px 10px;
+  border-bottom: 1px solid #ffffff20;
+}
+.quay-chat:not(.compact) .quay-bar .quay-head { order: 1; }
+.quay-chat .quay-bar button, .quay-chat form button { user-select: none; }
+.quay-chat:not(.compact) .quay-bar h2 {
+  flex: 1;
+  min-width: 0;
+  font: 630 15px/1.25 system-ui, sans-serif;
+  margin: 0;
+}
+.quay-chat .quay-bar h2 .quay-face { flex: none; width: 36px; height: 36px; }
+.quay-chat:not(.compact) .quay-bar .quay-head span { display: none; }
+.quay-chat:not(.compact) .quay-bar .quay-help {
+  width: 44px;
+  display: grid;
+  place-content: center;
+  font-size: 0;
+  padding: 0;
+}
+.quay-chat:not(.compact) .quay-bar .quay-help .icon { width: 19px; height: 19px; margin: 0; }
+.quay-chat nav .quay-home { margin-left: -5px; }
+.quay-chat:not(.compact) .quay-bar :is(.quay-settings,.quay-head) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  color: var(--paper);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.quay-chat:not(.compact) .quay-bar .quay-settings.connected { background: #ffffff12; color: #a0f0cf; }
+.quay-chat .quay-bar .quay-settings .icon { width: 20px; height: 20px; margin: 0; }
+.quay-chat:not(.compact) > section {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px 8px;
+  scrollbar-width: thin;
+  scroll-padding-block: 5px;
+}
+.quay-chat > section > nav { border-top: none; }
+.quay-chat > section > nav button { min-height: 44px; padding-block: 5px; }
+.quay-chat > section > nav button > .icon { display: none; }
+.quay-chat > section > p { color: #b5cccb; font-size: 13px; line-height: 1.4; }
+.quay-chat .quay-output:not(:empty) { padding: 0; border: 0; margin: 10px 0 13px; }
+.quay-chat .quay-question {
+  display: block;
+  width: fit-content;
+  margin: 0 0 10px auto;
+  background: #235050;
+  padding: 7px 12px;
+  border-radius: 14px 14px 3px 14px;
+  color: #ebfffa;
+  font-size: 13px;
+  white-space: normal;
+}
+.quay-chat .quay-answer { display: block; }
+.quay-chat .quay-output small { color: #a0dacb; font-size: 12px; font-weight: 540; }
+.quay-chat:not(.compact) > form {
+  flex: none;
+  position: static;
+  margin: 0;
+  background: #153739;
+  padding: 8px 10px;
+  border-top: 1px solid #ffffff21;
+}
+.quay-chat > form input { background: #0b2327; }
+.quay-chat > form input::placeholder { color: #b3c9c8; }
+.quay-chat > form button { text-align: center; }
+.quay-chat .quay-group button > .icon { color: inherit; }
+.quay-chat .quay-group button > .icon:last-child { margin: 0 5px 0 0; }
+.quay-chat .quay-actions > button:is([data-act='work-question'],[data-act='hub-menu']) {
+  flex: 1 1 132px;
+  line-height: 1.3;
+}
+@media (max-width: 360px), (max-height: 520px) {
+  .quay-chat .quay-bar h2 .quay-face { width: 31px; height: 31px; margin-right: 7px; }
+  .quay-chat:not(.compact) .quay-bar { padding-block: 2px; }
+  .quay-chat:not(.compact) .quay-bar h2 { font-size: 14px; }
+  .quay-chat:not(.compact) > form { padding-block: 4px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .quay.quay-chat:not(.compact) { max-height: calc(100dvh - 84px - var(--safe-t) - var(--safe-b)); }
+}
+.quay.quay-chat.quay-typing:not(.compact) {
+  top: calc(var(--chat-top, 0px) + var(--safe-t) + 6px);
+  max-height: min(470px, calc(var(--chat-height) - var(--safe-t) - 12px));
 }

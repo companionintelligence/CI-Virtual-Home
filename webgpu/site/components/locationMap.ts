@@ -49,8 +49,8 @@ export function locationMap(ctx: Ctx, items: readonly Destination[]): Html {
   };
   return html`<div class="location-map">
     <div class="map-switch" role="group" aria-label="Map area">
-      <button type="button" data-region="county" aria-pressed="true">${symbol('M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16')}County</button>
-      <button type="button" data-region="city" aria-pressed="false">${symbol('M2 21h20M4 21V7h7v14m0-11h9v11M6 7V3h4v4m-3 5h1m-1 4h1m7-2h1m-1 3h1')}Dunmere</button>
+      <button type="button" data-region="county" aria-pressed="true">${symbol('M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16')}County<span class="map-count"></span></button>
+      <button type="button" data-region="city" aria-pressed="false">${symbol('M2 21h20M4 21V7h7v14m0-11h9v11M6 7V3h4v4m-3 5h1m-1 4h1m7-2h1m-1 3h1')}Dunmere<span class="map-count"></span></button>
     </div>
     <div class="map-scale" role="group" aria-label="Map controls">
       <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out">${symbol('M5 12h14')}</button>
@@ -58,6 +58,8 @@ export function locationMap(ctx: Ctx, items: readonly Destination[]): Html {
       <button type="button" data-zoom="reset" aria-label="Reset map view" title="Reset map view">${symbol('M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5M12 10a2 2 0 1 1 0 4a2 2 0 1 1 0-4')}</button>
     </div>
     <div class="map-window" role="group" tabindex="0" aria-label="Map of homes and offices. Use arrow keys to pan, plus and minus to zoom, and Tab to choose a place.">
+      <div class="map-pan-x" aria-hidden="true" hidden></div>
+      <div class="map-pan-y" aria-hidden="true" hidden></div>
       <div class="map-plane" data-sheet="county">
         ${countyDrawing()}
         <button type="button" class="map-dunmere" aria-label="Show the Dunmere city map">${raw(blocks())}<span>Dunmere ${symbol('M4 12h16m-6-6 6 6-6 6')}</span></button>
