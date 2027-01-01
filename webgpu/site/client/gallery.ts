@@ -27,6 +27,7 @@ function searchOpen(open: boolean) {
   find.setAttribute('aria-expanded', String(open));
   find.title = open ? 'Close search' : 'Find a place';
   find.setAttribute('aria-label', find.title);
+  find.querySelector('.tool-caption')!.textContent = open ? 'Close' : 'Find';
 }
 
 function showCount(matches: number) {
@@ -70,6 +71,7 @@ function showView() {
   const type = new URLSearchParams(location.search).get('type') ?? '';
   kind.value = [...kind.options].some(option => option.value === type) ? type : '';
   filter.classList.toggle('active', !!kind.value);
+  filter.querySelector('.tool-caption')!.textContent = kind.value ? kind.selectedOptions[0].text : 'Filter';
   for (const link of links) {
     const active = (link.id === 'map-link') === onMap;
     if (active) link.setAttribute('aria-current', 'page');
@@ -167,6 +169,7 @@ function fullscreenLabel() {
   const label = document.fullscreenElement ? 'Exit full screen' : 'Enter full screen';
   full.title = label;
   full.setAttribute('aria-label', label);
+  full.querySelector('.tool-caption')!.textContent = document.fullscreenElement ? 'Exit' : 'Full';
 }
 if (document.fullscreenEnabled) {
   full.hidden = false;

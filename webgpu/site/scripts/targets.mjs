@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
-const LEAST = 44, SCREENS = [[320, 568], [390, 844], [844, 390], [820, 1180]], AT_ONCE = 12, app = resolve(import.meta.dirname, '../..');
+const LEAST = 44, SCREENS = [[320, 568], [390, 844], [844, 390], [820, 1180], [1440, 960]], AT_ONCE = 12, app = resolve(import.meta.dirname, '../..');
 const VIEWS = [['/'], ['/?type=home'], ['/?type=office'], ['/', null], ['/map'], ['/map', '[data-region="city"]'], ['/map?type=office'], ['/map?type=home']];
 
 const at = process.argv.find(a => a.startsWith('--at='))?.slice(5), port = 5900 + Math.floor(Math.random() * 90), folder = mkdtempSync(resolve(tmpdir(), 'targets-'));
@@ -49,6 +49,28 @@ async function look([width, height], [address, press]) {
     if (press) await page.locator(press).press('Enter');
     await page.keyboard.press('Tab');
     await page.evaluate(() => document.fonts.ready);
+  }
+  if (address === '/' && press === undefined) {
+    const toolbar = page.locator('.toolbar');
+    assert.ok(await toolbar.evaluate(el => el.scrollWidth <= el.clientWidth), where + ' toolbar overflows');
+    assert.ok(await toolbar.evaluate(el => {
+      const views = el.querySelector('nav').getBoundingClientRect();
+      const tools = el.querySelector('.tools').getBoundingClientRect();
+      return tools.top < views.bottom && tools.left >= views.right;
+    }), where + ' controls left the view switch row');
+    const find = toolbar.getByRole('button', { name: 'Find a place', exact: true });
+    const filter = toolbar.getByRole('combobox', { name: 'Filter places' });
+    if (width < 721) {
+      assert.equal(await find.innerText(), 'Find');
+      assert.equal(await toolbar.locator('.filter .tool-caption').innerText(), 'Filter');
+      await filter.selectOption('home');
+      assert.equal(await toolbar.locator('.filter .tool-caption').innerText(), 'Homes');
+      await filter.selectOption('');
+    }
+    await find.press('Enter');
+    assert.ok(await page.getByRole('searchbox').evaluate(el => el === document.activeElement));
+    await toolbar.getByRole('button', { name: 'Close search' }).press('Enter');
+    assert.ok(await find.isVisible());
   }
   const found = await page.evaluate(measure, 'body');
   if (!found.length) small.add(`${where}  nothing to press`);
