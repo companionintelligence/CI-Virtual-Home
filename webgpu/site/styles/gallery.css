@@ -1,3 +1,6 @@
+@import './tokens.css';
+@import './icon-button.css';
+
 @font-face {
   font-family: Manrope;
   src: url('/brand/fonts/manrope-latin-var.woff2') format('woff2');
@@ -13,11 +16,10 @@ body {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
-  color: #102f34;
-  background: #fffefa;
-  font: 14px/1.35 Manrope, system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--card);
+  font: 14px/1.35 var(--font-sans);
   -webkit-tap-highlight-color: transparent;
-  --teal: #0b5553;
 }
 a { text-decoration: none; color: inherit; }
 button, select { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
@@ -25,27 +27,33 @@ button, select { font: inherit; color: inherit; border: 0; padding: 0; backgroun
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ci-icon-gap);
   padding: max(9px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 9px max(24px, env(safe-area-inset-left));
   font-weight: 670;
 }
 .toolbar h1, .tools { display: flex; flex: 1 1 0; align-items: center; gap: 12px; }
 .toolbar h1 { margin: 0; font-size: 20px; font-weight: 780; letter-spacing: -.045em; white-space: nowrap; }
-.toolbar nav { display: flex; gap: 2px; border-radius: 30px; padding: 4px; background: #edf1ee; }
-.toolbar a, .filter, #find, #full { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 24px; }
+.toolbar nav { display: flex; gap: 2px; border-radius: 30px; padding: 4px; background: var(--muted); }
+.toolbar a, .filter, #find, #full { display: inline-flex; align-items: center; justify-content: center; gap: var(--ci-icon-gap); border-radius: 24px; }
 .toolbar a { min-width: 110px; min-height: 44px; padding: 6px 15px; }
-.toolbar a:hover, .filter:hover, #find:hover, #full:hover { background: #e1ebe7; }
-.toolbar [aria-current] { background: var(--teal); color: white; }
-.toolbar a[aria-current]:hover { background: #073e3c; }
-.tools { justify-content: flex-end; gap: 8px; }
-.filter { position: relative; height: 44px; }
+.toolbar a:hover, .filter:hover, #find:hover, #full:hover { background: var(--background); }
+.toolbar [aria-current] { background: var(--primary); color: var(--primary-foreground); }
+.toolbar a[aria-current]:hover { background: var(--foreground); }
+.tools { justify-content: flex-end; gap: var(--ci-icon-gap); }
+.filter { position: relative; height: var(--ci-icon-button-size); }
 .filter select { appearance: none; height: 100%; padding: 0 32px 0 40px; border-radius: inherit; }
 .filter svg { position: absolute; left: 11px; pointer-events: none; }
 .filter svg:last-child { width: 15px; left: auto; right: 10px; }
-#full, #find { width: 44px; height: 44px; }
-#full svg { width: 22px; height: 22px; }
-:root:fullscreen #full svg:first-child, :root:not(:fullscreen) #full svg:last-child { display: none; }
-.toolbar :focus-visible { outline: 3px solid #b87422; outline-offset: 1px; }
+#full, #find { width: var(--ci-icon-button-size); }
+.tools .ci-icon-button { --ci-icon-size: var(--ci-icon-size-lg); }
+.tool-caption { display: none; }
+@media (min-width: 1180px) and (min-height: 481px) {
+  #full, #find { width: auto; padding-inline: .75rem; }
+  .ci-icon-button .tool-caption { display: inline; }
+  #full .tool-caption::after { content: " screen"; }
+}
+:root:fullscreen #full svg:first-child, :root:not(:fullscreen) #full svg:last-of-type { display: none; }
+.toolbar :focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
 main, main section { position: relative; min-width: 0; height: 100%; }
 #gallery-view {
   display: grid;
@@ -64,7 +72,7 @@ main, main section { position: relative; min-width: 0; height: 100%; }
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ci-icon-gap);
   padding: clamp(17px, 1.85vw, 32px);
   overflow: hidden;
   background: #b9c9c8;
@@ -88,7 +96,7 @@ main, main section { position: relative; min-width: 0; height: 100%; }
   margin-bottom: 2px;
 }
 .tile:focus-visible { outline: 3px solid white; outline-offset: -6px; }
-.tile:is(:hover, :focus-visible) .enter { color: #0b4444; background: white; }
+.tile:is(:hover, :focus-visible) .enter { color: var(--primary); background: white; }
 @media (prefers-reduced-motion: no-preference) {
   .tile img { transition: transform .45s ease-out; }
   .tile:is(:hover, :focus-visible) img { transform: scale(1.045); }
@@ -107,42 +115,48 @@ main, main section { position: relative; min-width: 0; height: 100%; }
   .toolbar nav { padding: 3px; }
   .toolbar a { min-width: 0; min-height: 44px; padding-inline: 13px; gap: 6px; }
   .toolbar svg { width: 18px; }
-  .filter select { width: 44px; opacity: 0; padding: 0; }
-  .filter svg { width: 21px; }
+  /* Keep the native select over the entire labelled touch target. */
+  #find, #full, .filter {
+    width: var(--ci-icon-button-size); min-height: var(--ci-icon-button-size);
+    flex-direction: column; gap: 3px; border-radius: var(--radius);
+  }
+  .tool-caption { display: block; font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .filter select { position: absolute; inset: 0; width: 100%; opacity: 0; padding: 0; }
+  .filter svg { position: static; width: var(--ci-icon-size-lg); }
   .filter svg:last-child { display: none; }
-  .filter.active { background: var(--teal); color: white; }
-  .filter:focus-within { outline: 3px solid #b87422; }
+  .filter.active { background: var(--primary); color: var(--primary-foreground); }
+  .filter:focus-within { outline: 3px solid var(--ring); }
   .toolbar h1, .tools { flex: 0 0 auto; }
 }
 @media (max-width: 619px) {
   #gallery-view { grid-template-columns: 1fr; grid-auto-rows: clamp(61vw, calc((100% - 6px) / 3), 82vw); }
   .caption strong { font-size: clamp(21px, 5.8vw, 28px); }
 }
-@media (max-width: 369px) {
-  .toolbar nav svg { display: none; }
-  .toolbar a { padding-inline: 10px; }
+@media (max-width: 409px) {
+  .toolbar a { padding-inline: 9px; }
+  .toolbar { gap: 4px; }
 }
 
 /* Search takes the wordmark's space. Keep the view switch and filter usable. */
 .toolbar:has(.finder:not([hidden])) h1,
 #find[aria-expanded="true"] svg:first-child,
-#find[aria-expanded="false"] svg:last-child { display: none; }
-#find[aria-expanded="true"] { background: #edf1ee; }
+#find[aria-expanded="false"] svg:last-of-type { display: none; }
+#find[aria-expanded="true"] { background: var(--muted); }
 .finder { display: flex; align-items: center; min-width: 0; flex: 1 1 0; }
 .finder input {
   min-width: 0; width: min(230px, 100%); border-radius: 22px; padding: 8px 15px;
-  height: 44px; background: #edf1ee; border: 1px solid #d8e0dd; font: inherit;
-  font-size: 16px; color: var(--teal);
+  height: 44px; background: var(--muted); border: 1px solid var(--border); font: inherit;
+  font-size: 16px; color: var(--primary);
 }
 #next-match {
   display: grid; place-items: center; width: 44px; height: 44px; flex: none;
-  border-radius: 50%; color: var(--teal); background: #edf1ee;
+  border-radius: 50%; color: var(--primary); background: var(--muted);
 }
-#next-match:hover { background: #d8e8e2; }
-.finder output { font-size: 13px; color: #496562; margin-inline: 10px; white-space: nowrap; }
-.empty { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; background: #faf9f5; }
+#next-match:hover { background: var(--background); }
+.finder output { font-size: 13px; color: var(--muted-foreground); margin-inline: 10px; white-space: nowrap; }
+.empty { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; background: var(--card); }
 .empty p { font-size: 22px; font-weight: 720; }
-.empty button { min-height: 44px; padding-inline: 18px; border-radius: 24px; background: var(--teal); color: white; font-weight: 680; }
+.empty button { min-height: 44px; padding-inline: 18px; border-radius: 24px; background: var(--primary); color: var(--primary-foreground); font-weight: 680; }
 @media (max-width: 940px) {
   .toolbar { flex-wrap: wrap; }
   .toolbar:has(.finder:not([hidden])) h1 { display: flex; }

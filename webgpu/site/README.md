@@ -34,7 +34,7 @@ flowchart LR
 | `node scripts/quay-portraits.mjs` | Render the guide portraits from the local OpenCompanion models and costumes in Playwright Chromium after a wardrobe change. |
 | `node --experimental-strip-types scripts/quay-voices.mjs --check` | Check the recorded voices, dialogue and mouth animation tracks against the manifest. Omit `--check` to regenerate from `src/harbour/personas.ts` with local Kokoro 0.9.4, cached English models and ffmpeg. Use `--levels` to resample only the existing recordings. |
 | `pnpm site:houses` | The little house of each home, and which room each story is in. After a change of a home, its stories or `src/ui/littleHouse.ts`. |
-| `node site/scripts/targets.mjs` | Hit-test gallery tiles, filters, map markers and controls at four phone and tablet sizes. A target must offer at least 44 × 44 CSS pixels. |
+| `node site/scripts/targets.mjs` | Hit-test gallery tiles, filters, map markers and controls at five viewport sizes. A target must offer at least 44 × 44 CSS pixels. |
 
 ## Publishing
 
@@ -117,8 +117,8 @@ They are public, as they were on the site before. The owner decided so on 25 Dec
 
 | Here | From |
 | --- | --- |
-| `styles/tokens.css` | CI-Common `styles/tokens/src/tokens.css`, tokens 1.6.0, commit 9469f73ccfd9498d2e009604c4a4833ebd6b78a9 |
-| `public/brand/ci-lockup.svg`, `ci-mark.svg`, `hub-wordmark.svg` | CI-Common, same commit: `assets/logos/lockup-on-light.svg`, `mark-tight.svg`, `product/companion-hub-color-wordmark.svg` |
+| `styles/tokens.css` and `styles/icon-button.css` | Copy both unchanged from CI-Common `styles/tokens/src/`, commit 5ed7976ddfe0ea215aba013530b733ec0389c525 |
+| `public/brand/ci-lockup.svg`, `ci-mark.svg`, `hub-wordmark.svg` | CI-Common, commit 9469f73ccfd9498d2e009604c4a4833ebd6b78a9: `assets/logos/lockup-on-light.svg`, `mark-tight.svg`, `product/companion-hub-color-wordmark.svg` |
 | `public/brand/ci-lockup-white.svg` | CI-Public-Website `apps/site/public/ci-logo-white-banner.svg`, commit bbdf203f4d312a55fc10f648aad0c24acb465472 |
 | `public/brand/fonts/` | CI-Public-Website, same commit: Manrope, SIL Open Font Licence (text beside the file) |
 | `public/brand/*.webp` | CI-Public-Website `apps/site/public/`, same commit, made smaller: `home/ci/core-silver-cut`, `core-black-angle-cut`, `hub-devices-light`; `stick/usb-hero`; `scan/stills/scan-cafe-after-tags`; `compass/stills/palermo-card` |

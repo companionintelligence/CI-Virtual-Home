@@ -1,8 +1,4 @@
 /*
- * Copied from CI-Common, styles/tokens/src/tokens.css (tokens 1.6.0), commit 9469f73ccfd9498d2e009604c4a4833ebd6b78a9.
- * Copy it again to update it; the site's own values are in site.css and are named --vh-*.
- */
-/*
  * @companionintelligence/tokens — tokens.css
  * ==========================================================================
  * GENERATED from ./tokens.json by scripts/gen-css.mjs — do not edit; edit tokens.json and rerun.
@@ -274,6 +270,14 @@
   --grid-columns: 12;
   --grid-gutter: 24px;
   --grid-margin: calc((100vw - 11 * var(--grid-gutter)) / 12 + var(--grid-gutter));
+
+  /* App panels, sections and icons */
+  --ci-icon-size: 1rem;
+  --ci-icon-size-lg: 1.25rem;
+  --ci-icon-button-size: 2.75rem;
+  --ci-icon-gap: 0.5rem;
+  --ci-panel-padding: 1.5rem;
+  --ci-section-gap: 1.5rem;
 }
 
 .dark {
@@ -401,6 +405,8 @@
   :root {
     --grid-gutter: 16px;
     --grid-margin: 16px;
+    --ci-panel-padding: 1rem;
+    --ci-section-gap: 1rem;
   }
 }
 

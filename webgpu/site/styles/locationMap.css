@@ -2,9 +2,9 @@
   position: absolute;
   inset: 0;
   isolation: isolate;
-  color: #132e33;
+  color: var(--foreground);
   background: #a9d6dc;
-  --map-teal: #0b5553;
+  --map-teal: var(--primary);
   --map-edge: clamp(6px, 1.4vw, 18px);
   --map-bottom: max(var(--map-edge), env(safe-area-inset-bottom));
 }
@@ -57,7 +57,7 @@
   height: 54px;
   transform: translate(-50%, -50%) scale(var(--marker-size, 1));
   text-decoration: none;
-  color: #132e33;
+  color: var(--foreground);
   cursor: pointer;
 }
 .place-marker > :is(img, svg), .map-dunmere > svg {
@@ -80,8 +80,8 @@
   font-size: 12px;
   line-height: 1.15;
   font-weight: 650;
-  color: #132e33;
-  background: #fffefa;
+  color: var(--foreground);
+  background: var(--card);
 }
 .map-plane .at-edge:not(:focus-visible) > span { visibility: hidden; }
 .place-marker[data-side="below"] > span { top: 92%; }
@@ -96,7 +96,7 @@
 .map-dunmere span svg { width: 15px; height: 15px; }
 :is(.place-marker, .map-dunmere):is(:hover, :focus-visible) { z-index: 1; }
 .place-marker:is(:hover, :focus-visible, [data-result]) small { display: block; }
-.location-map :is(.place-marker, .map-dunmere):is(:hover, :focus-visible, [data-result]) > span { color: white; background: #132e33; }
+.location-map :is(.place-marker, .map-dunmere):is(:hover, :focus-visible, [data-result]) > span { color: white; background: var(--foreground); }
 .location-map :is(.place-marker, .map-dunmere):focus-visible { outline: none; }
 .location-map :is(.place-marker, .map-dunmere):is(:focus-visible, [data-result]) > span { outline: 3px solid #de9639; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -110,8 +110,8 @@
   bottom: var(--map-bottom);
   gap: 2px;
   padding: 4px;
-  color: #132e33;
-  background: #fffefa;
+  color: var(--foreground);
+  background: var(--card);
   border-radius: 14px;
   box-shadow: 0 1px 4px #0f383825, 0 6px 22px #0f383818;
 }
@@ -137,12 +137,12 @@
   font-size: 12px;
   line-height: 21px;
   font-variant-numeric: tabular-nums;
-  background: #edf1ee;
+  background: var(--muted);
 }
 .map-switch [aria-pressed="true"]:enabled .map-count { background: #fff3; }
-.location-map :is(.map-scale,.map-switch) button:enabled:hover { background: #e5eeeb; }
+.location-map :is(.map-scale,.map-switch) button:enabled:hover { background: var(--background); }
 .location-map .map-switch button[aria-pressed="true"]:enabled { background: var(--map-teal); color: white; }
-.location-map :is(.map-scale,.map-switch) button:focus-visible { outline: 3px solid #b87422; outline-offset: -2px; }
+.location-map :is(.map-scale,.map-switch) button:focus-visible { outline: 3px solid var(--ring); outline-offset: -2px; }
 .map-scale button:disabled, .map-switch button:disabled { opacity: .5; cursor: default; }
 @media (max-width: 540px) {
   .map-switch svg { display: none; }

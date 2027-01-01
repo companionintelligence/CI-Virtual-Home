@@ -27,6 +27,13 @@ test.each(['', 'map'])('both views of /%s list the same locations and link direc
   expect(tags.find(t => t.at.id === 'find')?.at).toMatchObject({
     'aria-label': 'Find a place', 'aria-expanded': 'false', 'aria-controls': 'find-place',
   });
+  for (const id of ['find', 'next-match', 'full']) {
+    const control = tags.find(t => t.at.id === id)!;
+    expect(control.name).toBe('button');
+    expect(control.at.class).toBe('ci-icon-button');
+    expect(control.at['aria-label']).toBeTruthy();
+  }
+  expect(tags.find(t => t.at.id === 'kind')?.at).toMatchObject({ 'aria-label': 'Filter places', title: 'Filter places' });
   expect(tags.find(t => t.at.id === 'find-place')?.at).toMatchObject({ type: 'search', autocomplete: 'off' });
   expect(tags.find(t => t.at.id === 'next-match')?.at).toMatchObject({ 'aria-label': 'Show next place on map' });
   expect(html).toContain('Clear filters');
